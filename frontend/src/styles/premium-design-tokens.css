@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════════════════════════════════
+   HIREVIX PREMIUM DESIGN TOKENS
+   Black, Burgundy, White Design System
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* === PRIMARY COLORS === */
+  --color-black: #000000;
+  --color-black-soft: #0a0a0a;
+  --color-black-elevated: #141414;
+  
+  --color-burgundy: #7a1730;
+  --color-burgundy-dark: #5a0f22;
+  --color-burgundy-light: #9a2a45;
+  --color-burgundy-glow: rgba(122, 23, 48, 0.4);
+  
+  --color-white: #ffffff;
+  --color-white-soft: #f5f5f5;
+  --color-white-muted: #a1a1aa;
+  
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f4f4f5;
+  --color-gray-200: #e4e4e7;
+  --color-gray-300: #d4d4d8;
+  --color-gray-400: #a1a1aa;
+  --color-gray-500: #71717a;
+  --color-gray-600: #52525b;
+  --color-gray-700: #3f3f46;
+  --color-gray-800: #27272a;
+  --color-gray-900: #18181b;
+
+  /* === GRADIENTS === */
+  --gradient-burgundy: linear-gradient(135deg, #7a1730 0%, #5a0f22 100%);
+  --gradient-burgundy-soft: linear-gradient(135deg, rgba(122, 23, 48, 0.8) 0%, rgba(90, 15, 34, 0.8) 100%);
+  --gradient-black: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+  --gradient-shimmer: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+  
+  /* === SPACING === */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+
+  /* === BORDER RADIUS === */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* === SHADOWS === */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-burgundy: 0 10px 40px rgba(122, 23, 48, 0.3);
+  --shadow-burgundy-soft: 0 4px 20px rgba(122, 23, 48, 0.15);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  /* === GLASS EFFECTS === */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(20px);
+  --glass-blur-strong: blur(40px);
+
+  /* === TYPOGRAPHY === */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  /* === TRANSITIONS === */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* === Z-INDEX === */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-cursor: 9999;
+
+  /* === ANIMATION DURATIONS === */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 700ms;
+  --duration-slowest: 1000ms;
+}
+
+/* === DARK MODE OVERRIDES === */
+.dark {
+  --color-black: #ffffff;
+  --color-black-soft: #fafafa;
+  --color-black-elevated: #f5f5f5;
+  
+  --color-white: #000000;
+  --color-white-soft: #0a0a0a;
+  --color-white-muted: #71717a;
+  
+  --glass-bg: rgba(0, 0, 0, 0.05);
+  --glass-border: rgba(0, 0, 0, 0.1);
+}

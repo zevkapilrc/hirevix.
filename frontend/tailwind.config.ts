@@ -1,0 +1,230 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: "class",
+  content: ["./app/**/*.{js,ts,jsx,tsx}", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        burgundy: {
+          DEFAULT: "#7A1B3E",
+          hover:   "#922350",
+          dark:    "#5A1230",
+          light:   "#C4486E",
+          soft:    "#8A1E4D",
+          muted:   "rgba(122,27,62,0.09)",
+          glow:    "rgba(122,27,62,0.22)",
+        },
+        crimson: {
+          DEFAULT: "#9B1239",
+          dark:    "#6B0F2E",
+          deep:    "#420920",
+        },
+        wine: {
+          DEFAULT: "#6B0F2E",
+          deep:    "#420920",
+        },
+        gold: {
+          DEFAULT: "#C9A96E",
+          hover:   "#D4BA85",
+          dark:    "#A68B4B",
+          light:   "#E2CFA0",
+          muted:   "rgba(201,169,110,0.10)",
+          glow:    "rgba(201,169,110,0.15)",
+        },
+        surface: {
+          0: "#050505",
+          1: "#080809",
+          2: "#0E0E13",
+          3: "#141419",
+          4: "#1A1A20",
+          5: "#212128",
+        },
+        light: {
+          0: "#FFFFFF",
+          1: "#FAF8F8",
+          2: "#F3F2F3",
+          3: "#EBEAEB",
+          4: "#E0DFE0",
+        },
+        text: {
+          primary:          "#F5F5F7",
+          secondary:        "#B8B8BF",
+          muted:            "#6E6E78",
+          dark:             "#181818",
+          "dark-secondary": "#555560",
+          faint:            "#3E3E48",
+        },
+        border: {
+          dark:     "rgba(255,255,255,0.055)",
+          light:    "rgba(0,0,0,0.08)",
+          burgundy: "rgba(122,27,62,0.3)",
+          gold:     "rgba(201,169,110,0.2)",
+          hover:    "rgba(255,255,255,0.10)",
+        },
+        success: "#10B981",
+        warning: "#F59E0B",
+        error:   "#EF4444",
+        info:    "#3B82F6",
+      },
+
+      fontFamily: {
+        display: ['"Clash Display"', '"Space Grotesk"', "system-ui", "sans-serif"],
+        heading: ['"Space Grotesk"', "system-ui", "sans-serif"],
+        body:    ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
+        mono:    ['"Satoshi"', '"Inter"', "system-ui", "sans-serif"],
+        numbers: ['"Satoshi"', '"Inter"', "system-ui", "sans-serif"],
+      },
+
+      fontSize: {
+        "display-2xl": ["6rem",   { lineHeight: "0.92", letterSpacing: "-0.05em", fontWeight: "700" }],
+        "display-xl":  ["5.5rem", { lineHeight: "0.93", letterSpacing: "-0.045em", fontWeight: "700" }],
+        "display-lg":  ["4.5rem", { lineHeight: "0.96", letterSpacing: "-0.04em",  fontWeight: "700" }],
+        display:       ["3.75rem",{ lineHeight: "1.0",  letterSpacing: "-0.035em", fontWeight: "700" }],
+        "heading-1":   ["3.25rem",{ lineHeight: "1.05", letterSpacing: "-0.03em",  fontWeight: "700" }],
+        "heading-2":   ["2.5rem", { lineHeight: "1.1",  letterSpacing: "-0.025em", fontWeight: "600" }],
+        "heading-3":   ["1.875rem",{lineHeight: "1.2",  letterSpacing: "-0.02em",  fontWeight: "600" }],
+        "heading-4":   ["1.375rem",{lineHeight: "1.3",  letterSpacing: "-0.015em", fontWeight: "600" }],
+        "body-lg":     ["1.125rem",{lineHeight: "1.75", fontWeight: "400" }],
+        body:          ["1rem",   { lineHeight: "1.7",  fontWeight: "400" }],
+        "body-sm":     ["0.875rem",{lineHeight: "1.65", fontWeight: "400" }],
+        caption:       ["0.8125rem",{lineHeight:"1.5",  fontWeight: "500" }],
+        micro:         ["0.75rem",{ lineHeight: "1.4",  fontWeight: "600" }],
+        nano:          ["0.6875rem",{lineHeight:"1.3",  fontWeight: "700", letterSpacing: "0.055em" }],
+      },
+
+      maxWidth: {
+        container: "1280px",
+        wide:      "1440px",
+        "wide-xl": "1600px",
+        narrow:    "720px",
+      },
+
+      borderRadius: {
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+        "4xl": "2rem",
+        "5xl": "2.5rem",
+      },
+
+      spacing: {
+        18:  "4.5rem",
+        22:  "5.5rem",
+        26:  "6.5rem",
+        30:  "7.5rem",
+        section:    "8rem",
+        "section-lg": "10rem",
+        "section-xl": "12rem",
+      },
+
+      boxShadow: {
+        soft:       "0 1px 2px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.18)",
+        medium:     "0 2px 8px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.18)",
+        heavy:      "0 4px 12px rgba(0,0,0,0.35), 0 16px 48px rgba(0,0,0,0.22), 0 32px 64px rgba(0,0,0,0.12)",
+        glow:       "0 0 40px rgba(122,27,62,0.14), 0 0 80px rgba(122,27,62,0.07)",
+        "glow-lg":  "0 0 60px rgba(122,27,62,0.20), 0 0 120px rgba(122,27,62,0.10)",
+        "glow-gold":"0 0 40px rgba(201,169,110,0.12), 0 0 80px rgba(201,169,110,0.06)",
+        "inner-glow":"inset 0 1px 0 rgba(255,255,255,0.04)",
+        card:       "0 1px 2px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.14)",
+        "card-hover":"0 4px 12px rgba(0,0,0,0.35), 0 16px 48px rgba(0,0,0,0.22)",
+        float:      "0 8px 16px rgba(0,0,0,0.35), 0 24px 64px rgba(0,0,0,0.28)",
+      },
+
+      backdropBlur: {
+        xs:    "4px",
+        glass: "18px",
+        heavy: "32px",
+      },
+
+      backgroundImage: {
+        "gradient-primary":  "linear-gradient(135deg, #7A1B3E 0%, #922350 50%, #C4486E 100%)",
+        "gradient-gold":     "linear-gradient(135deg, #C9A96E 0%, #D4BA85 100%)",
+        "gradient-dark":     "linear-gradient(180deg, #0B0B0F 0%, #050505 100%)",
+        "gradient-hero-radial": "radial-gradient(ellipse at 60% 40%, rgba(122,27,62,0.18) 0%, transparent 65%)",
+        "mesh-burgundy":
+          "radial-gradient(ellipse at 60% 35%, rgba(122,27,62,0.20) 0%, transparent 55%), " +
+          "radial-gradient(ellipse at 20% 75%, rgba(155,18,57,0.12) 0%, transparent 45%), " +
+          "radial-gradient(ellipse at 85% 80%, rgba(90,18,48,0.10) 0%, transparent 40%)",
+      },
+
+      keyframes: {
+        "fade-in":        { from: { opacity: "0" }, to: { opacity: "1" } },
+        "fade-up":        { from: { opacity: "0", transform: "translateY(28px)" }, to: { opacity: "1", transform: "translateY(0)" } },
+        "fade-up-blur":   { from: { opacity: "0", transform: "translateY(24px)", filter: "blur(4px)" }, to: { opacity: "1", transform: "translateY(0)", filter: "blur(0)" } },
+        "fade-down":      { from: { opacity: "0", transform: "translateY(-16px)" }, to: { opacity: "1", transform: "translateY(0)" } },
+        "slide-in-right": { from: { opacity: "0", transform: "translateX(32px)" }, to: { opacity: "1", transform: "translateX(0)" } },
+        "slide-in-left":  { from: { opacity: "0", transform: "translateX(-32px)" }, to: { opacity: "1", transform: "translateX(0)" } },
+        "scale-in":       { from: { opacity: "0", transform: "scale(0.93)" }, to: { opacity: "1", transform: "scale(1)" } },
+        float:          { "0%, 100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+        "float-slow":   { "0%, 100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-5px)" } },
+        "float-x":      { "0%, 100%": { transform: "translateX(0)" }, "50%": { transform: "translateX(6px)" } },
+        pulse:          { "0%, 100%": { opacity: "1" }, "50%": { opacity: "0.5" } },
+        breathe:        { "0%, 100%": { opacity: "0.55" }, "50%": { opacity: "1" } },
+        shimmer:        { from: { backgroundPosition: "-200% 0" }, to: { backgroundPosition: "200% 0" } },
+        marquee:        { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        "marquee-reverse": { from: { transform: "translateX(-50%)" }, to: { transform: "translateX(0)" } },
+        "spin-slow":    { from: { transform: "rotate(0deg)" }, to: { transform: "rotate(360deg)" } },
+        "border-glow":  { "0%, 100%": { borderColor: "rgba(122,27,62,0.18)" }, "50%": { borderColor: "rgba(122,27,62,0.42)" } },
+        "gradient-shift": { "0%": { backgroundPosition: "0% 50%" }, "50%": { backgroundPosition: "100% 50%" }, "100%": { backgroundPosition: "0% 50%" } },
+        "glow-pulse":   {
+          "0%, 100%": { boxShadow: "0 0 20px rgba(122,27,62,0.15), 0 0 40px rgba(122,27,62,0.08)" },
+          "50%":       { boxShadow: "0 0 40px rgba(122,27,62,0.30), 0 0 80px rgba(122,27,62,0.16)" },
+        },
+        "line-draw":    { from: { strokeDashoffset: "1000", opacity: "0" }, "10%": { opacity: "1" }, to: { strokeDashoffset: "0", opacity: "1" } },
+        "card-appear":  { from: { opacity: "0", transform: "translateY(14px)", filter: "blur(2px)" }, to: { opacity: "1", transform: "translateY(0)", filter: "blur(0)" } },
+        flicker:        { "0%, 100%": { opacity: "1" }, "25%": { opacity: "0.2" }, "75%": { opacity: "0.7" } },
+        waveform:       { "0%, 100%": { transform: "scaleY(0.2)" }, "50%": { transform: "scaleY(1)" } },
+        "ping-slow":    { "0%": { transform: "scale(1)", opacity: "1" }, "75%, 100%": { transform: "scale(2.5)", opacity: "0" } },
+        "orb-drift-1":  {
+          "0%":   { transform: "translate(0px, 0px) scale(1)", opacity: "0.4" },
+          "33%":  { transform: "translate(60px, -40px) scale(1.15)", opacity: "0.6" },
+          "66%":  { transform: "translate(-30px, 60px) scale(0.95)", opacity: "0.35" },
+          "100%": { transform: "translate(0px, 0px) scale(1)", opacity: "0.4" },
+        },
+        "orb-drift-2":  {
+          "0%":   { transform: "translate(0px, 0px) scale(1)", opacity: "0.3" },
+          "40%":  { transform: "translate(-80px, 50px) scale(1.2)", opacity: "0.5" },
+          "70%":  { transform: "translate(40px, -30px) scale(0.9)", opacity: "0.25" },
+          "100%": { transform: "translate(0px, 0px) scale(1)", opacity: "0.3" },
+        },
+      },
+
+      animation: {
+        "fade-in":        "fade-in 0.5s ease-out forwards",
+        "fade-up":        "fade-up 0.65s cubic-bezier(0.22,1,0.36,1) forwards",
+        "fade-up-blur":   "fade-up-blur 0.7s cubic-bezier(0.22,1,0.36,1) forwards",
+        "fade-down":      "fade-down 0.5s cubic-bezier(0.22,1,0.36,1) forwards",
+        "slide-in-right": "slide-in-right 0.55s cubic-bezier(0.22,1,0.36,1) forwards",
+        "slide-in-left":  "slide-in-left 0.55s cubic-bezier(0.22,1,0.36,1) forwards",
+        "scale-in":       "scale-in 0.45s cubic-bezier(0.22,1,0.36,1) forwards",
+        float:            "float 6s ease-in-out infinite",
+        "float-slow":     "float-slow 8s ease-in-out infinite",
+        "float-x":        "float-x 5s ease-in-out infinite",
+        shimmer:          "shimmer 3s ease-in-out infinite",
+        marquee:          "marquee 36s linear infinite",
+        "marquee-slow":   "marquee 60s linear infinite",
+        "marquee-reverse":"marquee-reverse 44s linear infinite",
+        "spin-slow":      "spin-slow 22s linear infinite",
+        "border-glow":    "border-glow 3s ease-in-out infinite",
+        "gradient-shift": "gradient-shift 8s ease infinite",
+        breathe:          "breathe 4s ease-in-out infinite",
+        "glow-pulse":     "glow-pulse 3s ease-in-out infinite",
+        "line-draw":      "line-draw 1.8s cubic-bezier(0.22,1,0.36,1) forwards",
+        flicker:          "flicker 1.2s ease-in-out infinite",
+        waveform:         "waveform 0.8s ease-in-out infinite alternate",
+        "ping-slow":      "ping-slow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite",
+        "orb-drift-1":    "orb-drift-1 18s ease-in-out infinite",
+        "orb-drift-2":    "orb-drift-2 24s ease-in-out infinite",
+      },
+
+      transitionTimingFunction: {
+        spring:  "cubic-bezier(0.22,1,0.36,1)",
+        premium: "cubic-bezier(0.22,1,0.36,1)",
+        bounce:  "cubic-bezier(0.34,1.56,0.64,1)",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
