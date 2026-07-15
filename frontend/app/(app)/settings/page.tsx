@@ -51,7 +51,7 @@ export default function SettingsPage() {
                 <div className="flex gap-2">
                   <div className="flex-1">
                     <Input
-                      value={showKey ? "AQ.Ab8RN6Kj5IQJkJCSz3rSVvHbaFdn6wK6bTn1Wu-rrgc547N0-Q" : apiKey}
+                      value={showKey ? process.env.NEXT_PUBLIC_GEMINI_API_KEY || "" : apiKey}
                       readOnly
                       type={showKey ? "text" : "password"}
                     />
