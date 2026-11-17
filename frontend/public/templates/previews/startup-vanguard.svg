@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <rect width="800" height="8" fill="#10B981" />
+    <g transform="translate(50, 45)" class="font-sans">
+      <text x="0" y="28" class="extrabold font-display" font-size="26" fill="#0F172A">Alex Morgan</text>
+      <text x="0" y="48" class="semibold" font-size="12" fill="#059669">Founding Engineer &amp; Full-Stack Builder (0 to 1)</text>
+      <text x="0" y="66" class="regular" font-size="10" fill="#64748B">alex@hirevix.demo • +91 98765 43210 • Bengaluru • YC W22 Alum</text>
+      <line x1="0" y1="78" x2="700" y2="78" stroke="#10B981" stroke-width="2" />
+
+      <!-- Startup Impact Box -->
+      <g transform="translate(0, 95)">
+        <rect width="700" height="44" rx="6" fill="#ECFDF5" stroke="#A7F3D0" />
+        <text x="20" y="27" class="bold font-mono" font-size="10" fill="#047857">FOUNDER / EARLY-STAGE HIGHLIGHTS:</text>
+        <text x="230" y="27" class="medium font-mono" font-size="10" fill="#064E3B">Scaled from 0 to 140k MAU • $1.8M Seed Raised • Shipped MVP in 6 Weeks</text>
+      </g>
+
+      <!-- Startup Experience -->
+      <g transform="translate(0, 160)">
+        <text x="0" y="16" class="bold font-display" font-size="11.5" fill="#0F172A" letter-spacing="1">FOUNDING &amp; STARTUP EXPERIENCE</text>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="#E2E8F0" stroke-width="1" />
+
+        <text x="0" y="46" class="bold font-display" font-size="11.5" fill="#0F172A">Founding Engineer (Employee #2) — VelocityFlow AI (YC W22)</text>
+        <text x="700" y="46" class="medium font-mono" font-size="10" fill="#64748B" text-anchor="end">2022 – Present</text>
+        <text x="12" y="66" class="regular" font-size="9.8" fill="#334155">• Built full-stack product architecture from scratch using Next.js, Python FastAPI, PostgreSQL, and AWS.</text>
+        <text x="12" y="82" class="regular" font-size="9.8" fill="#334155">• Scaled platform to 140,000 monthly active users and $70k monthly recurring revenue within 14 months.</text>
+        <text x="12" y="98" class="regular" font-size="9.8" fill="#334155">• Managed all DevOps, Stripe billing integrations, customer onboarding telemetry, and security.</text>
+
+        <text x="0" y="132" class="bold font-display" font-size="11.5" fill="#0F172A">Senior Full-Stack Engineer — HyperScale Logistics (Series A)</text>
+        <text x="700" y="132" class="medium font-mono" font-size="10" fill="#64748B" text-anchor="end">2020 – 2022</text>
+        <text x="12" y="152" class="regular" font-size="9.8" fill="#334155">• Replaced brittle manual dispatch spreadsheets with real-time automated routing algorithms.</text>
+        <text x="12" y="168" class="regular" font-size="9.8" fill="#334155">• Decreased fleet driver transit idle time by 28% across 4 metropolitan operating hubs.</text>
+      </g>
+
+      <g transform="translate(0, 365)">
+        <text x="0" y="16" class="bold font-display" font-size="11.5" fill="#0F172A" letter-spacing="1">FULL-STACK VELOCITY STACK</text>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="#E2E8F0" stroke-width="1" />
+        <g transform="translate(0, 36)">
+          <rect x="0" y="0" width="225" height="22" rx="4" fill="#F0FDF4" stroke="#BBF7D0" />
+                    <text x="10" y="15" class="semibold" font-size="9" fill="#15803D">🚀 Next.js &amp; React</text><rect x="235" y="0" width="225" height="22" rx="4" fill="#F0FDF4" stroke="#BBF7D0" />
+                    <text x="245" y="15" class="semibold" font-size="9" fill="#15803D">🚀 FastAPI &amp; Python</text><rect x="470" y="0" width="225" height="22" rx="4" fill="#F0FDF4" stroke="#BBF7D0" />
+                    <text x="480" y="15" class="semibold" font-size="9" fill="#15803D">🚀 PostgreSQL &amp; Prisma</text><rect x="0" y="28" width="225" height="22" rx="4" fill="#F0FDF4" stroke="#BBF7D0" />
+                    <text x="10" y="43" class="semibold" font-size="9" fill="#15803D">🚀 Stripe Billing &amp; Webhooks</text><rect x="235" y="28" width="225" height="22" rx="4" fill="#F0FDF4" stroke="#BBF7D0" />
+                    <text x="245" y="43" class="semibold" font-size="9" fill="#15803D">🚀 AWS &amp; Vercel</text><rect x="470" y="28" width="225" height="22" rx="4" fill="#F0FDF4" stroke="#BBF7D0" />
+                    <text x="480" y="43" class="semibold" font-size="9" fill="#15803D">🚀 Tailwind &amp; shadcn</text>
+        </g>
+      </g>
+
+      <g transform="translate(0, 465)">
+        <text x="0" y="16" class="bold font-display" font-size="11.5" fill="#0F172A" letter-spacing="1">EDUCATION</text>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="#E2E8F0" stroke-width="1" />
+        <text x="0" y="46" class="bold" font-size="10.5" fill="#0F172A">B.Tech Computer Science — National Institute of Technology</text>
+        <text x="700" y="46" class="medium font-mono" font-size="9.5" fill="#64748B" text-anchor="end">2016 – 2020</text>
+      </g>
+    </g>
+  
+</svg>

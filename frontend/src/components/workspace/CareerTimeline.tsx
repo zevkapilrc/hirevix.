@@ -57,36 +57,45 @@ const TIMELINE_STEPS = [
 ];
 
 export function CareerTimeline() {
-  const { resumeData } = useResume();
+  const { resumeData, resumeAnalysis } = useResume();
+  const [activeTab, setActiveTab] = useState<"projection" | "mapping" | "forecasts">("projection");
   const [activeStep, setActiveStep] = useState<number>(0);
   const [showAlternative, setShowAlternative] = useState(false);
 
-  // Merge context data if available
-  const timelineData = resumeData?.careerTimeline || TIMELINE_STEPS;
+  const timelineData = ((resumeData as any)?.careerTimeline || TIMELINE_STEPS) as any[];
+  const suggestions = resumeAnalysis?.careerPathSuggestions || (resumeData as any)?.careerPathSuggestions || [];
   const currentStep = timelineData[activeStep] || timelineData[0];
 
   return (
-    <div className="p-8 max-w-7xl mx-auto flex flex-col gap-8">
+    <div className="p-8 max-w-[1720px] mx-auto flex flex-col gap-8">
       {/* Overview Ribbon */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/[0.04]">
         <div>
           <span className="tag-burgundy text-[9px] font-black uppercase tracking-widest mb-1.5 inline-block">Trajectory Forecast</span>
-          <h1 className="font-display font-black text-3xl text-white mb-2 leading-none">Career Roadmap Timeline</h1>
+          <h1 className="font-display font-black text-3xl text-white mb-2 leading-none">Career Radar</h1>
           <p className="text-xs text-text-muted">Projections, milestone actions, alternative paths, and technical demand indices.</p>
         </div>
 
-        {/* Toggle Path branching */}
-        <button
-          onClick={() => setShowAlternative(!showAlternative)}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-transparent ${
-            showAlternative
-              ? "border-burgundy-light/45 bg-burgundy/15 text-white"
-              : "border-white/[0.05] text-text-muted hover:text-white hover:bg-white/[0.03]"
-          }`}
-        >
-          <Sparkles size={13} />
-          {showAlternative ? "Viewing Alternative Path" : "Explore Alternative Path"}
-        </button>
+        {/* Functional Tabs: 5-Year Projection | Role Mapping | AI Forecasts */}
+        <div className="flex items-center gap-1 p-1 bg-white/[0.03] border border-white/[0.06] rounded-2xl">
+          {[
+            { id: "projection", label: "5-Year Projection" },
+            { id: "mapping", label: "Role Mapping" },
+            { id: "forecasts", label: "AI Forecasts" },
+          ].map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setActiveTab(t.id as any)}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border-none ${
+                activeTab === t.id
+                  ? "bg-burgundy text-white shadow-glow"
+                  : "bg-transparent text-text-muted hover:text-white"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Main Roadmap Split */}
@@ -110,7 +119,7 @@ export function CareerTimeline() {
                   <div
                     className={`absolute -left-[23px] top-1.5 w-4 h-4 rounded-full border transition-all flex items-center justify-center text-[8px] font-bold ${
                       isActive
-                        ? "bg-burgundy border-burgundy-light/60 text-white shadow-[0_0_12px_rgba(122,27,62,0.4)]"
+                        ? "bg-burgundy border-burgundy-light/60 text-white shadow-[0_0_12px_rgba(16, 40, 68,0.4)]"
                         : "bg-[#09090D] border-white/[0.06] text-text-muted group-hover:border-white/20"
                     }`}
                   >

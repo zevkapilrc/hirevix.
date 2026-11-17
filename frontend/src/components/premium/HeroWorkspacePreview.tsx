@@ -77,7 +77,7 @@ function SkillRadar() {
         {/* Data polygon */}
         <path
           d={dataPath}
-          fill="rgba(122,27,62,0.22)"
+          fill="rgba(16, 40, 68,0.22)"
           stroke="rgba(196,72,110,0.7)"
           strokeWidth="1.5"
           style={{ transition: "d 1.2s cubic-bezier(0.22,1,0.36,1)" }}
@@ -89,7 +89,7 @@ function SkillRadar() {
             cx={p.x}
             cy={p.y}
             r={2.5}
-            fill="#C4486E"
+            fill="#3D66A8"
             stroke="rgba(196,72,110,0.4)"
             strokeWidth="3"
           />
@@ -142,8 +142,8 @@ function CareerScoreRing({ score = 87 }: { score?: number }) {
           />
           <defs>
             <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7A1B3E" />
-              <stop offset="100%" stopColor="#C4486E" />
+              <stop offset="0%" stopColor="#102844" />
+              <stop offset="100%" stopColor="#3D66A8" />
             </linearGradient>
           </defs>
         </svg>
@@ -162,7 +162,7 @@ function AIThinking() {
   return (
     <motion.div
       className="flex items-center gap-2 px-3 py-2 rounded-xl"
-      style={{ background: "rgba(122,27,62,0.10)", border: "1px solid rgba(122,27,62,0.20)" }}
+      style={{ background: "rgba(16, 40, 68,0.10)", border: "1px solid rgba(16, 40, 68,0.20)" }}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 2, duration: 0.6 }}
@@ -288,20 +288,20 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="card-glass rounded-3xl p-5 mx-auto"
-          style={{ maxWidth: 380, boxShadow: "0 8px 40px rgba(0,0,0,0.5), 0 0 80px rgba(122,27,62,0.08)" }}
+          style={{ maxWidth: 380, boxShadow: "0 8px 40px rgba(0,0,0,0.5), 0 0 80px rgba(16, 40, 68,0.08)" }}
         >
           {/* Card header */}
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2.5">
               <div
                 className="w-9 h-9 rounded-xl flex items-center justify-center"
-                style={{ background: "rgba(122,27,62,0.20)", border: "1px solid rgba(122,27,62,0.30)" }}
+                style={{ background: "rgba(16, 40, 68,0.20)", border: "1px solid rgba(16, 40, 68,0.30)" }}
               >
                 <FileText size={16} className="text-burgundy-light" />
               </div>
               <div>
                 <div className="text-[11px] font-bold text-text-primary">Resume Analysis</div>
-                <div className="text-[9px] text-text-muted">Powered by Gemini AI</div>
+                <div className="text-[9px] text-text-muted">Powered by Hirevix AI</div>
               </div>
             </div>
             <div
@@ -404,7 +404,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
               </div>
               <div
                 className="px-1.5 py-0.5 rounded-full text-[8px] font-bold"
-                style={{ background: "rgba(122,27,62,0.15)", color: "#C4486E" }}
+                style={{ background: "rgba(16, 40, 68,0.15)", color: "#3D66A8" }}
               >
                 {job.match}%
               </div>
@@ -463,11 +463,11 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
           style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.4)" }}
         >
           <div className="flex items-center gap-1.5 mb-1.5">
-            <Mic size={9} className="text-blue-400" />
+            <Mic size={9} className="text-burgundy-400" />
             <span className="text-[8px] font-bold uppercase tracking-wider text-text-muted">Interview</span>
           </div>
           <div className="text-[22px] font-black font-numbers text-white leading-none">8.4<span className="text-[11px] font-bold text-text-muted">/10</span></div>
-          <div className="text-[8px] text-blue-400 font-semibold mt-0.5">Strong performance</div>
+          <div className="text-[8px] text-burgundy-400 font-semibold mt-0.5">Strong performance</div>
           <div className="flex items-end gap-[2px] mt-2 h-5">
             {[4, 7, 5, 9, 6, 8, 7, 10, 8].map((h, i) => (
               <div
@@ -475,7 +475,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
                 className="w-full rounded-sm"
                 style={{
                   height: `${h * 2}px`,
-                  background: i === 7 ? "#3B82F6" : "rgba(59,130,246,0.25)",
+                  background: i === 7 ? "#1B1535" : "rgba(150,52,82,0.25)",
                   maxWidth: 6,
                 }}
               />
@@ -497,7 +497,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
           style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.4)" }}
         >
           {[
-            { icon: Sparkles, label: "AI Modules",  value: "9",    color: "#C4486E" },
+            { icon: Sparkles, label: "AI Modules",  value: "9",    color: "#3D66A8" },
             { icon: BarChart3, label: "Analytics",   value: "Live", color: "#10B981" },
             { icon: Zap,      label: "Processing",  value: "0.8s", color: "#F59E0B" },
           ].map((stat, i) => {
@@ -519,7 +519,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
       <div
         className="absolute inset-0 rounded-3xl pointer-events-none -z-10"
         style={{
-          background: "radial-gradient(ellipse at 50% 50%, rgba(122,27,62,0.14), transparent 70%)",
+          background: "radial-gradient(ellipse at 50% 50%, rgba(16, 40, 68,0.14), transparent 70%)",
           filter: "blur(40px)",
           transform: "scale(1.2)",
         }}

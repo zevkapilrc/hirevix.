@@ -1,0 +1,116 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Compass,
+  BookOpen,
+  CalendarCheck,
+  Video,
+  Target,
+  ArrowRight,
+  ChevronRight,
+  ShieldCheck,
+  CheckCircle2,
+} from "lucide-react";
+import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
+
+export type InterviewNavTabId = "overview" | "questions" | "prep" | "mock";
+
+interface Props {
+  activeTab: InterviewNavTabId;
+  targetRole?: string;
+  readinessScore?: number;
+}
+
+export function InterviewHubNav({
+  activeTab,
+  targetRole,
+  readinessScore,
+}: Props) {
+  const pathname = usePathname();
+  const profile = useCareerProfileStore((s) => s.profile);
+
+  const displayRole =
+    targetRole ||
+    profile.targetRoles?.[0] ||
+    profile.currentRole ||
+    "Software Systems Engineer";
+
+  const displayScore =
+    readinessScore ?? profile.interviewPrep?.readinessScore ?? 78;
+
+  const TABS = [
+    {
+      id: "overview" as const,
+      label: "Interview Overview",
+      href: "/interview",
+      icon: Compass,
+      description: "Preparation hub & readiness",
+    },
+    {
+      id: "questions" as const,
+      label: "Question Bank",
+      href: "/interview/questions",
+      icon: BookOpen,
+      description: "Curated questions & guides",
+    },
+    {
+      id: "prep" as const,
+      label: "Preparation Plan",
+      href: "/interview/prep",
+      icon: CalendarCheck,
+      description: "21-day structured practice",
+    },
+    {
+      id: "mock" as const,
+      label: "Mock Interview",
+      href: "/interview/mock",
+      icon: Video,
+      description: "Realistic 5-round simulation",
+    },
+  ];
+
+  return (
+    <div className="w-full space-y-4 mb-6">
+      {/* ── Sub-Navigation Tabs ── */}
+      <div className="flex items-center gap-2 border-b border-[#E9E2FF] pb-2 overflow-x-auto scrollbar-none">
+        {TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          const Icon = tab.icon;
+
+          return (
+            <Link
+              key={tab.id}
+              href={tab.href}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all no-underline shrink-0 border ${
+                isActive
+                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
+                  : "bg-white text-[#51607A] border-[#E9E2FF] hover:text-[#17143F] hover:bg-[#FAF8FF]"
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{tab.label}</span>
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold ${
+                  isActive
+                    ? "bg-white/20 text-white"
+                    : "bg-[#FAF8FF] text-[#51607A]"
+                }`}
+              >
+                {tab.id === "overview"
+                  ? `${displayScore}% Ready`
+                  : tab.id === "questions"
+                  ? "Library"
+                  : tab.id === "prep"
+                  ? "21 Days"
+                  : "5 Rounds"}
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

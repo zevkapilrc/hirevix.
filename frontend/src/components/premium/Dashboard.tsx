@@ -6,13 +6,14 @@ import {
   LayoutDashboard, FileText, TrendingUp, Briefcase, 
   MessageSquare, BookOpen, Brain, BarChart3,
   Bell, Search, Settings, User, ChevronRight,
-  Activity, Calendar, Target, Award, Zap
+  Activity, Calendar, Target, Award, Zap, MapPin
 } from "lucide-react";
 import { PremiumCard } from "./Card";
 import { PremiumBadge } from "./Badge";
 import { PremiumProgress } from "./Progress";
 import { ScrollReveal } from "./ScrollReveal";
 import { fadeInUp, staggerContainer, staggerItem } from "@/src/lib/animations/framer-variants";
+import { HirevixLogo } from "@/src/components/shared/HirevixLogo";
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: "Overview", active: true },
@@ -27,7 +28,7 @@ const sidebarItems = [
 ];
 
 const quickActions = [
-  { icon: FileText, label: "Upload Resume", color: "from-blue-500 to-cyan-500" },
+  { icon: FileText, label: "Upload Resume", color: "from-burgundy-500 to-cyan-500" },
   { icon: MessageSquare, label: "Practice Interview", color: "from-orange-500 to-red-500" },
   { icon: Briefcase, label: "Browse Jobs", color: "from-purple-500 to-pink-500" },
   { icon: BookOpen, label: "Start Learning", color: "from-green-500 to-emerald-500" },
@@ -42,7 +43,7 @@ const recentActivity = [
 
 const stats = [
   { icon: Target, label: "Career Score", value: 85, change: "+5%", color: "text-emerald-400" },
-  { icon: Award, label: "Skills Mastered", value: 12, change: "+2", color: "text-blue-400" },
+  { icon: Award, label: "Skills Mastered", value: 12, change: "+2", color: "text-burgundy-400" },
   { icon: Activity, label: "Interview Ready", value: 78, change: "+8%", color: "text-purple-400" },
   { icon: Zap, label: "Learning Streak", value: 15, change: "days", color: "text-orange-400" },
 ];
@@ -61,20 +62,7 @@ export function PremiumDashboard() {
         >
           {/* Logo */}
           <div className="p-6 border-b border-[var(--glass-border)]">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--color-burgundy)] to-[var(--color-burgundy-dark)] flex items-center justify-center flex-shrink-0">
-                <Zap className="w-5 h-5 text-white" />
-              </div>
-              {!sidebarCollapsed && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                >
-                  <h1 className="text-lg font-bold text-[var(--color-white)] font-display">HIREVIX</h1>
-                </motion.div>
-              )}
-            </div>
+            <HirevixLogo size="md" showText={!sidebarCollapsed} />
           </div>
 
           {/* Navigation */}

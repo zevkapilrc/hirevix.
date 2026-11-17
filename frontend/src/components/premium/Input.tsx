@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, HTMLMotionProps } from "framer-motion";
 
-interface PremiumInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface PremiumInputProps extends Omit<HTMLMotionProps<"input">, "ref"> {
   label?: string;
   error?: string;
   icon?: React.ReactNode;

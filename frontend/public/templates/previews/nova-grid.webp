@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <!-- Left Asymmetric Column -->
+    <rect width="250" height="1130" fill="#F1F5F9" />
+    <line x1="250" y1="0" x2="250" y2="1130" stroke="#E2E8F0" stroke-width="1.5" />
+
+    <!-- Left Sidebar Content -->
+    <g transform="translate(30, 45)" class="font-sans">
+      <!-- Profile Initials Circle -->
+      <circle cx="40" cy="40" r="32" fill="#0284C7" />
+      <text x="40" y="48" class="bold font-display" font-size="20" fill="#FFFFFF" text-anchor="middle">AM</text>
+
+      <text x="0" y="105" class="bold font-display" font-size="20" fill="#0F172A">Alex Morgan</text>
+      <text x="0" y="123" class="medium" font-size="11" fill="#0284C7">Staff AI Systems Architect</text>
+      
+      <line x1="0" y1="140" x2="190" y2="140" stroke="#CBD5E1" stroke-width="1" />
+      <text x="0" y="160" class="bold" font-size="10" fill="#64748B" letter-spacing="1">CONTACT</text>
+      <text x="0" y="178" class="regular font-mono" font-size="9" fill="#1E293B">alex.m@hirevix.demo</text>
+      <text x="0" y="194" class="regular font-mono" font-size="9" fill="#1E293B">+91 98765 43210</text>
+      <text x="0" y="210" class="regular font-mono" font-size="9" fill="#1E293B">Bengaluru, India</text>
+      <text x="0" y="226" class="regular font-mono" font-size="9" fill="#1E293B">github.com/alexmorgan</text>
+
+      <line x1="0" y1="248" x2="190" y2="248" stroke="#CBD5E1" stroke-width="1" />
+      <text x="0" y="268" class="bold" font-size="10" fill="#64748B" letter-spacing="1">TECHNICAL EXPERTISE</text>
+      
+        <rect x="0" y="284" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="299" class="medium" font-size="9" fill="#1E293B">✓ Python &amp; PyTorch</text>
+      
+        <rect x="0" y="310" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="325" class="medium" font-size="9" fill="#1E293B">✓ FastAPI &amp; Microservices</text>
+      
+        <rect x="0" y="336" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="351" class="medium" font-size="9" fill="#1E293B">✓ VectorDB &amp; RAG Systems</text>
+      
+        <rect x="0" y="362" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="377" class="medium" font-size="9" fill="#1E293B">✓ AWS &amp; Cloud Architecture</text>
+      
+        <rect x="0" y="388" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="403" class="medium" font-size="9" fill="#1E293B">✓ PostgreSQL &amp; Redis</text>
+      
+        <rect x="0" y="414" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="429" class="medium" font-size="9" fill="#1E293B">✓ Docker &amp; Kubernetes</text>
+      
+        <rect x="0" y="440" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="455" class="medium" font-size="9" fill="#1E293B">✓ Apache Kafka Streaming</text>
+      
+        <rect x="0" y="466" width="190" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
+        <text x="10" y="481" class="medium" font-size="9" fill="#1E293B">✓ CUDA &amp; Model Quantization</text>
+      
+
+      <line x1="0" y1="512" x2="190" y2="512" stroke="#CBD5E1" stroke-width="1" />
+      <text x="0" y="532" class="bold" font-size="10" fill="#64748B" letter-spacing="1">EDUCATION</text>
+      <text x="0" y="552" class="bold" font-size="10" fill="#0F172A">B.Tech Computer Science</text>
+      <text x="0" y="568" class="regular" font-size="9" fill="#475569">NIT • 2014 – 2018</text>
+
+      <line x1="0" y1="595" x2="190" y2="595" stroke="#CBD5E1" stroke-width="1" />
+      <text x="0" y="615" class="bold" font-size="10" fill="#64748B" letter-spacing="1">CERTIFICATIONS</text>
+      <text x="0" y="635" class="medium" font-size="9" fill="#0F172A">AWS Solutions Architect Pro</text>
+      <text x="0" y="653" class="medium" font-size="9" fill="#0F172A">CKA Kubernetes Administrator</text>
+    </g>
+
+    <!-- Right Main Content -->
+    <g transform="translate(285, 45)" class="font-sans">
+      <text x="0" y="20" class="bold font-display" font-size="12" fill="#0F172A" letter-spacing="1">EXECUTIVE SUMMARY</text>
+      <line x1="0" y1="28" x2="470" y2="28" stroke="#E2E8F0" stroke-width="1.5" />
+      <text x="0" y="48" class="regular" font-size="10" fill="#334155">AI Systems Architect with 5+ years of experience leading distributed systems, scaling machine learning pipelines, and delivering</text>
+      <text x="0" y="64" class="regular" font-size="10" fill="#334155">deterministic telemetry engines. Reduced enterprise p99 inference latency by 44% while cutting cloud infrastructure costs.</text>
+
+      <text x="0" y="102" class="bold font-display" font-size="12" fill="#0F172A" letter-spacing="1">CAREER TIMELINE</text>
+      <line x1="0" y1="110" x2="470" y2="110" stroke="#E2E8F0" stroke-width="1.5" />
+
+      <text x="0" y="132" class="bold" font-size="11.5" fill="#0F172A">Staff AI Engineer — NeuralScale Technologies</text>
+      <text x="470" y="132" class="medium" font-size="9.5" fill="#64748B" text-anchor="end">2022 – Present</text>
+      <text x="0" y="150" class="regular" font-size="9.8" fill="#334155">• Architected low-latency inference cluster processing 14M daily requests with sub-80ms p95 response time.</text>
+      <text x="0" y="166" class="regular" font-size="9.8" fill="#334155">• Spearheaded multi-agent workflow systems reducing manual verification overhead by 60%.</text>
+      <text x="0" y="182" class="regular" font-size="9.8" fill="#334155">• Optimized tensor quantization kernels on NVIDIA A100 GPUs, saving $140,000 annually in compute.</text>
+
+      <text x="0" y="218" class="bold" font-size="11.5" fill="#0F172A">Senior ML Engineer — CloudVector Analytics</text>
+      <text x="470" y="218" class="medium" font-size="9.5" fill="#64748B" text-anchor="end">2020 – 2022</text>
+      <text x="0" y="236" class="regular" font-size="9.8" fill="#334155">• Built distributed Kafka telemetry pipeline handling 3TB daily volume with zero data degradation.</text>
+      <text x="0" y="252" class="regular" font-size="9.8" fill="#334155">• Engineered semantic cache proxy tier cutting third-party model inference costs by 36%.</text>
+      <text x="0" y="268" class="regular" font-size="9.8" fill="#334155">• Standardized CI/CD test evaluation framework across 4 cross-functional development squads.</text>
+
+      <text x="0" y="304" class="bold" font-size="11.5" fill="#0F172A">Software Engineer — Apex Infotech Systems</text>
+      <text x="470" y="304" class="medium" font-size="9.5" fill="#64748B" text-anchor="end">2018 – 2020</text>
+      <text x="0" y="322" class="regular" font-size="9.8" fill="#334155">• Developed robust Python microservices serving 40,000 active concurrent users.</text>
+      <text x="0" y="338" class="regular" font-size="9.8" fill="#334155">• Led transition to containerized Kubernetes deployment environments on AWS.</text>
+
+      <text x="0" y="375" class="bold font-display" font-size="12" fill="#0F172A" letter-spacing="1">SELECT PROJECTS</text>
+      <line x1="0" y1="383" x2="470" y2="383" stroke="#E2E8F0" stroke-width="1.5" />
+      <text x="0" y="405" class="bold" font-size="10.5" fill="#0F172A">Hirevix Career Intelligence Engine (Lead Creator)</text>
+      <text x="0" y="421" class="regular" font-size="9.5" fill="#334155">• Open-source document telemetry parser with 1,800+ GitHub stars, processing 500k+ pages monthly.</text>
+      
+      <text x="0" y="445" class="bold" font-size="10.5" fill="#0F172A">Sub-Millisecond Vector Cache Proxy</text>
+      <text x="0" y="461" class="regular" font-size="9.5" fill="#334155">• High-throughput Go reverse proxy indexing embeddings with 99.4% similarity match accuracy.</text>
+    </g>
+  
+</svg>

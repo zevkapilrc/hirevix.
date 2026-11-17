@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// Hirevix Gemini Service — Core Functions
+// Hirevix Gemini Service - Core Functions
 // All AI-related operations live here ONLY.
 // ═══════════════════════════════════════════════════════════════
 

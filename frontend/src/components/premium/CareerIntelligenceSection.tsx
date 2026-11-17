@@ -15,7 +15,7 @@ const POINTS = [
   {
     icon: Zap,
     title: "Connected modules, no isolated features",
-    desc: "Recommendations update as Intelligence changes—ATS, learning, jobs, interview, analytics.",
+    desc: "Recommendations update as Intelligence changes-ATS, learning, jobs, interview, analytics.",
   },
   {
     icon: Radar,
@@ -25,12 +25,12 @@ const POINTS = [
   {
     icon: Shield,
     title: "Trust by design",
-    desc: "Your intelligence remains your intelligence—built for privacy, integrity, and consistency.",
+    desc: "Your intelligence remains your intelligence-built for privacy, integrity, and consistency.",
   },
   {
     icon: Zap,
     title: "Speed without shortcuts",
-    desc: "Fast interactions feel premium because the system stays truthful—no fake metrics.",
+    desc: "Fast interactions feel premium because the system stays truthful-no fake metrics.",
   },
   {
     icon: Sparkles,
@@ -49,7 +49,7 @@ export function CareerIntelligenceSection() {
             className="mt-4 font-heading font-black tracking-tight text-text-primary leading-[1.05]"
             style={{ fontSize: "clamp(2rem,4.3vw,3.3rem)" }}
           >
-            Your career OS learns. <span className="text-gradient">Then it orchestrates.</span>
+            Hirevix AI learns. <span className="text-gradient">Then it orchestrates.</span>
           </h2>
           <p className="mt-4 text-body text-text-secondary leading-relaxed">
             Hirevix isn’t a set of disconnected tools. It’s a connected intelligence layer that powers every screen.

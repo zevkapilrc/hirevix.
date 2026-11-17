@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <rect width="800" height="6" fill="#4F46E5" />
+    <g transform="translate(50, 45)" class="font-sans">
+      <text x="0" y="28" class="extrabold font-display" font-size="26" fill="#111827">Alex Morgan</text>
+      <text x="0" y="48" class="semibold" font-size="12" fill="#4F46E5">Principal Product Designer &amp; UI Engineer</text>
+      <text x="0" y="66" class="regular" font-size="10" fill="#6B7280">alex@hirevix.demo • portfolio.alexmorgan.dev • Figma Community Creator • Bengaluru</text>
+      <line x1="0" y1="78" x2="700" y2="78" stroke="#E0E7FF" stroke-width="1.5" />
+
+      <!-- Design System Highlights Box -->
+      <g transform="translate(0, 95)">
+        <text x="0" y="16" class="bold font-display" font-size="11.5" fill="#111827" letter-spacing="1">FEATURED CASE STUDIES &amp; DESIGN SYSTEMS</text>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="#E5E7EB" stroke-width="1" />
+        <g transform="translate(0, 36)">
+          <rect x="0" y="0" width="340" height="90" rx="6" fill="#EEF2FF" stroke="#C7D2FE" />
+          <text x="16" y="24" class="bold" font-size="11" fill="#3730A3">Hirevix Career Operating System</text>
+          <text x="16" y="42" class="regular" font-size="9.5" fill="#312E81">Architected 40+ accessible UI components in Tailwind and React.</text>
+          <text x="16" y="58" class="regular" font-size="9.5" fill="#312E81">Reduced task completion time by 48% across 120,000 active users.</text>
+          <text x="16" y="76" class="semibold font-mono" font-size="9" fill="#4338CA">FIGMA + REACT + NEXT.JS</text>
+
+          <rect x="360" y="0" width="340" height="90" rx="6" fill="#FDF2F8" stroke="#FBCFE8" />
+          <text x="376" y="24" class="bold" font-size="11" fill="#831843">FinFlow Enterprise Dashboard</text>
+          <text x="376" y="42" class="regular" font-size="9.5" fill="#701A75">Real-time data visualization system handling $40M daily volume.</text>
+          <text x="376" y="58" class="regular" font-size="9.5" fill="#701A75">Standardized design tokens, WCAG 2.1 AA accessibility compliance.</text>
+          <text x="376" y="76" class="semibold font-mono" font-size="9" fill="#9D174D">TOKENS + D3.JS + TAILWIND</text>
+        </g>
+      </g>
+
+      <!-- Experience -->
+      <g transform="translate(0, 245)">
+        <text x="0" y="16" class="bold font-display" font-size="11.5" fill="#111827" letter-spacing="1">EXPERIENCE IN DESIGN &amp; CODE</text>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="#E5E7EB" stroke-width="1" />
+
+        <text x="0" y="46" class="bold font-display" font-size="11.5" fill="#111827">Staff Product Designer &amp; Design Technologist — NeuralScale</text>
+        <text x="700" y="46" class="medium" font-size="10" fill="#6B7280" text-anchor="end">2021 – Present</text>
+        <text x="12" y="66" class="regular" font-size="9.8" fill="#374151">• Built company design system from zero to 1,200 tokens across web, iOS, and Android applications.</text>
+        <text x="12" y="82" class="regular" font-size="9.8" fill="#374151">• Partnered with engineering leads to implement micro-animations and zero-layout-shift UI transitions.</text>
+
+        <text x="0" y="116" class="bold font-display" font-size="11.5" fill="#111827">Senior UX Engineer — CloudVector Analytics</text>
+        <text x="700" y="116" class="medium" font-size="10" fill="#6B7280" text-anchor="end">2018 – 2021</text>
+        <text x="12" y="136" class="regular" font-size="9.8" fill="#374151">• Designed complex tabular filtering interfaces adopted by 14,000 analytics operators daily.</text>
+      </g>
+
+      <!-- Toolkit -->
+      <g transform="translate(0, 420)">
+        <text x="0" y="16" class="bold font-display" font-size="11.5" fill="#111827" letter-spacing="1">DESIGN &amp; DEVELOPMENT TOOLKIT</text>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="#E5E7EB" stroke-width="1" />
+        <g transform="translate(0, 36)">
+          <rect x="0" y="0" width="225" height="22" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
+                    <text x="10" y="15" class="medium" font-size="9" fill="#1E293B">✦ Figma &amp; Variables</text><rect x="235" y="0" width="225" height="22" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
+                    <text x="245" y="15" class="medium" font-size="9" fill="#1E293B">✦ React &amp; Next.js</text><rect x="470" y="0" width="225" height="22" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
+                    <text x="480" y="15" class="medium" font-size="9" fill="#1E293B">✦ Tailwind &amp; CSS Tokens</text><rect x="0" y="28" width="225" height="22" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
+                    <text x="10" y="43" class="medium" font-size="9" fill="#1E293B">✦ Framer Motion</text><rect x="235" y="28" width="225" height="22" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
+                    <text x="245" y="43" class="medium" font-size="9" fill="#1E293B">✦ TypeScript</text><rect x="470" y="28" width="225" height="22" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
+                    <text x="480" y="43" class="medium" font-size="9" fill="#1E293B">✦ WCAG Accessibility</text>
+        </g>
+      </g>
+
+      <!-- Education -->
+      <g transform="translate(0, 515)">
+        <text x="0" y="16" class="bold font-display" font-size="11.5" fill="#111827" letter-spacing="1">EDUCATION &amp; AWARDS</text>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="#E5E7EB" stroke-width="1" />
+        <text x="0" y="46" class="bold" font-size="10.5" fill="#111827">Bachelor of Design &amp; Technology — National Institute of Design (NID)</text>
+        <text x="700" y="46" class="medium" font-size="9.5" fill="#6B7280" text-anchor="end">2014 – 2018</text>
+        <text x="0" y="66" class="regular" font-size="9.5" fill="#374151">• Best Product Design Award (TechDesign Expo 2022) • 2x Awwwards Honorable Mention</text>
+      </g>
+    </g>
+  
+</svg>

@@ -1,40 +1,51 @@
 "use client";
 import React, { useState } from "react";
 import { useResume } from "@/src/context/ResumeContext";
-import { Briefcase, DollarSign, Target, Star, Bookmark, ExternalLink, ShieldAlert, CheckCircle2, Zap } from "lucide-react";
+import { Briefcase, DollarSign, Target, Star, Bookmark, ExternalLink, ShieldAlert, CheckCircle2, Zap, ScanLine } from "lucide-react";
 import Link from "next/link";
 import JobMatchVisual from "@/src/components/visuals/JobMatchVisual";
 
 const mockJobs = [
-  { id: 1, role: "Senior AI Product Architect", company: "Stripe", location: "San Francisco, CA (Hybrid)", salary: "$180K – $220K", match: 94, missing: ["RLHF Models", "NextJS AppRouter"], type: "Full-Time", remote: false },
-  { id: 2, role: "Principal Machine Learning Engineer", company: "Vercel", location: "Remote (Global)", salary: "$190K – $240K", match: 89, missing: ["Rust Core Engine", "WASM Core Bindings"], type: "Full-Time", remote: true },
-  { id: 3, role: "Staff Frontend Systems Architect", company: "Linear", location: "Remote (US)", salary: "$175K – $210K", match: 91, missing: ["WASM Core Bindings"], type: "Full-Time", remote: true },
+  { id: 1, role: "Senior AI Product Architect", company: "Zeta Suite", location: "Bengaluru, India (Hybrid)", salary: "₹34L - ₹48L", match: 94, missing: ["RLHF Models", "FastAPI Serving"], type: "Full-Time", remote: false },
+  { id: 2, role: "Distributed Systems Engineer", company: "Razorpay", location: "Bengaluru / Remote", salary: "₹28L - ₹42L", match: 89, missing: ["Redis Cluster Ops", "WASM Bindings"], type: "Full-Time", remote: true },
+  { id: 3, role: "Full Stack Design Systems Engineer", company: "Swiggy", location: "Bengaluru, India", salary: "₹26L - ₹38L", match: 91, missing: ["Tailwind V4 Alpha"], type: "Full-Time", remote: false },
 ];
 
 export default function JobCenterPage() {
   const { isAnalyzed, resumeData } = useResume();
   const [savedJobs, setSavedJobs] = useState<number[]>([]);
   const [appliedJobs, setAppliedJobs] = useState<number[]>([]);
-  const [currentSalary, setCurrentSalary] = useState(140000);
-  const [expectedSalary, setExpectedSalary] = useState(185000);
+  const [currentSalary, setCurrentSalary] = useState(1800000);
+  const [expectedSalary, setExpectedSalary] = useState(2800000);
 
   if (!isAnalyzed) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 text-center">
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style={{ background: "rgba(107,18,56,0.1)", border: "1px solid rgba(107,18,56,0.2)" }}>
-          <Briefcase size={28} style={{ color: "var(--burgundy-light)" }} />
+      <div className="flex flex-col items-center justify-center py-20 px-4 text-center max-w-lg mx-auto animate-fade-in">
+        <div className="w-16 h-16 rounded-2xl bg-[#FAF8FF] border border-[#CFD7E2] flex items-center justify-center mb-6 text-[#17143F] shadow-xs">
+          <Briefcase className="w-8 h-8 text-[#17143F]" />
         </div>
-        <h2 className="font-heading text-2xl font-black text-white mb-3">Upload your resume first</h2>
-        <p className="text-sm mb-6" style={{ color: "var(--text-muted)", maxWidth: "400px" }}>Job Center uses your parsed resume data to match opportunities and compute salary projections.</p>
-        <Link href="/features/resume-intelligence" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold animate-pulse" style={{ background: "var(--burgundy)", color: "#fff", textDecoration: "none", boxShadow: "0 0 20px rgba(107,18,56,0.4)" }}>
-          <Zap size={14} /> Go to Resume Intelligence
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F] mb-3">
+          <span>JOB MATCH & REQUISITION RADAR</span>
+        </div>
+        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172B45] tracking-tight m-0 mb-3">
+          Upload your resume first
+        </h2>
+        <p className="font-sans text-sm text-[#536174] leading-relaxed mb-6 m-0">
+          Job Center uses your parsed resume data to match verified opportunities, identify skill gaps, and compute salary prediction models.
+        </p>
+        <Link
+          href="/resume/analyze"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold bg-[#6941F5] hover:bg-[#1B1535] text-white no-underline shadow-xs transition-colors"
+        >
+          <ScanLine className="w-4 h-4" />
+          <span>Start Free Resume Analysis</span>
         </Link>
       </div>
     );
   }
 
   const toggleSave = (id: number) => {
-    setSavedJobs((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+    setSavedJobs((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   const handleApply = (id: number) => {
@@ -42,19 +53,19 @@ export default function JobCenterPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-6xl">
+    <div className="space-y-8 max-w-6xl mx-auto text-left">
       {/* Title */}
-      <div className="grid lg:grid-cols-2 gap-8 items-center mb-8">
+      <div className="grid lg:grid-cols-2 gap-8 items-center pb-6 border-b border-[#E5EAF1]">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-4" style={{ background: "rgba(107,18,56,0.1)", border: "1px solid rgba(107,18,56,0.2)" }}>
-            <Briefcase size={12} style={{ color: "var(--burgundy-light)" }} />
-            <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--burgundy-light)" }}>Job Center Portal</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F] mb-3">
+            <Briefcase className="w-3.5 h-3.5 text-[#17143F]" />
+            <span>JOB CENTER & SALARY INTELLIGENCE</span>
           </div>
-          <h1 className="font-heading font-black text-4xl leading-none mb-3">
-            AI-Driven <span className="text-gradient">Job Matchmaker</span>
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#172B45] tracking-tight leading-tight m-0 mb-2">
+            AI-Driven <span className="text-[#17143F] italic font-serif">Job Matchmaker</span>
           </h1>
-          <p style={{ color: "var(--text-muted)", fontSize: "15px" }}>
-            Targeted matches, salary prediction models, and applications tracking built from your profile context.
+          <p className="font-sans text-sm text-[#536174] leading-relaxed m-0">
+            Targeted matches, salary prediction models, and applications tracking built directly from your verified profile context.
           </p>
         </div>
         <div className="flex justify-center">
@@ -65,51 +76,75 @@ export default function JobCenterPage() {
       {/* Stats Pipeline */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: "Recommended", val: `${mockJobs.length}`, color: "#A22C5A" },
-          { label: "Saved Roles", val: `${savedJobs.length}`, color: "#F59E0B" },
-          { label: "Applied Stage", val: `${appliedJobs.length}`, color: "#22c55e" },
-          { label: "Offers Pending", val: "0", color: "#EC4899" },
+          { label: "Recommended", val: `${mockJobs.length}`, color: "#102844" },
+          { label: "Saved Roles", val: `${savedJobs.length}`, color: "#245FA8" },
+          { label: "Applied Stage", val: `${appliedJobs.length}`, color: "#18794E" },
+          { label: "Offers Pending", val: "0", color: "#758196" },
         ].map((s) => (
-          <div key={s.label} className="p-4 rounded-xl" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
-            <div className="text-2xl font-black font-numbers mb-1" style={{ color: s.color }}>{s.val}</div>
-            <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>{s.label}</div>
+          <div key={s.label} className="p-4 rounded-xl bg-white border border-[#E5EAF1] shadow-2xs">
+            <div className="text-2xl font-black font-numbers mb-1" style={{ color: s.color }}>
+              {s.val}
+            </div>
+            <div className="text-[10px] font-mono uppercase font-bold text-[#758196]">{s.label}</div>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
         {/* Left/Middle: Matches */}
-        <div className="lg:col-span-2 space-y-6">
-          <span className="text-xs font-black uppercase tracking-widest text-text-muted">Top Matches For You</span>
-          
+        <div className="lg:col-span-2 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E5EAF1]">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#172B45]">
+              Top Matches For You
+            </span>
+            <span className="text-xs text-[#758196] font-mono">Sorted by Skill Overlap</span>
+          </div>
+
           <div className="space-y-4">
             {mockJobs.map((job) => (
-              <div key={job.id} className="p-6 rounded-2xl relative overflow-hidden transition-all duration-200" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
+              <div
+                key={job.id}
+                className="p-6 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs hover:shadow-xs transition-all"
+              >
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h3 className="font-heading text-lg font-black text-white">{job.role}</h3>
-                    <div className="text-xs text-text-muted mt-1">{job.company} · {job.location}</div>
+                    <h3 className="font-display text-lg font-bold text-[#172B45] m-0">{job.role}</h3>
+                    <div className="text-xs text-[#536174] mt-1 font-sans">
+                      {job.company} · {job.location}
+                    </div>
                   </div>
-                  
+
                   {/* Match Ring */}
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-xl font-black font-numbers" style={{ color: "var(--burgundy-light)" }}>{job.match}%</span>
-                    <span className="text-[9px] uppercase font-bold text-text-faint">Match Fit</span>
+                  <div className="flex flex-col items-center gap-1 bg-[#FAF8FF] px-3 py-1.5 rounded-xl border border-[#CFD7E2]">
+                    <span className="text-lg font-black font-numbers text-[#18794E]">{job.match}%</span>
+                    <span className="text-[9px] uppercase font-bold text-[#758196] font-mono">Match Fit</span>
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center text-xs text-text-secondary pb-4 border-b border-white/[0.04]">
-                  <span>Predicted Salary: <strong className="text-white">{job.salary}</strong></span>
-                  {job.remote && <span className="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full font-bold">Remote</span>}
+                <div className="flex justify-between items-center text-xs text-[#536174] pb-4 border-b border-[#E5EAF1]">
+                  <span>
+                    Target Comp: <strong className="text-[#172B45] font-mono">{job.salary}</strong>
+                  </span>
+                  {job.remote && (
+                    <span className="text-[10px] bg-[#FAF8FF] text-[#18794E] px-2 py-0.5 rounded-full font-bold font-mono border border-[#CFD7E2]">
+                      Remote Friendly
+                    </span>
+                  )}
                 </div>
 
                 {/* Gaps */}
                 <div className="py-4">
-                  <div className="text-[9px] uppercase font-black text-text-faint mb-2">Missing Skills Target</div>
+                  <div className="text-[10px] font-mono uppercase font-bold text-[#758196] mb-2">
+                    Missing Skill Targets to Close
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {job.missing.map((m) => (
-                      <span key={m} className="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-[#ef4444]/10 text-red-400 border border-[#ef4444]/20">{m}</span>
+                      <span
+                        key={m}
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200"
+                      >
+                        {m}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -117,23 +152,24 @@ export default function JobCenterPage() {
                 <div className="flex justify-between items-center pt-2">
                   <button
                     onClick={() => toggleSave(job.id)}
-                    className="p-2 rounded-xl cursor-pointer transition-all duration-200"
-                    style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
+                    className="p-2 rounded-xl cursor-pointer transition-colors border border-[#E5EAF1] bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#172B45]"
                   >
-                    <Bookmark size={14} style={{ color: savedJobs.includes(job.id) ? "var(--burgundy-light)" : "var(--text-muted)" }} fill={savedJobs.includes(job.id) ? "currentColor" : "none"} />
+                    <Bookmark
+                      size={14}
+                      className={savedJobs.includes(job.id) ? "text-[#17143F] fill-current" : "text-[#758196]"}
+                    />
                   </button>
 
                   <button
                     onClick={() => handleApply(job.id)}
                     disabled={appliedJobs.includes(job.id)}
-                    className="px-5 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer"
-                    style={{
-                      background: appliedJobs.includes(job.id) ? "rgba(255,255,255,0.04)" : "var(--burgundy)",
-                      color: appliedJobs.includes(job.id) ? "var(--text-faint)" : "white",
-                      boxShadow: appliedJobs.includes(job.id) ? "none" : "0 0 16px rgba(107,18,56,0.3)"
-                    }}
+                    className={`px-5 py-2 rounded-xl text-xs font-semibold transition-all border-none shadow-xs cursor-pointer ${
+                      appliedJobs.includes(job.id)
+                        ? "bg-[#FAF8FF] text-[#758196] cursor-not-allowed"
+                        : "bg-[#6941F5] hover:bg-[#1B1535] text-white"
+                    }`}
                   >
-                    {appliedJobs.includes(job.id) ? "Applied Stage" : "Instant Apply"}
+                    {appliedJobs.includes(job.id) ? "Applied ✓" : "Track Application"}
                   </button>
                 </div>
               </div>
@@ -143,76 +179,80 @@ export default function JobCenterPage() {
 
         {/* Right: Salary Predictor Panel */}
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl space-y-6 sticky top-24" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
-            <span className="text-xs font-black uppercase tracking-widest text-text-muted">Salary Prediction Panel</span>
-            
-            {/* Input sliders */}
+          <div className="p-6 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs space-y-6 sticky top-24">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#172B45] block pb-2 border-b border-[#E5EAF1]">
+              Salary Prediction Panel
+            </span>
+
+            {/* Input Sliders */}
             <div className="space-y-4">
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="font-bold text-white">Current Compensation</span>
-                  <span className="font-bold font-numbers">${(currentSalary / 1000).toFixed(0)}K</span>
+                  <span className="font-semibold text-[#172B45]">Current Compensation</span>
+                  <span className="font-mono font-bold text-[#17143F]">
+                    ₹{(currentSalary / 100000).toFixed(1)} LPA
+                  </span>
                 </div>
                 <input
                   type="range"
-                  min="50000"
-                  max="300000"
-                  step="5000"
+                  min="600000"
+                  max="6000000"
+                  step="100000"
                   value={currentSalary}
                   onChange={(e) => setCurrentSalary(Number(e.target.value))}
-                  className="w-full accent-burgundy-light cursor-pointer"
+                  className="w-full accent-[#102844] cursor-pointer"
                 />
               </div>
 
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="font-bold text-white">Expected Compensation</span>
-                  <span className="font-bold font-numbers">${(expectedSalary / 1000).toFixed(0)}K</span>
+                  <span className="font-semibold text-[#172B45]">Expected Compensation</span>
+                  <span className="font-mono font-bold text-[#18794E]">
+                    ₹{(expectedSalary / 100000).toFixed(1)} LPA
+                  </span>
                 </div>
                 <input
                   type="range"
-                  min="50000"
-                  max="350000"
-                  step="5000"
+                  min="800000"
+                  max="8000000"
+                  step="100000"
                   value={expectedSalary}
                   onChange={(e) => setExpectedSalary(Number(e.target.value))}
-                  className="w-full accent-burgundy-light cursor-pointer"
+                  className="w-full accent-[#102844] cursor-pointer"
                 />
               </div>
             </div>
 
             {/* Projections */}
-            <div className="space-y-3 pt-4 border-t border-white/[0.04]">
-              <div className="text-[9px] uppercase font-black text-text-faint">AI Comp Projections</div>
-              
+            <div className="space-y-3 pt-4 border-t border-[#E5EAF1]">
+              <div className="text-[10px] font-mono uppercase font-bold text-[#758196]">
+                AI Market Comp Projections
+              </div>
+
               {[
-                { label: "Expected Next Jump", val: `$${(expectedSalary/1000).toFixed(0)}K` },
-                { label: "3-Year Cumulative Proj", val: `$${((expectedSalary * 1.25) / 1000).toFixed(0)}K` },
-                { label: "5-Year Cumulative Proj", val: `$${((expectedSalary * 1.55) / 1000).toFixed(0)}K` },
+                { label: "Expected Next Jump", val: `₹${(expectedSalary / 100000).toFixed(1)} LPA` },
+                { label: "3-Year Cumulative Proj", val: `₹${((expectedSalary * 1.35) / 100000).toFixed(1)} LPA` },
+                { label: "5-Year Cumulative Proj", val: `₹${((expectedSalary * 1.8) / 100000).toFixed(1)} LPA` },
               ].map((p, i) => (
                 <div key={i} className="flex justify-between items-center text-xs">
-                  <span className="text-text-secondary">{p.label}</span>
-                  <span className="font-black font-numbers text-white">{p.val}</span>
+                  <span className="text-[#536174]">{p.label}</span>
+                  <span className="font-mono font-bold text-[#172B45]">{p.val}</span>
                 </div>
               ))}
             </div>
 
             {/* Market Comparison Index */}
-            <div className="p-4 rounded-xl space-y-2.5" style={{ background: "rgba(107,18,56,0.08)", border: "1px solid rgba(107,18,56,0.15)" }}>
-              <div className="text-[9px] uppercase font-black text-burgundy-light">Market Comparison Index</div>
-              {[
-                { label: "Software Engineers (SF)", diff: "+12% vs average" },
-                { label: "Silicon Valley Average", diff: "+24% vs average" },
-              ].map((m, i) => (
-                <div key={i} className="text-xs">
-                  <div className="font-bold text-white">{m.label}</div>
-                  <div className="text-[10px] text-emerald-400 mt-0.5">{m.diff}</div>
-                </div>
-              ))}
+            <div className="p-4 rounded-xl bg-[#F4F6F9] border border-[#CFD7E2] space-y-2">
+              <div className="text-[10px] font-mono uppercase font-bold text-[#17143F]">
+                Market Comparison Benchmark
+              </div>
+              <div className="text-xs">
+                <div className="font-semibold text-[#172B45]">Bengaluru Tech Tier-1</div>
+                <div className="text-[11px] text-[#18794E] font-medium mt-0.5">+18% vs national average</div>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

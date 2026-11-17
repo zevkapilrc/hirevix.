@@ -19,8 +19,8 @@ export default function PricingVisual({ className = "" }: PricingVisualProps) {
     >
       <defs>
         <linearGradient id="pGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" />
-          <stop offset="100%" stopColor="#C4486E" />
+          <stop offset="0%" stopColor="#102844" />
+          <stop offset="100%" stopColor="#3D66A8" />
         </linearGradient>
         <linearGradient id="pGrad2" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#C9A96E" />
@@ -38,7 +38,7 @@ export default function PricingVisual({ className = "" }: PricingVisualProps) {
       {/* Three tier cards */}
       {[
         { x: 12, w: 152, label: "Free", price: "$0", accent: "#6E6E78", items: 4 },
-        { x: 180, w: 160, label: "Pro", price: "$49", accent: "#C4486E", items: 6, featured: true },
+        { x: 180, w: 160, label: "Pro", price: "$49", accent: "#3D66A8", items: 6, featured: true },
         { x: 356, w: 152, label: "Premium", price: "$99", accent: "#C9A96E", items: 8 },
       ].map((tier, i) => (
         <g key={i}>
@@ -50,7 +50,7 @@ export default function PricingVisual({ className = "" }: PricingVisualProps) {
               <text x={tier.x + tier.w / 2} y="40" textAnchor="middle" fill="white" fontSize="6" fontWeight="bold" fontFamily="Inter">MOST POPULAR</text>
             </>
           )}
-          <text x={tier.x + tier.w / 2} y={tier.featured ? 62 : 56} textAnchor="middle" fill="white" fontSize="13" fontWeight="bold" fontFamily="Space Grotesk">{tier.label}</text>
+          <text x={tier.x + tier.w / 2} y={tier.featured ? 62 : 56} textAnchor="middle" fill="white" fontSize="13" fontWeight="bold" fontFamily="Manrope">{tier.label}</text>
           <text x={tier.x + tier.w / 2} y={tier.featured ? 82 : 76} textAnchor="middle" fill={tier.accent} fontSize="18" fontWeight="black" fontFamily="Inter">{tier.price}</text>
           {tier.price !== "$0" && <text x={tier.x + tier.w / 2} y={tier.featured ? 94 : 88} textAnchor="middle" fill="#6E6E78" fontSize="7" fontFamily="Inter">per month</text>}
 

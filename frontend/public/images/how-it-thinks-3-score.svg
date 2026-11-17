@@ -1,0 +1,30 @@
+<svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <!-- 28-Point Gauge Ring -->
+      <circle cx="400" cy="400" r="240" fill="#FFFFFF" filter="url(#navyShadow)" />
+      <circle cx="400" cy="400" r="180" stroke="#DDE4EE" stroke-width="20" stroke-linecap="round" />
+      <circle cx="400" cy="400" r="180" stroke="#FFC857" stroke-width="20" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="240" />
+      
+      <!-- Inner Gauge Hub -->
+      <circle cx="400" cy="400" r="120" fill="#102844" />
+      <circle cx="400" cy="400" r="14" fill="#FFC857" />
+      <line x1="400" y1="400" x2="480" y2="300" stroke="#FFC857" stroke-width="4" stroke-linecap="round" />
+    </svg>

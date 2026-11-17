@@ -1,0 +1,155 @@
+[
+  {
+    "route": "/",
+    "name": "01_homepage_desktop",
+    "status": 200,
+    "pageDetails": {
+      "title": "Hirevix — Your career, connected.",
+      "h1Text": "Your career deserves more than a resume.",
+      "h1Font": "\"Plus Jakarta Sans\", __Plus_Jakarta_Sans_bb4cc2, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Color": "rgb(23, 20, 63)",
+      "bodyFont": "\"Plus Jakarta Sans\", __Plus_Jakarta_Sans_bb4cc2, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "imagesCount": 17,
+      "brokenImages": 8,
+      "primaryBtnsCount": 14,
+      "cardsCount": 416
+    },
+    "screenPath": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\visual_audit\\01_homepage_desktop.png",
+    "errors": [],
+    "missingAssets": []
+  },
+  {
+    "route": "/",
+    "name": "01_homepage_mobile",
+    "status": 200,
+    "pageDetails": {
+      "title": "Hirevix — Your career, connected.",
+      "h1Text": "Your career deserves more than a resume.",
+      "h1Font": "\"Plus Jakarta Sans\", __Plus_Jakarta_Sans_bb4cc2, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Color": "rgb(23, 20, 63)",
+      "bodyFont": "\"Plus Jakarta Sans\", __Plus_Jakarta_Sans_bb4cc2, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "imagesCount": 17,
+      "brokenImages": 9,
+      "primaryBtnsCount": 14,
+      "cardsCount": 416
+    },
+    "screenPath": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\visual_audit\\01_homepage_mobile.png",
+    "errors": [],
+    "missingAssets": []
+  },
+  {
+    "route": "/resume",
+    "name": "02_resume_suite",
+    "status": 200,
+    "pageDetails": {
+      "title": "Hirevix — Your career, connected.",
+      "h1Text": "Resume Builder",
+      "h1Font": "\"Plus Jakarta Sans\", __Plus_Jakarta_Sans_bb4cc2, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Color": "rgb(23, 20, 63)",
+      "bodyFont": "\"Plus Jakarta Sans\", __Plus_Jakarta_Sans_bb4cc2, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "imagesCount": 5,
+      "brokenImages": 4,
+      "primaryBtnsCount": 8,
+      "cardsCount": 148
+    },
+    "screenPath": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\visual_audit\\02_resume_suite.png",
+    "errors": [],
+    "missingAssets": []
+  },
+  {
+    "route": "/resume/builder",
+    "name": "02b_resume_builder",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/resume/analyzer",
+    "name": "02c_resume_analyzer",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/resume/tailor",
+    "name": "02d_resume_tailor",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/templates",
+    "name": "03_templates",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/templates/resume",
+    "name": "03b_templates_resume",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/career",
+    "name": "04_career_growth",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/career/explorer",
+    "name": "04b_career_explorer",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/jobs",
+    "name": "05_find_jobs",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/interview",
+    "name": "06_interview_arena",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/interview/questions",
+    "name": "06b_interview_questions",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/learning",
+    "name": "07_learning_hub",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/tools",
+    "name": "08_ai_tools",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/dashboard",
+    "name": "09_dashboard",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/login",
+    "name": "10_login",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/signup",
+    "name": "11_signup",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "route": "/pricing",
+    "name": "12_pricing",
+    "status": "ERROR",
+    "error": "page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  }
+]

@@ -123,7 +123,7 @@ export function PremiumSkillDNA() {
             const y = center + value * Math.sin(angle);
             return `${x},${y}`;
           }).join(" ")}
-          fill="rgba(122, 23, 48, 0.3)"
+          fill="rgba(16, 40, 68, 0.3)"
           stroke="#7a1730"
           strokeWidth="2"
         />

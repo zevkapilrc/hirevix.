@@ -156,7 +156,7 @@ export function PremiumInterviewModule() {
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
-                        className="w-32 h-32 rounded-full bg-gradient-to-br from-[var(--color-burgundy)] to-[var(--color-burgundy-dark)] flex items-center justify-center shadow-[var(--shadow-burgundy)]"
+                        className="w-32 h-32 rounded-full bg-gradient-to-br from-[var(--color-burgundy)] to-[var(--color-burgundy-dark)] flex items-center justify-center shadow-[var(--shadow-soft)]"
                       >
                         <Sparkles className="w-16 h-16 text-white" />
                       </motion.div>

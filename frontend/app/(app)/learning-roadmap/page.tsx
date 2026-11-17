@@ -1,15 +1,29 @@
 "use client";
 
-import { useResume } from "@/src/context/ResumeContext";
-import { WorkspaceOnboarding } from "@/src/components/workspace/WorkspaceOnboarding";
-import { LearningRoadmap } from "@/src/components/workspace/LearningRoadmap";
+import React, { Suspense } from "react";
+import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
+import { LearningPathsWorkspace } from "@/src/components/learning/LearningPathsWorkspace";
 
 export default function LearningRoadmapPage() {
-  const { isAnalyzed } = useResume();
-
-  if (!isAnalyzed) {
-    return <WorkspaceOnboarding />;
-  }
-
-  return <LearningRoadmap />;
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#51607A]">
+          Loading Learning Roadmap...
+        </div>
+      }
+    >
+      <HirevixAppShell
+        nextBestActionProps={{
+          actionText: "Select an end-to-end curriculum roadmap calibrated to high-demand engineering roles.",
+          impactLabel: "+15% Role Readiness",
+          ctaText: "Select Learning Path",
+          ctaHref: "/learning/paths",
+          module: "learning",
+        }}
+      >
+        <LearningPathsWorkspace />
+      </HirevixAppShell>
+    </Suspense>
+  );
 }

@@ -8,7 +8,7 @@ const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 const MODEL = "gemini-2.0-flash";
 
 function getApiKey(): string {
-  const key = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY || "";
+  const key = process.env.GEMINI_API_KEY || "";
   if (!key) {
     console.warn("[Gemini] No API key configured. Set GEMINI_API_KEY in .env.local");
   }

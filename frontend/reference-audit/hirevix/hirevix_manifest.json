@@ -1,0 +1,101 @@
+[
+  {
+    "id": "hirevix_homepage_desktop",
+    "filename": "desktop/hirevix_homepage_desktop.png",
+    "url": "http://localhost:3000/",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:50:56.161Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_homepage_mobile",
+    "filename": "mobile/hirevix_homepage_mobile.png",
+    "url": "http://localhost:3000/",
+    "viewport": "390x844",
+    "date_captured": "2026-10-23T14:51:00.651Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_templates_desktop",
+    "filename": "desktop/hirevix_templates_desktop.png",
+    "url": "http://localhost:3000/templates",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:51:06.118Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_templates_mobile",
+    "filename": "mobile/hirevix_templates_mobile.png",
+    "url": "http://localhost:3000/templates",
+    "viewport": "390x844",
+    "date_captured": "2026-10-23T14:51:10.246Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_resume_analyze_desktop",
+    "filename": "desktop/hirevix_resume_analyze_desktop.png",
+    "url": "http://localhost:3000/resume/analyze",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:51:13.920Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_resume_report_desktop",
+    "filename": "desktop/hirevix_resume_report_desktop.png",
+    "url": "http://localhost:3000/resume/report/demo",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:51:18.728Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_pricing_desktop",
+    "filename": "desktop/hirevix_pricing_desktop.png",
+    "url": "http://localhost:3000/pricing",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:51:52.182Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_pricing_mobile",
+    "filename": "mobile/hirevix_pricing_mobile.png",
+    "url": "http://localhost:3000/pricing",
+    "viewport": "390x844",
+    "date_captured": "2026-10-23T14:51:57.535Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_jobs_desktop",
+    "filename": "desktop/hirevix_jobs_desktop.png",
+    "url": "http://localhost:3000/jobs",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:52:20.658Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_interview_desktop",
+    "filename": "desktop/hirevix_interview_desktop.png",
+    "url": "http://localhost:3000/interview",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:52:37.826Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "hirevix_missions_desktop",
+    "filename": "desktop/hirevix_missions_desktop.png",
+    "url": "http://localhost:3000/career-intelligence/missions",
+    "viewport": "1440x900",
+    "date_captured": "2026-10-23T14:52:41.996Z",
+    "title": "Hirevix — Your career, connected.",
+    "status": "SUCCESS"
+  }
+]

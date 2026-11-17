@@ -339,3 +339,79 @@ class CareerForecastResponse(BaseModel):
 class ConfidenceScoreResponse(BaseModel):
     confidence: float
     notes: List[str]
+
+
+# ── Universal Career Intelligence Schemas ────────────────────
+
+class CareerDirectionItem(BaseModel):
+    direction_type: str  # "Primary", "Alternative", "Adjacent", "Career Switch"
+    role: str
+    domain: str
+    match_percentage: float
+    suitability_level: str  # "High Fit", "Strong Potential", "Viable Switch", "Exploratory"
+    reason: str
+    key_strengths: List[str] = []
+    key_gaps: List[str] = []
+    transferable_skills_applied: List[str] = []
+    salary_range: Dict[str, Any] = {}
+    next_roles: List[str] = []
+
+
+class CareerSignalItem(BaseModel):
+    signal: str
+    level: str  # "Strong", "Moderate", "Emerging"
+    confidence: float
+    evidence: List[str] = []
+    description: str
+    associated_domains: List[str] = []
+
+
+class TransferableSkillItem(BaseModel):
+    skill: str
+    strength: str
+    confidence: float
+    evidence: List[str] = []
+    maps_to_roles: List[str] = []
+
+
+class MultiDimensionalReadinessSchema(BaseModel):
+    resume_quality_score: float  # 0-100: Structural quality, bullets, grammar, completeness
+    ats_compatibility_score: float  # 0-100: Machine readability, keyword density, section headers
+    career_readiness_score: float  # 0-100: Preparedness for targeted career trajectory
+    job_match_score: float  # 0-100: Fit with specific job requirements
+    interview_readiness_score: float  # 0-100: Mastery of domain and behavioral concepts
+    skill_depth_score: float  # 0-100: Breadth and depth of claimed skill set
+
+
+class CareerComparisonRequest(BaseModel):
+    resume_id: Optional[int] = None
+    role_a: str
+    role_b: str
+
+
+class CareerComparisonResponse(BaseModel):
+    role_a: Dict[str, Any]
+    role_b: Dict[str, Any]
+    comparison_summary: str
+    recommended_path: str
+    transferable_advantage: List[str] = []
+
+
+class CareerSwitchRequest(BaseModel):
+    resume_id: Optional[int] = None
+    target_career_domain: str
+    target_role: Optional[str] = None
+
+
+class CareerSwitchResponse(BaseModel):
+    current_domain: str
+    target_domain: str
+    target_role: str
+    switch_feasibility_score: float  # 0-100
+    switch_timeline: str
+    transferable_skills: List[str] = []
+    bridge_skills_to_acquire: List[str] = []
+    recommended_certifications: List[str] = []
+    portfolio_projects_needed: List[str] = []
+    step_by_step_plan: List[Dict[str, Any]] = []
+

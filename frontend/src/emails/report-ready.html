@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Your Resume Intelligence Report is Ready</title>
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #172B45; }
+    
+    @media screen and (max-width: 620px) {
+      .email-container { width: 100% !important; max-width: 100% !important; }
+      .mobile-p-24 { padding: 24px !important; }
+      .score-col { display: block !important; width: 100% !important; text-align: center !important; margin-bottom: 20px !important; }
+      .details-col { display: block !important; width: 100% !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FFFFFF;">
+  <div style="display: none; font-size: 1px; color: #FFFFFF; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+    Your ATS score is {{ats_score}}/100. Review the recruiter verdict and your top 3 recommended fixes.
+  </div>
+
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF;">
+    <tr>
+      <td align="center" style="padding: 40px 16px;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="email-container" style="max-width: 600px; margin: 0 auto; border: 1px solid #E5EAF1; border-radius: 16px; overflow: hidden; background-color: #FFFFFF;">
+          
+          <!-- Top Wine Accent Bar -->
+          <tr>
+            <td height="4" style="background-color: #102844; font-size: 0px; line-height: 0px;">&nbsp;</td>
+          </tr>
+
+          <!-- Header -->
+          <tr>
+            <td style="padding: 36px 40px 24px 40px; border-bottom: 1px solid #E5EAF1;" class="mobile-p-24">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td>
+                    <span style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: #102844; letter-spacing: -0.5px;">HIREVIX</span>
+                  </td>
+                  <td align="right">
+                    <span style="display: inline-block; padding: 4px 10px; font-size: 11px; font-family: -apple-system, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: #204672; background-color: #EEF2F6; border-radius: 999px;">
+                      Diagnostic Report
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td style="padding: 40px; background-color: #FFFFFF;" class="mobile-p-24">
+              <p style="margin: 0 0 8px 0; font-family: 'Space Grotesk', Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #766B72; font-weight: 600;">
+                Analysis Completed &bull; 28 Transparent Checks
+              </p>
+              
+              <h1 style="margin: 0 0 24px 0; font-family: 'Sora', -apple-system, sans-serif; font-size: 26px; font-weight: 700; color: #172B45; line-height: 1.25; letter-spacing: -0.02em;">
+                Your resume intelligence report is ready
+              </h1>
+
+              <!-- Score & Recruiter Verdict Banner -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 32px 0; background-color: #F4F6F9; border: 1px solid #CFD7E2; border-radius: 12px; padding: 24px;">
+                <tr>
+                  <td width="110" valign="middle" align="center" class="score-col">
+                    <div style="width: 84px; height: 84px; border-radius: 50%; border: 4px solid #102844; text-align: center; line-height: 76px; background-color: #FFFFFF;">
+                      <span style="font-family: 'Space Grotesk', Consolas, monospace; font-size: 30px; font-weight: 700; color: #102844;">
+                        {{ats_score}}
+                      </span>
+                    </div>
+                    <div style="margin-top: 6px; font-size: 11px; font-weight: 600; color: #766B72; text-transform: uppercase; letter-spacing: 0.05em;">
+                      ATS Score
+                    </div>
+                  </td>
+                  <td width="20" style="font-size: 0; line-height: 0;">&nbsp;</td>
+                  <td valign="middle" class="details-col">
+                    <div style="display: inline-block; padding: 3px 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; border-radius: 4px; background-color: #EEF2F6; color: #102844; margin-bottom: 8px;">
+                      Verdict: {{recruiter_verdict}}
+                    </div>
+                    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #536174;">
+                      {{verdict_summary}}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Top 3 High-Leverage Fixes -->
+              <h2 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 600; color: #172B45; letter-spacing: -0.01em;">
+                Top 3 High-Leverage Fixes:
+              </h2>
+
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 28px;">
+                <!-- Fix 1 -->
+                <tr>
+                  <td width="28" valign="top" style="padding-bottom: 12px;">
+                    <span style="display: inline-block; width: 22px; height: 22px; border-radius: 50%; background-color: #102844; color: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center; line-height: 22px;">1</span>
+                  </td>
+                  <td valign="top" style="padding-bottom: 12px; padding-left: 8px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #172B45;">{{fix_1_title}}</div>
+                    <div style="font-size: 13px; color: #536174; line-height: 1.4; margin-top: 2px;">{{fix_1_desc}}</div>
+                  </td>
+                </tr>
+                <!-- Fix 2 -->
+                <tr>
+                  <td width="28" valign="top" style="padding-bottom: 12px;">
+                    <span style="display: inline-block; width: 22px; height: 22px; border-radius: 50%; background-color: #102844; color: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center; line-height: 22px;">2</span>
+                  </td>
+                  <td valign="top" style="padding-bottom: 12px; padding-left: 8px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #172B45;">{{fix_2_title}}</div>
+                    <div style="font-size: 13px; color: #536174; line-height: 1.4; margin-top: 2px;">{{fix_2_desc}}</div>
+                  </td>
+                </tr>
+                <!-- Fix 3 -->
+                <tr>
+                  <td width="28" valign="top">
+                    <span style="display: inline-block; width: 22px; height: 22px; border-radius: 50%; background-color: #102844; color: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center; line-height: 22px;">3</span>
+                  </td>
+                  <td valign="top" style="padding-left: 8px;">
+                    <div style="font-size: 14px; font-weight: 600; color: #172B45;">{{fix_3_title}}</div>
+                    <div style="font-size: 13px; color: #536174; line-height: 1.4; margin-top: 2px;">{{fix_3_desc}}</div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Call to Action -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 32px 0 16px 0;">
+                <tr>
+                  <td align="center" style="border-radius: 12px; background-color: #102844;">
+                    <a href="{{report_url}}" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 15px; font-weight: 600; color: #FFFFFF; text-decoration: none; border-radius: 12px; background-color: #102844; letter-spacing: -0.01em;">
+                      View Interactive Report &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin: 0; font-size: 13px; color: #766B72; line-height: 1.5;">
+                Includes Margin Notes preview, keyword matcher against your target JD, and honest bullet rewriter suggestions.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 24px 40px; background-color: #0B1D33; color: #FFFFFF;" class="mobile-p-24">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td style="font-size: 12px; line-height: 1.6; color: #CFD7E2;">
+                    <strong>Hirevix AI Career OS</strong> &bull; Resume Intelligence Pipeline<br />
+                    Bangalore, Karnataka, India
+                  </td>
+                  <td align="right" style="font-size: 12px; color: #CFD7E2;">
+                    <a href="{{unsubscribe_url}}" style="color: #FFFFFF; text-decoration: underline;">Notification settings</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

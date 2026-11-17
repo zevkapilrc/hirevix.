@@ -1,0 +1,257 @@
+/* ── HIREVIX 3D ROTATING RESUME TEMPLATE STACK ──
+   Enhanced from Uiverse 3D Card Engine with Hirevix Luxury Color Grading & Responsive Sizing
+── */
+
+.wrap_card {
+  position: relative;
+  overflow: visible;
+  width: var(--w-wrap-card);
+  height: calc(var(--h-card) + 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+
+  /* Desktop Proportions - Perfectly balanced with Hero Left Column */
+  --w-card: 250px;
+  --h-card: 355px;
+  --rotate-card: 13deg;
+  --insetX-card: 32px;
+  --t-card: calc(var(--insetX-card) * 1.1);
+  --w-wrap-card: calc(var(--w-card) + calc(calc(var(--w-card) / 2) * 2));
+}
+
+@media (max-width: 640px) {
+  .wrap_card {
+    --w-card: 210px;
+    --h-card: 300px;
+    --rotate-card: 10deg;
+    --insetX-card: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .wrap_card {
+    --w-card: 265px;
+    --h-card: 375px;
+    --rotate-card: 13.5deg;
+    --insetX-card: 34px;
+  }
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  overflow: hidden;
+  animation: rotatingCards 9s cubic-bezier(0.75, 0, 0, 1.01) infinite 0s;
+  border-radius: var(--round);
+  background: var(--bg);
+  order: var(--order);
+  width: var(--w-card);
+  height: var(--h-card);
+  z-index: var(--z1);
+  top: var(--t1);
+  left: var(--l1);
+  right: var(--r1);
+  transform: var(--trans1);
+  --pd: 3px;
+  --round: 18px;
+  --x1: var(--insetX-card);
+  --x2: calc(var(--w-wrap-card) - calc(var(--w-card) + var(--insetX-card)));
+  --to-left: rotate(calc(var(--rotate-card) * -1)) scale(0.92);
+  --to-center: calc(var(--w-card) / 2);
+  --to-right: rotate(calc(var(--rotate-card) * 1)) scale(0.92);
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  box-shadow: 0 25px 55px -8px rgba(15, 23, 42, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+/* ── CARD 1: Starts in Front Center ── */
+.card:nth-child(1) {
+  --order: 2;
+  --bg: radial-gradient(
+    circle at 50% 15%,
+    rgba(45, 7, 21, 0.95) 0%,
+    rgba(67, 0, 17, 0.98) 45%,
+    rgba(48, 0, 12, 1) 100%
+  );
+  --z1: 3;
+  --t1: 0;
+  --l1: var(--to-center);
+  --r1: var(--to-center);
+  --trans1: rotate(0deg) scale(1);
+
+  --z2: 1;
+  --t2: var(--t-card);
+  --l2: var(--x1);
+  --r2: var(--x2);
+  --trans2: var(--to-left);
+
+  --z3: 1;
+  --t3: var(--t-card);
+  --l3: var(--x2);
+  --r3: var(--x1);
+  --trans3: var(--to-right);
+}
+
+/* ── CARD 2: Starts on Right Rail ── */
+.card:nth-child(2) {
+  --order: 3;
+  --bg: radial-gradient(
+    circle at 50% 15%,
+    rgba(30, 58, 138, 0.95) 0%,
+    rgba(30, 38, 77, 0.98) 45%,
+    rgba(10, 13, 30, 1) 100%
+  );
+  --z1: 1;
+  --t1: var(--t-card);
+  --l1: var(--x2);
+  --r1: var(--x1);
+  --trans1: var(--to-right);
+
+  --z2: 3;
+  --t2: 0;
+  --l2: var(--to-center);
+  --r2: var(--to-center);
+  --trans2: rotate(0deg) scale(1);
+
+  --z3: 1;
+  --t3: var(--t-card);
+  --l3: var(--x1);
+  --r3: var(--x2);
+  --trans3: var(--to-left);
+}
+
+/* ── CARD 3: Starts on Left Rail ── */
+.card:nth-child(3) {
+  --order: 1;
+  --bg: radial-gradient(
+    circle at 50% 15%,
+    rgba(16, 185, 129, 0.95) 0%,
+    rgba(15, 118, 110, 0.98) 45%,
+    rgba(4, 47, 46, 1) 100%
+  );
+  --z1: 1;
+  --t1: var(--t-card);
+  --l1: var(--x1);
+  --r1: var(--x2);
+  --trans1: var(--to-left);
+
+  --z2: 1;
+  --t2: var(--t-card);
+  --l2: var(--x2);
+  --r2: var(--x1);
+  --trans2: var(--to-right);
+
+  --z3: 3;
+  --t3: 0;
+  --l3: var(--to-center);
+  --r3: var(--to-center);
+  --trans3: rotate(0deg) scale(1);
+}
+
+@keyframes rotatingCards {
+  0%,
+  99.99% {
+    z-index: var(--z1);
+    top: var(--t1);
+    left: var(--l1);
+    right: var(--r1);
+    transform: var(--trans1);
+  }
+  33.33% {
+    z-index: var(--z2);
+    top: var(--t2);
+    left: var(--l2);
+    right: var(--r2);
+    transform: var(--trans2);
+  }
+  66.66% {
+    z-index: var(--z3);
+    top: var(--t3);
+    left: var(--l3);
+    right: var(--r3);
+    transform: var(--trans3);
+  }
+}
+
+/* ── INNER CARD CONTENT: Crisp Miniature Resume Canvas ── */
+.content {
+  background-color: #ffffff;
+  overflow: hidden;
+  position: relative;
+  width: calc(100% - calc(var(--pd) * 2));
+  height: calc(100% - calc(var(--pd) * 2));
+  border-radius: calc(var(--round) - var(--pd));
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HOLOGRAPHIC REFLECTION LINES ── */
+.lines {
+  position: absolute;
+  inset: auto 0 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.line {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--gradient-mid, #6366f1) 50%,
+    transparent 100%
+  );
+  filter: var(--blur-line);
+  width: var(--w-line);
+  height: var(--h-line);
+  opacity: 0.95;
+}
+
+.line:nth-child(1)::before {
+  --blur-line: blur(6px);
+  --w-line: 92%;
+  --h-line: 6px;
+  --gradient-mid: #102844;
+}
+
+.line:nth-child(1)::after {
+  --w-line: 88%;
+  --h-line: 2px;
+  --gradient-mid: #1e264d;
+}
+
+.line:nth-child(2)::before {
+  --blur-line: blur(8px);
+  --w-line: 60%;
+  --h-line: 6px;
+  --gradient-mid: #10b981;
+}
+
+.line:nth-child(2)::after {
+  --w-line: 55%;
+  --h-line: 2px;
+  --gradient-mid: #06b6d4;
+}

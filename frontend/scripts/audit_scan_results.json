@@ -1,0 +1,2223 @@
+{
+  "routesCount": 160,
+  "routes": [
+    {
+      "file": "(app)/ai-coach/page.tsx",
+      "route": "/(app)/ai-coach"
+    },
+    {
+      "file": "(app)/analytics/page.tsx",
+      "route": "/(app)/analytics"
+    },
+    {
+      "file": "(app)/application-tracker/page.tsx",
+      "route": "/(app)/application-tracker"
+    },
+    {
+      "file": "(app)/ats-lab/page.tsx",
+      "route": "/(app)/ats-lab"
+    },
+    {
+      "file": "(app)/career/growth-path/page.tsx",
+      "route": "/(app)/career/growth-path"
+    },
+    {
+      "file": "(app)/career/page.tsx",
+      "route": "/(app)/career"
+    },
+    {
+      "file": "(app)/career/radar/page.tsx",
+      "route": "/(app)/career/radar"
+    },
+    {
+      "file": "(app)/career/skill-gap/page.tsx",
+      "route": "/(app)/career/skill-gap"
+    },
+    {
+      "file": "(app)/career-dna/page.tsx",
+      "route": "/(app)/career-dna"
+    },
+    {
+      "file": "(app)/career-insights/page.tsx",
+      "route": "/(app)/career-insights"
+    },
+    {
+      "file": "(app)/career-intelligence/missions/page.tsx",
+      "route": "/(app)/career-intelligence/missions"
+    },
+    {
+      "file": "(app)/career-intelligence/page.tsx",
+      "route": "/(app)/career-intelligence"
+    },
+    {
+      "file": "(app)/career-intelligence/passport/page.tsx",
+      "route": "/(app)/career-intelligence/passport"
+    },
+    {
+      "file": "(app)/career-intelligence/twin/page.tsx",
+      "route": "/(app)/career-intelligence/twin"
+    },
+    {
+      "file": "(app)/career-path/page.tsx",
+      "route": "/(app)/career-path"
+    },
+    {
+      "file": "(app)/career-radar/page.tsx",
+      "route": "/(app)/career-radar"
+    },
+    {
+      "file": "(app)/chat/page.tsx",
+      "route": "/(app)/chat"
+    },
+    {
+      "file": "(app)/cover-letter/page.tsx",
+      "route": "/(app)/cover-letter"
+    },
+    {
+      "file": "(app)/dashboard/page.tsx",
+      "route": "/(app)/dashboard"
+    },
+    {
+      "file": "(app)/dashboard/payments/page.tsx",
+      "route": "/(app)/dashboard/payments"
+    },
+    {
+      "file": "(app)/document-studio/page.tsx",
+      "route": "/(app)/document-studio"
+    },
+    {
+      "file": "(app)/helix/page.tsx",
+      "route": "/(app)/helix"
+    },
+    {
+      "file": "(app)/home/page.tsx",
+      "route": "/(app)/home"
+    },
+    {
+      "file": "(app)/institution/page.tsx",
+      "route": "/(app)/institution"
+    },
+    {
+      "file": "(app)/interview/analytics/page.tsx",
+      "route": "/(app)/interview/analytics"
+    },
+    {
+      "file": "(app)/interview/behavioral/page.tsx",
+      "route": "/(app)/interview/behavioral"
+    },
+    {
+      "file": "(app)/interview/coach/page.tsx",
+      "route": "/(app)/interview/coach"
+    },
+    {
+      "file": "(app)/interview/coding/page.tsx",
+      "route": "/(app)/interview/coding"
+    },
+    {
+      "file": "(app)/interview/history/page.tsx",
+      "route": "/(app)/interview/history"
+    },
+    {
+      "file": "(app)/interview/hr/page.tsx",
+      "route": "/(app)/interview/hr"
+    },
+    {
+      "file": "(app)/interview/job/page.tsx",
+      "route": "/(app)/interview/job"
+    },
+    {
+      "file": "(app)/interview/job/[jobId]/page.tsx",
+      "route": "/(app)/interview/job/[jobId]"
+    },
+    {
+      "file": "(app)/interview/live/page.tsx",
+      "route": "/(app)/interview/live"
+    },
+    {
+      "file": "(app)/interview/mock/page.tsx",
+      "route": "/(app)/interview/mock"
+    },
+    {
+      "file": "(app)/interview/page.tsx",
+      "route": "/(app)/interview"
+    },
+    {
+      "file": "(app)/interview/questions/page.tsx",
+      "route": "/(app)/interview/questions"
+    },
+    {
+      "file": "(app)/interview/quiz/page.tsx",
+      "route": "/(app)/interview/quiz"
+    },
+    {
+      "file": "(app)/interview/report/page.tsx",
+      "route": "/(app)/interview/report"
+    },
+    {
+      "file": "(app)/interview/report/[sessionId]/page.tsx",
+      "route": "/(app)/interview/report/[sessionId]"
+    },
+    {
+      "file": "(app)/interview/resume/page.tsx",
+      "route": "/(app)/interview/resume"
+    },
+    {
+      "file": "(app)/interview/system-design/page.tsx",
+      "route": "/(app)/interview/system-design"
+    },
+    {
+      "file": "(app)/interview/technical/page.tsx",
+      "route": "/(app)/interview/technical"
+    },
+    {
+      "file": "(app)/interview-prep/page.tsx",
+      "route": "/(app)/interview-prep"
+    },
+    {
+      "file": "(app)/job-center/page.tsx",
+      "route": "/(app)/job-center"
+    },
+    {
+      "file": "(app)/job-match/page.tsx",
+      "route": "/(app)/job-match"
+    },
+    {
+      "file": "(app)/job-matches/page.tsx",
+      "route": "/(app)/job-matches"
+    },
+    {
+      "file": "(app)/job-tailoring/page.tsx",
+      "route": "/(app)/job-tailoring"
+    },
+    {
+      "file": "(app)/jobs/applications/page.tsx",
+      "route": "/(app)/jobs/applications"
+    },
+    {
+      "file": "(app)/jobs/page.tsx",
+      "route": "/(app)/jobs"
+    },
+    {
+      "file": "(app)/jobs/saved/page.tsx",
+      "route": "/(app)/jobs/saved"
+    },
+    {
+      "file": "(app)/jobs/[jobId]/page.tsx",
+      "route": "/(app)/jobs/[jobId]"
+    },
+    {
+      "file": "(app)/learning/page.tsx",
+      "route": "/(app)/learning"
+    },
+    {
+      "file": "(app)/learning-hub/page.tsx",
+      "route": "/(app)/learning-hub"
+    },
+    {
+      "file": "(app)/learning-roadmap/page.tsx",
+      "route": "/(app)/learning-roadmap"
+    },
+    {
+      "file": "(app)/linkedin/page.tsx",
+      "route": "/(app)/linkedin"
+    },
+    {
+      "file": "(app)/portfolio/page.tsx",
+      "route": "/(app)/portfolio"
+    },
+    {
+      "file": "(app)/profile/page.tsx",
+      "route": "/(app)/profile"
+    },
+    {
+      "file": "(app)/recruiter/page.tsx",
+      "route": "/(app)/recruiter"
+    },
+    {
+      "file": "(app)/resume/analyze/page.tsx",
+      "route": "/(app)/resume/analyze"
+    },
+    {
+      "file": "(app)/resume/analyze/pipeline/page.tsx",
+      "route": "/(app)/resume/analyze/pipeline"
+    },
+    {
+      "file": "(app)/resume/analyze/result/[id]/page.tsx",
+      "route": "/(app)/resume/analyze/result/[id]"
+    },
+    {
+      "file": "(app)/resume/builder/page.tsx",
+      "route": "/(app)/resume/builder"
+    },
+    {
+      "file": "(app)/resume/create/page.tsx",
+      "route": "/(app)/resume/create"
+    },
+    {
+      "file": "(app)/resume/customize/page.tsx",
+      "route": "/(app)/resume/customize"
+    },
+    {
+      "file": "(app)/resume/page.tsx",
+      "route": "/(app)/resume"
+    },
+    {
+      "file": "(app)/resume/report/[analysisId]/page.tsx",
+      "route": "/(app)/resume/report/[analysisId]"
+    },
+    {
+      "file": "(app)/resume/templates/page.tsx",
+      "route": "/(app)/resume/templates"
+    },
+    {
+      "file": "(app)/resume-ai/page.tsx",
+      "route": "/(app)/resume-ai"
+    },
+    {
+      "file": "(app)/resume-intelligence/page.tsx",
+      "route": "/(app)/resume-intelligence"
+    },
+    {
+      "file": "(app)/salary/page.tsx",
+      "route": "/(app)/salary"
+    },
+    {
+      "file": "(app)/salary-predictor/page.tsx",
+      "route": "/(app)/salary-predictor"
+    },
+    {
+      "file": "(app)/saved-jobs/page.tsx",
+      "route": "/(app)/saved-jobs"
+    },
+    {
+      "file": "(app)/settings/page.tsx",
+      "route": "/(app)/settings"
+    },
+    {
+      "file": "(app)/skill-dna/page.tsx",
+      "route": "/(app)/skill-dna"
+    },
+    {
+      "file": "(app)/skill-gap/page.tsx",
+      "route": "/(app)/skill-gap"
+    },
+    {
+      "file": "(app)/team/page.tsx",
+      "route": "/(app)/team"
+    },
+    {
+      "file": "(auth)/career-onboarding/page.tsx",
+      "route": "/(auth)/career-onboarding"
+    },
+    {
+      "file": "(auth)/forgot-password/page.tsx",
+      "route": "/(auth)/forgot-password"
+    },
+    {
+      "file": "(auth)/login/page.tsx",
+      "route": "/(auth)/login"
+    },
+    {
+      "file": "(auth)/onboarding/page.tsx",
+      "route": "/(auth)/onboarding"
+    },
+    {
+      "file": "(auth)/reset-password/page.tsx",
+      "route": "/(auth)/reset-password"
+    },
+    {
+      "file": "(auth)/signin/page.tsx",
+      "route": "/(auth)/signin"
+    },
+    {
+      "file": "(auth)/signup/page.tsx",
+      "route": "/(auth)/signup"
+    },
+    {
+      "file": "(auth)/verify/page.tsx",
+      "route": "/(auth)/verify"
+    },
+    {
+      "file": "(marketing)/about/page.tsx",
+      "route": "/(marketing)/about"
+    },
+    {
+      "file": "(marketing)/features/career-analytics/page.tsx",
+      "route": "/(marketing)/features/career-analytics"
+    },
+    {
+      "file": "(marketing)/features/career-roadmap/page.tsx",
+      "route": "/(marketing)/features/career-roadmap"
+    },
+    {
+      "file": "(marketing)/features/interview-arena/page.tsx",
+      "route": "/(marketing)/features/interview-arena"
+    },
+    {
+      "file": "(marketing)/features/job-center/page.tsx",
+      "route": "/(marketing)/features/job-center"
+    },
+    {
+      "file": "(marketing)/features/learning-path/page.tsx",
+      "route": "/(marketing)/features/learning-path"
+    },
+    {
+      "file": "(marketing)/features/page.tsx",
+      "route": "/(marketing)/features"
+    },
+    {
+      "file": "(marketing)/features/reports/page.tsx",
+      "route": "/(marketing)/features/reports"
+    },
+    {
+      "file": "(marketing)/features/resume-intelligence/page.tsx",
+      "route": "/(marketing)/features/resume-intelligence"
+    },
+    {
+      "file": "(marketing)/features/skill-dna/page.tsx",
+      "route": "/(marketing)/features/skill-dna"
+    },
+    {
+      "file": "(marketing)/features/skill-gap/page.tsx",
+      "route": "/(marketing)/features/skill-gap"
+    },
+    {
+      "file": "(marketing)/features/[slug]/page.tsx",
+      "route": "/(marketing)/features/[slug]"
+    },
+    {
+      "file": "(marketing)/global-jobs/page.tsx",
+      "route": "/(marketing)/global-jobs"
+    },
+    {
+      "file": "(marketing)/interview-arena/page.tsx",
+      "route": "/(marketing)/interview-arena"
+    },
+    {
+      "file": "(marketing)/organizations/enterprises/page.tsx",
+      "route": "/(marketing)/organizations/enterprises"
+    },
+    {
+      "file": "(marketing)/organizations/page.tsx",
+      "route": "/(marketing)/organizations"
+    },
+    {
+      "file": "(marketing)/organizations/universities/page.tsx",
+      "route": "/(marketing)/organizations/universities"
+    },
+    {
+      "file": "(marketing)/passport/[slug]/page.tsx",
+      "route": "/(marketing)/passport/[slug]"
+    },
+    {
+      "file": "(marketing)/pricing/page.tsx",
+      "route": "/(marketing)/pricing"
+    },
+    {
+      "file": "(marketing)/resources/page.tsx",
+      "route": "/(marketing)/resources"
+    },
+    {
+      "file": "(marketing)/templates/cover-letter/page.tsx",
+      "route": "/(marketing)/templates/cover-letter"
+    },
+    {
+      "file": "(marketing)/templates/job-applications/page.tsx",
+      "route": "/(marketing)/templates/job-applications"
+    },
+    {
+      "file": "(marketing)/templates/page.tsx",
+      "route": "/(marketing)/templates"
+    },
+    {
+      "file": "(marketing)/templates/professional-branding/page.tsx",
+      "route": "/(marketing)/templates/professional-branding"
+    },
+    {
+      "file": "(marketing)/templates/professional-summary/page.tsx",
+      "route": "/(marketing)/templates/professional-summary"
+    },
+    {
+      "file": "(marketing)/templates/resume/page.tsx",
+      "route": "/(marketing)/templates/resume"
+    },
+    {
+      "file": "(marketing)/templates/[templateId]/page.tsx",
+      "route": "/(marketing)/templates/[templateId]"
+    },
+    {
+      "file": "(marketing)/tools/career-path/page.tsx",
+      "route": "/(marketing)/tools/career-path"
+    },
+    {
+      "file": "(marketing)/tools/interview/page.tsx",
+      "route": "/(marketing)/tools/interview"
+    },
+    {
+      "file": "(marketing)/tools/jd-analyzer/page.tsx",
+      "route": "/(marketing)/tools/jd-analyzer"
+    },
+    {
+      "file": "(marketing)/tools/jobs/page.tsx",
+      "route": "/(marketing)/tools/jobs"
+    },
+    {
+      "file": "(marketing)/tools/learning/page.tsx",
+      "route": "/(marketing)/tools/learning"
+    },
+    {
+      "file": "(marketing)/tools/linkedin-summary/page.tsx",
+      "route": "/(marketing)/tools/linkedin-summary"
+    },
+    {
+      "file": "(marketing)/tools/page.tsx",
+      "route": "/(marketing)/tools"
+    },
+    {
+      "file": "(marketing)/tools/skill-gap/page.tsx",
+      "route": "/(marketing)/tools/skill-gap"
+    },
+    {
+      "file": "admin/ai/page.tsx",
+      "route": "/admin/ai"
+    },
+    {
+      "file": "admin/analytics/page.tsx",
+      "route": "/admin/analytics"
+    },
+    {
+      "file": "admin/careers/page.tsx",
+      "route": "/admin/careers"
+    },
+    {
+      "file": "admin/jobs/page.tsx",
+      "route": "/admin/jobs"
+    },
+    {
+      "file": "admin/login/page.tsx",
+      "route": "/admin/login"
+    },
+    {
+      "file": "admin/notifications/page.tsx",
+      "route": "/admin/notifications"
+    },
+    {
+      "file": "admin/organizations/page.tsx",
+      "route": "/admin/organizations"
+    },
+    {
+      "file": "admin/page.tsx",
+      "route": "/admin"
+    },
+    {
+      "file": "admin/payments/page.tsx",
+      "route": "/admin/payments"
+    },
+    {
+      "file": "admin/resumes/page.tsx",
+      "route": "/admin/resumes"
+    },
+    {
+      "file": "admin/security/page.tsx",
+      "route": "/admin/security"
+    },
+    {
+      "file": "admin/settings/page.tsx",
+      "route": "/admin/settings"
+    },
+    {
+      "file": "admin/subscriptions/page.tsx",
+      "route": "/admin/subscriptions"
+    },
+    {
+      "file": "admin/support/page.tsx",
+      "route": "/admin/support"
+    },
+    {
+      "file": "admin/system-health/page.tsx",
+      "route": "/admin/system-health"
+    },
+    {
+      "file": "admin/users/page.tsx",
+      "route": "/admin/users"
+    },
+    {
+      "file": "contact/page.tsx",
+      "route": "/contact"
+    },
+    {
+      "file": "cts-landing/page.tsx",
+      "route": "/cts-landing"
+    },
+    {
+      "file": "design-system/page.tsx",
+      "route": "/design-system"
+    },
+    {
+      "file": "enterprise/billing/page.tsx",
+      "route": "/enterprise/billing"
+    },
+    {
+      "file": "enterprise/careers/page.tsx",
+      "route": "/enterprise/careers"
+    },
+    {
+      "file": "enterprise/integrations/page.tsx",
+      "route": "/enterprise/integrations"
+    },
+    {
+      "file": "enterprise/login/page.tsx",
+      "route": "/enterprise/login"
+    },
+    {
+      "file": "enterprise/opportunities/page.tsx",
+      "route": "/enterprise/opportunities"
+    },
+    {
+      "file": "enterprise/page.tsx",
+      "route": "/enterprise"
+    },
+    {
+      "file": "enterprise/people/page.tsx",
+      "route": "/enterprise/people"
+    },
+    {
+      "file": "enterprise/reports/page.tsx",
+      "route": "/enterprise/reports"
+    },
+    {
+      "file": "enterprise/settings/page.tsx",
+      "route": "/enterprise/settings"
+    },
+    {
+      "file": "enterprise/talent/page.tsx",
+      "route": "/enterprise/talent"
+    },
+    {
+      "file": "enterprise/teams/page.tsx",
+      "route": "/enterprise/teams"
+    },
+    {
+      "file": "free-ats-checker/page.tsx",
+      "route": "/free-ats-checker"
+    },
+    {
+      "file": "maintenance/page.tsx",
+      "route": "/maintenance"
+    },
+    {
+      "file": "offline/page.tsx",
+      "route": "/offline"
+    },
+    {
+      "file": "page.tsx",
+      "route": "/"
+    },
+    {
+      "file": "privacy/page.tsx",
+      "route": "/privacy"
+    },
+    {
+      "file": "refund/page.tsx",
+      "route": "/refund"
+    },
+    {
+      "file": "supabase-test/page.tsx",
+      "route": "/supabase-test"
+    },
+    {
+      "file": "terms/page.tsx",
+      "route": "/terms"
+    },
+    {
+      "file": "test-navigation-1/page.tsx",
+      "route": "/test-navigation-1"
+    },
+    {
+      "file": "typography-specimen/page.tsx",
+      "route": "/typography-specimen"
+    },
+    {
+      "file": "user/login/page.tsx",
+      "route": "/user/login"
+    }
+  ],
+  "componentsCount": 531,
+  "claimMatchesCount": 204,
+  "claimMatches": [
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 586,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "placeholder=\"e.g. 24 - 30 LPA\""
+    },
+    {
+      "file": "app/(app)/career-insights/page.tsx",
+      "lineNum": 204,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "<span className=\"text-base font-black text-slate-900 font-mono\">98%</span>"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 30,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "atsPassRate: number;"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 44,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "atsPassRate: 98.2,"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 56,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "atsPassRate: 96.5,"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 68,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "atsPassRate: 92.4,"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 80,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "atsPassRate: 88.6,"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 92,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "atsPassRate: 94.0,"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 115,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "\"Department,Code,Students,Readiness Score,ATS Pass Rate,Avg Salary Offer\\n\" +"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 116,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "DEPARTMENTS.map(e => `\"${e.name}\",\"${e.code}\",${e.totalStudents},${e.readinessScore}%,${e.atsPassRate}%,\"${e.avgSalaryOf"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 145,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "Real-time cohort readiness benchmarks, departmental ATS pass rates, and collective skill gap analytics."
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 185,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "<span>Avg ATS Parser Pass Rate</span>"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 262,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "<span>ATS Pass Rate</span>"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 263,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "<strong className=\"text-[#0B1535]\">{dept.atsPassRate}%</strong>"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 268,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "style={{ width: `${dept.atsPassRate}%` }}"
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 45,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "avgSalaryOffer: \"$115,000\","
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 57,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "avgSalaryOffer: \"$122,000\","
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 69,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "avgSalaryOffer: \"$95,000\","
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 81,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "avgSalaryOffer: \"$85,000\","
+    },
+    {
+      "file": "app/(app)/institution/page.tsx",
+      "lineNum": 93,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "avgSalaryOffer: \"$92,000\","
+    },
+    {
+      "file": "app/(app)/profile/page.tsx",
+      "lineNum": 120,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "expectedSalary: \"16 - 24 LPA\","
+    },
+    {
+      "file": "app/(app)/resume/report/[analysisId]/page.tsx",
+      "lineNum": 107,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "• Architected multi-region distributed microservices in TypeScript and Node.js handling 14,000 requests per minute with "
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 73,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$160,000 - $210,000\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 74,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹32 - 48 LPA\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 108,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$220,000 - $310,000\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 109,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹45 - 70 LPA\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 143,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$300,000 - $480,000\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 144,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹60 - 95 LPA\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 177,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$195,000 - $260,000\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 178,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹38 - 58 LPA\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 211,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$150,000 - $190,000\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 212,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹30 - 45 LPA\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 245,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$180,000 - $240,000\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 246,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹35 - 52 LPA\","
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 297,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ id: \"t1\", company: \"Vercel\", role: \"Senior Full-Stack AI Engineer\", salary: \"$180,000\", status: \"Interviewing\", applie"
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 298,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ id: \"t2\", company: \"Stripe\", role: \"Staff Data Engineer\", salary: \"$210,000\", status: \"Applied\", appliedDate: \"2026-07"
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 375,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ label: \"Avg Salary (US)\", val: \"$185,000\", color: \"text-navy-900\" },"
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 376,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ label: \"Avg Salary (IN)\", val: \"₹38 LPA\", color: \"text-emerald-600\" },"
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 467,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "placeholder=\"Salary Package (e.g. $180,000)\""
+    },
+    {
+      "file": "app/(marketing)/global-jobs/page.tsx",
+      "lineNum": 482,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salary: newJobSalary || \"$160,000\","
+    },
+    {
+      "file": "app/(marketing)/organizations/enterprises/page.tsx",
+      "lineNum": 99,
+      "rule": "Unverified scale or client logos",
+      "snippet": "{ value: \"500+\", label: \"500+ Candidates / mo\" },"
+    },
+    {
+      "file": "app/(marketing)/organizations/page.tsx",
+      "lineNum": 26,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "Equip student batches with deterministic ATS pass rates before day-1 placement drives, and help talent acquisition teams"
+    },
+    {
+      "file": "app/(marketing)/organizations/page.tsx",
+      "lineNum": 145,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "<span className=\"font-mono text-[10px] text-[#758196] block uppercase\">ATS First-Pass Rate</span>"
+    },
+    {
+      "file": "app/(marketing)/organizations/page.tsx",
+      "lineNum": 55,
+      "rule": "Unverified scale or client logos",
+      "snippet": "<span><strong>Batch-wide ATS Readiness Audit:</strong> Upload 500+ student resumes; receive department-wise pass/fail ra"
+    },
+    {
+      "file": "app/(marketing)/organizations/universities/page.tsx",
+      "lineNum": 139,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "description=\"Real-time visibility into batch ATS scores, department pass rates, and verified skill gaps.\""
+    },
+    {
+      "file": "app/(marketing)/pricing/page.tsx",
+      "lineNum": 474,
+      "rule": "Unverified scale or client logos",
+      "snippet": "Equip your entire graduating engineering or management batch (100 to 1,500+ students). Includes central placement coordi"
+    },
+    {
+      "file": "app/(marketing)/templates/cover-letter/page.tsx",
+      "lineNum": 90,
+      "rule": "Unverified scale or client logos",
+      "snippet": "My background gives me a distinct engineering perspective: I understand both the business rationale behind financial dat"
+    },
+    {
+      "file": "app/(marketing)/templates/cover-letter/page.tsx",
+      "lineNum": 102,
+      "rule": "Unverified scale or client logos",
+      "snippet": "highlights: [\"Bridges analytical background\", \"Real 500+ user project proof\", \"No generic apology for non-traditional ba"
+    },
+    {
+      "file": "app/(marketing)/templates/page.tsx",
+      "lineNum": 119,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "\"Reduced annual cloud compute expenditure by $140,000 through automated spot instance scheduling and ARM Graviton node m"
+    },
+    {
+      "file": "app/(marketing)/templates/professional-summary/page.tsx",
+      "lineNum": 72,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "content: `Staff Platform Architect with 9 years of experience leading cloud infrastructure and distributed platforms. Di"
+    },
+    {
+      "file": "app/(marketing)/templates/professional-summary/page.tsx",
+      "lineNum": 83,
+      "rule": "Unverified scale or client logos",
+      "snippet": "content: `Software Engineer combining 4 years of quantitative financial analysis with production full-stack engineering "
+    },
+    {
+      "file": "app/(marketing)/templates/resume/page.tsx",
+      "lineNum": 110,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "\"Reduced annual cloud compute expenditure by $140,000 through automated spot instance scheduling and ARM Graviton node m"
+    },
+    {
+      "file": "app/(marketing)/templates/[templateId]/page.tsx",
+      "lineNum": 108,
+      "rule": "Response-rate benchmark claims",
+      "snippet": "badge: \"High Response Rate\","
+    },
+    {
+      "file": "app/admin/system-health/page.tsx",
+      "lineNum": 157,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "99.98% UPTIME"
+    },
+    {
+      "file": "app/design-system/page.tsx",
+      "lineNum": 553,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "<th className=\"py-3 px-4 font-bold text-right\">Pass Rate</th>"
+    },
+    {
+      "file": "components/landing/stats.tsx",
+      "lineNum": 18,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "value: \"98%\","
+    },
+    {
+      "file": "components/landing/stats.tsx",
+      "lineNum": 19,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "label: \"ATS Pass Rate\","
+    },
+    {
+      "file": "src/components/about/CareerIntelligenceSection.tsx",
+      "lineNum": 18,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Senior Backend Engineer\", match: \"94%\", salary: \"₹28 - 36 LPA\", timeframe: \"Immediate\" },"
+    },
+    {
+      "file": "src/components/about/CareerIntelligenceSection.tsx",
+      "lineNum": 19,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Staff Distributed Systems Engineer\", match: \"82%\", salary: \"₹45 - 60 LPA\", timeframe: \"18 Months\" },"
+    },
+    {
+      "file": "src/components/about/CareerIntelligenceSection.tsx",
+      "lineNum": 20,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Engineering Manager / Lead\", match: \"76%\", salary: \"₹40 - 55 LPA\", timeframe: \"2 Years\" },"
+    },
+    {
+      "file": "src/components/about/CareerIntelligenceSection.tsx",
+      "lineNum": 21,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Principal Architect\", match: \"68%\", salary: \"₹65 - 85 LPA\", timeframe: \"3 - 5 Years\" },"
+    },
+    {
+      "file": "src/components/auth/AuthLayout.tsx",
+      "lineNum": 75,
+      "rule": "SOC2 certification claim",
+      "snippet": "<span>SOC2 certified · 100% private data isolation</span>"
+    },
+    {
+      "file": "src/components/auth/AuthLayout.tsx",
+      "lineNum": 75,
+      "rule": "100% private / isolated claim",
+      "snippet": "<span>SOC2 certified · 100% private data isolation</span>"
+    },
+    {
+      "file": "src/components/career-path/AICareerCoachDrawer.tsx",
+      "lineNum": 30,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "\"Can I realistically reach a ₹15-20 LPA package in 12 months?\","
+    },
+    {
+      "file": "src/components/career-path/AICareerCoachDrawer.tsx",
+      "lineNum": 89,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "replyText = `Yes, reaching **₹15-20 LPA** within 12-18 months is realistic for an AI Engineer in India if you master pro"
+    },
+    {
+      "file": "src/components/career-path/CareerBranchSimulator.tsx",
+      "lineNum": 38,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryRangeIndia: \"₹14-22 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerBranchSimulator.tsx",
+      "lineNum": 55,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryRangeIndia: \"₹16-26 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerBranchSimulator.tsx",
+      "lineNum": 72,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryRangeIndia: \"₹12-18 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerBranchSimulator.tsx",
+      "lineNum": 89,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryRangeIndia: \"₹18-30 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerBranchSimulator.tsx",
+      "lineNum": 106,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryRangeIndia: \"₹14-22 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 49,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$45,000 - $65,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 65,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹12-18 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 66,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$130,000 - $165,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 80,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹10-16 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 81,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$120,000 - $155,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 95,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹14-20 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 96,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$140,000 - $175,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 112,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹18-28 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 113,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$160,000 - $200,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 127,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹18-26 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 128,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$155,000 - $195,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 142,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹22-32 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 143,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$175,000 - $225,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 158,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹35-50 LPA\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 159,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$220,000 - $310,000\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 173,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryIndia: \"₹60-90 LPA+\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 174,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$320,000 - $480,000+\","
+    },
+    {
+      "file": "src/components/career-path/CareerMapTree.tsx",
+      "lineNum": 189,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "salaryUS: \"$500,000+\","
+    },
+    {
+      "file": "src/components/hero/HeroResumeShowcase.tsx",
+      "lineNum": 301,
+      "rule": "98% ATS pass rate or unverified pass rate",
+      "snippet": "HIREVIX AI REWRITE (98% Recruiter Impact)"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 26,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Cloud & Distributed Systems Engineer\", starting: \"₹12 LPA\", staff: \"₹28 LPA\", fit: \"96% Direct Fit\", timeline: "
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 27,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"AI/ML Application Engineer\", starting: \"₹16 LPA\", staff: \"₹34 LPA\", fit: \"92% Fit\", timeline: \"6-8 Months\" },"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 28,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"DevOps & Cloud SRE Lead\", starting: \"₹14 LPA\", staff: \"₹30 LPA\", fit: \"94% Fit\", timeline: \"4-6 Months\" }"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 40,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Robotics & Embedded Systems Lead\", starting: \"₹10 LPA\", staff: \"₹22 LPA\", fit: \"92% Synergy\", timeline: \"5-7 Mo"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 41,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Technical Program Manager (Hardware/Auto)\", starting: \"₹12 LPA\", staff: \"₹25 LPA\", fit: \"88% Fit\", timeline: \"4"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 42,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Data-Driven Supply Chain Architect\", starting: \"₹10 LPA\", staff: \"₹20 LPA\", fit: \"90% Fit\", timeline: \"3-5 Mont"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 54,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Quantitative Financial Analyst\", starting: \"₹10 LPA\", staff: \"₹24 LPA\", fit: \"95% Direct Fit\", timeline: \"3-5 M"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 55,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Fintech Product & Growth Manager\", starting: \"₹14 LPA\", staff: \"₹26 LPA\", fit: \"88% Fit\", timeline: \"5-7 Months"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 56,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Enterprise BI & SQL Data Lead\", starting: \"₹9 LPA\", staff: \"₹20 LPA\", fit: \"92% Fit\", timeline: \"4-6 Months\" }"
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 68,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"Product & Interaction Designer (UI/UX)\", starting: \"₹10 LPA\", staff: \"₹22 LPA\", fit: \"94% Synergy\", timeline: \""
+    },
+    {
+      "file": "src/components/landing/DegreeCareerExplorerSection.tsx",
+      "lineNum": 69,
+      "rule": "Unsourced salary ranges / boost claims",
+      "snippet": "{ role: \"AI Prompt & Interaction Strategist\", starting: \"₹12 LPA\", staff: \"₹25 LPA\", fit: \"89% Fit\", timeline: \"3-5 Mont"
+    }
+  ],
+  "totalHexOccurrences": 23149,
+  "hexCounts": {
+    "#102844": 3023,
+    "#FDFCFB": 3,
+    "#601830": 7,
+    "#110D12": 3,
+    "#171219": 3,
+    "#766B72": 147,
+    "#F9FAFB": 97,
+    "#111827": 364,
+    "#E5E7EB": 425,
+    "#9CA3AF": 42,
+    "#FAF9F7": 160,
+    "#ECEAE6": 108,
+    "#6B7280": 338,
+    "#171717": 463,
+    "#E5E2DC": 48,
+    "#0F172A": 49,
+    "#E5EAF1": 643,
+    "#536174": 489,
+    "#172B45": 558,
+    "#F4F6F9": 371,
+    "#CCD5E0": 24,
+    "#18794E": 176,
+    "#FAFAFA": 31,
+    "#EEF2F6": 179,
+    "#FFFDF9": 1,
+    "#1E191B": 12,
+    "#F0E6EC": 10,
+    "#776B70": 157,
+    "#F9F2F6": 7,
+    "#FBF7FA": 4,
+    "#246342": 52,
+    "#FCF9FB": 1,
+    "#FAF7F9": 2,
+    "#8F818A": 1,
+    "#0B1D33": 68,
+    "#E8F8F0": 7,
+    "#1FAE6B": 260,
+    "#DC2626": 52,
+    "#DCE3F5": 758,
+    "#4A5578": 816,
+    "#0B1535": 781,
+    "#F5F7FC": 369,
+    "#071540": 1026,
+    "#0A1F5C": 149,
+    "#5B84FF": 21,
+    "#E8EEFF": 95,
+    "#2F5BFF": 344,
+    "#CAD5EE": 5,
+    "#FF8A3D": 30,
+    "#666666": 4,
+    "#FAF0F2": 5,
+    "#777777": 1,
+    "#FAF8F8": 3,
+    "#BE123C": 10,
+    "#FEE2E2": 3,
+    "#FCA5A5": 3,
+    "#ECE2E4": 1,
+    "#FCFCFD": 15,
+    "#FFF5F7": 11,
+    "#F8FAFC": 137,
+    "#EAE6DF": 12,
+    "#E2DDD5": 35,
+    "#090D16": 17,
+    "#245FA8": 63,
+    "#19395F": 331,
+    "#FFFFFF": 330,
+    "#758196": 110,
+    "#E7E3E3": 27,
+    "#F8F8FA": 71,
+    "#D8CEC7": 5,
+    "#EEE8E3": 13,
+    "#237A57": 16,
+    "#B42318": 58,
+    "#FDECEC": 1,
+    "#EAF5EF": 4,
+    "#0B1220": 105,
+    "#555555": 4,
+    "#E2E8F0": 176,
+    "#D97706": 30,
+    "#2563EB": 8,
+    "#E8F6EF": 17,
+    "#D2EEDE": 1,
+    "#FDF2F2": 10,
+    "#F9D2D4": 6,
+    "#F0FAF4": 10,
+    "#D0F0DE": 10,
+    "#FDF9F0": 10,
+    "#9A6700": 33,
+    "#FCEECF": 8,
+    "#FFF9F2": 1,
+    "#FEE4C3": 1,
+    "#7A3E00": 2,
+    "#C96400": 1,
+    "#5C2E00": 1,
+    "#EBF1FA": 16,
+    "#EEF0FF": 10,
+    "#4B5BD6": 31,
+    "#FCFBF9": 5,
+    "#EEE9E0": 408,
+    "#0E0C0D": 1,
+    "#737373": 37,
+    "#CFD7E2": 182,
+    "#16101A": 133,
+    "#4F46E5": 10,
+    "#7C3AED": 21,
+    "#FFF1F2": 5,
+    "#E11D48": 16,
+    "#FECDD3": 1,
+    "#FFFBEB": 12,
+    "#FDE68A": 3,
+    "#EFF6FF": 2,
+    "#BFDBFE": 1,
+    "#F0FDF4": 25,
+    "#BBF7D0": 14,
+    "#FAFAFC": 2,
+    "#7A1F32": 21,
+    "#5E1726": 3,
+    "#7A1527": 7,
+    "#117A6F": 21,
+    "#473D44": 43,
+    "#1F8A5B": 79,
+    "#C98A1B": 40,
+    "#204672": 36,
+    "#4A3F45": 17,
+    "#C2272D": 29,
+    "#FEF2F2": 12,
+    "#3B4BB6": 2,
+    "#A67114": 1,
+    "#0D635A": 1,
+    "#E8F8F5": 2,
+    "#7A4FC2": 13,
+    "#663FAF": 1,
+    "#E0603F": 14,
+    "#C94F30": 1,
+    "#F2F0EB": 25,
+    "#475569": 45,
+    "#334155": 26,
+    "#CBD5E1": 40,
+    "#94A3B8": 39,
+    "#73112C": 2,
+    "#F1F5F9": 27,
+    "#FBF3F5": 4,
+    "#EDF4FC": 2,
+    "#EBF7F0": 7,
+    "#90B0D5": 18,
+    "#B66B85": 6,
+    "#FFF2D6": 3,
+    "#80500D": 9,
+    "#10A37F": 1,
+    "#4285F4": 5,
+    "#D97757": 1,
+    "#0E0709": 6,
+    "#8A1F38": 108,
+    "#0A0406": 3,
+    "#0D0709": 3,
+    "#090305": 1,
+    "#101010": 19,
+    "#FFFAF4": 5,
+    "#E8DDE3": 9,
+    "#371931": 14,
+    "#29232A": 3,
+    "#6F626B": 6,
+    "#F1E7EF": 2,
+    "#492440": 2,
+    "#281323": 4,
+    "#0B0507": 4,
+    "#A81F25": 1,
+    "#FFF8F9": 1,
+    "#B69A68": 14,
+    "#9A9094": 10,
+    "#6B6266": 43,
+    "#D9D1CD": 10,
+    "#16A068": 27,
+    "#A49D98": 2,
+    "#5F5F5F": 220,
+    "#0D9488": 2,
+    "#059669": 29,
+    "#9E1C44": 1,
+    "#34A853": 3,
+    "#FBBC05": 2,
+    "#EA4335": 2,
+    "#1F8A7A": 1,
+    "#E4F1EE": 1,
+    "#F5C2C7": 1,
+    "#FCEAEA": 4,
+    "#E7DFDB": 1,
+    "#F6E3E6": 6,
+    "#EBC4CB": 2,
+    "#FFE3D3": 6,
+    "#F1EAFD": 11,
+    "#E4F6F5": 10,
+    "#A13C3C": 34,
+    "#875B19": 74,
+    "#286548": 173,
+    "#F8E8E6": 13,
+    "#F7EEDC": 24,
+    "#E6F1E8": 52,
+    "#FFFCF7": 396,
+    "#DED7CC": 677,
+    "#817981": 178,
+    "#252326": 403,
+    "#625B60": 262,
+    "#E4E9DF": 27,
+    "#A8B39D": 34,
+    "#53634D": 36,
+    "#365E80": 29,
+    "#E8F0F7": 10,
+    "#B39A72": 82,
+    "#C8BFB2": 16,
+    "#EAE0CF": 45,
+    "#D6CEC9": 2,
+    "#E3F6EC": 8,
+    "#2E2A9B": 7,
+    "#0A5C59": 5,
+    "#0E8F8A": 19,
+    "#FFF5DB": 5,
+    "#8A5A00": 5,
+    "#E8A317": 11,
+    "#0B6B43": 7,
+    "#4B2A94": 7,
+    "#7C4DDB": 4,
+    "#FFEBE3": 2,
+    "#9A3414": 2,
+    "#F0643C": 2,
+    "#ECE7E4": 2,
+    "#1B1416": 5,
+    "#D92D20": 3,
+    "#FEF0EE": 1,
+    "#7A1230": 8,
+    "#F3D7DF": 4,
+    "#F5FAF7": 12,
+    "#FFF9EC": 3,
+    "#FCEAEB": 12,
+    "#A8E1CD": 8,
+    "#D5D9FB": 2,
+    "#111111": 32,
+    "#F9F9FB": 2,
+    "#B4233D": 3,
+    "#F43F5E": 3,
+    "#10B981": 39,
+    "#64748B": 118,
+    "#FEE4E2": 2,
+    "#B9E9E4": 1,
+    "#E9E3E5": 16,
+    "#F0EAEB": 3,
+    "#FF5F56": 1,
+    "#FFBD2E": 7,
+    "#27C93F": 1,
+    "#171417": 14,
+    "#F5E9ED": 8,
+    "#7A1735": 25,
+    "#F5F2F1": 3,
+    "#625D61": 7,
+    "#8C888B": 3,
+    "#EFE9EB": 1,
+    "#AA3B5D": 8,
+    "#16A34A": 81,
+    "#15803D": 51,
+    "#FDF9FA": 1,
+    "#787884": 4,
+    "#FFF5F5": 3,
+    "#FED7D7": 1,
+    "#C53030": 1,
+    "#FEB2B2": 1,
+    "#4A5568": 1,
+    "#86EFAC": 2,
+    "#1A202C": 1,
+    "#922447": 2,
+    "#2D3748": 2,
+    "#0A0A0C": 1,
+    "#7A1E3A": 15,
+    "#EBC3D2": 8,
+    "#121216": 1,
+    "#F7E7ED": 4,
+    "#141418": 1,
+    "#E7F6F0": 1,
+    "#12805C": 2,
+    "#FFF4DC": 5,
+    "#A56600": 5,
+    "#A7F3D0": 2,
+    "#DDD6FE": 4,
+    "#541228": 1,
+    "#171719": 22,
+    "#E7E4E1": 25,
+    "#F8ECEF": 5,
+    "#5F6065": 19,
+    "#F5F3F1": 2,
+    "#909196": 5,
+    "#3B0A1A": 1,
+    "#B13A5B": 2,
+    "#217A52": 9,
+    "#252528": 1,
+    "#F3DDE4": 1,
+    "#4B5563": 61,
+    "#FAFBFD": 7,
+    "#8B1E3F": 5,
+    "#F3F4F6": 36,
+    "#D1D5DB": 19,
+    "#090909": 7,
+    "#F7F4F4": 12,
+    "#B9B2B4": 19,
+    "#161313": 7,
+    "#E4E2DE": 108,
+    "#16805C": 31,
+    "#116347": 1,
+    "#356AE6": 31,
+    "#2855BA": 1,
+    "#6352B8": 50,
+    "#4B3E8C": 1,
+    "#B7791F": 76,
+    "#8C5D17": 1,
+    "#EAF5EE": 3,
+    "#521025": 2,
+    "#FAFAF8": 12,
+    "#6366F1": 11,
+    "#E6ECF7": 34,
+    "#F4F7FC": 53,
+    "#181818": 32,
+    "#F7F7F5": 4,
+    "#E6E4E0": 37,
+    "#D5D2CC": 7,
+    "#858585": 12,
+    "#F1F1EE": 3,
+    "#050505": 7,
+    "#961D3B": 8,
+    "#C5D3E8": 15,
+    "#1E293B": 12,
+    "#3F6B50": 7,
+    "#A32F2F": 8,
+    "#A9812F": 11,
+    "#F7F2E9": 2,
+    "#3F6B4A": 28,
+    "#EDF5F0": 4,
+    "#3B0713": 2,
+    "#12080D": 1,
+    "#0D0D0D": 2,
+    "#3D66A8": 126,
+    "#430011": 3,
+    "#0A0D1B": 2,
+    "#0B0B0F": 2,
+    "#1A0A10": 1,
+    "#A52E42": 1,
+    "#E2A2AC": 4,
+    "#000": 12,
+    "#374151": 41,
+    "#DCFCE7": 6,
+    "#166534": 23,
+    "#1F2937": 7,
+    "#FED7AA": 3,
+    "#FFF7ED": 4,
+    "#9A3412": 4,
+    "#C2410C": 6,
+    "#991B1B": 4,
+    "#7F1D1D": 1,
+    "#B91C1C": 1,
+    "#14532D": 3,
+    "#11182D": 1,
+    "#0F766E": 2,
+    "#0284C7": 7,
+    "#B45309": 3,
+    "#0369A1": 7,
+    "#F0F9FF": 7,
+    "#047857": 7,
+    "#ECFDF5": 8,
+    "#9F1239": 3,
+    "#1C1917": 1,
+    "#F5F1E9": 12,
+    "#E5DED3": 27,
+    "#62545A": 4,
+    "#CCB8C0": 4,
+    "#F1EAE5": 4,
+    "#D9CDD6": 6,
+    "#FAF8F6": 10,
+    "#E7E1DE": 7,
+    "#0D0408": 1,
+    "#14060E": 1,
+    "#0A0206": 1,
+    "#E8F3EA": 20,
+    "#1D1D1F": 6,
+    "#2D5A27": 4,
+    "#8A6D3B": 3,
+    "#1E40AF": 2,
+    "#B4D8C1": 10,
+    "#F5C2C2": 2,
+    "#065F46": 3,
+    "#B3263E": 3,
+    "#FDF0F2": 1,
+    "#0C2340": 1,
+    "#3395FF": 1,
+    "#FC8019": 2,
+    "#7C5CFF": 19,
+    "#E0508F": 5,
+    "#E5484D": 21,
+    "#A3DFC0": 3,
+    "#FCF4E8": 5,
+    "#F4DBAF": 2,
+    "#EFF8F7": 3,
+    "#B8C4EE": 29,
+    "#F2F4FD": 4,
+    "#FDF5F2": 3,
+    "#1A367E": 3,
+    "#E8F7F0": 5,
+    "#FFC857": 1,
+    "#7A85A4": 24,
+    "#F5A524": 16,
+    "#FEF6E9": 2,
+    "#12B5A6": 1,
+    "#D4D8FC": 2,
+    "#B2E7E4": 1,
+    "#DAC7FA": 2,
+    "#B6ECCF": 1,
+    "#FDE4A4": 1,
+    "#FCCDC0": 1,
+    "#2B5A8F": 2,
+    "#8E828A": 2,
+    "#F6D99C": 2,
+    "#D2E4D8": 3,
+    "#FECACA": 6,
+    "#08080C": 1,
+    "#3B82F6": 3,
+    "#93C5FD": 2,
+    "#000000": 2,
+    "#E8E5E2": 54,
+    "#D0CBC4": 1,
+    "#8B5CF6": 20,
+    "#0EA5E9": 14,
+    "#F59E0B": 28,
+    "#F97316": 3,
+    "#EC4899": 4,
+    "#14B8A6": 2,
+    "#635BFF": 3,
+    "#5E6AD2": 2,
+    "#F5F5F5": 2,
+    "#C9A96E": 17,
+    "#7A1730": 3,
+    "#C9975A": 1,
+    "#6D001A": 1,
+    "#C0506A": 1,
+    "#DDD6D5": 3,
+    "#151515": 2,
+    "#57575F": 3,
+    "#F6F3F2": 3,
+    "#F5D5DD": 1,
+    "#167049": 1,
+    "#9E1B21": 1,
+    "#121212": 3,
+    "#F0F5FF": 1,
+    "#D1E0FF": 1,
+    "#EADCBF": 1,
+    "#EEDBC4": 1,
+    "#FBF3E8": 1,
+    "#A9722F": 1,
+    "#EFC8CD": 1,
+    "#FAEAEC": 2,
+    "#A1303A": 2,
+    "#FFF": 4,
+    "#650F27": 1,
+    "#142": 1,
+    "#125955": 2,
+    "#E2EAF4": 1,
+    "#FEF3F2": 1,
+    "#131116": 1,
+    "#0A0A0A": 2,
+    "#EEF0FC": 3,
+    "#E6F5F3": 1,
+    "#FCF6E8": 1,
+    "#F3EEFA": 1,
+    "#FDF0EC": 2,
+    "#BAC7E5": 4,
+    "#D5E2FF": 1,
+    "#C2D4FF": 1,
+    "#D1242F": 1,
+    "#9E1B23": 1,
+    "#C2415D": 1,
+    "#0C0C10": 5,
+    "#6D0F2A": 15,
+    "#27272A": 57,
+    "#05060A": 1,
+    "#F8D2D5": 1,
+    "#FDF0F0": 2,
+    "#FDF4F6": 2,
+    "#F7F4FD": 2,
+    "#F3B5B8": 2,
+    "#8F193C": 8,
+    "#FFF8E6": 4,
+    "#8B1E2D": 1,
+    "#0B0F17": 4,
+    "#9EB6D9": 13,
+    "#E4E0DD": 1,
+    "#7D0020": 1,
+    "#6E6E6E": 2,
+    "#E6E2DF": 2,
+    "#8A8A8A": 123,
+    "#D5D0CC": 1,
+    "#C49A53": 3,
+    "#365B68": 2,
+    "#EAF2F5": 1,
+    "#E5D5D8": 4,
+    "#EFECE8": 1,
+    "#22C55E": 35,
+    "#5E0C1C": 1,
+    "#F3DEE3": 1,
+    "#4A3E42": 1,
+    "#171418": 12,
+    "#626262": 133,
+    "#E3DCD1": 2,
+    "#EAE4DB": 1,
+    "#2B3A4D": 1,
+    "#D1D8F8": 1,
+    "#BDE3DE": 1,
+    "#F7E5C3": 1,
+    "#DFD3F7": 1,
+    "#F8D2C6": 1,
+    "#FF2E55": 12,
+    "#FF8C38": 4,
+    "#34D399": 12,
+    "#F8F7FF": 1,
+    "#6D4AFF": 2,
+    "#FFF3F7": 11,
+    "#D89AAA": 10,
+    "#ECECEC": 24,
+    "#F5F5F7": 9,
+    "#120F17": 1,
+    "#A63A5C": 2,
+    "#A22C5A": 2,
+    "#0E0E12": 8,
+    "#FF5F57": 6,
+    "#28C840": 6,
+    "#6E6E78": 40,
+    "#E07A9A": 1,
+    "#5227FF": 1,
+    "#FF9FFC": 1,
+    "#0B0B0B": 29,
+    "#141414": 10,
+    "#B8B8BF": 5,
+    "#D4BA85": 2,
+    "#EF4444": 12,
+    "#818CF8": 11,
+    "#FBBF24": 6,
+    "#F472B6": 5,
+    "#38BDF8": 6,
+    "#0A0A12": 13,
+    "#EEF2FF": 4,
+    "#EBF1FD": 8,
+    "#D3E2FB": 2,
+    "#F6F5F2": 28,
+    "#EFEBFA": 9,
+    "#147D7E": 40,
+    "#E6F4F4": 4,
+    "#E8F5EE": 4,
+    "#FEF7EC": 3,
+    "#FDE8E8": 3,
+    "#F8B4B4": 2,
+    "#106566": 1,
+    "#FAF5F8": 3,
+    "#FFF9FA": 1,
+    "#FAF5F7": 2,
+    "#E8E5E0": 2,
+    "#291B23": 16,
+    "#09090D": 1,
+    "#8C1B3B": 2,
+    "#5E1227": 2,
+    "#6A122A": 2,
+    "#4E0E20": 2,
+    "#4A3D94": 1,
+    "#1A1A1A": 3,
+    "#333333": 8,
+    "#18181B": 7,
+    "#F39EB0": 16,
+    "#911D3E": 6,
+    "#141416": 11,
+    "#56101B": 4,
+    "#430C15": 3,
+    "#FDF8F9": 2,
+    "#E07A8B": 3,
+    "#C4435F": 1,
+    "#0F0B0C": 19,
+    "#2F6B57": 25,
+    "#0F0F11": 1,
+    "#D5DCE5": 27,
+    "#0C1F35": 10,
+    "#0F6061": 2,
+    "#DCD6F7": 4,
+    "#F6E0B5": 2,
+    "#F8EBF0": 1,
+    "#F0EEEB": 3,
+    "#C4E8E8": 1,
+    "#9A9A9A": 1,
+    "#2855C0": 2,
+    "#07070A": 1,
+    "#0E0D12": 2,
+    "#121118": 1,
+    "#181622": 1,
+    "#0B0B0C": 1,
+    "#0891B2": 6,
+    "#9B8AFB": 1,
+    "#404040": 1,
+    "#3E4EB8": 1,
+    "#0C0C14": 3,
+    "#E0C58A": 8,
+    "#C9A86A": 2,
+    "#A91F42": 13,
+    "#160D12": 8,
+    "#542033": 7,
+    "#4A0D1C": 5,
+    "#A7A0A3": 11,
+    "#7A1830": 9,
+    "#181215": 2,
+    "#261A20": 20,
+    "#141114": 10,
+    "#F5F1F2": 15,
+    "#302128": 1,
+    "#706A6D": 7,
+    "#0D0B0D": 7,
+    "#941D3A": 1,
+    "#C52A50": 1,
+    "#78350F20": 1,
+    "#F59E0B30": 1,
+    "#FF9900": 1,
+    "#2496ED": 1,
+    "#0668E1": 1,
+    "#326CE5": 1,
+    "#A78BFA": 3,
+    "#0077B5": 13,
+    "#0A3D6B": 1,
+    "#DB2777": 1,
+    "#10284415": 1,
+    "#1A1A2E": 1,
+    "#2D2D4A": 1,
+    "#44444E": 2,
+    "#0C0C12": 4,
+    "#8E8E93": 1,
+    "#F5E7EA": 5,
+    "#EAF3EE": 14,
+    "#2F7D59": 9,
+    "#EAE5E3": 3,
+    "#FEFCE8": 3,
+    "#CA8A04": 7,
+    "#F5F2F0": 6,
+    "#F3F1F0": 3,
+    "#F0EBEA": 3,
+    "#FEF6EE": 1,
+    "#D47728": 1,
+    "#F0EBEB": 6,
+    "#ECE7E8": 6,
+    "#EEF3FF": 4,
+    "#F2EEFA": 1,
+    "#7654C7": 1,
+    "#B88A18": 1,
+    "#581C87": 1,
+    "#B5B0B1": 2,
+    "#F7F5F4": 1,
+    "#F8F6F4": 1,
+    "#854D0E": 1,
+    "#A16207": 1,
+    "#191518": 2,
+    "#2D252B": 3,
+    "#141013": 1,
+    "#282126": 1,
+    "#9AA5B5": 4,
+    "#D8E8DC": 1,
+    "#146340": 1,
+    "#EBF5EE": 6,
+    "#3B5998": 31,
+    "#E3E8F8": 7,
+    "#D5D2CD": 54,
+    "#EAE8E4": 4,
+    "#2D4373": 2,
+    "#F1F0ED": 7,
+    "#73706D": 30,
+    "#F0F9F5": 1,
+    "#DFF3EA": 1,
+    "#D5DFF6": 1,
+    "#FFFAED": 1,
+    "#F7E8BE": 1,
+    "#8A5A12": 1,
+    "#242424": 8,
+    "#EEEAFB": 1,
+    "#493A96": 1,
+    "#F8F7FD": 1,
+    "#DDD8F2": 1,
+    "#FEF3C7": 1,
+    "#D6C0C5": 1,
+    "#0B0F19": 1,
+    "#171E3F": 1,
+    "#E5E1DB": 1,
+    "#6D6763": 1,
+    "#E7DED8": 1,
+    "#444444": 11,
+    "#222222": 11,
+    "#4A4A4A": 27,
+    "#2C2C2C": 9,
+    "#3A3A3A": 21,
+    "#2D2D2D": 17,
+    "#EBE8E3": 12,
+    "#F1EBEF": 1,
+    "#D8D5D0": 1,
+    "#F4F3F0": 1,
+    "#172554": 2,
+    "#FFFFFF40": 2,
+    "#F0EFEB": 1,
+    "#2B2B2B": 4,
+    "#10152C": 1,
+    "#2A2A2A": 5,
+    "#7A1C38": 1,
+    "#1D4ED8": 1,
+    "#DBEAFE": 1,
+    "#115E59": 1,
+    "#F0FDFA": 1,
+    "#CCFBF1": 1,
+    "#D1FAE5": 1,
+    "#4338CA": 1,
+    "#3730A3": 1,
+    "#E0E7FF": 1,
+    "#7E22CE": 1,
+    "#6B21A8": 1,
+    "#FAF5FF": 1,
+    "#F3E8FF": 1,
+    "#FFE4E6": 1,
+    "#FFEDD5": 1,
+    "#78350F": 1,
+    "#451A03": 1,
+    "#FDF8F6": 1,
+    "#EFEBE9": 1,
+    "#262626": 1,
+    "#525252": 1,
+    "#E5E5E5": 1,
+    "#F4F4F5": 1,
+    "#E4E4E7": 1
+  },
+  "sampleHexOccurrences": [
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 90,
+      "hex": "#102844",
+      "snippet": "badgeText: \"text-[#102844]\","
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 249,
+      "hex": "#FDFCFB",
+      "snippet": "<div className=\"min-h-screen bg-[#FDFCFB] text-slate-900 font-sans pb-16 selection:bg-[#102844]/10 s"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 249,
+      "hex": "#102844",
+      "snippet": "<div className=\"min-h-screen bg-[#FDFCFB] text-slate-900 font-sans pb-16 selection:bg-[#102844]/10 s"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 249,
+      "hex": "#102844",
+      "snippet": "<div className=\"min-h-screen bg-[#FDFCFB] text-slate-900 font-sans pb-16 selection:bg-[#102844]/10 s"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 258,
+      "hex": "#102844",
+      "snippet": "<span className=\"p-1.5 rounded-lg bg-[#102844]/10 text-[#102844]\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 258,
+      "hex": "#102844",
+      "snippet": "<span className=\"p-1.5 rounded-lg bg-[#102844]/10 text-[#102844]\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 281,
+      "hex": "#102844",
+      "snippet": "className=\"w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100/70 hover:bg-slate-100 focus:bg-white border"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 281,
+      "hex": "#102844",
+      "snippet": "className=\"w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100/70 hover:bg-slate-100 focus:bg-white border"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 292,
+      "hex": "#102844",
+      "snippet": "<RefreshCw size={14} className={refreshing ? \"animate-spin text-[#102844]\" : \"\"} />"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 298,
+      "hex": "#102844",
+      "snippet": "className=\"inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#102844] hover:bg-[#601830] tex"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 298,
+      "hex": "#601830",
+      "snippet": "className=\"inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#102844] hover:bg-[#601830] tex"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 298,
+      "hex": "#102844",
+      "snippet": "className=\"inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#102844] hover:bg-[#601830] tex"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 329,
+      "hex": "#102844",
+      "snippet": "<h3 className=\"text-xl font-extrabold text-[#102844] mt-0.5\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 333,
+      "hex": "#102844",
+      "snippet": "<div className=\"w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-[#102844]\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 400,
+      "hex": "#102844",
+      "snippet": "className=\"p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:bord"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 406,
+      "hex": "#102844",
+      "snippet": "<h4 className=\"text-xs font-bold text-slate-900 group-hover:text-[#102844] transition-colors leading"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 472,
+      "hex": "#102844",
+      "snippet": "className=\"p-1 rounded-md text-slate-400 hover:text-[#102844] hover:bg-rose-50 transition-colors\""
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 512,
+      "hex": "#102844",
+      "snippet": "<div className=\"p-2 rounded-xl bg-[#102844]/10 text-[#102844]\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 512,
+      "hex": "#102844",
+      "snippet": "<div className=\"p-2 rounded-xl bg-[#102844]/10 text-[#102844]\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 538,
+      "hex": "#102844",
+      "snippet": "className=\"w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 538,
+      "hex": "#102844",
+      "snippet": "className=\"w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 550,
+      "hex": "#102844",
+      "snippet": "className=\"w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 550,
+      "hex": "#102844",
+      "snippet": "className=\"w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 637,
+      "hex": "#102844",
+      "snippet": "className=\"px-5 py-2 rounded-xl bg-[#102844] hover:bg-[#601830] text-white text-xs font-bold transit"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 637,
+      "hex": "#601830",
+      "snippet": "className=\"px-5 py-2 rounded-xl bg-[#102844] hover:bg-[#601830] text-white text-xs font-bold transit"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 637,
+      "hex": "#102844",
+      "snippet": "className=\"px-5 py-2 rounded-xl bg-[#102844] hover:bg-[#601830] text-white text-xs font-bold transit"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 662,
+      "hex": "#102844",
+      "snippet": "<span className=\"p-2 rounded-xl bg-[#102844]/10 text-[#102844]\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 662,
+      "hex": "#102844",
+      "snippet": "<span className=\"p-2 rounded-xl bg-[#102844]/10 text-[#102844]\">"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 712,
+      "hex": "#102844",
+      "snippet": "<p className=\"font-semibold text-[#102844] m-0\">{activeDetailApp.match_score ? `${Math.round(activeD"
+    },
+    {
+      "file": "app/(app)/application-tracker/page.tsx",
+      "lineNum": 744,
+      "hex": "#102844",
+      "snippet": "className=\"w-full flex items-center justify-between p-3 rounded-xl bg-rose-50 hover:bg-rose-100/80 t"
+    },
+    {
+      "file": "app/(app)/ats-lab/page.tsx",
+      "lineNum": 12,
+      "hex": "#110D12",
+      "snippet": "<div className=\"flex flex-col min-h-screen bg-[#110D12] text-white\">"
+    },
+    {
+      "file": "app/(app)/ats-lab/page.tsx",
+      "lineNum": 14,
+      "hex": "#171219",
+      "snippet": "<div className=\"border-b border-white/5 bg-[#171219]/60 px-6 py-2.5\">"
+    },
+    {
+      "file": "app/(app)/career/growth-path/page.tsx",
+      "lineNum": 8,
+      "hex": "#766B72",
+      "snippet": "<Suspense fallback={<div className=\"min-h-screen bg-white flex items-center justify-center font-mono"
+    },
+    {
+      "file": "app/(app)/career/page.tsx",
+      "lineNum": 8,
+      "hex": "#766B72",
+      "snippet": "<Suspense fallback={<div className=\"min-h-screen bg-white flex items-center justify-center font-mono"
+    },
+    {
+      "file": "app/(app)/career/radar/page.tsx",
+      "lineNum": 8,
+      "hex": "#766B72",
+      "snippet": "<Suspense fallback={<div className=\"min-h-screen bg-white flex items-center justify-center font-mono"
+    },
+    {
+      "file": "app/(app)/career/skill-gap/page.tsx",
+      "lineNum": 8,
+      "hex": "#766B72",
+      "snippet": "<Suspense fallback={<div className=\"min-h-screen bg-white flex items-center justify-center font-mono"
+    },
+    {
+      "file": "app/(app)/career-dna/page.tsx",
+      "lineNum": 13,
+      "hex": "#F9FAFB",
+      "snippet": "<div className=\"min-h-screen bg-[#F9FAFB] text-[#111827] flex flex-col\">"
+    },
+    {
+      "file": "app/(app)/career-dna/page.tsx",
+      "lineNum": 13,
+      "hex": "#111827",
+      "snippet": "<div className=\"min-h-screen bg-[#F9FAFB] text-[#111827] flex flex-col\">"
+    },
+    {
+      "file": "app/(app)/career-dna/page.tsx",
+      "lineNum": 17,
+      "hex": "#E5E7EB",
+      "snippet": "<div className=\"bg-white border-b border-[#E5E7EB] px-4 sm:px-6 lg:px-8 py-3\">"
+    },
+    {
+      "file": "app/(app)/career-dna/page.tsx",
+      "lineNum": 20,
+      "hex": "#102844",
+      "snippet": "<span className=\"text-xs font-bold uppercase tracking-wider text-[#102844] font-mono\">"
+    }
+  ]
+}

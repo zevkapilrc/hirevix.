@@ -78,7 +78,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } as any;
       if (typeof window !== "undefined") {
         window.localStorage.setItem("mock-supabase-session", JSON.stringify(mockUser));
-        window.localStorage.setItem("ciq-jwt", "mock-admin-token");
       }
       setUser(mockUser);
       setSession({ user: mockUser } as any);
@@ -110,7 +109,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } as any;
       if (typeof window !== "undefined") {
         window.localStorage.setItem("mock-supabase-session", JSON.stringify(mockUser));
-        window.localStorage.setItem("ciq-jwt", "mock-admin-token");
       }
       setUser(mockUser);
       setSession({ user: mockUser } as any);

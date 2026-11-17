@@ -1,7 +1,7 @@
 /* ── UIverse Loader Animation ─────────────────────────────── */
 .hv-loader {
   --path: #fff;
-  --dot: #6B1238;
+  --dot: #F59E0B;
   --duration: 3s;
   width: 44px;
   height: 44px;
@@ -99,3 +99,35 @@
   75% { stroke-dashoffset: 225; }
   100% { stroke-dashoffset: 275; }
 }
+
+/* ── Uiverse.io SVG Logo Loader (by csozidev adapted for Hirevix Logo SVG) ── */
+.loader,
+.uiverse-loader {
+  overflow: visible;
+  height: fit-content;
+  width: fit-content;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo,
+.uiverse-logo {
+  fill: none;
+  stroke-dasharray: 24px;
+  stroke: var(--color-brand-primary, #102844);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: uiverseLoad 12s infinite linear;
+}
+
+@keyframes uiverseLoad {
+  0% {
+    stroke-dashoffset: 0px;
+  }
+  100% {
+    stroke-dashoffset: 240px;
+  }
+}
+

@@ -1,0 +1,42 @@
+<svg viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1200" height="1200" rx="40" fill="url(#bgNavy)" />
+      <!-- Converging Match Constellation in Emerald #1FAE6B -->
+      <circle cx="600" cy="600" r="360" stroke="#1A3A63" stroke-width="2" stroke-dasharray="10 10" />
+      
+      <!-- Requisition Nodes -->
+      <g stroke="#1FAE6B" stroke-width="2" opacity="0.7">
+        <line x1="600" y1="600" x2="350" y2="350" />
+        <line x1="600" y1="600" x2="850" y2="380" />
+        <line x1="600" y1="600" x2="820" y2="780" />
+        <line x1="600" y1="600" x2="380" y2="820" />
+      </g>
+      
+      <circle cx="350" cy="350" r="32" fill="#1A3A63" stroke="#1FAE6B" stroke-width="2" />
+      <circle cx="850" cy="380" r="32" fill="#1A3A63" stroke="#1FAE6B" stroke-width="2" />
+      <circle cx="820" cy="780" r="32" fill="#1A3A63" stroke="#1FAE6B" stroke-width="2" />
+      <circle cx="380" cy="820" r="32" fill="#1A3A63" stroke="#1FAE6B" stroke-width="2" />
+      
+      <!-- Central Converged Match Node -->
+      <circle cx="600" cy="600" r="70" fill="#1FAE6B" filter="url(#navyShadow)" />
+      <circle cx="600" cy="600" r="28" fill="#FFFFFF" />
+      <circle cx="600" cy="600" r="10" fill="#102844" />
+    </svg>

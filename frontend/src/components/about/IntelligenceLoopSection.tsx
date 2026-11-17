@@ -1,0 +1,162 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Workflow,
+  Compass,
+  FileText,
+  ShieldCheck,
+  Cpu,
+  Briefcase,
+  TrendingUp,
+} from "lucide-react";
+import { INTELLIGENCE_LOOP_STEPS, IntelligenceLoopStep } from "./data/about-data";
+
+export default function IntelligenceLoopSection() {
+  const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
+  const activeStep: IntelligenceLoopStep = INTELLIGENCE_LOOP_STEPS[activeStepIdx];
+
+  return (
+    <section
+      id="how-it-works"
+      className="py-24 sm:py-32 bg-white text-slate-900 relative overflow-hidden border-b border-slate-200"
+    >
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/3 left-1/4 w-[600px] h-[350px] bg-rose-50 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative z-10">
+        
+        {/* Section Header */}
+        <div className="max-w-3xl space-y-4 mb-16 sm:mb-20">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#120D2B] text-xs font-medium">
+            <Workflow size={13} />
+            <span>Your career journey</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 font-display leading-[1.12]">
+            From understanding yourself to getting hired.
+          </h2>
+
+          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+            A clear career path that sharpens your profile, closes skill gaps, and prepares you for your next role.
+          </p>
+        </div>
+
+        {/* Step Navigation Ribbon */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-10 pb-4 overflow-x-auto">
+          {INTELLIGENCE_LOOP_STEPS.map((step, idx) => {
+            const isCurrent = idx === activeStepIdx;
+            return (
+              <button
+                key={step.number}
+                onClick={() => setActiveStepIdx(idx)}
+                className={`p-3 sm:p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
+                  isCurrent
+                    ? "bg-rose-50/80 border-[#6941F5]/50 shadow-md ring-1 ring-[#6941F5]/30"
+                    : "bg-slate-50 border-slate-200 hover:bg-slate-100/80 hover:border-slate-300"
+                }`}
+              >
+                <div className="text-[10px] font-medium text-[#120D2B]">
+                  Stage {step.number}
+                </div>
+                <div className="text-xs font-semibold text-slate-900 mt-1 truncate">
+                  {step.stage}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Stage Detailed Spotlight Panel */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStep.number}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.3 }}
+            className="p-8 sm:p-12 rounded-3xl bg-slate-50 border border-slate-200 shadow-xl relative overflow-hidden"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              
+              {/* Left: Stage Overview */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="inline-flex items-center gap-3">
+                  <span className="text-2xl sm:text-3xl font-bold font-mono text-[#120D2B]">
+                    Stage {activeStep.number}
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                    {activeStep.stage}
+                  </span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  {activeStep.title}
+                </h3>
+
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                  {activeStep.description}
+                </p>
+
+                {/* Progress Indicators */}
+                <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-slate-200 text-xs font-mono">
+                  <div className="space-y-1">
+                    <div className="text-slate-400">Key outcome</div>
+                    <div className="text-slate-900 font-bold">{activeStep.artifact}</div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-slate-400">Quality standard</div>
+                    <div className="text-emerald-700 font-bold">{activeStep.metrics}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Abstract Visualization Card */}
+              <div className="lg:col-span-5">
+                <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-500 pb-3 border-b border-slate-100">
+                    <span>Stage {activeStep.number} of 07</span>
+                    <span className="text-[#120D2B] font-semibold">Career journey</span>
+                  </div>
+
+                  <div className="space-y-2">
+                    {INTELLIGENCE_LOOP_STEPS.map((s, idx) => (
+                      <div
+                        key={s.number}
+                        className={`flex items-center justify-between p-2 rounded-lg text-xs font-mono transition-all ${
+                          idx === activeStepIdx
+                            ? "bg-rose-50 text-[#120D2B] font-bold border border-rose-200"
+                            : idx < activeStepIdx
+                            ? "text-emerald-700 font-medium"
+                            : "text-slate-400"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          {idx < activeStepIdx ? (
+                            <CheckCircle2 size={13} className="text-emerald-600" />
+                          ) : (
+                            <span className="w-3.5 text-center text-[10px]">{s.number}</span>
+                          )}
+                          <span>{s.stage}</span>
+                        </div>
+                        <span className="text-[10px] text-slate-400">
+                          {idx === activeStepIdx ? "Current" : idx < activeStepIdx ? "Completed" : "Next"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+      </div>
+    </section>
+  );
+}

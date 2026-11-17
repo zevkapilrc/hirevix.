@@ -282,8 +282,8 @@ export const parallaxY = (value: number) => ({
 // === CURSOR EFFECTS ===
 export const cursorHover = {
   scale: 2.5,
-  backgroundColor: "rgba(122, 23, 48, 0.1)",
-  borderColor: "rgba(122, 23, 48, 0.3)"
+  backgroundColor: "rgba(16, 40, 68, 0.1)",
+  borderColor: "rgba(16, 40, 68, 0.3)"
 };
 
 export const cursorClick = {

@@ -1,16 +1,16 @@
 "use client";
 import React, { useState } from "react";
 import { useResume } from "@/src/context/ResumeContext";
-import { GitFork, TrendingUp, Building2, Award, ArrowRight, Zap, ChevronRight, Star } from "lucide-react";
+import { GitFork, TrendingUp, Building2, Award, ArrowRight, Zap, ChevronRight, Star, ScanLine } from "lucide-react";
 import Link from "next/link";
 import CareerPathVisual from "@/src/components/visuals/CareerPathVisual";
 
 const roadmapSteps = [
-  { year: "2026", role: "AI Engineer", level: "Junior", salary: "$95K–$115K", probability: 92, company: ["Google", "Microsoft", "OpenAI"], skills: ["Python", "TensorFlow", "MLOps"], certs: ["AWS ML Specialty", "Google ML Engineer"], color: "#22c55e" },
-  { year: "2027", role: "ML Engineer", level: "Mid", salary: "$130K–$155K", probability: 81, company: ["Meta", "Anthropic", "Cohere"], skills: ["PyTorch", "Kubernetes", "LLMs"], certs: ["GCP Professional Data Engineer"], color: "#0ea5e9" },
-  { year: "2029", role: "Senior AI Engineer", level: "Senior", salary: "$170K–$210K", probability: 67, company: ["Apple", "DeepMind", "NVIDIA"], skills: ["RLHF", "Fine-tuning", "Distributed Training"], certs: ["Certified ML Professional"], color: "#8b5cf6" },
-  { year: "2032", role: "Lead AI Engineer", level: "Lead", salary: "$220K–$280K", probability: 52, company: ["OpenAI", "Anthropic", "xAI"], skills: ["Team Leadership", "Research", "Product Strategy"], certs: ["Executive ML Certificate"], color: "#f59e0b" },
-  { year: "2035", role: "AI Architect", level: "Principal", salary: "$300K–$420K", probability: 38, company: ["Any Top 10 Tech"], skills: ["AI Strategy", "Platform Design", "Org Building"], certs: ["Board Certification"], color: "#A22C5A" },
+  { year: "2026", role: "AI Systems Engineer", level: "Junior", salary: "₹18L - ₹24L", probability: 92, company: ["Google", "Microsoft", "Zeta"], skills: ["Python", "TensorFlow", "MLOps"], certs: ["AWS ML Specialty", "GCP Data Engineer"], color: "#18794E" },
+  { year: "2027", role: "ML Engineer", level: "Mid", salary: "₹28L - ₹36L", probability: 81, company: ["Flipkart", "Razorpay", "Swiggy"], skills: ["PyTorch", "Kubernetes", "LLM Serving"], certs: ["GCP Professional Data Engineer"], color: "#245FA8" },
+  { year: "2029", role: "Senior AI Engineer", level: "Senior", salary: "₹42L - ₹58L", probability: 67, company: ["Apple", "DeepMind", "NVIDIA"], skills: ["RLHF", "Fine-tuning", "Distributed Training"], certs: ["Certified ML Professional"], color: "#102844" },
+  { year: "2032", role: "Lead AI Systems Architect", level: "Lead", salary: "₹65L - ₹85L", probability: 52, company: ["OpenAI", "Anthropic", "Cohere"], skills: ["Team Leadership", "Research", "System Design"], certs: ["Executive ML Architecture"], color: "#4F46E5" },
+  { year: "2035", role: "Principal AI Architect", level: "Principal", salary: "₹1Cr+", probability: 38, company: ["Top Tier Tech"], skills: ["AI Strategy", "Platform Design", "Org Building"], certs: ["Fellowship"], color: "#0B1D33" },
 ];
 
 const industryDemand = [
@@ -24,14 +24,25 @@ const industryDemand = [
 
 function NoResumePlaceholder() {
   return (
-    <div className="flex flex-col items-center justify-center py-24 text-center">
-      <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style={{ background: "rgba(107,18,56,0.1)", border: "1px solid rgba(107,18,56,0.2)" }}>
-        <GitFork size={28} style={{ color: "var(--burgundy-light)" }} />
+    <div className="flex flex-col items-center justify-center py-20 px-4 text-center max-w-lg mx-auto animate-fade-in">
+      <div className="w-16 h-16 rounded-2xl bg-[#FAF8FF] border border-[#CFD7E2] flex items-center justify-center mb-6 text-[#17143F] shadow-xs">
+        <GitFork className="w-8 h-8 text-[#17143F]" />
       </div>
-      <h2 className="font-heading text-2xl font-black text-white mb-3">Upload your resume first</h2>
-      <p className="text-sm mb-6" style={{ color: "var(--text-muted)", maxWidth: "400px" }}>Your Career Roadmap is auto-generated from your resume data. Upload once and your 10-year plan appears instantly.</p>
-      <Link href="/features/resume-intelligence" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold" style={{ background: "var(--burgundy)", color: "#fff", textDecoration: "none", boxShadow: "0 0 20px rgba(107,18,56,0.4)" }}>
-        <Zap size={14} /> Go to Resume Intelligence
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F] mb-3">
+        <span>CAREER TRAJECTORY RADAR</span>
+      </div>
+      <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172B45] tracking-tight m-0 mb-3">
+        Upload your resume first
+      </h2>
+      <p className="font-sans text-sm text-[#536174] leading-relaxed mb-6 m-0">
+        Your 10-year career trajectory and role milestone models are synthesized directly from your verified engineering background.
+      </p>
+      <Link
+        href="/resume/analyze"
+        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold bg-[#6941F5] hover:bg-[#1B1535] text-white no-underline shadow-xs transition-colors"
+      >
+        <ScanLine className="w-4 h-4" />
+        <span>Start Free Resume Analysis</span>
       </Link>
     </div>
   );
@@ -46,127 +57,153 @@ export default function CareerRoadmapPage() {
   const active = roadmapSteps[activeStep];
 
   return (
-    <div className="space-y-8 max-w-5xl">
+    <div className="space-y-8 max-w-5xl mx-auto text-left">
       {/* Header */}
-      <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-4" style={{ background: "rgba(107,18,56,0.1)", border: "1px solid rgba(107,18,56,0.2)" }}>
-          <GitFork size={12} style={{ color: "var(--burgundy-light)" }} />
-          <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--burgundy-light)" }}>Career Roadmap</span>
+      <div className="pb-6 border-b border-[#E5EAF1]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F] mb-3">
+          <GitFork className="w-3.5 h-3.5 text-[#17143F]" />
+          <span>CAREER TRAJECTORY & PROJECTION</span>
         </div>
-        <h1 className="font-heading font-black text-4xl leading-none mb-3">
-          Your <span className="text-gradient">10-year</span> trajectory
+        <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#172B45] tracking-tight leading-tight m-0 mb-2">
+          Your <span className="text-[#17143F] italic font-serif">10-year</span> trajectory
         </h1>
-        <p style={{ color: "var(--text-muted)", fontSize: "15px" }}>
-          AI-projected career path for <strong style={{ color: "var(--text)" }}>{resumeData?.personalInfo?.name ?? "you"}</strong> based on current skills, market trends, and demand data.
+        <p className="font-sans text-sm text-[#536174] leading-relaxed m-0">
+          AI-projected career roadmap for <strong className="text-[#172B45]">{resumeData?.personalInfo?.name ?? "you"}</strong> based on current skill velocity, industry demand, and placement data.
         </p>
       </div>
 
-      {/* Career Path Visualization */}
+      {/* Career Path Visual */}
       <div className="flex justify-center mb-8">
         <CareerPathVisual className="w-full max-w-[520px]" />
       </div>
 
-      {/* Timeline */}
-      <div className="relative p-6 rounded-2xl" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
+      {/* Timeline Ribbon */}
+      <div className="relative p-6 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs">
         <div className="flex items-start gap-0 relative">
-          {/* Connecting line */}
-          <div className="absolute top-6 left-0 right-0 h-px" style={{ background: "rgba(255,255,255,0.06)", zIndex: 0, margin: "0 32px" }} />
+          <div className="absolute top-6 left-0 right-0 h-0.5 bg-[#CFD7E2] z-0 mx-8" />
 
           {roadmapSteps.map((step, i) => (
             <button
               key={i}
               onClick={() => setActiveStep(i)}
-              className="flex-1 flex flex-col items-center gap-3 cursor-pointer transition-all duration-300 relative z-10"
-              style={{ background: "none", border: "none" }}
+              className="flex-1 flex flex-col items-center gap-3 cursor-pointer transition-all duration-200 relative z-10 bg-transparent border-none p-0"
             >
-              {/* Node */}
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300"
+                className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200"
                 style={{
-                  background: activeStep === i ? step.color : "rgba(255,255,255,0.05)",
-                  border: `2px solid ${activeStep === i ? step.color : "rgba(255,255,255,0.1)"}`,
-                  boxShadow: activeStep === i ? `0 0 24px ${step.color}44` : "none",
-                  transform: activeStep === i ? "scale(1.15)" : "scale(1)",
+                  background: activeStep === i ? step.color : "#FFFFFF",
+                  border: `2px solid ${activeStep === i ? step.color : "#CFD7E2"}`,
+                  boxShadow: activeStep === i ? `0 2px 10px ${step.color}33` : "none",
+                  transform: activeStep === i ? "scale(1.1)" : "scale(1)",
                 }}
               >
-                <span className="text-xs font-black" style={{ color: activeStep === i ? "#fff" : "var(--text-muted)" }}>{step.year.slice(2)}</span>
+                <span
+                  className="text-xs font-bold font-mono"
+                  style={{ color: activeStep === i ? "#FFFFFF" : "#536174" }}
+                >
+                  {step.year.slice(2)}
+                </span>
               </div>
 
-              {/* Label */}
               <div className="text-center">
-                <div className="text-[10px] font-black" style={{ color: activeStep === i ? "#fff" : "var(--text-muted)" }}>{step.role}</div>
-                <div className="text-[9px] font-bold" style={{ color: activeStep === i ? step.color : "var(--text-faint)" }}>{step.year}</div>
+                <div
+                  className="text-[11px] font-bold truncate max-w-[100px]"
+                  style={{ color: activeStep === i ? "#172B45" : "#758196" }}
+                >
+                  {step.role}
+                </div>
+                <div className="text-[10px] font-mono font-semibold" style={{ color: step.color }}>
+                  {step.year}
+                </div>
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Active step detail */}
+      {/* Active Step Detail Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main card */}
-        <div className="lg:col-span-2 rounded-2xl p-6 space-y-5" style={{ background: "rgba(255,255,255,0.02)", border: `1px solid ${active.color}22` }}>
-          <div className="flex items-start justify-between">
+        {/* Main Card */}
+        <div className="lg:col-span-2 rounded-2xl p-6 bg-white border border-[#E5EAF1] shadow-2xs space-y-5">
+          <div className="flex items-start justify-between pb-4 border-b border-[#E5EAF1]">
             <div>
-              <div className="text-[10px] font-black uppercase tracking-widest mb-1" style={{ color: active.color }}>{active.year} · {active.level}</div>
-              <h2 className="font-heading text-2xl font-black text-white">{active.role}</h2>
-              <div className="text-lg font-black font-numbers mt-1" style={{ color: active.color }}>{active.salary}</div>
+              <div className="text-[11px] font-mono uppercase font-bold tracking-wider mb-1" style={{ color: active.color }}>
+                {active.year} · {active.level} Tier
+              </div>
+              <h2 className="font-display text-2xl font-bold text-[#172B45] m-0">{active.role}</h2>
+              <div className="text-base font-extrabold font-mono mt-1 text-[#18794E]">{active.salary}</div>
             </div>
-            <div className="text-center px-4 py-3 rounded-xl" style={{ background: `${active.color}18`, border: `1px solid ${active.color}33` }}>
-              <div className="text-2xl font-black font-numbers" style={{ color: active.color }}>{active.probability}%</div>
-              <div className="text-[9px] font-bold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>Success Rate</div>
+            <div className="text-center px-4 py-2.5 rounded-xl bg-[#F4F6F9] border border-[#CFD7E2]">
+              <div className="text-2xl font-black font-numbers text-[#17143F]">{active.probability}%</div>
+              <div className="text-[10px] font-mono uppercase font-bold text-[#758196]">Success Rate</div>
             </div>
           </div>
 
-          {/* Probability bar */}
+          {/* Probability Bar */}
           <div>
-            <div className="flex justify-between text-[10px] font-bold mb-1.5" style={{ color: "var(--text-muted)" }}>
+            <div className="flex justify-between text-xs font-semibold text-[#536174] mb-1.5">
               <span>Promotion Probability</span>
-              <span style={{ color: active.color }}>{active.probability}%</span>
+              <span className="font-mono" style={{ color: active.color }}>{active.probability}%</span>
             </div>
-            <div className="h-2 rounded-full" style={{ background: "rgba(255,255,255,0.06)" }}>
-              <div className="h-2 rounded-full transition-all duration-1000" style={{ width: `${active.probability}%`, background: `linear-gradient(90deg, ${active.color}, ${active.color}88)` }} />
+            <div className="h-2 rounded-full bg-[#FAF8FF]">
+              <div
+                className="h-2 rounded-full transition-all duration-700"
+                style={{ width: `${active.probability}%`, background: active.color }}
+              />
             </div>
           </div>
 
-          {/* Skills needed */}
+          {/* Skills Needed */}
           <div>
-            <div className="text-[10px] font-black uppercase tracking-widest mb-3" style={{ color: "var(--text-faint)" }}>Required Skills</div>
+            <div className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#758196] mb-2">
+              Required Core Competencies
+            </div>
             <div className="flex flex-wrap gap-2">
-              {active.skills.map(skill => (
-                <span key={skill} className="px-3 py-1.5 rounded-lg text-xs font-semibold" style={{ background: `${active.color}12`, border: `1px solid ${active.color}25`, color: active.color }}>{skill}</span>
+              {active.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#F4F6F9] border border-[#CFD7E2] text-[#172B45]"
+                >
+                  {skill}
+                </span>
               ))}
             </div>
           </div>
 
-          {/* Certifications */}
+          {/* Target Certifications */}
           <div>
-            <div className="text-[10px] font-black uppercase tracking-widest mb-3" style={{ color: "var(--text-faint)" }}>Target Certifications</div>
-            <div className="space-y-1.5">
-              {active.certs.map(cert => (
-                <div key={cert} className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
-                  <Award size={11} style={{ color: active.color }} />
-                  {cert}
+            <div className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#758196] mb-2">
+              Target Certifications & Credentials
+            </div>
+            <div className="space-y-2">
+              {active.certs.map((cert) => (
+                <div key={cert} className="flex items-center gap-2 text-xs text-[#536174]">
+                  <Award size={14} className="text-[#17143F] shrink-0" />
+                  <span>{cert}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Side panel */}
-        <div className="space-y-4">
+        {/* Side Panels */}
+        <div className="space-y-5">
           {/* Top Companies */}
-          <div className="rounded-2xl p-4" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
-            <div className="text-[10px] font-black uppercase tracking-widest mb-3" style={{ color: "var(--text-faint)" }}>Top Companies</div>
-            <div className="space-y-2">
+          <div className="rounded-2xl p-5 bg-white border border-[#E5EAF1] shadow-2xs">
+            <div className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#758196] mb-3">
+              Target Hiring Companies
+            </div>
+            <div className="space-y-2.5">
               {active.company.map((c, i) => (
                 <div key={c} className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <Building2 size={11} style={{ color: "var(--burgundy-light)" }} />
-                    <span style={{ color: "var(--text-secondary)" }}>{c}</span>
+                    <Building2 size={13} className="text-[#17143F]" />
+                    <span className="font-semibold text-[#172B45]">{c}</span>
                   </div>
-                  <div className="flex">
-                    {Array.from({ length: 3 - i }).map((_, j) => <Star key={j} size={8} fill="currentColor" style={{ color: active.color }} />)}
+                  <div className="flex text-[#17143F]">
+                    {Array.from({ length: 3 - i }).map((_, j) => (
+                      <Star key={j} size={10} fill="currentColor" />
+                    ))}
                   </div>
                 </div>
               ))}
@@ -174,59 +211,47 @@ export default function CareerRoadmapPage() {
           </div>
 
           {/* Industry Demand */}
-          <div className="rounded-2xl p-4" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
+          <div className="rounded-2xl p-5 bg-white border border-[#E5EAF1] shadow-2xs">
             <div className="flex items-center gap-2 mb-3">
-              <TrendingUp size={11} style={{ color: "#22c55e" }} />
-              <div className="text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--text-faint)" }}>AI Industry Demand</div>
+              <TrendingUp size={14} className="text-[#18794E]" />
+              <div className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#172B45]">
+                AI Market Requisition Index
+              </div>
             </div>
             <div className="space-y-2">
-              {industryDemand.map(d => (
+              {industryDemand.map((d) => (
                 <div key={d.year}>
-                  <div className="flex justify-between text-[9px] font-bold mb-0.5" style={{ color: "var(--text-muted)" }}>
+                  <div className="flex justify-between text-[10px] font-mono font-semibold text-[#758196] mb-0.5">
                     <span>{d.year}</span>
-                    <span style={{ color: "#22c55e" }}>{d.demand}%</span>
+                    <span className="text-[#18794E]">{d.demand}%</span>
                   </div>
-                  <div className="h-1.5 rounded-full" style={{ background: "rgba(255,255,255,0.04)" }}>
-                    <div className="h-1.5 rounded-full" style={{ width: `${d.demand}%`, background: "linear-gradient(90deg, #22c55e88, #22c55e)" }} />
+                  <div className="h-1.5 rounded-full bg-[#FAF8FF]">
+                    <div className="h-1.5 rounded-full bg-[#18794E]" style={{ width: `${d.demand}%` }} />
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* AI Recommendation */}
-          <div className="rounded-2xl p-4" style={{ background: "rgba(107,18,56,0.08)", border: "1px solid rgba(107,18,56,0.15)" }}>
+          {/* AI Recommendation Box */}
+          <div className="rounded-2xl p-5 bg-[#F4F6F9] border border-[#CFD7E2]">
             <div className="flex items-center gap-2 mb-2">
-              <Zap size={11} style={{ color: "var(--burgundy-light)" }} />
-              <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--burgundy-light)" }}>AI Recommendation</span>
+              <Zap size={14} className="text-[#17143F]" />
+              <span className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#17143F]">
+                Next Best Step
+              </span>
             </div>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Focus on Python + ML fundamentals now. The jump from current role to AI Engineer is achievable within 12 months given your existing engineering background.
+            <p className="text-xs text-[#536174] leading-relaxed m-0">
+              Focus on distributed systems and container orchestration now. Accelerate your jump to Senior Engineer with hands-on cluster drills.
             </p>
-            <Link href="/features/learning-path" className="inline-flex items-center gap-1.5 mt-3 text-xs font-bold" style={{ color: "var(--burgundy-light)", textDecoration: "none" }}>
-              View Learning Path <ChevronRight size={10} />
+            <Link
+              href="/learning-roadmap"
+              className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-[#17143F] hover:underline no-underline"
+            >
+              <span>View Learning Modules</span>
+              <ChevronRight size={12} />
             </Link>
           </div>
-        </div>
-      </div>
-
-      {/* Salary growth timeline */}
-      <div className="rounded-2xl p-6" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
-        <div className="flex items-center gap-2 mb-5">
-          <TrendingUp size={14} style={{ color: "#22c55e" }} />
-          <span className="text-xs font-black uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>Salary Growth Projection</span>
-        </div>
-        <div className="flex items-end gap-4 h-24">
-          {roadmapSteps.map((s, i) => {
-            const salMin = parseInt(s.salary.replace(/[^0-9]/g, "").slice(0, 3));
-            const pct = (salMin / 420) * 100;
-            return (
-              <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                <div className="w-full rounded-t-lg transition-all duration-300 cursor-pointer" style={{ height: `${pct}%`, background: activeStep === i ? s.color : `${s.color}55`, minHeight: "8px" }} onClick={() => setActiveStep(i)} />
-                <div className="text-[9px] font-bold" style={{ color: activeStep === i ? s.color : "var(--text-faint)" }}>{s.year}</div>
-              </div>
-            );
-          })}
         </div>
       </div>
     </div>

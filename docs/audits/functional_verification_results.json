@@ -1,0 +1,271 @@
+[
+  {
+    "name": "Authentication (Login / Signup / Recovery)",
+    "category": "Auth",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /login (Workspace Selector)",
+      "Navigated to /login?portal=user",
+      "Navigated to /signup",
+      "Navigated to /forgot-password"
+    ],
+    "assertions": [
+      {
+        "check": "Master workspace selector rendered",
+        "passed": true
+      },
+      {
+        "check": "Email & Password inputs present on user portal",
+        "passed": true
+      },
+      {
+        "check": "Signup initial email input present",
+        "passed": true
+      },
+      {
+        "check": "Recovery email input present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Candidate Onboarding 4-Step Wizard",
+    "category": "Onboarding",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /onboarding"
+    ],
+    "assertions": [
+      {
+        "check": "Onboarding wizard structure rendered",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Resume Studio Live Editor & Canvas",
+    "category": "Resume Ecosystem",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /resume/builder"
+    ],
+    "assertions": [
+      {
+        "check": "Resume builder workspace initialized",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "28-Point Deterministic ATS Dropzone",
+    "category": "Resume Ecosystem",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /resume/analyzer"
+    ],
+    "assertions": [
+      {
+        "check": "ATS upload dropzone and rubric guidance present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Diagnostic ATS Report & Verdict",
+    "category": "Resume Ecosystem",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /resume/report/demo"
+    ],
+    "assertions": [
+      {
+        "check": "Score ring and metric indicators present",
+        "passed": true
+      },
+      {
+        "check": "Diagnostic navigation tabs present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Job-Specific Resume Tailoring Diff",
+    "category": "Resume Ecosystem",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /resume/tailor"
+    ],
+    "assertions": [
+      {
+        "check": "Job description input / diff workspace present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "ATS Verified Resume Template Catalog",
+    "category": "Templates",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /templates/resume"
+    ],
+    "assertions": [
+      {
+        "check": "Template catalog cards rendered",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Job Discovery & 6-Stage Kanban Pipeline",
+    "category": "Job Center",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /jobs",
+      "Navigated to /jobs/tracker"
+    ],
+    "assertions": [
+      {
+        "check": "Job search bar & filter controls present",
+        "passed": true
+      },
+      {
+        "check": "6-stage application tracking columns rendered",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Searchable 150+ Question Bank & Simulation",
+    "category": "Interview Arena",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /interview"
+    ],
+    "assertions": [
+      {
+        "check": "Interview question categories and practice modes present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Voice & Live Audio Mock Studio",
+    "category": "Interview Arena",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /interview/mock"
+    ],
+    "assertions": [
+      {
+        "check": "Live audio mock session setup present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Learning Curricula & Verified Skill Tracks",
+    "category": "Learning Hub",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /learning"
+    ],
+    "assertions": [
+      {
+        "check": "Learning pathways and curricula present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Salary Predictor & Benchmarks",
+    "category": "Career Tools",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /salary (Canonical Salary Predictor)"
+    ],
+    "assertions": [
+      {
+        "check": "Salary predictor inputs and benchmark indicators present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Candidate Identity & Security Controls",
+    "category": "Candidate Profile",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /profile",
+      "Navigated to /settings"
+    ],
+    "assertions": [
+      {
+        "check": "Profile identity fields rendered",
+        "passed": true
+      },
+      {
+        "check": "Security, privacy, and preferences controls rendered",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Transparent ₹99 / ₹199 Pricing Tiers",
+    "category": "Billing & Upgrades",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /pricing"
+    ],
+    "assertions": [
+      {
+        "check": "Canonical ₹0, ₹99, ₹199 tiers rendered without USD drift",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Manual UPI QR & UTR Verification Flow",
+    "category": "Billing & Upgrades",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /billing"
+    ],
+    "assertions": [
+      {
+        "check": "Billing dashboard and plan overview present",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  {
+    "name": "Admin Control Plane & Governance Queue",
+    "category": "Administration",
+    "status": "PASS",
+    "actionsPerformed": [
+      "Navigated to /admin"
+    ],
+    "assertions": [
+      {
+        "check": "Admin console or administrator gate present",
+        "passed": true
+      }
+    ],
+    "error": null
+  }
+]

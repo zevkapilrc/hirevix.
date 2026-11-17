@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1600" height="1000" rx="32" fill="#102844" />
+      <!-- Waveform Audio Analyzer Grid -->
+      <g fill="#FF8A3D">
+        <rect x="300" y="440" width="20" height="120" rx="10" />
+        <rect x="340" y="380" width="20" height="240" rx="10" />
+        <rect x="380" y="320" width="20" height="360" rx="10" />
+        <rect x="420" y="260" width="20" height="480" rx="10" />
+        <rect x="460" y="340" width="20" height="320" rx="10" />
+        <rect x="500" y="400" width="20" height="200" rx="10" />
+        <rect x="540" y="350" width="20" height="300" rx="10" />
+        <rect x="580" y="280" width="20" height="440" rx="10" />
+      </g>
+      
+      <!-- Question Rubric Cards -->
+      <rect x="760" y="240" width="640" height="240" rx="20" fill="#FFFFFF" filter="url(#navyShadow)" />
+      <rect x="800" y="280" width="160" height="18" rx="4" fill="#102844" />
+      <rect x="800" y="320" width="500" height="14" rx="3" fill="#51607A" />
+      <rect x="800" y="350" width="440" height="14" rx="3" fill="#51607A" />
+      <rect x="800" y="400" width="180" height="36" rx="8" fill="#FF8A3D" opacity="0.2" />
+
+      <rect x="760" y="520" width="640" height="240" rx="20" fill="#1A3A63" stroke="#DDE4EE" stroke-width="1.5" />
+      <rect x="800" y="560" width="200" height="18" rx="4" fill="#FFFFFF" />
+      <rect x="800" y="600" width="460" height="14" rx="3" fill="#EAF2FF" />
+    </svg>

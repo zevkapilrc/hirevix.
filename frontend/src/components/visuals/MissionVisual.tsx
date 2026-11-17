@@ -19,13 +19,13 @@ export default function MissionVisual({ className = "" }: MissionVisualProps) {
     >
       <defs>
         <linearGradient id="mGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" />
-          <stop offset="50%" stopColor="#C4486E" />
+          <stop offset="0%" stopColor="#102844" />
+          <stop offset="50%" stopColor="#3D66A8" />
           <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.3" />
         </linearGradient>
         <linearGradient id="mGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#C4486E" stopOpacity="0.04" />
+          <stop offset="0%" stopColor="#102844" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#3D66A8" stopOpacity="0.04" />
         </linearGradient>
         <filter id="mGlow">
           <feGaussianBlur stdDeviation="6" result="blur" />
@@ -46,7 +46,7 @@ export default function MissionVisual({ className = "" }: MissionVisualProps) {
 
       {/* Center AI core */}
       <circle cx={w / 2} cy={h / 2} r="28" fill="url(#mGrad)" opacity="0.3" filter="url(#mGlow)" />
-      <circle cx={w / 2} cy={h / 2} r="18" fill="#7A1B3E" stroke="#C4486E" strokeWidth="1.5" />
+      <circle cx={w / 2} cy={h / 2} r="18" fill="#102844" stroke="#3D66A8" strokeWidth="1.5" />
       <text x={w / 2} y={h / 2 + 4} textAnchor="middle" fill="white" fontSize="16" fontWeight="bold" fontFamily="Inter">AI</text>
 
       {/* Orbiting nodes */}
@@ -62,14 +62,14 @@ export default function MissionVisual({ className = "" }: MissionVisualProps) {
           <line x1={w / 2} y1={h / 2} x2={node.cx} y2={node.cy} stroke="rgba(196,72,110,0.08)" strokeWidth="1" strokeDasharray="3 3" />
 
           {/* Node */}
-          <circle cx={node.cx} cy={node.cy} r="22" fill="rgba(122,27,62,0.08)" stroke="rgba(196,72,110,0.2)" strokeWidth="1" />
-          <text x={node.cx} y={node.cy + 1} textAnchor="middle" fill="#C4486E" fontSize="12" fontFamily="Inter">{node.icon}</text>
+          <circle cx={node.cx} cy={node.cy} r="22" fill="rgba(16, 40, 68,0.08)" stroke="rgba(196,72,110,0.2)" strokeWidth="1" />
+          <text x={node.cx} y={node.cy + 1} textAnchor="middle" fill="#3D66A8" fontSize="12" fontFamily="Inter">{node.icon}</text>
           <text x={node.cx} y={node.cy + 18} textAnchor="middle" fill="#B8B8BF" fontSize="7" fontWeight="bold" fontFamily="Inter">{node.label}</text>
         </g>
       ))}
 
       {/* Data flow particles */}
-      <circle cx={w / 2 + 80} cy={h / 2 - 40} r="2" fill="#C4486E" opacity="0.6" />
+      <circle cx={w / 2 + 80} cy={h / 2 - 40} r="2" fill="#3D66A8" opacity="0.6" />
 
       {/* Bottom text */}
       <line x1="20" y1={h - 30} x2={w - 20} y2={h - 30} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />

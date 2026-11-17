@@ -61,7 +61,7 @@ export function PremiumCard({
         <motion.div
           className="absolute inset-0 rounded-[var(--radius-xl)] opacity-0 hover:opacity-100 transition-opacity duration-300"
           style={{
-            background: "linear-gradient(135deg, rgba(122, 23, 48, 0.3) 0%, transparent 50%, rgba(122, 23, 48, 0.3) 100%)",
+            background: "linear-gradient(135deg, rgba(16, 40, 68, 0.3) 0%, transparent 50%, rgba(16, 40, 68, 0.3) 100%)",
             padding: "1px"
           }}
         >

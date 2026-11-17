@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Logo Comparison</title>
+  <style>
+    body {
+      background: #FAF9F7;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      gap: 24px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #E7E4E1;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .row {
+      display: flex;
+      gap: 24px;
+    }
+    .preview-box {
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+    }
+    .dark-box {
+      background: #171719;
+    }
+  </style>
+</head>
+<body>
+  <h2>Hirevix Official Logo Verification</h2>
+  
+  <div class="row">
+    <div class="card">
+      <h3>1. Recolored High-Res PNG (120px)</h3>
+      <div class="preview-box">
+        <img src="/logo.png" style="max-width: 100px; max-height: 100px;" />
+      </div>
+      <div class="preview-box dark-box">
+        <img src="/logo.png" style="max-width: 100px; max-height: 100px;" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Scalable Vector SVG (120px)</h3>
+      <div class="preview-box">
+        <img src="/logo.svg" style="width: 90px; height: 90px;" />
+      </div>
+      <div class="preview-box dark-box">
+        <img src="/logo.svg" style="width: 90px; height: 90px;" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3. Favicon & Small Nav Scale (28px)</h3>
+      <div class="preview-box">
+        <img src="/logo.svg" style="width: 28px; height: 28px;" />
+      </div>
+      <div class="preview-box dark-box">
+        <img src="/logo.svg" style="width: 28px; height: 28px;" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>

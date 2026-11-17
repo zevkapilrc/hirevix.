@@ -1,0 +1,35 @@
+KAPIL VARMA
+San Francisco, CA | kapil.varma@email.com | (555) 234-5678 | linkedin.com/in/kapilvarma | github.com/kapilvarma
+
+PROFESSIONAL SUMMARY
+Results-oriented AI & Data Science student with proven experience developing machine learning models, natural language processing pipelines, and deep neural architectures using Python, PyTorch, and Scikit-Learn. Passionate about deploying production-grade AI systems.
+
+EDUCATION
+B.Tech in Artificial Intelligence & Data Science (3rd Year Student)
+Indian Institute of Technology / University of Engineering
+Expected Graduation: 2026 | CGPA: 8.9 / 10.0
+Relevant Coursework: Machine Learning, Deep Learning, Data Structures & Algorithms, Database Management Systems, Natural Language Processing, Linear Algebra, Probability & Statistics
+
+TECHNICAL SKILLS
+Languages: Python, SQL, C++, TypeScript, JavaScript
+Libraries & Frameworks: PyTorch, TensorFlow, Scikit-Learn, Pandas, NumPy, FastAPI, Flask, HuggingFace Transformers
+Developer Tools: Git, GitHub, Docker (Basic), Linux, Postman, VS Code
+Core Competencies: Machine Learning, Deep Learning, Natural Language Processing, Statistical Analysis, REST APIs
+
+PROJECTS
+Intelligent Career Intelligence & Resume Analyzer | Python, PyTorch, FastAPI, Scikit-Learn
+• Architected multi-modal entity extraction pipeline using transformer models achieving 92% classification accuracy across 500+ document samples.
+• Engineered cosine similarity ranking engine matching candidate skills against target job descriptions with sub-100ms response times.
+• Designed modular REST API backend with FastAPI and integrated automated validation checks for extracted text.
+
+Distributed Sentiment Analysis & News Aggregator | Python, NLP, PostgreSQL, Docker
+• Developed real-time sentiment analysis streaming engine consuming 10,000+ daily financial news articles using RoBERTa.
+• Built automated ETL pipelines storing structured sentiment scores and metadata into PostgreSQL database.
+• Visualized temporal sentiment trajectories and market trends using interactive dashboards.
+
+WORK & RESEARCH EXPERIENCE
+Machine Learning Intern | DataTech Innovations
+June 2025 – August 2025 | Remote
+• Collaborated with senior data scientists to clean, preprocess, and augment 250k+ tabular records for predictive classification.
+• Implemented feature engineering techniques that improved baseline XGBoost model F1-score from 0.74 to 0.83.
+• Documented model evaluation metrics and presented findings to engineering leadership during weekly sprint reviews.

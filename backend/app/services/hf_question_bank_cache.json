@@ -1,0 +1,90 @@
+[
+  {
+    "hf_id": "hf_qa_001",
+    "question": "How do you design a rate limiter for a distributed microservices API processing 100,000 requests per second?",
+    "category": "System Design",
+    "difficulty": "Expert",
+    "ideal_answer_hint": "Discuss Sliding Window Counter vs Token Bucket algorithms, Redis cluster storage with TTL, and handling 429 Too Many Requests responses.",
+    "company": "Google",
+    "role_tags": [
+      "Backend Engineer",
+      "Software Engineer",
+      "Solution Architect"
+    ],
+    "source": "huggingface/linkbricks-interview-questions",
+    "updated_at": "2026-11-17T18:14:07.984401"
+  },
+  {
+    "hf_id": "hf_qa_002",
+    "question": "Explain the difference between L1/L2 regularization and how dropout prevents overfitting in deep neural networks.",
+    "category": "AI & ML Engineer",
+    "difficulty": "Hard",
+    "ideal_answer_hint": "L1 adds absolute value penalty (promotes sparsity), L2 adds squared magnitude penalty (weight decay). Dropout randomly deactivates neurons during training to prevent co-adaptation.",
+    "company": "OpenAI",
+    "role_tags": [
+      "AI Engineer",
+      "Machine Learning Engineer",
+      "Data Scientist"
+    ],
+    "source": "huggingface/mteb-interview",
+    "updated_at": "2026-11-17T18:14:07.984416"
+  },
+  {
+    "hf_id": "hf_qa_003",
+    "question": "Walk me through how Garbage Collection works in V8 (Node.js/Chrome) and how memory leaks occur via closures.",
+    "category": "Technical Interview",
+    "difficulty": "Hard",
+    "ideal_answer_hint": "V8 uses Generational GC (Scavenger for Young Generation, Mark-Sweep-Compact for Old Generation). Memory leaks happen when detached DOM elements or uncleaned event listeners retain references via closure scopes.",
+    "company": "Meta",
+    "role_tags": [
+      "Frontend Engineer",
+      "Full Stack Engineer"
+    ],
+    "source": "huggingface/linkbricks-interview-questions",
+    "updated_at": "2026-11-17T18:14:07.984422"
+  },
+  {
+    "hf_id": "hf_qa_004",
+    "question": "Describe a scenario where you resolved an architectural conflict or technical disagreement within a cross-functional team.",
+    "category": "Behavioral & STAR",
+    "difficulty": "Medium",
+    "ideal_answer_hint": "Use the STAR method: Describe the conflicting technical opinions (Situation), your goal to align on metrics (Task), conducting data-driven benchmarks or POC (Action), and team consensus reached (Result).",
+    "company": "Amazon",
+    "role_tags": [
+      "Software Engineer",
+      "Technical Lead",
+      "Engineering Manager"
+    ],
+    "source": "huggingface/star-behavioral-dataset",
+    "updated_at": "2026-11-17T18:14:07.984426"
+  },
+  {
+    "hf_id": "hf_qa_005",
+    "question": "What is Database Sharding vs Read-Replication, and how do you handle cross-shard transactions?",
+    "category": "System Design",
+    "difficulty": "Expert",
+    "ideal_answer_hint": "Read-replication duplicates data to read replicas (eventual consistency). Sharding partitions data horizontally. Cross-shard transactions use 2-Phase Commit (2PC) or Saga orchestrations.",
+    "company": "Stripe",
+    "role_tags": [
+      "Backend Engineer",
+      "Full Stack Engineer",
+      "Database Administrator"
+    ],
+    "source": "huggingface/linkbricks-interview-questions",
+    "updated_at": "2026-11-17T18:14:07.984429"
+  },
+  {
+    "hf_id": "hf_qa_006",
+    "question": "How does Retrieval-Augmented Generation (RAG) differ from Fine-Tuning an LLM, and how do vector embeddings enable Semantic Search?",
+    "category": "AI & ML Engineer",
+    "difficulty": "Hard",
+    "ideal_answer_hint": "RAG injects dynamic external knowledge via vector search at query time without updating weights. Fine-tuning alters model weights for style/domain tone. Embeddings convert text to dense vector space measured by Cosine Similarity.",
+    "company": "Anthropic",
+    "role_tags": [
+      "AI Engineer",
+      "Generative AI Architect"
+    ],
+    "source": "huggingface/mteb-interview",
+    "updated_at": "2026-11-17T18:14:07.984433"
+  }
+]

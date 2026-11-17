@@ -13,13 +13,14 @@ import { PremiumButton } from "./Button";
 import { PremiumBadge } from "./Badge";
 import { ScrollReveal } from "./ScrollReveal";
 import { fadeInUp, scaleUp } from "@/src/lib/animations/framer-variants";
+import { BookmarkButton } from "@/src/components/ui/BookmarkButton";
 
 const jobs = [
   {
     id: 1,
     title: "Senior Software Engineer",
     company: "TechCorp",
-    logo: "bg-gradient-to-br from-blue-500 to-cyan-500",
+    logo: "bg-gradient-to-br from-burgundy-500 to-cyan-500",
     location: "San Francisco, CA",
     salary: "$150k - $180k",
     type: "Full-time",
@@ -169,17 +170,18 @@ export function PremiumJobMatch() {
   });
 
   return (
-    <div className="min-h-screen bg-[var(--color-black)]">
+    <div className="min-h-screen" style={{ background: "var(--bg)", color: "var(--text)" }}>
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-[var(--color-black)]/80 backdrop-blur-[var(--glass-blur-strong)] border-b border-[var(--glass-border)]">
+      <header className="sticky top-0 z-40 border-b backdrop-blur-md" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
         <div className="flex items-center justify-between px-8 py-4">
           <div className="flex items-center gap-4">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 text-[var(--color-white)]"
+              className="flex items-center gap-2"
+              style={{ color: "var(--text)" }}
             >
-              <Briefcase className="w-5 h-5 text-[var(--color-burgundy)]" />
+              <Briefcase className="w-5 h-5 text-[var(--burgundy-light)]" />
               <span className="text-lg font-bold font-display">Job Matches</span>
             </motion.button>
             <PremiumBadge variant="success">{filteredJobs.length} Matches</PremiumBadge>
@@ -287,18 +289,10 @@ export function PremiumJobMatch() {
                             <h3 className="text-lg font-semibold text-[var(--color-white)] mb-1">{job.title}</h3>
                             <p className="text-sm text-[var(--color-white-muted)]">{job.company}</p>
                           </div>
-                          <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={() => toggleSave(job.id)}
-                            className={`p-2 rounded-lg transition-colors ${
-                              savedJobs.has(job.id)
-                                ? "bg-[var(--color-burgundy)]/10 text-[var(--color-burgundy)]"
-                                : "bg-[var(--glass-bg)] text-[var(--color-white-muted)] hover:text-[var(--color-white)]"
-                            }`}
-                          >
-                            <Bookmark className={`w-5 h-5 ${savedJobs.has(job.id) ? "fill-current" : ""}`} />
-                          </motion.button>
+                          <BookmarkButton
+                            isSaved={savedJobs.has(job.id)}
+                            onToggle={() => toggleSave(job.id)}
+                          />
                         </div>
                         
                         {/* Meta Info */}

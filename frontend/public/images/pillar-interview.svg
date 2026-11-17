@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1200" height="1200" rx="40" fill="url(#bgNavy)" />
+      <!-- Soundwave Frequency Spectrum in Orange #FF8A3D -->
+      <g fill="#FF8A3D">
+        <rect x="250" y="560" width="16" height="80" rx="8" opacity="0.4" />
+        <rect x="290" y="510" width="16" height="180" rx="8" opacity="0.6" />
+        <rect x="330" y="440" width="16" height="320" rx="8" opacity="0.8" />
+        <rect x="370" y="380" width="16" height="440" rx="8" />
+        <rect x="410" y="460" width="16" height="280" rx="8" opacity="0.85" />
+        <rect x="450" y="520" width="16" height="160" rx="8" opacity="0.6" />
+        <rect x="490" y="470" width="16" height="260" rx="8" opacity="0.75" />
+        <rect x="530" y="390" width="16" height="420" rx="8" />
+        <rect x="570" y="430" width="16" height="340" rx="8" opacity="0.9" />
+        <rect x="610" y="500" width="16" height="200" rx="8" opacity="0.7" />
+        <rect x="650" y="450" width="16" height="300" rx="8" opacity="0.85" />
+        <rect x="690" y="400" width="16" height="400" rx="8" />
+        <rect x="730" y="480" width="16" height="240" rx="8" opacity="0.75" />
+        <rect x="770" y="530" width="16" height="140" rx="8" opacity="0.5" />
+        <rect x="810" y="570" width="16" height="60" rx="8" opacity="0.3" />
+      </g>
+      <!-- Question Prompt Card Frame -->
+      <rect x="350" y="780" width="500" height="140" rx="18" fill="#FFFFFF" filter="url(#navyShadow)" />
+      <circle cx="395" cy="850" r="16" fill="#FF8A3D" />
+      <rect x="430" y="830" width="260" height="14" rx="3" fill="#102844" />
+      <rect x="430" y="855" width="380" height="10" rx="2" fill="#51607A" />
+      <rect x="430" y="875" width="320" height="10" rx="2" fill="#51607A" />
+    </svg>

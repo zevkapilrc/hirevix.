@@ -25,7 +25,7 @@ const NODES = [
     icon: Zap,
     step: "03",
     title: "AI Intelligence Engine",
-    desc: "Career Intelligence updates continuously as your data evolves—no redundant re-analysis.",
+    desc: "Career Intelligence updates continuously as your data evolves-no redundant re-analysis.",
     accent: "from-cyan-500/20 to-cyan-900/10",
   },
   {
@@ -39,7 +39,7 @@ const NODES = [
     icon: TrendingUp,
     step: "05",
     title: "Progress that compounds",
-    desc: "Track outcomes across time. Your Career Growth reflects decisions and results—not guesswork.",
+    desc: "Track outcomes across time. Your Career Growth reflects decisions and results-not guesswork.",
     accent: "from-amber-500/20 to-amber-900/10",
   },
   {
@@ -53,7 +53,7 @@ const NODES = [
     icon: LineChart,
     step: "07",
     title: "Analytics & confidence",
-    desc: "See what changed, why it changed, and what to do next—so you move faster with precision.",
+    desc: "See what changed, why it changed, and what to do next-so you move faster with precision.",
     accent: "from-indigo-500/20 to-indigo-900/10",
   },
 ];

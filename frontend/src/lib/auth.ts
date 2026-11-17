@@ -1,7 +1,7 @@
 import { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 
-const ADMIN_EMAIL = "zevkapilrc@gmail.com";
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || process.env.ADMIN_EMAIL_ALLOWLIST?.split(",")[0] || "").trim().toLowerCase();
 
 export const authOptions: NextAuthOptions = {
     providers: [
@@ -24,16 +24,16 @@ export const authOptions: NextAuthOptions = {
                 token.email = user.email;
                 token.name = user.name;
                 token.picture = user.image;
-                token.isAdmin = user.email?.toLowerCase() === ADMIN_EMAIL;
+                token.isAdmin = Boolean(ADMIN_EMAIL && user.email?.toLowerCase() === ADMIN_EMAIL);
             }
             return token;
         },
         async session({ session, token }) {
             if (session.user) {
-                (session.user as any).isAdmin = token.isAdmin;
+                (session.user as any).isAdmin = Boolean(token.isAdmin);
             }
             return session;
         },
     },
-    secret: process.env.NEXTAUTH_SECRET || "hirevix-secret-key-dev-only",
+    secret: process.env.NEXTAUTH_SECRET || (process.env.NODE_ENV === "production" ? undefined : "hirevix-dev-only-nextauth-secret-min32"),
 };

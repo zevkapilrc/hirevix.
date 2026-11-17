@@ -1,0 +1,34 @@
+<svg viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1600" height="900" rx="32" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="2" />
+      <!-- Minimalist Campus Architecture Lines -->
+      <path d="M200 700 L400 450 L600 700 Z" fill="#102844" opacity="0.9" />
+      <path d="M600 700 L750 520 L900 700 Z" fill="#1A3A63" opacity="0.75" />
+      <rect x="940" y="360" width="460" height="340" rx="20" fill="#FFFFFF" filter="url(#navyShadow)" stroke="#DDE4EE" stroke-width="2" />
+      
+      <!-- Cohort Readiness Chart Bars in Azure & Emerald -->
+      <rect x="990" y="560" width="40" height="100" rx="8" fill="#1F6FEB" />
+      <rect x="1050" y="500" width="40" height="160" rx="8" fill="#1F6FEB" />
+      <rect x="1110" y="440" width="40" height="220" rx="8" fill="#1F6FEB" />
+      <rect x="1170" y="420" width="40" height="240" rx="8" fill="#1FAE6B" />
+      <rect x="1230" y="380" width="40" height="280" rx="8" fill="#1FAE6B" />
+      <circle cx="1250" cy="380" r="10" fill="#FFC857" />
+    </svg>

@@ -1,0 +1,18 @@
+"use client";
+
+import React from "react";
+import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
+import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { CareerToolsWorkspace } from "@/src/components/tools/CareerToolsWorkspace";
+
+export default function SkillGapToolPage() {
+  return (
+    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans">
+      <MarketingNavbar />
+      <div className="flex-1">
+        <CareerToolsWorkspace initialTab="skill-gap" />
+      </div>
+      <HirevixFooter />
+    </div>
+  );
+}

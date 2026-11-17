@@ -20,12 +20,12 @@ export default function ResumeDashboardVisual({ className = "", compact = false 
     >
       <defs>
         <linearGradient id="rGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" />
-          <stop offset="100%" stopColor="#C4486E" />
+          <stop offset="0%" stopColor="#102844" />
+          <stop offset="100%" stopColor="#3D66A8" />
         </linearGradient>
         <linearGradient id="rGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" stopOpacity="0.3" />
-          <stop offset="100%" stopColor="#C4486E" stopOpacity="0.1" />
+          <stop offset="0%" stopColor="#102844" stopOpacity="0.3" />
+          <stop offset="100%" stopColor="#3D66A8" stopOpacity="0.1" />
         </linearGradient>
         <linearGradient id="rGrad3" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#C9A96E" />
@@ -50,7 +50,7 @@ export default function ResumeDashboardVisual({ className = "", compact = false 
       <line x1="0" y1="36" x2={w} y2="36" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
 
       <circle cx="16" cy="18" r="4" fill="#FF5F57" />
-      <circle cx="28" cy="18" r="4" fill="#FFBD2E" />
+      <circle cx="28" cy="18" r="4" fill="#F59E0B" />
       <circle cx="40" cy="18" r="4" fill="#28C840" />
 
       {/* Resume icon */}
@@ -104,7 +104,7 @@ export default function ResumeDashboardVisual({ className = "", compact = false 
       <text x={w - 50} y="148" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="Inter">Grade</text>
 
       <line x1="20" y1={h - 30} x2={w - 20} y2={h - 30} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="20" y={h - 14} fill="#6E6E78" fontSize="6" fontFamily="Inter">AI Career Intelligence • Gemini Powered</text>
+      <text x="20" y={h - 14} fill="#6E6E78" fontSize="6" fontFamily="Inter">AI Career Intelligence • Hirevix Neural Engine</text>
       <circle cx={w - 40} cy={h - 18} r="3" fill="#22C55E" />
       <text x={w - 34} y={h - 15} fill="#22C55E" fontSize="6" fontFamily="Inter">Synced</text>
     </svg>

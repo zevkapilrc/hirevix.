@@ -20,12 +20,12 @@ export default function JobMatchVisual({ className = "", compact = false }: JobM
     >
       <defs>
         <linearGradient id="jGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" />
-          <stop offset="100%" stopColor="#C4486E" />
+          <stop offset="0%" stopColor="#102844" />
+          <stop offset="100%" stopColor="#3D66A8" />
         </linearGradient>
         <linearGradient id="jGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#C4486E" stopOpacity="0.03" />
+          <stop offset="0%" stopColor="#102844" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#3D66A8" stopOpacity="0.03" />
         </linearGradient>
         <filter id="jShadow">
           <feDropShadow dx="0" dy="2" stdDeviation="6" floodColor="#000" floodOpacity="0.4" />
@@ -40,15 +40,15 @@ export default function JobMatchVisual({ className = "", compact = false }: JobM
       <rect x="0" y="0" width={w} height="30" rx="16" fill="rgba(255,255,255,0.02)" />
       <line x1="0" y1="30" x2={w} y2="30" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
       <circle cx="14" cy="15" r="3.5" fill="#FF5F57" />
-      <circle cx="25" cy="15" r="3.5" fill="#FFBD2E" />
+      <circle cx="25" cy="15" r="3.5" fill="#F59E0B" />
       <circle cx="36" cy="15" r="3.5" fill="#28C840" />
       <text x="48" y="19" fill="#6E6E78" fontSize="7" fontFamily="Inter">AI Job Matches</text>
 
       {/* Three job cards */}
       {[
-        { y: 42, role: "Senior AI Engineer", company: "Stripe", match: 94, salary: "$180K–$220K", color: "#C4486E" },
-        { y: 124, role: "ML Platform Lead", company: "Vercel", match: 89, salary: "$190K–$240K", color: "#8B5CF6" },
-        { y: 206, role: "Staff Engineer", company: "Linear", match: 91, salary: "$175K–$210K", color: "#0EA5E9" },
+        { y: 42, role: "Senior AI Engineer", company: "Stripe", match: 94, salary: "$180K-$220K", color: "#3D66A8" },
+        { y: 124, role: "ML Platform Lead", company: "Vercel", match: 89, salary: "$190K-$240K", color: "#8B5CF6" },
+        { y: 206, role: "Staff Engineer", company: "Linear", match: 91, salary: "$175K-$210K", color: "#0EA5E9" },
       ].map((job, i) => (
         <g key={i}>
           <rect x="16" y={job.y} width={w - 32} height={72} rx="10" fill="rgba(255,255,255,0.01)" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />

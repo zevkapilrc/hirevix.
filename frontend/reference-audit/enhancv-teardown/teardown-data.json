@@ -1,0 +1,4785 @@
+[
+  {
+    "id": "home",
+    "name": "Home",
+    "url": "https://enhancv.com/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\home-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\home-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 73
+      },
+      {
+        "index": 2,
+        "title": "Land more interviews with Enhancv’s Resume Builder",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1054
+      },
+      {
+        "index": 3,
+        "title": "Section 3",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 284
+      },
+      {
+        "index": 4,
+        "title": "Trusted by executives & senior\nprofessionals",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1150
+      },
+      {
+        "index": 5,
+        "title": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 812
+      },
+      {
+        "index": 6,
+        "title": "Resumes optimized for Applicant Tracking\nSystems (ATS)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1008
+      },
+      {
+        "index": 7,
+        "title": "Write a stronger resume with the AI assistant",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1080
+      },
+      {
+        "index": 8,
+        "title": "How Enhancv helps the modern job seeker",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 3132
+      },
+      {
+        "index": 9,
+        "title": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1000
+      },
+      {
+        "index": 10,
+        "title": "One place to run your entire job search",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1578
+      },
+      {
+        "index": 11,
+        "title": "The Enhancv Research Lab",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 679
+      },
+      {
+        "index": 12,
+        "title": "Frequently asked\nquestions about Enhancv",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1134
+      },
+      {
+        "index": 13,
+        "title": "Section 13",
+        "bg": "rgba(255, 255, 255, 0.96)",
+        "height": 637
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Land more interviews with Enhancv’s Resume Builder",
+        "fontSize": "48px",
+        "fontWeight": "400",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Trusted by executives & senior professionals",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resumes optimized for Applicant Tracking Systems (ATS)",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Write a stronger resume with the AI assistant",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "28px",
+        "fontWeight": "400",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "AI resume parsing",
+        "fontSize": "28px",
+        "fontWeight": "400",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "AI skills finder",
+        "fontSize": "28px",
+        "fontWeight": "400",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Translate your resume with AI",
+        "fontSize": "28px",
+        "fontWeight": "400",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How Enhancv helps the modern job seeker",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "One place to run your entire job search",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Start with a resume that lands interviews",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Know it’s ready before you hit apply",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Add a cover letter that pulls its weight",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Already have a resume? Start there",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Stay on top of every role you chase",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Turn interviews into offers",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Find the roles worth your time",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Built for professionals in every field",
+        "fontSize": "34px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "Senior professionals and executives",
+        "fontSize": "19px",
+        "fontWeight": "400",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(14, 122, 87)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "0px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "0px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "0px"
+        }
+      ],
+      "cardsCount": 37,
+      "accordionsCount": 14,
+      "tabsCount": 24
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "t/live/assets/27615cc44513ba860da9904f56e69e3a.svg",
+          "alt": "Enhancv",
+          "width": 143,
+          "height": 22,
+          "type": "svg"
+        },
+        {
+          "src": "/live/assets/91bd640770f9cb55783e6b5d2a3e02a3.webp",
+          "alt": "Contemporary resume template",
+          "width": 544,
+          "height": 770,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/d13d44812d9bbafaf7f7f92ace2b6da5.webp",
+          "alt": "Ivy League resume template",
+          "width": 544,
+          "height": 770,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/3f250c5d2135bf7e69d3891e1b0c36b7.webp",
+          "alt": "Modern resume template",
+          "width": 544,
+          "height": 770,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/304bfd4c09531437fa0c50cae33e7f13.webp",
+          "alt": "Polished resume template",
+          "width": 544,
+          "height": 770,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/566e4e5a8090b88e7fcdee39d72e748c.webp",
+          "alt": "Classic resume template",
+          "width": 544,
+          "height": 770,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/beeb5bbb4f63f3d1a795ee6d6ead6b0c.webp",
+          "alt": "Multicolumn resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/474e779f58031a1df6398ef230896cd7.webp",
+          "alt": "Timeline resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/f0f3cd83985d72e4dadc8cd6bb1006cf.webp",
+          "alt": "Creative resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/98209796eda3944f2acbec7aaa8a9fcf.webp",
+          "alt": "Compact resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/71d20f21a1d5688aadf1539eea55a866.webp",
+          "alt": "Single Column resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/f511f9984f18ba000134d0e0e32f5859.webp",
+          "alt": "Elegant resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/1ddf31ec97f3a65739a4761d8c58135b.webp",
+          "alt": "High Performer resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/cf3573b4769a774fd9f5463b3eb0a82f.webp",
+          "alt": "Double Column resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        },
+        {
+          "src": "/live/assets/f4d1622b8b1681c12e9a4b26df1944ca.webp",
+          "alt": "Stylish resume template",
+          "width": 380,
+          "height": 538,
+          "type": "webp"
+        }
+      ],
+      "svgsCount": 135
+    },
+    "footer": {
+      "columns": 1,
+      "linksCount": 43
+    },
+    "wordCount": 249,
+    "voiceSample": [
+      "Create a beautiful, ATS-friendly resume with the help of features like AI Resume Writer, ATS Check, and One-Click Job Tailoring. It’s the best way to make an impression.",
+      "Enhancv resumes can use columns, but each column holds whole sections: Experience on the left, Skills and Education on the right. We don’t split one section across both columns, so reading order (left to right, top to bottom) remains coherent. We also avoid the structures that trip parsers, like nested tables and multi-level headers.",
+      "Each section is clearly labeled (“Experience,” “Education,” “Skills”) and uses a consistent heading style. These titles match parser dictionaries used by Sovren and RChilli, improving section classification. Icons and graphics are decorative only, never text containers, so every skill stays selectable in the text layer.",
+      "Your search starts with the resume. Enhancv’s AI resume builder drafts and sharpens every section with you, then tailors it to each job in minutes.",
+      "Before you send anything, run it through the resume checker: a full review of content, formatting, and ATS fit, with fixes you can act on right away.",
+      "When a role asks for one, the AI cover letter generator writes a tailored letter from your resume and the job ad, in a matching design."
+    ],
+    "actualUrl": "https://enhancv.com/",
+    "status": 200
+  },
+  {
+    "id": "resume-templates",
+    "name": "Resume Templates",
+    "url": "https://enhancv.com/resume-templates/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\resume-templates-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\resume-templates-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "RESUME TEMPLATES",
+        "bg": "rgb(233, 237, 245)",
+        "height": 7248
+      },
+      {
+        "index": 3,
+        "title": "How to choose the best resume template",
+        "bg": "rgb(255, 255, 255)",
+        "height": 1132
+      },
+      {
+        "index": 5,
+        "title": "How to use a resume template",
+        "bg": "rgb(255, 255, 255)",
+        "height": 1004
+      },
+      {
+        "index": 6,
+        "title": "How to use a resume template",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 128
+      },
+      {
+        "index": 7,
+        "title": "Section 7",
+        "bg": "rgb(56, 67, 71)",
+        "height": 1205
+      },
+      {
+        "index": 8,
+        "title": "See these templates in action",
+        "bg": "rgb(250, 251, 253)",
+        "height": 952
+      },
+      {
+        "index": 9,
+        "title": "Resume templates by format",
+        "bg": "rgb(255, 255, 255)",
+        "height": 863
+      },
+      {
+        "index": 10,
+        "title": "Resume templates by format",
+        "bg": "rgb(233, 237, 245)",
+        "height": 863
+      },
+      {
+        "index": 11,
+        "title": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 27015
+      },
+      {
+        "index": 12,
+        "title": "A template is where it starts, not where it ends",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 976
+      },
+      {
+        "index": 13,
+        "title": "A template is where it starts, not where it ends",
+        "bg": "rgb(22, 27, 29)",
+        "height": 976
+      },
+      {
+        "index": 14,
+        "title": "Powerful Features. Personal Fit",
+        "bg": "rgb(255, 255, 255)",
+        "height": 1656
+      },
+      {
+        "index": 15,
+        "title": "Powerful Features. Personal Fit",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1056
+      },
+      {
+        "index": 16,
+        "title": "Section 16",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 600
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "RESUME TEMPLATES",
+        "fontSize": "58px",
+        "fontWeight": "500",
+        "lineHeight": "76px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to choose the best resume template",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Stop Wasting Time on the Wrong Resume Template",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "22.5px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Video Transcript",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "DID YOU KNOW?",
+        "fontSize": "12px",
+        "fontWeight": "700",
+        "lineHeight": "18px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(42, 138, 205)"
+      },
+      {
+        "tag": "h3",
+        "text": "Consider your experience",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Match your industry",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Align your goals",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Think about ATS",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to use a resume template",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Step 1. Choose a resume template",
+        "fontSize": "20px",
+        "fontWeight": "500",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Step 2. Add your content",
+        "fontSize": "20px",
+        "fontWeight": "500",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(56, 67, 71)"
+      },
+      {
+        "tag": "h3",
+        "text": "Step 3. Customize the layout",
+        "fontSize": "20px",
+        "fontWeight": "500",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(56, 67, 71)"
+      },
+      {
+        "tag": "h3",
+        "text": "Step 4. Optimize and download",
+        "fontSize": "20px",
+        "fontWeight": "500",
+        "lineHeight": "36px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(56, 67, 71)"
+      },
+      {
+        "tag": "h3",
+        "text": "Why Enhancv is ATS-Friendly",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h2",
+        "text": "See these templates in action",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resume templates by format",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Import Resume",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 106,
+      "accordionsCount": 80,
+      "tabsCount": 9
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "tZWRpYS9iZy1oZXJvLjAya292Z3hrNmxocWUud2VicA~~.webp",
+          "alt": "",
+          "width": 752,
+          "height": 694,
+          "type": "webp"
+        },
+        {
+          "src": "ncv.com/resume_templates_top_picks_d099288984.webp",
+          "alt": "Top Picks",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "n.enhancv.com/resume_templates_ats_866c21796c.webp",
+          "alt": "ATS Templates",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "nhancv.com/resume_templates_styles_06c995cb59.webp",
+          "alt": "Styles",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "nhancv.com/resume_templates_layout_3b8493e480.webp",
+          "alt": "Layout",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "cv.com/resume_templates_experience_4e60213d25.webp",
+          "alt": "Experience",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "ncv.com/resume_templates_education_137bafcf08.webp",
+          "alt": "Education",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "n.enhancv.com/resume_templates_job_ac7fbea9e1.webp",
+          "alt": "Job",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "nhancv.com/resume_templates_format_1ba595e681.webp",
+          "alt": "Format",
+          "width": 64,
+          "height": 64,
+          "type": "webp"
+        },
+        {
+          "src": "FoNGxiaE1YVkY5UjFseHRETWRTSVQ1L2ltYWdlLnBuZw~~.png",
+          "alt": "A two column resume with a blue accent color and focus on experience and achievements.",
+          "width": 475,
+          "height": 672,
+          "type": "raster"
+        },
+        {
+          "src": "JvZzdiaUpqMGJueWE0TE9YQzNFckZZL2ltYWdlLnBuZw~~.png",
+          "alt": "A single column, classic resume template with grey accent colors.",
+          "width": 475,
+          "height": 672,
+          "type": "raster"
+        },
+        {
+          "src": "BWTkpvenN4SldPT0Y2ZkpLd2cxR2N0L2ltYWdlLnBuZw~~.png",
+          "alt": "A two column resume template with a wider column for experience and a narrower, blue colored column for your highlights.",
+          "width": 475,
+          "height": 672,
+          "type": "raster"
+        },
+        {
+          "src": "VVdlVyR1N1MkVpVTZZbTNPUW01SnowL2ltYWdlLnBuZw~~.png",
+          "alt": "Template Image",
+          "width": 475,
+          "height": 672,
+          "type": "raster"
+        },
+        {
+          "src": "ZGWmlHWUpCTzFWQVJyc3p4c2VUbWtTL2ltYWdlLnBuZw~~.png",
+          "alt": "A single column dental assistant resume template perfect for all industries. Green accent color.  ",
+          "width": 475,
+          "height": 672,
+          "type": "raster"
+        },
+        {
+          "src": "g2Wk0zWmlVYWIxUGJSSjUycGtIYUhWL2ltYWdlLnBuZw~~.png",
+          "alt": "A polished template with a focus on key achievements and skills. Red/rust colored left column for highlights.",
+          "width": 475,
+          "height": 672,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 18
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 4186,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Start with a recruiter-approved, ATS-friendly template, then let Enhancv's resume builder help you fill it with content that lands interviews. Customize everything in a live editor in minutes, and download your resume as a PDF. Try it free for seven days.",
+      "You can make more adjustments in the builder",
+      "This timeless template features a clear, compact layout. Your highlights are balanced with your career story. Ideal for consulting, project management, and executive roles that value clarity, impact, and leadership.",
+      "The classic, sleek design favored by recruiters. Ideal for serious professionals who want to put their experience front and center. Suitable for academic CVs and Ivy League-style resumes, too.",
+      "This timeless template features a compact, easy-to-read layout. Your achievements and highlights stand out on the right, while your career narrative leads the story. Best for professionals in consulting, communications, client-facing, or project management roles who need to balance strategic thinking with clear results."
+    ],
+    "actualUrl": "https://enhancv.com/resume-templates/",
+    "status": 200
+  },
+  {
+    "id": "resume-examples-swe",
+    "name": "Resume Examples (Software Engineer)",
+    "url": "https://enhancv.com/resume-examples/software-engineer/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\resume-examples-swe-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\resume-examples-swe-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 7,
+        "title": "Section 7",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 925
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 373
+      },
+      {
+        "index": 12,
+        "title": "Section 12",
+        "bg": "rgb(250, 251, 253)",
+        "height": 719
+      },
+      {
+        "index": 19,
+        "title": "Section 19",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 20,
+        "title": "Section 20",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 21,
+        "title": "Section 21",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 22,
+        "title": "Section 22",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 23,
+        "title": "Section 23",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 274
+      },
+      {
+        "index": 24,
+        "title": "Section 24",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 350
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "35 Software Engineer Resume Examples & Guide for 2026",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Software engineer resume example",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to format a software engineer's resume",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "The top sections on a software engineer resume:",
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(42, 138, 205)"
+      },
+      {
+        "tag": "h3",
+        "text": "What hiring managers want to see on a software engineer resume",
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(42, 138, 205)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to write your software engineer resume experience",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "How to quantify impact on your resume",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to list your hard skills and soft skills on your resume",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Best hard skills for your software developer resume",
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(42, 138, 205)"
+      },
+      {
+        "tag": "h3",
+        "text": "Best soft skills for your software engineer resume",
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(42, 138, 205)"
+      },
+      {
+        "tag": "h3",
+        "text": "5 examples of skills to include on your resume:",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to list your certifications and education on your resume",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Listing certifications on your resume:",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Best certifications for your software engineer resume",
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(42, 138, 205)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to get past ATS (Applicant Tracking Systems)",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Keywords that ATS scans for",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Match your resume to the job description",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Formatting rules ATS won't forgive",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to use your GitHub profile to strengthen your resume",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "What to pin on your GitHub",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "What recruiters actually look at",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "When to leave GitHub off your resume",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How to write your software developer resume summary or objective",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Cover letter matching your software engineer resume",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Software engineer salary by experience level",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Edit & Download PDF",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 257,
+      "accordionsCount": 36,
+      "tabsCount": 370
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "eb/_next/static/media/iconZoomIn.1go9ve9hkx57y.svg",
+          "alt": "zoom icon",
+          "width": 27,
+          "height": 28,
+          "type": "svg"
+        },
+        {
+          "src": "kuNDM3NSAyLjI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "I1IDYgNi4zMTI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "kuNDM3NSAyLjI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "I1IDYgNi4zMTI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "kuNDM3NSAyLjI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "I1IDYgNi4zMTI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "kuNDM3NSAyLjI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "I1IDYgNi4zMTI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "ttps://cdn.enhancv.com/Volen_Avatar_2f25e9464a.JPG",
+          "alt": "Avatar image",
+          "width": 40,
+          "height": 40,
+          "type": "raster"
+        },
+        {
+          "src": "5oYW5jdi5jb20vRFNDXzMxNjVfNGIwNTlkYzViNy5qcGc~.jpg",
+          "alt": "Avatar image",
+          "width": 48,
+          "height": 32,
+          "type": "raster"
+        },
+        {
+          "src": "kuNDM3NSAyLjI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "I1IDYgNi4zMTI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "kuNDM3NSAyLjI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        },
+        {
+          "src": "I1IDYgNi4zMTI1WiIgZmlsbD0iIzY1Njk2RCIvPgo8L3N2Zz4K",
+          "alt": "",
+          "width": 12,
+          "height": 12,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 37
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 6237,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Written by Volen Vulkov - Reviewed by Gabriela Manova, CPRW",
+      "Director Of Software Engineering",
+      "Director Of Software Engineering",
+      "Machine Learning Software Engineer",
+      "Machine Learning Software Engineer"
+    ],
+    "actualUrl": "https://enhancv.com/resume-examples/software-engineer/",
+    "status": 200
+  },
+  {
+    "id": "resume-checker",
+    "name": "Resume Checker",
+    "url": "https://enhancv.com/resources/resume-checker/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\resume-checker-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\resume-checker-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "RESUME CHECKER\nIs your resume good enough?",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 9822
+      },
+      {
+        "index": 3,
+        "title": "RESUME CHECKER\nIs your resume good enough?",
+        "bg": "rgb(250, 251, 253)",
+        "height": 675
+      },
+      {
+        "index": 4,
+        "title": "Enhancv’s Resume Checker forms its ATS score with a two-tier",
+        "bg": "rgb(250, 251, 253)",
+        "height": 1216
+      },
+      {
+        "index": 5,
+        "title": "The AI-powered Resume Checker goes beyond typos and punctuat",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1396
+      },
+      {
+        "index": 6,
+        "title": "Section 6",
+        "bg": "rgb(250, 251, 253)",
+        "height": 735
+      },
+      {
+        "index": 7,
+        "title": "Section 7",
+        "bg": "rgb(250, 251, 253)",
+        "height": 436
+      },
+      {
+        "index": 8,
+        "title": "Section 8",
+        "bg": "rgb(250, 251, 253)",
+        "height": 438
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgb(250, 251, 253)",
+        "height": 580
+      },
+      {
+        "index": 10,
+        "title": "Put your resume score to work",
+        "bg": "rgb(22, 27, 29)",
+        "height": 976
+      },
+      {
+        "index": 11,
+        "title": "Section 11",
+        "bg": "rgb(233, 237, 245)",
+        "height": 767
+      },
+      {
+        "index": 18,
+        "title": "Section 18",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 564
+      },
+      {
+        "index": 19,
+        "title": "Section 19",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 868
+      },
+      {
+        "index": 20,
+        "title": "Section 20",
+        "bg": "rgb(250, 251, 253)",
+        "height": 1171
+      },
+      {
+        "index": 21,
+        "title": "Section 21",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "RESUME CHECKER Is your resume good enough?",
+        "fontSize": "58px",
+        "fontWeight": "500",
+        "lineHeight": "76px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Enhancv’s Resume Checker forms its ATS score with a two-tier system",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "The proportion of content we can interpret",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "What the checker identifies",
+        "fontSize": "26px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "The AI-powered Resume Checker goes beyond typos and punctuation",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Get an ATS understanding check",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Tailor your resume to a job description",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Pass the hiring manager check",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Use the best resume builder in the industry",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Put your resume score to work",
+        "fontSize": "32px",
+        "fontWeight": "500",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Turn feedback into a stronger resume",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Match your resume with a letter worth reading",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Keep your resume, upgrade everything around it",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Keep every application straight",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Prepare for the interviews your resume earns",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Apply where your resume already fits",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Learn what happens to your resume after you hit apply",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Get your resume score now!",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Trusted by executives & senior professionals",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "Frequently asked questions",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Upload Your Resume",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 28,
+      "accordionsCount": 48,
+      "tabsCount": 8
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "next/static/media/background-new.1qrxcbrv7y8ge.svg",
+          "alt": "",
+          "width": 848,
+          "height": 779,
+          "type": "svg"
+        },
+        {
+          "src": "tY2hlY2tlci1mb2xkLjMyenRjZXB6OTVfbjYud2VicA~~.webp",
+          "alt": "Resume Checker Image",
+          "width": 721,
+          "height": 481,
+          "type": "webp"
+        },
+        {
+          "src": "next/static/media/resume-checker.1mev0vsyyn_i0.svg",
+          "alt": "",
+          "width": 225,
+          "height": 150,
+          "type": "svg"
+        },
+        {
+          "src": "pYS9hdHMtcG9zdGVyLjJxODB1cWVpMml1ZGEud2VicA~~.webp",
+          "alt": "Enhancv’s Resume Checker forms its ATS score with a two tier system",
+          "width": 721,
+          "height": 572,
+          "type": "webp"
+        },
+        {
+          "src": "b/_next/static/media/ats-checker.3a1b9u_4_cgql.svg",
+          "alt": "",
+          "width": 193,
+          "height": 150,
+          "type": "svg"
+        },
+        {
+          "src": "pYS9hdHMtcG9zdGVyLjJxODB1cWVpMml1ZGEud2VicA~~.webp",
+          "alt": "The proportion of content we can interpret",
+          "width": 721,
+          "height": 572,
+          "type": "webp"
+        },
+        {
+          "src": "mages/resume-checker/ats-section/mobile-resume.svg",
+          "alt": "The proportion of content we can interpret",
+          "width": 0,
+          "height": 0,
+          "type": "svg"
+        },
+        {
+          "src": "pYy9tZWRpYS9zZWFyY2guMXdxMjRqN3l6Zm9qOC53ZWJw.webp",
+          "alt": "The proportion of content we can interpret",
+          "width": 70,
+          "height": 84,
+          "type": "webp"
+        },
+        {
+          "src": "eb/_next/static/media/background.3anb8arqd390h.svg",
+          "alt": "",
+          "width": 1001,
+          "height": 589,
+          "type": "svg"
+        },
+        {
+          "src": "om/_web/_next/static/media/lines.44a5rih0wiwlf.svg",
+          "alt": "",
+          "width": 1080,
+          "height": 273,
+          "type": "svg"
+        },
+        {
+          "src": "yZXN1bWUtcG9zdGVyLjJoYzZydnU0a2hwYXkud2VicA~~.webp",
+          "alt": "Get an ATS understanding check",
+          "width": 540,
+          "height": 428,
+          "type": "webp"
+        },
+        {
+          "src": "t/static/media/bottom-background.0y5aj-6mpd5e8.svg",
+          "alt": "",
+          "width": 300,
+          "height": 300,
+          "type": "svg"
+        },
+        {
+          "src": "t/static/media/bottom-background.0y5aj-6mpd5e8.svg",
+          "alt": "",
+          "width": 300,
+          "height": 300,
+          "type": "svg"
+        },
+        {
+          "src": "t/static/media/bottom-background.0y5aj-6mpd5e8.svg",
+          "alt": "",
+          "width": 300,
+          "height": 300,
+          "type": "svg"
+        },
+        {
+          "src": "sZGVyL2NvbnRlbnQvcmVzdW1lX2J1aWxkZXIud2VicA~~.webp",
+          "alt": "Turn feedback into a stronger resume",
+          "width": 568,
+          "height": 433,
+          "type": "webp"
+        }
+      ],
+      "svgsCount": 17
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 1522,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Drop your resume here or choose a file.\nPDF & DOCX only. Max 2MB file size.",
+      "When you’re applying for a job, there’s a high chance your resume will be screened through an applicant tracking system before it finds its way on a recruiter’s screen. ATS helps hiring managers find the right candidates by adding their resumes to a database in a searchable format, extracting their content.",
+      "That’s why the success of your application is highly dependent on how tailored your resume is for the job you’re applying for, the resume template you’re using, and what skills and keywords you have included.",
+      "And then your resume must stand out in a pile of applicants, as well as deal with potential red flags, bias, discrimination, and role fit. Enhancv’s Resume Checker handles that by giving you the exact strategies you need to overcome this step.",
+      "Similar to an ATS, the tool analyzes and attempts to comprehend your resume’s content and structure, against a job description, if you provide one, or based on signals we know from evaluating and researching hundreds of ATS platforms, such as Greenhouse, Lever and Workday. If the checker is able to understand what skills, experiences and sections your resume has, this means the company ATSes also do."
+    ],
+    "actualUrl": "https://enhancv.com/resources/resume-checker/",
+    "status": 200
+  },
+  {
+    "id": "ai-resume-builder",
+    "name": "AI Resume Builder",
+    "url": "https://enhancv.com/ai-resume-builder/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\ai-resume-builder-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\ai-resume-builder-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "The AI resume builder that helps you land more job interview",
+        "bg": "rgb(11, 15, 25)",
+        "height": 790
+      },
+      {
+        "index": 4,
+        "title": "Start for free,\nno sign-up required",
+        "bg": "rgb(245, 247, 252)",
+        "height": 14596
+      },
+      {
+        "index": 5,
+        "title": "Section 5",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 180
+      },
+      {
+        "index": 6,
+        "title": "Start for free,\nno sign-up required",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 424
+      },
+      {
+        "index": 7,
+        "title": "Customize your resume for any role in seconds",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1033
+      },
+      {
+        "index": 8,
+        "title": "Create a job-specific resume summary",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1033
+      },
+      {
+        "index": 9,
+        "title": "Rewrite any experience bullet instantly",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 846
+      },
+      {
+        "index": 10,
+        "title": "Put your best accomplishments front and center",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 851
+      },
+      {
+        "index": 11,
+        "title": "Generate skills from a job posting",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 851
+      },
+      {
+        "index": 12,
+        "title": "Make a great resume, regardless of experience",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 924
+      },
+      {
+        "index": 13,
+        "title": "Trusted by executives & senior professionals",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 915
+      },
+      {
+        "index": 14,
+        "title": "An AI resume builder for every job and industry",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 928
+      },
+      {
+        "index": 15,
+        "title": "AI tools at every stage of your job search",
+        "bg": "rgb(11, 15, 25)",
+        "height": 979
+      },
+      {
+        "index": 16,
+        "title": "Features and tools that help you create a\nresume that lands ",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 1042
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "The AI resume builder that helps you land more job interviews",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h2",
+        "text": "Start for free, no sign-up required",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "One-Click Resume Tailor",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "24.75px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Customize your resume for any role in seconds",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Resume Summary Generator",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "24.75px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Create a job-specific resume summary",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Bullet Point Generator",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "24.75px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Rewrite any experience bullet instantly",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Strengths Highlight",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "24.75px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Put your best accomplishments front and center",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Skills Extractor",
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "24.75px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Generate skills from a job posting",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Make a great resume, regardless of experience",
+        "fontSize": "32px",
+        "fontWeight": "500",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Senior & Executive",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Entry- & Mid-Level",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Career Changers",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Trusted by executives & senior professionals",
+        "fontSize": "32px",
+        "fontWeight": "500",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "Start from a recruiter-reviewed resume layout",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "An AI resume builder for every job and industry",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h2",
+        "text": "AI tools at every stage of your job search",
+        "fontSize": "32px",
+        "fontWeight": "500",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "An AI resume builder built by certified resume writers",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Check every bullet before you apply",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "AI cover letters matched to each job description",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Import your old resume or LinkedIn profile",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Keep track of the jobs you applied to",
+        "fontSize": "22px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "fontFamily": "Rubik, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(45, 54, 57)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(45, 54, 57)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(45, 54, 57)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(56, 67, 71)",
+          "radius": "4px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "4px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(56, 67, 71)",
+          "radius": "4px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "4px"
+        },
+        {
+          "text": "Tailor Resume",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(56, 67, 71)",
+          "radius": "9999px"
+        }
+      ],
+      "cardsCount": 211,
+      "accordionsCount": 56,
+      "tabsCount": 2
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "hNzIzNjdlYTc5NTk0MWM2NTgwYWI0ZDA1Y2FlYy53ZWJw.webp",
+          "alt": "Hero visual",
+          "width": 750,
+          "height": 639,
+          "type": "webp"
+        },
+        {
+          "src": "hNGVjZDM2YTczOGFmYzQ1MDRmY2I4MmQ5ZWZjLndlYnA~.webp",
+          "alt": "Senior & Executive",
+          "width": 568,
+          "height": 487,
+          "type": "webp"
+        },
+        {
+          "src": "2NmE3MDU3MDk5YjdiY2YwOWNkZmZmNjU5MzU1Ni53ZWJw.webp",
+          "alt": "Entry  & Mid Level",
+          "width": 648,
+          "height": 556,
+          "type": "webp"
+        },
+        {
+          "src": "xMzVjNjVmZmRiNzkzOTM2YmE5ODA5NGJkZWFlLndlYnA~.webp",
+          "alt": "Career Changers",
+          "width": 648,
+          "height": 556,
+          "type": "webp"
+        },
+        {
+          "src": "ltQjhhdlU5TnIxcW1QOGF1aGIzYXdJL2ltYWdlLnBuZw~~.png",
+          "alt": "Double Column Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "9sZXR0ZXJfdGVtcGxhdGVfMV80MzliNWNhYjU4LnBuZw~~.png",
+          "alt": "Ivy League Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "9sZXR0ZXJfdGVtcGxhdGVfMV8yMGQ3NTU5NGRjLnBuZw~~.png",
+          "alt": "Elegant Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "lVd3QyZEExMlhPVkttcUk0YXg0ZHdUL2ltYWdlLnBuZw~~.png",
+          "alt": "Contemporary Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "JuX3Jlc3VtZV90ZW1wbGF0ZV83NmQ3YmVlMzg2LnBuZw~~.png",
+          "alt": "Modern Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "1mNWFnMVpUVHNLY0FYUXo0a2dNNk1SL2ltYWdlLnBuZw~~.png",
+          "alt": "Timeline Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "Z6VVZGbHVCYTY5VnNKRXZsd1lkRGs2L2ltYWdlLnBuZw~~.png",
+          "alt": "Creative Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "9yZXN1bWVfdGVtcGxhdGVfMV8xNTgyOWYyMDViLnBuZw~~.png",
+          "alt": "Stylish Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "9yZXN1bWVfdGVtcGxhdGVfMV9jMWUyNGU2ZTA0LnBuZw~~.png",
+          "alt": "Single Column Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "9yZXN1bWVfdGVtcGxhdGVfMV85OWM2ZmI4MDhhLnBuZw~~.png",
+          "alt": "Compact Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        },
+        {
+          "src": "RfcmVzdW1lX3RlbXBsYXRlXzFfNjY5Nzg4MDM3MC5wbmc~.png",
+          "alt": "Polished Resume Template",
+          "width": 272,
+          "height": 385,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 21
+    },
+    "footer": {
+      "columns": 12,
+      "linksCount": 80
+    },
+    "wordCount": 2480,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Enhancv helps you create a professional resume with real AI feedback, not a generic AI-generated one.",
+      "AI rewrites your bullets, scores your match against the job description, and exports to an ATS-tested PDF that parsers can read.",
+      "Try Enhancv free for 7 days before upgrading to a paid plan. Enhancv’s online resume maker helps you optimize your existing application and take it from a basic Word doc to a beautiful PDF file that impresses recruiters in both modern and simple resume template styles.",
+      "Drop your resume here or choose a file.\nPDF & DOCX only. Max 2MB file size.",
+      "We never share your data with 3rd parties or use it for AI model training."
+    ],
+    "actualUrl": "https://enhancv.com/ai-resume-builder/",
+    "status": 200
+  },
+  {
+    "id": "features",
+    "name": "Features",
+    "url": "https://enhancv.com/features/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\features-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\features-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "Enhancv Features: AI-Powered Tools to Get More Interviews",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 7902
+      },
+      {
+        "index": 3,
+        "title": "Section 3",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 822
+      },
+      {
+        "index": 4,
+        "title": "Section 4",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 758
+      },
+      {
+        "index": 5,
+        "title": "Section 5",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 727
+      },
+      {
+        "index": 6,
+        "title": "Section 6",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 758
+      },
+      {
+        "index": 7,
+        "title": "Section 7",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 860
+      },
+      {
+        "index": 8,
+        "title": "Section 8",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 758
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 758
+      },
+      {
+        "index": 10,
+        "title": "Section 10",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 758
+      },
+      {
+        "index": 11,
+        "title": "Section 11",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 758
+      },
+      {
+        "index": 12,
+        "title": "Section 12",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 700
+      },
+      {
+        "index": 13,
+        "title": "Section 13",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 14,
+        "title": "Section 14",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 15,
+        "title": "Section 15",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Enhancv Features: AI-Powered Tools to Get More Interviews",
+        "fontSize": "58px",
+        "fontWeight": "500",
+        "lineHeight": "76px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Instant resume feedback with Enhancv",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Generate targeted resume objectives with one click",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "AI Interview Help by Enhancv",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Tailor your resume for every job with Enhancv",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "AI Job Application Tracker Chrome Extension",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Take your resume global in one click",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "AI-Powered Job Application Tracker by Enhancv",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Write stronger bullet points with AI in seconds",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Generate great resume headlines with Enhancv",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Humanize and personalize your AI resume for recruiters",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Feedback Now",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 1,
+      "accordionsCount": 0,
+      "tabsCount": 0
+    },
+    "imagery": {
+      "count": 13,
+      "sample": [
+        {
+          "src": "0YXRpYy9tZWRpYS9iZy4xd3RvajhlbWdybHVoLndlYnA~.webp",
+          "alt": "",
+          "width": 1258,
+          "height": 719,
+          "type": "webp"
+        },
+        {
+          "src": "vQmFzZV9mb2xkX2ltYWdlXzllOTU3MTA5Nzkud2VicA~~.webp",
+          "alt": "",
+          "width": 1276,
+          "height": 1240,
+          "type": "webp"
+        },
+        {
+          "src": "jb20vUHJvcGVydHlfMV9PbmVfNDY4ZjYwZTk0My53ZWJw.webp",
+          "alt": "AI Resume Objective Generator",
+          "width": 1276,
+          "height": 1240,
+          "type": "webp"
+        },
+        {
+          "src": "jdi5jb20vNl9jb2xfYXNzZXRfZDI3NWZkMTVlOS53ZWJw.webp",
+          "alt": "",
+          "width": 1294,
+          "height": 1196,
+          "type": "webp"
+        },
+        {
+          "src": "vUHJvcGVydHlfMV9Gb3VyX2Q1ZGFiMzkwZDIud2VicA~~.webp",
+          "alt": "",
+          "width": 648,
+          "height": 630,
+          "type": "webp"
+        },
+        {
+          "src": "JfY2hyb21lX2V4dGVuc2lvbl8yN2RjNmVlZWVjLnBuZw~~.png",
+          "alt": "",
+          "width": 648,
+          "height": 732,
+          "type": "raster"
+        },
+        {
+          "src": "vUHJvcGVydHlfMV9TZXZlbl9hMTgyZjc3N2Q1LndlYnA~.webp",
+          "alt": "",
+          "width": 648,
+          "height": 630,
+          "type": "webp"
+        },
+        {
+          "src": "vUHJvcGVydHlfMV9UaHJlZV80YjZmMzBjZDZkLndlYnA~.webp",
+          "alt": "",
+          "width": 648,
+          "height": 630,
+          "type": "webp"
+        },
+        {
+          "src": "vUHJvcGVydHlfMV9GaXZlXzY0YTNkNjI3ODEud2VicA~~.webp",
+          "alt": "",
+          "width": 648,
+          "height": 630,
+          "type": "webp"
+        },
+        {
+          "src": "jb20vUHJvcGVydHlfMV9TaXhfZmNmMmZlY2ViMS53ZWJw.webp",
+          "alt": "",
+          "width": 648,
+          "height": 630,
+          "type": "webp"
+        },
+        {
+          "src": "9SZXN1bWVfSGVhZGVyX2ltYWdlXzdjMGNmYjUyYzgucG5n.png",
+          "alt": "Header image",
+          "width": 648,
+          "height": 572,
+          "type": "raster"
+        },
+        {
+          "src": "web/_next/static/media/parwccImg.0gg5bbks5023s.svg",
+          "alt": "Professional Association of Résumé Writers and Career Coaches logo",
+          "width": 87,
+          "height": 28,
+          "type": "svg"
+        },
+        {
+          "src": "/_web/_next/static/media/cprwImg.00vaqusppw4h6.png",
+          "alt": "Certified Professional Resume Writer logo",
+          "width": 35,
+          "height": 28,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 17
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 518,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "AI Resume Tailoring, a 27-point Resume Checker, ATS-friendly templates, and a job tracker built for quality applications, not mass applications. See how each feature turns a draft into a recruiter-approved resume.",
+      "- Improve your resume’s ATS score with AI feedback - Customize your resume’s structure, content, and style - Collaborate with peers and mentors on job applications",
+      "Enhancv’s AI writes your role-targeting resume objectives to get you past ATS screening! Increase your job interview potential and impress hiring managers with custom-tailored resumes.",
+      "Get tailored questions, AI-drafted answers from your resume, and a tight company brief—so you sound clear, confident, and prepared to land your next role.",
+      "Enhancv uses advanced AI to customize your resumes to job postings  so you can land more interviews."
+    ],
+    "actualUrl": "https://enhancv.com/features/",
+    "status": 200
+  },
+  {
+    "id": "cover-letter-builder",
+    "name": "Cover Letter Builder",
+    "url": "https://enhancv.com/cover-letter-builder/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\cover-letter-builder-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\cover-letter-builder-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "Online Cover Letter Builder",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 9087
+      },
+      {
+        "index": 3,
+        "title": "Section 3",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 280
+      },
+      {
+        "index": 4,
+        "title": "Section 4",
+        "bg": "rgb(250, 251, 253)",
+        "height": 623
+      },
+      {
+        "index": 5,
+        "title": "Section 5",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 3471
+      },
+      {
+        "index": 6,
+        "title": "Section 6",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 76
+      },
+      {
+        "index": 7,
+        "title": "Section 7",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 868
+      },
+      {
+        "index": 8,
+        "title": "Section 8",
+        "bg": "rgb(250, 251, 253)",
+        "height": 1182
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 10,
+        "title": "Section 10",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 11,
+        "title": "Section 11",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 12,
+        "title": "Section 12",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 13,
+        "title": "Section 13",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 274
+      },
+      {
+        "index": 14,
+        "title": "Section 14",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 350
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Online Cover Letter Builder",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h1",
+        "text": "Online Cover Letter Builder",
+        "fontSize": "58px",
+        "fontWeight": "500",
+        "lineHeight": "76px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Build your cover letter now. First, choose a design.",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Get a cover letter to be proud of!",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "A feature-packed, yet streamlined cover letter builder",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "46px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h4",
+        "text": "Easy to implement design",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h4",
+        "text": "Real-time spell check",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h4",
+        "text": "State-of-the-art cover letter generator",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h4",
+        "text": "Download your cover letter in PDF",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h4",
+        "text": "Use industry examples to start your cover letter",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h4",
+        "text": "Pair with a resume to match",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "38px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "Cover Letter Examples for Inspiration",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Trusted by executives & senior professionals",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "Frequent questions we get asked about cover letters:",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Your dream career awaits, make your move.",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Build My Cover Letter Now",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 6,
+      "accordionsCount": 48,
+      "tabsCount": 1
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "vbGV0dGVyLWJ1aWxkZXIvbWFjYm9vay1wcm8ud2VicA~~.webp",
+          "alt": "Cover Letter Builder",
+          "width": 825,
+          "height": 491,
+          "type": "webp"
+        },
+        {
+          "src": "pbWFnZXMvbGV0dGVyLWJ1aWxkZXIvaXBob25lLndlYnA~.webp",
+          "alt": "Cover Letter Builder on Mobile",
+          "width": 261,
+          "height": 456,
+          "type": "webp"
+        },
+        {
+          "src": "vbS9pbWFnZXMvbGV0dGVyLWJ1aWxkZXIvaXBhZC53ZWJw.webp",
+          "alt": "Cover Letter Builder on Tablet",
+          "width": 264,
+          "height": 373,
+          "type": "webp"
+        },
+        {
+          "src": "yLXRlbXBsYXRlcy9jb21wYWN0L0NvbXBhY3QtMS53ZWJw.webp",
+          "alt": "Compact cover letter template",
+          "width": 384,
+          "height": 544,
+          "type": "webp"
+        },
+        {
+          "src": "0dGVyLXRlbXBsYXRlcy9iYXNpYy9CYXNpYy0xLndlYnA~.webp",
+          "alt": "Basic cover letter template",
+          "width": 384,
+          "height": 544,
+          "type": "webp"
+        },
+        {
+          "src": "lbXBsYXRlcy90aW1lbGluZS9UaW1lbGluZS0xLndlYnA~.webp",
+          "alt": "Timeline cover letter template",
+          "width": 384,
+          "height": 544,
+          "type": "webp"
+        },
+        {
+          "src": "yLXRlbXBsYXRlcy9tb2Rlcm4vTW9kZXJuLTEud2VicA~~.webp",
+          "alt": "Modern cover letter template",
+          "width": 384,
+          "height": 544,
+          "type": "webp"
+        },
+        {
+          "src": "yLXRlbXBsYXRlcy9jbGFzc2ljL0NsYXNzaWMtMS53ZWJw.webp",
+          "alt": "Classic cover letter template",
+          "width": 384,
+          "height": 543,
+          "type": "webp"
+        },
+        {
+          "src": "lcy9tdWx0aS1jb2x1bW4vTXVsdGlDb2x1bW4tMS53ZWJw.webp",
+          "alt": "Multicolumn cover letter template",
+          "width": 384,
+          "height": 543,
+          "type": "webp"
+        },
+        {
+          "src": "pYS9xdW90ZXMtbGVmdC4yaGNoMW5jZmg0djFiLndlYnA~.webp",
+          "alt": "",
+          "width": 128,
+          "height": 103,
+          "type": "webp"
+        },
+        {
+          "src": "pYS9xdW90ZXMtcmlnaHQuMWFzYzE4Z2ZzMHV3dS53ZWJw.webp",
+          "alt": "",
+          "width": 128,
+          "height": 154,
+          "type": "webp"
+        },
+        {
+          "src": "kZXIvZG93bmxvYWQtc3RlcHMvc3RlcC1vbmUud2VicA~~.webp",
+          "alt": "Cover Letter Download Step 1",
+          "width": 256,
+          "height": 313,
+          "type": "webp"
+        },
+        {
+          "src": "vZG93bmxvYWQtc3RlcHMvc3RlcC1vbmUtcGVyay53ZWJw.webp",
+          "alt": "Cover Letter Builder Download Step 1 Perk",
+          "width": 384,
+          "height": 165,
+          "type": "webp"
+        },
+        {
+          "src": "kZXIvZG93bmxvYWQtc3RlcHMvc3RlcC10d28ud2VicA~~.webp",
+          "alt": "Cover Letter Builder Download Step 2",
+          "width": 256,
+          "height": 313,
+          "type": "webp"
+        },
+        {
+          "src": "vZG93bmxvYWQtc3RlcHMvc3RlcC10d28tcGVyay53ZWJw.webp",
+          "alt": "Cover Letter Builder Download Step 2 Perk",
+          "width": 384,
+          "height": 289,
+          "type": "webp"
+        }
+      ],
+      "svgsCount": 17
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 856,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Enhancv is the cover letter builder that helps you tell your story. Beat the writer's block with our cover letter generator. Just answer a few simple questions, customize the design, and save as PDF.",
+      "Enhancv is the cover letter builder that helps you tell your story. Beat the writer's block with our cover letter generator. Just answer a few simple questions, customize the design, and save as PDF.",
+      "No need to go through the torturing process of writing a cover letter. Let the Enhancv cover letter generator do the heavy lifting – simply follow the instructions on the screen and you’ll have a generated draft in less than a minute.",
+      "Furthermore, you can easily make edits and tailor your cover letter to the different jobs you apply for. Pair them with a resume to match and keep track of your applications through the Enhancv dashboard.",
+      "Enhancv’s design team has worked hard on creating beautiful looking, attention-grabbing designs that will help your cover letter stand out. Easily switch between background and color variations depending on the level of formality."
+    ],
+    "actualUrl": "https://enhancv.com/cover-letter-builder/",
+    "status": 200
+  },
+  {
+    "id": "pricing",
+    "name": "Pricing",
+    "url": "https://enhancv.com/pricing/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\pricing-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\pricing-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "Section 2",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 128
+      },
+      {
+        "index": 3,
+        "title": "Section 3",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 556
+      },
+      {
+        "index": 5,
+        "title": "Section 5",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 670
+      },
+      {
+        "index": 6,
+        "title": "Section 6",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 670
+      },
+      {
+        "index": 7,
+        "title": "Section 7",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 670
+      },
+      {
+        "index": 8,
+        "title": "Tailor your resume to the job with a single click",
+        "bg": "rgba(0, 0, 0, 0.6)",
+        "height": 482
+      },
+      {
+        "index": 10,
+        "title": "Section 10",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 746
+      },
+      {
+        "index": 13,
+        "title": "What do people say about us?",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 495
+      },
+      {
+        "index": 14,
+        "title": "Section 14",
+        "bg": "rgb(250, 251, 253)",
+        "height": 1035
+      },
+      {
+        "index": 15,
+        "title": "Section 15",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 16,
+        "title": "Section 16",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 17,
+        "title": "Section 17",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 18,
+        "title": "Section 18",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 19,
+        "title": "Section 19",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 274
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Build a strikingly powerful resume approved by recruiters",
+        "fontSize": "58px",
+        "fontWeight": "500",
+        "lineHeight": "76px",
+        "fontFamily": "Rubik",
+        "color": "rgb(45, 54, 57)"
+      },
+      {
+        "tag": "h3",
+        "text": "A feature-packed resume builder that makes resume creation a breeze",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Here’s what our resume builder packs in:",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "One resume builder, hundreds of templates",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "One resume builder, hundreds of templates",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Check your resume for grammatical and punctuation mistakes",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Tailor your resume to the job with a single click",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h3",
+        "text": "Tailor your resume to the job with a single click",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "h2",
+        "text": "What do people say about us?",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "Frequently asked questions",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Build My Resume Now",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 1,
+      "accordionsCount": 44,
+      "tabsCount": 0
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "0YXRpYy9tZWRpYS9iZy4xd3RvajhlbWdybHVoLndlYnA~.webp",
+          "alt": "",
+          "width": 1440,
+          "height": 0,
+          "type": "webp"
+        },
+        {
+          "src": "/_next/static/media/master-card.2eigfllwfa__2.webp",
+          "alt": "Master Card",
+          "width": 62,
+          "height": 49,
+          "type": "webp"
+        },
+        {
+          "src": "_web/_next/static/media/maestro.37zue7rgrpf21.webp",
+          "alt": "Maestro Card",
+          "width": 63,
+          "height": 49,
+          "type": "webp"
+        },
+        {
+          "src": "om/_web/_next/static/media/visa.244irypg-lfqk.webp",
+          "alt": "Visa Card",
+          "width": 62,
+          "height": 49,
+          "type": "webp"
+        },
+        {
+          "src": "t/static/media/american-express.2nnsobs5pgcsn.webp",
+          "alt": "American Express",
+          "width": 62,
+          "height": 47,
+          "type": "webp"
+        },
+        {
+          "src": "pYy9tZWRpYS9wYXlwYWwuMHFfcmwtODJrYmllcS53ZWJw.webp",
+          "alt": "Paypal",
+          "width": 128,
+          "height": 35,
+          "type": "webp"
+        },
+        {
+          "src": "tZWRpYS9hcnJvdy0xLjJwOW96eDljemNueHoud2VicA~~.webp",
+          "alt": "",
+          "width": 256,
+          "height": 344,
+          "type": "webp"
+        },
+        {
+          "src": "pbWFnZXMvcHJpY2luZy9jb2xvci1waWNrZXIud2VicA~~.webp",
+          "alt": "Enhancv Pricing Background",
+          "width": 256,
+          "height": 557,
+          "type": "webp"
+        },
+        {
+          "src": "vbS9pbWFnZXMvcHJpY2luZy9pcGhvbmUtMTQud2VicA~~.webp",
+          "alt": "Enhancv Pricing Background",
+          "width": 256,
+          "height": 516,
+          "type": "webp"
+        },
+        {
+          "src": "pbWFnZXMvcHJpY2luZy9qYW1lcy1yZXN1bWUud2VicA~~.webp",
+          "alt": "Enhancv Pricing Background",
+          "width": 376,
+          "height": 492,
+          "type": "webp"
+        },
+        {
+          "src": "2LmNvbS9pbWFnZXMvcHJpY2luZy9lZGl0b3Iud2VicA~~.webp",
+          "alt": "Enhancv Pricing Background",
+          "width": 640,
+          "height": 397,
+          "type": "webp"
+        },
+        {
+          "src": "tZWRpYS9yZWN0YW5nbGUuMzR0NHNrZHgwYmhxYy53ZWJw.webp",
+          "alt": "",
+          "width": 610,
+          "height": 526,
+          "type": "webp"
+        },
+        {
+          "src": "pYy9tZWRpYS9ibGFuay4ycGR3cmw3Y213ZmthLndlYnA~.webp",
+          "alt": "",
+          "width": 96,
+          "height": 136,
+          "type": "webp"
+        },
+        {
+          "src": "pYy9tZWRpYS9ibGFuay4ycGR3cmw3Y213ZmthLndlYnA~.webp",
+          "alt": "",
+          "width": 96,
+          "height": 136,
+          "type": "webp"
+        },
+        {
+          "src": "tZWRpYS9ibGFuay0xLjE0bXpuZmUzYXc0ZXoud2VicA~~.webp",
+          "alt": "",
+          "width": 96,
+          "height": 135,
+          "type": "webp"
+        }
+      ],
+      "svgsCount": 17
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 697,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Create a visually stunning resume with ease. Our resume builder will guide you through the process. We help with content suggestions and choosing the right design and layout, while you focus on presenting yourself.",
+      "Create a visually stunning resume with ease. Our resume builder will guide you through the process. We help with content suggestions and choosing the right design and layout, while you focus on presenting yourself.",
+      "Choose from hundreds of professionally designed and ATS-friendly resume templates, tens of resume sections, and thousands of combinations made to make you stand out.",
+      "Get a powerful AI-powered content analyzing tool. Don’t let mistakes and typos cost a potential job. Cut out clichés, repetition, vague wording and phrases don’t show you’re performance oriented.",
+      "Get a powerful AI-powered content analyzing tool. Don’t let mistakes and typos cost a potential job. Cut out clichés, repetition, vague wording and phrases don’t show you’re performance oriented."
+    ],
+    "actualUrl": "https://enhancv.com/pricing/",
+    "status": 200
+  },
+  {
+    "id": "higher-education",
+    "name": "Higher Education / Universities",
+    "url": "https://enhancv.com/higher-education/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\higher-education-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\higher-education-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "Help More Students\nGet Hired, Fast",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 4674
+      },
+      {
+        "index": 3,
+        "title": "Help More Students\nGet Hired, Fast",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 650
+      },
+      {
+        "index": 4,
+        "title": "Trusted by students worldwide &\nbuilt with leading universit",
+        "bg": "rgb(250, 251, 253)",
+        "height": 761
+      },
+      {
+        "index": 5,
+        "title": "How It Works",
+        "bg": "rgb(255, 255, 255)",
+        "height": 1204
+      },
+      {
+        "index": 6,
+        "title": "Section 6",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 616
+      },
+      {
+        "index": 7,
+        "title": "Get In Touch",
+        "bg": "rgb(0, 0, 0)",
+        "height": 492
+      },
+      {
+        "index": 8,
+        "title": "Section 8",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 10,
+        "title": "Section 10",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 11,
+        "title": "Section 11",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 12,
+        "title": "Section 12",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 274
+      },
+      {
+        "index": 13,
+        "title": "Section 13",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 350
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Help More Students Get Hired, Fast",
+        "fontSize": "58px",
+        "fontWeight": "700",
+        "lineHeight": "58px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Trusted by students worldwide & built with leading universities.",
+        "fontSize": "26px",
+        "fontWeight": "500",
+        "lineHeight": "32px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "What Career Services Leaders Are Saying",
+        "fontSize": "22px",
+        "fontWeight": "700",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "How It Works",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Students Build Their Job Search",
+        "fontSize": "22px",
+        "fontWeight": "700",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "You Gain Unprecedented Visibility",
+        "fontSize": "22px",
+        "fontWeight": "700",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Advisors Intervene Strategically",
+        "fontSize": "22px",
+        "fontWeight": "700",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Leaders Track Real Outcomes",
+        "fontSize": "22px",
+        "fontWeight": "700",
+        "lineHeight": "28px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "Frequently Asked Questions",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Get In Touch",
+        "fontSize": "38px",
+        "fontWeight": "700",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Contact Us",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 17,
+      "accordionsCount": 36,
+      "tabsCount": 0
+    },
+    "imagery": {
+      "count": 5,
+      "sample": [
+        {
+          "src": "m/images/page-builder/education/testimonials6.webp",
+          "alt": "testimonial",
+          "width": 300,
+          "height": 300,
+          "type": "webp"
+        },
+        {
+          "src": "m/images/page-builder/education/testimonials9.webp",
+          "alt": "testimonial",
+          "width": 300,
+          "height": 300,
+          "type": "webp"
+        },
+        {
+          "src": "/images/page-builder/education/testimonials10.webp",
+          "alt": "testimonial",
+          "width": 300,
+          "height": 300,
+          "type": "webp"
+        },
+        {
+          "src": "web/_next/static/media/parwccImg.0gg5bbks5023s.svg",
+          "alt": "Professional Association of Résumé Writers and Career Coaches logo",
+          "width": 87,
+          "height": 28,
+          "type": "svg"
+        },
+        {
+          "src": "/_web/_next/static/media/cprwImg.00vaqusppw4h6.png",
+          "alt": "Certified Professional Resume Writer logo",
+          "width": 35,
+          "height": 28,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 17
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 709,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "A modern student experience with visibility your Career Center has never had.",
+      "Career Centers are expected to deliver employment outcomes without the data or staff to do it. Enhancv gives you visibility into the job-search insights of your enrollments and the leverage to support more students without adding headcount.",
+      "142 Seniors are at risk (0 applications sent).",
+      "\"We don't know what students are actually doing unless they make an appointment. There's no visibility into the steps they take before or after.\"",
+      "\"The tools are good, but there needs to be something more fresh in this space for students.\""
+    ],
+    "actualUrl": "https://enhancv.com/higher-education/",
+    "status": 200
+  },
+  {
+    "id": "about",
+    "name": "About / Company",
+    "url": "https://enhancv.com/about-us/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\about-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\about-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 2,
+        "title": "Oops! We couldn't find that page",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 683
+      },
+      {
+        "index": 3,
+        "title": "We can also help you with",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 485
+      },
+      {
+        "index": 4,
+        "title": "Section 4",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 316
+      },
+      {
+        "index": 5,
+        "title": "Section 5",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 6,
+        "title": "Section 6",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 7,
+        "title": "Section 7",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 8,
+        "title": "Section 8",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 274
+      },
+      {
+        "index": 10,
+        "title": "Section 10",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 350
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Oops! We couldn't find that page",
+        "fontSize": "58px",
+        "fontWeight": "500",
+        "lineHeight": "76px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "We can also help you with",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Can’t find what you came here for?",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Build Your Resume",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 4,
+      "accordionsCount": 0,
+      "tabsCount": 0
+    },
+    "imagery": {
+      "count": 5,
+      "sample": [
+        {
+          "src": "Ib21lcGFnZUltYWdlcy9ub3QtZm91bmQvNDA0LndlYnA~.webp",
+          "alt": "",
+          "width": 380,
+          "height": 144,
+          "type": "webp"
+        },
+        {
+          "src": "nZUltYWdlcy9ub3QtZm91bmQvYWlycGxhbmUud2VicA~~.webp",
+          "alt": "Airplane",
+          "width": 378,
+          "height": 83,
+          "type": "webp"
+        },
+        {
+          "src": "tYWdlcy9ub3QtZm91bmQvQmFubmVyUGVvcGxlLndlYnA~.webp",
+          "alt": "People",
+          "width": 531,
+          "height": 950,
+          "type": "webp"
+        },
+        {
+          "src": "web/_next/static/media/parwccImg.0gg5bbks5023s.svg",
+          "alt": "Professional Association of Résumé Writers and Career Coaches logo",
+          "width": 87,
+          "height": 28,
+          "type": "svg"
+        },
+        {
+          "src": "/_web/_next/static/media/cprwImg.00vaqusppw4h6.png",
+          "alt": "Certified Professional Resume Writer logo",
+          "width": 138,
+          "height": 112,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 18
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 284,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Looks like the page you're looking for doesn't exist.\nBut don't worry, while you're here, you can also:",
+      "Our team is here to help. Visit the Help Center and we’ll point you in the right direction."
+    ],
+    "actualUrl": "https://enhancv.com/about-us/",
+    "status": 404
+  },
+  {
+    "id": "blog-index",
+    "name": "Blog Index",
+    "url": "https://enhancv.com/blog/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\blog-index-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\blog-index-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgb(250, 251, 253)",
+        "height": 1249
+      },
+      {
+        "index": 18,
+        "title": "Section 18",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 19,
+        "title": "Section 19",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 20,
+        "title": "Section 20",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 21,
+        "title": "Section 21",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 22,
+        "title": "Section 22",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 274
+      },
+      {
+        "index": 23,
+        "title": "Section 23",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 350
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "The 10-Step Guide to Writing a Winning Resume",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "All articles",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Your dream career awaits, make your move.",
+        "fontSize": "38px",
+        "fontWeight": "400",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Read full article",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(112, 83, 212)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 5,
+      "accordionsCount": 0,
+      "tabsCount": 0
+    },
+    "imagery": {
+      "count": 6,
+      "sample": [
+        {
+          "src": "VfYV9yZXN1bWVfcGFnZV9mb2xkXzkxODY0Y2RiMTUucG5n.png",
+          "alt": "Article Image",
+          "width": 1458,
+          "height": 942,
+          "type": "raster"
+        },
+        {
+          "src": "/_web/_next/static/media/green2.34gu5ptser8cm.webp",
+          "alt": "",
+          "width": 1440,
+          "height": 304,
+          "type": "webp"
+        },
+        {
+          "src": "lbi1iYW5uZXItbGVmdDIuMnNpeTl1YWFheG4yNC53ZWJw.webp",
+          "alt": "banner left",
+          "width": 250,
+          "height": 188,
+          "type": "webp"
+        },
+        {
+          "src": "iYW5uZXItcmlnaHQyLjB2NTNtcWdnbnZlcnIud2VicA~~.webp",
+          "alt": "banner left",
+          "width": 620,
+          "height": 280,
+          "type": "webp"
+        },
+        {
+          "src": "web/_next/static/media/parwccImg.0gg5bbks5023s.svg",
+          "alt": "Professional Association of Résumé Writers and Career Coaches logo",
+          "width": 87,
+          "height": 28,
+          "type": "svg"
+        },
+        {
+          "src": "/_web/_next/static/media/cprwImg.00vaqusppw4h6.png",
+          "alt": "Certified Professional Resume Writer logo",
+          "width": 35,
+          "height": 28,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 17
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 364,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Craft a standout resume that captures your unique strengths and propels you toward your dream career with these expert tips and strategies."
+    ],
+    "actualUrl": "https://enhancv.com/blog/",
+    "status": 200
+  },
+  {
+    "id": "study-post",
+    "name": "Blog Study Post",
+    "url": "https://enhancv.com/blog/resume-statistics/",
+    "desktopScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\study-post-desktop-1440px.png",
+    "mobileScreenshot": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\reference-audit\\enhancv-teardown\\study-post-mobile-390px.png",
+    "sections": [
+      {
+        "index": 1,
+        "title": "Section 1",
+        "bg": "rgb(255, 255, 255)",
+        "height": 72
+      },
+      {
+        "index": 3,
+        "title": "Section 3",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 76
+      },
+      {
+        "index": 4,
+        "title": "Section 4",
+        "bg": "rgb(255, 255, 255)",
+        "height": 88
+      },
+      {
+        "index": 9,
+        "title": "Section 9",
+        "bg": "rgb(250, 251, 253)",
+        "height": 775
+      },
+      {
+        "index": 16,
+        "title": "Section 16",
+        "bg": "rgb(255, 255, 255)",
+        "height": 751
+      },
+      {
+        "index": 17,
+        "title": "Section 17",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 320
+      },
+      {
+        "index": 18,
+        "title": "Section 18",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 19,
+        "title": "Section 19",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 160
+      },
+      {
+        "index": 20,
+        "title": "Section 20",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 274
+      },
+      {
+        "index": 21,
+        "title": "Section 21",
+        "bg": "rgba(0, 0, 0, 0)",
+        "height": 350
+      }
+    ],
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "170+ Must-Know Resume Statistics for Job Seekers in 2026",
+        "fontSize": "48px",
+        "fontWeight": "500",
+        "lineHeight": "56px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resume writing trends and key statistics",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Overview of general resume trends",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "The rise of AI in resume writing",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "ATS and resume screening",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Recruiters’ resume preferences statistics",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resume demographics statistics",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resume format statistics and trends",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resume length statistics",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "Essential resume length stats",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resume header facts",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Resume summary statistics",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Work experience section trends in US resumes",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Number of positions listed",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Longest-held positions and overall experience length",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Remote and hybrid working",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Freelancer resume statistics",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Using quantifiable achievements",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Skills section statistics",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Top 10 skills for 2023 and 2024 (all industries)",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h4",
+        "text": "Top Skills in 2023 vs. 2024",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Skill-based hiring is the #1 hiring method",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Skills recruiters prioritize",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h3",
+        "text": "Hybrid work skills",
+        "fontSize": "32px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      },
+      {
+        "tag": "h2",
+        "text": "Education section trends",
+        "fontSize": "38px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "fontFamily": "Rubik",
+        "color": "rgb(22, 27, 29)"
+      }
+    ],
+    "typeScale": {},
+    "components": {
+      "buttons": [
+        {
+          "text": "Resume",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Tools",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Organizations",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(22, 27, 29)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Sign In",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(2, 6, 19)",
+          "radius": "8px"
+        },
+        {
+          "text": "Get Started",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        },
+        {
+          "text": "Upgrade Your Resume",
+          "bg": "rgb(45, 192, 141)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "8px"
+        }
+      ],
+      "cardsCount": 2,
+      "accordionsCount": 0,
+      "tabsCount": 3
+    },
+    "imagery": {
+      "count": 15,
+      "sample": [
+        {
+          "src": "0vUmVzdW1lX3N0YXRpc3RpY3NfZDU4MjAwNWUxNi5qcGc~.jpg",
+          "alt": "Article Image",
+          "width": 1440,
+          "height": 930,
+          "type": "raster"
+        },
+        {
+          "src": "5oYW5jdi5jb20vamFjcXVlc19lNDlkM2QyZDg3LnBuZw~~.png",
+          "alt": "Avatar image",
+          "width": 48,
+          "height": 48,
+          "type": "raster"
+        },
+        {
+          "src": "0vTmVvemFnbGF2ZW5fZGl6YWpuXzFmNmM2M2JiZWUucG5n.png",
+          "alt": "Avatar image",
+          "width": 48,
+          "height": 48,
+          "type": "raster"
+        },
+        {
+          "src": "9tZWRpYS9yZXN1bWUtMy4zaW5haWFncHRqMTV3LnBuZw~~.png",
+          "alt": "Resume image 1",
+          "width": 185,
+          "height": 245,
+          "type": "raster"
+        },
+        {
+          "src": "9tZWRpYS9yZXN1bWUtMi4yeWUwNWJncjBmZmUyLnBuZw~~.png",
+          "alt": "Resume image 2",
+          "width": 178,
+          "height": 230,
+          "type": "raster"
+        },
+        {
+          "src": "9tZWRpYS9yZXN1bWUtMS4zaXppczNtd2Y4ZzVqLnBuZw~~.png",
+          "alt": "Resume image 3",
+          "width": 191,
+          "height": 261,
+          "type": "raster"
+        },
+        {
+          "src": "eb/_next/static/media/checklist.1cghgs_cp1cft.webp",
+          "alt": "Checklist icon",
+          "width": 168,
+          "height": 169,
+          "type": "webp"
+        },
+        {
+          "src": "4uZW5oYW5jdi5jb20vQUlfMV82YzhlNjc2YTYyLnBuZw~~.png",
+          "alt": "Illustration of a person reviewing a resume with AI mentions and a bar graph showing an increase from 6% in 2023 to 11% in 2024.",
+          "width": 708,
+          "height": 854,
+          "type": "raster"
+        },
+        {
+          "src": "FMeFpBTldRMzl2UHVZeGpBS1lxeTdjL2ltYWdlLnBuZw~~.png",
+          "alt": "Business Intelligence Developer resume example",
+          "width": 642,
+          "height": 583,
+          "type": "raster"
+        },
+        {
+          "src": "4uZW5oYW5jdi5jb20vbGVuZ2h0XzRkOTZlZGUyOWQucG5n.png",
+          "alt": "Infographic on average resume length in 2024 showing 1.7 pages is optimal; 43% are 1 page, 47% are 2 pages, and 10% are 3+ pages.",
+          "width": 708,
+          "height": 1157,
+          "type": "raster"
+        },
+        {
+          "src": "5oYW5jdi5jb20vUGhvdG9zXzJfMDg3Y2Y5NzA1Zi5wbmc~.png",
+          "alt": "Illustration of resume examples on a desk with hands holding one, text highlighting that 24% of resumes include a photo, and a graph showing resume photo usage by experience level, with increasing percentages as experience grows.",
+          "width": 708,
+          "height": 1080,
+          "type": "raster"
+        },
+        {
+          "src": "0vV29ya19FeHBlcmllbmNlXzFfNDNkZTRhM2NiYS5wbmc~.png",
+          "alt": "Infographic showing average work experience on resumes: Entry level 4 years, Mid level 11.5 years, Senior 16 years, Executive 20 years, with an overall average of 13 years.",
+          "width": 708,
+          "height": 605,
+          "type": "raster"
+        },
+        {
+          "src": "5oYW5jdi5jb20vU2tpbGxzXzFfODZkMTljN2M1OC5wbmc~.png",
+          "alt": "Infographic showing the average number of skills job seekers add to resumes in 2024. A pie chart details percentages: 1 5 skills (8%), 5 10 skills (32%), 10 15 skills (25%), 15 20 skills (13%), 20+ skills (22%). Highlights 15 skills as average.",
+          "width": 708,
+          "height": 1089,
+          "type": "raster"
+        },
+        {
+          "src": "_web/_next/static/media/pro-tip.3-5dbskt78g8y.webp",
+          "alt": "pro tip icon",
+          "width": 56,
+          "height": 56,
+          "type": "webp"
+        },
+        {
+          "src": "5oYW5jdi5jb20vamFjcXVlc19lNDlkM2QyZDg3LnBuZw~~.png",
+          "alt": "Author image",
+          "width": 96,
+          "height": 96,
+          "type": "raster"
+        }
+      ],
+      "svgsCount": 17
+    },
+    "footer": {
+      "columns": 32,
+      "linksCount": 80
+    },
+    "wordCount": 6082,
+    "voiceSample": [
+      "Made with love by people who care.",
+      "Resume writing trends and key statistics",
+      "Recruiters’ resume preferences statistics",
+      "Resume format statistics and trends",
+      "Work experience section trends in US resumes",
+      "Linkedin on a resume: the key statistics"
+    ],
+    "actualUrl": "https://enhancv.com/blog/resume-statistics/",
+    "status": 200
+  }
+]

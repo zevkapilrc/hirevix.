@@ -4,14 +4,29 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Send, Mic, Paperclip, ChevronUp, ChevronDown, BrainCircuit, X } from "lucide-react";
 import { useResume } from "@/src/context/ResumeContext";
+import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
+import Link from "next/link";
+import { chatbotService, ActionLink } from "@/src/lib/services/chatbotService";
+
+interface HelixChatMessage {
+  role: "user" | "assistant";
+  text: string;
+  intent?: string;
+  action_links?: ActionLink[];
+  suggested_followups?: string[];
+}
 
 export function AIAssistantDock() {
-  const { resumeData, isAnalyzed } = useResume();
+  const { resumeData } = useResume();
+  const { user } = useFirebaseAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<Array<{ role: "user" | "assistant"; text: string }>>([
-    { role: "assistant", text: "Helix AI Workspace active. I am fully synced with your resume, skills DNA, and company readiness targets. Ask me to draft a cover letter, rewrite a section, or simulate an interview question." }
+  const [messages, setMessages] = useState<HelixChatMessage[]>([
+    {
+      role: "assistant",
+      text: "Hirevix AI Copilot active. I am synced with your resume and target career trajectory. Ask me to tailor your bullets, calculate ATS score impacts, or prepare mock interview answers.",
+    },
   ]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -22,79 +37,103 @@ export function AIAssistantDock() {
     }
   }, [messages, loading, isOpen]);
 
-  const handleSendMessage = (textToSend: string) => {
+  const handleSendMessage = async (textToSend: string) => {
     if (!textToSend.trim()) return;
 
-    setMessages(prev => [...prev, { role: "user", text: textToSend }]);
+    setMessages((prev) => [...prev, { role: "user", text: textToSend }]);
     setInput("");
     setLoading(true);
     setIsOpen(true);
 
-    setTimeout(() => {
-      setLoading(false);
-      let reply = "I've processed your query. Let's analyze your skills DNA to see how it matches.";
-      
+    try {
+      const response = await chatbotService.sendMessage(textToSend, {
+        resume_data: resumeData,
+        user_name: user?.displayName || user?.email?.split("@")[0] || "User",
+      });
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: response.reply,
+          intent: response.intent,
+          action_links: response.action_links,
+          suggested_followups: response.suggested_followups,
+        },
+      ]);
+    } catch {
+      // Heuristic fallback if backend is offline
+      let reply = "I've processed your query. Let's optimize your profile attributes.";
       const query = textToSend.toLowerCase();
       if (query.includes("ats") || query.includes("improve") || query.includes("rewrite")) {
-        reply = `To improve your ATS matching rate for modern software roles:\n\n1. **Quantify achievements**: Rewrite passive descriptions to use concrete metrics (e.g. "Improved query performance by 40%").\n2. **Align Keywords**: Inject core frameworks like React, TypeScript, and Docker directly in your experience sections.\n3. **Refactor Headers**: Use standardized headings (Education, Professional Experience) to guarantee ATS parsing.`;
-      } else if (query.includes("skills") || query.includes("dna") || query.includes("gap")) {
-        reply = "Looking at your Skill DNA radar, your strongest dimension is Technical Execution (92%) and your primary gap lies in Leadership & Architecture (65%). I recommend checking out our Learning Roadmap to target System Design.";
-      } else if (query.includes("interview") || query.includes("arena")) {
-        reply = "I can initiate a mock interview loop based on your target stack. Try asking: 'Mock interview me for a Senior Frontend role'.";
-      } else if (query.includes("salary") || query.includes("potential")) {
-        reply = `Based on your current skill profile, your expected salary potential is ₹14.8 LPA. Adding certifications in AWS or Cloud Architecture could unlock an additional 15-20% boost in market value.`;
-      } else if (query.includes("job") || query.includes("company") || query.includes("target")) {
-        reply = "I've computed your company readiness map. You are 88% ready for Freshworks, but need to improve system design experience for Google (65%). Click 'Company Readiness' in the sidebar to review details.";
+        reply = `To improve your ATS score:\n\n1. **Quantify achievements**: Rewrite bullet points to use the Google XYZ formula (e.g. "Improved query performance by 40% across 2M daily requests").\n2. **Align Keywords**: Include core frameworks like React, TypeScript, and Docker directly in experience sections.\n3. **Formatting**: Ensure standard section headers for zero-error parsing.`;
+      } else if (query.includes("interview")) {
+        reply = "I can start a live mock interview. Head over to the Interview Arena or practice questions right here!";
+      } else if (query.includes("salary") || query.includes("job")) {
+        reply = "Based on current market data, your profile has an expected target range of $140,000 - $175,000 for Senior roles. Check the Job Intelligence tab to explore matching openings.";
       }
 
-      setMessages(prev => [...prev, { role: "assistant", text: reply }]);
-    }, 1200);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: reply,
+          action_links: [
+            { label: "Open Resume Workspace", href: "/resume-ai" },
+            { label: "Practice Interview", href: "/interview" },
+          ],
+          suggested_followups: [
+            "How do I fix missing keywords?",
+            "Rewrite my recent project bullet",
+          ],
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
     handleSendMessage(input);
   };
 
   const QUICK_ACTIONS = [
-    { label: "Rewrite Section", query: "Rewrite my resume summary to emphasize leadership and React development." },
-    { label: "Explain ATS Score", query: "Explain my ATS score and show missing keywords." },
-    { label: "Improve Skills", query: "What skills should I add to my profile to become more hireable?" },
-    { label: "Suggest Projects", query: "Suggest 3 premium portfolio projects matching my target role." },
-    { label: "Prepare Interview", query: "Give me 3 behavioral interview questions for a Senior Engineer role." },
-    { label: "Find Jobs", query: "Which companies are hiring for my current skill stack?" }
+    { label: "⚡ Audit ATS Score", query: "Audit my resume for ATS compliance and show missing keywords" },
+    { label: "✍️ Optimize Bullets", query: "Rewrite my work experience using Google XYZ metrics" },
+    { label: "🎯 Match Open Jobs", query: "Find top matching jobs for my skill set" },
+    { label: "🎙️ Mock Interview", query: "Ask me a challenging interview question for my target role" },
   ];
 
   return (
     <motion.div
-      animate={{ height: isOpen ? 450 : 72 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed bottom-0 left-0 right-0 bg-[#0C0C12]/95 backdrop-blur-2xl border-t border-[var(--glass-border)] z-50 flex flex-col justify-end shadow-[0_-12px_40px_rgba(0,0,0,0.5)] overflow-hidden"
+      animate={{ height: isOpen ? 460 : 72 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed bottom-0 right-0 left-0 lg:left-64 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-slate-200 shadow-2xl flex flex-col justify-end"
     >
-      {/* Upper Panel: Message Thread */}
+      {/* Expanded Chat Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="flex-1 flex flex-col p-6 overflow-y-auto"
-            style={{ maxHeight: "360px" }}
+            className="flex-1 flex flex-col overflow-hidden p-6 max-w-5xl mx-auto w-full text-left"
           >
-            {/* Header / Info bar */}
-            <div className="flex justify-between items-center pb-3 border-b border-white/[0.04] mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted">
-                  Helix AI Synced Context ({resumeData?.personalInfo?.name || "Kapil"})
+            {/* Header info */}
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
+                <span className="text-[11px] font-ui font-bold uppercase tracking-wider text-[#6B6585]">
+                  Hirevix AI Copilot &bull; Synced with {user?.displayName || "Candidate"}
                 </span>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1 rounded hover:bg-white/5 transition-colors border-none bg-transparent cursor-pointer text-text-muted"
+                className="p-1 rounded-lg hover:bg-[#FAF8FF] transition-colors border-none bg-transparent cursor-pointer text-[#6B6585] hover:text-navy-900"
+                aria-label="Close Copilot"
               >
-                <X size={14} />
+                <X size={15} />
               </button>
             </div>
 
@@ -105,30 +144,63 @@ export function AIAssistantDock() {
                 return (
                   <div
                     key={i}
-                    className={`flex flex-col gap-1 max-w-[80%] ${
+                    className={`flex flex-col gap-1 max-w-[82%] ${
                       isUser ? "ml-auto items-end" : "mr-auto items-start"
                     }`}
                   >
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-text-faint">
-                      {isUser ? "User" : "Helix Engine"}
+                    <span className="text-[10px] font-ui font-bold uppercase tracking-wider text-[#51607A]">
+                      {isUser ? "You" : "Hirevix AI"}
                     </span>
                     <div
-                      className={`p-3.5 rounded-2xl text-[12.5px] leading-relaxed whitespace-pre-wrap ${
+                      className={`p-3.5 rounded-xl text-[13px] leading-relaxed whitespace-pre-wrap ${
                         isUser
-                          ? "bg-burgundy text-white rounded-tr-none"
-                          : "bg-white/[0.02] border border-white/[0.04] text-text-secondary rounded-tl-none"
+                          ? "bg-[#6941F5] text-white rounded-tr-none shadow-xs font-body"
+                          : "bg-white border border-[#E7E3F5] text-[#0B1220] rounded-tl-none font-body shadow-2xs"
                       }`}
                     >
                       {msg.text}
+
+                      {/* Action Links */}
+                      {!isUser && msg.action_links && msg.action_links.length > 0 && (
+                        <div className="mt-3 pt-2.5 border-t border-[#E7E3F5] flex flex-wrap gap-2">
+                          {msg.action_links.map((link, idx) => (
+                            <Link
+                              key={idx}
+                              href={link.href}
+                              onClick={() => setIsOpen(false)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF8FF] hover:bg-navy-50 border border-slate-200 text-[#17143F] text-xs font-ui font-semibold transition-colors no-underline"
+                            >
+                              <span>{link.label}</span>
+                              <span aria-hidden="true">&rarr;</span>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Suggested Follow-ups */}
+                      {!isUser && msg.suggested_followups && msg.suggested_followups.length > 0 && (
+                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          {msg.suggested_followups.map((sug, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => handleSendMessage(sug)}
+                              className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] hover:bg-[#FAF8FF] border border-slate-200 text-xs font-ui text-[#475569] hover:text-[#0B1220] transition-all cursor-pointer text-left shadow-2xs"
+                            >
+                              💡 {sug}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
               })}
               {loading && (
                 <div className="flex flex-col gap-1 max-w-[80%] mr-auto items-start animate-pulse">
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-text-faint">Helix Engine</span>
-                  <div className="p-3 rounded-2xl text-[12.5px] bg-white/[0.02] border border-white/[0.04] text-text-muted rounded-tl-none">
-                    Syncing resume attributes...
+                  <span className="text-[10px] font-ui font-bold uppercase tracking-wider text-[#51607A]">Hirevix AI</span>
+                  <div className="p-3.5 rounded-xl text-[13px] bg-white border border-[#E7E3F5] text-[#51607A] rounded-tl-none">
+                    Analyzing profile & computing recommendations...
                   </div>
                 </div>
               )}
@@ -139,18 +211,19 @@ export function AIAssistantDock() {
       </AnimatePresence>
 
       {/* Lower Bar: Input, Quick Actions */}
-      <div className="h-[72px] px-6 border-t border-white/[0.03] flex items-center justify-between gap-6 relative z-10 bg-[#0A0A0F]">
+      <div className="h-[72px] px-6 border-t border-[#E7E3F5] flex items-center justify-between gap-4 relative z-10 bg-white">
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="w-10 h-10 rounded-xl bg-burgundy/10 border border-burgundy-light/20 flex items-center justify-center text-burgundy-light hover:bg-burgundy/20 hover:border-burgundy-light/40 transition-all cursor-pointer"
+            className="w-10 h-10 rounded-xl bg-[#FAF8FF] border border-slate-200 flex items-center justify-center text-[#17143F] hover:bg-[#6941F5] hover:text-white transition-all cursor-pointer shadow-2xs"
+            title={isOpen ? "Collapse Copilot" : "Expand Copilot"}
           >
             <BrainCircuit size={18} className={isOpen ? "" : "animate-pulse"} />
           </button>
           {!isOpen && (
-            <div className="hidden md:flex flex-col">
-              <span className="text-[11px] font-bold text-white leading-none mb-0.5">Helix AI Assistant</span>
-              <span className="text-[9px] text-text-muted uppercase font-mono tracking-wider">Synced to profile</span>
+            <div className="hidden md:flex flex-col text-left">
+              <span className="text-xs font-ui font-bold text-[#0B1220] leading-none mb-0.5">AI Copilot</span>
+              <span className="text-[10px] text-[#51607A] uppercase font-ui tracking-wider">Synced to profile</span>
             </div>
           )}
         </div>
@@ -159,23 +232,18 @@ export function AIAssistantDock() {
         <form onSubmit={handleFormSubmit} className="flex-1 max-w-2xl relative flex items-center">
           <input
             type="text"
-            placeholder="Ask Helix: 'Improve my ATS score' or 'Prepare interview questions'..."
+            placeholder="Ask Copilot: 'Optimize my resume for Google', 'STAR method rewrite'..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            className="w-full h-11 bg-white/[0.02] border border-white/[0.06] rounded-2xl px-4 py-2.5 text-[12.5px] text-white placeholder:text-text-faint outline-none focus:border-burgundy-light/40 transition-colors pr-20"
+            className="w-full h-11 bg-[#F8FAFC] border border-[#E7E3F5] rounded-xl px-4 py-2 text-xs sm:text-[13px] text-[#0B1220] placeholder:text-[#94A3B8] outline-none focus:border-[#6941F5] focus:bg-white focus:ring-2 focus:ring-[#6941F5]/20/10 transition-all pr-14"
           />
-          <div className="absolute right-2 flex items-center gap-1.5">
-            <button
-              type="button"
-              className="p-1.5 text-text-muted hover:text-white transition-colors bg-transparent border-none cursor-pointer"
-            >
-              <Mic size={14} />
-            </button>
+          <div className="absolute right-1.5 flex items-center gap-1">
             <button
               type="submit"
-              className="p-1.5 bg-burgundy text-white rounded-lg hover:bg-burgundy-light/80 transition-all border-none cursor-pointer flex items-center justify-center shadow-[0_2px_8px_rgba(122,27,62,0.3)]"
+              className="w-8 h-8 bg-[#6941F5] hover:bg-[#1B1535] text-white rounded-lg transition-all border-none cursor-pointer flex items-center justify-center shadow-xs"
+              aria-label="Send message"
             >
-              <Send size={14} />
+              <Send size={13} />
             </button>
           </div>
         </form>
@@ -187,7 +255,7 @@ export function AIAssistantDock() {
               <button
                 key={act.label}
                 onClick={() => handleSendMessage(act.query)}
-                className="px-3.5 py-2 rounded-xl bg-white/[0.02] border border-white/[0.05] text-[11px] font-semibold text-text-secondary hover:text-white hover:bg-white/[0.05] hover:border-white/10 transition-all cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E7E3F5] text-xs font-ui font-medium text-[#475569] hover:text-[#6941F5] hover:bg-[#EEE9E0] hover:border-[#E7E3F5] transition-all cursor-pointer whitespace-nowrap shadow-2xs"
               >
                 {act.label}
               </button>
@@ -198,7 +266,8 @@ export function AIAssistantDock() {
         {/* Toggle arrow */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2 text-text-muted hover:text-white transition-colors bg-transparent border-none cursor-pointer shrink-0"
+          className="p-2 text-[#6B6585] hover:text-navy-900 transition-colors bg-transparent border-none cursor-pointer shrink-0"
+          aria-label={isOpen ? "Collapse panel" : "Expand panel"}
         >
           {isOpen ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
         </button>
@@ -206,3 +275,5 @@ export function AIAssistantDock() {
     </motion.div>
   );
 }
+
+export default AIAssistantDock;

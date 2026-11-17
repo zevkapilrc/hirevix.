@@ -19,12 +19,12 @@ export default function LearningPathVisual({ className = "" }: LearningPathVisua
     >
       <defs>
         <linearGradient id="lGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" />
-          <stop offset="100%" stopColor="#C4486E" />
+          <stop offset="0%" stopColor="#102844" />
+          <stop offset="100%" stopColor="#3D66A8" />
         </linearGradient>
         <linearGradient id="lGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#C4486E" stopOpacity="0.03" />
+          <stop offset="0%" stopColor="#102844" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#3D66A8" stopOpacity="0.03" />
         </linearGradient>
         <filter id="lShadow">
           <feDropShadow dx="0" dy="2" stdDeviation="6" floodColor="#000" floodOpacity="0.3" />
@@ -38,7 +38,7 @@ export default function LearningPathVisual({ className = "" }: LearningPathVisua
       <rect x="0" y="0" width={w} height="30" rx="16" fill="rgba(255,255,255,0.02)" />
       <line x1="0" y1="30" x2={w} y2="30" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
       <circle cx="14" cy="15" r="3.5" fill="#FF5F57" />
-      <circle cx="25" cy="15" r="3.5" fill="#FFBD2E" />
+      <circle cx="25" cy="15" r="3.5" fill="#F59E0B" />
       <circle cx="36" cy="15" r="3.5" fill="#28C840" />
       <text x="48" y="19" fill="#6E6E78" fontSize="7" fontFamily="Inter">Learning Roadmap</text>
 

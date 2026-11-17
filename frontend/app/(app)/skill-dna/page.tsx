@@ -8,7 +8,7 @@ export default function SkillDNAPage() {
   const { isAnalyzed } = useResume();
 
   if (!isAnalyzed) {
-    return <WorkspaceOnboarding />;
+    return <WorkspaceOnboarding module="skill-dna" />;
   }
 
   return <SkillDNAWorkspace />;

@@ -38,3 +38,42 @@ npm-debug.log*
 # package-lock.json
 
 .vercel
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python temporary files
+**/.tmp/
+**/__pycache__/
+**/*.py[cod]
+.venv/
+venv/
+
+# Databases and local data
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# User uploads and generated data
+backend/uploads/
+backend/app/uploads/
+frontend/.data/
+
+# Build artifacts and caches
+**/.next/
+**/dist/
+**/build/
+**/coverage/
+*.tsbuildinfo
+
+# OS files
+desktop.ini
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

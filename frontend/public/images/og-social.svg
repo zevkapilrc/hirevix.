@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1200" height="630" fill="url(#bgNavy)" />
+      <!-- Background Hairline Grid -->
+      <g stroke="#1A3A63" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4">
+        <line x1="300" y1="0" x2="300" y2="630" />
+        <line x1="600" y1="0" x2="600" y2="630" />
+        <line x1="900" y1="0" x2="900" y2="630" />
+        <line x1="0" y1="315" x2="1200" y2="315" />
+      </g>
+      <!-- Layered Abstract Sheets -->
+      <rect x="750" y="100" width="340" height="440" rx="20" fill="#1A3A63" filter="url(#navyShadow)" />
+      <rect x="720" y="130" width="340" height="440" rx="20" fill="#FFFFFF" filter="url(#navyShadow)" />
+      <rect x="760" y="180" width="140" height="16" rx="3" fill="#102844" />
+      <rect x="760" y="210" width="80" height="8" rx="2" fill="#1F6FEB" />
+      <circle cx="980" cy="190" r="18" fill="#FFC857" />
+    </svg>

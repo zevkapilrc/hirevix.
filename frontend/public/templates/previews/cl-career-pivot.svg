@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <rect width="800" height="8" fill="#059669" />
+    <g transform="translate(70, 50)" class="font-sans">
+      <!-- Sender Header -->
+      <text x="0" y="26" class="bold" font-size="22" fill="#111827">ALEX MORGAN</text>
+      <text x="0" y="46" class="medium" font-size="11" fill="#059669">Senior Systems &amp; AI Architect</text>
+      <text x="0" y="64" class="regular" font-size="10" fill="#6B7280">Bengaluru, India • alex.morgan@hirevix.demo • +91 98765 43210 • linkedin.com/in/alexmorgan</text>
+      <line x1="0" y1="78" x2="660" y2="78" stroke="#059669" stroke-width="2" />
+
+      <!-- Date &amp; Recipient Block -->
+      <g transform="translate(0, 105)">
+        <text x="0" y="16" class="regular" font-size="10" fill="#6B7280">September 6, 2026</text>
+        <text x="0" y="40" class="bold" font-size="11" fill="#111827">Hiring Committee &amp; Engineering Leadership</text>
+        <text x="0" y="56" class="medium" font-size="10" fill="#4B5563">Anthropic / Frontier AI Research</text>
+        <text x="0" y="72" class="regular" font-size="10" fill="#6B7280">San Francisco, CA / Remote Global</text>
+      </g>
+
+      <!-- Salutation -->
+      <g transform="translate(0, 210)">
+        <text x="0" y="16" class="bold" font-size="11.5" fill="#111827">Dear Hiring Manager,</text>
+
+        <!-- Paragraph 1: Hook -->
+        <text x="0" y="44" class="regular" font-size="10.5" fill="#374151">I am writing to express my enthusiastic candidacy for the Staff Systems Architect position. With over 5 years of experience</text>
+        <text x="0" y="62" class="regular" font-size="10.5" fill="#374151">engineering mission-critical distributed infrastructures, low-latency inference pipelines, and scalable cloud microservices, I have</text>
+        <text x="0" y="80" class="regular" font-size="10.5" fill="#374151">followed your team's breakthroughs in AI safety and reliability with deep technical admiration.</text>
+
+        <!-- Paragraph 2: Qualifications &amp; Metrics -->
+        <text x="0" y="116" class="regular" font-size="10.5" fill="#374151">Throughout my tenure at NeuralScale Technologies, I spearheaded the core real-time inference architecture processing 14M daily</text>
+        <text x="0" y="134" class="regular" font-size="10.5" fill="#374151">queries while reducing p99 response times by 44%. Key accomplishments relevant to your engineering mission include:</text>
+
+        <g transform="translate(16, 160)">
+          <circle cx="0" cy="0" r="2.5" fill="#059669" />
+          <text x="12" y="4" class="regular" font-size="10" fill="#1F2937"><tspan class="bold">Distributed Compute Optimization:</tspan> Orchestrated multi-node GPU clusters, saving $140,000 annually via continuous batching.</text>
+          
+          <circle cx="0" cy="22" r="2.5" fill="#059669" />
+          <text x="12" y="26" class="regular" font-size="10" fill="#1F2937"><tspan class="bold">Reliability &amp; Observability:</tspan> Standardized CI/CD telemetry harnesses validating prompt regression across 400+ test scenarios.</text>
+
+          <circle cx="0" cy="44" r="2.5" fill="#059669" />
+          <text x="12" y="48" class="regular" font-size="10" fill="#1F2937"><tspan class="bold">Technical Leadership:</tspan> Mentored 6 software engineers and championed zero-defect code review guidelines.</text>
+        </g>
+
+        <!-- Paragraph 3: Cultural Alignment -->
+        <text x="0" y="240" class="regular" font-size="10.5" fill="#374151">Your team's focus on engineering craftsmanship, reproducible benchmarks, and empathetic user safety aligns precisely with</text>
+        <text x="0" y="258" class="regular" font-size="10.5" fill="#374151">how I approach software systems. I bring a disciplined work ethic, rapid learning velocity, and a passion for scalable architectures.</text>
+
+        <!-- Paragraph 4: Close -->
+        <text x="0" y="294" class="regular" font-size="10.5" fill="#374151">I would welcome the opportunity to speak with you regarding how my technical qualifications and system design experience</text>
+        <text x="0" y="312" class="regular" font-size="10.5" fill="#374151">can accelerate your engineering milestones. Thank you for your time, consideration, and leadership.</text>
+
+        <!-- Sign-off &amp; Digital Signature -->
+        <text x="0" y="360" class="regular" font-size="10.5" fill="#374151">Sincerely,</text>
+        <text x="0" y="392" class="bold font-serif" font-size="18" fill="#059669">Alex Morgan</text>
+        <text x="0" y="412" class="medium" font-size="10" fill="#6B7280">Staff Systems Architect | alex.morgan@hirevix.demo</text>
+      </g>
+    </g>
+  
+</svg>

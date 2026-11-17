@@ -1,0 +1,26 @@
+<svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect x="180" y="120" width="240" height="340" rx="16" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="2" filter="url(#subtleShadow)" />
+      <circle cx="300" cy="240" r="32" fill="#EAF2FF" />
+      <path d="M300 220 V260 M280 240 H320" stroke="#1F6FEB" stroke-width="3" stroke-linecap="round" />
+      <rect x="230" y="300" width="140" height="12" rx="3" fill="#DDE4EE" />
+      <rect x="250" y="325" width="100" height="8" rx="2" fill="#DDE4EE" />
+    </svg>

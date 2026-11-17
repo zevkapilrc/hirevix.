@@ -25,7 +25,7 @@ const learningPaths = [
     progress: 65,
     status: "in-progress",
     icon: BookOpen,
-    color: "from-blue-500 to-cyan-500"
+    color: "from-burgundy-500 to-cyan-500"
   },
   {
     id: 2,
@@ -76,7 +76,7 @@ const courses = [
     students: "25K+",
     progress: 100,
     completed: true,
-    image: "bg-gradient-to-br from-blue-500 to-cyan-500"
+    image: "bg-gradient-to-br from-burgundy-500 to-cyan-500"
   },
   {
     id: 2,

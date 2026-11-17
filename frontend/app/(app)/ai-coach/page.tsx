@@ -38,7 +38,7 @@ export default function AICoachPage() {
     <div className="flex flex-col gap-6 max-w-4xl mx-auto h-[calc(100vh-180px)] animate-fade-in">
       <div className="flex flex-col gap-2">
         <h1 className="font-heading text-3xl font-bold text-text-primary">AI Career Coach</h1>
-        <p className="text-sm text-text-secondary">Instant Gemini advice customized to your resume details, goals, and training progress.</p>
+        <p className="text-sm text-text-secondary">Instant AI advice customized to your resume details, goals, and training progress.</p>
       </div>
 
       <Card className="glass flex-1 flex flex-col justify-between overflow-hidden" hoverEffect={false}>

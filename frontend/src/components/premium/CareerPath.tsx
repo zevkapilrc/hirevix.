@@ -81,7 +81,7 @@ const recommendedCourses = [
     duration: "12 hours",
     rating: 4.8,
     students: "50K+",
-    image: "bg-gradient-to-br from-blue-500 to-cyan-500"
+    image: "bg-gradient-to-br from-burgundy-500 to-cyan-500"
   },
   {
     title: "AWS Solutions Architect",

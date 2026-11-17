@@ -1,0 +1,11 @@
+{
+  "totalRoutes": 146,
+  "deadLinksCount": 1,
+  "deadLinks": [
+    {
+      "href": "/auth/register",
+      "count": 1,
+      "sampleFile": "src/components/landing/enhancv/FinalCtaBandSection.tsx"
+    }
+  ]
+}

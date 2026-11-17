@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Brain, FileText, Target, Mic, Briefcase, Award, TrendingUp,
-  Sparkles, CheckCircle2, ArrowRight, Zap, Trophy, Shield
+  Sparkles, CheckCircle2, ArrowRight, Zap, Trophy, Shield, Search,
+  Flame, Clock, CheckSquare, Plus, Layers
 } from "lucide-react";
 import { useResume } from "@/src/context/ResumeContext";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
@@ -32,201 +33,152 @@ function useCountUp(target: number, duration = 1200) {
 export function CareerDashboard() {
   const { resumeData } = useResume();
   const { user } = useFirebaseAuth();
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const displayName = user?.displayName || "Kapil";
+  const displayName = user?.displayName || user?.email?.split('@')[0] || resumeData?.personalInfo?.name || "Candidate";
 
-  // Base mock stats matching prompt defaults if not parsed
+  // Base values
   const scores = resumeData?.scores || {};
-  const careerScoreVal = scores.careerReadiness || 92;
-  const atsScoreVal = scores.ats || 89;
-  const interviewReadyVal = scores.recruiter || 74;
-  const jobReadyVal = scores.resume || 81;
-  const salaryPotentialVal = "₹14.8 LPA";
-  const confidenceVal = scores.aiConfidence || 96;
-
-  // Animating values
-  const careerScore = useCountUp(careerScoreVal);
+  const atsScoreVal = scores.ats || 91;
   const atsScore = useCountUp(atsScoreVal);
-  const interviewReady = useCountUp(interviewReadyVal);
-  const jobReady = useCountUp(jobReadyVal);
-  const confidence = useCountUp(confidenceVal);
 
-  const CARDS = [
+  const PRIMARY_STATS = [
     {
-      title: "Overall Career Score",
-      value: `${careerScore}/100`,
-      icon: Trophy,
-      desc: "Holistic evaluation of skill stack, experience, and profile authority.",
-      color: "from-amber-400 to-orange-500",
-      accent: "#E2CFA0",
-      link: "/skill-dna"
-    },
-    {
-      title: "ATS Compatibility",
+      title: "ATS Audit Score",
       value: `${atsScore}%`,
+      badge: "+12 today",
+      badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
       icon: Target,
-      desc: "Formatting parse success, matching keyword density, and heading indexing.",
-      color: "from-sky-400 to-blue-500",
-      accent: "#0EA5E9",
-      link: "/resume-ai"
+      iconColor: "text-[#16A34A] bg-emerald-50",
+      link: "/resume-ai",
     },
     {
-      title: "Interview Readiness",
-      value: `${interviewReady}%`,
-      icon: Mic,
-      desc: "Adherence to STAR structure, behavioral answer alignment, and technical vocabulary.",
-      color: "from-pink-400 to-rose-500",
-      accent: "#C4486E",
-      link: "/interview"
-    },
-    {
-      title: "Job Market Fit",
-      value: `${jobReady}%`,
+      title: "Job Matches",
+      value: "24",
+      badge: "6 new roles",
+      badgeColor: "bg-navy-50 text-navy-950 border-navy-200/60",
       icon: Briefcase,
-      desc: "Profile overlap with current target postings, tech stacks, and domain demands.",
-      color: "from-emerald-400 to-teal-500",
-      accent: "#10B981",
-      link: "/job-match"
+      iconColor: "text-[#17143F] bg-navy-50",
+      link: "/job-matches",
     },
     {
-      title: "Salary Potential",
-      value: salaryPotentialVal,
-      icon: TrendingUp,
-      desc: "3-year projected trajectory based on skill optimization and negotiation bandwidth.",
-      color: "from-violet-400 to-purple-500",
-      accent: "#8B5CF6",
-      link: "/career-path"
+      title: "Active Applications",
+      value: "12",
+      badge: "2 interviews",
+      badgeColor: "bg-amber-50 text-amber-700 border-amber-200/60",
+      icon: CheckSquare,
+      iconColor: "text-[#D97706] bg-amber-50",
+      link: "/job-center",
     },
     {
-      title: "AI Confidence Engine",
-      value: `${confidence}%`,
-      icon: Brain,
-      desc: "Helix engine confidence index based on data density and validation points.",
-      color: "from-cyan-400 to-indigo-500",
-      accent: "#06B6D4",
-      link: "/skill-dna"
+      title: "Practice Streak",
+      value: "18d",
+      badge: "Top 5%",
+      badgeColor: "bg-orange-50 text-orange-700 border-orange-200/60",
+      icon: Flame,
+      iconColor: "text-orange-600 bg-orange-50",
+      link: "/analytics",
+    },
+  ];
+
+  const AI_TASKS = [
+    {
+      id: 1,
+      title: "Quantify project bullets with Google XYZ metrics",
+      reward: "+5 ATS Score",
+      action: "Optimize Now",
+      link: "/resume-ai",
     },
     {
-      title: "Hiring Probability",
-      value: "High",
-      icon: Sparkles,
-      desc: "Recruiter screening pass probability calculated across target local listings.",
-      color: "from-emerald-500 to-emerald-400",
-      accent: "#34D399",
-      link: "/job-match"
+      id: 2,
+      title: "Add missing high-demand keywords: Kubernetes, GraphQL",
+      reward: "+3 ATS Score",
+      action: "Add Keywords",
+      link: "/resume-ai",
     },
     {
-      title: "Resume Health Index",
-      value: "Excellent",
-      icon: FileText,
-      desc: "Layout clarity, spelling grammar validation, and achievement quantification density.",
-      color: "from-amber-500 to-yellow-400",
-      accent: "#FBBF24",
-      link: "/resume-ai"
-    }
+      id: 3,
+      title: "Generate tailored cover letter for Staff Engineer role",
+      reward: "Recommended",
+      action: "Generate Letter",
+      link: "/cover-letter",
+    },
+  ];
+
+  const WEEKLY_GOALS = [
+    { label: "Target job applications sent", current: 7, total: 10, percent: 70 },
+    { label: "AI Mock interview sessions completed", current: 3, total: 5, percent: 60 },
+    { label: "System design learning modules", current: 2, total: 4, percent: 50 },
   ];
 
   return (
-    <div className="p-8 max-w-7xl mx-auto flex flex-col gap-10">
-      {/* Welcome Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/[0.04]">
+    <div className="p-6 md:p-8 max-w-[1720px] mx-auto flex flex-col gap-8 text-left font-sans bg-[#FAFAF8]">
+      
+      {/* Top Header & Search Bar */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E6E4E0]">
         <div>
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-2 mb-2"
-          >
-            <span className="tag-burgundy text-[9px] font-black tracking-widest uppercase">System Initialized</span>
-            <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Helix Engine Synced
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F7FC] text-[#17143F] border border-[#E6ECF7] text-[10px] font-bold tracking-wider uppercase font-mono">
+              Hirevix OS
             </span>
-          </motion.div>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="font-display font-black text-3xl md:text-4xl text-white mb-2 leading-none"
-          >
-            Welcome Back, <span className="text-gradient">{displayName}</span>
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-sm text-text-muted font-medium"
-          >
-            Your AI Career Brain is fully parsed and online.
-          </motion.p>
+            <span className="text-xs text-[#16A34A] font-medium flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              Career DNA Synced
+            </span>
+          </div>
+          <h1 className="font-sans font-extrabold text-2xl md:text-3xl text-[#181818] leading-tight">
+            Welcome back,{" "}
+            <span className="text-[#17143F]">
+              {displayName}
+            </span>
+          </h1>
+          <p className="text-sm text-[#5F5F5F] mt-1 font-normal">
+            Your real-time career intelligence overview & job-winning command center.
+          </p>
         </div>
 
-        {/* Quick actions strip */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.25 }}
-          className="flex items-center gap-3.5"
-        >
-          <Link href="/resume-ai" className="btn-secondary flex items-center gap-2 text-xs no-underline !px-4 !py-2.5">
-            <FileText size={13} />
-            Optimize Resume
-          </Link>
-          <Link href="/interview" className="btn-primary flex items-center gap-2 text-xs no-underline !px-4 !py-2.5">
-            <Mic size={13} />
-            Practice Interview
-          </Link>
-        </motion.div>
+        {/* Search Bar */}
+        <div className="relative w-full lg:w-80">
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#858585]" />
+          <input
+            type="text"
+            placeholder="Search skills, jobs, recommendations..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full bg-white border border-[#E6E4E0] rounded-xl pl-10 pr-4 py-2 text-xs text-[#181818] placeholder:text-[#858585] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/20/15 transition-all shadow-xs"
+          />
+        </div>
       </div>
 
-      {/* Grid of 8 metric cards */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {CARDS.map((card, idx) => {
-          const Icon = card.icon;
+      {/* 4 Core Primary Stat Cards */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {PRIMARY_STATS.map((stat, idx) => {
+          const Icon = stat.icon;
           return (
             <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 24 }}
+              key={stat.title}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.05, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ delay: idx * 0.05, duration: 0.35 }}
             >
-              <Link href={card.link} className="no-underline group block h-full">
-                <div
-                  className="card-glass rounded-2xl p-5 border border-white/[0.05] hover:border-white/10 flex flex-col justify-between h-full transition-all duration-300 relative overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
-                  style={{
-                    background: "rgba(12,12,17,0.4)"
-                  }}
-                >
-                  {/* Hover glow */}
-                  <div
-                    className="absolute -top-12 -right-12 w-28 h-28 rounded-full blur-[48px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                    style={{ background: card.accent + "18" }}
-                  />
-
-                  <div>
-                    {/* Header */}
-                    <div className="flex justify-between items-start mb-4">
-                      <span className="text-[11px] font-bold text-text-muted group-hover:text-text-secondary transition-colors uppercase tracking-wider">
-                        {card.title}
-                      </span>
-                      <div
-                        className="w-8 h-8 rounded-xl flex items-center justify-center border border-white/[0.04] transition-colors group-hover:border-white/10"
-                        style={{ background: "rgba(255,255,255,0.01)" }}
-                      >
-                        <Icon size={14} className="text-text-muted group-hover:text-white transition-colors" />
-                      </div>
-                    </div>
-
-                    {/* Value */}
-                    <div className="font-display font-black text-2xl mb-2 text-white">
-                      {card.value}
+              <Link href={stat.link} className="no-underline block h-full group">
+                <div className="bg-white rounded-2xl p-5 border border-[#E6E4E0] hover:border-[#D5D2CC] hover:shadow-md transition-all duration-200 h-full flex flex-col justify-between">
+                  <div className="flex justify-between items-start mb-3">
+                    <span className="text-xs font-semibold text-[#5F5F5F] group-hover:text-[#181818] transition-colors uppercase tracking-wider">
+                      {stat.title}
+                    </span>
+                    <div className={`w-8 h-8 rounded-xl ${stat.iconColor} flex items-center justify-center transition-colors`}>
+                      <Icon size={16} />
                     </div>
                   </div>
 
-                  {/* Expand on hover detail text */}
-                  <div className="mt-4 pt-3 border-t border-white/[0.03] text-[10.5px] leading-relaxed text-text-muted group-hover:text-text-secondary transition-colors">
-                    {card.desc}
+                  <div className="flex items-baseline justify-between mt-2">
+                    <span className="font-sans font-black text-3xl text-[#181818]">
+                      {stat.value}
+                    </span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${stat.badgeColor}`}>
+                      {stat.badge}
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -235,102 +187,146 @@ export function CareerDashboard() {
         })}
       </div>
 
-      {/* Narrative AI Summary Section */}
+      {/* Main Grid: AI Tasks + Weekly Goal / Milestone */}
       <div className="grid lg:grid-cols-12 gap-6 items-start">
-        {/* Helix Summary Card */}
+        
+        {/* Pending AI Tasks (7 Cols) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45 }}
-          className="lg:col-span-8 card-glass rounded-2xl p-6 border border-white/[0.05] relative overflow-hidden"
-          style={{ background: "rgba(12,12,17,0.4)" }}
+          transition={{ delay: 0.2 }}
+          className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 border border-[#E6E4E0] shadow-xs"
         >
-          {/* Subtle orb */}
-          <div className="absolute top-0 right-0 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(122,27,62,0.05)_0%,transparent_70%)] blur-[40px] pointer-events-none" />
-          
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-8 h-8 rounded-xl bg-burgundy/10 border border-burgundy-light/20 flex items-center justify-center text-burgundy-light">
-              <Brain size={16} className="animate-pulse" />
-            </div>
-            <div>
-              <h3 className="font-heading font-bold text-sm text-white leading-none mb-1">Helix Executive Summary</h3>
-              <p className="text-[9px] uppercase tracking-wider text-text-muted font-mono">synthesized global roadmap analysis</p>
-            </div>
-          </div>
-
-          <div className="text-xs leading-relaxed text-text-secondary space-y-4">
-            <p>
-              {resumeData?.aiInsights?.summary ||
-                "Based on the parsed Career Intelligence Object, you demonstrate exceptional coding architecture credentials with 92% scoring in Problem Solving. Your current skill DNA holds high-level certifications, but highlights critical gap parameters in System Design and team execution timelines."}
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4 mt-6 pt-5 border-t border-white/[0.03]">
-              <div>
-                <h4 className="font-bold text-[11px] text-white uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <CheckCircle2 size={12} className="text-emerald-400" />
-                  Key Strengths
-                </h4>
-                <ul className="space-y-1.5 pl-4 list-disc text-text-muted text-[11px]">
-                  {(resumeData?.aiInsights?.strengths?.slice(0, 3) || [
-                    "Strong component design patterns using modern React Hooks",
-                    "Advanced query optimization techniques with SQL schemas",
-                    "Excellent Git pipeline documentation and flow"
-                  ]).map((st, i) => (
-                    <li key={i}>{st}</li>
-                  ))}
-                </ul>
+          <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#6366F1] flex items-center justify-center font-bold">
+                <Sparkles size={18} />
               </div>
               <div>
-                <h4 className="font-bold text-[11px] text-white uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <Zap size={12} className="text-burgundy-light" />
-                  Immediate Gaps
-                </h4>
-                <ul className="space-y-1.5 pl-4 list-disc text-text-muted text-[11px]">
-                  {(resumeData?.aiInsights?.weaknesses?.slice(0, 3) || [
-                    "Missing core deployment paradigms in CI/CD pipelines",
-                    "Lower density of state container libraries (Redux Toolkit)",
-                    "Weak quantification metrics in previous bullet points"
-                  ]).map((wk, i) => (
-                    <li key={i}>{wk}</li>
-                  ))}
-                </ul>
+                <h2 className="text-base font-bold text-[#181818] m-0">Recommended Actions</h2>
+                <p className="text-xs text-[#5F5F5F] m-0 mt-0.5">Automated high-impact optimizations for your career intelligence</p>
               </div>
             </div>
-          </div>
-        </motion.div>
 
-        {/* Side Panel: Recent activity / quick tips */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="lg:col-span-4 flex flex-col gap-5"
-        >
-          {/* Action item block */}
-          <div className="card-glass rounded-2xl p-5 border border-white/[0.05] bg-[#0A0A0F]/50">
-            <h3 className="font-heading font-bold text-xs text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-              <Zap size={14} className="text-burgundy-light" />
-              Immediate Strategy
-            </h3>
-            <div className="flex flex-col gap-3">
-              {[
-                { label: "Target Skills GAP", desc: "Unlock 3 AWS nodes in Learning Roadmap", action: "/learning-roadmap" },
-                { label: "Mock Interview Simulation", desc: "Attempt Frontend behavior loop #3", action: "/interview" },
-                { label: "Quantify Bullet Points", desc: "Rewrite experience metrics with AI helper", action: "/resume-ai" }
-              ].map((item, idx) => (
-                <Link key={idx} href={item.action} className="no-underline group">
-                  <div className="p-3 rounded-xl bg-white/[0.01] hover:bg-white/[0.03] border border-white/[0.04] flex items-center justify-between transition-all cursor-pointer">
-                    <div className="min-w-0 pr-3">
-                      <p className="text-[11px] font-bold text-white leading-none mb-1 group-hover:text-burgundy-light transition-colors">{item.label}</p>
-                      <p className="text-[10px] text-text-muted truncate leading-tight">{item.desc}</p>
-                    </div>
-                    <ArrowRight size={12} className="text-text-faint group-hover:text-white transition-colors" />
+            <span className="text-xs font-bold font-mono text-[#6366F1] bg-[#EEF2FF] border border-[#6366F1]/20 px-2.5 py-1 rounded-full">
+              3 Tasks
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            {AI_TASKS.map((task) => (
+              <div
+                key={task.id}
+                className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF8] border border-[#E6E4E0] hover:border-[#D5D2CC] transition-all gap-4"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs sm:text-[13px] font-semibold text-[#181818] leading-snug">
+                    {task.title}
                   </div>
+                  <span className="inline-block mt-1 text-[10px] font-bold font-mono text-[#16A34A] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/50">
+                    {task.reward}
+                  </span>
+                </div>
+
+                <Link
+                  href={task.link}
+                  className="px-3.5 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all shrink-0 no-underline shadow-xs cursor-pointer"
+                >
+                  <span>{task.action}</span>
+                  <ArrowRight size={12} />
                 </Link>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </motion.div>
+
+        {/* Weekly Goals & Target Milestones (5 Cols) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-[#E6E4E0] shadow-xs space-y-6"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-xl bg-[#F4F7FC] text-[#17143F] flex items-center justify-center font-bold">
+                <Trophy size={18} />
+              </div>
+              <div>
+                <h2 className="text-base font-bold text-[#181818] m-0">Weekly Milestones</h2>
+                <p className="text-xs text-[#5F5F5F] m-0 mt-0.5">Stay consistent to maximize interview calls</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {WEEKLY_GOALS.map((goal, i) => (
+              <div key={i} className="space-y-1.5">
+                <div className="flex justify-between text-xs font-semibold">
+                  <span className="text-[#5F5F5F]">{goal.label}</span>
+                  <span className="text-[#181818] font-mono font-bold">
+                    {goal.current} / {goal.total}
+                  </span>
+                </div>
+                <div className="w-full bg-[#F1F1EE] h-2 rounded-full overflow-hidden">
+                  <motion.div
+                    className="bg-gradient-to-r from-[#6941F5] to-[#6366F1] h-full rounded-full"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${goal.percent}%` }}
+                    transition={{ duration: 0.8, delay: 0.1 * i }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-4 rounded-xl bg-[#F4F7FC] border border-[#E6ECF7] flex items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold text-[#181818]">Career Readiness Badge</div>
+              <p className="text-[11px] text-[#5F5F5F] mt-0.5">You are in the top 5% of candidate profiles.</p>
+            </div>
+            <Link
+              href="/career-path"
+              className="px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-semibold no-underline shrink-0 transition-colors shadow-xs"
+            >
+              View DNA
+            </Link>
+          </div>
+        </motion.div>
+
       </div>
+
+      {/* Quick Launchpad Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { title: "Audit Resume", href: "/resume-ai", icon: FileText, desc: "28-pt ATS analysis", iconStyle: "bg-[#F4F7FC] text-[#17143F]" },
+          { title: "Match Jobs", href: "/job-matches", icon: Briefcase, desc: "Personalized openings", iconStyle: "bg-navy-50 text-[#17143F]" },
+          { title: "Mock Interview", href: "/interview", icon: Mic, desc: "Live STAR practice", iconStyle: "bg-[#EEF2FF] text-[#6366F1]" },
+          { title: "Cover Letter", href: "/cover-letter", icon: Sparkles, desc: "Instant AI drafting", iconStyle: "bg-amber-50 text-[#D97706]" },
+        ].map((act) => {
+          const Icon = act.icon;
+          return (
+            <Link
+              key={act.title}
+              href={act.href}
+              className="p-4 rounded-xl bg-white border border-[#E6E4E0] hover:border-[#6941F5]/40 hover:shadow-xs transition-all no-underline group block cursor-pointer"
+            >
+              <div className={`w-8 h-8 rounded-xl ${act.iconStyle} flex items-center justify-center transition-colors mb-2`}>
+                <Icon size={16} />
+              </div>
+              <div className="text-xs font-bold text-[#181818] group-hover:text-[#6941F5] transition-colors">
+                {act.title}
+              </div>
+              <div className="text-[10px] text-[#858585] mt-0.5">
+                {act.desc}
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
     </div>
   );
 }
+
+export default CareerDashboard;

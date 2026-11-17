@@ -15,7 +15,7 @@ import { ScrollReveal } from "./ScrollReveal";
 import { fadeInUp, scaleUp } from "@/src/lib/animations/framer-variants";
 
 const templates = [
-  { id: 1, name: "Modern Professional", category: "Professional", preview: "bg-gradient-to-br from-blue-500 to-cyan-500" },
+  { id: 1, name: "Modern Professional", category: "Professional", preview: "bg-gradient-to-br from-burgundy-500 to-cyan-500" },
   { id: 2, name: "Creative Bold", category: "Creative", preview: "bg-gradient-to-br from-purple-500 to-pink-500" },
   { id: 3, name: "Minimal Clean", category: "Minimal", preview: "bg-gradient-to-br from-gray-500 to-gray-600" },
   { id: 4, name: "Executive", category: "Professional", preview: "bg-gradient-to-br from-amber-500 to-orange-500" },

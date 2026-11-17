@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hirevix Premium Profile Card</title>
+<style>
+  body {
+    background: #F1F5F9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  @keyframes hxProfilePopIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes hxShimmerFlow {
+    0% {
+      filter: hue-rotate(0deg) brightness(1);
+    }
+    50% {
+      filter: hue-rotate(15deg) brightness(1.08);
+    }
+    100% {
+      filter: hue-rotate(0deg) brightness(1);
+    }
+  }
+
+  .card {
+    --main-color: #0B1220;
+    --submain-color: #64748B;
+    --accent-color: #2457F5;
+    --accent-hover: #1947DB;
+    --bg-color: #FFFFFF;
+    position: relative;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 22px;
+    background: var(--bg-color);
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 24px 60px -12px rgba(11, 18, 32, 0.22), 0 8px 24px -4px rgba(36, 87, 245, 0.1);
+    overflow: hidden;
+    animation: hxProfilePopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card:hover {
+    box-shadow: 0 28px 70px -10px rgba(11, 18, 32, 0.26), 0 12px 30px -4px rgba(36, 87, 245, 0.16);
+  }
+
+  .card__img {
+    height: 145px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #0B1220;
+  }
+
+  .card__img svg {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px 22px 0 0;
+    object-fit: cover;
+    animation: hxShimmerFlow 10s ease-in-out infinite;
+  }
+
+  /* Badge on cover */
+  .card__badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(11, 18, 32, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card__badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #34D399;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #34D399;
+  }
+
+  .card__avatar {
+    position: absolute;
+    width: 94px;
+    height: 94px;
+    background: var(--bg-color);
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 98px;
+    box-shadow: 0 8px 24px rgba(11, 18, 32, 0.18), 0 0 0 4px #FFFFFF;
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 10;
+    cursor: pointer;
+  }
+
+  .card__avatar:hover {
+    transform: scale(1.08) rotate(3deg);
+  }
+
+  .card__avatar svg {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+  }
+
+  .card__title {
+    margin-top: 56px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--main-color);
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card__title-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background: #EEF4FF;
+    color: #1947DB;
+    border: 1px solid #BFD5FF;
+    text-transform: uppercase;
+  }
+
+  .card__subtitle {
+    margin-top: 4px;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--submain-color);
+  }
+
+  .card__email {
+    font-size: 11.5px;
+    color: #94A3B8;
+    margin-top: 2px;
+  }
+
+  /* Micro stats */
+  .card__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: calc(100% - 40px);
+    margin-top: 14px;
+    padding: 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .card__stat-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .card__stat-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .card__wrapper {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    width: calc(100% - 40px);
+  }
+
+  .card__btn {
+    flex: 1;
+    height: 34px;
+    border: 1.5px solid var(--accent-color);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: var(--accent-color);
+    background: var(--bg-color);
+    text-transform: uppercase;
+    transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .card__btn-solid {
+    background: var(--accent-color);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(36, 87, 245, 0.25);
+  }
+
+  .card__btn:hover {
+    background: #EEF4FF;
+    border-color: var(--accent-hover);
+    color: var(--accent-hover);
+    transform: translateY(-1.5px);
+  }
+
+  .card__btn-solid:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(36, 87, 245, 0.35);
+    transform: translateY(-1.5px);
+  }
+
+  .card__footer {
+    width: calc(100% - 40px);
+    margin-top: 14px;
+    margin-bottom: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card__footer-link {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .card__footer-link:hover {
+    color: var(--accent-color);
+  }
+
+  .card__footer-signout {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #EF4444;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .card__footer-signout:hover {
+    color: #DC2626;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- 1. Geometric faceted cover image with Hirevix Luxury Cobalt Gradient -->
+  <div class="card__img">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" x2="100%" y1="0" y2="100%">
+          <stop offset="0%" stop-color="#EEF4FF"></stop>
+          <stop offset="25%" stop-color="#60A5FA"></stop>
+          <stop offset="65%" stop-color="#2457F5"></stop>
+          <stop offset="100%" stop-color="#070C16"></stop>
+        </linearGradient>
+        <pattern patternUnits="userSpaceOnUse" id="b" width="300" height="250" x="0" y="0" viewBox="0 0 1080 900">
+          <g fill-opacity="0.38">
+            <polygon fill="#1E293B" points="90 150 0 300 180 300"></polygon>
+            <polygon fill="#3B82F6" points="90 150 180 0 0 0"></polygon>
+            <polygon fill="#60A5FA" points="270 150 360 0 180 0"></polygon>
+            <polygon fill="#93C5FD" points="450 150 360 300 540 300"></polygon>
+            <polygon fill="#1D4ED8" points="450 150 540 0 360 0"></polygon>
+            <polygon fill="#0F172A" points="630 150 540 300 720 300"></polygon>
+            <polygon fill="#BFDBFE" points="630 150 720 0 540 0"></polygon>
+            <polygon fill="#1E293B" points="810 150 720 300 900 300"></polygon>
+            <polygon fill="#FFFFFF" points="810 150 900 0 720 0"></polygon>
+            <polygon fill="#DBEAFE" points="990 150 900 300 1080 300"></polygon>
+            <polygon fill="#1E293B" points="990 150 1080 0 900 0"></polygon>
+            <polygon fill="#BFDBFE" points="90 450 0 600 180 600"></polygon>
+            <polygon fill="#2563EB" points="90 450 180 300 0 300"></polygon>
+            <polygon fill="#1E40AF" points="270 450 180 600 360 600"></polygon>
+            <polygon fill="#93C5FD" points="270 450 360 300 180 300"></polygon>
+            <polygon fill="#DBEAFE" points="450 450 360 600 540 600"></polygon>
+            <polygon fill="#1D4ED8" points="450 450 540 300 360 300"></polygon>
+            <polygon fill="#2563EB" points="630 450 540 600 720 600"></polygon>
+            <polygon fill="#FFFFFF" points="630 450 720 300 540 300"></polygon>
+            <polygon fill="#1E293B" points="810 450 720 600 900 600"></polygon>
+            <polygon fill="#BFDBFE" points="810 450 900 300 720 300"></polygon>
+            <polygon fill="#93C5FD" points="990 450 900 600 1080 600"></polygon>
+            <polygon fill="#0F172A" points="990 450 1080 300 900 300"></polygon>
+            <polygon fill="#0284C7" points="90 750 0 900 180 900"></polygon>
+            <polygon fill="#1E3A8A" points="270 750 180 900 360 900"></polygon>
+            <polygon fill="#BFDBFE" points="270 750 360 600 180 600"></polygon>
+            <polygon fill="#3B82F6" points="450 750 540 600 360 600"></polygon>
+            <polygon fill="#1E293B" points="630 750 540 900 720 900"></polygon>
+            <polygon fill="#0F172A" points="630 750 720 600 540 600"></polygon>
+            <polygon fill="#60A5FA" points="810 750 720 900 900 900"></polygon>
+            <polygon fill="#1D4ED8" points="810 750 900 600 720 600"></polygon>
+            <polygon fill="#2563EB" points="990 750 900 900 1080 900"></polygon>
+            <polygon fill="#2563EB" points="180 0 90 150 270 150"></polygon>
+            <polygon fill="#0F172A" points="360 0 270 150 450 150"></polygon>
+            <polygon fill="#FFFFFF" points="540 0 450 150 630 150"></polygon>
+            <polygon fill="#3B82F6" points="900 0 810 150 990 150"></polygon>
+          </g>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" fill="url(#a)" width="100%" height="100%"></rect>
+      <rect x="0" y="0" fill="url(#b)" width="100%" height="100%"></rect>
+    </svg>
+    <div class="card__badge">
+      <div class="card__badge-dot"></div>
+      <span>Career OS Pro</span>
+    </div>
+  </div>
+
+  <!-- 2. Centered Floating Avatar -->
+  <div class="card__avatar">
+    <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="64" cy="64" fill="#2457F5" r="60"></circle>
+      <circle cx="64" cy="64" fill="#60A5FA" opacity=".4" r="48"></circle>
+      <path d="m64 14a32 32 0 0 1 32 32v41a6 6 0 0 1 -6 6h-52a6 6 0 0 1 -6-6v-41a32 32 0 0 1 32-32z" fill="#0B1220"></path>
+      <path d="m62.73 22h2.54a23.73 23.73 0 0 1 23.73 23.73v42.82a4.45 4.45 0 0 1 -4.45 4.45h-41.1a4.45 4.45 0 0 1 -4.45-4.45v-42.82a23.73 23.73 0 0 1 23.73-23.73z" fill="#1E293B" opacity=".4"></path>
+      <circle cx="89" cy="65" fill="#fbc0aa" r="7"></circle>
+      <path d="m64 124a59.67 59.67 0 0 0 34.69-11.06l-3.32-9.3a10 10 0 0 0 -9.37-6.64h-43.95a10 10 0 0 0 -9.42 6.64l-3.32 9.3a59.67 59.67 0 0 0 34.69 11.06z" fill="#10B981"></path>
+      <path d="m45 110 5.55 2.92-2.55 8.92a60.14 60.14 0 0 0 9 1.74v-27.08l-12.38 10.25a2 2 0 0 0 .38 3.25z" fill="#3B82F6" opacity=".3"></path>
+      <path d="m71 96.5v27.09a60.14 60.14 0 0 0 9-1.74l-2.54-8.93 5.54-2.92a2 2 0 0 0 .41-3.25z" fill="#3B82F6" opacity=".3"></path>
+      <path d="m57 123.68a58.54 58.54 0 0 0 14 0v-25.68h-14z" fill="#fff"></path>
+      <path d="m64 88.75v9.75" fill="none" stroke="#fbc0aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"></path>
+      <circle cx="39" cy="65" fill="#fbc0aa" r="7"></circle>
+      <path d="m64 91a25 25 0 0 1 -25-25v-16.48a25 25 0 1 1 50 0v16.48a25 25 0 0 1 -25 25z" fill="#ffd8c9"></path>
+      <path d="m91.49 51.12v-4.72c0-14.95-11.71-27.61-26.66-28a27.51 27.51 0 0 0 -28.32 27.42v5.33a2 2 0 0 0 2 2h6.81a8 8 0 0 0 6.5-3.33l4.94-6.88a18.45 18.45 0 0 1 1.37 1.63 22.84 22.84 0 0 0 17.87 8.58h13.45a2 2 0 0 0 2.04-2.03z" fill="#1E293B"></path>
+      <circle cx="76" cy="62.28" fill="#515570" r="3"></circle>
+      <circle cx="52" cy="62.28" fill="#515570" r="3"></circle>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m64 67v4" stroke="#fbc0aa" stroke-width="4"></path>
+      </g>
+      <path d="m65.07 78.93-.55.55a.73.73 0 0 1 -1 0l-.55-.55c-1.14-1.14-2.93-.93-4.27.47l-1.7 1.6h14l-1.66-1.6c-1.34-1.4-3.13-1.61-4.27-.47z" fill="#2457F5"></path>
+    </svg>
+  </div>
+
+  <!-- 3. Title & Subtitle -->
+  <div class="card__title">
+    <span>Kapil Varma</span>
+    <span class="card__title-tag">Pro</span>
+  </div>
+  <div class="card__subtitle">Full-Stack Engineer</div>
+  <div class="card__email">candidate@hirevix.com</div>
+
+  <!-- 4. Quick Career Intelligence Telemetry -->
+  <div class="card__stats">
+    <div>
+      <div class="card__stat-label">ATS Score</div>
+      <div class="card__stat-val" style="color: #2457F5;">96%</div>
+    </div>
+    <div style="border-left: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0;">
+      <div class="card__stat-label">Readiness</div>
+      <div class="card__stat-val" style="color: #10B981;">92%</div>
+    </div>
+    <div>
+      <div class="card__stat-label">Pipeline</div>
+      <div class="card__stat-val" style="color: #0B1220;">8 Active</div>
+    </div>
+  </div>
+
+  <!-- 5. Uiverse Signature Interactive Buttons -->
+  <div class="card__wrapper">
+    <button class="card__btn">Profile</button>
+    <button class="card__btn card__btn-solid">Dashboard</button>
+  </div>
+
+  <!-- 6. Card Footer Utilities -->
+  <div class="card__footer">
+    <a href="#" class="card__footer-link">Saved Jobs</a>
+    <a href="#" class="card__footer-link">Settings</a>
+    <a href="#" class="card__footer-signout">Sign Out</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,7 +1,8 @@
 "use client";
-import React from "react";
-import { PageLoader } from "@/src/components/ui/Loader";
 
-export default function Loading() {
-  return <PageLoader />;
+import React from "react";
+import { HirevixSvgLoader } from "@/src/components/shared/HirevixSvgLoader";
+
+export default function GlobalLoading() {
+  return <HirevixSvgLoader fullScreen text="Initializing Hirevix AI Studio..." />;
 }

@@ -6,15 +6,15 @@ import { Brain, Star, Award, Zap, Shield, TrendingUp, Sparkles } from "lucide-re
 import { useResume } from "@/src/context/ResumeContext";
 
 const DIMENSIONS = [
-  { key: "problemSolving", label: "Problem Solving", value: 92, desc: "Algorithmic thinking, scalability modeling, and bug optimization." },
-  { key: "leadership", label: "Leadership", value: 65, desc: "Team mentoring, project ownership, and code review governance." },
-  { key: "innovation", label: "Innovation", value: 84, desc: "Creative solution paradigms, research integration, and tool creation." },
-  { key: "communication", label: "Communication", value: 81, desc: "Technical documentation, cross-functional collaboration, and client interfaces." },
-  { key: "criticalThinking", label: "Critical Thinking", value: 88, desc: "Risk validation, architectural tradeoffs evaluation, and edge diagnostics." },
-  { key: "learningAbility", label: "Learning Ability", value: 90, desc: "Rapid framework adoption, research mapping, and skill gap agility." },
-  { key: "teamwork", label: "Teamwork", value: 78, desc: "Pair programming, pull request execution, and release alignment." },
-  { key: "execution", label: "Execution", value: 92, desc: "Velocity metrics, bug resolution, and high-fidelity project delivery." },
-  { key: "ownership", label: "Ownership", value: 85, desc: "End-to-end features deployment, hotfix oversight, and system reliability." },
+  { key: "problemSolving", label: "Problem Solving", value: 92, desc: "Structured analytical thinking, root-cause diagnostics, and creative problem resolution." },
+  { key: "leadership", label: "Leadership", value: 65, desc: "Team mentoring, project stewardship, and collaborative decision governance." },
+  { key: "innovation", label: "Innovation", value: 84, desc: "Creative solution paradigms, research integration, and novel workflow design." },
+  { key: "communication", label: "Communication", value: 81, desc: "Executive presentation, technical/domain clarity, and stakeholder alignment." },
+  { key: "criticalThinking", label: "Critical Thinking", value: 88, desc: "Risk validation, strategic tradeoff evaluation, and evidence-based analysis." },
+  { key: "learningAbility", label: "Learning Ability", value: 90, desc: "Rapid domain adoption, methodology mapping, and skill gap agility." },
+  { key: "teamwork", label: "Teamwork", value: 78, desc: "Cross-functional collaboration, peer alignment, and collective goal execution." },
+  { key: "execution", label: "Execution", value: 92, desc: "Delivery velocity, quality assurance, and high-fidelity project completion." },
+  { key: "ownership", label: "Ownership", value: 85, desc: "End-to-end initiative management, accountability, and operational excellence." },
 ];
 
 function polarToCartesian(cx: number, cy: number, r: number, angleRad: number) {
@@ -63,7 +63,7 @@ export function SkillDNAWorkspace() {
   const activeInfo = data.find(d => d.key === selectedDim) || data[0];
 
   return (
-    <div className="p-8 max-w-7xl mx-auto flex flex-col gap-8">
+    <div className="p-8 max-w-[1720px] mx-auto flex flex-col gap-8">
       {/* Overview Ribbon */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/[0.04]">
         <div>
@@ -121,7 +121,7 @@ export function SkillDNAWorkspace() {
             <motion.path
               d={dataPath}
               fill="rgba(196,72,110,0.14)"
-              stroke="#C4486E"
+              stroke="#3D66A8"
               strokeWidth="2.5"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -138,7 +138,7 @@ export function SkillDNAWorkspace() {
                     cx={pt.x}
                     cy={pt.y}
                     r={isSelected ? 6 : 4}
-                    fill={isSelected ? "#C4486E" : "#ffffff"}
+                    fill={isSelected ? "#3D66A8" : "#ffffff"}
                     className="transition-all hover:r-6"
                   />
                 </g>
@@ -159,7 +159,7 @@ export function SkillDNAWorkspace() {
                   key={item.key}
                   x={p.x}
                   y={p.y + 4}
-                  fill={isSelected ? "#C4486E" : "#8E8E93"}
+                  fill={isSelected ? "#3D66A8" : "#8E8E93"}
                   fontSize="8.5"
                   fontWeight={isSelected ? "900" : "500"}
                   textAnchor={textAnchor}

@@ -1,0 +1,26 @@
+<svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <circle cx="300" cy="300" r="160" fill="#EAF2FF" />
+      <rect x="270" y="210" width="60" height="110" rx="30" fill="#102844" />
+      <path d="M240 280 C240 340 360 340 360 280" stroke="#102844" stroke-width="6" stroke-linecap="round" fill="none" />
+      <line x1="300" y1="340" x2="300" y2="390" stroke="#102844" stroke-width="6" stroke-linecap="round" />
+      <line x1="260" y1="390" x2="340" y2="390" stroke="#102844" stroke-width="6" stroke-linecap="round" />
+    </svg>

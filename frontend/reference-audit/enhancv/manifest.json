@@ -1,0 +1,163 @@
+[
+  {
+    "filename": "public-pages/homepage_desktop.png",
+    "url": "https://enhancv.com/",
+    "viewport": "1440x900",
+    "ui_state": "Initial Viewport",
+    "date_captured": "2026-10-23T14:23:43.417Z",
+    "title": "Enhancv | Best ATS-Friendly Online Resume Builder",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "public-pages/homepage_scroll1.png",
+    "url": "https://enhancv.com/",
+    "viewport": "1440x900",
+    "ui_state": "Scrolled y=1200",
+    "date_captured": "2026-10-23T14:23:52.996Z",
+    "title": "Enhancv | Best ATS-Friendly Online Resume Builder",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "public-pages/homepage_scroll2.png",
+    "url": "https://enhancv.com/",
+    "viewport": "1440x900",
+    "ui_state": "Scrolled y=2600",
+    "date_captured": "2026-10-23T14:24:02.800Z",
+    "title": "Enhancv | Best ATS-Friendly Online Resume Builder",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "mobile/homepage_mobile.png",
+    "url": "https://enhancv.com/",
+    "viewport": "390x844",
+    "ui_state": "Mobile Initial Viewport",
+    "date_captured": "2026-10-23T14:24:14.226Z",
+    "title": "Enhancv | Best ATS-Friendly Online Resume Builder",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "templates/templates_gallery.png",
+    "url": "https://enhancv.com/resume-templates/",
+    "viewport": "1440x900",
+    "ui_state": "Initial Viewport",
+    "date_captured": "2026-10-23T14:24:19.941Z",
+    "title": "Free & Premium Resume Templates | Professional & ATS-Friendly | Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "templates/templates_scroll.png",
+    "url": "https://enhancv.com/resume-templates/",
+    "viewport": "1440x900",
+    "ui_state": "Scrolled y=1000",
+    "date_captured": "2026-10-23T14:24:30.609Z",
+    "title": "Free & Premium Resume Templates | Professional & ATS-Friendly | Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "mobile/templates_mobile.png",
+    "url": "https://enhancv.com/resume-templates/",
+    "viewport": "390x844",
+    "ui_state": "Mobile Initial Viewport",
+    "date_captured": "2026-10-23T14:24:38.276Z",
+    "title": "Free & Premium Resume Templates | Professional & ATS-Friendly | Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "public-pages/resume_checker.png",
+    "url": "https://enhancv.com/resume-checker/",
+    "viewport": "1440x900",
+    "ui_state": "Initial Viewport",
+    "date_captured": "2026-10-23T14:24:47.709Z",
+    "title": "Free ATS Resume Checker | AI Resume Checking Toolset | Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "public-pages/resume_builder_landing.png",
+    "url": "https://enhancv.com/resume-builder/",
+    "viewport": "1440x900",
+    "ui_state": "Initial Viewport",
+    "date_captured": "2026-10-23T14:24:55.820Z",
+    "title": "Enhancv | Best ATS-Friendly Online Resume Builder",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "templates/cover_letter_templates.png",
+    "url": "https://enhancv.com/cover-letter-templates/",
+    "viewport": "1440x900",
+    "ui_state": "Initial Viewport",
+    "date_captured": "2026-10-23T14:25:03.320Z",
+    "title": "Professional FREE Cover Letter Templates by Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "pricing/pricing_page.png",
+    "url": "https://enhancv.com/pricing/",
+    "viewport": "1440x900",
+    "ui_state": "Initial Viewport",
+    "date_captured": "2026-10-23T14:25:10.641Z",
+    "title": "Resume Builder Starting from $16.50 and 7-Day Free Plan | Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "mobile/pricing_mobile.png",
+    "url": "https://enhancv.com/pricing/",
+    "viewport": "390x844",
+    "ui_state": "Mobile Initial Viewport",
+    "date_captured": "2026-10-23T14:25:15.493Z",
+    "title": "Resume Builder Starting from $16.50 and 7-Day Free Plan | Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "component-states/nav_dropdown_active.png",
+    "url": "https://enhancv.com/",
+    "viewport": "1440x900",
+    "ui_state": "Navigation Dropdown Hovered",
+    "date_captured": "2026-10-23T14:25:25.896Z",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "authenticated-workflows/dashboard.png",
+    "url": "https://app.enhancv.com/",
+    "viewport": "1536x730",
+    "ui_state": "Authenticated Dashboard View",
+    "date_captured": "2026-10-23T14:33:13.000Z",
+    "title": "Dashboard - Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "authenticated-workflows/documents.png",
+    "url": "https://app.enhancv.com/documents",
+    "viewport": "1536x730",
+    "ui_state": "Authenticated Documents Management View",
+    "date_captured": "2026-10-23T14:46:58.000Z",
+    "title": "Documents - Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "authenticated-workflows/saved_jobs.png",
+    "url": "https://app.enhancv.com/jobs/tracker",
+    "viewport": "1536x730",
+    "ui_state": "Authenticated Job Tracker Kanban/Table",
+    "date_captured": "2026-10-23T14:41:56.000Z",
+    "title": "Job Tracker - Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "authenticated-workflows/interview_prep.png",
+    "url": "https://app.enhancv.com/interview-prep",
+    "viewport": "1536x730",
+    "ui_state": "Authenticated Interview Prep (Plan Expired Gate)",
+    "date_captured": "2026-10-23T14:42:19.000Z",
+    "title": "Prepare for Interview - Enhancv",
+    "status": "SUCCESS"
+  },
+  {
+    "filename": "authenticated-workflows/linkedin_coach.png",
+    "url": "https://app.enhancv.com/linkedin-coach",
+    "viewport": "1536x730",
+    "ui_state": "Authenticated LinkedIn Profile Coach Chat & Steps",
+    "date_captured": "2026-10-23T14:44:22.000Z",
+    "title": "LinkedIn Coach - Enhancv",
+    "status": "SUCCESS"
+  }
+]

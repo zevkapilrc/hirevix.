@@ -1,0 +1,33 @@
+<svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <!-- Verification Matrix Grid -->
+      <circle cx="400" cy="400" r="260" fill="#102844" filter="url(#navyShadow)" />
+      <circle cx="400" cy="400" r="200" stroke="#264F82" stroke-width="2" />
+      <!-- STAR Quad Rings -->
+      <circle cx="400" cy="260" r="32" fill="#1F6FEB" />
+      <circle cx="540" cy="400" r="32" fill="#12B5A6" />
+      <circle cx="400" cy="540" r="32" fill="#7C5CFF" />
+      <circle cx="260" cy="400" r="32" fill="#1FAE6B" />
+      
+      <!-- Central Check Anchor -->
+      <circle cx="400" cy="400" r="54" fill="#FFFFFF" />
+      <path d="M380 400 L395 415 L425 385" stroke="#102844" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>

@@ -1,0 +1,102 @@
+<USER_REQUEST>
+ROLE
+Act as Head of Design + Staff Frontend Engineer at an Apple-caliber product studio. Redesign the ENTIRE HIREVIX product (UX flows, information architecture, UI, color, type, motion, copy, states) so it feels like Apple's website/apps, with DEEP WINE as the one brand identity. It must look like a real funded startup shipped it, never AI-generated.
+
+NON-NEGOTIABLE
+- Change only the presentation/interaction layer (TypeScript + CSS, existing stack). DO NOT touch backend, API contracts, ATS engine, resume parsing, evidence validation, career/job matching, auth, payments, server-side Pro enforcement, DB.
+- No fake data, no lorem ipsum, no placeholder features. Use real props/data; write real microcopy.
+- No new build tools. Refactor and reuse components; delete dead styles.
+- Step 0 (before any edit): scan repo, list routes/pages/components/styles/state, then output a short audit: what exists, what changes, what stays, risks. Then execute all phases without asking questions.
+
+PHASE 1: DESIGN FOUNDATION (single source of truth)
+Create /styles/tokens.css + Tailwind theme mapping + TS token file. ZERO hardcoded colors/sizes anywhere else.
+
+COLOR SYSTEM
+Wine scale: 50 #FCF3F5 | 100 #F7E1E7 | 200 #EBB5C2 | 300 #D07C92 | 400 #B24763 | 500 #94213F | 600 #7A1230 (PRIMARY) | 700 #650F27 | 800 #520B1F | 900 #3D0817 | 950 #2A0510
+Light neutrals: bg #FFFFFF | bg-alt #F5F5F7 | surface #FFFFFF | border #D2D2D7 | hairline rgba(0,0,0,.08) | text #1D1D1F | text-2 #6E6E73 | text-3 #86868B | disabled #C7C7CC
+Dark neutrals: bg #000000 | bg-alt #0A0A0A | surface #1C1C1E | surface-2 #2C2C2E | border rgba(255,255,255,.12) | text #F5F5F7 | text-2 #A1A1A6 | primary shifts to wine-400, hover wine-300
+Status only (never decorative): success #1F8A4C, warning #C77700, danger #D1242F, info #0A6CFF, each with 10% tint bg.
+Data-viz palette (charts only): wine-600, wine-400, wine-200, neutral-500, neutral-300; max 5 series; no rainbow.
+Usage ratio: 90% neutral, 8% wine tints, 2% wine solid (primary CTA, active nav, key score, link, focus ring, hero accent).
+Banned: purple/blue AI gradients, neon, rainbow accents, heavy glassmorphism, drop-shadow glows, gradient text on body.
+Allowed gradient: one subtle wine-900 → wine-950 radial on the hero/CTA band only.
+
+PER-ELEMENT COLOR MAP (apply everywhere)
+Navbar: bg white/72% + blur(20px) + hairline bottom; links text-2, hover text, active wine-600 with 2px underline dot.
+Primary button: bg wine-600, text #FFF, hover wine-700, active wine-800 + scale .98, disabled wine-200.
+Secondary: bg wine-50, text wine-700, hover wine-100. Tertiary: text link wine-600 + chevron.
+Destructive: bg danger, only for delete/cancel-plan.
+Inputs: bg #FFF, 1px border, focus border wine-500 + 3px ring wine-100, error border danger + helper text.
+Cards: bg surface, hairline border, radius 24, shadow soft; hover lift only if clickable.
+Badges/chips: neutral by default; wine-50 bg + wine-700 text for "recommended/pro/new"; status colors for status.
+Scores/rings: track neutral-200, fill wine-600; thresholds shown with status tint only in text/label, not ring.
+Progress bars: track neutral-200, fill wine-600, height 6, radius full.
+Tables: header bg bg-alt, row hairline, hover wine-50.
+Tabs/segmented: bg bg-alt, active pill white with shadow + wine-700 text.
+Toasts: surface, hairline, left icon in status color. Modals: scrim rgba(0,0,0,.4) + blur 8px, radius 28.
+Links: wine-600, hover underline. Selection color: wine-200. Scrollbar: thin neutral. Focus-visible: 2px wine-400 outline offset 2.
+Footer: bg-alt, text-2, hairline top. CTA band: wine-900 radial → wine-950, white text, white pill button with wine-700 text.
+Skeletons: neutral shimmer, never wine.
+
+TYPOGRAPHY
+Font stack: -apple-system, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif. Mono for code: ui-monospace.
+Scale: Display 72/600/-0.035em | H1 56 | H2 40 | H3 28 | H4 21/600 | Body 17/1.47 | Small 15 | Caption 13. Tabular-nums on all scores/numbers. Max 70ch line length. Sentence case everywhere.
+
+LAYOUT & SHAPE
+8pt grid. Content max 1120px, text 720px. Section padding 120px desktop / 72px mobile. Alternate #FFF and #F5F5F7 bands. Radius: input 12, button pill, card 24, modal 28. Elevation: 3 levels only (soft 0 4px 24px/.06, hover 0 12px 40px/.10, modal 0 24px 80px/.20). Icons: one family, 1.5 stroke, no emojis in UI.
+
+MOTION
+Easing cubic-bezier(.25,.1,.25,1); durations 150 (micro) / 300 (UI) / 600 (hero). Scroll-reveal fade + 16px rise, once. Number count-up and ring draw on first view. Page transitions: 200ms fade. Hover: lift 2px. Press: scale .98. Skeleton shimmer 1.4s. Transform/opacity only, 60fps. Full prefers-reduced-motion support. React Bits may be used ONLY for subtle effects (text reveal, count-up, spotlight, magnet button), restyled to tokens; no flashy/particle/rainbow effects.
+
+PHASE 2: UX ARCHITECTURE
+Principle: every screen answers "What should I do next in my career?" via a persistent Next Best Action.
+- IA/nav: Resume AI (Create, Analyze) | Templates (Resume, Cover Letter, Job Applications, Professional Branding, Professional Summary) | Tools (Career Path, Jobs, Interview, Learning, Skill Gap) | Organizations (Universities, Enterprises) | Pricing | About | notifications | profile. Mega-menu with icons + one-line descriptions; mobile = full-screen sheet.
+- Flows to redesign end-to-end with minimum clicks: signup → onboarding (3 steps max: goal, upload resume, target role) → first analysis → dashboard; upload → scan → report → fix → re-score; job match → detail → tracker; mock interview → feedback → readiness score; upgrade Free → Pro (UPI) → verified activation.
+- Progressive disclosure: summary first, detail on demand (drawers/accordions). One primary action per screen.
+- Every screen needs: loading (skeleton), empty (illustration-free, text + CTA), error (what happened + how to fix + retry), success, offline, Pro-locked state (preview + upgrade CTA; actual enforcement stays server-side).
+- Forms: inline validation, autosave on builder, clear labels, no placeholder-as-label, keyboard shortcuts for power actions (⌘K command palette for navigation/search).
+- Trust UX: show evidence behind every AI claim, label uncertainty, never show invented data.
+
+PHASE 3: PAGES (redesign ALL, each with sections defined)
+1. Global shell: navbar, footer, command palette, notifications panel, profile menu, toasts, modals, 404/500, cookie/consent, loaders.
+2. Landing: Apple-style hero (headline "Your AI Career Operating System", one subline, 2 CTAs, large product visual), pinned scroll storytelling per module (Resume, ATS, Career Radar, Interview Arena, Jobs), real-metrics strip, audience tabs (Students / Graduates / Professionals / Institutions), testimonials (real only, staggered cards), pricing teaser, FAQ accordion, final wine CTA band.
+3. Dashboard (one page, no sidebar): Next Best Action hero card; Career Strength ring; cards for Resume, Career Match, Interview Readiness, Skill Progress, Job Match; Recommended Actions; Recommended Jobs; Skill Gaps; Growth Path timeline; AI Insights; AI Career Assistant dock (bottom-right, collapsible).
+4. Resume Analyzer: giant drag-drop (PDF/DOCX/TXT) → staged scan animation with real pipeline labels → report: score ring, 28-point category breakdown, recruiter verdict badge, evidence-backed findings, before/after bullet fixes, JD-match panel, "Fix & re-score" CTA. Must beat Enhancv's checker in clarity and speed.
+5. Resume Forge: split editor/live A4 preview, template gallery, section reorder drag, inline AI suggestions, export.
+6. Career: Radar (wine-tint radar chart, %match, missing skills, salary, demand), Growth Path (month-by-month timeline), Skill Gap (prioritized current vs target).
+7. Interview Arena: Live, Mock, Quiz, Question Bank; distraction-free full-screen session, timer, transcript, feedback cards, Interview Readiness Score summary.
+8. Jobs: Matches (score chip + breakdown drawer), Saved, Applications (pipeline board), filters in a top bar.
+9. Tools & Templates: card grids with previews; generators (summary, cover letter, LinkedIn, JD analyzer, question generator).
+10. Organizations (Universities, Enterprises), Pricing (Free vs Pro comparison, billing toggle, UPI QR flow states PAYMENT_PENDING/FAILED/PRO_ACTIVE/PRO_EXPIRED), About.
+11. Auth (login, signup, reset), Profile/Settings, Subscription/Billing, Notifications.
+12. Admin panel: users, subscriptions, payments, job sources, AI usage, analytics; same system, denser tables, charts in data-viz palette.
+
+PHASE 4: QUALITY BAR
+- Responsive: 375 / 768 / 1024 / 1440 / 1920; touch targets ≥44px; no horizontal scroll.
+- Accessibility: WCAG AA minimum (verify wine-600 on white and wine-400 on black), full keyboard nav, ARIA, visible focus, alt text, reduced motion, color never the only signal.
+- Performance: Lighthouse ≥90, no CLS, lazy-load heavy visuals, optimized fonts, code-split routes.
+- Consistency: same spacing, radius, elevation, type, icon, motion across every page. Remove ALL legacy colors, gradients, fonts, and unused CSS.
+- Copy: short, confident, human; ban "revolutionize, unleash, seamless, cutting-edge, game-changing".
+- Dark mode: complete parity on every page, auto + manual toggle, persisted.
+
+DELIVERY
+Work phase by phase, page by page. After each page: list files changed and self-check desktop/mobile/dark/empty/loading/error states. At the end: run lint, typecheck, build, tests; fix every error; grep to prove zero hardcoded hex/px colors outside tokens; produce a short CHANGELOG + design-system README (tokens, components, usage rules). Make best decisions autonomously and proceed without asking questions.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-15T14:28:22+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\zevka\OneDrive\Desktop\CareerIQ-v3\frontend\src\styles\tokens.css (LANGUAGE_CSS)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\zevka\OneDrive\Desktop\CareerIQ-v3\frontend\app\(app)\resume\analyze\pipeline\components\ScorePeek.tsx (LANGUAGE_TSX)
+- c:\Users\zevka\OneDrive\Desktop\CareerIQ-v3\frontend\app\(app)\resume\analyze\pipeline\components\TechLogPanel.tsx (LANGUAGE_TSX)
+- c:\Users\zevka\OneDrive\Desktop\CareerIQ-v3\frontend\app\(app)\resume\analyze\pipeline\components\ResumeScanner.tsx (LANGUAGE_TSX)
+- c:\Users\zevka\OneDrive\Desktop\CareerIQ-v3\frontend\app\(app)\resume\analyze\pipeline\components\FocusShell.tsx (LANGUAGE_TSX)
+- c:\Users\zevka\OneDrive\Desktop\CareerIQ-v3\frontend\app\(app)\resume\analyze\result\[id]\components\ScoreHero.tsx (LANGUAGE_TSX)
+Running terminal commands:
+- npm run dev (in c:\Users\zevka\OneDrive\Desktop\CareerIQ-v3, running for 16m8s)
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Claude Opus 4.6 (Thinking). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

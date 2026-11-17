@@ -1,12 +1,12 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import Navbar from "@/src/components/layout/Navbar";
-import Footer from "@/src/components/layout/Footer";
-import Section from "@/src/components/layout/Section";
+import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
+import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { Card } from "@/src/components/ui/Card";
 import { Badge } from "@/src/components/ui/Badge";
 import { Button } from "@/src/components/ui/Button";
+import { BookOpen, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 
 const paths = [
   { name: "AI Engineer", level: "Advanced", desc: "Master prompt routing, vector search architecture, and LLM fine-tuning.", courses: "12 Modules", books: "3 Core Books" },
@@ -18,98 +18,139 @@ const paths = [
 ];
 
 const articles = [
-  { title: "Mastering the STAR Interview Format", date: "July 10, 2026", cat: "Interview Practice", desc: "How to draft high-performance behavioral responses that score highest with hiring managers." },
-  { title: "Optimizing Resumes for Workday ATS", date: "June 28, 2026", cat: "Resume Tips", desc: "The formatting secrets to skip automatic filters and go direct to recruiters." },
-  { title: "Negotiating Equity Packages in Scaleups", date: "June 15, 2026", cat: "Negotiation Guide", desc: "Understanding stock parameters, vests, triggers, and negotiation leverage models." }
+  { title: "Mastering the STAR Interview Format", date: "October 2026", cat: "Interview Practice", desc: "How to draft high-performance behavioral responses that score highest with hiring managers." },
+  { title: "Optimizing Resumes for Workday ATS", date: "October 2026", cat: "Resume Tips", desc: "The formatting secrets to skip automatic filters and go direct to recruiters." },
+  { title: "Negotiating Tech Compensation Packages", date: "September 2026", cat: "Career Strategy", desc: "Understanding stock parameters, vests, performance bonuses, and negotiation leverage models." }
 ];
 
 export default function ResourcesPage() {
   return (
-    <div className="bg-noise min-h-screen">
-      <Navbar />
+    <div className="min-h-screen bg-white text-[#172B45] font-sans selection:bg-[#FAF8FF] selection:text-[#6941F5] flex flex-col justify-between">
+      <MarketingNavbar />
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(circle at 50% 30%, rgba(107, 18, 56, 0.12), transparent 60%)",
-            zIndex: 0,
-          }}
-        />
+      <main id="main-content" className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-16">
+        {/* Hero Section */}
+        <div className="text-center max-w-3xl mx-auto flex flex-col items-center gap-4 mb-16 animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F]">
+            <BookOpen className="w-3.5 h-3.5 text-[#17143F]" />
+            <span>CAREER LEARNING HUB</span>
+          </div>
 
-        <div className="section-container relative z-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-6 animate-fade-up">
-          <Badge variant="burgundy">Career Learning Hub</Badge>
-          <h1 className="text-5xl md:text-7xl font-heading font-bold text-text-primary tracking-tight leading-none">
-            Expert growth paths <br/>
-            <span className="text-gradient">& knowledge.</span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#172B45] tracking-tight leading-[1.1] m-0">
+            Expert growth paths & <span className="text-[#17143F] italic font-serif">knowledge.</span>
           </h1>
-          <p className="text-sm md:text-base text-text-secondary leading-relaxed max-w-xl">
-            Acquire targeted skills required to pass screens and clear coding loops with systematic, curated syllabus timelines.
+
+          <p className="font-sans text-base sm:text-lg text-[#536174] leading-relaxed max-w-xl mt-2 m-0">
+            Acquire targeted competencies required to pass technical screens and clear coding loops with systematic, curated syllabus timelines.
           </p>
         </div>
-      </section>
 
-      {/* Learning Paths */}
-      <Section label="Curated Syllabus Timelines">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {paths.map((p, i) => (
-            <Card key={i} className="glass p-6 flex flex-col justify-between" hoverEffect>
-              <div>
-                <div className="flex justify-between items-center mb-4">
-                  <Badge variant="burgundy">{p.level}</Badge>
-                  <span className="text-xs text-text-muted">{p.courses}</span>
-                </div>
-                <h3 className="font-heading text-lg font-bold text-text-primary mb-2">
-                  {p.name} Roadmap
-                </h3>
-                <p className="text-xs text-text-secondary leading-relaxed">
-                  {p.desc}
-                </p>
-              </div>
-              <div className="divider-gradient my-4" />
-              <div className="flex justify-between items-center">
-                <span className="text-nano font-semibold text-text-muted">{p.books} included</span>
-                <Button size="sm" variant="outline">Start path</Button>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
+        {/* Learning Paths Grid */}
+        <section className="mb-20">
+          <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#E5EAF1]">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] font-semibold">
+                CURATED SYLLABUS TIMELINES
+              </span>
+              <h2 className="font-display text-2xl font-bold text-[#172B45] mt-1 m-0">
+                Structured Technical Roadmaps
+              </h2>
+            </div>
+            <Link href="/learning-roadmap" className="text-xs text-[#17143F] hover:underline font-semibold flex items-center gap-1">
+              <span>View full roadmap tracker</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-      {/* Articles / Insights */}
-      <Section label="Latest Career Insights" dark>
-        <div className="grid md:grid-cols-3 gap-6">
-          {articles.map((item, idx) => (
-            <Card key={idx} className="glass p-6 flex flex-col justify-between" hoverEffect>
-              <div>
-                <div className="flex justify-between items-center mb-4">
-                  <Badge variant="outline">{item.cat}</Badge>
-                  <span className="text-nano text-text-muted font-numbers">{item.date}</span>
-                </div>
-                <h4 className="font-heading text-base font-bold text-text-primary mb-2">
-                  {item.title}
-                </h4>
-                <p className="text-xs text-text-secondary leading-relaxed mb-6">
-                  {item.desc}
-                </p>
-              </div>
-              <Link 
-                href="/resources" 
-                className="text-xs font-bold text-burgundy-light hover:text-text-primary transition-colors flex items-center gap-1.5"
-                style={{ textDecoration: "none" }}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {paths.map((p, i) => (
+              <div
+                key={i}
+                className="p-6 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs hover:shadow-xs hover:border-[#CFD7E2] transition-all flex flex-col justify-between"
               >
-                Read Article
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                  <path d="M4 2L8 6L4 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
-            </Card>
-          ))}
-        </div>
-      </Section>
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2]">
+                      {p.level}
+                    </span>
+                    <span className="text-xs text-[#758196] font-mono">{p.courses}</span>
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#172B45] mb-2 m-0">
+                    {p.name} Roadmap
+                  </h3>
+                  <p className="text-xs text-[#536174] leading-relaxed m-0 mt-1">
+                    {p.desc}
+                  </p>
+                </div>
 
-      <Footer />
+                <div className="mt-6 pt-4 border-t border-[#E5EAF1] flex justify-between items-center">
+                  <span className="text-xs font-medium text-[#758196]">{p.books} included</span>
+                  <Link
+                    href={`/learning-roadmap?role=${encodeURIComponent(p.name)}`}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#6941F5] hover:bg-[#1B1535] text-white no-underline transition-colors shadow-2xs"
+                  >
+                    <span>Start path</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Latest Career Insights Section */}
+        <section className="p-8 sm:p-12 rounded-3xl bg-[#F4F6F9] border border-[#E5EAF1]">
+          <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#CFD7E2]">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] font-semibold">
+                EDITORIAL BRIEFINGS
+              </span>
+              <h2 className="font-display text-2xl font-bold text-[#172B45] mt-1 m-0">
+                Latest Career & Interview Insights
+              </h2>
+            </div>
+            <Link href="/about" className="text-xs text-[#17143F] hover:underline font-semibold">
+              Read our manifesto →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {articles.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex justify-between items-center mb-3">
+                    <span className="text-[11px] font-mono uppercase font-bold text-[#17143F] bg-[#FAF8FF] px-2 py-0.5 rounded-md">
+                      {item.cat}
+                    </span>
+                    <span className="text-xs text-[#758196] font-mono">{item.date}</span>
+                  </div>
+                  <h3 className="font-display text-base font-bold text-[#172B45] mb-2 m-0">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#536174] leading-relaxed m-0">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#E5EAF1]">
+                  <Link
+                    href="/resume/analyze"
+                    className="text-xs font-semibold text-[#17143F] hover:text-[#1B1535] transition-colors flex items-center gap-1.5 no-underline"
+                  >
+                    <span>Explore in diagnostic tool</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <HirevixFooter />
     </div>
   );
 }

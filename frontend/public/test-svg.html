@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SVG Test</title>
+</head>
+<body style="background: #eee; padding: 20px;">
+  <h2>SVG Test Page</h2>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <div>
+      <h3>classic-ats.svg</h3>
+      <img id="img1" src="/templates/previews/classic-ats.svg" style="width: 300px; border: 2px solid red; background: white;" />
+      <div id="status1">Loading...</div>
+    </div>
+    <div>
+      <h3>cl-modern-executive.svg</h3>
+      <img id="img2" src="/templates/previews/cl-modern-executive.svg" style="width: 300px; border: 2px solid green; background: white;" />
+      <div id="status2">Loading...</div>
+    </div>
+    <div>
+      <h3>app-standard-pro.svg</h3>
+      <img id="img3" src="/templates/previews/app-standard-pro.svg" style="width: 300px; border: 2px solid blue; background: white;" />
+      <div id="status3">Loading...</div>
+    </div>
+  </div>
+  <script>
+    ['img1', 'img2', 'img3'].forEach((id, idx) => {
+      const img = document.getElementById(id);
+      const status = document.getElementById('status' + (idx + 1));
+      img.onload = () => {
+        status.innerText = 'LOADED: ' + img.naturalWidth + 'x' + img.naturalHeight;
+        status.style.color = 'green';
+      };
+      img.onerror = (e) => {
+        status.innerText = 'ERROR: failed to load';
+        status.style.color = 'red';
+      };
+    });
+  </script>
+</body>
+</html>

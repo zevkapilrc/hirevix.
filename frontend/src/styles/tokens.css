@@ -1,0 +1,189 @@
+/* ═══════════════════════════════════════════════════════════════
+   HIREVIX CANONICAL DESIGN SYSTEM TOKENS — MASTER V3.0
+   Hand-crafted Career Platform · Violet & Lavender · High Polish
+   WCAG AA Compliant · Light & Dark Native
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 1. PRIMARY VIOLET SCALE ──────────────────────────────── */
+  --violet-500:       #7355EA;
+  --violet-600:       #5B3FD9;  /* BRAND PRIMARY ACTION */
+  --violet-700:       #4A31B8;  /* HOVER */
+  --violet-800:       #3A2692;  /* DEEP VIOLET */
+  --color-primary:    #5B3FD9;
+  --color-primary-hover: #4A31B8;
+
+  /* ── 2. INK (DARK SURFACES & TEXT) ────────────────────────── */
+  --ink-950:          #120D2B;  /* DEEP CANVAS / DARK PANEL */
+  --ink-900:          #1B1535;  /* PRIMARY HIGH-CONTRAST HEADINGS */
+  --ink-700:          #3B3558;  /* SUBHEADINGS & LABELS */
+  --ink-500:          #6B6585;  /* SECONDARY / BODY TEXT */
+  --ink-300:          #B7B2CC;  /* MUTED / PLACEHOLDERS */
+  --color-ink:        var(--ink-900);
+  --color-muted:      var(--ink-500);
+
+  /* ── 3. LAVENDER SURFACES ─────────────────────────────────── */
+  --lav-50:           #FAF8FF;  /* AIRY BASE CANVAS */
+  --lav-100:          #F3EFFF;  /* SOFT PILL / HOVER */
+  --lav-200:          #E9E2FF;  /* BORDER / DIVIDER */
+  --lav-300:          #D9CEFF;  /* ACTIVE RING */
+  --color-bg:         var(--lav-50);
+  --color-surface:    #FFFFFF;
+  --color-soft:       var(--lav-100);
+
+  /* ── 4. BORDERS (1PX HAIRLINE) ────────────────────────────── */
+  --border-light:     #E7E3F5;  /* 1px hairline on light */
+  --border-dark:      rgba(255, 255, 255, 0.08); /* 1px hairline on dark */
+  --color-line:       var(--border-light);
+
+  /* ── 5. STATUS COLORS ─────────────────────────────────────── */
+  --status-success:   #16A34A;
+  --status-warning:   #D97706;
+  --status-danger:    #DC2626;
+  --status-info:      #2563EB;
+  --color-success:    var(--status-success);
+  --color-warning:    var(--status-warning);
+  --color-danger:     var(--status-danger);
+
+  /* ── 6. FEATURE ACCENTS (TINY DOSES ONLY) ─────────────────── */
+  --accent-resume:    #7355EA;  /* Violet */
+  --accent-career:    #4F46E5;  /* Indigo */
+  --accent-interview: #E5457B;  /* Rose */
+  --accent-jobs:      #0D9488;  /* Teal */
+  --accent-learning:  #F59E0B;  /* Amber */
+  --accent-tools:     #0EA5E9;  /* Sky */
+
+  /* ── 7. WARM HIGHLIGHT (MAX 1 PER PAGE) ───────────────────── */
+  --accent-peach:     #FFB88A;
+
+  /* ── 8. PRODUCT AREA TINTS ────────────────────────────────── */
+  --tint-lavender:    #F1ECFF;  /* Resume */
+  --tint-mint:        #E6F7F0;  /* Analysis */
+  --tint-peach:       #FFF0E8;  /* Templates */
+  --tint-sky:         #E8F1FF;  /* Jobs & Learning */
+
+  /* ── 9. LEGACY COMPATIBILITY ALIASES ──────────────────────── */
+  --primary-purple:       var(--violet-600);
+  --primary-purple-hover: var(--violet-700);
+  --primary-purple-tint:  var(--lav-100);
+  --primary-purple-deep:  var(--ink-950);
+  --primary-brand:        var(--violet-600);
+  --primary-action:       var(--violet-600);
+  --primary-hover:        var(--violet-700);
+  --brand-900:            var(--violet-600);
+  --brand-800:            var(--violet-700);
+  --brand-500:            var(--violet-600);
+  --brand-100:            var(--lav-100);
+  --brand-50:             var(--lav-50);
+
+  --page:                 var(--lav-50);
+  --paper:                #FFFFFF;
+  --surface:              #FFFFFF;
+  --subtle:               var(--lav-100);
+  --secondary:            var(--lav-100);
+  --tinted:               var(--lav-50);
+  --line:                 var(--border-light);
+  --border-default:       var(--border-light);
+  --border-subtle:        var(--border-light);
+  --border-strong:        var(--lav-200);
+  --border-lavender:      var(--lav-200);
+
+  --ink-primary:          var(--ink-900);
+  --ink-secondary:        var(--ink-500);
+  --ink-muted:            var(--ink-500);
+  --primary-text:         var(--ink-900);
+  --secondary-text:       var(--ink-500);
+  --muted-text:           var(--ink-500);
+  --ink:                  var(--ink-900);
+  --muted:                var(--ink-500);
+
+  --accent-ats:           var(--status-success);
+
+  --semantic-success:     var(--status-success);
+  --semantic-success-bg:  #F0FDF4;
+  --semantic-warning:     var(--status-warning);
+  --semantic-warning-bg:  #FAF8FF;
+  --semantic-danger:      var(--status-danger);
+  --semantic-danger-bg:   #FEF2F2;
+  --semantic-info:        var(--status-info);
+  --semantic-info-bg:     #EFF6FF;
+
+  /* ── 10. GEOMETRY & RADIUS ────────────────────────────────── */
+  --radius-xs:        6px;
+  --radius-sm:        8px;
+  --radius-md:        12px;
+  --radius-lg:        16px;
+  --radius-xl:        20px;
+  --radius-2xl:       28px;
+  --radius-3xl:       32px;
+  --radius-card:      20px;
+  --radius-modal:     24px;
+  --radius-button:    12px;
+  --radius-input:     8px;
+  --radius-pill:      9999px;
+
+  /* ── 11. SHADOWS & DEPTH ──────────────────────────────────── */
+  --shadow-xs:        0 1px 2px rgba(18, 13, 43, 0.04);
+  --shadow-card:      0 1px 2px rgba(18, 13, 43, 0.04), 0 12px 32px -12px rgba(91, 63, 217, 0.12);
+  --shadow-hover:     0 4px 16px -2px rgba(18, 13, 43, 0.06), 0 20px 48px -12px rgba(91, 63, 217, 0.22);
+  --shadow-popover:   0 16px 40px -8px rgba(18, 13, 43, 0.14), 0 4px 12px -2px rgba(91, 63, 217, 0.08);
+  --shadow-a4:        0 1px 3px rgba(18, 13, 43, 0.06), 0 20px 48px -12px rgba(18, 13, 43, 0.18);
+  --shadow-spotlight: 0 0 80px -20px rgba(91, 63, 217, 0.25);
+
+  /* ── 12. ANIMATION TIMING TOKENS ──────────────────────────── */
+  --ease-out:         cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:      cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro:   150ms;
+  --duration-ui:      250ms;
+  --duration-reveal:  700ms;
+  --duration-ambient: 30s;
+
+  /* ── 13. TYPOGRAPHY SCALES ────────────────────────────────── */
+  --font-display: 'Plus Jakarta Sans', var(--font-jakarta), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body:    'Inter', var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-numeric: 'Space Grotesk', var(--font-spacegrotesk), monospace;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-mono:    'JetBrains Mono', var(--font-jetbrains-mono), monospace;
+}
+
+/* ── 14. FULL DARK THEME (DARK MODE CLASS) ──────────────────── */
+.dark {
+  --color-bg:         #0C0A1A;  /* Deep Night Canvas */
+  --color-surface:    #15112B;  /* Elevated Dark Card Surface */
+  --color-deep:       #080614;
+  --color-soft:       #211B44;  /* Muted Purple Container */
+  --color-ink:        #F6F4FF;  /* High Contrast White-Lavender Text */
+  --color-muted:      #9E98C2;  /* Clear Secondary Text */
+  --color-line:       rgba(255, 255, 255, 0.08);
+
+  --tint-lavender:    #241C4A;
+  --tint-mint:        #0E2E23;
+  --tint-peach:       #381F17;
+  --tint-sky:         #132442;
+
+  --page:             var(--color-bg);
+  --paper:            var(--color-surface);
+  --surface:          var(--color-surface);
+  --subtle:           var(--color-soft);
+  --secondary:        var(--color-soft);
+  --tinted:           var(--color-surface);
+  --line:             var(--color-line);
+  --border-default:   var(--color-line);
+  --border-subtle:    var(--color-line);
+  --border-strong:    #3E3474;
+  --border-lavender:  var(--color-line);
+
+  --ink-primary:      var(--color-ink);
+  --ink-secondary:    var(--color-muted);
+  --ink-muted:        var(--color-muted);
+  --primary-text:     var(--color-ink);
+  --secondary-text:   var(--color-muted);
+  --muted-text:       var(--color-muted);
+  --ink:              var(--color-ink);
+  --muted:            var(--color-muted);
+
+  --shadow-card:      0 4px 24px -2px rgba(0, 0, 0, 0.4);
+  --shadow-hover:     0 12px 36px -4px rgba(0, 0, 0, 0.6);
+  --shadow-popover:   0 16px 48px -8px rgba(0, 0, 0, 0.7);
+  --shadow-a4:        0 16px 48px -8px rgba(0, 0, 0, 0.8);
+}

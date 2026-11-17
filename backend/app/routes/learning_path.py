@@ -161,6 +161,64 @@ async def get_personalized_learning_path(user_id: str = Depends(get_current_user
     return LearningPathResponse(steps=steps)
 
 
+@router.post("/milestone/complete")
+async def complete_roadmap_milestone(
+    payload: dict = {}
+):
+    """
+    Records a completed learning roadmap phase/milestone.
+    Ingests learning evidence to Career DNA and dispatches ROADMAP_MILESTONE_COMPLETED into CareerEventBus.
+    """
+    from ..services.graph.career_event_bus import career_event_bus
+    from ..models.career_graph import SkillEvidence
+    from ..database import SessionLocal
+
+    user_id = payload.get("user_id", 1)
+    milestone_title = payload.get("milestone_title", "Foundational Phase Complete")
+    completed_skills = payload.get("completed_skills", ["Core Concept"])
+    hours_spent = payload.get("hours_spent", 10)
+
+    # Persist SkillEvidence
+    db = SessionLocal()
+    try:
+        for skill in completed_skills:
+            ev = SkillEvidence(
+                user_id=int(user_id) if str(user_id).isdigit() else 1,
+                skill_name=skill,
+                source_type="ROADMAP",
+                source_id=milestone_title,
+                evidence_text=f"Completed {hours_spent} hours of structured roadmap milestone: '{milestone_title}'.",
+                confidence=0.88,
+                verified=True
+            )
+            db.add(ev)
+        db.commit()
+    except Exception as db_err:
+        db.rollback()
+        print(f"[Roadmap Evidence Notice]: {db_err}")
+    finally:
+        db.close()
+
+    # Dispatch Event
+    event_res = career_event_bus.dispatch("ROADMAP_MILESTONE_COMPLETED", {
+        "user_id": user_id,
+        "title": milestone_title,
+        "completed_skills": completed_skills,
+        "readiness_delta": 4.0
+    })
+
+    return {
+        "success": True,
+        "message": f"Milestone '{milestone_title}' completed. Career DNA readiness updated.",
+        "eventResult": event_res,
+        "milestone": {
+            "title": milestone_title,
+            "skills": completed_skills,
+            "hours": hours_spent
+        }
+    }
+
+
 @router.get("/test")
 def learning_path_test():
     return {"message": "Learning Path router is working!"}

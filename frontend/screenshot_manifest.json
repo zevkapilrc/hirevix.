@@ -1,0 +1,122 @@
+[
+  {
+    "route": "home",
+    "breakpoint": "360px",
+    "file": "hirevix-home-360px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-home-360px.png"
+  },
+  {
+    "route": "home",
+    "breakpoint": "768px",
+    "file": "hirevix-home-768px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-home-768px.png"
+  },
+  {
+    "route": "home",
+    "breakpoint": "1024px",
+    "file": "hirevix-home-1024px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-home-1024px.png"
+  },
+  {
+    "route": "home",
+    "breakpoint": "1440px",
+    "file": "hirevix-home-1440px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-home-1440px.png"
+  },
+  {
+    "route": "analyze",
+    "breakpoint": "360px",
+    "file": "hirevix-analyze-360px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-analyze-360px.png"
+  },
+  {
+    "route": "analyze",
+    "breakpoint": "768px",
+    "file": "hirevix-analyze-768px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-analyze-768px.png"
+  },
+  {
+    "route": "analyze",
+    "breakpoint": "1024px",
+    "file": "hirevix-analyze-1024px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-analyze-1024px.png"
+  },
+  {
+    "route": "analyze",
+    "breakpoint": "1440px",
+    "file": "hirevix-analyze-1440px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-analyze-1440px.png"
+  },
+  {
+    "route": "jobs-tracker",
+    "breakpoint": "360px",
+    "file": "hirevix-jobs-tracker-360px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-jobs-tracker-360px.png"
+  },
+  {
+    "route": "jobs-tracker",
+    "breakpoint": "768px",
+    "file": "hirevix-jobs-tracker-768px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-jobs-tracker-768px.png"
+  },
+  {
+    "route": "jobs-tracker",
+    "breakpoint": "1024px",
+    "file": "hirevix-jobs-tracker-1024px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-jobs-tracker-1024px.png"
+  },
+  {
+    "route": "jobs-tracker",
+    "breakpoint": "1440px",
+    "file": "hirevix-jobs-tracker-1440px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-jobs-tracker-1440px.png"
+  },
+  {
+    "route": "dashboard",
+    "breakpoint": "360px",
+    "file": "hirevix-dashboard-360px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-dashboard-360px.png"
+  },
+  {
+    "route": "dashboard",
+    "breakpoint": "768px",
+    "file": "hirevix-dashboard-768px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-dashboard-768px.png"
+  },
+  {
+    "route": "dashboard",
+    "breakpoint": "1024px",
+    "file": "hirevix-dashboard-1024px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-dashboard-1024px.png"
+  },
+  {
+    "route": "dashboard",
+    "breakpoint": "1440px",
+    "file": "hirevix-dashboard-1440px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-dashboard-1440px.png"
+  },
+  {
+    "route": "pricing",
+    "breakpoint": "360px",
+    "file": "hirevix-pricing-360px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-pricing-360px.png"
+  },
+  {
+    "route": "pricing",
+    "breakpoint": "768px",
+    "file": "hirevix-pricing-768px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-pricing-768px.png"
+  },
+  {
+    "route": "pricing",
+    "breakpoint": "1024px",
+    "file": "hirevix-pricing-1024px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-pricing-1024px.png"
+  },
+  {
+    "route": "pricing",
+    "breakpoint": "1440px",
+    "file": "hirevix-pricing-1440px.png",
+    "path": "C:\\Users\\zevka\\OneDrive\\Desktop\\CareerIQ-v3\\frontend\\design\\screens\\hirevix-pricing-1440px.png"
+  }
+]

@@ -10,20 +10,30 @@ import {
   signOut as firebaseSignOut,
   GoogleAuthProvider,
   GithubAuthProvider,
+  OAuthProvider,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  ConfirmationResult,
   AuthError,
 } from "firebase/auth";
 import { auth } from "@/src/lib/firebase";
 import { useRouter } from "next/navigation";
+import { getPostLoginRedirect, validateRedirectUrl } from "@/src/lib/auth/redirectHelper";
+import { purgeClientSessionData } from "@/src/lib/auth/sessionCleanup";
 
 interface FirebaseAuthContextType {
   user: User | null;
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
+  signInWithMicrosoft: () => Promise<void>;
   signInWithGithub: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
-  signUpWithEmail: (email: string, password: string) => Promise<void>;
+  signUpWithEmail: (email: string, password: string, name?: string) => Promise<void>;
+  sendPhoneOTP: (phoneNumber: string, containerId: string) => Promise<ConfirmationResult | null>;
+  confirmPhoneOTP: (confirmationResult: ConfirmationResult, code: string) => Promise<void>;
   sendResetEmail: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
+  logout: () => Promise<void>;
   authError: string;
   clearError: () => void;
 }
@@ -48,23 +58,57 @@ function getFirebaseErrorMessage(error: AuthError): string {
 }
 
 export function FirebaseAuthProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState("");
-  const router = useRouter();
+  const previousUidRef = React.useRef<string | null>(null);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
+    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (previousUidRef.current && (!firebaseUser || firebaseUser.uid !== previousUidRef.current)) {
+        // Account switched or logged out - purge private client stores & caches
+        purgeClientSessionData();
+      }
+      previousUidRef.current = firebaseUser?.uid || null;
       setUser(firebaseUser);
       setLoading(false);
+
+      // Synchronize edge session cookie for Edge Middleware authorization (BLK-03)
+      if (typeof window !== "undefined") {
+        if (firebaseUser) {
+          try {
+            const token = await firebaseUser.getIdToken();
+            const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
+            document.cookie = `hirevix_session=${token}; path=/; max-age=86400; SameSite=Lax${isSecure}`;
+          } catch {
+            document.cookie = "hirevix_session=1; path=/; max-age=86400; SameSite=Lax";
+          }
+        } else {
+          document.cookie = "hirevix_session=; path=/; max-age=0; SameSite=Lax";
+        }
+      }
     });
     return () => unsub();
   }, []);
 
-  const redirectAfterLogin = useCallback(() => {
-    const dest = sessionStorage.getItem(REDIRECT_KEY) || "/features";
-    sessionStorage.removeItem(REDIRECT_KEY);
-    router.push(dest);
+  const redirectAfterLogin = useCallback((customDest?: string) => {
+    if (typeof window !== "undefined") {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryRedirect = urlParams.get("redirect") || urlParams.get("from");
+      const stored = sessionStorage.getItem(REDIRECT_KEY) || sessionStorage.getItem("hv_auth_redirect");
+      sessionStorage.removeItem(REDIRECT_KEY);
+      sessionStorage.removeItem("hv_auth_redirect");
+      
+      const validatedCustom = validateRedirectUrl(customDest);
+      const dest = validatedCustom || getPostLoginRedirect({
+        requestedRedirect: queryRedirect,
+        storedRedirect: stored,
+      });
+      router.push(dest);
+    } else {
+      router.push(validateRedirectUrl(customDest) || "/");
+    }
   }, [router]);
 
   const signInWithGoogle = useCallback(async () => {
@@ -73,6 +117,18 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
       const provider = new GoogleAuthProvider();
       provider.addScope("email");
       provider.addScope("profile");
+      await signInWithPopup(auth, provider);
+      redirectAfterLogin();
+    } catch (err) {
+      setAuthError(getFirebaseErrorMessage(err as AuthError));
+    }
+  }, [redirectAfterLogin]);
+
+  const signInWithMicrosoft = useCallback(async () => {
+    setAuthError("");
+    try {
+      const provider = new OAuthProvider("microsoft.com");
+      provider.addScope("User.Read");
       await signInWithPopup(auth, provider);
       redirectAfterLogin();
     } catch (err) {
@@ -102,10 +158,42 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     }
   }, [redirectAfterLogin]);
 
-  const signUpWithEmail = useCallback(async (email: string, password: string) => {
+  const signUpWithEmail = useCallback(async (email: string, password: string, name?: string) => {
     setAuthError("");
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      const userCred = await createUserWithEmailAndPassword(auth, email, password);
+      if (name && userCred.user) {
+        try {
+          const { updateProfile } = await import("firebase/auth");
+          await updateProfile(userCred.user, { displayName: name });
+        } catch (nameErr) {
+          console.warn("Could not update displayName:", nameErr);
+        }
+      }
+      redirectAfterLogin();
+    } catch (err) {
+      setAuthError(getFirebaseErrorMessage(err as AuthError));
+    }
+  }, [redirectAfterLogin]);
+
+  const sendPhoneOTP = useCallback(async (phoneNumber: string, containerId: string) => {
+    setAuthError("");
+    try {
+      const verifier = new RecaptchaVerifier(auth, containerId, {
+        size: "invisible",
+      });
+      const result = await signInWithPhoneNumber(auth, phoneNumber, verifier);
+      return result;
+    } catch (err) {
+      setAuthError(getFirebaseErrorMessage(err as AuthError));
+      return null;
+    }
+  }, []);
+
+  const confirmPhoneOTP = useCallback(async (confirmationResult: ConfirmationResult, code: string) => {
+    setAuthError("");
+    try {
+      await confirmationResult.confirm(code);
       redirectAfterLogin();
     } catch (err) {
       setAuthError(getFirebaseErrorMessage(err as AuthError));
@@ -122,6 +210,15 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const signOut = useCallback(async () => {
+    try {
+      purgeClientSessionData();
+    } catch (e) {
+      console.warn("[SignOut] Cache purge notice:", e);
+    }
+    if (typeof window !== "undefined") {
+      document.cookie = "hirevix_session=; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "hv_admin_jwt=; path=/; max-age=0; SameSite=Lax";
+    }
     await firebaseSignOut(auth);
     router.push("/");
   }, [router]);
@@ -130,7 +227,22 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
 
   return (
     <FirebaseAuthContext.Provider
-      value={{ user, loading, signInWithGoogle, signInWithGithub, signInWithEmail, signUpWithEmail, sendResetEmail, signOut, authError, clearError }}
+      value={{
+        user,
+        loading,
+        signInWithGoogle,
+        signInWithMicrosoft,
+        signInWithGithub,
+        signInWithEmail,
+        signUpWithEmail,
+        sendPhoneOTP,
+        confirmPhoneOTP,
+        sendResetEmail,
+        signOut,
+        logout: signOut,
+        authError,
+        clearError,
+      }}
     >
       {children}
     </FirebaseAuthContext.Provider>

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// Hirevix — Shared TypeScript Types
+// Hirevix - Shared TypeScript Types
 // Central type definitions consumed by all modules
 // ═══════════════════════════════════════════════════════════════
 
@@ -46,7 +46,7 @@ export interface ProjectEntry {
 export interface SkillNode {
   name: string;
   category: string;
-  proficiency: number; // 0–100
+  proficiency: number; // 0-100
   evidenceSource: string; // which section of the resume evidenced this
 }
 
@@ -96,14 +96,14 @@ export interface CareerPathNode {
   timeframe: string; // "current" | "1yr" | "3yr" | "5yr"
   requiredSkills: string[];
   salaryRange?: { min: number; max: number; currency: string };
-  confidence: number; // 0–100
+  confidence: number; // 0-100
 }
 
 export interface CareerPath {
   id: string;
   label: string;
   nodes: CareerPathNode[];
-  likelihood: number; // 0–100
+  likelihood: number; // 0-100
 }
 
 // ── Skill Gap Types ─────────────────────────────────────────────
@@ -128,7 +128,7 @@ export interface SkillGraphNode {
   id: string;
   name: string;
   category: "technical" | "soft" | "tools";
-  proficiency: number; // 0–100
+  proficiency: number; // 0-100
   evidence: string;
 }
 
@@ -169,7 +169,7 @@ export interface InterviewTurn {
 }
 
 export interface InterviewScore {
-  score: number; // 0–100
+  score: number; // 0-100
   feedback: string;
   modelAnswer: string;
   category: string;

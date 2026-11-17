@@ -1,0 +1,38 @@
+<svg viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1200" height="1200" rx="40" fill="url(#bgNavy)" />
+      <!-- Stepped Milestone Bridge -->
+      <rect x="220" y="740" width="160" height="240" rx="16" fill="#1A3A63" stroke="#DDE4EE" stroke-width="1.5" />
+      <rect x="420" y="600" width="160" height="380" rx="16" fill="#1A3A63" stroke="#1F6FEB" stroke-width="2" />
+      <rect x="620" y="460" width="160" height="520" rx="16" fill="#1A3A63" stroke="#DDE4EE" stroke-width="1.5" />
+      <rect x="820" y="300" width="160" height="680" rx="16" fill="#264F82" stroke="#12B5A6" stroke-width="3" filter="url(#navyShadow)" />
+
+      <!-- Step Elevation Indicators -->
+      <line x1="300" y1="740" x2="500" y2="600" stroke="#1F6FEB" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6" />
+      <line x1="500" y1="600" x2="700" y2="460" stroke="#1F6FEB" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6" />
+      <line x1="700" y1="460" x2="900" y2="300" stroke="#12B5A6" stroke-width="4" stroke-linecap="round" />
+
+      <!-- Nodes -->
+      <circle cx="300" cy="740" r="10" fill="#1A3A63" stroke="#FFFFFF" stroke-width="2" />
+      <circle cx="500" cy="600" r="12" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="2" />
+      <circle cx="700" cy="460" r="12" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="2" />
+      <circle cx="900" cy="300" r="16" fill="#12B5A6" stroke="#FFC857" stroke-width="3" />
+    </svg>

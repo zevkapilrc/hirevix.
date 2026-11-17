@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// Hirevix Gemini Service — Client
+// Hirevix Gemini Service - Client
 // Unified AI client with structured output, Groq fallback,
 // retries, and timeout protection.
 // ═══════════════════════════════════════════════════════════════
@@ -68,7 +68,7 @@ async function callGroq(
   );
   const model = hasImages
     ? "meta-llama/llama-4-scout-17b-16e-instruct"
-    : "llama-3.3-70b-versatile";
+    : (process.env.GROQ_MODEL || "openai/gpt-oss-120b");
 
   const payload: Record<string, unknown> = {
     model,
@@ -115,9 +115,9 @@ export async function callGemini({
 }: GeminiCallOptions): Promise<string> {
   const geminiKey = process.env.GEMINI_API_KEY;
 
-  // Skip straight to Groq if Gemini key is missing/invalid
-  if (!geminiKey || !geminiKey.startsWith("AIza")) {
-    console.warn(`[gemini-service] GEMINI_API_KEY invalid, falling back to Groq`);
+  // Skip straight to Groq if Gemini key is missing
+  if (!geminiKey || geminiKey.trim().length < 10) {
+    console.warn(`[gemini-service] GEMINI_API_KEY missing, falling back to Groq`);
     const groqMessages = convertToGroqMessages(contents);
     return callGroq(groqMessages as Array<Record<string, unknown>>, systemPrompt, responseJson || !!responseSchema);
   }

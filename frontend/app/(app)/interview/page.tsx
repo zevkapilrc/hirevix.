@@ -1,24 +1,52 @@
 "use client";
 
-import { useResume } from "@/src/context/ResumeContext";
-import { WorkspaceOnboarding } from "@/src/components/workspace/WorkspaceOnboarding";
-import { PremiumInterviewModule } from "@/src/components/premium/InterviewModule";
+import React, { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
+import { InterviewOverviewWorkspace } from "@/src/components/interview/InterviewOverviewWorkspace";
+import { QuestionBankWorkspace } from "@/src/components/interview/QuestionBankWorkspace";
+import { InterviewPrepWorkspace } from "@/src/components/interview/InterviewPrepWorkspace";
+import { MockInterviewWorkspace } from "@/src/components/interview/MockInterviewWorkspace";
 
-export default function InterviewPage() {
-  const { isAnalyzed } = useResume();
+function InterviewContent() {
+  const searchParams = useSearchParams();
+  const tab = searchParams?.get("tab");
 
-  if (!isAnalyzed) {
-    return <WorkspaceOnboarding />;
+  if (tab === "questions") {
+    return <QuestionBankWorkspace />;
   }
 
+  if (tab === "plan" || tab === "prep") {
+    return <InterviewPrepWorkspace />;
+  }
+
+  if (tab === "mock") {
+    return <MockInterviewWorkspace />;
+  }
+
+  return <InterviewOverviewWorkspace />;
+}
+
+export default function InterviewPage() {
   return (
-    <div className="p-8 max-w-7xl mx-auto flex flex-col gap-6">
-      <div className="pb-4 border-b border-white/[0.04] mb-4">
-        <span className="tag-burgundy text-[9px] font-black uppercase tracking-widest mb-1.5 inline-block">Arena Loop</span>
-        <h1 className="font-display font-black text-3xl text-white mb-2 leading-none">Interview Simulator</h1>
-        <p className="text-xs text-text-muted">Real-time voice-activated behavioral loops, eye-contact detection, and keyword indexes.</p>
-      </div>
-      <PremiumInterviewModule />
-    </div>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#51607A]">
+          Loading Interview Workspace...
+        </div>
+      }
+    >
+      <HirevixAppShell
+        nextBestActionProps={{
+          actionText: "Prepare your project architecture defense: Explain model scaling and caching trade-offs.",
+          impactLabel: "+6% Readiness",
+          ctaText: "Practice Drill",
+          ctaHref: "/interview/mock",
+          module: "interview",
+        }}
+      >
+        <InterviewContent />
+      </HirevixAppShell>
+    </Suspense>
   );
 }

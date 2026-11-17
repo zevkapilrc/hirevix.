@@ -1,0 +1,37 @@
+<svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <!-- Modular Isometric Cube Breakdown -->
+      <rect x="280" y="220" width="240" height="340" rx="16" fill="#FFFFFF" filter="url(#navyShadow)" />
+      <rect x="320" y="270" width="160" height="14" rx="3" fill="#102844" />
+      <rect x="320" y="300" width="120" height="8" rx="2" fill="#1F6FEB" />
+      <rect x="320" y="330" width="160" height="6" rx="2" fill="#DDE4EE" />
+      <rect x="320" y="345" width="140" height="6" rx="2" fill="#DDE4EE" />
+
+      <!-- Extracted Data Nodes -->
+      <rect x="520" y="340" width="70" height="70" rx="14" fill="#1F6FEB" filter="url(#subtleShadow)" />
+      <rect x="500" y="440" width="60" height="60" rx="12" fill="#12B5A6" filter="url(#subtleShadow)" />
+      <rect x="220" y="400" width="56" height="56" rx="12" fill="#FFC857" filter="url(#subtleShadow)" />
+
+      <!-- Connector Beams -->
+      <line x1="480" y1="375" x2="520" y2="375" stroke="#1F6FEB" stroke-width="2" stroke-dasharray="4 4" />
+      <line x1="480" y1="470" x2="500" y2="470" stroke="#12B5A6" stroke-width="2" stroke-dasharray="4 4" />
+      <line x1="280" y1="428" x2="276" y2="428" stroke="#FFC857" stroke-width="2" stroke-dasharray="4 4" />
+    </svg>

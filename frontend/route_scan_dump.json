@@ -1,0 +1,1641 @@
+{
+  "total": 162,
+  "categorized": {
+    "public": [
+      {
+        "path": "/about",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/about/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/career-analytics",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/career-analytics/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/career-roadmap",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/career-roadmap/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/interview-arena",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/interview-arena/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/job-center",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/job-center/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/learning-path",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/learning-path/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/reports",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/reports/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/resume-intelligence",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/resume-intelligence/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/skill-dna",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/skill-dna/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/features/skill-gap",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/skill-gap/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/global-jobs",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/global-jobs/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/interview-arena",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/interview-arena/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/organizations/enterprises",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/organizations/enterprises/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/organizations",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/organizations/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/organizations/universities",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/organizations/universities/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/pricing",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/pricing/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/resources",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/resources/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/templates/cover-letter",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/cover-letter/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/templates/job-applications",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/job-applications/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/templates",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/templates/professional-branding",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/professional-branding/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/templates/professional-summary",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/professional-summary/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/templates/resume",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/resume/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools/career-path",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/career-path/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools/interview",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/interview/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools/jd-analyzer",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/jd-analyzer/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools/jobs",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/jobs/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools/learning",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/learning/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools/linkedin-summary",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/linkedin-summary/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/tools/skill-gap",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/skill-gap/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/contact",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/contact/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/free-ats-checker",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/free-ats-checker/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/privacy",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/privacy/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/refund",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/refund/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/terms",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/terms/page.tsx",
+        "group": "root"
+      }
+    ],
+    "authenticated": [
+      {
+        "path": "/ai-coach",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/ai-coach/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/analytics",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/analytics/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/application-tracker",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/application-tracker/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/ats-lab",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/ats-lab/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career/growth-path",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/growth-path/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career/radar",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/radar/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career/skill-gap",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/skill-gap/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-dna",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-dna/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-insights",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-insights/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-intelligence/missions",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/missions/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-intelligence",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-intelligence/passport",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/passport/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-intelligence/twin",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/twin/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-path",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-path/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/career-radar",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-radar/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/chat",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/chat/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/cover-letter",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/cover-letter/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/dashboard",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/dashboard/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/dashboard/payments",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/dashboard/payments/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/document-studio",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/document-studio/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/helix",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/helix/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/home",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/home/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/institution",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/institution/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/analytics",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/analytics/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/behavioral",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/behavioral/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/coach",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/coach/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/coding",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/coding/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/history",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/history/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/hr",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/hr/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/job",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/job/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/live",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/live/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/mock",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/mock/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/questions",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/questions/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/quiz",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/quiz/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/report",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/report/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/resume",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/resume/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/system-design",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/system-design/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/technical",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/technical/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview-prep",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview-prep/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/job-center",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-center/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/job-match",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-match/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/job-matches",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-matches/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/job-tailoring",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-tailoring/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/jobs/applications",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/applications/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/jobs",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/jobs/saved",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/saved/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/learning",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/learning/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/learning-hub",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/learning-hub/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/learning-roadmap",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/learning-roadmap/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/linkedin",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/linkedin/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/portfolio",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/portfolio/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/profile",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/profile/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/recruiter",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/recruiter/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/analyze",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/analyze/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/analyze/pipeline",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/analyze/pipeline/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/builder",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/builder/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/create",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/create/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/customize",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/customize/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/templates",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/templates/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume-ai",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume-ai/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume-intelligence",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume-intelligence/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/salary",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/salary/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/salary-predictor",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/salary-predictor/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/saved-jobs",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/saved-jobs/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/settings",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/settings/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/skill-dna",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/skill-dna/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/skill-gap",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/skill-gap/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/team",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/team/page.tsx",
+        "group": "app"
+      }
+    ],
+    "admin": [
+      {
+        "path": "/admin/ai",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/ai/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/analytics",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/analytics/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/careers",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/careers/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/jobs",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/jobs/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/login",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/login/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/notifications",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/notifications/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/organizations",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/organizations/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/payments",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/payments/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/resumes",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/resumes/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/security",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/security/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/settings",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/settings/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/subscriptions",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/subscriptions/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/support",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/support/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/system-health",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/system-health/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/admin/users",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/users/page.tsx",
+        "group": "root"
+      }
+    ],
+    "auth": [
+      {
+        "path": "/login",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/login/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/signup",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/signup/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/enterprise/login",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/login/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/user/login",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/user/login/page.tsx",
+        "group": "root"
+      }
+    ],
+    "dynamic": [
+      {
+        "path": "/interview/job/[jobId]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/job/[jobId]/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/interview/report/[sessionId]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/report/[sessionId]/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/jobs/[jobId]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/[jobId]/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/analyze/result/[id]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/analyze/result/[id]/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/resume/report/[analysisId]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/report/[analysisId]/page.tsx",
+        "group": "app"
+      },
+      {
+        "path": "/features/[slug]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/[slug]/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/passport/[slug]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/passport/[slug]/page.tsx",
+        "group": "marketing"
+      },
+      {
+        "path": "/templates/[templateId]",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/[templateId]/page.tsx",
+        "group": "marketing"
+      }
+    ],
+    "system": [
+      {
+        "path": "/design/signals",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/design/signals/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/design-system",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/design-system/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/maintenance",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/maintenance/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/offline",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/offline/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/supabase-test",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/supabase-test/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/test-navigation-1",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/test-navigation-1/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/typography-specimen",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/typography-specimen/page.tsx",
+        "group": "root"
+      }
+    ],
+    "legacy": [
+      {
+        "path": "/career-onboarding",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/career-onboarding/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/forgot-password",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/forgot-password/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/onboarding",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/onboarding/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/reset-password",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/reset-password/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/signin",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/signin/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/verify",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/verify/page.tsx",
+        "group": "auth"
+      },
+      {
+        "path": "/cts-landing",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/cts-landing/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/billing",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/billing/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/careers",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/careers/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/integrations",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/integrations/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/opportunities",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/opportunities/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/people",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/people/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/reports",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/reports/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/settings",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/settings/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/talent",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/talent/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/enterprise/teams",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/teams/page.tsx",
+        "group": "root"
+      },
+      {
+        "path": "/render-template",
+        "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/render-template/page.tsx",
+        "group": "root"
+      }
+    ]
+  },
+  "allRoutes": [
+    {
+      "path": "/ai-coach",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/ai-coach/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/analytics",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/analytics/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/application-tracker",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/application-tracker/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/ats-lab",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/ats-lab/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career/growth-path",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/growth-path/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career/radar",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/radar/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career/skill-gap",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career/skill-gap/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-dna",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-dna/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-insights",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-insights/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-intelligence/missions",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/missions/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-intelligence",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-intelligence/passport",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/passport/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-intelligence/twin",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-intelligence/twin/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-path",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-path/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-radar",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/career-radar/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/chat",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/chat/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/cover-letter",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/cover-letter/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/dashboard",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/dashboard/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/dashboard/payments",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/dashboard/payments/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/document-studio",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/document-studio/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/helix",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/helix/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/home",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/home/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/institution",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/institution/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/analytics",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/analytics/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/behavioral",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/behavioral/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/coach",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/coach/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/coding",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/coding/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/history",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/history/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/hr",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/hr/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/job",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/job/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/job/[jobId]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/job/[jobId]/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/live",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/live/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/mock",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/mock/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/questions",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/questions/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/quiz",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/quiz/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/report",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/report/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/report/[sessionId]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/report/[sessionId]/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/resume",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/resume/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/system-design",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/system-design/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview/technical",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview/technical/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/interview-prep",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/interview-prep/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/job-center",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-center/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/job-match",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-match/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/job-matches",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-matches/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/job-tailoring",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/job-tailoring/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/jobs/applications",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/applications/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/jobs",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/jobs/saved",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/saved/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/jobs/[jobId]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/jobs/[jobId]/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/learning",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/learning/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/learning-hub",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/learning-hub/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/learning-roadmap",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/learning-roadmap/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/linkedin",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/linkedin/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/portfolio",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/portfolio/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/profile",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/profile/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/recruiter",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/recruiter/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/analyze",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/analyze/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/analyze/pipeline",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/analyze/pipeline/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/analyze/result/[id]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/analyze/result/[id]/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/builder",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/builder/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/create",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/create/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/customize",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/customize/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/report/[analysisId]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/report/[analysisId]/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume/templates",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume/templates/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume-ai",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume-ai/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/resume-intelligence",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/resume-intelligence/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/salary",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/salary/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/salary-predictor",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/salary-predictor/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/saved-jobs",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/saved-jobs/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/settings",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/settings/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/skill-dna",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/skill-dna/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/skill-gap",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/skill-gap/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/team",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(app)/team/page.tsx",
+      "group": "app"
+    },
+    {
+      "path": "/career-onboarding",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/career-onboarding/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/forgot-password",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/forgot-password/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/login",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/login/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/onboarding",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/onboarding/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/reset-password",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/reset-password/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/signin",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/signin/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/signup",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/signup/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/verify",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(auth)/verify/page.tsx",
+      "group": "auth"
+    },
+    {
+      "path": "/about",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/about/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/career-analytics",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/career-analytics/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/career-roadmap",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/career-roadmap/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/interview-arena",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/interview-arena/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/job-center",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/job-center/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/learning-path",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/learning-path/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/reports",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/reports/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/resume-intelligence",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/resume-intelligence/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/skill-dna",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/skill-dna/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/skill-gap",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/skill-gap/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/features/[slug]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/features/[slug]/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/global-jobs",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/global-jobs/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/interview-arena",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/interview-arena/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/organizations/enterprises",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/organizations/enterprises/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/organizations",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/organizations/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/organizations/universities",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/organizations/universities/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/passport/[slug]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/passport/[slug]/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/pricing",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/pricing/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/resources",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/resources/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/templates/cover-letter",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/cover-letter/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/templates/job-applications",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/job-applications/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/templates",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/templates/professional-branding",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/professional-branding/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/templates/professional-summary",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/professional-summary/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/templates/resume",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/resume/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/templates/[templateId]",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/templates/[templateId]/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools/career-path",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/career-path/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools/interview",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/interview/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools/jd-analyzer",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/jd-analyzer/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools/jobs",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/jobs/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools/learning",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/learning/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools/linkedin-summary",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/linkedin-summary/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/tools/skill-gap",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/(marketing)/tools/skill-gap/page.tsx",
+      "group": "marketing"
+    },
+    {
+      "path": "/admin/ai",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/ai/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/analytics",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/analytics/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/careers",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/careers/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/jobs",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/jobs/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/login",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/login/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/notifications",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/notifications/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/organizations",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/organizations/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/payments",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/payments/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/resumes",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/resumes/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/security",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/security/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/settings",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/settings/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/subscriptions",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/subscriptions/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/support",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/support/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/system-health",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/system-health/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/admin/users",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/admin/users/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/contact",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/contact/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/cts-landing",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/cts-landing/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/design/signals",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/design/signals/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/design-system",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/design-system/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/billing",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/billing/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/careers",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/careers/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/integrations",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/integrations/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/login",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/login/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/opportunities",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/opportunities/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/people",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/people/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/reports",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/reports/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/settings",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/settings/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/talent",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/talent/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/enterprise/teams",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/enterprise/teams/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/free-ats-checker",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/free-ats-checker/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/maintenance",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/maintenance/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/offline",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/offline/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/privacy",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/privacy/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/refund",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/refund/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/render-template",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/render-template/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/supabase-test",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/supabase-test/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/terms",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/terms/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/test-navigation-1",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/test-navigation-1/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/typography-specimen",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/typography-specimen/page.tsx",
+      "group": "root"
+    },
+    {
+      "path": "/user/login",
+      "file": "C:/Users/zevka/OneDrive/Desktop/CareerIQ-v3/frontend/app/user/login/page.tsx",
+      "group": "root"
+    }
+  ]
+}

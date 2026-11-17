@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 const MODULES = [
-  { id: "resume",    label: "Resume Intelligence", icon: FileText,   color: "#C4486E", desc: "ATS scoring, keyword analysis, inline optimization",          angle: -90,  radius: 190 },
+  { id: "resume",    label: "Resume Intelligence", icon: FileText,   color: "#3D66A8", desc: "ATS scoring, keyword analysis, inline optimization",          angle: -90,  radius: 190 },
   { id: "career",    label: "Career Intelligence",  icon: TrendingUp, color: "#8B5CF6", desc: "Promotion timelines, salary milestones, role projections",    angle: -30,  radius: 190 },
   { id: "interview", label: "Interview Arena",      icon: Mic,        color: "#0EA5E9", desc: "Voice mock interviews, keyword scoring, feedback loops",      angle:  30,  radius: 190 },
   { id: "jobs",      label: "Job Center",           icon: Briefcase,  color: "#10B981", desc: "AI-curated matches, ATS-compatibility scoring",              angle:  90,  radius: 190 },
@@ -121,13 +121,13 @@ export function EcosystemOrbit({ className = "" }: { className?: string }) {
           style={{
             width: 96, height: 96,
             left: cx - 48, top: cy - 48,
-            background: "radial-gradient(circle, rgba(122,27,62,0.28), rgba(90,18,48,0.18))",
+            background: "radial-gradient(circle, rgba(16, 40, 68,0.28), rgba(90,18,48,0.18))",
             border: "1px solid rgba(196,72,110,0.30)",
-            boxShadow: "0 0 40px rgba(122,27,62,0.22), 0 0 80px rgba(122,27,62,0.10)",
+            boxShadow: "0 0 40px rgba(16, 40, 68,0.22), 0 0 80px rgba(16, 40, 68,0.10)",
           }}
           animate={{ boxShadow: hovered
-            ? "0 0 60px rgba(122,27,62,0.38), 0 0 100px rgba(122,27,62,0.18)"
-            : "0 0 40px rgba(122,27,62,0.22), 0 0 80px rgba(122,27,62,0.10)"
+            ? "0 0 60px rgba(16, 40, 68,0.38), 0 0 100px rgba(16, 40, 68,0.18)"
+            : "0 0 40px rgba(16, 40, 68,0.22), 0 0 80px rgba(16, 40, 68,0.10)"
           }}
           transition={{ duration: 0.5 }}
         >

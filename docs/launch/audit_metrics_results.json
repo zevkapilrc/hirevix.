@@ -1,0 +1,391 @@
+[
+  {
+    "route": "/",
+    "name": "Home Landing",
+    "status": 200,
+    "loadDurationMs": 6211,
+    "perfMetrics": {
+      "ttfb": 220,
+      "domInteractive": 0,
+      "domContentLoaded": 0,
+      "loadEvent": 0,
+      "fcp": 0,
+      "domNodes": 1256
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "Land the job you actually want."
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 22,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 59,
+      "linksWithoutLabel": 0,
+      "totalInputs": 2,
+      "inputsWithoutLabel": 0,
+      "headingCount": 26,
+      "skippedHeadingLevels": 0
+    },
+    "resourceCount": 42,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 3,
+      "script": 33,
+      "font": 5
+    }
+  },
+  {
+    "route": "/pricing",
+    "name": "Pricing Page",
+    "status": 200,
+    "loadDurationMs": 3442,
+    "perfMetrics": {
+      "ttfb": 41,
+      "domInteractive": 1963,
+      "domContentLoaded": 1964,
+      "loadEvent": 2820,
+      "fcp": 2184,
+      "domNodes": 632
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "Transparent pricing. No trap doors."
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 14,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 42,
+      "linksWithoutLabel": 0,
+      "totalInputs": 1,
+      "inputsWithoutLabel": 0,
+      "headingCount": 13,
+      "skippedHeadingLevels": 0
+    },
+    "resourceCount": 101,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 4,
+      "script": 78,
+      "font": 5,
+      "fetch": 11,
+      "other": 2
+    }
+  },
+  {
+    "route": "/login",
+    "name": "Login Page",
+    "status": 200,
+    "loadDurationMs": 2342,
+    "perfMetrics": {
+      "ttfb": 18,
+      "domInteractive": 1558,
+      "domContentLoaded": 1558,
+      "loadEvent": 1591,
+      "fcp": 1604,
+      "domNodes": 227
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "Sign in to Hirevix"
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 3,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 7,
+      "linksWithoutLabel": 2,
+      "totalInputs": 0,
+      "inputsWithoutLabel": 0,
+      "headingCount": 5,
+      "skippedHeadingLevels": 0
+    },
+    "resourceCount": 53,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 4,
+      "script": 40,
+      "font": 2,
+      "other": 2,
+      "fetch": 4
+    }
+  },
+  {
+    "route": "/resume/analyzer",
+    "name": "Resume Analyzer",
+    "status": 200,
+    "loadDurationMs": 3520,
+    "perfMetrics": {
+      "ttfb": 8,
+      "domInteractive": 1378,
+      "domContentLoaded": 1379,
+      "loadEvent": 1400,
+      "fcp": 1356,
+      "domNodes": 587
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "Analyze your resume"
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 17,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 50,
+      "linksWithoutLabel": 0,
+      "totalInputs": 2,
+      "inputsWithoutLabel": 0,
+      "headingCount": 8,
+      "skippedHeadingLevels": 1
+    },
+    "resourceCount": 101,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 4,
+      "script": 79,
+      "font": 3,
+      "other": 2,
+      "fetch": 12
+    }
+  },
+  {
+    "route": "/features/career-roadmap",
+    "name": "Career Roadmap Feature",
+    "status": 200,
+    "loadDurationMs": 2789,
+    "perfMetrics": {
+      "ttfb": 13,
+      "domInteractive": 1444,
+      "domContentLoaded": 1445,
+      "loadEvent": 2133,
+      "fcp": 1592,
+      "domNodes": 352
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "Unified Career Workspace"
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 12,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 40,
+      "linksWithoutLabel": 0,
+      "totalInputs": 2,
+      "inputsWithoutLabel": 1,
+      "headingCount": 3,
+      "skippedHeadingLevels": 1
+    },
+    "resourceCount": 141,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 3,
+      "script": 103,
+      "font": 3,
+      "fetch": 29,
+      "other": 2
+    }
+  },
+  {
+    "route": "/enterprise",
+    "name": "Enterprise Page",
+    "status": 200,
+    "loadDurationMs": 3111,
+    "perfMetrics": {
+      "ttfb": 17,
+      "domInteractive": 1686,
+      "domContentLoaded": 1687,
+      "loadEvent": 2043,
+      "fcp": 1660,
+      "domNodes": 582
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "ACME Corporation · Workforce Overview"
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 5,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 47,
+      "linksWithoutLabel": 1,
+      "totalInputs": 1,
+      "inputsWithoutLabel": 0,
+      "headingCount": 12,
+      "skippedHeadingLevels": 0
+    },
+    "resourceCount": 137,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 4,
+      "script": 93,
+      "font": 3,
+      "fetch": 34,
+      "other": 2
+    }
+  },
+  {
+    "route": "/dashboard",
+    "name": "Dashboard View",
+    "status": 200,
+    "loadDurationMs": 20759,
+    "perfMetrics": {
+      "ttfb": 11,
+      "domInteractive": 1362,
+      "domContentLoaded": 1362,
+      "loadEvent": 1363,
+      "fcp": 20532,
+      "domNodes": 551
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "Good evening"
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 4,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 55,
+      "linksWithoutLabel": 0,
+      "totalInputs": 0,
+      "inputsWithoutLabel": 0,
+      "headingCount": 12,
+      "skippedHeadingLevels": 0
+    },
+    "resourceCount": 48,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 4,
+      "script": 36,
+      "font": 3,
+      "other": 4
+    }
+  },
+  {
+    "route": "/privacy",
+    "name": "Privacy Policy",
+    "status": 200,
+    "loadDurationMs": 4745,
+    "perfMetrics": {
+      "ttfb": 10,
+      "domInteractive": 3287,
+      "domContentLoaded": 3291,
+      "loadEvent": 4164,
+      "fcp": 3172,
+      "domNodes": 412
+    },
+    "seoData": {
+      "title": "Hirevix — Your career, connected.",
+      "titleLength": 33,
+      "desc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "descLength": 111,
+      "ogTitle": "Hirevix — Your career, connected.",
+      "ogDesc": "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "ogImage": "",
+      "twitterCard": "summary_large_image",
+      "canonical": "",
+      "htmlLang": "en",
+      "h1Count": 1,
+      "h1Text": "Privacy Policy"
+    },
+    "a11yData": {
+      "totalImages": 0,
+      "imagesWithoutAlt": 0,
+      "totalButtons": 11,
+      "buttonsWithoutLabel": 0,
+      "totalLinks": 53,
+      "linksWithoutLabel": 0,
+      "totalInputs": 1,
+      "inputsWithoutLabel": 0,
+      "headingCount": 16,
+      "skippedHeadingLevels": 1
+    },
+    "resourceCount": 94,
+    "resourcesByType": {
+      "document": 1,
+      "stylesheet": 3,
+      "script": 75,
+      "font": 3,
+      "fetch": 10,
+      "other": 2
+    }
+  }
+]

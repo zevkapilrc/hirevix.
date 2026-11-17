@@ -1,1 +1,5 @@
 .vercel
+.tmp/
+backend/.tmp/
+.venv/
+node_modules/

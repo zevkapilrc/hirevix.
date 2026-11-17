@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <rect width="800" height="6" fill="#6E1423" />
+    <g transform="translate(70, 50)" class="font-sans">
+      <rect width="140" height="22" rx="4" fill="#FDF2F4" stroke="#FCE7F3" />
+      <text x="70" y="15" class="semibold" font-size="9.5" fill="#6E1423" text-anchor="middle">PERSONAL BRAND DOSSIER</text>
+
+      <text x="0" y="56" class="bold font-display" font-size="24" fill="#111827">Builder &amp; Founder Story</text>
+      <text x="0" y="76" class="medium" font-size="12" fill="#6E1423">0-to-1 Maker &amp; Engineer</text>
+      <line x1="0" y1="90" x2="660" y2="90" stroke="#E5E7EB" stroke-width="1.5" />
+
+      <!-- Quotable Mission Box -->
+      <g transform="translate(0, 115)">
+        <rect width="660" height="70" rx="8" fill="#F9FAFB" stroke="#E5E7EB" />
+        <text x="24" y="28" class="bold font-serif" font-size="18" fill="#9CA3AF">“</text>
+        <text x="40" y="38" class="medium font-serif" font-size="12" fill="#1F2937">Curiosity-driven builder obsessed with craftsmanship, micro-interactions, and speed.</text>
+      </g>
+
+      <!-- Narrative Story -->
+      <g transform="translate(0, 215)">
+        <text x="0" y="16" class="bold font-display" font-size="12" fill="#111827" letter-spacing="1">THE JOURNEY &amp; PHILOSOPHY</text>
+        <line x1="0" y1="24" x2="660" y2="24" stroke="#E5E7EB" stroke-width="1" />
+
+        <text x="0" y="48" class="regular" font-size="10.5" fill="#374151">Over the past 5+ years, Alex Morgan has architected resilient digital platforms, engineered high-throughput inference microservices,</text>
+        <text x="0" y="66" class="regular" font-size="10.5" fill="#374151">and scaled open-source developer tooling to thousands of active practitioners worldwide. With a foundational degree from the</text>
+        <text x="0" y="84" class="regular" font-size="10.5" fill="#374151">National Institute of Technology, their approach bridges deep algorithmic rigor with relentless customer empathy.</text>
+
+        <text x="0" y="118" class="regular" font-size="10.5" fill="#374151">As employee #2 at high-growth startups and later leading infrastructure squads at enterprise scale, Alex has pioneered</text>
+        <text x="0" y="136" class="regular" font-size="10.5" fill="#374151">developer-centric telemetry standards, saving organizations over $1.4M in cloud operational overhead.</text>
+      </g>
+
+      <!-- Core Value Pillars Grid -->
+      <g transform="translate(0, 395)">
+        <text x="0" y="16" class="bold font-display" font-size="12" fill="#111827" letter-spacing="1">CORE VALUE PILLARS</text>
+        <line x1="0" y1="24" x2="660" y2="24" stroke="#E5E7EB" stroke-width="1" />
+        <g transform="translate(0, 36)">
+          
+            <g transform="translate(0, 0)">
+              <rect width="215" height="90" rx="6" fill="#FFFFFF" stroke="#E5E7EB" />
+              <text x="14" y="24" class="bold" font-size="10.5" fill="#111827">Engineering Craftsmanship</text>
+              <text x="14" y="44" class="regular" font-size="9" fill="#6B7280">Code should be clean, self-documenting, teste</text>
+              <text x="14" y="60" class="regular" font-size="9" fill="#6B7280">d, and built to survive production chaos.</text>
+            </g>
+          
+            <g transform="translate(225, 0)">
+              <rect width="215" height="90" rx="6" fill="#FFFFFF" stroke="#E5E7EB" />
+              <text x="14" y="24" class="bold" font-size="10.5" fill="#111827">Velocity with Purpose</text>
+              <text x="14" y="44" class="regular" font-size="9" fill="#6B7280">Ship fast, measure empirically, gather feedba</text>
+              <text x="14" y="60" class="regular" font-size="9" fill="#6B7280">ck rapidly, and eliminate friction.</text>
+            </g>
+          
+            <g transform="translate(450, 0)">
+              <rect width="215" height="90" rx="6" fill="#FFFFFF" stroke="#E5E7EB" />
+              <text x="14" y="24" class="bold" font-size="10.5" fill="#111827">Open Knowledge</text>
+              <text x="14" y="44" class="regular" font-size="9" fill="#6B7280">Share learnings publicly, mentor rising engin</text>
+              <text x="14" y="60" class="regular" font-size="9" fill="#6B7280">eers, and invest in open-source ecosystems.</text>
+            </g>
+          
+        </g>
+      </g>
+
+      <!-- Contact Footer -->
+      <g transform="translate(0, 560)">
+        <line x1="0" y1="0" x2="660" y2="0" stroke="#E5E7EB" stroke-width="1" />
+        <text x="0" y="24" class="medium" font-size="10" fill="#6B7280">Public Profiles: github.com/alexmorgan • linkedin.com/in/alexmorgan • alex.morgan@hirevix.demo</text>
+      </g>
+    </g>
+  
+</svg>

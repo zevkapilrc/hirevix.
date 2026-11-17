@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <g transform="translate(60, 45)" class="font-sans">
+      <text x="0" y="24" class="bold" font-size="22" fill="#000000" letter-spacing="-0.5">ALEX MORGAN</text>
+      <text x="0" y="42" class="font-mono" font-size="10" fill="#4B5563">Bengaluru, India • alex.morgan@hirevix.demo • +91 98765 43210 • github.com/alexmorgan • linkedin.com/in/alexmorgan</text>
+      <line x1="0" y1="52" x2="680" y2="52" stroke="#000000" stroke-width="1.5" />
+
+      <text x="0" y="74" class="bold" font-size="11" fill="#000000">PROFESSIONAL SUMMARY</text>
+      <line x1="0" y1="80" x2="680" y2="80" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="98" class="regular" font-size="10" fill="#1F2937">Staff AI Systems Engineer specializing in low-latency distributed inference, deterministic document telemetry, and large-scale</text>
+      <text x="0" y="114" class="regular" font-size="10" fill="#1F2937">cloud infrastructure. Track record optimizing tensor kernels, reducing AWS compute overhead by $180k, and architecting resilient RAG systems.</text>
+
+      <text x="0" y="146" class="bold" font-size="11" fill="#000000">TECHNICAL SKILLS</text>
+      <line x1="0" y1="152" x2="680" y2="152" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="170" class="regular" font-size="10" fill="#111827"><tspan class="bold">Languages:</tspan> Python, C++, TypeScript, SQL, Go, Rust, Bash</text>
+      <text x="0" y="186" class="regular" font-size="10" fill="#111827"><tspan class="bold">AI &amp; Frameworks:</tspan> PyTorch, Hugging Face, vLLM, TensorRT, LangChain, CUDA, Scikit-Learn</text>
+      <text x="0" y="202" class="regular" font-size="10" fill="#111827"><tspan class="bold">Cloud &amp; Infrastructure:</tspan> AWS (ECS, EKS, SageMaker, S3), Docker, Kubernetes, Terraform, Redis, PostgreSQL</text>
+
+      <text x="0" y="234" class="bold" font-size="11" fill="#000000">WORK EXPERIENCE</text>
+      <line x1="0" y1="240" x2="680" y2="240" stroke="#E5E7EB" stroke-width="1" />
+
+      <text x="0" y="260" class="bold" font-size="11" fill="#000000">Lead Systems Engineer — NeuralScale AI</text>
+      <text x="680" y="260" class="font-mono" font-size="9.5" fill="#6B7280" text-anchor="end">2022 — PRESENT | BENGALURU</text>
+      <text x="10" y="278" class="regular" font-size="9.8" fill="#374151">• Engineered distributed LLM orchestrator serving 14M daily requests with sub-80ms p95 latency.</text>
+      <text x="10" y="294" class="regular" font-size="9.8" fill="#374151">• Optimized quantization kernels (AWQ/GPTQ) reducing GPU VRAM requirements by 38% without benchmark degradation.</text>
+      <text x="10" y="310" class="regular" font-size="9.8" fill="#374151">• Built automated continuous integration evaluation pipelines validating prompt regressions across 400+ scenarios.</text>
+
+      <text x="0" y="342" class="bold" font-size="11" fill="#000000">Senior Machine Learning Engineer — CloudVector Analytics</text>
+      <text x="680" y="342" class="font-mono" font-size="9.5" fill="#6B7280" text-anchor="end">2020 — 2022 | HYDERABAD</text>
+      <text x="10" y="360" class="regular" font-size="9.8" fill="#374151">• Architected semantic vector caching tier in Redis, slashing external inference API costs by $180,000 annually.</text>
+      <text x="10" y="376" class="regular" font-size="9.8" fill="#374151">• Constructed real-time feature transformation pipeline handling 2.5TB streaming data daily over Kafka.</text>
+      <text x="10" y="392" class="regular" font-size="9.8" fill="#374151">• Deployed high-throughput fraud scoring microservice maintaining 99.99% availability during peak traffic bursts.</text>
+
+      <text x="0" y="424" class="bold" font-size="11" fill="#000000">Software Development Engineer — Apex Infotech</text>
+      <text x="680" y="424" class="font-mono" font-size="9.5" fill="#6B7280" text-anchor="end">2018 — 2020 | PUNE</text>
+      <text x="10" y="442" class="regular" font-size="9.8" fill="#374151">• Developed backend microservices with FastAPI and PostgreSQL handling 50,000 active daily users.</text>
+      <text x="10" y="458" class="regular" font-size="9.8" fill="#374151">• Spearheaded migration from bare-metal servers to Kubernetes clusters on AWS EKS.</text>
+
+      <text x="0" y="490" class="bold" font-size="11" fill="#000000">SELECT PROJECTS &amp; OPEN SOURCE</text>
+      <line x1="0" y1="496" x2="680" y2="496" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="516" class="bold" font-size="10.5" fill="#000000">Career Intelligence Telemetry (Lead Creator)</text>
+      <text x="10" y="534" class="regular" font-size="9.8" fill="#374151">• Deterministic career document parser with 1,800+ GitHub stars, processing 500k+ pages monthly.</text>
+      <text x="0" y="556" class="bold" font-size="10.5" fill="#000000">Sub-Millisecond Vector Cache Proxy</text>
+      <text x="10" y="574" class="regular" font-size="9.8" fill="#374151">• High-throughput Go reverse proxy indexing embeddings with 99.4% similarity match accuracy.</text>
+
+      <text x="0" y="606" class="bold" font-size="11" fill="#000000">EDUCATION</text>
+      <line x1="0" y1="612" x2="680" y2="612" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="632" class="bold" font-size="10.5" fill="#000000">B.Tech in Computer Science and Engineering</text>
+      <text x="680" y="632" class="font-mono" font-size="9.5" fill="#6B7280" text-anchor="end">2014 — 2018</text>
+      <text x="0" y="648" class="regular" font-size="9.5" fill="#4B5563">National Institute of Technology (NIT) • CGPA 8.9 / 10.0</text>
+
+      <text x="0" y="678" class="bold" font-size="11" fill="#000000">CREDENTIALS</text>
+      <line x1="0" y1="684" x2="680" y2="684" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="704" class="regular" font-size="9.5" fill="#374151">• AWS Certified Solutions Architect – Professional (2023)</text>
+      <text x="0" y="720" class="regular" font-size="9.5" fill="#374151">• Certified Kubernetes Administrator (CKA - Linux Foundation)</text>
+    </g>
+  
+</svg>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Render Favicon PNGs</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+  <h2>Rendering High-Resolution Hirevix Favicons...</h2>
+  <div id="status">Loading SVG...</div>
+
+  <script>
+    async function renderAndSend() {
+      const status = document.getElementById('status');
+      try {
+        status.innerText = 'Fetching /icon.svg...';
+        const svgRes = await fetch('/icon.svg');
+        if (!svgRes.ok) throw new Error('Failed to fetch /icon.svg: ' + svgRes.status);
+        const svgText = await svgRes.text();
+
+        status.innerText = 'Converting SVG to Data URL...';
+        const base64Svg = btoa(unescape(encodeURIComponent(svgText)));
+        const dataUrl = 'data:image/svg+xml;base64,' + base64Svg;
+
+        const img = new Image();
+        img.onload = async () => {
+          status.innerText = 'Rasterizing to Canvas (512, 192, 32)...';
+
+          async function getCanvasPng(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, size, size);
+            return canvas.toDataURL('image/png');
+          }
+
+          const png512 = await getCanvasPng(512);
+          const png192 = await getCanvasPng(192);
+          const png32 = await getCanvasPng(32);
+
+          status.innerText = 'Uploading to local build saver port 3456...';
+
+          const res = await fetch('http://localhost:3456/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ png512, png192, png32 })
+          });
+
+          const resData = await res.json();
+          status.innerText = 'SUCCESS! ' + JSON.stringify(resData);
+          status.style.color = 'green';
+        };
+
+        img.onerror = (e) => {
+          status.innerText = 'Failed to load SVG data URL into Image: ' + JSON.stringify(e);
+          status.style.color = 'red';
+        };
+
+        img.src = dataUrl;
+      } catch (err) {
+        status.innerText = 'Error: ' + err.message;
+        status.style.color = 'red';
+      }
+    }
+
+    renderAndSend();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, BrainCircuit, ShieldCheck, Check, Sparkles, Target } from "lucide-react";
+import { Eyebrow } from "@/src/components/ui/Eyebrow";
+import { Surface } from "@/src/components/ui/Surface";
+
+export function HomeCareerTwinShowcase() {
+  return (
+    <section className="py-20 sm:py-28 bg-[#120D2B] text-white relative overflow-hidden select-none bg-noise-grain text-left">
+      {/* Background ambient spotlight */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-violet-600/15 blur-[120px] pointer-events-none -z-10"
+        aria-hidden="true"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* Left: Concept Explanation */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-peach text-xs font-mono font-bold tracking-wider uppercase border border-white/10">
+              <BrainCircuit className="w-3.5 h-3.5" />
+              <span>Grounded Career Intelligence</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.1] m-0 font-display">
+              Your Career Twin &amp; Skill{" "}
+              <span className="font-editorial italic font-normal text-peach">
+                Passport.
+              </span>
+            </h2>
+
+            <p className="text-sm sm:text-base text-ink-300 leading-relaxed m-0 font-medium">
+              Not a chatbot hallucinating buzzwords. Your Career Twin models your verified engineering competencies and projects your optimal trajectory toward Senior and Staff levels.
+            </p>
+
+            <div className="space-y-3 pt-2 text-xs text-ink-300">
+              <div className="flex items-center gap-2.5">
+                <div className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-300 flex items-center justify-center font-bold text-[10px]">
+                  ✓
+                </div>
+                <span>Verifiable skill receipts backed by GitHub &amp; project proofs</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-300 flex items-center justify-center font-bold text-[10px]">
+                  ✓
+                </div>
+                <span>Continuous gap calculation against 14,000+ benchmark job requisitions</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-300 flex items-center justify-center font-bold text-[10px]">
+                  ✓
+                </div>
+                <span>Zero hallucinated capabilities or unearned endorsements</span>
+              </div>
+            </div>
+
+            <div className="pt-4 flex items-center gap-4">
+              <Link
+                href="/career/twin"
+                className="btn-sheen inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
+              >
+                <span>Explore Career Twin</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/career/skill-passport"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-300 hover:text-white transition-colors no-underline"
+              >
+                <span>Proof of Skill Passport &rarr;</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Code-Rendered SVG Node Graph */}
+          <div className="lg:col-span-7 flex justify-center">
+            <div className="w-full max-w-lg p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md relative shadow-2xl">
+              
+              {/* Header */}
+              <div className="flex items-center justify-between pb-4 border-b border-white/10 text-xs mb-6">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="font-bold text-white">Career Twin Topology</span>
+                </div>
+                <span className="text-[11px] font-mono text-ink-400">Grounded v2.4</span>
+              </div>
+
+              {/* Node Graph Container */}
+              <div className="relative h-64 sm:h-72 w-full flex items-center justify-center">
+                {/* SVG Connecting Lines */}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                  {/* Verified links (solid) */}
+                  <line x1="50%" y1="50%" x2="20%" y2="25%" stroke="#10B981" strokeWidth="1.5" strokeOpacity="0.6" />
+                  <line x1="50%" y1="50%" x2="25%" y2="75%" stroke="#10B981" strokeWidth="1.5" strokeOpacity="0.6" />
+                  <line x1="50%" y1="50%" x2="50%" y2="15%" stroke="#10B981" strokeWidth="1.5" strokeOpacity="0.6" />
+                  
+                  {/* Target gap links (dashed) */}
+                  <line x1="50%" y1="50%" x2="80%" y2="25%" stroke="#7355EA" strokeWidth="1.5" strokeDasharray="4 4" strokeOpacity="0.7" />
+                  <line x1="50%" y1="50%" x2="75%" y2="75%" stroke="#7355EA" strokeWidth="1.5" strokeDasharray="4 4" strokeOpacity="0.7" />
+                  <line x1="50%" y1="50%" x2="85%" y2="50%" stroke="#FFB88A" strokeWidth="1.5" strokeDasharray="4 4" strokeOpacity="0.8" />
+                </svg>
+
+                {/* Central Candidate Node */}
+                <div className="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 border-2 border-white/40 flex flex-col items-center justify-center shadow-xl text-center p-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-violet-200">You Today</span>
+                  <span className="text-xs font-bold text-white leading-tight mt-0.5">Systems Eng II</span>
+                  <span className="text-[9px] font-mono text-emerald-300 font-bold">Level 4</span>
+                </div>
+
+                {/* Orbiting Verified Nodes (Left) */}
+                <div className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md">
+                  <span>Go Engine</span>
+                  <span className="text-white font-bold">✓</span>
+                </div>
+                <div className="absolute top-1 left-1/2 -translate-x-1/2 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md">
+                  <span>Kafka 140k req/s</span>
+                  <span className="text-white font-bold">✓</span>
+                </div>
+                <div className="absolute bottom-6 left-6 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md">
+                  <span>P99 Latency Tuning</span>
+                  <span className="text-white font-bold">✓</span>
+                </div>
+
+                {/* Orbiting Target Competency Nodes (Right) */}
+                <div className="absolute top-6 right-4 z-10 px-2.5 py-1 rounded-lg bg-violet-950/90 border border-violet-500/40 text-[10px] font-mono text-violet-300 flex items-center gap-1.5 shadow-md">
+                  <span>Multi-Region Raft</span>
+                  <span className="text-peach font-bold">+15%</span>
+                </div>
+                <div className="absolute top-1/2 -translate-y-1/2 right-2 z-10 px-2.5 py-1 rounded-lg bg-peach/20 border border-peach/40 text-[10px] font-mono text-peach flex items-center gap-1.5 shadow-md">
+                  <span>Staff Architecture</span>
+                  <span className="text-white font-bold">&rarr; Goal</span>
+                </div>
+                <div className="absolute bottom-6 right-6 z-10 px-2.5 py-1 rounded-lg bg-violet-950/90 border border-violet-500/40 text-[10px] font-mono text-violet-300 flex items-center gap-1.5 shadow-md">
+                  <span>Org Mentorship</span>
+                  <span className="text-peach font-bold">+10%</span>
+                </div>
+              </div>
+
+              {/* Status Footer */}
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-ink-400">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <span>3 Verified Receipts</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-peach" />
+                  <span>3 Target Milestones to Staff</span>
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default HomeCareerTwinShowcase;
+

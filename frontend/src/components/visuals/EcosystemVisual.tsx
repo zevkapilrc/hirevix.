@@ -24,7 +24,7 @@ export default function EcosystemVisual({ className = "", animated = true, size 
     let animationId: number;
 
     const nodes = [
-      { x: cx, y: cy - 140, r: 28, label: "AI Core", color: "#C4486E" },
+      { x: cx, y: cy - 140, r: 28, label: "AI Core", color: "#3D66A8" },
       { x: cx - 160, y: cy - 40, r: 22, label: "Resume", color: "#A22C5A" },
       { x: cx + 160, y: cy - 40, r: 22, label: "Career", color: "#8B5CF6" },
       { x: cx - 120, y: cy + 100, r: 20, label: "Interview", color: "#0EA5E9" },
@@ -45,7 +45,7 @@ export default function EcosystemVisual({ className = "", animated = true, size 
 
       // Background glow
       const bgGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, dims * 0.6);
-      bgGrad.addColorStop(0, "rgba(122,27,62,0.08)");
+      bgGrad.addColorStop(0, "rgba(16, 40, 68,0.08)");
       bgGrad.addColorStop(1, "transparent");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, dims, dims);
@@ -70,7 +70,7 @@ export default function EcosystemVisual({ className = "", animated = true, size 
         const py = a.y + (b.y - a.y) * ((t * 0.15 + i * 0.3) % 1);
         ctx.beginPath();
         ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#C4486E";
+        ctx.fillStyle = "#3D66A8";
         ctx.fill();
       });
 

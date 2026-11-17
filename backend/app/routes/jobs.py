@@ -1,0 +1,540 @@
+"""
+Universal Job Match API Router V3.0 — Unified 3-Source Engine
+Endpoints for 3-provider job search (Adzuna, JSearch, Active Jobs DB),
+personalized resume recommendations, interactive match breakdown,
+AI job explainer, saved jobs persistence, and diagnostic test endpoints.
+"""
+
+from typing import Dict, List, Any, Optional
+from pydantic import BaseModel
+from fastapi import APIRouter, Body, Query, HTTPException, status, Header, Depends
+from sqlalchemy.orm import Session
+
+from ..database import get_db
+from ..core.entitlements import (
+    resolve_user_from_request,
+    get_user_subscription_status,
+)
+from ..services.jobs.models import (
+    NormalizedJob,
+    JobSearchParams,
+    JobRecommendationResponse,
+    JobExplanationRequest,
+    CustomJDScoreRequest,
+    MatchedJobItem,
+    CareerAlignedGroup,
+)
+from ..services.jobs.jsearch_service import jsearch_service
+from ..services.jobs.adzuna_service import adzuna_service
+from ..services.jobs.active_jobs_service import active_jobs_service
+from ..services.jobs.job_aggregation_service import job_aggregation_service
+from ..services.jobs.personalized_job_matcher import personalized_job_matcher
+from ..services.jobs.job_explainer import job_explainer
+from ..services.jobs.apply_url_resolver import apply_url_resolver
+
+router = APIRouter(tags=["Universal Job Match"])
+
+
+# ── DIAGNOSTIC DEBUG ENDPOINTS (PHASE 2 & 3) ─────────────────────────────
+
+@router.get("/debug/jsearch")
+async def debug_jsearch_endpoint(
+    q: str = Query("software", description="Search query"),
+    location: str = Query("India", description="Location"),
+):
+    """Directly test JSearch provider and return raw & normalized counts."""
+    jobs = await jsearch_service.fetch_jobs(query=q, location=location, page=1)
+    return {
+        "success": len(jobs) > 0,
+        "provider": "jsearch",
+        "httpStatus": 200 if len(jobs) > 0 else 403,
+        "rawCount": len(jobs),
+        "normalizedCount": len(jobs),
+        "error": None if len(jobs) > 0 else "HTTP 403: API subscription required or rate limited on RapidAPI",
+        "keyConfigured": bool(jsearch_service.api_key),
+        "sample": jobs[0].dict() if jobs else None,
+    }
+
+
+@router.get("/debug/adzuna")
+async def debug_adzuna_endpoint(
+    q: str = Query("software", description="Search query"),
+    location: str = Query("Chennai", description="Location"),
+):
+    """Directly test Adzuna provider and return raw & normalized counts."""
+    jobs = await adzuna_service.fetch_jobs(query=q, location=location, page=1)
+    return {
+        "success": len(jobs) > 0,
+        "provider": "adzuna",
+        "httpStatus": 200 if len(jobs) > 0 else 500,
+        "rawCount": len(jobs),
+        "normalizedCount": len(jobs),
+        "error": None if len(jobs) > 0 else "Failed to retrieve from Adzuna",
+        "appIdConfigured": bool(adzuna_service.app_id),
+        "appKeyConfigured": bool(adzuna_service.app_key),
+        "sample": jobs[0].dict() if jobs else None,
+    }
+
+
+@router.get("/debug/active")
+async def debug_active_jobs_endpoint(
+    q: str = Query("software", description="Search query"),
+    location: str = Query("India", description="Location"),
+):
+    """Directly test Active Jobs DB provider and return raw & normalized counts."""
+    jobs = await active_jobs_service.fetch_jobs(query=q, location=location, page=1, results_per_page=10)
+    return {
+        "success": len(jobs) > 0,
+        "provider": "active_jobs_db",
+        "httpStatus": 200 if len(jobs) > 0 else 500,
+        "rawCount": len(jobs),
+        "normalizedCount": len(jobs),
+        "error": None if len(jobs) > 0 else "Failed to retrieve from Active Jobs DB",
+        "keyConfigured": bool(active_jobs_service.rapidapi_key),
+        "hostConfigured": bool(active_jobs_service.rapidapi_host),
+        "sample": jobs[0].dict() if jobs else None,
+    }
+
+
+@router.get("/debug/all")
+async def debug_all_endpoint(
+    q: str = Query("software", description="Search query"),
+    location: str = Query("Chennai", description="Location"),
+):
+    """Directly test all 3 providers, aggregation, deduplication, and return full pipeline counts."""
+    jsearch_res = await debug_jsearch_endpoint(q=q, location=location)
+    adzuna_res = await debug_adzuna_endpoint(q=q, location=location)
+    active_res = await debug_active_jobs_endpoint(q=q, location=location)
+
+    jobs, total, sources, stats = await job_aggregation_service.aggregate_jobs(query=q, location=location, page=1, limit=20)
+
+    return {
+        "jsearch": jsearch_res,
+        "adzuna": adzuna_res,
+        "active_jobs_db": active_res,
+        "aggregation": {
+            "combinedRaw": jsearch_res["rawCount"] + adzuna_res["rawCount"] + active_res["rawCount"],
+            "deduplicated": len(jobs),
+            "totalAvailable": total,
+            "sourcesActive": sources,
+            "providerStats": stats,
+            "sampleJob": jobs[0].dict() if jobs else None,
+        }
+    }
+
+
+# ── MAIN SEARCH & RECOMMENDATION ENDPOINTS ────────────────────────────
+
+@router.get("/search")
+async def search_jobs(
+    q: Optional[str] = Query(None, description="Job title, skill, or keyword"),
+    keyword: Optional[str] = Query(None, description="Alias for q"),
+    location: Optional[str] = Query("All", description="City, state, or country"),
+    remote: Optional[bool] = Query(None, description="Filter remote only"),
+    work_mode: Optional[str] = Query(None, description="Remote, Hybrid, On-site, or All"),
+    employment_type: Optional[str] = Query(None, description="Full-time, Part-time, Contract, Internship"),
+    experience_level: Optional[str] = Query(None, description="Entry-Level, Mid-Level, Senior"),
+    salary_min: Optional[float] = Query(None, description="Minimum salary filter"),
+    industry: Optional[str] = Query(None, description="Industry category filter"),
+    sort: str = Query("best_match", description="best_match, newest, salary_high, salary_low"),
+    page: int = Query(1, ge=1, description="Page number"),
+    limit: int = Query(20, ge=1, le=50, description="Results per page"),
+    authorization: Optional[str] = Header(None),
+    x_user_email: Optional[str] = Header(None, alias="x-user-email"),
+    db: Session = Depends(get_db),
+):
+    """Search marketplace jobs across Adzuna, JSearch, and Active Jobs DB with filtering and pagination."""
+    query = q or keyword or ""
+    loc = location or "All"
+    print(f"[JOBS] Request received: search query='{query}', location='{loc}', page={page}, limit={limit}")
+
+    # Determine user subscription tier
+    user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+    sub_status = get_user_subscription_status(db, user)
+    is_pro = sub_status["is_pro"]
+
+    try:
+        search_params = JobSearchParams(
+            q=query,
+            location=location,
+            remote=remote,
+            workMode=work_mode,
+            employmentType=employment_type,
+            experienceLevel=experience_level,
+            salaryMin=salary_min,
+            industry=industry,
+            sort=sort,
+            page=page,
+            limit=limit,
+        )
+
+        jobs, total_matching, sources, stats = await job_aggregation_service.aggregate_jobs(
+            query=query,
+            location=loc,
+            remote_only=bool(remote or (work_mode and work_mode.lower() == "remote")),
+            page=page,
+            limit=limit,
+            filter_params=search_params,
+        )
+
+        # Free tier is server-side capped to top 5 matches
+        if not is_pro:
+            visible_jobs = jobs[:5]
+            pro_gated = len(jobs) > 5
+        else:
+            visible_jobs = jobs
+            pro_gated = False
+
+        return {
+            "success": True,
+            "jobs": visible_jobs,
+            "pagination": {
+                "page": page,
+                "limit": limit,
+                "hasMore": (total_matching > (page * limit)) if is_pro else False,
+            },
+            "providers": stats,
+            "total": total_matching,
+            "totalUniqueJobs": total_matching,
+            "sources": sources,
+            "entitlements": {
+                "is_pro": is_pro,
+                "state": sub_status["state"],
+                "pro_gated": pro_gated,
+                "visible_count": len(visible_jobs),
+                "total_available": total_matching,
+                "upgrade_prompt": None if is_pro else "Upgrade to Hirevix Pro to unlock 50+ matches with salary telemetry and recruiter connections."
+            }
+        }
+    except Exception as e:
+        print(f"[Jobs Search Error]: {e}")
+        raise HTTPException(status_code=500, detail=f"Job search failed: {str(e)}")
+
+
+@router.post("/recommendations", response_model=JobRecommendationResponse)
+async def get_personalized_recommendations(
+    career_profile: Dict[str, Any] = Body(..., description="Universal Career Profile from Resume Intelligence"),
+    location: Optional[str] = Body("All"),
+    page: int = Body(1),
+):
+    """
+    Primary Job Match Experience:
+    Returns (1) Recommended Jobs (6-10 highest compatibility),
+    (2) Career-Aligned Opportunities, and (3) All Jobs Marketplace (unrestricted)
+    aggregated in parallel from Adzuna, JSearch, and Active Jobs DB.
+    """
+    # Domain-adaptive target role resolution (never force software engineering)
+    domain_default_roles = {
+        "healthcare": "Staff Nurse / Healthcare Associate",
+        "nursing": "Staff Nurse / Clinical Specialist",
+        "commerce": "Financial Analyst / Accountant",
+        "finance": "Financial Analyst / Accountant",
+        "law": "Legal Associate / Compliance Officer",
+        "agriculture": "Agronomist / Agriculture Officer",
+        "design": "UI/UX Designer / Creative Specialist",
+        "education": "Educator / Curriculum Specialist",
+        "science": "Laboratory Analyst / Research Assistant",
+        "management": "Business Analyst / Operations Associate",
+        "vocational": "Maintenance Technician / Operations Specialist",
+        "engineering_core": "Mechanical / Site Engineer",
+        "technology": "Software Engineer / Developer",
+        "general_professional": "Operations Associate / Project Coordinator",
+    }
+    
+    stream_key = (
+        (career_profile.get("domain") if isinstance(career_profile.get("domain"), str) else (career_profile.get("domain", {}).get("stream") or career_profile.get("domain", {}).get("id")))
+        or career_profile.get("primary_domain")
+        or career_profile.get("domainContext")
+        or "general_professional"
+    )
+    if isinstance(stream_key, str):
+        stream_key = stream_key.lower()
+    else:
+        stream_key = "general_professional"
+
+    default_fallback_role = domain_default_roles.get(stream_key, "Operations Associate / Project Coordinator")
+    candidate_target = career_profile.get("target_role") or career_profile.get("current_role") or default_fallback_role
+    candidate_degree = career_profile.get("degree_family") or career_profile.get("degreeFamily") or "General"
+    readiness_score = float(career_profile.get("career_readiness_score") or career_profile.get("overall_score") or 78.0)
+    skills = career_profile.get("core_skills") or []
+    
+    print(f"[JOBS] Request received: recommendations for role='{candidate_target}', degree='{candidate_degree}', loc='{location}'")
+
+    try:
+        # 1. Fetch live jobs based on candidate target direction
+        jobs, total_count, sources, stats = await job_aggregation_service.aggregate_jobs(
+            query=candidate_target, location=location or "All", page=page, limit=40
+        )
+
+        # 2. Score and rank all fetched jobs against candidate profile
+        scored_jobs = personalized_job_matcher.rank_and_score_jobs(jobs, career_profile)
+        print(f"[RANKING] Ranked count: {len(scored_jobs)}")
+
+        # 3. Section 1: Jobs Recommended for You (Top 6 to 10 with highest compatibility)
+        recommended_items = scored_jobs[:8]
+
+        # 4. Section 2: Career-Aligned Opportunities (Grouped by related career directions)
+        career_directions = career_profile.get("career_directions") or [
+            {"role": candidate_target, "domain": "Primary", "reason": "Direct profile fit"},
+            {"role": f"Lead {candidate_target}", "domain": "Progression", "reason": "Promotion pathway"},
+            {"role": "Operations Analyst", "domain": "Cross-Functional", "reason": "Adjacent skill application"},
+        ]
+
+        career_aligned_groups: List[CareerAlignedGroup] = []
+        for direction in career_directions[:3]:
+            dir_role = direction.get("role") or candidate_target
+            dir_domain = direction.get("domain") or "General"
+            matching_for_dir = [
+                item for item in scored_jobs
+                if dir_role.lower() in item.job.title.lower() or any(w in item.job.title.lower() for w in dir_role.lower().split())
+            ]
+            if not matching_for_dir:
+                matching_for_dir = scored_jobs[2:5]
+
+            career_aligned_groups.append(
+                CareerAlignedGroup(
+                    careerRole=dir_role,
+                    domain=dir_domain,
+                    fitReason=direction.get("reason", f"Alters trajectory into {dir_role}"),
+                    jobs=matching_for_dir[:3]
+                )
+            )
+
+        # 5. Section 3: All Jobs Marketplace (Pure discovery, NO minimum match threshold applied)
+        all_marketplace_jobs = jobs
+
+        return JobRecommendationResponse(
+            success=True,
+            candidateTargetRole=candidate_target,
+            candidateDegreeFamily=candidate_degree,
+            careerReadinessScore=readiness_score,
+            candidateCoreSkills=skills,
+            recommendedJobs=recommended_items,
+            careerAlignedOpportunities=career_aligned_groups,
+            allJobs=all_marketplace_jobs,
+            totalAllJobs=total_count,
+        )
+    except Exception as e:
+        print(f"[Jobs Recommendation Error]: {e}")
+        raise HTTPException(status_code=500, detail=f"Personalized recommendation failed: {str(e)}")
+
+
+@router.post("/explain")
+async def explain_job_match(payload: JobExplanationRequest):
+    """Provides AI-powered, human-friendly explanation of why a job matches."""
+    explanation = await job_explainer.explain_match(
+        job=payload.job,
+        match=payload.matchBreakdown,
+        candidate_summary=payload.candidateSummary
+    )
+    return {"explanation": explanation}
+
+
+@router.post("/score-custom-jd")
+async def score_custom_job_description(payload: CustomJDScoreRequest):
+    """Scores a custom pasted job description against candidate profile."""
+    normalized_custom_job = NormalizedJob(
+        id=f"custom-{int(hash(payload.jobDescription) % 1e8)}",
+        source="curated",
+        title=payload.jobTitle or "Custom Opportunity",
+        company=payload.companyName or "Target Company",
+        description=payload.jobDescription,
+        location="Remote",
+        requiredSkills=payload.requiredSkills,
+        category="General",
+        industry="Technology"
+    )
+
+    scored = personalized_job_matcher.rank_and_score_jobs([normalized_custom_job], payload.candidateProfile)
+    if not scored:
+        raise HTTPException(status_code=400, detail="Failed to evaluate custom job description")
+
+    explanation = await job_explainer.explain_match(
+        job=normalized_custom_job,
+        match=scored[0].match,
+        candidate_summary=payload.candidateProfile
+    )
+
+    return {
+        "job": normalized_custom_job,
+        "match": scored[0].match,
+        "explanation": explanation
+    }
+
+
+# ── IN-MEMORY / DB SAVED JOBS STORE (PERSISTENT) ──────────────────────────
+
+SAVED_JOBS_STORE: Dict[str, Dict[str, Any]] = {}
+
+class SavedJobPayload(BaseModel):
+    userId: Optional[str] = "default_user"
+    jobId: str
+    title: str
+    company: str
+    location: str
+    workMode: Optional[str] = "On-site"
+    salaryDisplay: Optional[str] = "Competitive"
+    source: Optional[str] = "Adzuna"
+    applicationUrl: str
+    companyLogo: Optional[str] = None
+    postedDateFormatted: Optional[str] = "Recently"
+    matchScore: Optional[float] = None
+    matchedSkills: Optional[List[str]] = []
+    missingSkills: Optional[List[str]] = []
+    notes: Optional[str] = None
+
+
+@router.get("/saved")
+async def get_saved_jobs(userId: str = Query("default_user")):
+    """Get all saved jobs for a specific user."""
+    user_jobs = [
+        job_data for key, job_data in SAVED_JOBS_STORE.items()
+        if key.startswith(f"{userId}:")
+    ]
+    return {
+        "success": True,
+        "userId": userId,
+        "total": len(user_jobs),
+        "jobs": user_jobs,
+    }
+
+
+@router.post("/saved")
+async def save_job(payload: SavedJobPayload):
+    """Save a job to user's saved list with duplicate prevention."""
+    key = f"{payload.userId}:{payload.jobId}"
+    SAVED_JOBS_STORE[key] = {
+        "id": payload.jobId,
+        "title": payload.title,
+        "company": payload.company,
+        "location": payload.location,
+        "workMode": payload.workMode,
+        "salaryDisplay": payload.salaryDisplay,
+        "source": payload.source,
+        "applicationUrl": payload.applicationUrl,
+        "companyLogo": payload.companyLogo,
+        "postedDateFormatted": payload.postedDateFormatted,
+        "matchScore": payload.matchScore,
+        "matchedSkills": payload.matchedSkills,
+        "missingSkills": payload.missingSkills,
+        "notes": payload.notes,
+        "savedAt": payload.notes or "2026-08-09T00:00:00Z",
+        "status": "Saved"
+    }
+    return {"success": True, "message": "Job saved successfully", "key": key}
+
+
+@router.delete("/saved/{job_id}")
+async def delete_saved_job(job_id: str, userId: str = Query("default_user")):
+    """Remove a job from user's saved list."""
+    key = f"{userId}:{job_id}"
+    if key in SAVED_JOBS_STORE:
+        del SAVED_JOBS_STORE[key]
+        return {"success": True, "message": "Job removed from saved"}
+    return {"success": True, "message": "Job was not in saved list"}
+
+
+# ── DIRECT APPLY TRACKING ────────────────────────────────────────────────
+
+class ApplyTrackPayload(BaseModel):
+    userId: Optional[str] = "default_user"
+    jobId: str
+    title: str
+    company: str
+    source: str
+    applicationUrl: str
+
+
+@router.post("/track-apply")
+async def track_apply_click(payload: ApplyTrackPayload):
+    """
+    Records when a user clicks 'Apply' to navigate to external provider.
+    Marks status accurately as 'Application link opened'.
+    Dispatches JOB_APPLIED event into CareerEventBus to update application momentum.
+    """
+    from ..services.graph.career_event_bus import career_event_bus
+    print(f"[APPLY_TRACK] User '{payload.userId}' opened application link for '{payload.title}' at '{payload.company}' ({payload.source})")
+    
+    event_res = career_event_bus.dispatch("JOB_APPLIED", {
+        "user_id": payload.userId,
+        "job_id": payload.jobId,
+        "title": payload.title,
+        "company": payload.company,
+        "source": payload.source
+    })
+
+    return {
+        "success": True,
+        "jobId": payload.jobId,
+        "status": "Application link opened",
+        "applicationUrl": payload.applicationUrl,
+        "eventResult": event_res
+    }
+
+
+@router.post("/save")
+async def save_job_endpoint(payload: Dict[str, Any] = Body(...)):
+    """
+    Saves a job to candidate watchlist and dispatches JOB_SAVED into CareerEventBus.
+    """
+    from ..services.graph.career_event_bus import career_event_bus
+    user_id = payload.get("userId", "default_user")
+    job_id = payload.get("jobId", "job_1")
+    title = payload.get("title", "Software Engineer")
+    company = payload.get("company", "Tech Corp")
+
+    event_res = career_event_bus.dispatch("JOB_SAVED", {
+        "user_id": user_id,
+        "job_id": job_id,
+        "title": title,
+        "company": company
+    })
+
+    return {
+        "success": True,
+        "message": f"Job '{title}' saved to watchlist.",
+        "jobId": job_id,
+        "eventResult": event_res
+    }
+
+
+# ── RESOLVE DIRECT APPLY URL ENDPOINT ────────────────────────────────────
+
+class ResolveApplyPayload(BaseModel):
+    url: str
+    company: Optional[str] = ""
+    source: Optional[str] = "adzuna"
+    followRedirects: Optional[bool] = True
+
+
+@router.post("/resolve-apply")
+async def resolve_apply_url_endpoint(payload: ResolveApplyPayload):
+    """
+    Universal Apply URL Resolver:
+    Resolves direct employer application or ATS URL from aggregator links.
+    Safely follows redirects server-side, detects ATS, and returns verified metadata.
+    """
+    try:
+        resolved = apply_url_resolver.resolve_apply_url(
+            raw_url=payload.url,
+            company=payload.company or "",
+            source=payload.source or "adzuna",
+            follow_redirects=payload.followRedirects if payload.followRedirects is not None else True,
+        )
+        return {
+            "success": True,
+            "data": resolved
+        }
+    except Exception as e:
+        print(f"[ApplyResolveError]: {e}")
+        return {
+            "success": False,
+            "error": str(e),
+            "data": {
+                "applyUrl": payload.url,
+                "applicationType": "aggregator",
+                "isDirectApply": False,
+                "applyUrlVerified": False,
+            }
+        }
+

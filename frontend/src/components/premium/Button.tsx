@@ -12,6 +12,7 @@ interface PremiumButtonProps extends HTMLMotionProps<"button"> {
   icon?: React.ReactNode;
   iconPosition?: "left" | "right";
   fullWidth?: boolean;
+  children?: React.ReactNode;
 }
 
 const sizeStyles = {
@@ -26,8 +27,8 @@ const variantStyles = {
     bg-gradient-to-r from-[var(--color-burgundy)] to-[var(--color-burgundy-dark)]
     text-white
     border border-[var(--color-burgundy)]
-    shadow-[var(--shadow-burgundy)]
-    hover:shadow-[var(--shadow-burgundy-soft)]
+    shadow-[var(--shadow-soft)]
+    hover:shadow-[var(--shadow-soft-soft)]
   `,
   secondary: `
     bg-[var(--color-black-elevated)]

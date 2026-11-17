@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Payment Unsuccessful: Hirevix Pro</title>
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #172B45; }
+    
+    @media screen and (max-width: 620px) {
+      .email-container { width: 100% !important; max-width: 100% !important; }
+      .mobile-p-24 { padding: 24px !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FFFFFF;">
+  <div style="display: none; font-size: 1px; color: #FFFFFF; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+    Your recent payment attempt for Hirevix Pro was unsuccessful. Click to retry.
+  </div>
+
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF;">
+    <tr>
+      <td align="center" style="padding: 40px 16px;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="email-container" style="max-width: 600px; margin: 0 auto; border: 1px solid #E5EAF1; border-radius: 16px; overflow: hidden; background-color: #FFFFFF;">
+          
+          <!-- Top Wine Accent Bar -->
+          <tr>
+            <td height="4" style="background-color: #C2272D; font-size: 0px; line-height: 0px;">&nbsp;</td>
+          </tr>
+
+          <!-- Header -->
+          <tr>
+            <td style="padding: 36px 40px 24px 40px; border-bottom: 1px solid #E5EAF1;" class="mobile-p-24">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td>
+                    <span style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: #102844; letter-spacing: -0.5px;">HIREVIX</span>
+                  </td>
+                  <td align="right">
+                    <span style="display: inline-block; padding: 4px 10px; font-size: 11px; font-family: -apple-system, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: #C2272D; background-color: #FDF2F2; border-radius: 999px;">
+                      Payment Action Needed
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td style="padding: 40px; background-color: #FFFFFF;" class="mobile-p-24">
+              <h1 style="margin: 0 0 16px 0; font-family: 'Sora', -apple-system, sans-serif; font-size: 26px; font-weight: 700; color: #172B45; line-height: 1.25; letter-spacing: -0.02em;">
+                We couldn't process your payment
+              </h1>
+              
+              <p style="margin: 0 0 20px 0; font-size: 15px; line-height: 1.6; color: #536174;">
+                We attempted to process your payment of <strong>{{failed_amount}}</strong> for your Hirevix Pro plan via {{payment_method}}, but the transaction was declined by the bank or gateway.
+              </p>
+
+              <!-- Failure Reason Card -->
+              <div style="margin: 24px 0 28px 0; padding: 18px 20px; background-color: #F4F6F9; border: 1px solid #CFD7E2; border-radius: 10px;">
+                <p style="margin: 0 0 6px 0; font-size: 12px; font-family: 'Space Grotesk', Consolas, monospace; text-transform: uppercase; letter-spacing: 0.06em; color: #102844; font-weight: 600;">
+                  Reason Provided
+                </p>
+                <p style="margin: 0; font-size: 14px; color: #172B45; font-weight: 500;">
+                  {{decline_reason}}
+                </p>
+              </div>
+
+              <p style="margin: 0 0 28px 0; font-size: 15px; line-height: 1.6; color: #536174;">
+                No charges were deducted from your account. Your current projects and saved resumes are completely safe. To activate your Pro features, please retry your payment or choose an alternate payment method (UPI, Netbanking, or Debit Card).
+              </p>
+
+              <!-- One-Click Retry Button -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 28px 0 20px 0;">
+                <tr>
+                  <td align="center" style="border-radius: 12px; background-color: #102844;">
+                    <a href="{{retry_payment_url}}" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 15px; font-weight: 600; color: #FFFFFF; text-decoration: none; border-radius: 12px; background-color: #102844; letter-spacing: -0.01em;">
+                      Retry Payment &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin: 0; font-size: 13px; color: #766B72; line-height: 1.5;">
+                Need help with your payment? Our team is available at <a href="mailto:support@hirevix.com" style="color: #102844; text-decoration: underline;">support@hirevix.com</a>.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 24px 40px; background-color: #0B1D33; color: #FFFFFF;" class="mobile-p-24">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td style="font-size: 12px; line-height: 1.6; color: #CFD7E2;">
+                    <strong>Hirevix AI Career OS</strong> &bull; Billing Department<br />
+                    Bangalore, Karnataka, India
+                  </td>
+                  <td align="right" style="font-size: 12px; color: #CFD7E2;">
+                    <a href="{{billing_portal_url}}" style="color: #FFFFFF; text-decoration: underline;">Billing Portal</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

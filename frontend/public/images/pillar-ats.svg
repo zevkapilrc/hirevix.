@@ -1,0 +1,51 @@
+<svg viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+  <defs>
+    <filter id="navyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1A2E" flood-opacity="0.14" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0A1A2E" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bgNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102844" />
+      <stop offset="100%" stop-color="#0A1A2E" />
+    </linearGradient>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C93FF" />
+      <stop offset="100%" stop-color="#1F6FEB" />
+    </linearGradient>
+  </defs>
+
+      <rect width="1200" height="1200" rx="40" fill="url(#bgNavy)" />
+      <!-- Radial Aura in Teal #12B5A6 -->
+      <circle cx="600" cy="600" r="420" fill="#12B5A6" opacity="0.08" />
+      <!-- Scanning Grid Stage -->
+      <rect x="250" y="250" width="700" height="700" rx="24" fill="#102844" stroke="#1A3A63" stroke-width="2" />
+      
+      <!-- Modular Token Blocks -->
+      <rect x="320" y="340" width="260" height="56" rx="8" fill="#1A3A63" stroke="#12B5A6" stroke-width="1.5" />
+      <rect x="620" y="340" width="260" height="56" rx="8" fill="#1A3A63" stroke="#DDE4EE" stroke-width="1.5" opacity="0.6" />
+      
+      <rect x="320" y="430" width="560" height="72" rx="8" fill="#1A3A63" stroke="#12B5A6" stroke-width="2" />
+      <!-- Bounding Box Corner Brackets -->
+      <path d="M312 422 H332 M312 422 V442" stroke="#12B5A6" stroke-width="3" stroke-linecap="round" />
+      <path d="M888 422 H868 M888 422 V442" stroke="#12B5A6" stroke-width="3" stroke-linecap="round" />
+      <path d="M312 510 H332 M312 510 V490" stroke="#12B5A6" stroke-width="3" stroke-linecap="round" />
+      <path d="M888 510 H868 M888 510 V490" stroke="#12B5A6" stroke-width="3" stroke-linecap="round" />
+      
+      <!-- Additional Row -->
+      <rect x="320" y="534" width="360" height="56" rx="8" fill="#1A3A63" stroke="#DDE4EE" stroke-width="1.5" opacity="0.6" />
+      <rect x="710" y="534" width="170" height="56" rx="8" fill="#1A3A63" stroke="#12B5A6" stroke-width="1.5" />
+      
+      <rect x="320" y="622" width="560" height="56" rx="8" fill="#1A3A63" stroke="#DDE4EE" stroke-width="1.5" opacity="0.6" />
+      <rect x="320" y="710" width="420" height="56" rx="8" fill="#1A3A63" stroke="#12B5A6" stroke-width="1.5" />
+
+      <!-- Horizontal Scan Beam with Soft Glow -->
+      <line x1="200" y1="570" x2="1000" y2="570" stroke="#12B5A6" stroke-width="3" />
+      <rect x="200" y="550" width="800" height="40" fill="#12B5A6" opacity="0.12" filter="url(#subtleShadow)" />
+      <!-- Scan Head Node -->
+      <circle cx="600" cy="570" r="12" fill="#12B5A6" />
+      <circle cx="600" cy="570" r="5" fill="#FFFFFF" />
+    </svg>

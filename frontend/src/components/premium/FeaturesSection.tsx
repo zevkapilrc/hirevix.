@@ -17,7 +17,7 @@ const modules = [
     icon: FileText,
     name: "Resume Forge",
     description: "AI-powered resume analysis with ATS scoring, keyword matching, and intelligent suggestions to optimize your CV for any role.",
-    color: "from-blue-500 to-cyan-500",
+    color: "from-burgundy-500 to-cyan-500",
     features: ["ATS Score Analysis", "Keyword Optimization", "Format Suggestions", "Grammar Check"]
   },
   {

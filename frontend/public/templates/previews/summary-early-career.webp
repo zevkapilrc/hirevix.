@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <rect width="800" height="6" fill="#047857" />
+    <g transform="translate(70, 50)" class="font-sans">
+      <rect width="160" height="22" rx="4" fill="#ECFDF5" stroke="#A7F3D0" />
+      <text x="80" y="15" class="semibold" font-size="9.5" fill="#047857" text-anchor="middle">EXECUTIVE CAREER SUMMARY</text>
+      
+      <text x="0" y="56" class="bold font-display" font-size="22" fill="#111827">Early-Career / Fresher Objective</text>
+      <text x="0" y="76" class="medium" font-size="12" fill="#047857">Target Role Focus: Junior Full Stack Engineer</text>
+      <line x1="0" y1="90" x2="660" y2="90" stroke="#E5E7EB" stroke-width="1.5" />
+
+      <!-- 6-Second Recruiter Synopsis -->
+      <g transform="translate(0, 110)">
+        <rect width="660" height="85" rx="8" fill="#F0FDF4" stroke="#BBF7D0" />
+        <text x="20" y="26" class="bold font-mono" font-size="10" fill="#15803D">RECRUITER 6-SECOND SYNOPSIS:</text>
+        <text x="20" y="48" class="regular" font-size="10.5" fill="#1F2937">Results-driven Junior Full Stack Engineer with 5+ years architecting high-throughput data pipelines and production AI systems.</text>
+        <text x="20" y="66" class="regular" font-size="10.5" fill="#1F2937">Demonstrated track record delivering 44% latency reductions and scaling microservices to 14M daily queries on AWS.</text>
+      </g>
+
+      <!-- Competency Matrix -->
+      <g transform="translate(0, 225)">
+        <text x="0" y="16" class="bold font-display" font-size="12" fill="#111827" letter-spacing="1">VERIFIED EXPERTISE PILLARS</text>
+        <line x1="0" y1="24" x2="660" y2="24" stroke="#E5E7EB" stroke-width="1" />
+        <g transform="translate(0, 36)">
+          <rect x="0" y="0" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="14" y="17" class="semibold" font-size="10" fill="#334155">✓ Distributed Cloud Architecture</text><rect x="335" y="0" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="349" y="17" class="semibold" font-size="10" fill="#334155">✓ Model Quantization &amp; vLLM</text><rect x="0" y="32" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="14" y="49" class="semibold" font-size="10" fill="#334155">✓ High-Concurrency Microservices</text><rect x="335" y="32" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="349" y="49" class="semibold" font-size="10" fill="#334155">✓ Streaming Kafka Pipelines</text><rect x="0" y="64" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="14" y="81" class="semibold" font-size="10" fill="#334155">✓ CI/CD Automated Eval Harness</text><rect x="335" y="64" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="349" y="81" class="semibold" font-size="10" fill="#334155">✓ Cross-Functional Squad Leadership</text><rect x="0" y="96" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="14" y="113" class="semibold" font-size="10" fill="#334155">✓ Enterprise Security &amp; SOC2</text><rect x="335" y="96" width="320" height="26" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                    <text x="349" y="113" class="semibold" font-size="10" fill="#334155">✓ Cloud FinOps &amp; Cost Reduction</text>
+        </g>
+      </g>
+
+      <!-- Career Milestones -->
+      <g transform="translate(0, 420)">
+        <text x="0" y="16" class="bold font-display" font-size="12" fill="#111827" letter-spacing="1">QUANTIFIED CAREER MILESTONES</text>
+        <line x1="0" y1="24" x2="660" y2="24" stroke="#E5E7EB" stroke-width="1" />
+        <text x="0" y="46" class="regular" font-size="10" fill="#374151">• Scaled core microservices from 500k to 14M daily requests maintaining 99.99% uptime.</text>
+        <text x="0" y="66" class="regular" font-size="10" fill="#374151">• Reduced AWS cloud compute expenditures by $140,000 annually via continuous batching.</text>
+        <text x="0" y="86" class="regular" font-size="10" fill="#374151">• Creator of open-source Hirevix Engine with 1,840+ GitHub stars adopted by 4,000+ developers.</text>
+      </g>
+    </g>
+  
+</svg>

@@ -1,0 +1,93 @@
+import {
+  Wrench,
+  FileText,
+  PenTool,
+  TrendingUp,
+  Briefcase,
+  MessagesSquare,
+} from "lucide-react";
+import { NavDropdownSection } from "../types";
+
+export const TOOLS_DROPDOWN_CONFIG: NavDropdownSection = {
+  id: "tools-dropdown",
+  label: "Tools",
+  href: "/tools",
+  categoryKey: "tools",
+  headerTitle: "CAREER UTILITIES & TOOLS",
+  headerDescription: "Centralized directory of focused micro-tools for quick career tasks.",
+  width: "mega",
+  preferredWidthPx: 680,
+  columns: 2,
+  categories: [
+    {
+      title: "SPECIALIZED TOOL SUITES",
+      items: [
+        {
+          id: "tool-all",
+          label: "All Career Tools",
+          description: "Explore the complete directory of standalone career utilities.",
+          href: "/tools",
+          icon: Wrench,
+          badge: "Directory",
+          categoryKey: "tools",
+        },
+        {
+          id: "tool-resume",
+          label: "Resume Tools",
+          description: "Bullet point rewriter, action verb suggester, and executive summary generator.",
+          href: "/tools/resume",
+          icon: FileText,
+          badge: "Resume",
+          categoryKey: "tools",
+        },
+        {
+          id: "tool-writing",
+          label: "Writing Tools",
+          description: "Cold outreach emails, LinkedIn bio drafter, and recommendation requests.",
+          href: "/tools/writing",
+          icon: PenTool,
+          badge: "Writing",
+          categoryKey: "tools",
+        },
+        {
+          id: "tool-career",
+          label: "Career Tools",
+          description: "Career trajectory forecaster, skill gap calculator, and promotion rubrics.",
+          href: "/tools/career",
+          icon: TrendingUp,
+          badge: "Career",
+          categoryKey: "tools",
+        },
+        {
+          id: "tool-job",
+          label: "Job Search Tools",
+          description: "Salary negotiation counter-offer drafter and offer comparison matrix.",
+          href: "/tools/job",
+          icon: Briefcase,
+          badge: "Jobs",
+          categoryKey: "tools",
+        },
+        {
+          id: "tool-interview",
+          label: "Interview Tools",
+          description: "STAR story formulator and behavioral question predictor.",
+          href: "/tools/interview",
+          icon: MessagesSquare,
+          badge: "Interview",
+          categoryKey: "tools",
+        },
+      ],
+    },
+  ],
+  featuredAction: {
+    title: "Instant STAR Bullet Optimizer",
+    subtitle: "Turn passive task descriptions into quantifiable technical achievements in seconds.",
+    ctaLabel: "Launch Optimizer →",
+    ctaHref: "/tools/resume",
+    badge: "Micro-Tool",
+  },
+  cta: {
+    label: "Explore All Tools →",
+    href: "/tools",
+  },
+};

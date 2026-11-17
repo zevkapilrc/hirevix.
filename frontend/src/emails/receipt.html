@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Payment Receipt: Hirevix Pro</title>
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #172B45; }
+    
+    @media screen and (max-width: 620px) {
+      .email-container { width: 100% !important; max-width: 100% !important; }
+      .mobile-p-24 { padding: 24px !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FFFFFF;">
+  <div style="display: none; font-size: 1px; color: #FFFFFF; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+    Your payment of {{total_amount}} for Hirevix Pro has been processed successfully.
+  </div>
+
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF;">
+    <tr>
+      <td align="center" style="padding: 40px 16px;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="email-container" style="max-width: 600px; margin: 0 auto; border: 1px solid #E5EAF1; border-radius: 16px; overflow: hidden; background-color: #FFFFFF;">
+          
+          <!-- Top Wine Accent Bar -->
+          <tr>
+            <td height="4" style="background-color: #102844; font-size: 0px; line-height: 0px;">&nbsp;</td>
+          </tr>
+
+          <!-- Header -->
+          <tr>
+            <td style="padding: 36px 40px 24px 40px; border-bottom: 1px solid #E5EAF1;" class="mobile-p-24">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td>
+                    <span style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: #102844; letter-spacing: -0.5px;">HIREVIX</span>
+                  </td>
+                  <td align="right">
+                    <span style="display: inline-block; padding: 4px 10px; font-size: 11px; font-family: -apple-system, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: #1F8A5B; background-color: #E4F1EE; border-radius: 999px;">
+                      Payment Successful
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td style="padding: 40px; background-color: #FFFFFF;" class="mobile-p-24">
+              <p style="margin: 0 0 8px 0; font-family: 'Space Grotesk', Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #766B72; font-weight: 600;">
+                Receipt &bull; {{invoice_number}}
+              </p>
+              
+              <h1 style="margin: 0 0 16px 0; font-family: 'Sora', -apple-system, sans-serif; font-size: 26px; font-weight: 700; color: #172B45; line-height: 1.25; letter-spacing: -0.02em;">
+                Thank you for upgrading to Pro
+              </h1>
+              
+              <p style="margin: 0 0 28px 0; font-size: 15px; line-height: 1.6; color: #536174;">
+                Your subscription is now active. All Pro features, including unlimited ATS scans, AI bullet rewriter, mock interview evaluations, and personalized learning roadmaps, are unlocked on your account.
+              </p>
+
+              <!-- Invoice Details Table -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin-bottom: 24px; border: 1px solid #E5EAF1; border-radius: 10px; overflow: hidden;">
+                <tr style="background-color: #F4F6F9;">
+                  <th align="left" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #172B45; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E5EAF1;">Description</th>
+                  <th align="right" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #172B45; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E5EAF1;">Amount</th>
+                </tr>
+                <tr>
+                  <td style="padding: 16px; font-size: 14px; color: #172B45; border-bottom: 1px solid #E5EAF1;">
+                    <strong>Hirevix Pro Subscription</strong><br />
+                    <span style="font-size: 12px; color: #766B72;">Billing period: {{billing_period}}</span>
+                  </td>
+                  <td align="right" style="padding: 16px; font-size: 14px; font-family: 'Space Grotesk', Consolas, monospace; font-weight: 600; color: #172B45; border-bottom: 1px solid #E5EAF1;">
+                    {{subtotal}}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 16px; font-size: 13px; color: #536174; border-bottom: 1px solid #E5EAF1;">
+                    GST (18%)
+                  </td>
+                  <td align="right" style="padding: 12px 16px; font-size: 13px; font-family: 'Space Grotesk', Consolas, monospace; color: #536174; border-bottom: 1px solid #E5EAF1;">
+                    {{gst_amount}}
+                  </td>
+                </tr>
+                <tr style="background-color: #FFFFFF;">
+                  <td style="padding: 16px; font-size: 15px; font-weight: 700; color: #172B45;">
+                    Total Paid
+                  </td>
+                  <td align="right" style="padding: 16px; font-size: 18px; font-family: 'Space Grotesk', Consolas, monospace; font-weight: 700; color: #102844;">
+                    {{total_amount}}
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Payment Metadata -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 32px; font-size: 13px; color: #766B72;">
+                <tr>
+                  <td style="padding: 4px 0;"><strong>Payment Method:</strong> {{payment_method}} (Cashfree / UPI)</td>
+                  <td align="right" style="padding: 4px 0;"><strong>Transaction ID:</strong> <span style="font-family: 'Space Grotesk', Consolas, monospace;">{{transaction_id}}</span></td>
+                </tr>
+                <tr>
+                  <td style="padding: 4px 0;"><strong>Date:</strong> {{invoice_date}}</td>
+                  <td align="right" style="padding: 4px 0;"><strong>Status:</strong> Completed</td>
+                </tr>
+              </table>
+
+              <!-- Button -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 0 0 20px 0;">
+                <tr>
+                  <td align="center" style="border-radius: 12px; background-color: #102844;">
+                    <a href="{{dashboard_url}}" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 15px; font-weight: 600; color: #FFFFFF; text-decoration: none; border-radius: 12px; background-color: #102844; letter-spacing: -0.01em;">
+                      Go to Your Dashboard &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin: 0; font-size: 13px; color: #766B72; line-height: 1.5;">
+                You can view or download this invoice anytime under <a href="{{settings_billing_url}}" style="color: #102844; text-decoration: underline;">Settings &rarr; Subscription</a>.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 24px 40px; background-color: #0B1D33; color: #FFFFFF;" class="mobile-p-24">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td style="font-size: 12px; line-height: 1.6; color: #CFD7E2;">
+                    <strong>Hirevix AI Career OS</strong> &bull; Tax Invoice (en-IN)<br />
+                    Bangalore, Karnataka, India
+                  </td>
+                  <td align="right" style="font-size: 12px; color: #CFD7E2;">
+                    <a href="{{billing_support_url}}" style="color: #FFFFFF; text-decoration: underline;">Billing Help</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "route": "home",
+    "path": "/",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "innerWidth": 360,
+    "hasOverflow": false
+  },
+  {
+    "route": "analyze",
+    "path": "/resume/analyze",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "innerWidth": 360,
+    "hasOverflow": false
+  },
+  {
+    "route": "jobs-tracker",
+    "path": "/jobs/tracker",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "innerWidth": 360,
+    "hasOverflow": false
+  },
+  {
+    "route": "dashboard",
+    "path": "/dashboard",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "innerWidth": 360,
+    "hasOverflow": false
+  },
+  {
+    "route": "pricing",
+    "path": "/pricing",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "innerWidth": 360,
+    "hasOverflow": false
+  }
+]

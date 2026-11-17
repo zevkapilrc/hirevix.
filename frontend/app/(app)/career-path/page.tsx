@@ -1,15 +1,29 @@
 "use client";
 
-import { useResume } from "@/src/context/ResumeContext";
-import { WorkspaceOnboarding } from "@/src/components/workspace/WorkspaceOnboarding";
-import { CareerTimeline } from "@/src/components/workspace/CareerTimeline";
+import React, { Suspense } from "react";
+import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
+import { CareerPathIntelligenceView } from "./components/CareerPathIntelligenceView";
 
 export default function CareerPathPage() {
-  const { isAnalyzed } = useResume();
-
-  if (!isAnalyzed) {
-    return <WorkspaceOnboarding />;
-  }
-
-  return <CareerTimeline />;
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#6B6585]">
+          Loading Career Path Intelligence...
+        </div>
+      }
+    >
+      <HirevixAppShell
+        nextBestActionProps={{
+          actionText: "Prioritize containerization: Master Docker & FastAPI to close your #1 target qualification gap.",
+          impactLabel: "+14% Role Match",
+          ctaText: "Start Learning",
+          ctaHref: "#learning-path",
+          module: "career",
+        }}
+      >
+        <CareerPathIntelligenceView />
+      </HirevixAppShell>
+    </Suspense>
+  );
 }

@@ -6,7 +6,7 @@ import { PageLoader } from "@/src/components/ui/Loader";
 export default function FeaturesIndexPage() {
   const router = useRouter();
   useEffect(() => {
-    router.replace("/features/overview");
+    router.replace("/features/resume-intelligence");
   }, [router]);
   return <PageLoader />;
 }

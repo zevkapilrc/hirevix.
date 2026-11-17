@@ -87,17 +87,17 @@ export function CompanyReadiness() {
   });
 
   return (
-    <div className="p-8 max-w-7xl mx-auto flex flex-col gap-8">
+    <div className="p-8 max-w-[1720px] mx-auto flex flex-col gap-8">
       {/* Overview Ribbon */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/[0.04]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6" style={{ borderBottom: "1px solid var(--border)" }}>
         <div>
           <span className="tag-burgundy text-[9px] font-black uppercase tracking-widest mb-1.5 inline-block">Matching Matrix</span>
-          <h1 className="font-display font-black text-3xl text-white mb-2 leading-none">Company Readiness Map</h1>
+          <h1 className="font-display font-black text-3xl mb-2 leading-none" style={{ color: "var(--text)" }}>Company Readiness Map</h1>
           <p className="text-xs text-text-muted">Target compatibility ratios, action roadmaps, missing skills checklist, and salary bounds.</p>
         </div>
 
         {/* Filter buttons */}
-        <div className="flex p-1 bg-white/[0.01] border border-white/[0.05] rounded-xl gap-1.5 select-none">
+        <div className="flex p-1 rounded-xl gap-1.5 select-none" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)" }}>
           {[
             { id: "all", label: "All Targets" },
             { id: "faang", label: "FAANG / Tier 1" },
@@ -134,14 +134,14 @@ export function CompanyReadiness() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3 }}
-              className="card-glass rounded-3xl p-5 border border-white/[0.05] flex flex-col justify-between hover:border-white/10 transition-all relative overflow-hidden group min-h-[260px]"
-              style={{ background: "rgba(12,12,17,0.4)" }}
+              className="rounded-3xl p-5 flex flex-col justify-between transition-all relative overflow-hidden group min-h-[260px]"
+              style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
             >
               {/* Top Row: Info + Circle readiness meter */}
               <div>
                 <div className="flex justify-between items-start gap-4 mb-4">
                   <div>
-                    <h3 className="font-heading font-black text-[15px] text-white leading-none mb-1">
+                    <h3 className="font-heading font-black text-[15px] leading-none mb-1" style={{ color: "var(--text)" }}>
                       {company.name}
                     </h3>
                     <span className="text-[9px] text-text-muted font-mono uppercase tracking-wider block">
@@ -150,7 +150,7 @@ export function CompanyReadiness() {
                   </div>
 
                   {/* Circular Arc meter */}
-                  <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+                  <div className="relative w-12 h-12 flex items-center justify-center shrink-0" aria-label={`${company.readiness}% readiness`}>
                     <svg className="absolute inset-0 w-full h-full transform -rotate-90">
                       <circle cx="24" cy="24" r={r} fill="transparent" stroke="rgba(255,255,255,0.02)" strokeWidth={strokeWidth} />
                       <circle
@@ -158,7 +158,7 @@ export function CompanyReadiness() {
                         cy="24"
                         r={r}
                         fill="transparent"
-                        stroke={company.readiness >= 85 ? "#10B981" : "#C4486E"}
+                        stroke={company.readiness >= 85 ? "#10B981" : "#3D66A8"}
                         strokeWidth={strokeWidth}
                         strokeDasharray={`${circumference}`}
                         strokeDashoffset={`${offset}`}
@@ -166,7 +166,7 @@ export function CompanyReadiness() {
                         className="transition-all duration-1000"
                       />
                     </svg>
-                    <span className="text-[10px] font-black text-white">{company.readiness}%</span>
+                    <span className="text-[10px] font-black" style={{ color: "var(--text)" }}>{company.readiness}%</span>
                   </div>
                 </div>
 
@@ -196,7 +196,7 @@ export function CompanyReadiness() {
               </div>
 
               {/* Bottom Row: Plan outline drawer details */}
-              <div className="mt-5 pt-4 border-t border-white/[0.04] text-[10.5px] leading-relaxed text-text-muted group-hover:text-text-secondary transition-colors">
+              <div className="mt-5 pt-4 text-[10.5px] leading-relaxed transition-colors" style={{ borderTop: "1px solid var(--border)", color: "var(--text-muted)" }}>
                 <span className="text-[8.5px] uppercase font-mono tracking-widest text-text-faint block mb-1">Helix Action</span>
                 {company.actionPlan}
               </div>
@@ -207,3 +207,5 @@ export function CompanyReadiness() {
     </div>
   );
 }
+
+export default CompanyReadiness;

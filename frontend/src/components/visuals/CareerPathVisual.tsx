@@ -11,9 +11,9 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
   const h = compact ? 220 : 320;
 
   const steps = [
-    { year: "'24", label: "Current", cx: 0.08, color: "#7A1B3E" },
+    { year: "'24", label: "Current", cx: 0.08, color: "#102844" },
     { year: "'25", label: "Jr", cx: 0.25, color: "#A22C5A" },
-    { year: "'26", label: "Mid", cx: 0.42, color: "#C4486E" },
+    { year: "'26", label: "Mid", cx: 0.42, color: "#3D66A8" },
     { year: "'28", label: "Sr", cx: 0.59, color: "#8B5CF6" },
     { year: "'30", label: "Lead", cx: 0.76, color: "#F59E0B" },
     { year: "'32", label: "Arch", cx: 0.92, color: "#22C55E" },
@@ -29,12 +29,12 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
     >
       <defs>
         <linearGradient id="cGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" />
-          <stop offset="50%" stopColor="#C4486E" />
+          <stop offset="0%" stopColor="#102844" />
+          <stop offset="50%" stopColor="#3D66A8" />
           <stop offset="100%" stopColor="#F59E0B" />
         </linearGradient>
         <linearGradient id="cGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7A1B3E" stopOpacity="0.15" />
+          <stop offset="0%" stopColor="#102844" stopOpacity="0.15" />
           <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.05" />
         </linearGradient>
         <filter id="cShadow">
@@ -51,7 +51,7 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
       <rect x="0" y="14" width={w} height="18" fill="rgba(255,255,255,0.02)" />
       <line x1="0" y1="32" x2={w} y2="32" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
       <circle cx="14" cy="16" r="3.5" fill="#FF5F57" />
-      <circle cx="25" cy="16" r="3.5" fill="#FFBD2E" />
+      <circle cx="25" cy="16" r="3.5" fill="#F59E0B" />
       <circle cx="36" cy="16" r="3.5" fill="#28C840" />
 
       <text x="48" y="20" fill="#6E6E78" fontSize="7" fontFamily="Inter">10-Year Trajectory</text>
@@ -75,7 +75,7 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
       {/* Dashed forecast line */}
       <path
         d={`M ${w * 0.92} ${h * 0.20} Q ${w * 0.97} ${h * 0.16} ${w} ${h * 0.14}`}
-        stroke="#C4486E"
+        stroke="#3D66A8"
         strokeWidth="1.5"
         strokeDasharray="4 3"
         strokeLinecap="round"
