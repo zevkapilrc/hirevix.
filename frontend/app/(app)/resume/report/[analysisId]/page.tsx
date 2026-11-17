@@ -1997,16 +1997,16 @@ export default function ResumeReportPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
-                  <span>UPI &amp; Rupay billing supported (₹399/mo)</span>
+                  <span>UPI &amp; Rupay billing supported (₹99/mo)</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[#E9E2FF]">
+            <div className="mt-6 pt-4 border-t border-[#E7E3F5]">
               <Link href="/pricing" className="no-underline">
                 <button
                   type="button"
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all cursor-pointer border-none shadow-xs"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#5B3FD9] hover:bg-[#4A31B8] text-white text-xs font-bold transition-all cursor-pointer border-none shadow-xs"
                 >
                   Explore Pro Depth
                 </button>

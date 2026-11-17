@@ -26,33 +26,33 @@ export default function HomepageFinalCTA() {
   };
 
   return (
-    <HeroMesh variant="strip" gradientAngle="225deg" showBottomTransition={false} className="py-24 sm:py-28 text-navy-900 text-center border-t border-slate-200">
+    <HeroMesh variant="strip" gradientAngle="225deg" showBottomTransition={false} className="py-24 sm:py-28 text-[#1B1535] text-center border-t border-[#E7E3F5]">
       <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-2xl mx-auto">
           
-          {/* Eyebrow: Soft Plum Tint Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-50 border border-slate-200 text-[#17143F] text-xs font-mono font-semibold uppercase tracking-wider mb-5 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#E5457B]" />
+          {/* Eyebrow: Soft Violet Tint Pill */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EFFF] border border-[#E9E2FF] text-[#5B3FD9] text-xs font-mono font-semibold uppercase tracking-wider mb-5 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#5B3FD9]" />
             <span>Instant 10-Second Audit</span>
           </div>
 
-          {/* Display Headline: Deep Ink + Plum Serif Accent */}
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.12] mb-4 text-navy-900">
+          {/* Display Headline: Deep Ink + Violet Accent */}
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.12] mb-4 text-[#1B1535]">
             Stop guessing why you get rejected.{" "}
-            <span className="italic font-serif font-medium text-[#17143F]">Get calibrated today.</span>
+            <span className="italic font-serif font-medium text-[#5B3FD9]">Get calibrated today.</span>
           </h2>
 
           {/* Subtext */}
-          <p className="font-ui text-base text-[#6B6585] leading-relaxed mb-8 max-w-lg mx-auto">
+          <p className="font-ui text-base text-[#3B3558] leading-relaxed mb-8 max-w-lg mx-auto">
             Upload your resume now for an instant 28-point Workday &amp; Taleo audit, Google XYZ metric fixes, and real recruiter advantages.
           </p>
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            <Link href="/resume-ai" className="no-underline w-full sm:w-auto">
+            <Link href="/resume/analyze" className="no-underline w-full sm:w-auto">
               <button
                 type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white font-ui text-sm font-semibold tracking-tight transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] cursor-pointer border border-[#0B1D33]/25"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white font-ui text-sm font-semibold tracking-tight transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] cursor-pointer border border-transparent"
               >
                 <UploadCloud className="w-4 h-4 text-white stroke-[2.2]" />
                 <span>Analyze my resume free</span>
@@ -62,10 +62,10 @@ export default function HomepageFinalCTA() {
             <Link href="/resume/builder" className="no-underline w-full sm:w-auto">
               <button
                 type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-slate-200 bg-[#FFFFFF] hover:bg-[#F1EAE5] text-navy-900 font-ui text-sm font-semibold tracking-tight transition-all duration-200 active:scale-[0.98] cursor-pointer shadow-xs"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-[#E7E3F5] bg-[#FFFFFF] hover:bg-[#FAF8FF] text-[#1B1535] font-ui text-sm font-semibold tracking-tight transition-all duration-200 active:scale-[0.98] cursor-pointer shadow-xs"
               >
                 <span>Build with AI</span>
-                <ArrowRight className="w-4 h-4 text-navy-900" />
+                <ArrowRight className="w-4 h-4 text-[#1B1535]" />
               </button>
             </Link>
           </div>
@@ -87,8 +87,8 @@ export default function HomepageFinalCTA() {
             onClick={() => fileInputRef.current?.click()}
             className={`w-full max-w-[480px] mx-auto p-4 rounded-[16px] bg-[#FFFFFF] border-2 border-dashed transition-all cursor-pointer flex items-center justify-center gap-3 select-none shadow-xs ${
               isDragging
-                ? "border-[#6941F5] bg-navy-50 shadow-md"
-                : "border-[#D9CDD6] hover:border-[#6941F5] hover:bg-[#FFFFFF]"
+                ? "border-[#5B3FD9] bg-[#F3EFFF] shadow-md"
+                : "border-[#E7E3F5] hover:border-[#5B3FD9] hover:bg-[#FAF8FF]"
             }`}
           >
             <input

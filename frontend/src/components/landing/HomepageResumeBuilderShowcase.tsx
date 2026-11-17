@@ -144,13 +144,13 @@ export default function HomepageResumeBuilderShowcase() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    className="px-2.5 py-1 rounded-lg bg-white border border-[var(--hx-border)] text-[11px] font-semibold text-[var(--hx-text)] flex items-center gap-1 shadow-2xs hover:bg-[var(--hx-bg-alt)]"
+                  <Link
+                    href="/resume/builder"
+                    className="no-underline px-2.5 py-1 rounded-lg bg-white border border-[var(--hx-border)] text-[11px] font-semibold text-[var(--hx-text)] flex items-center gap-1 shadow-2xs hover:bg-[var(--hx-bg-alt)] hover:text-[var(--hx-primary)] transition-colors"
                   >
                     <Download size={12} className="text-[var(--hx-primary)]" />
-                    Export PDF
-                  </button>
+                    <span>Export PDF</span>
+                  </Link>
                 </div>
               </div>
 

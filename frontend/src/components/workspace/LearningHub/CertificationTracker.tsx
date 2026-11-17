@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Award, CheckCircle2, AlertCircle, Clock, ShieldCheck,
@@ -87,15 +87,51 @@ const STATUS_CONFIG = {
 };
 
 export function CertificationTracker() {
+  const [certs, setCerts] = useState<Certificate[]>(MOCK_CERTS);
+  const [statusFilter, setStatusFilter] = useState<string>("All");
+
+  const filterOptions = ["All", "Recommended", "In Progress", "Completed"];
+
+  const handleCycleFilter = () => {
+    const nextIdx = (filterOptions.indexOf(statusFilter) + 1) % filterOptions.length;
+    setStatusFilter(filterOptions[nextIdx]);
+  };
+
+  const handleStartPrep = (certId: string) => {
+    setCerts(prev => prev.map(c => c.id === certId ? { ...c, status: "In Progress", progress: 15 } : c));
+  };
+
+  const handleContinuePrep = (certId: string) => {
+    setCerts(prev => prev.map(c => {
+      if (c.id === certId) {
+        const nextProgress = (c.progress || 0) + 20;
+        if (nextProgress >= 100) {
+          return { ...c, status: "Completed", progress: 100 };
+        }
+        return { ...c, progress: nextProgress };
+      }
+      return c;
+    }));
+  };
+
+  const filteredCerts = certs.filter(c => {
+    if (statusFilter === "All") return true;
+    return c.status === statusFilter;
+  });
+
+  const completedCount = certs.filter(c => c.status === "Completed").length;
+  const inProgressCount = certs.filter(c => c.status === "In Progress").length;
+  const recommendedCount = certs.filter(c => c.status === "Recommended").length;
+
   return (
     <div className="p-6 space-y-6">
       {/* Overview Stats */}
       <div className="grid grid-cols-4 gap-4">
         {[
-          { label: "Completed Certs", value: "1", sub: "Meta Front-End", color: "#34D399" },
-          { label: "Active Prep",      value: "1", sub: "AWS Certified Dev", color: "#38BDF8" },
-          { label: "Recommended",      value: "3", sub: "CKA, DCA, PCA", color: "#FBBF24" },
-          { label: "Avg Relevance",    value: "87%", sub: "Matched to goals", color: "#3D66A8" }
+          { label: "Completed Certs", value: completedCount.toString(), sub: "Verified Credentials", color: "#34D399" },
+          { label: "Active Prep",      value: inProgressCount.toString(), sub: "In Progress", color: "#38BDF8" },
+          { label: "Recommended",      value: recommendedCount.toString(), sub: "High Market Fit", color: "#FBBF24" },
+          { label: "Avg Relevance",    value: "87%", sub: "Matched to goals", color: "#5B3FD9" }
         ].map((s, idx) => (
           <div key={s.label} className="rounded-2xl bg-[#0A0A12] border border-white/[0.06] p-4">
             <div className="text-[20px] font-black text-white">{s.value}</div>
@@ -113,14 +149,18 @@ export function CertificationTracker() {
             <h3 className="text-[14px] font-bold text-white">AI-Recommended Certifications</h3>
             <p className="text-[10px] text-white/35 mt-0.5">Industry-validated certificates matching your target career tracks</p>
           </div>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[10px] font-bold text-white/40 hover:text-white transition-colors cursor-pointer">
-            <Filter size={11} /> Filter
+          <button
+            type="button"
+            onClick={handleCycleFilter}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[10px] font-bold text-white/60 hover:text-white transition-colors cursor-pointer"
+          >
+            <Filter size={11} /> Filter: <span className="text-[#5B3FD9] font-mono">{statusFilter}</span>
           </button>
         </div>
 
         {/* List items */}
         <div className="divide-y divide-white/[0.03]">
-          {MOCK_CERTS.map((cert) => {
+          {filteredCerts.map((cert) => {
             const statusConfig = STATUS_CONFIG[cert.status];
             const StatusIcon = statusConfig.icon;
 
@@ -177,13 +217,21 @@ export function CertificationTracker() {
 
                   <div className="flex items-center gap-2 pl-2">
                     {cert.status === "Recommended" && (
-                      <button className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-[11px] font-bold text-white/60 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer">
+                      <button
+                        type="button"
+                        onClick={() => handleStartPrep(cert.id)}
+                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B3FD9]/20 border border-[#5B3FD9]/40 text-[11px] font-bold text-[#D9CEFF] hover:bg-[#5B3FD9]/30 transition-all cursor-pointer"
+                      >
                         <Play size={11} /> Start Prep
                       </button>
                     )}
                     {cert.status === "In Progress" && (
-                      <button className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0891B2]/20 border border-[#0891B2]/30 text-[11px] font-bold text-cyan-400 hover:bg-[#0891B2]/30 transition-all cursor-pointer">
-                        Continue
+                      <button
+                        type="button"
+                        onClick={() => handleContinuePrep(cert.id)}
+                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0891B2]/20 border border-[#0891B2]/30 text-[11px] font-bold text-cyan-400 hover:bg-[#0891B2]/30 transition-all cursor-pointer"
+                      >
+                        Continue (+20%)
                       </button>
                     )}
                     {cert.status === "Completed" && (

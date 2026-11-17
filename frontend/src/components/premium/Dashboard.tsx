@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { 
   LayoutDashboard, FileText, TrendingUp, Briefcase, 
@@ -28,10 +29,10 @@ const sidebarItems = [
 ];
 
 const quickActions = [
-  { icon: FileText, label: "Upload Resume", color: "from-burgundy-500 to-cyan-500" },
-  { icon: MessageSquare, label: "Practice Interview", color: "from-orange-500 to-red-500" },
-  { icon: Briefcase, label: "Browse Jobs", color: "from-purple-500 to-pink-500" },
-  { icon: BookOpen, label: "Start Learning", color: "from-green-500 to-emerald-500" },
+  { icon: FileText, label: "Upload Resume", color: "from-burgundy-500 to-cyan-500", href: "/resume/analyze" },
+  { icon: MessageSquare, label: "Practice Interview", color: "from-orange-500 to-red-500", href: "/interview" },
+  { icon: Briefcase, label: "Browse Jobs", color: "from-purple-500 to-pink-500", href: "/jobs" },
+  { icon: BookOpen, label: "Start Learning", color: "from-green-500 to-emerald-500", href: "/learning-path" },
 ];
 
 const recentActivity = [
@@ -200,17 +201,16 @@ export function PremiumDashboard() {
                 <h3 className="text-lg font-semibold text-[var(--color-white)] mb-4">Quick Actions</h3>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   {quickActions.map((action, index) => (
-                    <motion.button
+                    <Link
                       key={action.label}
-                      whileHover={{ scale: 1.02, y: -4 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="relative p-6 rounded-2xl bg-[var(--color-black-elevated)] border border-[var(--glass-border)] hover:border-[var(--color-burgundy)]/30 transition-all group"
+                      href={action.href}
+                      className="no-underline relative p-6 rounded-2xl bg-[var(--color-black-elevated)] border border-[var(--glass-border)] hover:border-[var(--color-burgundy)]/30 transition-all group block text-left"
                     >
                       <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                         <action.icon className="w-6 h-6 text-white" />
                       </div>
                       <p className="text-sm font-medium text-[var(--color-white)]">{action.label}</p>
-                    </motion.button>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -223,7 +223,7 @@ export function PremiumDashboard() {
                 <PremiumCard variant="glass" className="p-6">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-lg font-semibold text-[var(--color-white)]">Recent Activity</h3>
-                    <button className="text-sm text-[var(--color-burgundy)] hover:underline font-medium">View All</button>
+                    <Link href="/dashboard" className="text-sm text-[var(--color-burgundy)] hover:underline font-medium">View All</Link>
                   </div>
                   <div className="space-y-4">
                     {recentActivity.map((activity, index) => (

@@ -1012,9 +1012,14 @@ export function WorldClassResumeDashboard({
                     <div>Gap: <span className="text-slate-200">{job.gap}</span></div>
                   </div>
 
-                  <button className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#6941F5] text-white text-xs font-bold transition-all border border-white/[0.1] hover:border-rose-400/40 cursor-pointer">
-                    Apply Now via Hirevix →
-                  </button>
+                  <Link href={`/jobs?role=${encodeURIComponent(job.role)}`} className="no-underline block w-full">
+                    <button
+                      type="button"
+                      className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#5B3FD9] text-white text-xs font-bold transition-all border border-white/[0.1] hover:border-[#5B3FD9] cursor-pointer"
+                    >
+                      Apply Now via Hirevix →
+                    </button>
+                  </Link>
                 </motion.div>
               ))}
             </div>

@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence, Reorder } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Bookmark, Send, ClipboardList, Video, Trophy, CheckCircle2,
   Plus, MoreHorizontal, Calendar, User, MessageSquare, Bell,
-  Trash2, GripVertical, ExternalLink, Clock
+  Trash2, GripVertical, ExternalLink, Clock, X
 } from "lucide-react";
+import { Dialog } from "@/src/components/ui/Dialog";
+import { Button } from "@/src/components/ui/Button";
+import { Input } from "@/src/components/ui/Input";
+import { Select } from "@/src/components/ui/Select";
 
 interface AppCard {
   id: string;
@@ -45,13 +49,91 @@ export function ApplicationTracker() {
   const [dragCard, setDragCard] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<Column | null>(null);
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  
+  // New application form modal state
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [company, setCompany] = useState("");
+  const [role, setRole] = useState("");
+  const [salary, setSalary] = useState("");
+  const [status, setStatus] = useState<Column>("applied");
+  const [nextAction, setNextAction] = useState("");
+  const [formError, setFormError] = useState("");
+
+  // Sync from localStorage on mount
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("hirevix_tracked_applications");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setCards(parsed);
+        }
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
+
+  // Save to localStorage
+  const saveCards = (newCards: AppCard[]) => {
+    setCards(newCards);
+    try {
+      localStorage.setItem("hirevix_tracked_applications", JSON.stringify(newCards));
+    } catch (e) {
+      // ignore
+    }
+  };
 
   const getCards = (col: Column) => cards.filter(c => c.status === col);
 
   const moveCard = (cardId: string, toCol: Column) => {
-    setCards(prev => prev.map(c => c.id === cardId ? { ...c, status: toCol } : c));
+    const updated = cards.map(c => c.id === cardId ? { ...c, status: toCol } : c);
+    saveCards(updated);
     setDragCard(null);
     setDragOver(null);
+  };
+
+  const handleDeleteCard = (e: React.MouseEvent, cardId: string) => {
+    e.stopPropagation();
+    const updated = cards.filter(c => c.id !== cardId);
+    saveCards(updated);
+    if (expandedCard === cardId) setExpandedCard(null);
+  };
+
+  const handleCreateApplication = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!company.trim() || !role.trim()) {
+      setFormError("Company name and role are required.");
+      return;
+    }
+
+    const gradients = [
+      "linear-gradient(135deg,#5B3FD9,#8B70F8)",
+      "linear-gradient(135deg,#0891B2,#06B6D4)",
+      "linear-gradient(135deg,#16A34A,#22C55E)",
+      "linear-gradient(135deg,#D97706,#F59E0B)",
+      "linear-gradient(135deg,#4F46E5,#6366F1)",
+    ];
+    const randomGrad = gradients[Math.floor(Math.random() * gradients.length)];
+
+    const newApp: AppCard = {
+      id: Date.now().toString(),
+      company: company.trim(),
+      role: role.trim(),
+      logo: randomGrad,
+      appliedDate: "Just now",
+      salary: salary.trim() || "Competitive",
+      status: status,
+      nextAction: nextAction.trim() || undefined,
+    };
+
+    saveCards([newApp, ...cards]);
+    setCompany("");
+    setRole("");
+    setSalary("");
+    setNextAction("");
+    setFormError("");
+    setIsAddModalOpen(false);
   };
 
   return (
@@ -139,7 +221,17 @@ export function ApplicationTracker() {
                           <div className="flex-1 min-w-0">
                             <p className="text-[10px] font-bold text-white/80 truncate">{card.company}</p>
                           </div>
-                          <GripVertical size={10} className="text-white/15 shrink-0" />
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={(e) => handleDeleteCard(e, card.id)}
+                              className="p-1 text-white/20 hover:text-red-400 rounded transition-colors"
+                              title="Delete application"
+                            >
+                              <Trash2 size={10} />
+                            </button>
+                            <GripVertical size={10} className="text-white/15 shrink-0" />
+                          </div>
                         </div>
 
                         <p className="text-[10px] text-white/45 leading-snug mb-2 truncate">{card.role}</p>
@@ -190,11 +282,108 @@ export function ApplicationTracker() {
 
       {/* Add new application button */}
       <div className="mt-4 flex justify-center">
-        <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-[11px] font-semibold text-white/40 hover:text-white hover:bg-white/[0.05] transition-all cursor-pointer">
+        <button
+          type="button"
+          onClick={() => setIsAddModalOpen(true)}
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-[11px] font-semibold text-white/40 hover:text-white hover:bg-white/[0.05] transition-all cursor-pointer"
+        >
           <Plus size={12} />
           Track new application
         </button>
       </div>
+
+      {/* Modal for adding new application */}
+      <Dialog
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        title="Track New Application"
+        description="Add a company and role to your career pipeline to monitor interview stages and follow-ups."
+      >
+        <form onSubmit={handleCreateApplication} className="space-y-4 pt-2">
+          {formError && (
+            <p className="text-xs text-red-500 font-medium">{formError}</p>
+          )}
+
+          <div>
+            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Company Name *</label>
+            <input
+              type="text"
+              required
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="e.g. Microsoft, Razorpay, Swiggy"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Role Title *</label>
+            <input
+              type="text"
+              required
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              placeholder="e.g. Senior Software Engineer"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-semibold text-[#1B1535] block mb-1">Salary / Compensation</label>
+              <input
+                type="text"
+                value={salary}
+                onChange={(e) => setSalary(e.target.value)}
+                placeholder="e.g. ₹24L-₹32L or $150k"
+                className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-semibold text-[#1B1535] block mb-1">Pipeline Stage</label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as Column)}
+                className="w-full h-10 px-3 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9] bg-white cursor-pointer"
+              >
+                {COLUMNS.map(col => (
+                  <option key={col.id} value={col.id}>{col.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Next Action / Milestone</label>
+            <input
+              type="text"
+              value={nextAction}
+              onChange={(e) => setNextAction(e.target.value)}
+              placeholder="e.g. Follow up with recruiter on Thursday"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+            />
+          </div>
+
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E7E3F5]">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => setIsAddModalOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+            >
+              Add to Pipeline
+            </Button>
+          </div>
+        </form>
+      </Dialog>
     </div>
   );
 }

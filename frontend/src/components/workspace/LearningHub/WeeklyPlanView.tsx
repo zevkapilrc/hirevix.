@@ -167,7 +167,15 @@ export function WeeklyPlanView() {
                 onClick={() => toggleTask(task.id)}
                 className={`flex items-center gap-4 px-5 py-4 cursor-pointer transition-all hover:bg-white/[0.02] ${isDone ? "opacity-60" : ""}`}
               >
-                <button className="shrink-0 cursor-pointer border-none bg-transparent p-0">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleTask(task.id);
+                  }}
+                  aria-label={isDone ? "Mark task incomplete" : "Mark task complete"}
+                  className="shrink-0 cursor-pointer border-none bg-transparent p-0"
+                >
                   {isDone
                     ? <CheckCircle2 size={20} className="text-[#34D399]" />
                     : <Circle size={20} className="text-white/20 hover:text-white/40 transition-colors" />}

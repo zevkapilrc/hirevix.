@@ -83,7 +83,22 @@ export default function FeaturesLayout({ children }: { children: React.ReactNode
   const [isProcessing, setIsProcessing] = useState(false);
   const [activeStepIdx, setActiveStepIdx] = useState(-1);
   const [errorMsg, setErrorMsg] = useState("");
+  const [isCopied, setIsCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch {
+      // fallback
+    }
+  };
+
+  const handleExport = () => {
+    window.print();
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -340,6 +355,7 @@ export default function FeaturesLayout({ children }: { children: React.ReactNode
 
                 <button
                   type="button"
+                  onClick={() => inputRef.current?.click()}
                   className="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#6941F5] hover:bg-[#5427D9] transition-colors border-none shadow-xs cursor-pointer"
                 >
                   Browse Files
@@ -531,14 +547,31 @@ export default function FeaturesLayout({ children }: { children: React.ReactNode
                 />
               </label>
 
-              <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E5EAF1] bg-white text-[#172B45] hover:bg-[#F4F6F9] transition-all cursor-pointer shadow-xs">
+              <button
+                type="button"
+                onClick={handleExport}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E5EAF1] bg-white text-[#172B45] hover:bg-[#F4F6F9] transition-all cursor-pointer shadow-xs"
+              >
                 <Download size={12} className="text-[#536174]" />
                 <span>Export</span>
               </button>
 
-              <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E5EAF1] bg-white text-[#172B45] hover:bg-[#F4F6F9] transition-all cursor-pointer shadow-xs">
-                <Share2 size={12} className="text-[#536174]" />
-                <span>Share</span>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E5EAF1] bg-white text-[#172B45] hover:bg-[#F4F6F9] transition-all cursor-pointer shadow-xs"
+              >
+                {isCopied ? (
+                  <>
+                    <CheckCircle size={12} className="text-emerald-600" />
+                    <span className="text-emerald-700">Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 size={12} className="text-[#536174]" />
+                    <span>Share</span>
+                  </>
+                )}
               </button>
             </div>
           </div>

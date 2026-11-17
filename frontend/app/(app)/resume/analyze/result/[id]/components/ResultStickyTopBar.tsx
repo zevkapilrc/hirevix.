@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Calendar,
@@ -12,6 +13,7 @@ import {
   GitCompareArrows,
   Wrench,
   Sparkles,
+  Check,
 } from "lucide-react";
 
 interface ResultStickyTopBarProps {
@@ -33,7 +35,17 @@ export function ResultStickyTopBar({
   currentVersion,
   versions,
 }: ResultStickyTopBarProps) {
+  const router = useRouter();
   const [versionOpen, setVersionOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = () => {
+    if (typeof window !== "undefined") {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   return (
     <div className="sticky top-0 z-40 bg-[var(--hx-card)]/95 backdrop-blur-md border-b border-[var(--hx-border)] shadow-xs transition-colors">
@@ -98,6 +110,7 @@ export function ResultStickyTopBar({
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
+              onClick={() => router.push("/resume/analyze")}
               className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-btn)] text-xs font-semibold text-[var(--hx-text-2)] hover:text-[var(--hx-text)] hover:bg-[var(--hx-bg-alt)] transition-colors cursor-pointer border border-transparent hover:border-[var(--hx-border)] bg-transparent"
               title="Re-analyze resume"
             >
@@ -106,6 +119,7 @@ export function ResultStickyTopBar({
             </button>
             <button
               type="button"
+              onClick={() => router.push("/resume/compare")}
               className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-btn)] text-xs font-semibold text-[var(--hx-text-2)] hover:text-[var(--hx-text)] hover:bg-[var(--hx-bg-alt)] transition-colors cursor-pointer border border-transparent hover:border-[var(--hx-border)] bg-transparent"
               title="Compare versions"
             >
@@ -114,6 +128,7 @@ export function ResultStickyTopBar({
             </button>
             <button
               type="button"
+              onClick={() => window.print()}
               className="hidden md:inline-flex items-center gap-1.5 p-2 rounded-[var(--radius-btn)] text-xs font-semibold text-[var(--hx-text-2)] hover:text-[var(--hx-text)] hover:bg-[var(--hx-bg-alt)] transition-colors cursor-pointer border border-transparent hover:border-[var(--hx-border)] bg-transparent"
               title="Download report PDF"
             >
@@ -121,10 +136,11 @@ export function ResultStickyTopBar({
             </button>
             <button
               type="button"
+              onClick={handleShare}
               className="hidden md:inline-flex items-center gap-1.5 p-2 rounded-[var(--radius-btn)] text-xs font-semibold text-[var(--hx-text-2)] hover:text-[var(--hx-text)] hover:bg-[var(--hx-bg-alt)] transition-colors cursor-pointer border border-transparent hover:border-[var(--hx-border)] bg-transparent"
-              title="Share report"
+              title={copied ? "Copied to clipboard!" : "Share report"}
             >
-              <Share2 size={15} />
+              {copied ? <Check size={15} className="text-[#16A34A]" /> : <Share2 size={15} />}
             </button>
 
             {/* Primary Action Button */}

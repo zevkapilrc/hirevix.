@@ -182,12 +182,12 @@ export default function NextBestActionAndPipelineSection() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
-                <Link href="/resume-ai" className="no-underline">
+                <Link href="/resume/analyze" className="no-underline">
                   <Button
                     size="sm"
                     variant="primary"
-                    className="bg-[#FFFFFF] text-[#17143F] hover:bg-[#EEE9E0] border-none font-bold shadow-xs cursor-pointer"
-                    rightIcon={<ArrowRight className="w-3.5 h-3.5 text-[#17143F]" />}
+                    className="bg-[#FFFFFF] text-[#1B1535] hover:bg-[#FAF8FF] border-none font-bold shadow-xs cursor-pointer"
+                    rightIcon={<ArrowRight className="w-3.5 h-3.5 text-[#1B1535]" />}
                   >
                     Fix bullets now
                   </Button>
@@ -287,7 +287,7 @@ export default function NextBestActionAndPipelineSection() {
                     </div>
                   </div>
 
-                  <Link href="/resume-ai" className="no-underline shrink-0">
+                  <Link href="/resume/analyze" className="no-underline shrink-0">
                     <Button size="sm" variant="primary" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
                       Explore Stage
                     </Button>

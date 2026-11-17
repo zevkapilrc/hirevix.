@@ -111,6 +111,10 @@ export function Dropzone({
 
           <button
             type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (!disabled) inputRef.current?.click();
+            }}
             className="mt-5 px-5 py-2 rounded-full bg-white dark:bg-[#211B44] border border-[#E6E1F6] dark:border-[#2A2254] text-xs font-semibold text-[#5B3DF5] dark:text-[#A78BFA] hover:bg-[#EFEAFF] shadow-xs cursor-pointer"
           >
             Select Document

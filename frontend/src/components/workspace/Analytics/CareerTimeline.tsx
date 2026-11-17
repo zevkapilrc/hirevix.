@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Calendar, CheckCircle2, Circle, Clock, ArrowRight,
@@ -172,9 +173,17 @@ export function CareerTimeline() {
 
             <div className="shrink-0 flex items-center gap-2">
               {selectedMilestone.status === "Current" && (
-                <button className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white text-[11px] font-bold uppercase tracking-wider shadow-[0_0_16px_rgba(124,58,237,0.3)] cursor-pointer border-none">
-                  <Play size={11} /> Continue prep
-                </button>
+                <Link
+                  href={selectedMilestone.stage === "Interview" ? "/interview" : "/learning-roadmap"}
+                  className="no-underline"
+                >
+                  <button
+                    type="button"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer border-none shadow-xs"
+                  >
+                    <Play size={11} /> Continue prep
+                  </button>
+                </Link>
               )}
               {selectedMilestone.status === "Upcoming" && (
                 <span className="text-[10px] font-bold text-white/35 bg-white/[0.04] border border-white/[0.07] px-3 py-1.5 rounded-xl">

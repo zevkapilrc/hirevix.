@@ -569,14 +569,12 @@ export function AllToolsWorkspace() {
 
                   {/* Right: Direct Action */}
                   <div className="shrink-0 w-full lg:w-auto pt-4 lg:pt-0 border-t lg:border-t-0 border-[#E9E2FF]">
-                    <Link href={tool.href} className="block w-full no-underline">
-                      <button
-                        type="button"
-                        className="w-full lg:w-auto px-5 py-2.5 rounded-full bg-[#FAF8FF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#E9E2FF] hover:border-transparent text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
-                      >
-                        <span>{tool.actionLabel}</span>
-                        <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
-                      </button>
+                    <Link
+                      href={tool.href}
+                      className="w-full lg:w-auto px-5 py-2.5 rounded-full bg-[#FAF8FF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#E9E2FF] hover:border-transparent text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-2xs no-underline"
+                    >
+                      <span>{tool.actionLabel}</span>
+                      <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                     </Link>
                   </div>
                 </div>

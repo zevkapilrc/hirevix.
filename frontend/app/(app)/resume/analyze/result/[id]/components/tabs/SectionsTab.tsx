@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   ChevronDown,
   ChevronUp,
@@ -168,9 +169,14 @@ export function SectionsTab({ sections }: SectionsTabProps) {
                           </div>
 
                           {/* Action button */}
-                          <button className="mt-3 px-3 py-1.5 rounded-lg bg-[var(--hx-primary)] hover:bg-[var(--hx-primary-hover)] text-white text-[11px] font-bold transition-colors cursor-pointer border-0">
-                            Rewrite in Builder
-                          </button>
+                          <Link href={`/resume/builder?section=${section.id}`} className="no-underline">
+                            <button
+                              type="button"
+                              className="mt-3 px-3 py-1.5 rounded-lg bg-[var(--hx-primary)] hover:bg-[var(--hx-primary-hover)] text-white text-[11px] font-bold transition-colors cursor-pointer border-0 shadow-xs"
+                            >
+                              Rewrite in Builder
+                            </button>
+                          </Link>
                         </div>
                       </div>
                     </div>

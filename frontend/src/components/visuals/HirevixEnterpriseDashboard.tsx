@@ -60,12 +60,16 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
             <span className="text-[10px] font-mono text-[#9CA3AF] bg-white px-1.5 py-0.5 rounded border border-[#E5E7EB]">⌘K</span>
           </div>
 
-          {/* Notifications & User Profile */}
-          <div className="flex items-center gap-3">
-            <button className="p-2.5 rounded-xl border border-[#ECECEC] bg-white text-[#374151] hover:bg-[#F5F5F7] transition-all cursor-pointer relative">
-              <Bell size={16} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#6941F5]" />
-            </button>
+            {/* Notifications & User Profile */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                aria-label="Notifications"
+                className="p-2.5 rounded-xl border border-[#ECECEC] bg-white text-[#374151] hover:bg-[#F5F5F7] transition-all cursor-pointer relative"
+              >
+                <Bell size={16} />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#6941F5]" />
+              </button>
 
             <Link
               href="/profile"
@@ -128,6 +132,8 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               </button>
 
               <button
+                type="button"
+                onClick={() => window.print()}
                 className="py-2.5 px-5 rounded-xl text-xs font-semibold text-white bg-[#6941F5] hover:bg-[#1B1535] transition-all cursor-pointer border-none shadow-md flex items-center gap-1.5"
               >
                 <Download size={14} /> Download PDF

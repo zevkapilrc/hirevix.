@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Code2, Sparkles, TrendingUp, Target, Plus, CheckCircle2,
-  ExternalLink, ArrowRight, Star, AlertTriangle, ShieldCheck
+  ExternalLink, ArrowRight, Star, AlertTriangle, ShieldCheck, Play, Check
 } from "lucide-react";
 
 interface MiniProject {
@@ -95,6 +95,38 @@ const DIFFICULTY_STYLES: Record<string, { badge: string; border: string }> = {
 
 export function MiniProjectsView() {
   const [selectedProject, setSelectedProject] = useState<MiniProject | null>(MOCK_PROJECTS[0]);
+  const [projectStates, setProjectStates] = useState<Record<string, "started" | "completed">>({});
+
+  // Sync with localStorage
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("hirevix_learning_projects");
+      if (saved) {
+        setProjectStates(JSON.parse(saved));
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
+
+  const handleToggleProject = (projId: string) => {
+    setProjectStates(prev => {
+      const current = prev[projId];
+      const next: "started" | "completed" = current === "started" ? "completed" : "started";
+      const updated: Record<string, "completed" | "started"> = { ...prev, [projId]: next };
+      try {
+        localStorage.setItem("hirevix_learning_projects", JSON.stringify(updated));
+      } catch (e) {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
+  const handleOpenExternal = (proj: MiniProject) => {
+    const topic = proj.skillsGained[0] || "web-development";
+    window.open(`https://github.com/topics/${encodeURIComponent(topic.toLowerCase().replace(/\s+/g, "-"))}`, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -212,10 +244,37 @@ export function MiniProjectsView() {
 
             {/* Action buttons */}
             <div className="pt-2 flex gap-2">
-              <button className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] text-white text-[12px] font-black uppercase tracking-wider shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:shadow-[0_0_32px_rgba(124,58,237,0.5)] transition-all cursor-pointer border-none">
-                Start Project
+              <button
+                type="button"
+                onClick={() => handleToggleProject(selectedProject.id)}
+                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-white text-[12px] font-black uppercase tracking-wider transition-all cursor-pointer border-none shadow-xs ${
+                  projectStates[selectedProject.id] === "completed"
+                    ? "bg-[#16A34A] hover:bg-[#15803D]"
+                    : projectStates[selectedProject.id] === "started"
+                    ? "bg-[#0891B2] hover:bg-[#0E7490]"
+                    : "bg-[#5B3FD9] hover:bg-[#4A31B8]"
+                }`}
+              >
+                {projectStates[selectedProject.id] === "completed" ? (
+                  <>
+                    <Check size={14} /> Completed (+{selectedProject.xp} XP)
+                  </>
+                ) : projectStates[selectedProject.id] === "started" ? (
+                  <>
+                    <Play size={14} /> In Progress (Mark Done)
+                  </>
+                ) : (
+                  <>
+                    <Play size={14} /> Start Project
+                  </>
+                )}
               </button>
-              <button className="px-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-center text-white/55 hover:text-white transition-colors cursor-pointer">
+              <button
+                type="button"
+                onClick={() => handleOpenExternal(selectedProject)}
+                title="View GitHub Starter Resources"
+                className="px-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-center text-white/55 hover:text-white transition-colors cursor-pointer"
+              >
                 <ExternalLink size={14} />
               </button>
             </div>

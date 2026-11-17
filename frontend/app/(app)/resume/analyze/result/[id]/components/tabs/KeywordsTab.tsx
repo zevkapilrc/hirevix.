@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { cn } from "@/lib/utils";
 import {
   CheckCircle2,
   XCircle,
@@ -63,6 +64,7 @@ export function KeywordsTab({
   jdProvided,
 }: KeywordsTabProps) {
   const [showHeatmap, setShowHeatmap] = useState(false);
+  const [addedKeywords, setAddedKeywords] = useState<Record<string, boolean>>({});
   const total = matched.length + missing.length;
 
   return (
@@ -186,9 +188,27 @@ export function KeywordsTab({
                   <span className="text-sm font-semibold text-navy-900">{kw.keyword}</span>
                   <span className="text-[11px] text-[#6B6585] hidden sm:inline">{kw.suggestion}</span>
                 </div>
-                <button className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#6941F5] hover:bg-[#5B3FD9] text-white text-[11px] font-bold transition-colors cursor-pointer border-0">
-                  <Plus size={12} />
-                  Add to Skills
+                <button
+                  type="button"
+                  onClick={() => setAddedKeywords(prev => ({ ...prev, [kw.keyword]: !prev[kw.keyword] }))}
+                  className={cn(
+                    "shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer border",
+                    addedKeywords[kw.keyword]
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-[#5B3FD9] hover:bg-[#4A31B8] text-white border-transparent"
+                  )}
+                >
+                  {addedKeywords[kw.keyword] ? (
+                    <>
+                      <CheckCircle2 size={12} className="text-emerald-600" />
+                      Added
+                    </>
+                  ) : (
+                    <>
+                      <Plus size={12} />
+                      Add to Skills
+                    </>
+                  )}
                 </button>
               </div>
             );

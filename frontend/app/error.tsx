@@ -16,7 +16,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] px-6 text-center text-[var(--text)] selection:bg-wine-200 selection:text-wine-900">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] px-6 text-center text-[var(--text)] selection:bg-[#5B3FD9]/20 selection:text-[#1B1535]">
       <div className="relative z-10 max-w-md w-full flex flex-col items-center gap-6 bg-[var(--surface)] border border-[var(--hairline)] p-8 sm:p-10 rounded-[28px] shadow-soft">
         
         {/* Status Icon - Semantic Error Red */}

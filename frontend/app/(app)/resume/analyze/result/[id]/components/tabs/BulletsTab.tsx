@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Check,
   X,
@@ -184,10 +185,15 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
                       <X size={14} />
                       Reject
                     </button>
-                    <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors cursor-pointer border border-slate-200">
-                      <PenLine size={13} />
-                      Edit
-                    </button>
+                    <Link href="/resume/builder" className="no-underline">
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors cursor-pointer border border-slate-200"
+                      >
+                        <PenLine size={13} />
+                        Edit in Builder
+                      </button>
+                    </Link>
                   </div>
                 )}
 

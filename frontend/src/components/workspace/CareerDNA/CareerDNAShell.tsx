@@ -599,7 +599,15 @@ export function CareerPathView() {
                               : "bg-[#FFFFFF] border-[#ECEAE6] hover:border-[#D5D2CC] text-[#172B45]"
                           }`}
                         >
-                          <button className="mt-0.5 text-[#737373]">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onActionTaskToggled(phase.phaseNumber, action.id);
+                            }}
+                            aria-label={action.completed ? "Mark incomplete" : "Mark complete"}
+                            className="mt-0.5 text-[#737373] cursor-pointer"
+                          >
                             {action.completed ? <CheckCircle2 size={16} className="text-[#16805C]" /> : <Circle size={16} />}
                           </button>
                           <div className="flex-1 flex flex-col gap-0.5">

@@ -29,6 +29,11 @@ const QUESTIONS = [
  */
 export function MasterFiveQuestions() {
   const [activeQuestion, setActiveQuestion] = useState("stand");
+  const [addedGaps, setAddedGaps] = useState<Record<number, boolean>>({});
+
+  const handleAddGap = (index: number) => {
+    setAddedGaps((prev) => ({ ...prev, [index]: true }));
+  };
 
   return (
     <section className="py-20 sm:py-28 bg-white border-b border-[#E5EAF1]">
@@ -188,8 +193,16 @@ export function MasterFiveQuestions() {
                       </div>
                       <p className="text-[11px] text-[#6B6585] mt-1">{gap.reason}</p>
                     </div>
-                    <button type="button" className="shrink-0 px-3 py-1.5 rounded-lg bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2] text-xs font-semibold">
-                      {gap.action}
+                    <button
+                      type="button"
+                      onClick={() => handleAddGap(i)}
+                      className={`shrink-0 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+                        addedGaps[i]
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                          : "bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#17143F] border-[#CFD7E2]"
+                      }`}
+                    >
+                      {addedGaps[i] ? "Added to plan ✓" : gap.action}
                     </button>
                   </div>
                 ))}

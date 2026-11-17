@@ -30,9 +30,9 @@ export default function HomepageHero() {
           
           {/* ── LEFT COLUMN (6 Cols): Editorial Headline + CTAs + Trust ── */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
-            {/* Brand Eyebrow Tag: Soft Wine Tint Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-50 text-wine-700 border border-wine-100 dark:bg-wine-950/40 dark:text-wine-300 dark:border-wine-900/30 mb-6 shadow-soft">
-              <span className="w-2 h-2 rounded-full bg-wine-600" />
+            {/* Brand Eyebrow Tag: Soft Violet Tint Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EFFF] text-[#5B3FD9] border border-[#E9E2FF] mb-6 shadow-soft">
+              <span className="w-2 h-2 rounded-full bg-[#5B3FD9]" />
               <span className="text-xs font-mono tracking-wider uppercase font-medium">
                 AI Career Operating System
               </span>
@@ -53,7 +53,7 @@ export default function HomepageHero() {
               <button
                 type="button"
                 onClick={handleScrollToScan}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-wine-600 hover:bg-wine-700 active:bg-wine-800 text-white text-sm font-medium tracking-tight transition-all duration-200 shadow-soft hover:shadow-hover active:scale-[0.98] cursor-pointer border border-transparent"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white text-sm font-medium tracking-tight transition-all duration-200 shadow-soft hover:shadow-hover active:scale-[0.98] cursor-pointer border border-transparent"
               >
                 <span>Analyze your resume</span>
                 <ArrowRight className="w-4 h-4 text-white stroke-[1.5]" />
@@ -62,7 +62,7 @@ export default function HomepageHero() {
               <Link href="/resume/builder" className="no-underline">
                 <button
                   type="button"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-wine-50 text-wine-700 hover:bg-wine-100 dark:bg-wine-950/40 dark:text-wine-300 dark:hover:bg-wine-900/40 border border-wine-100 dark:border-wine-900/30 text-sm font-medium tracking-tight transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#FAF8FF] text-[#1B1535] hover:bg-[#F3EFFF] border border-[#E7E3F5] text-sm font-medium tracking-tight transition-all duration-200 active:scale-[0.98] cursor-pointer"
                 >
                   Build from scratch
                 </button>
@@ -76,7 +76,7 @@ export default function HomepageHero() {
                 <span>Deterministic 28-point mathematical audit &bull; Zero invented metrics</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-[var(--text-2)]">
-                <Lock className="w-4 h-4 text-wine-600 stroke-[1.5] shrink-0" />
+                <Lock className="w-4 h-4 text-[#5B3FD9] stroke-[1.5] shrink-0" />
                 <span>Client-evaluated &bull; AES-256 encrypted &bull; Candidate data isolation</span>
               </div>
             </div>

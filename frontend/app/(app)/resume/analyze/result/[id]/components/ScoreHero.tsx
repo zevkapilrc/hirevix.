@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Zap,
@@ -223,13 +224,15 @@ export function ScoreHero({
                     {nextBestAction.title}
                   </h3>
                 </div>
-                <button
-                  type="button"
-                  className="shrink-0 px-4 py-2.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-1.5 border-0 shadow-xs hover:shadow-md"
-                >
-                  <span>Apply fix</span>
-                  <ArrowRight size={14} />
-                </button>
+                <Link href="/resume/builder" className="no-underline shrink-0">
+                  <button
+                    type="button"
+                    className="px-4 py-2.5 rounded-lg bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-1.5 border-0 shadow-xs hover:shadow-md"
+                  >
+                    <span>Apply fix</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </Link>
               </div>
             </motion.div>
 

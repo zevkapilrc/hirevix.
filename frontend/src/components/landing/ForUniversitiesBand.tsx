@@ -12,39 +12,39 @@ export default function ForUniversitiesBand() {
           
           {/* Left Column: Institutional Value Prop */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--wine-50)] border border-[var(--hairline)] text-xs font-mono text-[var(--wine-800)] font-medium tracking-wide mb-5">
-              <School size={16} strokeWidth={1.5} className="text-[var(--wine-600)]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EFFF] border border-[#E9E2FF] text-xs font-mono text-[#5B3FD9] font-medium tracking-wide mb-5">
+              <School size={16} strokeWidth={1.5} className="text-[#5B3FD9]" />
               <span>For universities &amp; placement cells</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[var(--text-1)] leading-[1.12] tracking-tight mb-5">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#1B1535] leading-[1.12] tracking-tight mb-5">
               Empower campus placement cells with{" "}
-              <span className="italic font-serif font-normal text-[var(--wine-600)]">cohort-level ATS intelligence.</span>
+              <span className="italic font-serif font-normal text-[#5B3FD9]">cohort-level ATS intelligence.</span>
             </h2>
 
-            <p className="text-base text-[var(--text-2)] leading-relaxed max-w-xl mb-8">
+            <p className="text-base text-[#3B3558] leading-relaxed max-w-xl mb-8">
               Enable placement directors and training officers to monitor cohort-wide readiness, automate bulk 28-point resume compliance audits, and close skill gaps before visiting recruiters arrive.
             </p>
 
             {/* Institutional Capabilities Row */}
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--hairline)] mb-8">
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E7E3F5] mb-8">
               <div>
-                <span className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--text-1)] block">
+                <span className="font-mono text-2xl sm:text-3xl font-semibold text-[#1B1535] block">
                   100%
                 </span>
-                <span className="text-xs text-[var(--text-3)] font-medium">Cohort audit coverage</span>
+                <span className="text-xs text-[#6B6585] font-medium">Cohort audit coverage</span>
               </div>
-              <div className="border-l border-[var(--hairline)] pl-4">
-                <span className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--text-1)] block">
+              <div className="border-l border-[#E7E3F5] pl-4">
+                <span className="font-mono text-2xl sm:text-3xl font-semibold text-[#1B1535] block">
                   Bulk
                 </span>
-                <span className="text-xs text-[var(--text-3)] font-medium">PDF batch export</span>
+                <span className="text-xs text-[#6B6585] font-medium">PDF batch export</span>
               </div>
-              <div className="border-l border-[var(--hairline)] pl-4">
-                <span className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--text-1)] block">
+              <div className="border-l border-[#E7E3F5] pl-4">
+                <span className="font-mono text-2xl sm:text-3xl font-semibold text-[#1B1535] block">
                   &lt; 24h
                 </span>
-                <span className="text-xs text-[var(--text-3)] font-medium">Campus setup</span>
+                <span className="text-xs text-[#6B6585] font-medium">Campus setup</span>
               </div>
             </div>
 
@@ -53,7 +53,7 @@ export default function ForUniversitiesBand() {
               <Link href="/organizations" className="no-underline">
                 <button
                   type="button"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[var(--wine-600)] hover:bg-[var(--wine-700)] active:bg-[var(--wine-800)] text-white text-sm font-medium transition-all duration-200 shadow-soft cursor-pointer border-none min-h-[44px]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white text-sm font-medium transition-all duration-200 shadow-soft cursor-pointer border-none min-h-[44px]"
                 >
                   <span>Explore university portal</span>
                   <ArrowRight size={15} strokeWidth={1.5} />
@@ -63,7 +63,7 @@ export default function ForUniversitiesBand() {
               <Link href="/contact" className="no-underline">
                 <button
                   type="button"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-[var(--hairline)] bg-[var(--surface)] hover:bg-[var(--surface-alt)] text-[var(--text-1)] text-sm font-medium transition-all duration-200 cursor-pointer shadow-soft min-h-[44px]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-[#E7E3F5] bg-[#FFFFFF] hover:bg-[#FAF8FF] text-[#1B1535] text-sm font-medium transition-all duration-200 cursor-pointer shadow-soft min-h-[44px]"
                 >
                   Contact placement team
                 </button>

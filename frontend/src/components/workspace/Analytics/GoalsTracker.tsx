@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Target, DollarSign, Building, Sparkles, TrendingUp, Calendar } from "lucide-react";
+import { Target, DollarSign, Building, Sparkles, TrendingUp, Calendar, Check } from "lucide-react";
+import { Dialog } from "@/src/components/ui/Dialog";
+import { Button } from "@/src/components/ui/Button";
 
 interface Goal {
   id: string;
@@ -60,6 +62,51 @@ const INITIAL_GOALS: Goal[] = [
 
 export function GoalsTracker() {
   const [goals, setGoals] = useState<Goal[]>(INITIAL_GOALS);
+  const [isEditing, setIsEditing] = useState(false);
+  const [targetSalary, setTargetSalary] = useState("₹24,00,000");
+  const [targetCompany, setTargetCompany] = useState("Stripe");
+  const [targetRole, setTargetRole] = useState("Senior Backend Developer");
+  const [targetSkills, setTargetSkills] = useState("10 Mastered");
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("hirevix_career_goals");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setGoals(parsed);
+          parsed.forEach(g => {
+            if (g.type === "salary") setTargetSalary(g.target);
+            if (g.type === "company") setTargetCompany(g.target);
+            if (g.type === "role") setTargetRole(g.target);
+            if (g.type === "skills") setTargetSkills(g.target);
+          });
+        }
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
+
+  const handleSaveGoals = (e: React.FormEvent) => {
+    e.preventDefault();
+    const updated = goals.map(g => {
+      if (g.type === "salary") return { ...g, target: targetSalary };
+      if (g.type === "company") return { ...g, target: targetCompany };
+      if (g.type === "role") return { ...g, target: targetRole };
+      if (g.type === "skills") return { ...g, target: targetSkills };
+      return g;
+    });
+
+    setGoals(updated);
+    try {
+      localStorage.setItem("hirevix_career_goals", JSON.stringify(updated));
+    } catch (e) {
+      // ignore
+    }
+    setIsEditing(false);
+  };
 
   return (
     <div className="rounded-2xl border border-white/[0.06] bg-[#0A0A12] p-5 space-y-4">
@@ -68,7 +115,11 @@ export function GoalsTracker() {
           <h3 className="text-[12px] font-bold text-white/70 uppercase tracking-wider">Career Goals</h3>
           <p className="text-[10px] text-white/35 mt-0.5">AI-tracked active milestones</p>
         </div>
-        <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[10px] font-bold text-white/40 hover:text-white transition-colors cursor-pointer">
+        <button
+          type="button"
+          onClick={() => setIsEditing(true)}
+          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[10px] font-bold text-white/40 hover:text-white transition-colors cursor-pointer"
+        >
           Update Goals
         </button>
       </div>
@@ -114,6 +165,78 @@ export function GoalsTracker() {
           );
         })}
       </div>
+
+      {/* Edit Goals Dialog */}
+      <Dialog
+        isOpen={isEditing}
+        onClose={() => setIsEditing(false)}
+        title="Update Career Goals"
+        description="Set your target compensation, target company, role, and skill milestone targets."
+      >
+        <form onSubmit={handleSaveGoals} className="space-y-4 pt-2">
+          <div>
+            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Target Annual Compensation</label>
+            <input
+              type="text"
+              value={targetSalary}
+              onChange={(e) => setTargetSalary(e.target.value)}
+              placeholder="e.g. ₹28,00,000 or $180k"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Target Dream Company</label>
+            <input
+              type="text"
+              value={targetCompany}
+              onChange={(e) => setTargetCompany(e.target.value)}
+              placeholder="e.g. Google, Stripe, Microsoft"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Target Role Title</label>
+            <input
+              type="text"
+              value={targetRole}
+              onChange={(e) => setTargetRole(e.target.value)}
+              placeholder="e.g. Staff Software Engineer"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Core Skills Milestone Target</label>
+            <input
+              type="text"
+              value={targetSkills}
+              onChange={(e) => setTargetSkills(e.target.value)}
+              placeholder="e.g. 12 Mastered"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+            />
+          </div>
+
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E7E3F5]">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => setIsEditing(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+            >
+              Save Milestones
+            </Button>
+          </div>
+        </form>
+      </Dialog>
     </div>
   );
 }

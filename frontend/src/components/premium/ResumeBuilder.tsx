@@ -38,6 +38,8 @@ export function PremiumResumeBuilder() {
   const [showPreview, setShowPreview] = useState(true);
   const [activeSection, setActiveSection] = useState("header");
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [suggestionApplied, setSuggestionApplied] = useState(false);
+  const [linkedinUrl, setLinkedinUrl] = useState("");
 
   return (
     <div className="min-h-screen bg-[var(--color-black)]">
@@ -228,6 +230,18 @@ export function PremiumResumeBuilder() {
                           className="w-full px-4 py-3 bg-[var(--color-black-soft)] border border-[var(--glass-border)] rounded-xl text-[var(--color-white)] focus:outline-none focus:border-[var(--color-burgundy)] transition-colors"
                         />
                       </div>
+
+                      {suggestionApplied && (
+                        <div className="space-y-2 animate-in fade-in duration-200">
+                          <label className="text-sm font-medium text-emerald-400">LinkedIn Profile (Added via AI)</label>
+                          <input
+                            type="url"
+                            value={linkedinUrl}
+                            onChange={(e) => setLinkedinUrl(e.target.value)}
+                            className="w-full px-4 py-3 bg-[var(--color-black-soft)] border border-emerald-500/40 rounded-xl text-[var(--color-white)] focus:outline-none focus:border-emerald-500 transition-colors"
+                          />
+                        </div>
+                      )}
                     </div>
                     
                     {/* AI Suggestion */}
@@ -244,7 +258,16 @@ export function PremiumResumeBuilder() {
                             Consider adding a LinkedIn profile URL to increase your visibility to recruiters.
                           </p>
                         </div>
-                        <button className="text-xs text-[var(--color-burgundy)] hover:underline font-medium">Apply</button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSuggestionApplied(true);
+                            setLinkedinUrl("https://linkedin.com/in/johndoe");
+                          }}
+                          className="text-xs text-[var(--color-burgundy)] hover:underline font-medium cursor-pointer bg-transparent border-none"
+                        >
+                          {suggestionApplied ? "Applied ✓" : "Apply"}
+                        </button>
                       </div>
                     </motion.div>
                   </div>

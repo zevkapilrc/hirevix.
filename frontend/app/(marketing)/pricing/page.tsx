@@ -286,11 +286,11 @@ export default function PricingPage() {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#E9E2FF]">
+            <div className="mt-8 pt-6 border-t border-[#E7E3F5]">
               <Link href="/signup" className="block w-full">
                 <button
                   type="button"
-                  className="w-full py-3 px-4 rounded-xl border border-[#E9E2FF] text-[#17143F] font-bold text-xs hover:border-[#6941F5] hover:bg-[#FAF8FF] transition-all cursor-pointer"
+                  className="w-full py-3 px-4 rounded-xl border border-[#E7E3F5] text-[#1B1535] font-bold text-xs hover:border-[#5B3FD9] hover:bg-[#FAF8FF] transition-all cursor-pointer"
                 >
                   Start free — no card needed
                 </button>
@@ -299,9 +299,9 @@ export default function PricingPage() {
           </div>
 
           {/* Right Column: Pro Career OS (7 cols) */}
-          <div className="lg:col-span-7 bg-[#FAF8FF] rounded-2xl border-2 border-[#6941F5]/30 p-8 sm:p-10 flex flex-col justify-between shadow-sm relative corner-ticks">
+          <div className="lg:col-span-7 bg-[#FAF8FF] rounded-2xl border-2 border-[#5B3FD9]/30 p-8 sm:p-10 flex flex-col justify-between shadow-sm relative corner-ticks">
             <div className="absolute top-4 right-4">
-              <span className="bg-[#6941F5] text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded tracking-wider uppercase">
+              <span className="bg-[#5B3FD9] text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded tracking-wider uppercase">
                 RECOMMENDED FOR PLACEMENTS
               </span>
             </div>

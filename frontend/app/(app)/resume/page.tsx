@@ -86,6 +86,7 @@ const RUBRIC_PILLARS = [
 export default function ResumeSuitePage() {
   const [activeTab, setActiveTab] = useState<"build" | "analyze" | "tailor">("build");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [rewriteStatus, setRewriteStatus] = useState<"idle" | "accepted" | "dismissed">("idle");
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#17143F] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
@@ -736,22 +737,57 @@ export default function ResumeSuitePage() {
                       </div>
 
                       {/* Tailored */}
-                      <div className="p-3.5 rounded-xl bg-[#F0ECFF] border-2 border-[#6941F5]/40">
-                        <div className="flex justify-between text-[11px] font-bold text-[#6941F5] mb-1">
+                      <div className="p-3.5 rounded-xl bg-[#FAF8FF] border-2 border-[#5B3FD9]/40">
+                        <div className="flex justify-between text-[11px] font-bold text-[#5B3FD9] mb-1">
                           <span>Tailored Rewrite (STAR Aligned)</span>
-                          <span className="text-[#10B981] font-mono">+18% Keyword Match</span>
+                          <span className="text-[#16A34A] font-mono">+18% Keyword Match</span>
                         </div>
-                        <p className="text-xs text-[#17143F] leading-relaxed">
-                          &ldquo;Architected resilient <strong className="text-[#6941F5] font-semibold">FastAPI &amp; PostgreSQL</strong> checkout microservices, reducing p95 transaction latency by 44% across 8,500 daily requests.&rdquo;
+                        <p className="text-xs text-[#1B1535] leading-relaxed">
+                          &ldquo;Architected resilient <strong className="text-[#5B3FD9] font-semibold">FastAPI &amp; PostgreSQL</strong> checkout microservices, reducing p95 transaction latency by 44% across 8,500 daily requests.&rdquo;
                         </p>
-                        <div className="mt-3 flex items-center justify-end gap-2">
-                          <button type="button" className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white border border-[#E9E2FF] text-[#51607A] hover:bg-slate-50">
-                            Dismiss
-                          </button>
-                          <button type="button" className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#6941F5] text-white hover:bg-[#5427D9]">
-                            Accept Rewrite
-                          </button>
-                        </div>
+                        {rewriteStatus === "accepted" ? (
+                          <div className="mt-3 flex items-center justify-between text-xs font-semibold text-[#16A34A] bg-[#F0FDF4] p-2 rounded-lg border border-[#DCFCE7]">
+                            <span className="flex items-center gap-1.5">
+                              <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
+                              <span>Accepted &amp; integrated (+18% Match)</span>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setRewriteStatus("idle")}
+                              className="text-[10px] text-[#6B6585] underline cursor-pointer"
+                            >
+                              Undo
+                            </button>
+                          </div>
+                        ) : rewriteStatus === "dismissed" ? (
+                          <div className="mt-3 flex items-center justify-between text-xs text-[#6B6585] bg-[#FAF8FF] p-2 rounded-lg border border-[#E7E3F5]">
+                            <span>Suggestion dismissed.</span>
+                            <button
+                              type="button"
+                              onClick={() => setRewriteStatus("idle")}
+                              className="text-[10px] text-[#5B3FD9] underline cursor-pointer font-semibold"
+                            >
+                              Restore
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="mt-3 flex items-center justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setRewriteStatus("dismissed")}
+                              className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white border border-[#E7E3F5] text-[#3B3558] hover:bg-[#FAF8FF] cursor-pointer"
+                            >
+                              Dismiss
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setRewriteStatus("accepted")}
+                              className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#5B3FD9] text-white hover:bg-[#4A31B8] cursor-pointer shadow-xs"
+                            >
+                              Accept Rewrite
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
