@@ -2,97 +2,70 @@
 
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowRight, ShieldCheck, Compass, Sparkles, CheckCircle2, UploadCloud } from "lucide-react";
-import { FileDropzone } from "@/src/components/ui/FileDropzone";
+import { ArrowRight, ShieldCheck, Check, Sparkles } from "lucide-react";
 
 export function HomeFinalCta() {
-  const router = useRouter();
-
-  const handleFileAccepted = (file: File) => {
-    // Route to analyzer with file context
-    router.push("/resume/analyzer");
-  };
-
   return (
-    <section className="py-20 sm:py-28 select-none text-center relative overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 sm:py-32 bg-gradient-to-b from-white via-lavender-50 to-lavender-100/60 dark:from-ink-950 dark:via-[#130E2E]/80 dark:to-ink-950 border-t border-border-light dark:border-border-dark select-none text-center relative overflow-hidden">
+      
+      {/* Ambient Radial Lavender Glow */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
         
-        {/* Dark Hero Billboard Container with Atmospheric Lighting */}
-        <div className="relative rounded-3xl bg-gradient-to-b from-[#110B29] to-[#0A061A] border border-white/10 p-8 sm:p-14 lg:p-16 max-w-5xl mx-auto overflow-hidden shadow-2xl">
-          
-          {/* Hairline Top Edge Shimmer */}
-          <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-violet-400 to-peach pointer-events-none" />
+        {/* Eyebrow */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-ink-900 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider shadow-xs">
+          <Sparkles className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+          <span>Section 11 · Next Step</span>
+        </div>
 
-          {/* Ambient Lighting & Cyber Grid */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-violet-600/20 blur-[140px] pointer-events-none" />
-          <div className="absolute inset-0 bg-cyber-grid-dark opacity-50 pointer-events-none" />
+        {/* Headline */}
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display max-w-3xl mx-auto">
+          Your next opportunity starts with{" "}
+          <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
+            preparation.
+          </span>
+        </h2>
 
-          <div className="max-w-3xl mx-auto space-y-6 relative z-10">
-            
-            {/* Eyebrow Chip */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-peach text-xs font-mono font-bold tracking-wider uppercase border border-white/10 shadow-xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-peach" />
-              <span>Deterministic 28-Point Audit · Free Forever</span>
-            </div>
+        {/* Description */}
+        <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
+          Build a stronger resume. Understand your potential. Take control of your career journey with Hirevix.
+        </p>
 
-            {/* Headline with Editorial Serif Italic Accent */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.08] m-0 font-display">
-              Your career deserves{" "}
-              <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-peach via-lavender-200 to-white">
-                more
-              </span>{" "}
-              than a static resume.
-            </h2>
+        {/* Actions */}
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            href="/signup"
+            className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-white font-bold text-base tracking-wide no-underline cursor-pointer group shadow-lg"
+          >
+            <span>Get Started with Hirevix</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
 
-            {/* Description */}
-            <p className="text-sm sm:text-base text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
-              Know where you stand against enterprise ATS scanners. Formulate quantifiable STAR accomplishments and build momentum toward the job you actually want.
-            </p>
+          <Link
+            href="/tools"
+            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white dark:bg-ink-900 text-ink-950 dark:text-white border border-border-light dark:border-border-dark font-bold text-base transition-all hover:bg-lavender-50 dark:hover:bg-ink-800 shadow-xs active:scale-[0.98] no-underline cursor-pointer"
+          >
+            <span>Explore Free Career Tools</span>
+          </Link>
+        </div>
 
-            {/* Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/resume/analyzer"
-                className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-white font-bold text-xs tracking-wide shadow-md transition-all no-underline cursor-pointer group"
-              >
-                <span>Analyze existing resume, free</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-
-              <Link
-                href="/resume/builder"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs transition-all shadow-xs active:scale-[0.98] no-underline cursor-pointer"
-              >
-                <span>Build a new resume</span>
-              </Link>
-            </div>
-
-            {/* Quick File Dropzone in Code */}
-            <div className="pt-4 max-w-lg mx-auto">
-              <FileDropzone
-                variant="dark"
-                onFileSelect={handleFileAccepted}
-                maxSizeBytes={5 * 1024 * 1024}
-              />
-            </div>
-
-            {/* Micro-Trust Badges */}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-5 text-[11px] font-mono text-ink-400">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>No Credit Card Required</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>100% In-Memory Processing</span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Zero Hallucinated Metrics</span>
-              </span>
-            </div>
-
+        {/* Reassurance Row */}
+        <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-ink-500 font-medium">
+          <div className="flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-600" />
+            <span>Free permanent diagnostic scans</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-600" />
+            <span>No credit card required to start</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-600" />
+            <span>Zero personal data sold</span>
           </div>
         </div>
 
