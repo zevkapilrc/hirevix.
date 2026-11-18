@@ -2,89 +2,66 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { HIREVIX_LOGO_PATH } from "@/src/components/ui/Loader";
+import "@/src/styles/loader.css";
 
-interface HirevixSvgLoaderProps {
-  size?: number;
+export interface HirevixSvgLoaderProps {
+  size?: number | string;
   text?: string;
   fullScreen?: boolean;
   color?: string;
   dotColor?: string;
   speedSeconds?: number;
   dashSize?: number;
+  className?: string;
 }
 
 /**
- * Animated SVG Logo Loader inspired by Uiverse.io (by csozidev)
- * Uses the official Hirevix canonical logo SVG path with dynamic infinite stroke-dash animation
+ * 3D Flipping Book Loading Animation
+ * From Uiverse.io by anand_4957
  */
 export function HirevixSvgLoader({
-  size = 120,
+  size = 16,
   text = "Loading Hirevix AI...",
   fullScreen = false,
-  color = "#B42318",
-  dotColor = "#650F27",
-  speedSeconds = 12,
-  dashSize = 24,
+  className = "",
 }: HirevixSvgLoaderProps) {
-  const dashOffsetTotal = dashSize * 10;
+  // Normalize size for em-based book scaling: if size > 40, treat as pixel dimension and scale font size appropriately (e.g. 120 -> 16px)
+  const fontSize = typeof size === "number" && size > 40 ? Math.round(size / 7.5) : Number(size) || 16;
 
   const content = (
-    <div className="flex flex-col items-center justify-center space-y-4 p-6 select-none">
-      {/* ── Logo Loader Container ── */}
-      <div className="loader uiverse-loader relative flex items-center justify-center p-4">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 100 100"
-          style={{
-            width: `${size}px`,
-            height: `${size}px`,
-            stroke: color,
-            strokeWidth: "3px",
-            strokeDasharray: `${dashSize}px`,
-            animation: `uiverseLoadAnim ${speedSeconds}s infinite linear`,
-          }}
-          className="logo uiverse-logo overflow-visible"
-        >
-          {/* Official Hirevix Logo Animated Stroke */}
-          <path
-            d={HIREVIX_LOGO_PATH}
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+    <div className={`flex flex-col items-center justify-center space-y-4 p-6 select-none ${className}`}>
+      {/* ── 3D Flipping Book Loader from Uiverse.io by anand_4957 ── */}
+      <div
+        className="book"
+        style={{ fontSize: `${fontSize}px` }}
+        role="status"
+        aria-label="Loading..."
+      >
+        <div className="book__pg-shadow" />
+        <div className="book__pg" />
+        <div className="book__pg book__pg--2" />
+        <div className="book__pg book__pg--3" />
+        <div className="book__pg book__pg--4" />
+        <div className="book__pg book__pg--5" />
       </div>
 
       {text && (
-        <div className="font-mono text-xs font-medium text-[var(--text-2)] tracking-wider flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-wine-600 animate-ping inline-block" />
+        <div className="font-mono text-xs font-semibold text-ink-600 dark:text-ink-300 tracking-wider flex items-center gap-2 mt-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-violet-600 animate-ping inline-block" />
           <span>{text}</span>
         </div>
       )}
-
-      {/* Embedded CSS Keyframes for SVG stroke animation */}
-      <style jsx global>{`
-        @keyframes uiverseLoadAnim {
-          0% {
-            stroke-dashoffset: 0px;
-          }
-          100% {
-            stroke-dashoffset: ${dashOffsetTotal}px;
-          }
-        }
-      `}</style>
     </div>
   );
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg)]/80 backdrop-blur-[20px] transition-all duration-300">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 dark:bg-ink-950/80 backdrop-blur-[20px] transition-all duration-300">
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.94 }}
-          className="p-8 rounded-[28px] bg-[var(--surface)] border border-[var(--hairline)] shadow-modal"
+          className="p-8 rounded-[28px] bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-2xl"
         >
           {content}
         </motion.div>

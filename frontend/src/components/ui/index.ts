@@ -69,3 +69,5 @@ export * from "./KanbanCard";
 export * from "./ChatBubble";
 export * from "./TestimonialCard";
 export * from "./ScoreBar";
+export * from "./BookLoader";
+export * from "./Loader";

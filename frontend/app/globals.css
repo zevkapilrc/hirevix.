@@ -8,6 +8,7 @@
 
 /* ── Design tokens (single source of truth) ─────────────────── */
 @import "../src/styles/tokens.css";
+@import "../src/styles/loader.css";
 
 @tailwind base;
 @tailwind components;
