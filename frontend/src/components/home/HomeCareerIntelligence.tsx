@@ -32,7 +32,7 @@ export function HomeCareerIntelligence() {
             <span>Section 04 · Career Intelligence</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
             Your career needs a direction,{" "}
             <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-500 dark:from-indigo-400 dark:via-lavender-200 dark:to-indigo-300">
               not guesswork.

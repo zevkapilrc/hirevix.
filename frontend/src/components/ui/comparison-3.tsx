@@ -121,7 +121,7 @@ export default function Comparison3() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-lg text-white tracking-tight">Hirevix AI</h3>
+                  <h3 className="font-bold font-display text-lg text-white tracking-tight">Hirevix AI</h3>
                   <div className="flex items-center gap-1.5">
                     <div className="flex items-center gap-0.5">
                       {[...Array(5)].map((_, i) => (

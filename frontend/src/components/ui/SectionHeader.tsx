@@ -39,7 +39,7 @@ export function SectionHeader({
       {/* Main Title */}
       <h2
         className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#120D2B] tracking-tight leading-[1.15] pb-1"
-        style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+        style={{ fontWeight: 700, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
       >
         {typeof title === "string" && accentWord && title.includes(accentWord) ? (
           <>

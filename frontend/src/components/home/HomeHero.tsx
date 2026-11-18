@@ -62,8 +62,8 @@ export function HomeHero() {
               </span>
             </div>
 
-            {/* Headline with Satoshi 800 + Distinctive Accent */}
-            <h1 className="text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.06] font-display m-0">
+            {/* Headline with Satoshi 700 + Distinctive Accent */}
+            <h1 className="text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] font-bold text-ink-950 dark:text-white tracking-tight leading-[1.06] font-display m-0">
               Your career deserves{" "}
               <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-violet-500 to-indigo-600 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
                 more

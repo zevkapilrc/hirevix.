@@ -305,7 +305,7 @@ export function HowItWorks8({
             initial={{ opacity: 0, y: 12 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#111827] leading-[1.12]"
+            className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#111827] leading-[1.12]"
           >
             {headingPrefix}{" "}
             <span className="text-[#17143F]">

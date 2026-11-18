@@ -86,7 +86,7 @@ export function ToolTemplate({
             {/* Input Panel (Left: 5 cols) */}
             <div className="lg:col-span-5 bg-white border border-[#E5EAF1] rounded-[16px] p-6 sm:p-8 shadow-sm">
               <div className="mb-6">
-                <h2 className="font-display font-extrabold text-xl text-[#172B45] mb-1">
+                <h2 className="font-display font-bold text-xl text-[#172B45] mb-1">
                   {inputTitle}
                 </h2>
                 {inputDescription && (

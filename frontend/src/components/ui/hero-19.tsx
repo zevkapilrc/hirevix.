@@ -57,7 +57,7 @@ export default function Hero19({
           </span>
 
           {/* Headline */}
-          <h1 className="font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.08] text-white">
+          <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.08] text-white">
             {headlinePrefix}{" "}
             <span className="font-serif italic text-gradient font-normal block sm:inline">
               {headlineEmphasis}

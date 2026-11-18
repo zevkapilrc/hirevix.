@@ -36,7 +36,7 @@ export function HomeResumeIntelligence() {
               <span>Section 03 · Resume Intelligence</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
               More than a{" "}
               <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
                 resume score.
@@ -150,25 +150,25 @@ export function HomeResumeIntelligence() {
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                     <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
                       <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Overall Score</div>
-                      <div className="text-2xl font-extrabold text-violet-600 dark:text-violet-400 pt-0.5">94 / 100</div>
+                      <div className="text-2xl font-bold text-violet-600 dark:text-violet-400 pt-0.5">94 / 100</div>
                       <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">Strong Match</div>
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
                       <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Parseability</div>
-                      <div className="text-2xl font-extrabold text-ink-950 dark:text-white pt-0.5">98%</div>
+                      <div className="text-2xl font-bold text-ink-950 dark:text-white pt-0.5">98%</div>
                       <div className="text-[10px] text-ink-500 font-medium">0 Table Traps</div>
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
                       <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Keywords</div>
-                      <div className="text-2xl font-extrabold text-ink-950 dark:text-white pt-0.5">91%</div>
+                      <div className="text-2xl font-bold text-ink-950 dark:text-white pt-0.5">91%</div>
                       <div className="text-[10px] text-ink-500 font-medium">21 / 23 Matched</div>
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
                       <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Impact Density</div>
-                      <div className="text-2xl font-extrabold text-ink-950 dark:text-white pt-0.5">88%</div>
+                      <div className="text-2xl font-bold text-ink-950 dark:text-white pt-0.5">88%</div>
                       <div className="text-[10px] text-ink-500 font-medium">8 Metrics Cited</div>
                     </div>
                   </div>

@@ -268,6 +268,7 @@ const config: Config = {
         satoshi:   ["var(--font-satoshi)", "Satoshi", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         heading:   ["var(--font-satoshi)", "Satoshi", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         display:   ["var(--font-satoshi)", "Satoshi", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        title:     ["var(--font-satoshi)", "Satoshi", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         editorial: ["'Instrument Serif'", "Georgia", "serif"],
         numbers:   ["var(--font-general-sans)", "General Sans", "sans-serif"],
         numeric:   ["var(--font-general-sans)", "General Sans", "sans-serif"],
@@ -275,13 +276,25 @@ const config: Config = {
         hand:      ["var(--font-caveat)", "Caveat", "cursive"],
       },
 
+      fontWeight: {
+        thin:       "100",
+        extralight: "200",
+        light:      "300",
+        normal:     "400",
+        medium:     "500",
+        semibold:   "600",
+        bold:       "700",
+        extrabold:  "700", // Normalized to normal bold (700) for clean typography
+        black:      "700", // Normalized to normal bold (700) for clean typography
+      },
+
       fontSize: {
-        "display-xl": ["var(--text-display-xl, 3.5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
-        "display-lg": ["var(--text-display-lg, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "800" }],
-        display:      ["var(--text-display-lg, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "800" }],
-        h1:           ["var(--text-h1, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.015em", fontWeight: "800" }],
-        h2:           ["var(--text-h2, 1.875rem)", { lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "800" }],
-        h3:           ["var(--text-h3, 1.5rem)", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "750" }],
+        "display-xl": ["var(--text-display-xl, 3.5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "display-lg": ["var(--text-display-lg, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "700" }],
+        display:      ["var(--text-display-lg, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "700" }],
+        h1:           ["var(--text-h1, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.015em", fontWeight: "700" }],
+        h2:           ["var(--text-h2, 1.875rem)", { lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "700" }],
+        h3:           ["var(--text-h3, 1.5rem)", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "700" }],
         h4:           ["var(--text-h4, 1.25rem)", { lineHeight: "1.35", letterSpacing: "-0.005em", fontWeight: "700" }],
         h5:           ["var(--text-h5, 1.125rem)", { lineHeight: "1.4", letterSpacing: "0", fontWeight: "700" }],
         h6:           ["var(--text-h6, 1rem)", { lineHeight: "1.4", letterSpacing: "0", fontWeight: "700" }],

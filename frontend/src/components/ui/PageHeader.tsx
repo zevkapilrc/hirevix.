@@ -55,7 +55,7 @@ export function PageHeader({
             </div>
           )}
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#1A1535] dark:text-[#F6F4FF] tracking-tight leading-[1.12] m-0">
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-display text-[#1A1535] dark:text-[#F6F4FF] tracking-tight leading-[1.12] m-0">
             {title}
           </h1>
 

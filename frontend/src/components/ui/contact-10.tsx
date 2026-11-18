@@ -39,7 +39,7 @@ export default function Contact10() {
             <Sparkles size={12} /> Enterprise & Sales Consultation
           </span>
 
-          <h1 className="font-display font-black text-3xl sm:text-4xl text-white tracking-tight">
+          <h1 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
             Accelerate Candidate Pipeline Velocity with <span className="text-gradient">Hirevix AI</span>
           </h1>
 

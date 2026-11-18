@@ -66,7 +66,7 @@ export function HomeLearningSkills() {
             <span>Section 07 · Learning &amp; Skill Development</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
             Keep growing beyond the{" "}
             <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-violet-600 to-sky-500 dark:from-sky-400 dark:via-lavender-200 dark:to-sky-300">
               classroom.

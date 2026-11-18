@@ -122,7 +122,7 @@ export function HomeHowItWorks() {
             <span>Section 08 · How Hirevix Works</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
             A clearer way to move your career{" "}
             <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
               forward.
@@ -151,7 +151,7 @@ export function HomeHowItWorks() {
               <div>
                 {/* Step Header */}
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-lavender-100 dark:bg-ink-950 border border-border-light dark:border-border-dark flex items-center justify-center font-mono font-extrabold text-sm text-violet-600 dark:text-violet-400 shadow-2xs">
+                  <div className="w-12 h-12 rounded-2xl bg-lavender-100 dark:bg-ink-950 border border-border-light dark:border-border-dark flex items-center justify-center font-mono font-bold text-sm text-violet-600 dark:text-violet-400 shadow-2xs">
                     {step.number}
                   </div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-500 bg-lavender-50 dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">

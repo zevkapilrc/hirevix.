@@ -23,7 +23,7 @@ export function HomeFinalCta() {
         </div>
 
         {/* Headline */}
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display max-w-3xl mx-auto">
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display max-w-3xl mx-auto">
           Your next opportunity starts with{" "}
           <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
             preparation.

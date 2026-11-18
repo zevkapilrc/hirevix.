@@ -63,7 +63,7 @@ export function EmptyState({
         <Icon className="w-7 h-7 stroke-[1.5]" />
       </div>
 
-      <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#1B1535] tracking-tight mb-2 max-w-md">
+      <h3 className="font-display font-bold text-lg sm:text-xl text-[#1B1535] tracking-tight mb-2 max-w-md">
         {title}
       </h3>
 
