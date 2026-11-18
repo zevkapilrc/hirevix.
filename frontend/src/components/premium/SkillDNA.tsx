@@ -231,7 +231,7 @@ export function PremiumSkillDNA() {
             <div className="grid lg:grid-cols-2 gap-8">
               <ScrollReveal delay={0.1}>
                 <PremiumCard variant="glass" className="p-8">
-                  <h3 className="text-xl font-semibold text-[var(--color-white)] mb-6 text-center">Skill Radar</h3>
+                  <h3 className="text-xl font-bold text-[var(--color-white)] mb-6 text-center">Skill Radar</h3>
                   <RadarChart />
                   <div className="mt-6 text-center">
                     <p className="text-sm text-[var(--color-white-muted)]">
@@ -243,7 +243,7 @@ export function PremiumSkillDNA() {
 
               <ScrollReveal delay={0.2}>
                 <PremiumCard variant="glass" className="p-6">
-                  <h3 className="text-xl font-semibold text-[var(--color-white)] mb-6">Skill Breakdown</h3>
+                  <h3 className="text-xl font-bold text-[var(--color-white)] mb-6">Skill Breakdown</h3>
                   
                   {/* Category Tabs */}
                   <div className="flex flex-wrap gap-2 mb-6">
@@ -291,7 +291,7 @@ export function PremiumSkillDNA() {
             {/* Personality Traits */}
             <ScrollReveal delay={0.3}>
               <PremiumCard variant="glass" className="p-8">
-                <h3 className="text-xl font-semibold text-[var(--color-white)] mb-6">Personality Analysis</h3>
+                <h3 className="text-xl font-bold text-[var(--color-white)] mb-6">Personality Analysis</h3>
                 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {personalityTraits.map((trait, index) => (
@@ -303,7 +303,7 @@ export function PremiumSkillDNA() {
                       className="p-6 rounded-xl bg-[var(--glass-bg)] border border-[var(--glass-border)]"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <h4 className="text-lg font-semibold text-[var(--color-white)]">{trait.trait}</h4>
+                        <h4 className="text-lg font-bold text-[var(--color-white)]">{trait.trait}</h4>
                         <PremiumBadge variant="success">{trait.score}%</PremiumBadge>
                       </div>
                       <p className="text-sm text-[var(--color-white-muted)] mb-4">{trait.description}</p>
@@ -318,7 +318,7 @@ export function PremiumSkillDNA() {
             <ScrollReveal delay={0.4}>
               <PremiumCard variant="glass" className="p-8">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-semibold text-[var(--color-white)]">Growth Opportunities</h3>
+                  <h3 className="text-xl font-bold text-[var(--color-white)]">Growth Opportunities</h3>
                   <PremiumBadge variant="info">AI Recommendations</PremiumBadge>
                 </div>
                 
@@ -372,7 +372,7 @@ export function PremiumSkillDNA() {
                     <Sparkles className="w-6 h-6 text-[var(--color-burgundy)]" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-[var(--color-white)] mb-4">AI Insights</h3>
+                    <h3 className="text-xl font-bold text-[var(--color-white)] mb-4">AI Insights</h3>
                     <div className="space-y-3">
                       <div className="flex items-start gap-3">
                         <TrendingUp className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />

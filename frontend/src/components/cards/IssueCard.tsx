@@ -97,7 +97,7 @@ export function IssueCard({
       </div>
 
       {/* Title */}
-      <h4 className="font-ui font-semibold text-base text-[#1B1535] tracking-tight mb-2">
+      <h4 className="font-ui font-bold text-base text-[#1B1535] tracking-tight mb-2">
         {title}
       </h4>
 

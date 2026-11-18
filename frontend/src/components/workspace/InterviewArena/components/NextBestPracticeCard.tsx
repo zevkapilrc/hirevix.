@@ -31,7 +31,7 @@ export function NextBestPracticeCard({
             <span>Your next best practice</span>
           </div>
 
-          <h2 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
+          <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
             {topic}
           </h2>
 

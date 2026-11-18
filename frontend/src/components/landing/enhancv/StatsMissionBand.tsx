@@ -58,7 +58,7 @@ export function StatsMissionBand() {
           <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3.5">
             The Hirevix Architecture
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[var(--text-1)] tracking-tight leading-snug mb-5">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--text-1)] tracking-tight leading-snug mb-5">
             Engineered for applicants who value factual rigor over AI hype.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed font-normal">
@@ -98,7 +98,7 @@ export function StatsMissionBand() {
                     <CountUp end={stat.value} suffix={stat.suffix} />
                   </span>
                 </div>
-                <h3 className="text-base font-semibold text-[var(--text-1)] m-0 mb-1.5">
+                <h3 className="text-base font-bold text-[var(--text-1)] m-0 mb-1.5">
                   {stat.label}
                 </h3>
                 <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">

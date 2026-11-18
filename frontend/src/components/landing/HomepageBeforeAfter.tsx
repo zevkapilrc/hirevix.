@@ -37,7 +37,7 @@ export default function HomepageBeforeAfter() {
           <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3">
             Real document transformation
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[var(--text-1)] tracking-tight leading-[1.15] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[var(--text-1)] tracking-tight leading-[1.15] mb-4">
             See the difference deterministic auditing makes.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed">
@@ -62,7 +62,7 @@ export default function HomepageBeforeAfter() {
                 {/* Header with Score 42 badge */}
                 <div className="flex items-center justify-between border-b border-[var(--status-danger)]/20 pb-3 mb-4">
                   <div>
-                    <h3 className="text-base font-medium text-[var(--text-2)] m-0 line-through">
+                    <h3 className="text-base font-bold text-[var(--text-2)] m-0 line-through">
                       Alex K. &bull; Software Engineer
                     </h3>
                     <p className="font-mono text-[11px] text-[var(--text-3)] m-0">alex@mail.com &bull; Chennai</p>
@@ -119,7 +119,7 @@ export default function HomepageBeforeAfter() {
                 {/* Header with Score 88 badge */}
                 <div className="flex items-center justify-between border-b border-[var(--status-success)]/20 pb-3 mb-4">
                   <div>
-                    <h3 className="text-base font-semibold text-[var(--text-1)] m-0">
+                    <h3 className="text-base font-bold text-[var(--text-1)] m-0">
                       Alex Kumar &bull; Full Stack Software Engineer
                     </h3>
                     <p className="font-mono text-[11px] font-medium text-[var(--wine-700)] m-0">
@@ -207,7 +207,7 @@ export default function HomepageBeforeAfter() {
             <div className="w-8 h-8 rounded-full bg-[var(--wine-50)] text-[var(--wine-700)] border border-[var(--hairline)] flex items-center justify-center font-medium text-sm mb-3">
               1
             </div>
-            <h4 className="font-semibold text-base text-[var(--text-1)] mb-1">
+            <h4 className="font-bold text-base text-[var(--text-1)] mb-1">
               Keywords added
             </h4>
             <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">
@@ -219,7 +219,7 @@ export default function HomepageBeforeAfter() {
             <div className="w-8 h-8 rounded-full bg-[var(--status-success-bg)] text-[var(--status-success)] border border-[var(--status-success)]/20 flex items-center justify-center font-medium text-sm mb-3">
               2
             </div>
-            <h4 className="font-semibold text-base text-[var(--text-1)] mb-1">
+            <h4 className="font-bold text-base text-[var(--text-1)] mb-1">
               Bullets rewritten
             </h4>
             <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">
@@ -231,7 +231,7 @@ export default function HomepageBeforeAfter() {
             <div className="w-8 h-8 rounded-full bg-[var(--wine-50)] text-[var(--wine-700)] border border-[var(--hairline)] flex items-center justify-center font-medium text-sm mb-3">
               3
             </div>
-            <h4 className="font-semibold text-base text-[var(--text-1)] mb-1">
+            <h4 className="font-bold text-base text-[var(--text-1)] mb-1">
               Format fixed
             </h4>
             <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">

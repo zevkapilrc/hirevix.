@@ -49,7 +49,7 @@ export default function AboutPage() {
         </div>
 
         {/* Serif Headline with Italic Accent */}
-        <h1 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl text-[#17143F] tracking-tight leading-[1.1] mb-10">
+        <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#17143F] tracking-tight leading-[1.1] mb-10">
           To anyone who has sent a hundred resumes into an{" "}
           <span className="italic font-serif text-[#6941F5]">electronic void.</span>
         </h1>
@@ -95,7 +95,7 @@ export default function AboutPage() {
             <span className="text-[11px] font-mono uppercase text-[#51607A] tracking-wider block mb-1">
               ENGINEERING PILLARS
             </span>
-            <h2 className="font-display font-medium text-2xl sm:text-3xl text-[#17143F]">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#17143F]">
               How we build every tool in Hirevix
             </h2>
           </div>
@@ -110,7 +110,7 @@ export default function AboutPage() {
                   <span className="font-mono text-xs font-bold text-[#6941F5] uppercase tracking-wider block mb-2">
                     Pillar {p.number}
                   </span>
-                  <h3 className="font-display font-semibold text-lg text-[#17143F] mb-2 leading-snug">
+                  <h3 className="font-display font-bold text-lg text-[#17143F] mb-2 leading-snug">
                     {p.title}
                   </h3>
                   <p className="text-xs text-[#51607A] leading-relaxed">
@@ -128,7 +128,7 @@ export default function AboutPage() {
             <span className="text-[11px] font-mono uppercase text-[#51607A] tracking-wider block mb-1">
               PUBLIC DISPATCH
             </span>
-            <h2 className="font-display font-medium text-2xl text-[#17143F]">
+            <h2 className="font-display font-bold text-2xl text-[#17143F]">
               What we are shipping
             </h2>
             <p className="text-xs text-[#51607A] mt-1">
@@ -154,7 +154,7 @@ export default function AboutPage() {
                     {m.status}
                   </span>
                 </div>
-                <h4 className="font-medium text-sm text-[#17143F] mb-1 leading-snug">{m.title}</h4>
+                <h4 className="font-bold text-sm text-[#17143F] mb-1 leading-snug">{m.title}</h4>
                 <p className="text-[11px] text-[#51607A] leading-relaxed">{m.desc}</p>
               </div>
             ))}
@@ -164,7 +164,7 @@ export default function AboutPage() {
         {/* ── Direct Dispatch Note ── */}
         <section className="my-12 p-8 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
           <div>
-            <h3 className="font-display font-medium text-xl text-[#17143F]">Have a suggestion or an edge case?</h3>
+            <h3 className="font-display font-bold text-xl text-[#17143F]">Have a suggestion or an edge case?</h3>
             <p className="text-xs text-[#51607A] mt-1 max-w-md leading-relaxed">
               Our engineering team reads every bug report, parser anomaly, and student feedback note within 24 hours.
             </p>

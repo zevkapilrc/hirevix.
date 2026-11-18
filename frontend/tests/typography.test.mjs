@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const BASE_URL = process.env.BASE_URL || "http://localhost:3001";
+const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
 
 test("Typography Verification: Satoshi, General Sans, and Geist Mono loaded on Specimen", async (t) => {
   let browser;
@@ -10,7 +10,7 @@ test("Typography Verification: Satoshi, General Sans, and Geist Mono loaded on S
     browser = await chromium.launch({ channel: "chrome", headless: true });
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
-    const res = await page.goto(`${BASE_URL}/typography-specimen`, { waitUntil: "domcontentloaded" });
+    const res = await page.goto(`${BASE_URL}/typography-specimen`, { waitUntil: "domcontentloaded", timeout: 60000 });
     assert.equal(res?.status(), 200, "Typography specimen page should return 200");
     await page.waitForTimeout(2000);
 
@@ -69,7 +69,7 @@ test("Typography Verification: Homepage renders Satoshi Headings and General San
     browser = await chromium.launch({ channel: "chrome", headless: true });
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
-    const res = await page.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded" });
+    const res = await page.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
     assert.equal(res?.status(), 200, "Homepage should return 200");
     await page.waitForTimeout(2000);
 

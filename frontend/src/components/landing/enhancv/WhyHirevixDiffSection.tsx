@@ -69,7 +69,7 @@ export function WhyHirevixDiffSection({ insights = [] }: WhyHirevixDiffSectionPr
             <ShieldCheck size={13} strokeWidth={1.5} className="text-[var(--wine-600)]" />
             <span>Architectural Integrity</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
             Why Hirevix is different.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">
@@ -96,7 +96,7 @@ export function WhyHirevixDiffSection({ insights = [] }: WhyHirevixDiffSectionPr
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-semibold text-[var(--text-1)] tracking-tight mb-2 m-0">
+                  <h3 className="text-lg font-bold text-[var(--text-1)] tracking-tight mb-2 m-0">
                     {pillar.title}
                   </h3>
 
@@ -119,7 +119,7 @@ export function WhyHirevixDiffSection({ insights = [] }: WhyHirevixDiffSectionPr
           <div className="mt-20 pt-16 border-t border-[var(--hairline)] max-w-5xl mx-auto text-left">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h3 className="text-xl font-semibold text-[var(--text-1)] m-0">
+                <h3 className="text-xl font-bold text-[var(--text-1)] m-0">
                   Engineering Insights &amp; Research
                 </h3>
                 <p className="text-xs text-[var(--text-2)] mt-1 m-0">
@@ -145,7 +145,7 @@ export function WhyHirevixDiffSection({ insights = [] }: WhyHirevixDiffSectionPr
                   <div className="text-[10px] font-mono text-[var(--text-3)] mb-2">
                     {item.date} &bull; {item.readTime}
                   </div>
-                  <h4 className="text-sm font-semibold text-[var(--text-1)] group-hover:text-[var(--wine-600)] transition-colors m-0 leading-snug">
+                  <h4 className="text-sm font-bold text-[var(--text-1)] group-hover:text-[var(--wine-600)] transition-colors m-0 leading-snug">
                     {item.title}
                   </h4>
                 </Link>

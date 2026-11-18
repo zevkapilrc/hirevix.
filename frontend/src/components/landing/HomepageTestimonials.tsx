@@ -27,7 +27,7 @@ export default function HomepageTestimonials() {
             <span>Verified Candidate Intelligence</span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#1B1535] tracking-tight leading-[1.12] mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#1B1535] tracking-tight leading-[1.12] mb-4">
             Trusted by{" "}
             <span className="text-[#17143F] italic font-serif">students</span>{" "}
             &amp; early-career professionals

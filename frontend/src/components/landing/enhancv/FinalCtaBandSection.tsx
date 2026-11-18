@@ -37,7 +37,7 @@ export function FinalCtaBandSection() {
         </div>
 
         {/* Headline */}
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold text-white tracking-[-0.035em] leading-[1.08] m-0">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-[-0.035em] leading-[1.08] m-0">
           Your resume is an extension of you. Make it unmistakable.
         </h2>
 

@@ -53,7 +53,7 @@ export function CareerIntelligenceDiscoveryCard({
               </span>
             )}
           </div>
-          <h4 className="text-sm font-semibold text-[#172B45] group-hover:text-[#6941F5] transition-colors">
+          <h4 className="text-sm font-bold text-[#172B45] group-hover:text-[#6941F5] transition-colors">
             {title}
           </h4>
           {subtitle && (
@@ -173,7 +173,7 @@ export function CareerIntelligenceDiscoveryCard({
           )}
         </div>
 
-        <h3 className="text-base font-semibold text-[#172B45] group-hover:text-[#6941F5] transition-colors leading-snug">
+        <h3 className="text-base font-bold text-[#172B45] group-hover:text-[#6941F5] transition-colors leading-snug">
           {title}
         </h3>
         {subtitle && (

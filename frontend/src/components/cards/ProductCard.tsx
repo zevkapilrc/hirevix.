@@ -110,7 +110,7 @@ export function ProductCard({
         </div>
 
         <div>
-          <h3 className="font-ui font-semibold text-lg text-[#120D2B] tracking-tight group-hover:text-[#6941F5] transition-colors">
+          <h3 className="font-ui font-bold text-lg text-[#120D2B] tracking-tight group-hover:text-[#6941F5] transition-colors">
             {title}
           </h3>
           <p className="font-ui text-[15px] leading-relaxed text-[#6B6585] mt-1 line-clamp-2">

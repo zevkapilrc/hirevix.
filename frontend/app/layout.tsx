@@ -57,14 +57,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${fontSatoshi.variable} ${fontGeneralSans.variable} ${fontGeistMono.variable} ${fontHand.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body className="bg-white text-ink-950 min-h-screen antialiased selection:bg-lavender-200 selection:text-violet-600 font-sans">
         {/* Pinned 2px purple scroll progress bar */}
         <ScrollProgressBar />

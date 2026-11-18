@@ -597,7 +597,7 @@ export function LeftEditorPanel({
                 </span>
                 <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#E8F6EF] text-[#1F8A5B]">Evidence</span>
               </div>
-              <h5 className="text-xs font-semibold text-[#172B45] mb-1">
+              <h5 className="text-xs font-bold text-[#172B45] mb-1">
                 Make your skills easier to demonstrate
               </h5>
               <p className="text-[11px] text-[#536174] leading-relaxed mb-3">

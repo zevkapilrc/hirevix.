@@ -39,7 +39,7 @@ export default function HomepageHero() {
             </div>
 
             {/* Display Headline: Apple Typography */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[64px] text-[var(--text)] font-semibold leading-[1.05] tracking-[-0.035em] mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-[64px] text-[var(--text)] font-extrabold leading-[1.05] tracking-[-0.035em] mb-6">
               Your AI Career Operating System.
             </h1>
 

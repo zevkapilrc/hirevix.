@@ -52,7 +52,7 @@ export function RecentPracticeList({
     <div className="w-full bg-white dark:bg-[#141416] rounded-xl border border-[#E5E7EB] dark:border-neutral-800 p-6 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-colors flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-semibold text-[#111827] dark:text-white m-0">
+          <h3 className="text-base font-bold text-[#111827] dark:text-white m-0">
             Recent practice
           </h3>
           <button

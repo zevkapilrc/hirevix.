@@ -236,7 +236,7 @@ export function WholeJobSearchSection() {
           <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3.5">
             Unified Ecosystem
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
             One place for your whole job search.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">
@@ -291,7 +291,7 @@ export function WholeJobSearchSection() {
               {/* Left Column: Description, Bullets & CTA (7 Cols) */}
               <div className="md:col-span-7 space-y-5">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-[var(--text-1)] tracking-tight leading-snug m-0">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight leading-snug m-0">
                     {activeTool.headline}
                   </h3>
                   <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed mt-2 m-0">

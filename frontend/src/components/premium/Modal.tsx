@@ -65,7 +65,7 @@ export function PremiumModal({
               {/* Header */}
               {title && (
                 <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--glass-border)]">
-                  <h2 className="text-lg font-semibold text-[var(--color-white)] font-display">
+                  <h2 className="text-lg font-extrabold text-[var(--color-white)] font-display">
                     {title}
                   </h2>
                   <motion.button

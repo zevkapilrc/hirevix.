@@ -50,7 +50,7 @@ export default function UniversitiesPage() {
             <span className="text-xs font-mono uppercase tracking-wider text-[#3D66A8] font-semibold">
               Higher Education & Placement Cells
             </span>
-            <h1 className="font-display font-semibold text-3xl sm:text-5xl text-[#120D2B] mt-2 tracking-tight leading-[1.15]">
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#120D2B] mt-2 tracking-tight leading-[1.15]">
               Empower your campus placement cell with <span className="text-[#17143F] italic">cohort ATS readiness.</span>
             </h1>
             <p className="text-base text-[#6B6585] mt-4 max-w-xl leading-relaxed">
@@ -72,7 +72,7 @@ export default function UniversitiesPage() {
           {/* Book a Demo Form Card */}
           <div className="lg:col-span-5">
             <Card padding="lg" className="bg-white border-[#CFD7E2] shadow-md">
-              <h3 className="font-display font-semibold text-xl text-[#120D2B] mb-1">
+              <h3 className="font-display font-bold text-xl text-[#120D2B] mb-1">
                 Book a Campus Demo
               </h3>
               <p className="text-xs text-[#6B6585] mb-6">
@@ -82,7 +82,7 @@ export default function UniversitiesPage() {
               {submitted ? (
                 <div className="p-6 bg-[#F0FAF4] rounded-card border border-[#D0F0DE] text-center space-y-2">
                   <CheckCircle2 className="w-8 h-8 text-[#1F8A5B] mx-auto" />
-                  <h4 className="font-semibold text-sm text-[#120D2B]">Demo Request Received</h4>
+                  <h4 className="font-bold text-sm text-[#120D2B]">Demo Request Received</h4>
                   <p className="text-xs text-[#4A3F45]">
                     We will contact you at {formData.email} within 24 hours to schedule a live cohort walkthrough.
                   </p>
@@ -145,7 +145,7 @@ export default function UniversitiesPage() {
                 <span className="text-xs font-mono font-semibold text-[#17143F] uppercase tracking-wider">
                   NIT Surathkal · Batch of 2026
                 </span>
-                <h3 className="font-display font-semibold text-xl text-[#120D2B] mt-0.5">
+                <h3 className="font-display font-bold text-xl text-[#120D2B] mt-0.5">
                   Cohort ATS Readiness Heatmap
                 </h3>
               </div>
@@ -192,7 +192,7 @@ export default function UniversitiesPage() {
         <section className="my-20 p-8 rounded-card bg-[#0B1D33] text-white">
           <div className="max-w-2xl">
             <ShieldCheck className="w-8 h-8 text-[#CFD7E2] mb-3" />
-            <h3 className="font-display font-semibold text-2xl text-white">
+            <h3 className="font-display font-bold text-2xl text-white">
               Institutional Privacy & Data Isolation
             </h3>
             <p className="text-xs text-[#CFD7E2]/80 mt-2 leading-relaxed">

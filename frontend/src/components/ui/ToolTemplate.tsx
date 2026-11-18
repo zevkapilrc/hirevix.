@@ -71,7 +71,7 @@ export function ToolTemplate({
             <span>{moduleTag}</span>
           </div>
 
-          <h1 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl text-[#172B45] tracking-tight leading-[1.15] max-w-3xl mx-auto mb-4">
+          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#172B45] tracking-tight leading-[1.15] max-w-3xl mx-auto mb-4">
             {title}
           </h1>
 
@@ -86,7 +86,7 @@ export function ToolTemplate({
             {/* Input Panel (Left: 5 cols) */}
             <div className="lg:col-span-5 bg-white border border-[#E5EAF1] rounded-[16px] p-6 sm:p-8 shadow-sm">
               <div className="mb-6">
-                <h2 className="font-display font-semibold text-xl text-[#172B45] mb-1">
+                <h2 className="font-display font-extrabold text-xl text-[#172B45] mb-1">
                   {inputTitle}
                 </h2>
                 {inputDescription && (
@@ -102,7 +102,7 @@ export function ToolTemplate({
             <div className="lg:col-span-7 bg-white border border-[#E5EAF1] rounded-[16px] p-6 sm:p-8 shadow-sm sticky top-24">
               <div className="flex items-center justify-between pb-4 border-b border-[#E5EAF1] mb-6">
                 <div>
-                  <h3 className="font-display font-semibold text-xl text-[#172B45]">
+                  <h3 className="font-display font-bold text-xl text-[#172B45]">
                     {resultTitle}
                   </h3>
                   {resultDescription && (
@@ -139,7 +139,7 @@ export function ToolTemplate({
                     <div className="w-8 h-8 rounded-full bg-[#6941F5] text-white flex items-center justify-center font-mono font-bold text-sm mb-4">
                       0{idx + 1}
                     </div>
-                    <h4 className="font-display font-semibold text-lg text-[#172B45] mb-2">
+                    <h4 className="font-display font-bold text-lg text-[#172B45] mb-2">
                       {step.title}
                     </h4>
                     <p className="text-sm text-[#536174] leading-relaxed">
@@ -177,7 +177,7 @@ export function ToolTemplate({
                     className="text-[#6B6585] group-hover:text-[#6941F5] group-hover:translate-x-1 transition-all"
                   />
                 </div>
-                <h4 className="font-display font-semibold text-base text-[#172B45] group-hover:text-[#6941F5] transition-colors mb-1.5">
+                <h4 className="font-display font-bold text-base text-[#172B45] group-hover:text-[#6941F5] transition-colors mb-1.5">
                   {tool.title}
                 </h4>
                 <p className="text-xs text-[#536174] leading-relaxed">
@@ -191,7 +191,7 @@ export function ToolTemplate({
         {/* ── 05. FINAL CTA BAND (#0B1D33 Dark Wine) ── */}
         <section className="py-16 bg-[#0B1D33] text-white">
           <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 text-center space-y-6">
-            <h2 className="font-display font-medium text-3xl sm:text-4xl text-white tracking-tight">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
               {ctaHeadline}
             </h2>
             <p className="text-base text-[#CFD7E2] max-w-2xl mx-auto leading-relaxed">

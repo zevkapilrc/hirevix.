@@ -168,7 +168,7 @@ def solve_problem(data):
                   Twin Diagnostics
                 </span>
               </div>
-              <h4 className="text-sm font-semibold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+              <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
                 Prepare for your next step
               </h4>
               <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">
@@ -194,7 +194,7 @@ def solve_problem(data):
                   Missions
                 </span>
               </div>
-              <h4 className="text-sm font-semibold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+              <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
                 Keep building role readiness
               </h4>
               <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">

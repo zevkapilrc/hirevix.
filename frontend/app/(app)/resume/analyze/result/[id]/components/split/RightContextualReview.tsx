@@ -73,7 +73,7 @@ export function RightContextualReview({
         {/* 17. Category Review Overview (Clean editorial list) */}
         <div className="space-y-2">
           <div className="flex items-baseline justify-between">
-            <h3 className="text-xs font-semibold text-[#1C1917]">
+            <h3 className="text-xs font-bold text-[#1C1917]">
               {sectionDisplayName} Review
             </h3>
             <span className="text-[11px] text-[#6B6585]">

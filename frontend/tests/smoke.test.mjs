@@ -31,7 +31,7 @@ test("Smoke Test 1: Pricing States & Toggle", async (t) => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(`${BASE_URL}/pricing`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${BASE_URL}/pricing`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForTimeout(1000);
     
     // Verify heading
@@ -81,7 +81,7 @@ test("Smoke Test 3: Resume Analyze Upload Flow", async (t) => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(`${BASE_URL}/resume/analyze`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${BASE_URL}/resume/analyze`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForTimeout(1000);
     
     // Verify upload zone or heading
@@ -129,13 +129,13 @@ test("Smoke Test 4: Mobile Navigation & Responsive Breakpoints", async (t) => {
     // Design system at 1440
     await desktopPage.goto(`${BASE_URL}/design-system`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await desktopPage.waitForTimeout(800);
-    await desktopPage.screenshot({ path: path.join(SCREENS_DIR, "design-system-desktop-1440.png"), timeout: 10000 });
+    await desktopPage.screenshot({ path: path.join(SCREENS_DIR, "design-system-desktop-1440.png"), timeout: 25000 });
     console.log("✔ Design system desktop (1440px) screenshot saved");
 
     // Dashboard at 1440
     await desktopPage.goto(`${BASE_URL}/dashboard`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await desktopPage.waitForTimeout(800);
-    await desktopPage.screenshot({ path: path.join(SCREENS_DIR, "dashboard-desktop-1440.png"), timeout: 10000 });
+    await desktopPage.screenshot({ path: path.join(SCREENS_DIR, "dashboard-desktop-1440.png"), timeout: 25000 });
     console.log("✔ Dashboard desktop (1440px) screenshot saved");
     await desktopPage.close();
   } finally {

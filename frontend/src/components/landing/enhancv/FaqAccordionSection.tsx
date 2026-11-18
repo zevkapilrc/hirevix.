@@ -83,7 +83,7 @@ export function FaqAccordionSection() {
             <HelpCircle size={13} strokeWidth={1.5} className="text-[var(--wine-600)]" />
             <span>Honest Answers</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
             Frequently asked questions.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">

@@ -120,7 +120,7 @@ export function PremiumFeaturesSection() {
                   
                   {/* Content */}
                   <div className="space-y-2">
-                    <h3 className="text-lg font-semibold text-[var(--color-white)] font-display">
+                    <h3 className="text-lg font-bold text-[var(--color-white)] font-display">
                       {module.name}
                     </h3>
                     <p className="text-sm text-[var(--color-white-muted)] leading-relaxed">
@@ -169,7 +169,7 @@ export function PremiumFeaturesSection() {
                     <benefit.icon className="w-6 h-6 text-[var(--color-burgundy)]" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-lg font-semibold text-[var(--color-white)]">{benefit.title}</h4>
+                    <h4 className="text-lg font-bold text-[var(--color-white)]">{benefit.title}</h4>
                     <p className="text-sm text-[var(--color-white-muted)]">{benefit.desc}</p>
                   </div>
                 </motion.div>

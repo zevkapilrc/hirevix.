@@ -22,7 +22,7 @@ export default function HomepageFeaturesGrid() {
           <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#6B6585] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E7E3F5]/40 inline-block mb-3">
             Connected Career OS
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] text-[#1B1535] font-semibold tracking-tight leading-[1.12]">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] text-[#1B1535] font-extrabold tracking-tight leading-[1.12]">
             Six dedicated engines. One unified system.
           </h2>
           <p className="font-ui text-base sm:text-lg text-[#6B6585] mt-3 leading-relaxed">
@@ -45,7 +45,7 @@ export default function HomepageFeaturesGrid() {
                     <span className="text-xs font-mono text-[#6B6585] font-bold uppercase tracking-wider">
                       Resume &amp; ATS Studio
                     </span>
-                    <h3 className="text-xl font-ui font-semibold text-[#1B1535] mt-0.5">
+                    <h3 className="text-xl font-ui font-bold text-[#1B1535] mt-0.5">
                       Deterministic 28-Point ATS Scanner &amp; Typesetting Studio
                     </h3>
                   </div>
@@ -104,7 +104,7 @@ export default function HomepageFeaturesGrid() {
               <span className="text-xs font-mono text-[#6B6585] font-bold uppercase tracking-wider">
                 Trajectory &amp; Radar
               </span>
-              <h3 className="text-lg font-ui font-semibold text-[#1B1535] mt-1 mb-2">
+              <h3 className="text-lg font-ui font-bold text-[#1B1535] mt-1 mb-2">
                 Multi-Axis Skill Radar &amp; Trajectory
               </h3>
               <p className="text-xs font-ui text-[#6B6585] leading-relaxed mb-5">
@@ -149,7 +149,7 @@ export default function HomepageFeaturesGrid() {
               <span className="text-xs font-mono text-[#6B6585] font-bold uppercase tracking-wider">
                 Simulation Arena
               </span>
-              <h3 className="text-lg font-ui font-semibold text-[#1B1535] mt-1 mb-2">
+              <h3 className="text-lg font-ui font-bold text-[#1B1535] mt-1 mb-2">
                 STAR Framework Interview Arena
               </h3>
               <p className="text-xs font-ui text-[#6B6585] leading-relaxed mb-5">
@@ -195,7 +195,7 @@ export default function HomepageFeaturesGrid() {
               <span className="text-xs font-mono text-[#6B6585] font-bold uppercase tracking-wider">
                 Requisition Matching
               </span>
-              <h3 className="text-lg font-ui font-semibold text-[#1B1535] mt-1 mb-2">
+              <h3 className="text-lg font-ui font-bold text-[#1B1535] mt-1 mb-2">
                 Requisition-Level Job Fit Intelligence
               </h3>
               <p className="text-xs font-ui text-[#6B6585] leading-relaxed mb-5">
@@ -235,7 +235,7 @@ export default function HomepageFeaturesGrid() {
               <span className="text-xs font-mono text-[#6B6585] font-bold uppercase tracking-wider">
                 Skill DNA
               </span>
-              <h3 className="text-lg font-ui font-semibold text-[#1B1535] mt-1 mb-2">
+              <h3 className="text-lg font-ui font-bold text-[#1B1535] mt-1 mb-2">
                 Skill Gap &amp; Verified Learning Roadmap
               </h3>
               <p className="text-xs font-ui text-[#6B6585] leading-relaxed mb-5">
@@ -281,7 +281,7 @@ export default function HomepageFeaturesGrid() {
               <span className="text-xs font-mono text-[#E5DED3]/70 font-semibold uppercase tracking-wider">
                 AI Intelligence Core
               </span>
-              <h3 className="text-lg font-ui font-semibold text-white mt-1 mb-2">
+              <h3 className="text-lg font-ui font-bold text-white mt-1 mb-2">
                 Helix AI Copilot Engine
               </h3>
               <p className="text-xs font-ui text-[#E5DED3]/70 leading-relaxed mb-5">

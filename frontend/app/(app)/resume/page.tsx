@@ -177,7 +177,7 @@ export default function ResumeSuitePage() {
                         <div className="w-9 h-9 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center mx-auto mb-2">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <h4 className="text-xs font-semibold text-[#17143F] m-0">{feat.title}</h4>
+                        <h4 className="text-xs font-bold text-[#17143F] m-0">{feat.title}</h4>
                         <p className="text-[10.5px] text-[#51607A] m-0 mt-0.5">{feat.desc}</p>
                       </div>
                     );
@@ -205,7 +205,7 @@ export default function ResumeSuitePage() {
                         {step.step}
                       </div>
                       <div>
-                        <h4 className="text-xs font-semibold text-[#17143F] m-0">{step.title}</h4>
+                        <h4 className="text-xs font-bold text-[#17143F] m-0">{step.title}</h4>
                         <p className="text-[11px] text-[#51607A] m-0 mt-0.5">{step.desc}</p>
                       </div>
                     </div>
@@ -314,7 +314,7 @@ export default function ResumeSuitePage() {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-sm text-[#17143F]">ATS Verifiable</h3>
+                    <h3 className="font-bold text-sm text-[#17143F]">ATS Verifiable</h3>
                     <p className="text-xs text-[#51607A] mt-1">Single-stream document structure tested on top applicant trackers.</p>
                   </div>
                 </div>
@@ -324,7 +324,7 @@ export default function ResumeSuitePage() {
                     <Lock className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-sm text-[#17143F]">Privacy First</h3>
+                    <h3 className="font-bold text-sm text-[#17143F]">Privacy First</h3>
                     <p className="text-xs text-[#51607A] mt-1">Zero data scraping or sharing. User data remains encrypted and isolated.</p>
                   </div>
                 </div>
@@ -334,7 +334,7 @@ export default function ResumeSuitePage() {
                     <Zap className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-sm text-[#17143F]">Instant Feedback</h3>
+                    <h3 className="font-bold text-sm text-[#17143F]">Instant Feedback</h3>
                     <p className="text-xs text-[#51607A] mt-1">Live score updates as you type and edit bullet points.</p>
                   </div>
                 </div>
@@ -344,7 +344,7 @@ export default function ResumeSuitePage() {
                     <Download className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-sm text-[#17143F]">True Vector PDF</h3>
+                    <h3 className="font-bold text-sm text-[#17143F]">True Vector PDF</h3>
                     <p className="text-xs text-[#51607A] mt-1">Selectable text coordinates with zero bitmap rendering artifacts.</p>
                   </div>
                 </div>

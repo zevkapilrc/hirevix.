@@ -101,7 +101,7 @@ export default function HowItWorksSection() {
 
                 {/* Text */}
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-serif text-lg font-semibold text-[#111827] tracking-tight">
+                  <h3 className="font-serif text-lg font-bold text-[#111827] tracking-tight">
                     {step.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed max-w-xs mx-auto">

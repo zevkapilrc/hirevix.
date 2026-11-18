@@ -124,7 +124,7 @@ export function PremiumResumeBuilder() {
         {/* Left Sidebar - Templates */}
         <aside className="w-72 border-r border-[var(--glass-border)] p-6 space-y-6">
           <div>
-            <h3 className="text-sm font-semibold text-[var(--color-white)] mb-4">Templates</h3>
+            <h3 className="text-sm font-bold text-[var(--color-white)] mb-4">Templates</h3>
             <div className="space-y-3">
               {templates.map((template) => (
                 <motion.button
@@ -187,7 +187,7 @@ export function PremiumResumeBuilder() {
                 <PremiumCard variant="glass" className="p-8">
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xl font-semibold text-[var(--color-white)] font-display">
+                      <h3 className="text-xl font-bold text-[var(--color-white)] font-display">
                         {sections.find(s => s.id === activeSection)?.label}
                       </h3>
                       <PremiumBadge variant="info">AI Suggestions Available</PremiumBadge>
@@ -289,7 +289,7 @@ export function PremiumResumeBuilder() {
                 <div className="h-full flex flex-col">
                   {/* Preview Header */}
                   <div className="flex items-center justify-between p-4 border-b border-[var(--glass-border)]">
-                    <h3 className="text-sm font-semibold text-[var(--color-white)]">Live Preview</h3>
+                    <h3 className="text-sm font-bold text-[var(--color-white)]">Live Preview</h3>
                     <motion.button
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
@@ -329,7 +329,7 @@ export function PremiumResumeBuilder() {
                             <h2 className="text-lg font-bold text-gray-900 mb-3">Experience</h2>
                             <div className="space-y-4">
                               <div>
-                                <h3 className="text-base font-semibold text-gray-900">Senior Developer</h3>
+                                <h3 className="text-base font-bold text-gray-900">Senior Developer</h3>
                                 <p className="text-sm text-gray-600">TechCorp • 2020 - Present</p>
                                 <p className="text-sm text-gray-500 mt-1">Led development of core platform features</p>
                               </div>

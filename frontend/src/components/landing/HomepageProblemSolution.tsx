@@ -63,7 +63,7 @@ export default function HomepageProblemSolution() {
             <ShieldAlert size={14} strokeWidth={1.5} className="text-[var(--status-danger)]" />
             <span>The hiring filter reality</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
             Why qualified applicants get filtered out before recruiter review.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed max-w-xl mx-auto">
@@ -134,7 +134,7 @@ export default function HomepageProblemSolution() {
                         {flaw.impact}
                       </span>
                     </div>
-                    <h4 className="text-sm font-semibold text-[var(--text-1)] m-0">
+                    <h4 className="text-sm font-bold text-[var(--text-1)] m-0">
                       {flaw.title}
                     </h4>
                   </div>
@@ -153,7 +153,7 @@ export default function HomepageProblemSolution() {
                     Penalty: {FLAWS[activeFlawIndex].impact}
                   </span>
                 </div>
-                <h3 className="text-xl font-semibold text-[var(--text-1)] m-0">
+                <h3 className="text-xl font-bold text-[var(--text-1)] m-0">
                   {FLAWS[activeFlawIndex].title}
                 </h3>
                 <p className="text-sm text-[var(--text-2)] leading-relaxed mt-2 m-0">
@@ -193,7 +193,7 @@ export default function HomepageProblemSolution() {
                 <span className="px-3 py-1 rounded-full bg-[var(--wine-50)] text-[var(--wine-800)] border border-[var(--hairline)] text-xs font-mono font-medium tracking-wide">
                   Mathematical calibration
                 </span>
-                <h3 className="text-2xl font-semibold text-[var(--text-1)] mt-2 m-0">
+                <h3 className="text-2xl font-bold text-[var(--text-1)] mt-2 m-0">
                   Deterministic ATS compliance guarantee
                 </h3>
               </div>
@@ -212,7 +212,7 @@ export default function HomepageProblemSolution() {
                 <div className="w-8 h-8 rounded-full bg-[var(--wine-50)] text-[var(--wine-700)] flex items-center justify-center border border-[var(--hairline)]">
                   <FileCheck2 size={16} strokeWidth={1.5} />
                 </div>
-                <h4 className="text-sm font-semibold text-[var(--text-1)] m-0">Single-column flow</h4>
+                <h4 className="text-sm font-bold text-[var(--text-1)] m-0">Single-column flow</h4>
                 <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">
                   Guaranteed Workday, Greenhouse and Taleo optical OCR extraction with zero garbled characters or dropped sections.
                 </p>
@@ -222,7 +222,7 @@ export default function HomepageProblemSolution() {
                 <div className="w-8 h-8 rounded-full bg-[var(--status-success-bg)] text-[var(--status-success)] flex items-center justify-center border border-[var(--status-success)]/20">
                   <Sliders size={16} strokeWidth={1.5} />
                 </div>
-                <h4 className="text-sm font-semibold text-[var(--text-1)] m-0">Google XYZ impact</h4>
+                <h4 className="text-sm font-bold text-[var(--text-1)] m-0">Google XYZ impact</h4>
                 <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">
                   Every duty bullet formatted with verifiable numerical metrics, scale multipliers, and measurable business outcomes.
                 </p>
@@ -232,7 +232,7 @@ export default function HomepageProblemSolution() {
                 <div className="w-8 h-8 rounded-full bg-[var(--wine-50)] text-[var(--wine-700)] flex items-center justify-center border border-[var(--hairline)]">
                   <Layers size={16} strokeWidth={1.5} />
                 </div>
-                <h4 className="text-sm font-semibold text-[var(--text-1)] m-0">Target keyword matrix</h4>
+                <h4 className="text-sm font-bold text-[var(--text-1)] m-0">Target keyword matrix</h4>
                 <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">
                   Contextually paired with real enterprise requisitions to satisfy semantic screening algorithms without keyword stuffing.
                 </p>

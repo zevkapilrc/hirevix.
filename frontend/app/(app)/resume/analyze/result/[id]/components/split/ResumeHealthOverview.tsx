@@ -119,7 +119,7 @@ export function ResumeHealthOverview({
               </span>
             </div>
 
-            <h3 className="text-xs font-semibold text-[#1C1917] leading-snug">
+            <h3 className="text-xs font-bold text-[#1C1917] leading-snug">
               Your experience is strong, but your achievements lack measurable impact.
             </h3>
 

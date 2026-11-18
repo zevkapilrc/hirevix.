@@ -130,7 +130,7 @@ export function TemplateDocumentPreview({
       {/* ── 3. CARD METADATA ── */}
       <div className="space-y-1.5 pt-0.5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-ui font-semibold text-navy-900 group-hover:text-[#6941F5] transition-colors truncate m-0">
+          <h3 className="text-sm font-ui font-bold text-navy-900 group-hover:text-[#6941F5] transition-colors truncate m-0">
             {template.name}
           </h3>
           <span className="text-[10px] font-data font-medium text-[#6B6585] shrink-0">

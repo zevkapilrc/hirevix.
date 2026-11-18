@@ -30,7 +30,7 @@ export function CareerRadarEmptyState() {
           <span className="px-3 py-1 rounded-full bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2] text-xs font-medium">
             Career path
           </span>
-          <h2 className="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight m-0">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight m-0">
             Build your career foundation.
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto m-0">

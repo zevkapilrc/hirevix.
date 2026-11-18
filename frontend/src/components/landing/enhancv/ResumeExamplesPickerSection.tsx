@@ -97,7 +97,7 @@ export function ResumeExamplesPickerSection() {
           <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3.5">
             Role-Calibrated Standards
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
             Real resume examples for high-impact roles.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">
@@ -178,7 +178,7 @@ export function ResumeExamplesPickerSection() {
                 {/* Document Header */}
                 <div className="flex items-start justify-between border-b border-[var(--hairline)] pb-4">
                   <div>
-                    <h3 className="text-base font-semibold text-[var(--text-1)] m-0">
+                    <h3 className="text-base font-bold text-[var(--text-1)] m-0">
                       {activeRole.candidateName}
                     </h3>
                     <p className="text-xs text-[var(--wine-700)] font-medium mt-0.5 m-0">

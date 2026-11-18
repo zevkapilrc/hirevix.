@@ -75,7 +75,7 @@ export function QuickQuestionCard({
 
       {/* Question Body */}
       <div className="py-5">
-        <h3 className="text-lg sm:text-xl font-medium text-[#111827] dark:text-white leading-relaxed m-0">
+        <h3 className="text-lg sm:text-xl font-bold text-[#111827] dark:text-white leading-relaxed m-0">
           &ldquo;{questionText}&rdquo;
         </h3>
 

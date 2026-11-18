@@ -87,7 +87,7 @@ export const Modal: React.FC<ModalProps> = ({
             <div className="flex items-start justify-between px-6 sm:px-8 py-5 sm:py-6 border-b border-[#E9E2FF]">
               <div>
                 {title && (
-                  <h3 className="font-display font-medium text-xl sm:text-2xl text-[#0B1535] tracking-tight">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0B1535] tracking-tight">
                     {title}
                   </h3>
                 )}

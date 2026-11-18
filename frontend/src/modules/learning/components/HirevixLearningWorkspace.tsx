@@ -276,7 +276,7 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                     Passport
                   </span>
                 </div>
-                <h4 className="text-sm font-semibold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+                <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
                   Turn learning into proof
                 </h4>
                 <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">
@@ -302,7 +302,7 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                     Adaptive
                   </span>
                 </div>
-                <h4 className="text-sm font-semibold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+                <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
                   Learn with a clear goal
                 </h4>
                 <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">

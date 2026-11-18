@@ -71,7 +71,7 @@ export function JobCard({ job, onBookmark, isBookmarked: initialBookmarked = fal
           </div>
 
           <div className="min-w-0">
-            <h3 className="font-ui font-semibold text-base text-[#1B1535] tracking-tight group-hover:text-[#6941F5] transition-colors truncate">
+            <h3 className="font-ui font-bold text-base text-[#1B1535] tracking-tight group-hover:text-[#6941F5] transition-colors truncate">
               {job.role}
             </h3>
             <div className="flex items-center gap-2 mt-0.5 text-xs text-[#6B6585] font-ui">

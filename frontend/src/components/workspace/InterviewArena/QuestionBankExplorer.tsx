@@ -227,7 +227,7 @@ export function QuestionBankExplorer({
     <div className="w-full flex flex-col gap-6 max-w-5xl mx-auto text-[#111827] dark:text-white">
       {/* Top Header */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
+        <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
           Question bank
         </h1>
         <p className="text-[14px] text-[#6B7280] dark:text-neutral-400 font-normal m-0">
@@ -298,7 +298,7 @@ export function QuestionBankExplorer({
                   </span>
                 </div>
 
-                <h3 className="text-[14px] sm:text-[15px] font-medium text-[#111827] dark:text-white group-hover:text-[#6941F5] dark:group-hover:text-[#E7E3F5] transition-colors leading-snug m-0">
+                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#111827] dark:text-white group-hover:text-[#6941F5] dark:group-hover:text-[#E7E3F5] transition-colors leading-snug m-0">
                   {q.question}
                 </h3>
               </div>
@@ -352,7 +352,7 @@ export function QuestionBankExplorer({
                     {selectedQuestion.difficulty}
                   </span>
                 </div>
-                <h3 className="text-lg font-semibold text-[#111827] dark:text-white leading-snug m-0">
+                <h3 className="text-lg font-bold text-[#111827] dark:text-white leading-snug m-0">
                   {selectedQuestion.question}
                 </h3>
               </div>

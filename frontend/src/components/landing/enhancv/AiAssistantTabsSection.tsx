@@ -121,7 +121,7 @@ export function AiAssistantTabsSection() {
             <Sparkles size={13} strokeWidth={1.5} className="text-[var(--wine-600)]" />
             <span>Evidence-Based AI Copilot</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
             Write a stronger resume with AI.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">
@@ -172,7 +172,7 @@ export function AiAssistantTabsSection() {
                       <Icon size={17} strokeWidth={1.5} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-[var(--text-1)] m-0">
+                      <h3 className="text-sm font-bold text-[var(--text-1)] m-0">
                         {tab.title}
                       </h3>
                       <p className="text-xs text-[var(--text-2)] leading-relaxed mt-1 m-0">

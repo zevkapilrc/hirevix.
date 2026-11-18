@@ -59,7 +59,7 @@ export function AtsLaserScanSection() {
               <span>Optical OCR Ingestion Engine</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-white tracking-[-0.03em] leading-[1.1] m-0">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white tracking-[-0.03em] leading-[1.1] m-0">
               Resumes built for ATS and humans.
             </h2>
 
@@ -74,7 +74,7 @@ export function AtsLaserScanSection() {
                   <Check size={12} strokeWidth={2.5} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white m-0">Contact data parsing</h3>
+                  <h3 className="text-sm font-bold text-white m-0">Contact data parsing</h3>
                   <p className="text-xs text-[var(--wine-100)]/70 leading-relaxed mt-0.5 m-0">
                     Phone, email, GitHub, and portfolio links indexed in document flow &mdash; never trapped in unsearchable headers.
                   </p>
@@ -86,7 +86,7 @@ export function AtsLaserScanSection() {
                   <Check size={12} strokeWidth={2.5} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white m-0">Experience chronology</h3>
+                  <h3 className="text-sm font-bold text-white m-0">Experience chronology</h3>
                   <p className="text-xs text-[var(--wine-100)]/70 leading-relaxed mt-0.5 m-0">
                     Companies, dates, and promotions extracted without column-crossing bugs that merge disjointed roles.
                   </p>
@@ -98,7 +98,7 @@ export function AtsLaserScanSection() {
                   <Check size={12} strokeWidth={2.5} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white m-0">Hard skill optimization</h3>
+                  <h3 className="text-sm font-bold text-white m-0">Hard skill optimization</h3>
                   <p className="text-xs text-[var(--wine-100)]/70 leading-relaxed mt-0.5 m-0">
                     Target competencies contextually placed inside verified XYZ impact bullets without unnatural keyword stuffing.
                   </p>

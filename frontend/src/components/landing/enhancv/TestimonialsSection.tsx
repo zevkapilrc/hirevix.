@@ -56,7 +56,7 @@ export function TestimonialsSection({ testimonials = [] }: TestimonialsSectionPr
             <span>Verified Candidate Experiences</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
             Proven outcomes across engineering &amp; leadership.
           </h2>
 

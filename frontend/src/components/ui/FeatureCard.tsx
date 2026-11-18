@@ -50,7 +50,7 @@ export function FeatureCard({
           </span>
         </div>
 
-        <h3 className="font-ui text-lg font-semibold text-[#120D2B] mb-1.5 leading-snug">
+        <h3 className="font-ui text-lg font-bold text-[#120D2B] mb-1.5 leading-snug">
           {title}
         </h3>
         <p className="font-ui text-xs text-[#6B6585] leading-relaxed mb-4">

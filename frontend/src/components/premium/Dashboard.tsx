@@ -198,7 +198,7 @@ export function PremiumDashboard() {
             {/* Quick Actions */}
             <ScrollReveal delay={0.2}>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-white)] mb-4">Quick Actions</h3>
+                <h3 className="text-lg font-bold text-[var(--color-white)] mb-4">Quick Actions</h3>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   {quickActions.map((action, index) => (
                     <Link
@@ -222,7 +222,7 @@ export function PremiumDashboard() {
               <ScrollReveal delay={0.3} className="lg:col-span-2">
                 <PremiumCard variant="glass" className="p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-lg font-semibold text-[var(--color-white)]">Recent Activity</h3>
+                    <h3 className="text-lg font-bold text-[var(--color-white)]">Recent Activity</h3>
                     <Link href="/dashboard" className="text-sm text-[var(--color-burgundy)] hover:underline font-medium">View All</Link>
                   </div>
                   <div className="space-y-4">
@@ -251,7 +251,7 @@ export function PremiumDashboard() {
               {/* Progress Overview */}
               <ScrollReveal delay={0.4}>
                 <PremiumCard variant="glass" className="p-6 space-y-6">
-                  <h3 className="text-lg font-semibold text-[var(--color-white)]">Your Progress</h3>
+                  <h3 className="text-lg font-bold text-[var(--color-white)]">Your Progress</h3>
                   
                   <div className="space-y-4">
                     <div>

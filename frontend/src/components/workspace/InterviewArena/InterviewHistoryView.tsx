@@ -99,7 +99,7 @@ export function InterviewHistoryView({ onRetryWeak, onLaunchMode }: Props) {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
+          <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
             Interview History
           </h1>
           <p className="text-[14px] text-[#6B7280] dark:text-neutral-400 font-normal mt-0.5 m-0">
@@ -210,7 +210,7 @@ export function InterviewHistoryView({ onRetryWeak, onLaunchMode }: Props) {
           <div className="w-full max-w-lg bg-white dark:bg-[#18181B] rounded-2xl border border-[#E5E7EB] dark:border-neutral-800 shadow-2xl p-6 space-y-5 text-[#111827] dark:text-white">
             <div className="flex items-start justify-between pb-4 border-b border-[#E5E7EB] dark:border-neutral-800">
               <div>
-                <h3 className="text-lg font-semibold text-[#111827] dark:text-white m-0">
+                <h3 className="text-lg font-bold text-[#111827] dark:text-white m-0">
                   {selectedSession.type} Feedback
                 </h3>
                 <p className="text-[12px] text-[#6B7280] dark:text-neutral-400 mt-0.5 m-0">

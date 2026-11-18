@@ -110,7 +110,7 @@ export default function PricingSectionV2() {
               <div className="flex flex-col gap-6">
                 {/* Name + Description */}
                 <div>
-                  <h3 className="font-serif text-xl font-semibold text-[#111827]">
+                  <h3 className="font-serif text-xl font-bold text-[#111827]">
                     {tier.name}
                   </h3>
                   <p className="text-xs text-[#6B7280] mt-1.5 leading-relaxed">

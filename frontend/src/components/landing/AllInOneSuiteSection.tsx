@@ -60,7 +60,7 @@ export default function AllInOneSuiteSection() {
         <div className="space-y-3 text-xs">
           <div className="border-b border-[var(--hairline)] pb-2.5 flex items-start justify-between">
             <div>
-              <h4 className="text-sm font-semibold text-[var(--text-1)] m-0">Karthik Sundaram</h4>
+              <h4 className="text-sm font-bold text-[var(--text-1)] m-0">Karthik Sundaram</h4>
               <p className="text-[11px] text-[var(--wine-700)] font-medium m-0">Software Engineer &bull; Bengaluru, IN</p>
             </div>
             <span className="px-2.5 py-0.5 rounded-full bg-[var(--status-success-bg)] text-[var(--status-success)] font-mono font-medium text-[10px] border border-[var(--status-success)]/20">
@@ -255,7 +255,7 @@ export default function AllInOneSuiteSection() {
             <Layers size={13} strokeWidth={1.5} className="text-[var(--wine-600)]" />
             <span>Connected Career Operating System</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
             One platform to build, audit, tailor, and prepare.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed max-w-2xl mx-auto">
@@ -306,7 +306,7 @@ export default function AllInOneSuiteSection() {
                 <span className="px-3 py-1 rounded-full font-mono font-medium text-xs inline-block bg-[var(--wine-50)] text-[var(--wine-800)] border border-[var(--hairline)]">
                   {currentTool.badge}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--text-1)] leading-snug m-0">
+                <h3 className="text-2xl sm:text-3xl font-bold text-[var(--text-1)] leading-snug m-0">
                   {currentTool.headline}
                 </h3>
               </div>

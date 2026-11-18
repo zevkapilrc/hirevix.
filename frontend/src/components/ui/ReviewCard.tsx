@@ -121,7 +121,7 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
           {initials}
         </div>
         <div className="min-w-0">
-          <h4 className="font-ui text-sm font-semibold text-[#1B1535] leading-tight truncate">
+          <h4 className="font-ui text-sm font-bold text-[#1B1535] leading-tight truncate">
             {review.name}
           </h4>
           <p className="font-ui text-xs text-[#6B6585] leading-tight truncate mt-0.5">

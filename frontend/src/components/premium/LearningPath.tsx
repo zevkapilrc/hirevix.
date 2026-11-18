@@ -176,7 +176,7 @@ export function PremiumLearningPath() {
         {/* Sidebar - Learning Paths */}
         <aside className="w-80 border-r border-[var(--glass-border)] p-6 space-y-6 hidden lg:block">
           <div>
-            <h3 className="text-sm font-semibold text-[var(--color-white)] mb-4">Your Learning Paths</h3>
+            <h3 className="text-sm font-bold text-[var(--color-white)] mb-4">Your Learning Paths</h3>
             <div className="space-y-3">
               {learningPaths.map((path) => (
                 <motion.button
@@ -204,7 +204,7 @@ export function PremiumLearningPath() {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-semibold text-[var(--color-white)] mb-1">{path.title}</h4>
+                      <h4 className="text-sm font-bold text-[var(--color-white)] mb-1">{path.title}</h4>
                       <p className="text-xs text-[var(--color-white-muted)] mb-2">{path.description}</p>
                       <div className="flex items-center gap-2 text-xs text-[var(--color-white-muted)]">
                         <span className="flex items-center gap-1">
@@ -283,7 +283,7 @@ export function PremiumLearningPath() {
             {/* Milestones */}
             <ScrollReveal delay={0.1}>
               <PremiumCard variant="glass" className="p-6">
-                <h3 className="text-lg font-semibold text-[var(--color-white)] mb-6">Milestones</h3>
+                <h3 className="text-lg font-bold text-[var(--color-white)] mb-6">Milestones</h3>
                 
                 <div className="relative">
                   <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-[var(--glass-border)]" />
@@ -336,7 +336,7 @@ export function PremiumLearningPath() {
             {/* Courses */}
             <ScrollReveal delay={0.2}>
               <div>
-                <h3 className="text-xl font-semibold text-[var(--color-white)] mb-6">Course Curriculum</h3>
+                <h3 className="text-xl font-bold text-[var(--color-white)] mb-6">Course Curriculum</h3>
                 
                 <div className="grid md:grid-cols-2 gap-6">
                   {courses.map((course, index) => (
@@ -353,7 +353,7 @@ export function PremiumLearningPath() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between mb-1">
-                              <h4 className="text-base font-semibold text-[var(--color-white)]">{course.title}</h4>
+                              <h4 className="text-base font-bold text-[var(--color-white)]">{course.title}</h4>
                               {course.completed && (
                                 <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                               )}

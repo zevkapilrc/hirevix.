@@ -136,7 +136,7 @@ export const LearningHero: React.FC<LearningHeroProps> = ({
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0 leading-snug">
+                    <h4 className="text-xs font-bold text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0 leading-snug">
                       {course.title}
                     </h4>
                     <span className="text-[11px] text-[#51607A] flex items-center gap-1 mt-1 font-medium">

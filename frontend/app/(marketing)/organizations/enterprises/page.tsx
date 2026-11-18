@@ -43,7 +43,7 @@ export default function EnterprisesPage() {
             <span className="text-xs font-mono uppercase tracking-wider text-[#10B981] font-semibold">
               Talent Acquisition & Workforce Intelligence
             </span>
-            <h1 className="font-display font-semibold text-3xl sm:text-5xl text-[#120D2B] mt-2 tracking-tight leading-[1.15]">
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#120D2B] mt-2 tracking-tight leading-[1.15]">
               Deterministic resume screening for <span className="text-[#17143F] italic">engineering talent.</span>
             </h1>
             <p className="text-base text-[#6B6585] mt-4 max-w-xl leading-relaxed">
@@ -59,7 +59,7 @@ export default function EnterprisesPage() {
 
           <div className="lg:col-span-5">
             <Card padding="lg" className="bg-white border-[#E5EAF1] shadow-md">
-              <h3 className="font-display font-semibold text-xl text-[#120D2B] mb-1">
+              <h3 className="font-display font-bold text-xl text-[#120D2B] mb-1">
                 Enterprise Talent Screening
               </h3>
               <p className="text-xs text-[#6B6585] mb-6">
@@ -69,7 +69,7 @@ export default function EnterprisesPage() {
               {submitted ? (
                 <div className="p-6 bg-[#F0FAF4] rounded-card border border-[#D0F0DE] text-center space-y-2">
                   <CheckCircle2 className="w-8 h-8 text-[#1F8A5B] mx-auto" />
-                  <h4 className="font-semibold text-sm text-[#120D2B]">Inquiry Sent</h4>
+                  <h4 className="font-bold text-sm text-[#120D2B]">Inquiry Sent</h4>
                   <p className="text-xs text-[#6B6585]">
                     Our enterprise engineering team will connect with {email} within 24 hours.
                   </p>
@@ -112,7 +112,7 @@ export default function EnterprisesPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-16">
           <Card padding="lg">
             <Search className="w-6 h-6 text-[#10B981] mb-3" />
-            <h3 className="font-display font-semibold text-lg text-[#120D2B]">Requisition Matching</h3>
+            <h3 className="font-display font-bold text-lg text-[#120D2B]">Requisition Matching</h3>
             <p className="text-xs text-[#6B6585] mt-1 leading-relaxed">
               Direct semantic and keyword alignment against active job requisitions without relying on opaque ranking algorithms.
             </p>
@@ -120,7 +120,7 @@ export default function EnterprisesPage() {
 
           <Card padding="lg">
             <SlidersHorizontal className="w-6 h-6 text-[#6941F5] mb-3" />
-            <h3 className="font-display font-semibold text-lg text-[#120D2B]">STAR Evidence Extraction</h3>
+            <h3 className="font-display font-bold text-lg text-[#120D2B]">STAR Evidence Extraction</h3>
             <p className="text-xs text-[#6B6585] mt-1 leading-relaxed">
               Isolates active metrics, verifiable project links, and duty statement ratios with complete candidate transparency.
             </p>
@@ -133,7 +133,7 @@ export default function EnterprisesPage() {
               </span>
             </div>
             <Clock className="w-6 h-6 text-[#6B6585] mb-3" />
-            <h3 className="font-display font-semibold text-lg text-[#120D2B]">Workforce Skill Insights</h3>
+            <h3 className="font-display font-bold text-lg text-[#120D2B]">Workforce Skill Insights</h3>
             <p className="text-xs text-[#6B6585] mt-1 leading-relaxed">
               Internal mobility matching and organizational competency gap tracking. In active engineering development.
             </p>

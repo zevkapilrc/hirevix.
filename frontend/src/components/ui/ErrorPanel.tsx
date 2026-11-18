@@ -56,7 +56,7 @@ export const ErrorPanel: React.FC<ErrorPanelProps> = ({
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className="text-base font-semibold text-[var(--text)] tracking-tight mb-1">
+          <h3 className="text-base font-bold text-[var(--text)] tracking-tight mb-1">
             {title}
           </h3>
           <p className="text-sm text-[var(--text-2)] leading-relaxed mb-5">

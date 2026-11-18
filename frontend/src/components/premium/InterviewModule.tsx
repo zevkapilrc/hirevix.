@@ -255,7 +255,7 @@ export function PremiumInterviewModule() {
                 
                 {/* Real-time Analysis */}
                 <PremiumCard variant="glass" className="p-6 space-y-6">
-                  <h3 className="text-lg font-semibold text-[var(--color-white)]">Real-time Analysis</h3>
+                  <h3 className="text-lg font-bold text-[var(--color-white)]">Real-time Analysis</h3>
                   
                   <div className="space-y-4">
                     <div>
@@ -371,7 +371,7 @@ export function PremiumInterviewModule() {
                     <Sparkles className="w-6 h-6 text-[var(--color-burgundy)]" />
                   </div>
                   <div className="flex-1">
-                    <h4 className="text-lg font-semibold text-[var(--color-white)] mb-2">AI Tips</h4>
+                    <h4 className="text-lg font-bold text-[var(--color-white)] mb-2">AI Tips</h4>
                     <ul className="space-y-2 text-sm text-[var(--color-white-muted)]">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />

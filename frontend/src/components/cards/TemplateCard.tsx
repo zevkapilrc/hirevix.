@@ -139,7 +139,7 @@ export function TemplateCard({ template, onSelect, className }: TemplateCardProp
       <div className="p-5 flex flex-col justify-between flex-1 space-y-3">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <h4 className="font-semibold text-base text-[var(--text-1)] tracking-tight">
+            <h4 className="font-bold text-base text-[var(--text-1)] tracking-tight">
               {template.name}
             </h4>
             <span className="font-mono text-[11px] font-medium text-[var(--text-3)] uppercase">

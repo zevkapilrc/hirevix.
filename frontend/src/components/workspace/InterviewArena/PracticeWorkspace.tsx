@@ -86,7 +86,7 @@ export function PracticeWorkspace({
     <div className="w-full flex flex-col gap-6 sm:gap-8 max-w-4xl mx-auto text-[#111827] dark:text-white">
       {/* Introduction */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
+        <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
           Focused Practice
         </h1>
         <p className="text-[14px] text-[#6B7280] dark:text-neutral-400 font-normal m-0">

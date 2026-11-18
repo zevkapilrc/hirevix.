@@ -127,7 +127,7 @@ export function PracticeSelector({
     <div className="w-full bg-white dark:bg-[#141416] rounded-xl border border-[#E5E7EB] dark:border-neutral-800 p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
         <div>
-          <h3 className="text-lg sm:text-xl font-semibold text-[#111827] dark:text-white m-0">
+          <h3 className="text-lg sm:text-xl font-bold text-[#111827] dark:text-white m-0">
             Practice
           </h3>
           <p className="text-[13px] text-[#6B7280] dark:text-neutral-400 mt-0.5 m-0">

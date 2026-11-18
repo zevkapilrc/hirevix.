@@ -19,7 +19,7 @@ export default function OrganizationsHubPage() {
 
         {/* Header */}
         <div className="pb-10 border-b border-[#E5EAF1] mb-12">
-          <h1 className="font-display font-medium text-4xl sm:text-5xl lg:text-6xl text-[#172B45] tracking-tight leading-[1.08] max-w-3xl">
+          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#172B45] tracking-tight leading-[1.08] max-w-3xl">
             Cohort intelligence for <span className="italic font-serif text-[#17143F]">campuses and recruiters.</span>
           </h1>
           <p className="text-base sm:text-lg text-[#536174] mt-4 max-w-2xl leading-relaxed">
@@ -41,7 +41,7 @@ export default function OrganizationsHubPage() {
                 </span>
               </div>
 
-              <h2 className="font-display font-medium text-2xl sm:text-3xl text-[#172B45] mb-3">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#172B45] mb-3">
                 Training & Placement Cell (T&P) Cohort Suite
               </h2>
               <p className="text-xs sm:text-sm text-[#536174] leading-relaxed mb-6">
@@ -89,7 +89,7 @@ export default function OrganizationsHubPage() {
                 </span>
               </div>
 
-              <h2 className="font-display font-medium text-2xl text-[#172B45] mb-3">
+              <h2 className="font-display font-bold text-2xl text-[#172B45] mb-3">
                 Enterprise Talent Acquisition
               </h2>
               <p className="text-xs text-[#536174] leading-relaxed mb-6">
@@ -131,7 +131,7 @@ export default function OrganizationsHubPage() {
               <span className="text-[11px] font-mono uppercase text-[#758196] tracking-wider block">
                 SAMPLE INSTITUTIONAL DASHBOARD
               </span>
-              <h3 className="font-display font-medium text-xl text-[#172B45]">
+              <h3 className="font-display font-bold text-xl text-[#172B45]">
                 Anna University · CSE & IT 2026 Graduating Batch
               </h3>
             </div>

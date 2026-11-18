@@ -115,7 +115,7 @@ export const Drawer: React.FC<DrawerProps> = ({
                   {title && (
                     <h3
                       id="drawer-title"
-                      className="font-display font-medium text-lg sm:text-xl text-[#120D2B] tracking-tight"
+                      className="font-display font-bold text-lg sm:text-xl text-[#120D2B] tracking-tight"
                     >
                       {title}
                     </h3>

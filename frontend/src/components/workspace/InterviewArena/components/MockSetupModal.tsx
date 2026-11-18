@@ -57,7 +57,7 @@ export function MockSetupModal({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-[#E5E7EB] dark:border-neutral-800">
           <div>
-            <h3 className="text-lg font-semibold text-[#111827] dark:text-white m-0">
+            <h3 className="text-lg font-bold text-[#111827] dark:text-white m-0">
               Prepare for your mock interview
             </h3>
             <p className="text-[13px] text-[#6B7280] dark:text-neutral-400 mt-0.5 m-0">

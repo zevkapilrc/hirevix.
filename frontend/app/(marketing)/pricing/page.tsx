@@ -464,7 +464,7 @@ export default function PricingPage() {
                 INSTITUTIONAL COHORTS
               </span>
             </div>
-            <h3 className="font-display font-medium text-2xl text-[#17143F]">
+            <h3 className="font-display font-bold text-2xl text-[#17143F]">
               University T&P Cell & Batch Licensing
             </h3>
             <p className="text-xs text-[#51607A] mt-2 leading-relaxed">
@@ -493,7 +493,7 @@ export default function PricingPage() {
             <span className="text-[11px] font-mono uppercase text-[#51607A] tracking-wider block mb-1">
               SPECIFICATION SHEET
             </span>
-            <h2 className="font-display font-medium text-2xl sm:text-3xl text-[#17143F]">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#17143F]">
               Side-by-side capability breakdown
             </h2>
             <p className="text-xs text-[#51607A] mt-1">
@@ -557,7 +557,7 @@ export default function PricingPage() {
         <div className="mb-20 p-8 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] w-full flex flex-col sm:flex-row items-start gap-4">
           <CreditCard className="w-5 h-5 text-[#6941F5] shrink-0 mt-1" />
           <div className="text-xs text-[#51607A] leading-relaxed">
-            <h3 className="font-display font-medium text-base text-[#17143F] mb-1">
+            <h3 className="font-display font-bold text-base text-[#17143F] mb-1">
               Why we charge ₹99/mo instead of advertising or selling data
             </h3>
             <p>
@@ -568,12 +568,12 @@ export default function PricingPage() {
 
         {/* ── FAQ ── */}
         <div className="max-w-3xl mx-auto">
-          <h3 className="font-display font-medium text-2xl text-[#17143F] mb-6 text-center">
+          <h3 className="font-display font-bold text-2xl text-[#17143F] mb-6 text-center">
             Common questions about billing & plans
           </h3>
           <div className="space-y-4">
             <div className="p-5 rounded-xl bg-white border border-[#E9E2FF]">
-              <h4 className="font-medium text-sm text-[#17143F] mb-1.5">
+              <h4 className="font-bold text-sm text-[#17143F] mb-1.5">
                 Can I use Hirevix without entering any payment card?
               </h4>
               <p className="text-xs text-[#51607A] leading-relaxed">
@@ -582,7 +582,7 @@ export default function PricingPage() {
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-[#E9E2FF]">
-              <h4 className="font-medium text-sm text-[#17143F] mb-1.5">
+              <h4 className="font-bold text-sm text-[#17143F] mb-1.5">
                 How does cancellation work?
               </h4>
               <p className="text-xs text-[#51607A] leading-relaxed">
@@ -591,7 +591,7 @@ export default function PricingPage() {
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-[#E9E2FF]">
-              <h4 className="font-medium text-sm text-[#17143F] mb-1.5">
+              <h4 className="font-bold text-sm text-[#17143F] mb-1.5">
                 Which Indian payment methods are supported?
               </h4>
               <p className="text-xs text-[#51607A] leading-relaxed">
@@ -600,7 +600,7 @@ export default function PricingPage() {
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-[#E9E2FF]">
-              <h4 className="font-medium text-sm text-[#17143F] mb-1.5">
+              <h4 className="font-bold text-sm text-[#17143F] mb-1.5">
                 Can college placement cells get cohort access?
               </h4>
               <p className="text-xs text-[#51607A] leading-relaxed">

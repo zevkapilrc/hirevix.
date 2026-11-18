@@ -91,7 +91,7 @@ export function CareerRadarVisualizer({
             <Compass size={13} />
             <span>Interactive Proximity Map</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#111827] tracking-tight m-0">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#111827] tracking-tight m-0">
             Career Direction Opportunity Radar
           </h2>
           <p className="text-xs text-[#6B7280] mt-1 m-0">
@@ -300,7 +300,7 @@ export function CareerRadarVisualizer({
                     <span className="px-2.5 py-0.5 rounded-[4px] bg-[#F4F7FC] text-[#111827] border border-[#E5E7EB] text-[10px] font-medium">
                       {activeNodeData.ring === "INNER" ? "Primary Best Fit" : `${activeNodeData.ring} Proximity`}
                     </span>
-                    <h3 className="text-xl font-serif font-medium text-[#111827] mt-2 m-0 leading-tight">
+                    <h3 className="text-xl font-serif font-bold text-[#111827] mt-2 m-0 leading-tight">
                       {p.title}
                     </h3>
                     <p className="text-xs text-[#6B7280] mt-1 m-0">

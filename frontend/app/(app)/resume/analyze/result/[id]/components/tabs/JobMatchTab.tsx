@@ -76,7 +76,7 @@ export function JobMatchTab({
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Target className="w-5 h-5 text-[var(--hx-primary)]" />
-                <h3 className="text-base font-semibold text-[var(--hx-text)]">
+                <h3 className="text-base font-bold text-[var(--hx-text)]">
                   Provide Target Job Description for Precise Matching
                 </h3>
               </div>

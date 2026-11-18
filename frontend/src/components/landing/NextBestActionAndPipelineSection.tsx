@@ -124,7 +124,7 @@ export default function NextBestActionAndPipelineSection() {
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1F6FEB] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DDE4EE]/40 inline-block mb-3">
               Context-Aware Decision Engine
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl text-[#17143F] font-semibold leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#17143F] font-extrabold leading-tight">
               &ldquo;What should I do next?&rdquo;
             </h2>
             <p className="font-ui text-base text-[#51607A] mt-2">
@@ -174,7 +174,7 @@ export default function NextBestActionAndPipelineSection() {
             </div>
 
             <div className="py-5 relative z-10">
-              <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mb-2 leading-snug">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-2 leading-snug">
                 Replace passive bullets with Google XYZ impact metrics in &ldquo;Experience&rdquo;
               </h3>
               <p className="font-ui text-sm text-[#AFC0D9] leading-relaxed max-w-2xl mb-5">
@@ -217,7 +217,7 @@ export default function NextBestActionAndPipelineSection() {
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1F6FEB] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DDE4EE]/40 inline-block mb-3">
               Full Lifecycle Intelligence
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl text-[#17143F] font-semibold leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#17143F] font-extrabold leading-tight">
               The 8-stage career operating pipeline.
             </h2>
             <p className="font-ui text-base text-[#51607A] mt-2">

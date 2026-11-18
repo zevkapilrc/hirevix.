@@ -25,7 +25,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
         </div>
         
         <div className="space-y-2">
-          <h2 className="text-2xl font-semibold text-[var(--text)] tracking-tight m-0">
+          <h2 className="text-2xl font-extrabold text-[var(--text)] tracking-tight m-0">
             System Notice
           </h2>
           <p className="text-sm text-[var(--text-2)] leading-relaxed m-0">

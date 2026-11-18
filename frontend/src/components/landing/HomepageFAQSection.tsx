@@ -63,7 +63,7 @@ export default function HomepageFAQSection() {
           <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#17143F] bg-navy-50 px-3.5 py-1 rounded-full border border-slate-200 inline-block mb-3 shadow-xs">
             Got Questions?
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight leading-[1.15] mb-3">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight leading-[1.15] mb-3">
             Frequently Asked Questions
           </h2>
           <p className="font-ui text-base text-[#62545A] leading-relaxed">

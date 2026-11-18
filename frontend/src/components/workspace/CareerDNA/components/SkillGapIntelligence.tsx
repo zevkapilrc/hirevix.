@@ -41,7 +41,7 @@ export function SkillGapIntelligence({
             <GraduationCap size={13} />
             <span>Skill gap</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-semibold text-[#090D16] tracking-tight m-0">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#090D16] tracking-tight m-0">
             Skill gaps and strengths
           </h2>
           <p className="text-xs text-slate-500 mt-1 m-0">

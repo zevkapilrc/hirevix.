@@ -14,7 +14,7 @@ export const NextStepCTAs: React.FC<NextStepCTAsProps> = ({ analysisId }) => {
   return (
     <div className="rounded-2xl bg-[#18181B] border border-[#51607A] p-6 space-y-4 shadow-xl">
       <div className="border-b border-white/10 pb-4">
-        <h2 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2 m-0">
+        <h2 className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 m-0">
           <Sparkles className="w-5 h-5 text-[#A63A5C]" /> Recommended next steps
         </h2>
         <p className="text-xs text-slate-400 m-0 mt-1">
@@ -32,7 +32,7 @@ export const NextStepCTAs: React.FC<NextStepCTAsProps> = ({ analysisId }) => {
             <Compass className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-white group-hover:text-rose-300 flex items-center justify-between m-0">
+            <h3 className="text-sm font-bold text-white group-hover:text-rose-300 flex items-center justify-between m-0">
               Career path <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-rose-400 group-hover:translate-x-1 transition-all" />
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed m-0">
@@ -50,7 +50,7 @@ export const NextStepCTAs: React.FC<NextStepCTAsProps> = ({ analysisId }) => {
             <Briefcase className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-white group-hover:text-rose-300 flex items-center justify-between m-0">
+            <h3 className="text-sm font-bold text-white group-hover:text-rose-300 flex items-center justify-between m-0">
               Job matches <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-rose-400 group-hover:translate-x-1 transition-all" />
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed m-0">
@@ -68,7 +68,7 @@ export const NextStepCTAs: React.FC<NextStepCTAsProps> = ({ analysisId }) => {
             <Brain className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-white group-hover:text-rose-300 flex items-center justify-between m-0">
+            <h3 className="text-sm font-bold text-white group-hover:text-rose-300 flex items-center justify-between m-0">
               Interview practice <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-rose-400 group-hover:translate-x-1 transition-all" />
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed m-0">

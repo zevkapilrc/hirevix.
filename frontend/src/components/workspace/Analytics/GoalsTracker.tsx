@@ -136,7 +136,7 @@ export function GoalsTracker() {
                     <Icon size={14} style={{ color: goal.color }} />
                   </div>
                   <div>
-                    <h4 className="text-[11.5px] text-white/40 font-medium leading-none">{goal.title}</h4>
+                    <h4 className="text-[11.5px] text-white/40 font-bold leading-none">{goal.title}</h4>
                     <span className="text-[13px] font-bold text-white block mt-1.5">{goal.target}</span>
                   </div>
                 </div>

@@ -72,7 +72,7 @@ export default function SupabaseTestPage() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-slate-300 mb-2">Todos from Supabase:</h2>
+          <h2 className="text-sm font-extrabold text-slate-300 mb-2">Todos from Supabase:</h2>
           {todos.length === 0 ? (
             <div className="p-4 rounded-xl border border-dashed border-slate-800 text-center text-xs text-slate-500">
               No todos found yet. Create a `todos` table in your Supabase SQL editor or insert sample rows to see them here!

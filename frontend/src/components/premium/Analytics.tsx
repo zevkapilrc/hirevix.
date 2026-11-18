@@ -193,7 +193,7 @@ export function PremiumAnalytics() {
               <PremiumCard variant="glass" className="p-8">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h3 className="text-xl font-semibold text-[var(--color-white)]">Activity Overview</h3>
+                    <h3 className="text-xl font-bold text-[var(--color-white)]">Activity Overview</h3>
                     <p className="text-sm text-[var(--color-white-muted)]">Profile views, applications, and interviews</p>
                   </div>
                   <PremiumBadge variant="info">{selectedTimeRange}</PremiumBadge>
@@ -206,7 +206,7 @@ export function PremiumAnalytics() {
             <div className="grid lg:grid-cols-2 gap-8">
               <ScrollReveal delay={0.2}>
                 <PremiumCard variant="glass" className="p-6">
-                  <h3 className="text-xl font-semibold text-[var(--color-white)] mb-6">Skill Growth</h3>
+                  <h3 className="text-xl font-bold text-[var(--color-white)] mb-6">Skill Growth</h3>
                   
                   <div className="space-y-6">
                     {skillProgress.map((skill, index) => (
@@ -233,7 +233,7 @@ export function PremiumAnalytics() {
 
               <ScrollReveal delay={0.3}>
                 <PremiumCard variant="glass" className="p-6">
-                  <h3 className="text-xl font-semibold text-[var(--color-white)] mb-6">Career Goals</h3>
+                  <h3 className="text-xl font-bold text-[var(--color-white)] mb-6">Career Goals</h3>
                   
                   <div className="space-y-4">
                     {goals.map((goal, index) => (
@@ -249,7 +249,7 @@ export function PremiumAnalytics() {
                             <goal.icon className="w-5 h-5 text-[var(--color-burgundy)]" />
                           </div>
                           <div className="flex-1">
-                            <h4 className="text-sm font-semibold text-[var(--color-white)] mb-1">{goal.title}</h4>
+                            <h4 className="text-sm font-bold text-[var(--color-white)] mb-1">{goal.title}</h4>
                             <div className="flex items-center gap-2 text-xs text-[var(--color-white-muted)]">
                               <Clock className="w-3 h-3" />
                               <span>{goal.deadline}</span>
@@ -269,7 +269,7 @@ export function PremiumAnalytics() {
             <ScrollReveal delay={0.4}>
               <PremiumCard variant="glass" className="p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-semibold text-[var(--color-white)]">Recent Activity</h3>
+                  <h3 className="text-xl font-bold text-[var(--color-white)]">Recent Activity</h3>
                   <PremiumButton variant="outline" size="sm">View All</PremiumButton>
                 </div>
                 
@@ -303,7 +303,7 @@ export function PremiumAnalytics() {
                     <Sparkles className="w-6 h-6 text-[var(--color-burgundy)]" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-[var(--color-white)] mb-4">AI-Powered Insights</h3>
+                    <h3 className="text-xl font-bold text-[var(--color-white)] mb-4">AI-Powered Insights</h3>
                     <div className="grid md:grid-cols-3 gap-6">
                       <div className="p-4 rounded-xl bg-[var(--glass-bg)] border border-[var(--glass-border)]">
                         <div className="flex items-center gap-2 mb-2">

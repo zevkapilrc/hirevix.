@@ -48,7 +48,7 @@ export default function HomepageAICopilot() {
           <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#6B6585] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E7E3F5]/30 inline-block mb-3">
             Unified Career Intelligence &bull; Helix AI Copilot
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#1B1535] tracking-tight leading-[1.12] mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#1B1535] tracking-tight leading-[1.12] mb-4">
             Meet Helix. Your context-aware career copilot.
           </h2>
           <p className="font-ui text-base sm:text-lg text-[#6B6585] leading-relaxed">

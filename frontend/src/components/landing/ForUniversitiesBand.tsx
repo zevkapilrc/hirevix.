@@ -17,7 +17,7 @@ export default function ForUniversitiesBand() {
               <span>For universities &amp; placement cells</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#1B1535] leading-[1.12] tracking-tight mb-5">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#1B1535] leading-[1.12] tracking-tight mb-5">
               Empower campus placement cells with{" "}
               <span className="italic font-serif font-normal text-[#5B3FD9]">cohort-level ATS intelligence.</span>
             </h2>
@@ -77,7 +77,7 @@ export default function ForUniversitiesBand() {
             <div className="rounded-[28px] bg-[var(--surface)] border border-[var(--hairline)] p-6 sm:p-7 shadow-soft text-left text-[var(--text-1)] relative z-10">
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--hairline)]">
                 <div>
-                  <h3 className="text-sm font-semibold text-[var(--text-1)] m-0">
+                  <h3 className="text-sm font-bold text-[var(--text-1)] m-0">
                     Campus Placement Dashboard
                   </h3>
                   <p className="text-xs text-[var(--text-3)] mt-0.5 m-0">

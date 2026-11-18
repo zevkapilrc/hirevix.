@@ -116,7 +116,7 @@ export function HotspotPin({
             </button>
           </div>
 
-          <h4 className="font-heading font-semibold text-sm text-[#0E1B2C] leading-snug mb-1">
+          <h4 className="font-heading font-bold text-sm text-[#0E1B2C] leading-snug mb-1">
             {title}
           </h4>
 
@@ -160,7 +160,7 @@ export function HotspotInlineChip({
         {number}
       </span>
       <div>
-        <h5 className="font-heading font-semibold text-xs text-[#0E1B2C]">{title}</h5>
+        <h5 className="font-heading font-bold text-xs text-[#0E1B2C]">{title}</h5>
         <p className="text-[11px] text-[#51607A] mt-0.5 leading-normal">{description}</p>
       </div>
     </div>

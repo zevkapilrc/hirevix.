@@ -197,7 +197,7 @@ export function PremiumJobMatch() {
         {/* Sidebar Filters */}
         <aside className="w-72 border-r border-[var(--glass-border)] p-6 space-y-6 hidden lg:block">
           <div>
-            <h3 className="text-sm font-semibold text-[var(--color-white)] mb-4">Quick Filters</h3>
+            <h3 className="text-sm font-bold text-[var(--color-white)] mb-4">Quick Filters</h3>
             <div className="space-y-2">
               {filters.map((filter) => (
                 <motion.button
@@ -221,7 +221,7 @@ export function PremiumJobMatch() {
           </div>
           
           <div className="pt-6 border-t border-[var(--glass-border)]">
-            <h3 className="text-sm font-semibold text-[var(--color-white)] mb-4">Salary Range</h3>
+            <h3 className="text-sm font-bold text-[var(--color-white)] mb-4">Salary Range</h3>
             <div className="space-y-4">
               <div>
                 <label className="text-xs text-[var(--color-white-muted)] mb-2 block">Min: $100k</label>
@@ -286,7 +286,7 @@ export function PremiumJobMatch() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between mb-2">
                           <div>
-                            <h3 className="text-lg font-semibold text-[var(--color-white)] mb-1">{job.title}</h3>
+                            <h3 className="text-lg font-bold text-[var(--color-white)] mb-1">{job.title}</h3>
                             <p className="text-sm text-[var(--color-white-muted)]">{job.company}</p>
                           </div>
                           <BookmarkButton
@@ -394,7 +394,7 @@ export function PremiumJobMatch() {
                   <div className="w-16 h-16 rounded-full bg-[var(--glass-bg)] border border-[var(--glass-border)] flex items-center justify-center mx-auto mb-4">
                     <Search className="w-8 h-8 text-[var(--color-white-muted)]" />
                   </div>
-                  <h3 className="text-xl font-semibold text-[var(--color-white)] mb-2">No jobs found</h3>
+                  <h3 className="text-xl font-bold text-[var(--color-white)] mb-2">No jobs found</h3>
                   <p className="text-[var(--color-white-muted)] mb-6">
                     Try adjusting your search or filters to find more opportunities
                   </p>

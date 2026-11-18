@@ -213,7 +213,7 @@ export function FeatureDeepDivesSection() {
           <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3.5">
             Architectural Precision
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
             Engineered for every stage of your application.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed font-normal">
@@ -241,7 +241,7 @@ export function FeatureDeepDivesSection() {
                     {feat.badge}
                   </span>
 
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[var(--text-1)] tracking-tight leading-snug m-0">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text-1)] tracking-tight leading-snug m-0">
                     {feat.title}
                   </h3>
 

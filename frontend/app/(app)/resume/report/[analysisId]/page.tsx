@@ -1666,7 +1666,7 @@ export default function ResumeReportPage() {
                   <Target className="w-4 h-4" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-semibold text-xs text-[#17143F] m-0">Universal ATS Quality Mode Active</h4>
+                  <h4 className="font-bold text-xs text-[#17143F] m-0">Universal ATS Quality Mode Active</h4>
                   <p className="text-xs text-[#51607A] m-0 leading-relaxed">
                     This scan evaluated your resume against standard engineering and product role benchmarks because no specific job requisition was linked. To calculate an exact requisition keyword match score and identify role-specific missing terms, click <strong>&quot;Tailor to Specific Job Description&quot;</strong>.
                   </p>
@@ -1904,7 +1904,7 @@ export default function ResumeReportPage() {
                         Twin
                       </span>
                     </div>
-                    <h4 className="font-semibold text-sm text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0">
+                    <h4 className="font-bold text-sm text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0">
                       Explore with Career Twin
                     </h4>
                     <p className="text-xs text-[#51607A] mt-1.5 leading-relaxed m-0">
@@ -1931,7 +1931,7 @@ export default function ResumeReportPage() {
                         Proof
                       </span>
                     </div>
-                    <h4 className="font-semibold text-sm text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0">
+                    <h4 className="font-bold text-sm text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0">
                       Strengthen Skill Passport
                     </h4>
                     <p className="text-xs text-[#51607A] mt-1.5 leading-relaxed m-0">
@@ -1958,7 +1958,7 @@ export default function ResumeReportPage() {
                         Action
                       </span>
                     </div>
-                    <h4 className="font-semibold text-sm text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0">
+                    <h4 className="font-bold text-sm text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0">
                       Turn Gaps into Action
                     </h4>
                     <p className="text-xs text-[#51607A] mt-1.5 leading-relaxed m-0">

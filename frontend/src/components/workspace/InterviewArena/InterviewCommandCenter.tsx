@@ -139,7 +139,7 @@ export function InterviewCommandCenter({
               <span>Interview readiness</span>
             </div>
 
-            <h1 className="text-[28px] sm:text-[34px] font-medium text-[#111827] tracking-tight leading-tight m-0">
+            <h1 className="text-[28px] sm:text-[34px] font-bold text-[#111827] tracking-tight leading-tight m-0">
               Prepare for your next interview.
             </h1>
 
@@ -240,7 +240,7 @@ export function InterviewCommandCenter({
       {/* ── 3. CHOOSE YOUR EXPERIENCE (CATEGORIZED HIERARCHY) ─────── */}
       <div className="flex flex-col gap-6">
         <div>
-          <h2 className="text-xl font-medium text-[#111827] m-0">
+          <h2 className="text-xl font-bold text-[#111827] m-0">
             Choose your practice area
           </h2>
           <p className="text-[13px] text-[#6B7280] mt-0.5 m-0">
@@ -274,7 +274,7 @@ export function InterviewCommandCenter({
                       </span>
                     </div>
 
-                    <h3 className="text-[14px] font-medium text-[#111827] group-hover:text-[#6941F5] transition-colors m-0">
+                    <h3 className="text-[14px] font-bold text-[#111827] group-hover:text-[#6941F5] transition-colors m-0">
                       {item.title}
                     </h3>
                     <p className="text-[12px] text-[#6B7280] mt-1.5 leading-relaxed m-0">
@@ -318,7 +318,7 @@ export function InterviewCommandCenter({
                       </span>
                     </div>
 
-                    <h3 className="text-[14px] font-medium text-[#111827] group-hover:text-[#6941F5] transition-colors m-0">
+                    <h3 className="text-[14px] font-bold text-[#111827] group-hover:text-[#6941F5] transition-colors m-0">
                       {item.title}
                     </h3>
                     <p className="text-[12px] text-[#6B7280] mt-1.5 leading-relaxed m-0">
@@ -362,7 +362,7 @@ export function InterviewCommandCenter({
                       </span>
                     </div>
 
-                    <h3 className="text-[14px] font-medium text-[#111827] group-hover:text-[#6941F5] transition-colors m-0">
+                    <h3 className="text-[14px] font-bold text-[#111827] group-hover:text-[#6941F5] transition-colors m-0">
                       {item.title}
                     </h3>
                     <p className="text-[12px] text-[#6B7280] mt-1.5 leading-relaxed m-0">

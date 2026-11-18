@@ -96,7 +96,7 @@ export function SpotlightCoachMarks({
         </div>
 
         {/* Content */}
-        <h3 id="coach-mark-title" className="font-heading font-semibold text-base sm:text-lg text-[#0E1B2C] mb-2 leading-snug">
+        <h3 id="coach-mark-title" className="font-heading font-bold text-base sm:text-lg text-[#0E1B2C] mb-2 leading-snug">
           {step.title}
         </h3>
         <p className="text-xs sm:text-sm font-sans text-[#51607A] leading-relaxed mb-6">

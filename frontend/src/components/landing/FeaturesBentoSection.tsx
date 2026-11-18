@@ -151,7 +151,7 @@ export default function FeaturesBentoSection() {
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#111827] tracking-tight leading-snug">
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#111827] tracking-tight leading-snug">
                       {feature.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">

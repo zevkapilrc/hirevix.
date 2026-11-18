@@ -257,7 +257,7 @@ export default function CareerCommandCenterHome() {
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5">
-              <h1 className="font-display text-3xl sm:text-4xl text-navy-900 font-semibold leading-tight m-0">
+              <h1 className="font-display text-3xl sm:text-4xl text-navy-900 font-extrabold leading-tight m-0">
                 Your Career
               </h1>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] bg-[#E7F6F0] text-xs font-ui font-semibold text-[#12805C] border border-[#A8E1CD]">

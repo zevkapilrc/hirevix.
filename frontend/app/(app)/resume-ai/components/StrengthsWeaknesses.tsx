@@ -20,7 +20,7 @@ export const StrengthsWeaknesses: React.FC<StrengthsWeaknessesProps> = ({ data }
         <div className="flex items-center justify-between pb-3 border-b border-emerald-500/10">
           <div className="flex items-center gap-2 text-emerald-400">
             <CheckCircle2 className="w-5 h-5" />
-            <h3 className="text-sm font-semibold text-white">Where your resume is strong</h3>
+            <h3 className="text-sm font-bold text-white">Where your resume is strong</h3>
           </div>
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-medium">
             {strengths.length} areas
@@ -46,7 +46,7 @@ export const StrengthsWeaknesses: React.FC<StrengthsWeaknessesProps> = ({ data }
         <div className="flex items-center justify-between pb-3 border-b border-rose-500/10">
           <div className="flex items-center gap-2 text-rose-400">
             <AlertTriangle className="w-5 h-5" />
-            <h3 className="text-sm font-semibold text-white">Your resume could be stronger here</h3>
+            <h3 className="text-sm font-bold text-white">Your resume could be stronger here</h3>
           </div>
           <span className="px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 text-xs font-medium">
             {weaknesses.length + missingSections.length} areas

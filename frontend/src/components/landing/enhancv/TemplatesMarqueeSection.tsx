@@ -150,7 +150,7 @@ export function TemplatesMarqueeSection() {
         <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3.5">
           15+ Recruiter-Vetted Single-Column Layouts
         </span>
-        <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-semibold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
+        <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
           Pick a template, build in minutes.
         </h2>
         <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">
@@ -190,7 +190,7 @@ export function TemplatesMarqueeSection() {
               <ShieldCheck size={18} strokeWidth={1.5} />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[var(--text-1)] m-0">ATS-Guaranteed</h3>
+              <h3 className="text-sm font-bold text-[var(--text-1)] m-0">ATS-Guaranteed</h3>
               <p className="text-xs text-[var(--text-2)] leading-relaxed mt-1 m-0">
                 100% single-column linear flow. Eliminates the table and header traps that scramble enterprise OCR scanners.
               </p>
@@ -202,7 +202,7 @@ export function TemplatesMarqueeSection() {
               <Sliders size={18} strokeWidth={1.5} />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[var(--text-1)] m-0">Fully Customizable</h3>
+              <h3 className="text-sm font-bold text-[var(--text-1)] m-0">Fully Customizable</h3>
               <p className="text-xs text-[var(--text-2)] leading-relaxed mt-1 m-0">
                 Adjust section hierarchy, margin density, typography weights, and brand accent colors with live vector PDF output.
               </p>
@@ -214,7 +214,7 @@ export function TemplatesMarqueeSection() {
               <Layers size={18} strokeWidth={1.5} />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[var(--text-1)] m-0">Multi-Trajectory Formats</h3>
+              <h3 className="text-sm font-bold text-[var(--text-1)] m-0">Multi-Trajectory Formats</h3>
               <p className="text-xs text-[var(--text-2)] leading-relaxed mt-1 m-0">
                 Curated layouts tailored for final-year students, career switchers, and staff-level engineering leadership.
               </p>

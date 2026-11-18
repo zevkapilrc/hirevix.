@@ -166,7 +166,7 @@ export function PremiumCareerPath() {
             {/* Career Timeline */}
             <ScrollReveal delay={0.1}>
               <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-[var(--color-white)]">Career Timeline</h3>
+                <h3 className="text-xl font-bold text-[var(--color-white)]">Career Timeline</h3>
                 
                 <div className="relative">
                   {/* Timeline Line */}
@@ -220,7 +220,7 @@ export function PremiumCareerPath() {
                               
                               <div className="space-y-1">
                                 <div className="flex items-center gap-2">
-                                  <h4 className="text-lg font-semibold text-[var(--color-white)]">{stage.title}</h4>
+                                  <h4 className="text-lg font-bold text-[var(--color-white)]">{stage.title}</h4>
                                   {stage.status === "completed" && (
                                     <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                                   )}
@@ -269,7 +269,7 @@ export function PremiumCareerPath() {
             <ScrollReveal delay={0.2}>
               <div className="grid lg:grid-cols-2 gap-6">
                 <PremiumCard variant="glass" className="p-6">
-                  <h3 className="text-lg font-semibold text-[var(--color-white)] mb-6">Skill Gap Analysis</h3>
+                  <h3 className="text-lg font-bold text-[var(--color-white)] mb-6">Skill Gap Analysis</h3>
                   
                   <div className="space-y-6">
                     {skillGaps.map((gap, index) => (
@@ -304,7 +304,7 @@ export function PremiumCareerPath() {
 
                 {/* Recommended Courses */}
                 <PremiumCard variant="glass" className="p-6">
-                  <h3 className="text-lg font-semibold text-[var(--color-white)] mb-6">Recommended Learning</h3>
+                  <h3 className="text-lg font-bold text-[var(--color-white)] mb-6">Recommended Learning</h3>
                   
                   <div className="space-y-4">
                     {recommendedCourses.map((course, index) => (
@@ -317,7 +317,7 @@ export function PremiumCareerPath() {
                       >
                         <div className={`w-16 h-16 rounded-lg ${course.image} flex-shrink-0`} />
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-sm font-semibold text-[var(--color-white)] mb-1">{course.title}</h4>
+                          <h4 className="text-sm font-bold text-[var(--color-white)] mb-1">{course.title}</h4>
                           <p className="text-xs text-[var(--color-white-muted)] mb-2">{course.provider}</p>
                           <div className="flex items-center gap-3 text-xs text-[var(--color-white-muted)]">
                             <span className="flex items-center gap-1">
@@ -352,7 +352,7 @@ export function PremiumCareerPath() {
             <ScrollReveal delay={0.3}>
               <PremiumCard variant="glass" className="p-8">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-lg font-semibold text-[var(--color-white)]">Salary Projection</h3>
+                  <h3 className="text-lg font-bold text-[var(--color-white)]">Salary Projection</h3>
                   <PremiumBadge variant="info">5-Year Forecast</PremiumBadge>
                 </div>
                 

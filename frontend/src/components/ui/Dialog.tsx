@@ -82,7 +82,7 @@ export function Dialog({
             <div className="flex items-start justify-between gap-4">
               <div>
                 {title && (
-                  <h3 className="font-display font-semibold text-xl text-[#1B1535] leading-snug">
+                  <h3 className="font-display font-bold text-xl text-[#1B1535] leading-snug">
                     {title}
                   </h3>
                 )}

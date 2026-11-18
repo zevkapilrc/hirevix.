@@ -82,7 +82,7 @@ export default function PersonaSection() {
           <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3">
             Built for your trajectory
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
             Engineered for every career transition.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed">
@@ -124,7 +124,7 @@ export default function PersonaSection() {
                 </span>
               </div>
 
-              <h3 className="font-semibold text-xl sm:text-2xl text-[var(--text-1)] tracking-tight leading-snug m-0">
+              <h3 className="font-bold text-xl sm:text-2xl text-[var(--text-1)] tracking-tight leading-snug m-0">
                 {activePersona.headline}
               </h3>
 
