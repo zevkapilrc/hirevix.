@@ -23,6 +23,7 @@ import {
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { WorkflowDiagram } from "@/src/components/storytelling/WorkflowDiagram";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 import {
   Button,
   Card,
@@ -211,34 +212,39 @@ export default function ResumeAnalyzePage() {
       <main id="main-content" className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-12 sm:py-16">
         {/* ── STATE A: Upload View ── */}
         {scanState === "upload" && (
-          <div className="max-w-2xl mx-auto flex flex-col items-center text-center animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/20 text-xs font-mono font-bold mb-4">
-              <ScanLine className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Evidence-Grounded Resume Diagnostic</span>
-            </div>
+          <div className="max-w-2xl mx-auto flex flex-col items-center text-center animate-fade-in relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-white border border-[#E9E2FF] shadow-xs">
+            {/* 50% Opacity Trellis Pattern Overlay */}
+            <HeroPatternOverlay opacity={0.5} />
 
-            <h1
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight m-0"
-              style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
-            >
-              Analyze your resume
-            </h1>
+            <div className="relative z-10 flex flex-col items-center text-center w-full">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/20 text-xs font-mono font-bold mb-4">
+                <ScanLine className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Evidence-Grounded Resume Diagnostic</span>
+              </div>
 
-            <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 mb-6 max-w-xl leading-relaxed">
-              Audits layout geometry, verb agency, metric quantification, and applicant tracking system compatibility across Workday, Greenhouse, Taleo, and Lever schemas.
-            </p>
+              <h1
+                className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight m-0"
+                style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+              >
+                Analyze your resume
+              </h1>
 
-            {/* Supported Format Chips */}
-            <div className="flex items-center gap-2 mb-4">
-              {["PDF", "DOCX", "TXT"].map((ext) => (
-                <span
-                  key={ext}
-                  className="px-2.5 py-1 rounded-md bg-white border border-[#E9E2FF] text-[11px] font-mono font-semibold text-[#51607A] shadow-2xs"
-                >
-                  .{ext.toLowerCase()}
-                </span>
-              ))}
-              <span className="text-xs text-[#51607A] ml-2">Max 10 MB · Text-based</span>
+              <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 mb-6 max-w-xl leading-relaxed">
+                Audits layout geometry, verb agency, metric quantification, and applicant tracking system compatibility across Workday, Greenhouse, Taleo, and Lever schemas.
+              </p>
+
+              {/* Supported Format Chips */}
+              <div className="flex items-center gap-2 mb-4">
+                {["PDF", "DOCX", "TXT"].map((ext) => (
+                  <span
+                    key={ext}
+                    className="px-2.5 py-1 rounded-md bg-white border border-[#E9E2FF] text-[11px] font-mono font-semibold text-[#51607A] shadow-2xs"
+                  >
+                    .{ext.toLowerCase()}
+                  </span>
+                ))}
+                <span className="text-xs text-[#51607A] ml-2">Max 10 MB · Text-based</span>
+              </div>
             </div>
 
             {/* Paper Sheet Dropzone Container with radius 28 */}

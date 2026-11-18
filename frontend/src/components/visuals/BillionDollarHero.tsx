@@ -8,6 +8,7 @@ import {
   Star, Award, TrendingUp, DollarSign, Target, Cpu, Check,
   Zap, ChevronRight, Layers, UserCheck, Activity
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export default function BillionDollarHero() {
   const [activeTab, setActiveTab] = useState<"ats" | "recruiter" | "salary">("ats");
@@ -24,6 +25,8 @@ export default function BillionDollarHero() {
 
   return (
     <section className="relative pt-36 pb-20 px-6 overflow-hidden" style={{ background: "#FAF8FF" }}>
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
 
       {/* ── SOFT RADIAL BURGUNDY GRADIENTS (NO VISUAL NOISE) ── */}
       <div

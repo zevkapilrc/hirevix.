@@ -12,6 +12,7 @@ import {
   Award,
   Compass,
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 const HERO_STATS = [
   { value: "42,000+", label: "Resumes Analyzed", icon: Award },
@@ -31,6 +32,9 @@ const fadeUp = {
 export default function HeroSectionV2() {
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* ── Dark Gradient Background ── */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0B0B0F] via-[#1A0A10] to-[#0B0B0F]" />
 

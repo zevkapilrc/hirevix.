@@ -19,6 +19,7 @@ import {
   Lock,
   ChevronRight,
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 interface HeroTemplate {
   id: string;
@@ -200,6 +201,9 @@ export default function HirevixHeroSection() {
 
   return (
     <section className="relative pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-[#FAFBFD] via-[#FFFFFF] to-[#F9FAFB] overflow-hidden border-b border-[#E5E7EB]">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Ambient background architectural glow blending Burgundy, Champagne Gold, and Emerald */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-gradient-to-b from-[#6941F5]/12 via-[#D97706]/8 to-[#10B981]/6 blur-[140px] pointer-events-none -z-10" />
       

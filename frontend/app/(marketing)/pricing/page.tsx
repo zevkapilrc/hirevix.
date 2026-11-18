@@ -22,6 +22,7 @@ import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import QRPaymentModal from "@/src/components/payment/QRPaymentModal";
 import { DirectionalConnector } from "@/src/components/storytelling/DirectionalConnector";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 import { cn } from "@/lib/utils";
 
 type PaymentState = "IDLE" | "PAYMENT_PENDING" | "PAYMENT_FAILED" | "PRO_ACTIVE";
@@ -188,23 +189,27 @@ export default function PricingPage() {
         )}
 
         {/* ── Editorial Header ── */}
-        <div className="mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-mono font-medium text-[#6941F5] mb-4">
-            <span>PRICING LEDGER · AUDITED RATES</span>
-          </div>
+        <div className="mb-14 relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-white border border-[#E9E2FF]/60 shadow-xs">
+          {/* 50% Opacity Trellis Pattern Overlay */}
+          <HeroPatternOverlay opacity={0.5} />
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E9E2FF]">
-            <div className="max-w-2xl">
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-[#17143F] tracking-tight leading-[1.08]">
-                Transparent pricing. <span className="text-[#6941F5]">No trap doors.</span>
-              </h1>
-              <p className="text-base sm:text-lg text-[#51607A] mt-4 leading-relaxed">
-                Free covers your essential ATS scan and document fixes. Pro unlocks unlimited volume, live voice interview drills, and 1-click JD tailoring.
-              </p>
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-mono font-medium text-[#6941F5] mb-4">
+              <span>PRICING LEDGER · AUDITED RATES</span>
             </div>
 
-            {/* Monthly vs Annual Toggle */}
-            <div className="shrink-0 flex items-center p-1 bg-white border border-[#E9E2FF] rounded-xl self-start lg:self-auto shadow-xs">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E9E2FF]">
+              <div className="max-w-2xl">
+                <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-[#17143F] tracking-tight leading-[1.08]">
+                  Transparent pricing. <span className="text-[#6941F5]">No trap doors.</span>
+                </h1>
+                <p className="text-base sm:text-lg text-[#51607A] mt-4 leading-relaxed">
+                  Free covers your essential ATS scan and document fixes. Pro unlocks unlimited volume, live voice interview drills, and 1-click JD tailoring.
+                </p>
+              </div>
+
+              {/* Monthly vs Annual Toggle */}
+              <div className="shrink-0 flex items-center p-1 bg-white border border-[#E9E2FF] rounded-xl self-start lg:self-auto shadow-xs">
               <button
                 type="button"
                 onClick={() => setBillingCycle("monthly")}
@@ -232,6 +237,7 @@ export default function PricingPage() {
             </div>
           </div>
         </div>
+      </div>
 
         {/* ── Two Ledger Columns: Free vs Pro ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">

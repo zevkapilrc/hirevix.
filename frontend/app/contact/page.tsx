@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { HirevixPublicNavbar } from "@/src/components/layout/HirevixPublicNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 const CATEGORIES = [
   {
@@ -206,37 +207,42 @@ export default function ContactPage() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-12"
       >
         {/* Hero */}
-        <section className="rounded-3xl border border-[#E9E2FF] bg-white p-8 sm:p-12 shadow-sm text-center space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-1 text-xs font-semibold text-[#5427D9]">
-            <LifeBuoy className="h-3.5 w-3.5 text-[#6941F5]" />
-            <span>Support &amp; Inquiries</span>
-          </div>
+        <section className="relative overflow-hidden rounded-3xl border border-[#E9E2FF] bg-white p-8 sm:p-12 shadow-sm text-center space-y-5">
+          {/* 50% Opacity Trellis Pattern Overlay */}
+          <HeroPatternOverlay opacity={0.5} />
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#17143F] m-0">
-            How can our team help{" "}
-            <span className="text-[#6941F5]">your career workflow?</span>
-          </h1>
-          <p className="mx-auto max-w-2xl text-sm sm:text-base text-[#51607A] leading-relaxed m-0">
-            Reach our support engineers directly for account help, billing and UPI verification, university partnerships, or product feedback.
-          </p>
+          <div className="relative z-10 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-1 text-xs font-semibold text-[#5427D9]">
+              <LifeBuoy className="h-3.5 w-3.5 text-[#6941F5]" />
+              <span>Support &amp; Inquiries</span>
+            </div>
 
-          <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 pt-2 sm:grid-cols-4 text-xs">
-            {[
-              { label: "Support Email", val: "hirevix@proton.me" },
-              { label: "Target SLA", val: "< 2 Hours" },
-              { label: "Coverage", val: "Account & Billing" },
-              { label: "Confirmation", val: "Ticket ID Issued" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-3.5 text-center"
-              >
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#51607A]">
-                  {item.label}
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#17143F] m-0">
+              How can our team help{" "}
+              <span className="text-[#6941F5]">your career workflow?</span>
+            </h1>
+            <p className="mx-auto max-w-2xl text-sm sm:text-base text-[#51607A] leading-relaxed m-0">
+              Reach our support engineers directly for account help, billing and UPI verification, university partnerships, or product feedback.
+            </p>
+
+            <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 pt-2 sm:grid-cols-4 text-xs">
+              {[
+                { label: "Support Email", val: "hirevix@proton.me" },
+                { label: "Target SLA", val: "< 2 Hours" },
+                { label: "Coverage", val: "Account & Billing" },
+                { label: "Confirmation", val: "Ticket ID Issued" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-3.5 text-center"
+                >
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#51607A]">
+                    {item.label}
+                  </div>
+                  <div className="mt-1 font-bold text-[#17143F]">{item.val}</div>
                 </div>
-                <div className="mt-1 font-bold text-[#17143F]">{item.val}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
 

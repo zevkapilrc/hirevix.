@@ -6,12 +6,16 @@ import { motion } from "framer-motion";
 import { Sparkles, ArrowRight, ShieldCheck, CheckCircle2, FileText, UserCheck } from "lucide-react";
 import HeroWorkspacePreview from "./HeroWorkspacePreview";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export default function HeroSection() {
   const { user } = useFirebaseAuth();
 
   return (
     <section className="relative pt-36 sm:pt-44 pb-24 sm:pb-32 overflow-hidden bg-[#050505] text-[#F7F4F4]">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Subtle dot grid */}
       <div className="absolute inset-0 opacity-[0.14] pointer-events-none" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px)", backgroundSize: "32px 32px" }} aria-hidden="true" />
 

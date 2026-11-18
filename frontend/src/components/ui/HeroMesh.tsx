@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { HeroPatternOverlay } from "./HeroPatternOverlay";
 
 export interface HeroMeshProps {
   children?: React.ReactNode;
@@ -65,6 +66,9 @@ export function HeroMesh({
         }}
         aria-hidden="true"
       />
+
+      {/* ── 2b. 50% Opacity Luxury Trellis Pattern Overlay ── */}
+      <HeroPatternOverlay opacity={0.5} />
 
       {/* ── 3. High-Precision Architectural Micro-Grid (Soft Vignette) ── */}
       <div

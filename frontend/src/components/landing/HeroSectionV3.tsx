@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Zap,
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 interface SampleCandidate {
   name: string;
@@ -120,6 +121,9 @@ export default function HeroSectionV3() {
 
   return (
     <section className="relative pt-12 pb-20 sm:pt-20 sm:pb-28 bg-[#FAF8FF] overflow-hidden">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Background Grid Pattern & Ambient Radial Glow */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"

@@ -46,6 +46,7 @@ export * from "./Switch";
 export * from "./IconButton";
 export * from "./Combobox";
 export * from "./HirevixLogo";
+export * from "./HeroPatternOverlay";
 
 /* ── Hand-crafted Canonical Primitives ── */
 export * from "./ScoreRing";

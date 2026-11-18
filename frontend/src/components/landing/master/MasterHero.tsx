@@ -17,12 +17,16 @@ import {
   TrendingUp,
   Code2,
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export function MasterHero() {
   const [activeTab, setActiveTab] = useState<"experience" | "skills" | "projects">("experience");
 
   return (
     <section className="relative overflow-hidden bg-white text-[#17143F] pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-[#E9E2FF] select-none">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Subtle ambient soft lavender aura for depth without AI gradient clichés */}
       <div
         className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-gradient-to-b from-[#F0ECFF]/60 via-[#FAF8FF]/40 to-transparent rounded-full blur-3xl pointer-events-none -z-10"

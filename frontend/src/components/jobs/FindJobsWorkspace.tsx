@@ -38,6 +38,7 @@ import {
 } from "@/src/modules/jobs/services/jobIntelligenceEngine";
 import { applicationsService } from "@/src/lib/services/applicationsService";
 import { JobsHubNav } from "./JobsHubNav";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export function FindJobsWorkspace() {
   const profile = useCareerProfileStore((s) => s.profile);
@@ -259,20 +260,24 @@ export function FindJobsWorkspace() {
       <JobsHubNav activeTab="find" targetRole={targetRole} />
 
       {/* ── 02. HEADER & SEARCH BAR ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="max-w-3xl space-y-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
-            Intelligent Job Discovery
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
-            Find Career Opportunities
-          </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-            Discover verified engineering, architecture, and technology positions matched precisely to your technical skills, experience depth, and career roadmap.
-          </p>
-        </div>
+      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative overflow-hidden">
+        {/* 50% Opacity Trellis Pattern Overlay */}
+        <HeroPatternOverlay opacity={0.5} />
 
-        {/* Search Bar Form */}
+        <div className="relative z-10 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+              Intelligent Job Discovery
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+              Find Career Opportunities
+            </h1>
+            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+              Discover verified engineering, architecture, and technology positions matched precisely to your technical skills, experience depth, and career roadmap.
+            </p>
+          </div>
+
+          {/* Search Bar Form */}
         <form
           onSubmit={handleSearchSubmit}
           className="p-2 sm:p-2.5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex flex-col md:flex-row items-center gap-2 shadow-2xs"
@@ -375,6 +380,7 @@ export function FindJobsWorkspace() {
               <option value="title">Role Title (A-Z)</option>
             </select>
           </div>
+        </div>
         </div>
       </div>
 

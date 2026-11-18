@@ -1152,6 +1152,26 @@
     -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
   }
 
+  /* 11b. Luxury Architectural Trellis Pattern Overlay (50% Opacity) */
+  .bg-hero-trellis-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: url('/patterns/hero-trellis-pattern.jpg');
+    background-repeat: repeat;
+    background-size: 420px auto;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 95%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 95%);
+    z-index: 0;
+  }
+  .dark .bg-hero-trellis-pattern {
+    filter: invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.30;
+  }
+
   /* 12. Glass Cockpit & Floating Elements */
   .glass-cockpit {
     background: rgba(255, 255, 255, 0.85);

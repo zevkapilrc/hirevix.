@@ -14,6 +14,7 @@ import {
   Clock,
   Compass,
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 interface LearningHeroProps {
   onStartLearning: () => void;
@@ -34,6 +35,9 @@ export const LearningHero: React.FC<LearningHeroProps> = ({
     <div className="space-y-6">
       {/* ── PANEL 7 HERO BANNER: LEARN & GROW ── */}
       <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] p-6 sm:p-10 shadow-sm">
+        {/* 50% Opacity Trellis Pattern Overlay */}
+        <HeroPatternOverlay opacity={0.5} />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div className="lg:col-span-7 space-y-4 text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold uppercase tracking-wider shadow-2xs">

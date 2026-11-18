@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Surface } from "@/src/components/ui/Surface";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 import { cn } from "@/lib/utils";
 
 export interface PageHeroProps {
@@ -59,6 +60,9 @@ export function PageHero({
         className
       )}
     >
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       <Surface variant="dot-grid" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {eyebrow && (
           <div className="flex justify-center mb-4">

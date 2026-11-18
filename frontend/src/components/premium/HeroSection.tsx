@@ -9,6 +9,7 @@ import {
 import { PremiumButton } from "./Button";
 import { PremiumCard } from "./Card";
 import { fadeInUp, fadeIn, scaleUp, staggerContainer, staggerItem } from "@/src/lib/animations/framer-variants";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 const stats = [
   { value: "50K+", label: "Resumes Analyzed", icon: FileText },
@@ -26,6 +27,9 @@ const features = [
 export function PremiumHeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--color-black)]">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Animated Background */}
       <div className="absolute inset-0">
         {/* Gradient Orbs */}

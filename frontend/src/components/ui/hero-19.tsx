@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, ArrowRight, ShieldCheck, Check, Star, Zap, Cpu, Award } from "lucide-react";
+import { HeroPatternOverlay } from "./HeroPatternOverlay";
 
 export interface Hero19Props {
   badgeText?: string;
@@ -30,6 +31,9 @@ export default function Hero19({
 }: Hero19Props) {
   return (
     <section className="relative pt-32 pb-20 overflow-hidden" style={{ background: "var(--bg)" }}>
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Background Burgundy Ambient Glow */}
       <div
         className="absolute inset-0 pointer-events-none opacity-40"

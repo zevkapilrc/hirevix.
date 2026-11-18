@@ -32,6 +32,7 @@ import {
   generateResumeDefenseQuestions,
 } from "@/src/modules/interview/services/interviewIntelligenceEngine";
 import { INTERVIEW_QUESTIONS_CATALOG } from "@/src/modules/interview/data/interviewQuestionsCatalog";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export function InterviewOverviewWorkspace() {
   const profile = useCareerProfileStore((s) => s.profile);
@@ -100,8 +101,12 @@ export function InterviewOverviewWorkspace() {
       />
 
       {/* ── 01. EDITORIAL HEADER & WORKSPACE HERO ── */}
-      <section className="p-6 sm:p-8 rounded-[28px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] shadow-xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
+      <section className="p-6 sm:p-8 rounded-[28px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] shadow-xs relative overflow-hidden">
+        {/* 50% Opacity Trellis Pattern Overlay */}
+        <HeroPatternOverlay opacity={0.5} />
+
+        <div className="relative z-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
               <Compass className="w-3.5 h-3.5" />
@@ -204,6 +209,7 @@ export function InterviewOverviewWorkspace() {
               Start 5-Round Simulation &rarr;
             </Link>
           </div>
+        </div>
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import React from "react";
 import { Download, RefreshCw, ShieldCheck, Target, Sparkles, FileText } from "lucide-react";
 import type { FullAnalysisResult } from "@/src/modules/resume-ai/types";
 import { OverallScoreRing } from "./OverallScoreRing";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 interface ResumeHeroProps {
   data: FullAnalysisResult;
@@ -18,6 +19,9 @@ export const ResumeHero: React.FC<ResumeHeroProps> = ({ data, onReanalyze, onExp
 
   return (
     <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0C0C10] via-[#120D2B] to-[#08080C] border border-white/10 p-6 sm:p-8 shadow-2xl space-y-6">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Background Burgundy Ambient Glow */}
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#1B1535]/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />

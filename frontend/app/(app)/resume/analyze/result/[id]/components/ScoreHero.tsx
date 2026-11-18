@@ -13,6 +13,7 @@ import {
   Info,
   Sparkles,
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 interface ScoreHeroProps {
   score: number;
@@ -109,8 +110,11 @@ export function ScoreHero({
   const strokeDashoffset = circumference - (animatedScore / 100) * circumference;
 
   return (
-    <section className="pt-8 pb-6" aria-label="Resume Score Overview">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="pt-8 pb-6 relative overflow-hidden" aria-label="Resume Score Overview">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Left: Score Ring (4 cols) */}
           <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">

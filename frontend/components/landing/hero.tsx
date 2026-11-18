@@ -8,6 +8,7 @@ import { motion, type Variants, AnimatePresence } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import BgFrame from "./bg-frame";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 const ROTATING_WORDS = [
   "designers",
@@ -90,6 +91,9 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-screen w-full flex-col justify-center overflow-x-hidden pt-32 pb-24 font-mono bg-[#101010]">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Background Dot Grid */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[24px_24px]" />
 

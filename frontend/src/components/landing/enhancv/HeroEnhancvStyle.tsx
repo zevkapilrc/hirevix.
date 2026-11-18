@@ -17,6 +17,7 @@ import {
 import TextReveal from "./effects/TextReveal";
 import CountUp from "./effects/CountUp";
 import MagneticButton from "./effects/MagneticButton";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 const FLOATING_CHIPS = [
   {
@@ -107,6 +108,9 @@ export function HeroEnhancvStyle() {
       onMouseLeave={handleMouseLeave}
       className="relative min-h-[92vh] pt-32 pb-20 sm:pt-36 sm:pb-24 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--wine-900)_0%,_var(--wine-950)_60%,_var(--dark-base)_100%)] text-white select-none"
     >
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* 3% Subtle SVG Grain Overlay */}
       <div
         aria-hidden="true"

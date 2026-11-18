@@ -6,12 +6,14 @@ import { ArrowRight, Check, Sparkles, FileText, CheckCircle2, ShieldCheck, Zap, 
 import { ScoreRing } from "@/src/components/ui/ScoreRing";
 import { ResumeSheet } from "@/src/components/ui/ResumeSheet";
 import { HeroBackgroundVectors } from "./HeroBackgroundVectors";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export function HomeHero() {
   return (
     <section className="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28 text-left select-none">
       {/* ── Layered Ambient Atmospheric Background & Vector Stream ── */}
       <HeroBackgroundVectors />
+      <HeroPatternOverlay opacity={0.5} />
       <div className="bg-aurora-glow" aria-hidden="true" />
       <div className="absolute inset-0 bg-cyber-grid pointer-events-none -z-10" aria-hidden="true" />
       

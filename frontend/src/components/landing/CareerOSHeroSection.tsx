@@ -14,6 +14,7 @@ import {
   Mic,
   Shield,
 } from "lucide-react";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 const HERO_STATS = [
   { label: "Resumes Analyzed", value: "2M+", icon: FileText },
@@ -50,6 +51,9 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 export default function CareerOSHeroSection() {
   return (
     <section className="relative pt-20 pb-24 lg:pt-28 lg:pb-36 overflow-hidden bg-[#FAFAF8]">
+      {/* 50% Opacity Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.5} />
+
       {/* Ambient gradient mesh background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#6941F5]/5 via-[#6366F1]/5 to-transparent blur-[80px]" />
