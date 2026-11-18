@@ -1,4 +1,5 @@
 export * from "./HomeHero";
+export * from "./HeroBackgroundVectors";
 export * from "./HomeTrustMarquee";
 export * from "./HomeNextBestActionShowcase";
 export * from "./HomeHowItWorks";

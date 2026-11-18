@@ -15,8 +15,10 @@ import {
   HomeFaqSection,
   HomeFinalCta,
 } from "@/src/components/home";
+import MasterProblemStrip from "@/src/components/landing/master/MasterProblemStrip";
 import MasterRecruiterSkimDemo from "@/src/components/landing/master/MasterRecruiterSkimDemo";
 import MasterJdInteractiveDemo from "@/src/components/landing/master/MasterJdInteractiveDemo";
+import MasterWhoWeServe from "@/src/components/landing/master/MasterWhoWeServe";
 
 export default function HomePage() {
   return (
@@ -25,40 +27,46 @@ export default function HomePage() {
       <HirevixPublicNavbar />
 
       <main id="main-content" className="relative overflow-x-hidden">
-        {/* 1. Hero: Eyebrow + 80px Title with Serif Italic + Tilted ResumeSheet + 3 Floating Chips */}
+        {/* 1. Hero: Eyebrow + 80px Title with Serif Italic + Vector Trajectory Stream + Tilted ResumeSheet + 3 Floating Chips */}
         <HomeHero />
 
-        {/* 2. Trust Marquee: Monogram tiles with infinite edge-fade scroll */}
+        {/* 2. Trust Marquee: Enterprise ATS compatibility monogram tiles with infinite edge-fade scroll */}
         <HomeTrustMarquee />
 
-        {/* 3. Next Best Action Showcase: Dark ink spotlight panel with 3 priority action cards */}
+        {/* 3. The Fragmentation Problem: Why 10 browser tabs fail vs Hirevix unified career model */}
+        <MasterProblemStrip />
+
+        {/* 4. Next Best Action Showcase: Real-time AI decision cockpit with priority action cards */}
         <HomeNextBestActionShowcase />
 
-        {/* 4. How It Works: 4 continuous steps with code-rendered mini product visuals */}
+        {/* 5. How It Works: 4 continuous steps with code-rendered mini product visuals */}
         <HomeHowItWorks />
 
-        {/* 5. Asymmetric Feature Bento: 6 core platform capabilities with live previews */}
+        {/* 6. Asymmetric Feature Bento: 6 core platform capabilities with live previews */}
         <HomeFeatureBento />
 
-        {/* 6. Live ATS Diagnostic Demo: Split-screen scan beam and heuristic breakdown */}
+        {/* 7. Live ATS Diagnostic Demo: Split-screen scan beam and heuristic breakdown */}
         <HomeAtsDemo />
 
-        {/* 7. Recruiter Readability: 6-Second Skim Simulation with Eye-Tracking Heatmaps */}
+        {/* 8. Recruiter Readability: 6-Second Skim Simulation with Eye-Tracking Heatmaps */}
         <MasterRecruiterSkimDemo />
 
-        {/* 8. Requisition Calibration: Interactive JD Match & STAR Bullet Rewriter */}
+        {/* 9. Requisition Calibration: Interactive JD Match & STAR Bullet Rewriter */}
         <MasterJdInteractiveDemo />
 
-        {/* 9. Career Twin & Skill Passport: Dark graph topology comparing Candidate today vs Target Role */}
+        {/* 10. Who We Empower: 4 Candidate Archetypes across the career trajectory */}
+        <MasterWhoWeServe />
+
+        {/* 11. Career Twin & Skill Passport: Dark graph topology comparing Candidate today vs Target Role */}
         <HomeCareerTwinShowcase />
 
-        {/* 10. Pricing Teaser: Free vs Pro comparison with monthly/annual sliding pill toggle */}
+        {/* 12. Pricing Teaser: Free vs Pro comparison with monthly/annual sliding pill toggle */}
         <HomePricingSection />
 
-        {/* 11. FAQ Accordion: 45° rotating plus-to-cross animation */}
+        {/* 13. FAQ Accordion: 45° rotating plus-to-cross animation */}
         <HomeFaqSection />
 
-        {/* 12. Final High-Conversion Action Billboard: Dark hero surface with file dropzone */}
+        {/* 14. Final High-Conversion Action Billboard: Dark hero surface with file dropzone */}
         <HomeFinalCta />
       </main>
 

@@ -2,25 +2,28 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles, FileText, CheckCircle2, ShieldCheck, Zap, Terminal } from "lucide-react";
+import { ArrowRight, Check, Sparkles, FileText, CheckCircle2, ShieldCheck, Zap, Terminal, Layers } from "lucide-react";
 import { ScoreRing } from "@/src/components/ui/ScoreRing";
 import { ResumeSheet } from "@/src/components/ui/ResumeSheet";
-import { motion } from "framer-motion";
+import { HeroBackgroundVectors } from "./HeroBackgroundVectors";
 
 export function HomeHero() {
   return (
     <section className="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28 text-left select-none">
-      {/* ── Layered Ambient Atmospheric Background ── */}
+      {/* ── Layered Ambient Atmospheric Background & Vector Stream ── */}
+      <HeroBackgroundVectors />
       <div className="bg-aurora-glow" aria-hidden="true" />
       <div className="absolute inset-0 bg-cyber-grid pointer-events-none -z-10" aria-hidden="true" />
       
-      {/* Soft Luminous Glow Orbs */}
+      {/* Soft Luminous Glow Orbs (GPU accelerated) */}
       <div
-        className="absolute top-[-100px] left-[-60px] w-[620px] h-[620px] bg-violet-600/12 rounded-full blur-[140px] pointer-events-none -z-10"
+        className="absolute top-[-100px] left-[-60px] w-[620px] h-[620px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none -z-10"
+        style={{ willChange: "transform", transform: "translateZ(0)" }}
         aria-hidden="true"
       />
       <div
-        className="absolute top-[80px] right-[-80px] w-[680px] h-[680px] bg-peach/15 rounded-full blur-[150px] pointer-events-none -z-10"
+        className="absolute top-[80px] right-[-80px] w-[680px] h-[680px] bg-peach/12 rounded-full blur-[150px] pointer-events-none -z-10"
+        style={{ willChange: "transform", transform: "translateZ(0)" }}
         aria-hidden="true"
       />
 
@@ -124,8 +127,11 @@ export function HomeHero() {
           {/* ── RIGHT: Sleek Engineering Cockpit & Live ATS Scanner Preview ── */}
           <div className="lg:col-span-6 relative flex items-center justify-center pt-8 lg:pt-0">
             
-            {/* Ambient Multi-Layer Glow Backing */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/25 via-indigo-400/20 to-peach/25 rounded-3xl -z-10 blur-3xl opacity-80" />
+            {/* Ambient Multi-Layer Glow Backing (compositor layer) */}
+            <div
+              className="absolute inset-0 bg-gradient-to-tr from-violet-500/20 via-indigo-400/15 to-peach/20 rounded-3xl -z-10 blur-3xl opacity-75"
+              style={{ willChange: "transform", transform: "translateZ(0)" }}
+            />
 
             {/* Engineering Cockpit Container */}
             <div className="w-full max-w-lg relative">
@@ -149,14 +155,9 @@ export function HomeHero() {
               {/* Main Cockpit Body with ResumeSheet */}
               <div className="p-4 sm:p-6 rounded-b-2xl bg-white/95 dark:bg-ink-900/95 border border-border-light dark:border-border-dark shadow-2xl relative overflow-hidden backdrop-blur-xl">
                 
-                {/* 3 Floating Glass Telemetry Chips */}
-                {/* Chip 1: Top-Left (Keywords +12) */}
-                <motion.div
-                  initial={{ y: 0 }}
-                  animate={{ y: [-5, 5, -5] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-7 left-3 sm:left-6 z-30"
-                >
+                {/* 3 Floating Glass Telemetry Chips (Lag-free compositor animations) */}
+                {/* Chip 1: Top-Left (Keywords +14) */}
+                <div className="absolute top-7 left-3 sm:left-6 z-30 animate-float-1">
                   <Link
                     href="/resume/analyzer"
                     className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-ink-950/95 backdrop-blur-md border border-violet-200 dark:border-violet-800 shadow-md text-xs hover:border-violet-500 hover:shadow-lg transition-all no-underline cursor-pointer group"
@@ -165,15 +166,10 @@ export function HomeHero() {
                     <span className="font-bold text-ink-950 dark:text-white">Keywords:</span>
                     <span className="font-mono font-bold text-violet-600 dark:text-violet-400">+14 Verified</span>
                   </Link>
-                </motion.div>
+                </div>
 
                 {/* Chip 2: Top-Right (Recruiter Verdict Ring) */}
-                <motion.div
-                  initial={{ y: 0 }}
-                  animate={{ y: [5, -5, 5] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-                  className="absolute top-10 right-3 sm:right-6 z-30"
-                >
+                <div className="absolute top-10 right-3 sm:right-6 z-30 animate-float-2">
                   <Link
                     href="/resume/analyzer"
                     className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-ink-950/95 backdrop-blur-md border border-emerald-200 dark:border-emerald-800 shadow-md text-xs hover:border-emerald-400 hover:shadow-lg transition-all no-underline cursor-pointer group"
@@ -186,15 +182,10 @@ export function HomeHero() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
 
                 {/* Chip 3: Bottom-Right (Next Best Action) */}
-                <motion.div
-                  initial={{ y: 0 }}
-                  animate={{ y: [-4, 4, -4] }}
-                  transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 1.6 }}
-                  className="absolute bottom-5 right-3 sm:right-6 z-30"
-                >
+                <div className="absolute bottom-5 right-3 sm:right-6 z-30 animate-float-3">
                   <Link
                     href="/resume/analyzer"
                     className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-ink-950/95 backdrop-blur-md border border-violet-300 dark:border-violet-700 shadow-lg text-xs hover:border-violet-500 hover:shadow-xl transition-all no-underline cursor-pointer group"
@@ -211,7 +202,7 @@ export function HomeHero() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
 
                 {/* Main Interactive ResumeSheet Preview with Laser Scan Beam */}
                 <Link

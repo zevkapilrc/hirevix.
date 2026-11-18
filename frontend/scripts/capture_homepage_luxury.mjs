@@ -21,77 +21,109 @@ async function capture() {
         deviceScaleFactor: 1,
       });
       const page = await context.newPage();
-      await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+      await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.waitForTimeout(1500);
 
-      // Hero Viewport
+      // 01. Hero Viewport
       await page.screenshot({
         path: path.join(OUT_DIR, "01-home-hero-desktop-1440.png"),
         fullPage: false,
-        timeout: 60000,
+        animations: "disabled",
+        timeout: 15000,
       });
       console.log("Captured: 01-home-hero-desktop-1440.png");
 
-      // Scroll to Next Best Action
-      await page.evaluate(() => window.scrollBy(0, 850));
-      await page.waitForTimeout(800);
-      await page.screenshot({
-        path: path.join(OUT_DIR, "02-next-best-action-desktop.png"),
-        fullPage: false,
-        timeout: 60000,
-      });
-      console.log("Captured: 02-next-best-action-desktop.png");
+      // 02. Problem Strip
+      const problemSection = page.locator("#problem-strip");
+      if (await problemSection.count() > 0) {
+        await problemSection.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(500);
+        await problemSection.screenshot({
+          path: path.join(OUT_DIR, "02-problem-strip-desktop.png"),
+          animations: "disabled",
+          timeout: 15000,
+        });
+        console.log("Captured: 02-problem-strip-desktop.png");
+      }
 
-      // Scroll to Feature Bento
+      // 03. Next Best Action
+      const nbaSection = page.locator("#next-best-action");
+      if (await nbaSection.count() > 0) {
+        await nbaSection.scrollIntoViewIfNeeded();
+      } else {
+        await page.evaluate(() => window.scrollBy(0, 800));
+      }
+      await page.waitForTimeout(500);
+      await page.screenshot({
+        path: path.join(OUT_DIR, "03-next-best-action-desktop.png"),
+        animations: "disabled",
+        timeout: 15000,
+      });
+      console.log("Captured: 03-next-best-action-desktop.png");
+
+      // 04. Feature Bento
       const bentoSection = page.locator("#features");
       if (await bentoSection.count() > 0) {
         await bentoSection.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(800);
+        await page.waitForTimeout(500);
         await page.screenshot({
-          path: path.join(OUT_DIR, "03-feature-bento-desktop.png"),
-          fullPage: false,
-          timeout: 60000,
+          path: path.join(OUT_DIR, "04-feature-bento-desktop.png"),
+          animations: "disabled",
+          timeout: 15000,
         });
-        console.log("Captured: 03-feature-bento-desktop.png");
+        console.log("Captured: 04-feature-bento-desktop.png");
       }
 
-      // Scroll to Recruiter Skim Demo
+      // 05. Recruiter Skim Demo
       const skimSection = page.locator("#recruiter-skim-demo");
       if (await skimSection.count() > 0) {
         await skimSection.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(800);
+        await page.waitForTimeout(500);
         await skimSection.screenshot({
-          path: path.join(OUT_DIR, "04-recruiter-skim-demo-desktop.png"),
-          fullPage: false,
-          timeout: 60000,
+          path: path.join(OUT_DIR, "05-recruiter-skim-demo-desktop.png"),
+          animations: "disabled",
+          timeout: 15000,
         });
-        console.log("Captured: 04-recruiter-skim-demo-desktop.png");
+        console.log("Captured: 05-recruiter-skim-demo-desktop.png");
       }
 
-      // Scroll to JD Demo
+      // 06. JD Demo
       const jdSection = page.locator("#jd-interactive-demo");
       if (await jdSection.count() > 0) {
         await jdSection.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(800);
+        await page.waitForTimeout(500);
         await jdSection.screenshot({
-          path: path.join(OUT_DIR, "05-jd-interactive-demo-desktop.png"),
-          fullPage: false,
-          timeout: 60000,
+          path: path.join(OUT_DIR, "06-jd-interactive-demo-desktop.png"),
+          animations: "disabled",
+          timeout: 15000,
         });
-        console.log("Captured: 05-jd-interactive-demo-desktop.png");
+        console.log("Captured: 06-jd-interactive-demo-desktop.png");
       }
 
-      // Scroll to Pricing & Final CTA
+      // 07. Who We Serve
+      const whoSection = page.locator("#who-we-serve");
+      if (await whoSection.count() > 0) {
+        await whoSection.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(500);
+        await whoSection.screenshot({
+          path: path.join(OUT_DIR, "07-who-we-serve-desktop.png"),
+          animations: "disabled",
+          timeout: 15000,
+        });
+        console.log("Captured: 07-who-we-serve-desktop.png");
+      }
+
+      // 08. Pricing & Final CTA
       const pricingSection = page.locator("#pricing");
       if (await pricingSection.count() > 0) {
         await pricingSection.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(800);
+        await page.waitForTimeout(500);
         await page.screenshot({
-          path: path.join(OUT_DIR, "06-pricing-desktop.png"),
-          fullPage: false,
-          timeout: 60000,
+          path: path.join(OUT_DIR, "08-pricing-desktop.png"),
+          animations: "disabled",
+          timeout: 15000,
         });
-        console.log("Captured: 06-pricing-desktop.png");
+        console.log("Captured: 08-pricing-desktop.png");
       }
 
       await context.close();
@@ -105,26 +137,30 @@ async function capture() {
         isMobile: true,
       });
       const page = await context.newPage();
-      await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+      await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.waitForTimeout(1500);
 
-      // Mobile Hero Viewport
+      // 09. Mobile Hero Viewport
       await page.screenshot({
-        path: path.join(OUT_DIR, "07-home-hero-mobile-360.png"),
+        path: path.join(OUT_DIR, "09-home-hero-mobile-360.png"),
         fullPage: false,
-        timeout: 60000,
+        animations: "disabled",
+        timeout: 15000,
       });
-      console.log("Captured: 07-home-hero-mobile-360.png");
+      console.log("Captured: 09-home-hero-mobile-360.png");
 
-      // Mobile Next Best Action
-      await page.evaluate(() => window.scrollBy(0, 800));
-      await page.waitForTimeout(800);
-      await page.screenshot({
-        path: path.join(OUT_DIR, "08-next-best-action-mobile-360.png"),
-        fullPage: false,
-        timeout: 60000,
-      });
-      console.log("Captured: 08-next-best-action-mobile-360.png");
+      // 10. Mobile Problem Strip
+      const problemSectionMobile = page.locator("#problem-strip");
+      if (await problemSectionMobile.count() > 0) {
+        await problemSectionMobile.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(500);
+        await problemSectionMobile.screenshot({
+          path: path.join(OUT_DIR, "10-problem-strip-mobile-360.png"),
+          animations: "disabled",
+          timeout: 15000,
+        });
+        console.log("Captured: 10-problem-strip-mobile-360.png");
+      }
 
       await context.close();
     }
