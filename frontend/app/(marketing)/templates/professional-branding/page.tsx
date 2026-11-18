@@ -319,7 +319,7 @@ export default function ProfessionalBrandingWorkspacePage() {
 
             <h1
               className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-[1.15] mb-4 text-balance"
-              style={{ fontWeight: 800, fontFamily: 'var(--font-heading), "Plus Jakarta Sans", sans-serif' }}
+              style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
             >
               Build a professional identity that speaks for you.
             </h1>

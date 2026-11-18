@@ -46,7 +46,7 @@ export function MasterFinalCta() {
           {/* Heading */}
           <h2
             className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F172A] tracking-tight leading-[1.12] m-0 text-balance"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-heading), "Sora", sans-serif' }}
+            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             Your career deserves <br />
             <span className="text-[#6941F5]">more than a resume.</span>

@@ -43,7 +43,7 @@ export function MasterTrustHonesty() {
           </div>
           <h2
             className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0B1535] tracking-tight leading-[1.1] m-0 text-balance"
-            style={{ fontWeight: 900, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+            style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             How Hirevix stays <span className="text-[#2F5BFF] underline decoration-[#2F5BFF]/30 underline-offset-8">truthful.</span>
           </h2>
@@ -69,7 +69,7 @@ export function MasterTrustHonesty() {
 
                   <h3
                     className="font-display text-lg font-black text-[#0B1535] tracking-tight mb-2 m-0"
-                    style={{ fontWeight: 800, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+                    style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
                   >
                     {item.title}
                   </h3>

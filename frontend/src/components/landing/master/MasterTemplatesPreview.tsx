@@ -53,7 +53,7 @@ export function MasterTemplatesPreview() {
             </span>
             <h2
               className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] m-0"
-              style={{ fontWeight: 800, fontFamily: 'var(--font-heading), "Sora", sans-serif' }}
+              style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
             >
               Templates engineered for ATS parsers. <br />
               <span className="text-[#6941F5]">Crafted for executive recruiters.</span>

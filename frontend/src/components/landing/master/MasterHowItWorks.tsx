@@ -57,7 +57,7 @@ export function MasterHowItWorks() {
 
           <h2
             className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#17143F] tracking-tight leading-[1.12] m-0 text-balance"
-            style={{ fontWeight: 900, fontFamily: 'var(--font-jakarta), var(--font-heading), "Plus Jakarta Sans", sans-serif' }}
+            style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             Four continuous steps. One unbroken{" "}
             <span className="text-[#6941F5] underline decoration-[#6941F5]/30 underline-offset-8">
@@ -111,7 +111,7 @@ export function MasterHowItWorks() {
 
                   <h3
                     className="font-display text-lg font-black text-[#17143F] tracking-tight group-hover:text-[#6941F5] transition-colors m-0"
-                    style={{ fontWeight: 800, fontFamily: 'var(--font-jakarta), var(--font-heading), "Plus Jakarta Sans", sans-serif' }}
+                    style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
                   >
                     {step.title}
                   </h3>

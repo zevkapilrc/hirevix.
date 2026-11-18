@@ -69,6 +69,7 @@ frontend/.data/
 **/build/
 **/coverage/
 *.tsbuildinfo
+scratch/
 
 # OS files
 desktop.ini

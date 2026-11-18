@@ -65,7 +65,7 @@ export function FeatureTile({
 
         <h3
           className="font-display text-xl font-bold text-[#120D2B] tracking-tight group-hover:text-[#6941F5] transition-colors"
-          style={{ fontWeight: 800, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+          style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
         >
           {title}
         </h3>

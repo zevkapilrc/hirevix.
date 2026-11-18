@@ -111,7 +111,7 @@ export default function ProfessionalSummaryTemplatesPage() {
 
           <h1
             className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-[1.15] m-0 text-balance"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-heading), "Plus Jakarta Sans", sans-serif' }}
+            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             Professional summaries that clear the{" "}
             <span className="text-[#6941F5] underline decoration-[#6941F5]/30 underline-offset-8">

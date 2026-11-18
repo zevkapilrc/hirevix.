@@ -1,7 +1,7 @@
 import "@/src/styles/tokens.css";
 import "@/app/globals.css";
 import { ReactNode } from "react";
-import { Plus_Jakarta_Sans, Sora, Inter, DM_Sans, Space_Grotesk, Caveat, JetBrains_Mono } from "next/font/google";
+import { fontSatoshi, fontGeneralSans, fontGeistMono, fontHand } from "@/src/styles/fonts";
 import ThemeProvider from "@/src/components/shared/ThemeProvider";
 import { FirebaseAuthProvider } from "@/src/context/FirebaseAuthContext";
 import { ResumeProvider } from "@/src/context/ResumeContext";
@@ -10,69 +10,6 @@ import { MobileBottomNav } from "@/src/components/layout/MobileBottomNav";
 import ScrollToTopOnNavigation from "@/src/components/shared/ScrollToTopOnNavigation";
 import { GlobalCommandCenterUniversal } from "@/src/components/shared/GlobalCommandCenter";
 import { SmoothScrollProvider, ScrollProgressBar } from "@/lib/motion";
-
-/* ── Plus Jakarta Sans — Definitive brand typography ── */
-const fontJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-/* ── Sora — Headings & display fallback ── */
-const fontHeading = Sora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sora",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-/* ── Inter — Interface fallback typography ── */
-const fontInter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-/* ── DM Sans — Body & interface typography ── */
-const fontBody = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dmsans",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-/* ── Space Grotesk — Numbers & technical metrics ── */
-const fontNumbers = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-spacegrotesk",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-/* ── Caveat — Handwritten annotations ── */
-const fontHand = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-caveat",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-/* ── JetBrains Mono — Identifiers, scores, deterministic code ── */
-const fontMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  adjustFontFallback: false,
-});
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"),
@@ -117,7 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${fontJakarta.variable} ${fontHeading.variable} ${fontInter.variable} ${fontBody.variable} ${fontNumbers.variable} ${fontMono.variable} ${fontHand.variable}`}
+      className={`${fontSatoshi.variable} ${fontGeneralSans.variable} ${fontGeistMono.variable} ${fontHand.variable}`}
       suppressHydrationWarning
     >
       <head>

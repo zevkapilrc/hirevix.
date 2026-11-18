@@ -1,0 +1,13 @@
+Fontshare Free Font License (FFL)
+Copyright (c) 2021-2024 Indian Type Foundry (ITF)
+
+Font: Satoshi
+Design: Deni Anggara
+Distribution: Fontshare (https://www.fontshare.com/fonts/satoshi)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the font software and associated documentation files (the "Font"), to use, study, copy, and redistribute the Font, subject to the following conditions:
+
+1. The Font may be used for personal and commercial projects, including web applications, websites, mobile applications, software, printed materials, and video broadcasts.
+2. The Font may be self-hosted on web servers for the purpose of font rendering via @font-face or modern Next.js local font loaders.
+3. The Font software may not be sold on its own.
+4. The Font software must retain this copyright notice and license text.

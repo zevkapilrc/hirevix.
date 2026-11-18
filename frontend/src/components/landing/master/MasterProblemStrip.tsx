@@ -52,7 +52,7 @@ export function MasterProblemStrip() {
             
             <h2
               className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#120D2B] tracking-tight leading-[1.12] m-0"
-              style={{ fontWeight: 800, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+              style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
             >
               Your career prep lives in ten browser tabs. None of them <span className="text-[#17143F]">talk</span> to each other.
             </h2>

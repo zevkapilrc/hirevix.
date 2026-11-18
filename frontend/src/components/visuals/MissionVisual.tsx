@@ -47,7 +47,7 @@ export default function MissionVisual({ className = "" }: MissionVisualProps) {
       {/* Center AI core */}
       <circle cx={w / 2} cy={h / 2} r="28" fill="url(#mGrad)" opacity="0.3" filter="url(#mGlow)" />
       <circle cx={w / 2} cy={h / 2} r="18" fill="#102844" stroke="#3D66A8" strokeWidth="1.5" />
-      <text x={w / 2} y={h / 2 + 4} textAnchor="middle" fill="white" fontSize="16" fontWeight="bold" fontFamily="Inter">AI</text>
+      <text x={w / 2} y={h / 2 + 4} textAnchor="middle" fill="white" fontSize="16" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">AI</text>
 
       {/* Orbiting nodes */}
       {[
@@ -63,8 +63,8 @@ export default function MissionVisual({ className = "" }: MissionVisualProps) {
 
           {/* Node */}
           <circle cx={node.cx} cy={node.cy} r="22" fill="rgba(16, 40, 68,0.08)" stroke="rgba(196,72,110,0.2)" strokeWidth="1" />
-          <text x={node.cx} y={node.cy + 1} textAnchor="middle" fill="#3D66A8" fontSize="12" fontFamily="Inter">{node.icon}</text>
-          <text x={node.cx} y={node.cy + 18} textAnchor="middle" fill="#B8B8BF" fontSize="7" fontWeight="bold" fontFamily="Inter">{node.label}</text>
+          <text x={node.cx} y={node.cy + 1} textAnchor="middle" fill="#3D66A8" fontSize="12" fontFamily="var(--font-general-sans), sans-serif">{node.icon}</text>
+          <text x={node.cx} y={node.cy + 18} textAnchor="middle" fill="#B8B8BF" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">{node.label}</text>
         </g>
       ))}
 
@@ -73,9 +73,9 @@ export default function MissionVisual({ className = "" }: MissionVisualProps) {
 
       {/* Bottom text */}
       <line x1="20" y1={h - 30} x2={w - 20} y2={h - 30} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="20" y={h - 14} fill="#6E6E78" fontSize="6" fontFamily="Inter">AI-powered career intelligence ecosystem</text>
+      <text x="20" y={h - 14} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">AI-powered career intelligence ecosystem</text>
       <circle cx={w - 40} cy={h - 18} r="3" fill="#22C55E" />
-      <text x={w - 34} y={h - 15} fill="#22C55E" fontSize="6" fontFamily="Inter">Operating</text>
+      <text x={w - 34} y={h - 15} fill="#22C55E" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">Operating</text>
     </svg>
   );
 }

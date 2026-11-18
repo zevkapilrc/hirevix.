@@ -127,7 +127,7 @@ export function MasterCareerThreadStory() {
           </span>
           <h2
             className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#120D2B] tracking-tight leading-[1.12] m-0"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             One unbroken career thread. <br />
             From <span className="text-[#17143F]">upload</span> to offer.
@@ -178,7 +178,7 @@ export function MasterCareerThreadStory() {
 
               <h3
                 className="font-display text-2xl sm:text-3xl font-bold text-[#120D2B] tracking-tight leading-snug"
-                style={{ fontWeight: 800, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+                style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
               >
                 {activeStage.title}
               </h3>

@@ -329,7 +329,7 @@ export default function DesignSystemPage() {
                   3. Typography System
                 </h2>
                 <p className="text-xs text-[#6B6585]">
-                  Plus Jakarta Sans (Display 700/800), Inter (Body 400/500/600), Instrument Serif (Italic Accent), Tabular Numerals.
+                  Satoshi (Display 600/700), General Sans (Body &amp; Interface 400/500/600), Geist Mono (Code &amp; Hashes), Instrument Serif (Italic Accent).
                 </p>
               </div>
 
@@ -354,7 +354,7 @@ export default function DesignSystemPage() {
 
                 <div className="border-t border-[#E7E3F5] pt-4">
                   <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
-                    Body Typography (Inter 16px / Leading 1.6)
+                    Body Typography (General Sans 16px / Leading 1.6)
                   </span>
                   <p className="font-sans text-sm sm:text-base text-[#3B3558] leading-relaxed max-w-3xl">
                     Every year, engineering candidates upload their resumes into automated OCR parsers.
@@ -377,7 +377,7 @@ export default function DesignSystemPage() {
 
                   <div>
                     <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
-                      JetBrains Mono
+                      Geist Mono
                     </span>
                     <div className="font-mono font-bold text-xl text-[#5B3FD9]">
                       28_POINT_SCAN_OK

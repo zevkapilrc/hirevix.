@@ -19,7 +19,7 @@ export function MasterInterviewLearning() {
           </span>
           <h2
             className="font-display text-3xl sm:text-4xl lg:text-[44px] font-black text-[#0B1535] tracking-tight leading-[1.12] m-0"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             Practice defending your projects. <br />
             <span className="text-[#2F5BFF]">Not generic LeetCode trivia.</span>

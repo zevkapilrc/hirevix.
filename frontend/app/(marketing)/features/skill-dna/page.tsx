@@ -96,7 +96,7 @@ function RadarChart({ traits }: { traits: typeof dnaTraits }) {
       const lx = cx + Math.cos(angles[i]) * (r + 18);
       const ly = cy + Math.sin(angles[i]) * (r + 18);
       ctx.fillStyle = "#172B45";
-      ctx.font = "bold 9px DM Sans, sans-serif";
+      ctx.font = "bold 9px 'General Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(t.label, lx, ly);

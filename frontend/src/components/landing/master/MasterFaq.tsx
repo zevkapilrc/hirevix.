@@ -67,7 +67,7 @@ export function MasterFaq() {
             </div>
             <h2
               className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0B1535] tracking-tight leading-[1.1] m-0 text-balance"
-              style={{ fontWeight: 900, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+              style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
             >
               Frequently asked <span className="text-[#2F5BFF] underline decoration-[#2F5BFF]/30 underline-offset-8">questions.</span>
             </h2>
@@ -98,7 +98,7 @@ export function MasterFaq() {
                   >
                     <span
                       className="font-display text-base sm:text-lg font-bold text-[#0B1535] leading-snug"
-                      style={{ fontWeight: 700, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+                      style={{ fontWeight: 700, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
                     >
                       {faq.q}
                     </span>

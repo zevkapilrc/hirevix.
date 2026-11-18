@@ -54,7 +54,7 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
       <circle cx="25" cy="16" r="3.5" fill="#F59E0B" />
       <circle cx="36" cy="16" r="3.5" fill="#28C840" />
 
-      <text x="48" y="20" fill="#6E6E78" fontSize="7" fontFamily="Inter">10-Year Trajectory</text>
+      <text x="48" y="20" fill="#6E6E78" fontSize="7" fontFamily="var(--font-general-sans), sans-serif">10-Year Trajectory</text>
 
       {/* Growth curve */}
       <path
@@ -90,20 +90,20 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
           <g key={i}>
             <circle cx={x} cy={y} r="6" fill="#0E0E12" stroke={step.color} strokeWidth="2" />
             <circle cx={x} cy={y} r="2.5" fill={step.color} />
-            <text x={x} y={y + 20} textAnchor="middle" fill={step.color} fontSize="8" fontWeight="bold" fontFamily="Inter">{step.label}</text>
-            <text x={x} y={y + 30} textAnchor="middle" fill="#6E6E78" fontSize="7" fontFamily="Inter">{step.year}</text>
+            <text x={x} y={y + 20} textAnchor="middle" fill={step.color} fontSize="8" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">{step.label}</text>
+            <text x={x} y={y + 30} textAnchor="middle" fill="#6E6E78" fontSize="7" fontFamily="var(--font-general-sans), sans-serif">{step.year}</text>
           </g>
         );
       })}
 
       {/* Salary brackets */}
-      <text x={w * 0.08} y={h * 0.82 - 8} textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="Inter">$95K</text>
-      <text x={w * 0.42} y="132" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="Inter">$145K</text>
-      <text x={w * 0.92} y="68" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="Inter">$300K+</text>
+      <text x={w * 0.08} y={h * 0.82 - 8} textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">$95K</text>
+      <text x={w * 0.42} y="132" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">$145K</text>
+      <text x={w * 0.92} y="68" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">$300K+</text>
 
       {/* Bottom bar */}
       <line x1="12" y1={h - 20} x2={w - 12} y2={h - 20} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="Inter">AI-Powered Career Prediction • Salary adjusted for inflation</text>
+      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">AI-Powered Career Prediction • Salary adjusted for inflation</text>
     </svg>
   );
 }

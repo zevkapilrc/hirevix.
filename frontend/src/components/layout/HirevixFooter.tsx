@@ -299,7 +299,7 @@ export function HirevixFooter() {
           className="text-[90px] sm:text-[130px] md:text-[150px] lg:text-[220px] font-black tracking-widest text-transparent leading-none max-w-full overflow-hidden text-center block"
           style={{
             WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.06)",
-            fontFamily: 'var(--font-heading), "Sora", sans-serif',
+            fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif',
           }}
         >
           HIREVIX

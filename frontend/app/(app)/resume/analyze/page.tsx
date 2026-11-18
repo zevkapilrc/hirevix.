@@ -219,7 +219,7 @@ export default function ResumeAnalyzePage() {
 
             <h1
               className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight m-0"
-              style={{ fontWeight: 900, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+              style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
             >
               Analyze your resume
             </h1>
@@ -506,7 +506,7 @@ export default function ResumeAnalyzePage() {
                 </span>
                 <h2
                   className="font-display font-black text-2xl sm:text-3xl text-[#17143F] mt-1 m-0"
-                  style={{ fontWeight: 800, fontFamily: 'var(--font-heading), var(--font-display), "Sora", sans-serif' }}
+                  style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
                 >
                   Extracting and auditing <span className="text-[#6941F5]">in real time.</span>
                 </h2>

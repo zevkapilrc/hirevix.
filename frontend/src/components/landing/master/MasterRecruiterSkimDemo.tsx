@@ -67,7 +67,7 @@ export function MasterRecruiterSkimDemo() {
 
           <h2
             className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#17143F] tracking-tight leading-[1.1] m-0 text-balance"
-            style={{ fontWeight: 900, fontFamily: 'var(--font-jakarta), var(--font-heading), "Plus Jakarta Sans", sans-serif' }}
+            style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             See your resume through recruiter eyes. In <span className="text-[#6941F5] underline decoration-[#6941F5]/30 underline-offset-8">six seconds.</span>
           </h2>

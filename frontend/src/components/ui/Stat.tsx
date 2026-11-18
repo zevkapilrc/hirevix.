@@ -35,7 +35,7 @@ export function Stat({
       <div className="flex items-baseline gap-2.5 mt-2">
         <span
           className="font-mono text-3xl font-extrabold text-[#172B45] tabular-nums tracking-tight"
-          style={{ fontWeight: 800, fontFamily: 'var(--font-numbers), var(--font-mono), "Space Grotesk", monospace' }}
+          style={{ fontWeight: 800, fontFamily: 'var(--font-general-sans), var(--font-sans), sans-serif' }}
         >
           {value}
         </span>

@@ -106,7 +106,7 @@ function SkillRadar() {
               dominantBaseline="middle"
               fontSize="6"
               fill="rgba(255,255,255,0.40)"
-              fontFamily="Inter"
+              fontFamily="var(--font-general-sans), sans-serif"
             >
               {RADAR_SKILLS[i].label}
             </text>

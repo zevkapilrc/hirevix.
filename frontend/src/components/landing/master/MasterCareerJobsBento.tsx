@@ -38,7 +38,7 @@ export function MasterCareerJobsBento() {
           </div>
           <h2
             className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-[1.1] m-0 text-balance"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-heading), "Sora", sans-serif' }}
+            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
             Target roles calibrated with <span className="text-[#6941F5]">competency fit.</span>
           </h2>

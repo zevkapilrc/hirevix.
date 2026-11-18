@@ -88,11 +88,12 @@ export const HirevixDesignSystem = {
   },
 
   fonts: {
-    headings: 'var(--font-jakarta), var(--font-display), "Plus Jakarta Sans", sans-serif',
-    body: 'var(--font-inter), var(--font-body), "Inter", sans-serif',
-    numbers: 'var(--font-spacegrotesk), var(--font-numbers), "Space Grotesk", monospace',
-    display: 'var(--font-jakarta), var(--font-display), "Plus Jakarta Sans", sans-serif',
-    data: 'var(--font-spacegrotesk), var(--font-numbers), "Space Grotesk", monospace',
+    headings: 'var(--font-satoshi), var(--font-heading), "Satoshi", sans-serif',
+    body: 'var(--font-general-sans), var(--font-body), "General Sans", sans-serif',
+    numbers: 'var(--font-general-sans), var(--font-numeric), "General Sans", sans-serif',
+    display: 'var(--font-satoshi), var(--font-display), "Satoshi", sans-serif',
+    data: 'var(--font-general-sans), var(--font-numeric), "General Sans", sans-serif',
+    mono: 'var(--font-geist-mono), var(--font-mono), "Geist Mono", monospace',
   },
 } as const;
 
