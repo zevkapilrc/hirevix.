@@ -15,7 +15,6 @@ export function HomeHero() {
       <div className="bg-aurora-glow" aria-hidden="true" />
       <div className="absolute inset-0 bg-cyber-grid pointer-events-none opacity-20" aria-hidden="true" />
       <HeroBackgroundVectors />
-      <HeroPatternOverlay opacity={0.5} />
       
       {/* Soft Luminous Glow Orbs (GPU accelerated) */}
       <div
@@ -28,6 +27,9 @@ export function HomeHero() {
         style={{ willChange: "transform", transform: "translateZ(0)" }}
         aria-hidden="true"
       />
+
+      {/* ── Architectural Black Trellis Pattern Overlay over hero colors, beneath content ── */}
+      <HeroPatternOverlay opacity={0.18} />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">

@@ -1152,30 +1152,22 @@
     -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
   }
 
-  /* 11b. Luxury Architectural Trellis Pattern Overlay (50% Opacity) */
+  /* 11b. Luxury Architectural Black Trellis Pattern Overlay */
   .bg-hero-trellis-pattern {
     position: absolute;
     inset: 0;
-    background-image: url('/patterns/hero-trellis-pattern.jpg');
+    background-image: url('/patterns/hero-trellis-black.png');
     background-repeat: repeat;
-    background-size: 380px auto;
-    opacity: 0.5;
-    mix-blend-mode: multiply;
-    filter: contrast(200%) brightness(92%);
+    background-size: 320px auto;
+    opacity: 0.18;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
   }
   .dark .bg-hero-trellis-pattern,
   [data-theme='dark'] .bg-hero-trellis-pattern,
   .hero-pattern-dark {
-    filter: invert(1) contrast(160%) brightness(120%) !important;
-    mix-blend-mode: screen !important;
-    opacity: 0.5 !important;
-  }
-  .hero-pattern-light {
-    filter: contrast(200%) brightness(92%) !important;
-    mix-blend-mode: multiply !important;
-    opacity: 0.5 !important;
+    filter: invert(1);
+    opacity: 0.22 !important;
   }
 
   /* 12. Glass Cockpit & Floating Elements */
