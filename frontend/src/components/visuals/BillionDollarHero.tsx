@@ -25,8 +25,8 @@ export default function BillionDollarHero() {
 
   return (
     <section className="relative pt-36 pb-20 px-6 overflow-hidden" style={{ background: "#FAF8FF" }}>
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       {/* ── SOFT RADIAL BURGUNDY GRADIENTS (NO VISUAL NOISE) ── */}
       <div

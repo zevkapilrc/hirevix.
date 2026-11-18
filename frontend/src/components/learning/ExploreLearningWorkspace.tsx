@@ -33,6 +33,7 @@ import { PROJECT_CATALOG } from "@/src/modules/learning/data/projectCatalog";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { LearningResource, ProjectBrief } from "@/src/modules/learning/types";
 import { LearningHubNav } from "./LearningHubNav";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export function ExploreLearningWorkspace() {
   const profile = useCareerProfileStore((s) => s.profile);
@@ -99,8 +100,12 @@ export function ExploreLearningWorkspace() {
       <LearningHubNav activeTab="explore" targetRole={targetRole} />
 
       {/* ── 02. LEARNING DISCOVERY HERO ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6">
-        <div className="max-w-3xl space-y-2">
+      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative overflow-hidden">
+        {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+        <HeroPatternOverlay opacity={0.18} />
+
+        <div className="relative z-10 space-y-6">
+          <div className="max-w-3xl space-y-2">
           <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
             Verified Technical Education
           </span>
@@ -179,6 +184,7 @@ export function ExploreLearningWorkspace() {
               <p className="text-[11px] text-[#51607A] m-0">{item.sub}</p>
             </div>
           ))}
+        </div>
         </div>
       </div>
 

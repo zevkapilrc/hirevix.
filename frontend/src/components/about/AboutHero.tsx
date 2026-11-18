@@ -39,8 +39,8 @@ export default function AboutHero() {
 
   return (
     <section className="relative min-h-[85vh] flex flex-col justify-center pt-24 pb-20 bg-[#FFFFFF] text-navy-900 overflow-hidden border-b border-slate-200">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       {/* Grid texture overlay */}
       <div

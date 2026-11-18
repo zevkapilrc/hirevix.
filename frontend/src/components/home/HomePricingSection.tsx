@@ -12,8 +12,8 @@ export function HomePricingSection() {
 
   return (
     <section id="pricing" className="py-20 sm:py-28 bg-gradient-to-b from-white via-lavender-50/50 to-white dark:from-ink-950 dark:via-[#130E2E]/60 dark:to-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       {/* Background Cyber Grid */}
       <div className="absolute inset-0 bg-cyber-grid opacity-35 pointer-events-none" />

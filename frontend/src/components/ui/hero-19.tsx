@@ -31,8 +31,8 @@ export default function Hero19({
 }: Hero19Props) {
   return (
     <section className="relative pt-32 pb-20 overflow-hidden" style={{ background: "var(--bg)" }}>
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       {/* Background Burgundy Ambient Glow */}
       <div

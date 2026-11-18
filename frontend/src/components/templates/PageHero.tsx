@@ -60,8 +60,8 @@ export function PageHero({
         className
       )}
     >
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       <Surface variant="dot-grid" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {eyebrow && (

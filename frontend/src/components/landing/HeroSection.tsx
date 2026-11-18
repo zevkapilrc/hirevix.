@@ -13,8 +13,8 @@ export default function HeroSection() {
 
   return (
     <section className="relative pt-36 sm:pt-44 pb-24 sm:pb-32 overflow-hidden bg-[#050505] text-[#F7F4F4]">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} variant="dark" />
+      {/* Calibrated 18% Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} variant="dark" />
 
       {/* Subtle dot grid */}
       <div className="absolute inset-0 opacity-[0.14] pointer-events-none" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px)", backgroundSize: "32px 32px" }} aria-hidden="true" />

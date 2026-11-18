@@ -32,10 +32,10 @@ export const TemplatesHero: React.FC<TemplatesHeroProps> = ({
 }) => {
   return (
     <section className="relative pt-12 sm:pt-16 pb-10 sm:pb-12 bg-[#FFFFFF] overflow-hidden text-center border-b border-slate-200">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
-      <div className="relative w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Eyebrow */}
         <div className="inline-flex items-center gap-2 mb-3.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-slate-200 shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />

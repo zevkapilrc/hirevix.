@@ -51,8 +51,8 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 export default function CareerOSHeroSection() {
   return (
     <section className="relative pt-20 pb-24 lg:pt-28 lg:pb-36 overflow-hidden bg-[#FAFAF8]">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       {/* Ambient gradient mesh background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

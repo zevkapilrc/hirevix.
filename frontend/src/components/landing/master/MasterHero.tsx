@@ -24,8 +24,8 @@ export function MasterHero() {
 
   return (
     <section className="relative overflow-hidden bg-white text-[#17143F] pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-[#E9E2FF] select-none">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       {/* Subtle ambient soft lavender aura for depth without AI gradient clichés */}
       <div

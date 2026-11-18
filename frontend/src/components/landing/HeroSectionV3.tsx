@@ -121,8 +121,8 @@ export default function HeroSectionV3() {
 
   return (
     <section className="relative pt-12 pb-20 sm:pt-20 sm:pb-28 bg-[#FAF8FF] overflow-hidden">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
 
       {/* Background Grid Pattern & Ambient Radial Glow */}
       <div

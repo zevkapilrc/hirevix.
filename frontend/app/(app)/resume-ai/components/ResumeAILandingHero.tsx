@@ -210,8 +210,8 @@ export function ResumeAILandingHero({
 
   return (
     <section className="relative pt-6 sm:pt-10 pb-16 lg:pb-24 bg-gradient-to-b from-[#FCFBF9] via-[#FFFFFF] to-[#FCFBF9] border-b border-[#E7E3E3] overflow-hidden">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* 18% Opacity Black Trellis Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} />
       
       {/* ── Ambient Radial Burgundy Glow ── */}
       <motion.div

@@ -208,8 +208,8 @@ export default function ContactPage() {
       >
         {/* Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-[#E9E2FF] bg-white p-8 sm:p-12 shadow-sm text-center space-y-5">
-          {/* 50% Opacity Trellis Pattern Overlay */}
-          <HeroPatternOverlay opacity={0.5} />
+          {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+          <HeroPatternOverlay opacity={0.18} />
 
           <div className="relative z-10 space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-1 text-xs font-semibold text-[#5427D9]">

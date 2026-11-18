@@ -213,8 +213,8 @@ export default function ResumeAnalyzePage() {
         {/* ── STATE A: Upload View ── */}
         {scanState === "upload" && (
           <div className="max-w-2xl mx-auto flex flex-col items-center text-center animate-fade-in relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-white border border-[#E9E2FF] shadow-xs">
-            {/* 50% Opacity Trellis Pattern Overlay */}
-            <HeroPatternOverlay opacity={0.5} />
+            {/* 18% Opacity Black Trellis Pattern Overlay */}
+            <HeroPatternOverlay opacity={0.18} />
 
             <div className="relative z-10 flex flex-col items-center text-center w-full">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/20 text-xs font-mono font-bold mb-4">

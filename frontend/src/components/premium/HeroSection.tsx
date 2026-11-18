@@ -27,8 +27,8 @@ const features = [
 export function PremiumHeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--color-black)]">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      {/* Calibrated 18% Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} variant="dark" />
 
       {/* Animated Background */}
       <div className="absolute inset-0">

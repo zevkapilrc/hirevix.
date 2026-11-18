@@ -102,8 +102,8 @@ export function InterviewOverviewWorkspace() {
 
       {/* ── 01. EDITORIAL HEADER & WORKSPACE HERO ── */}
       <section className="p-6 sm:p-8 rounded-[28px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] shadow-xs relative overflow-hidden">
-        {/* 50% Opacity Trellis Pattern Overlay */}
-        <HeroPatternOverlay opacity={0.5} />
+        {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+        <HeroPatternOverlay opacity={0.18} />
 
         <div className="relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">

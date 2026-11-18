@@ -190,8 +190,8 @@ export default function PricingPage() {
 
         {/* ── Editorial Header ── */}
         <div className="mb-14 relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-white border border-[#E9E2FF]/60 shadow-xs">
-          {/* 50% Opacity Trellis Pattern Overlay */}
-          <HeroPatternOverlay opacity={0.5} />
+          {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+          <HeroPatternOverlay opacity={0.18} />
 
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-mono font-medium text-[#6941F5] mb-4">

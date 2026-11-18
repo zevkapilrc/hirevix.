@@ -32,9 +32,6 @@ const fadeUp = {
 export default function HeroSectionV2() {
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden">
-      {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} variant="dark" />
-
       {/* ── Dark Gradient Background ── */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0B0B0F] via-[#1A0A10] to-[#0B0B0F]" />
 
@@ -42,6 +39,9 @@ export default function HeroSectionV2() {
       <div className="absolute top-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-[#6941F5]/20 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#A52E42]/10 blur-[100px] pointer-events-none" />
       <div className="absolute top-[30%] left-[40%] w-[300px] h-[300px] rounded-full bg-[#6941F5]/8 blur-[80px] pointer-events-none" />
+
+      {/* Calibrated 18% Trellis Architectural Pattern Overlay */}
+      <HeroPatternOverlay opacity={0.18} variant="dark" />
 
       {/* ── Subtle Grid Pattern ── */}
       <div

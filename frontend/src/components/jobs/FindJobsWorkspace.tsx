@@ -261,8 +261,8 @@ export function FindJobsWorkspace() {
 
       {/* ── 02. HEADER & SEARCH BAR ── */}
       <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative overflow-hidden">
-        {/* 50% Opacity Trellis Pattern Overlay */}
-        <HeroPatternOverlay opacity={0.5} />
+        {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
+        <HeroPatternOverlay opacity={0.18} />
 
         <div className="relative z-10 space-y-6">
           <div className="max-w-3xl space-y-2">

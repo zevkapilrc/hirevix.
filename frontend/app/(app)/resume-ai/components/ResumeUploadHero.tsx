@@ -23,6 +23,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
+import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 
 export interface SampleProfile {
   id: string;
@@ -227,10 +228,10 @@ export function ResumeUploadHero({
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#FAF8FF]/60 rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute top-1/2 -right-24 w-96 h-96 bg-[#FAF8FF]/40 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      {/* ── Subtle Background Architectural Grid ── */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#E7E3F528_1px,transparent_1px),linear-gradient(to_bottom,#E7E3F528_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none -z-10" />
+      {/* ── Calibrated 18% Black Trellis Architectural Pattern Overlay ── */}
+      <HeroPatternOverlay opacity={0.18} />
 
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative z-10">
         
         {/* ── EXPANSIVE TWO-COLUMN HERO COMPOSITION ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
