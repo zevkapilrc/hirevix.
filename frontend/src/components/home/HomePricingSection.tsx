@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, ShieldCheck, ArrowRight } from "lucide-react";
+import { Check, ShieldCheck, ArrowRight, Sparkles, CreditCard, HelpCircle } from "lucide-react";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { PricingCard } from "@/src/components/ui/PricingCard";
 
@@ -10,37 +10,44 @@ export function HomePricingSection() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
 
   return (
-    <section id="pricing" className="py-20 sm:py-28 bg-lavender-50/60 dark:bg-ink-950/60 border-b border-border-light dark:border-border-dark select-none text-left">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="pricing" className="py-20 sm:py-28 bg-gradient-to-b from-white via-lavender-50/50 to-white dark:from-ink-950 dark:via-[#130E2E]/60 dark:to-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden">
+      {/* Background Cyber Grid */}
+      <div className="absolute inset-0 bg-cyber-grid opacity-35 pointer-events-none" />
+
+      {/* Ambient Lighting */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-violet-600/10 blur-[130px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto mb-10 text-center space-y-3">
-          <div className="inline-block">
-            <Eyebrow>Transparent Candidate Pricing</Eyebrow>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
+            <CreditCard className="w-3.5 h-3.5" />
+            <span>Transparent Candidate Pricing</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.12] m-0 font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
             Full diagnostic free. Pro unlocks{" "}
-            <span className="font-editorial italic font-normal text-violet-600 dark:text-violet-400">
+            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:to-indigo-300">
               unlimited
             </span>{" "}
             volume.
           </h2>
 
-          <p className="text-sm sm:text-base text-ink-500 dark:text-ink-400 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
+          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
             Zero paywall surprises or blurred audit findings. All 28 ATS screening checks and line-by-line recommendations are free. Pro unlocks unlimited volume and mock interview loops.
           </p>
         </div>
 
         {/* Sliding Pill Monthly / Annual Toggle */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs">
+          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white/90 dark:bg-ink-900/90 backdrop-blur-md border border-border-light dark:border-border-dark shadow-xs">
             <button
               type="button"
               onClick={() => setBillingCycle("monthly")}
-              className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 billingCycle === "monthly"
-                  ? "bg-violet-600 text-white shadow-xs"
+                  ? "btn-glow-primary text-white shadow-xs"
                   : "text-ink-600 dark:text-ink-400 hover:text-ink-950 dark:hover:text-white"
               }`}
             >
@@ -49,9 +56,9 @@ export function HomePricingSection() {
             <button
               type="button"
               onClick={() => setBillingCycle("annual")}
-              className={`px-5 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 billingCycle === "annual"
-                  ? "bg-violet-600 text-white shadow-xs"
+                  ? "btn-glow-primary text-white shadow-xs"
                   : "text-ink-600 dark:text-ink-400 hover:text-ink-950 dark:hover:text-white"
               }`}
             >
@@ -111,20 +118,20 @@ export function HomePricingSection() {
         </div>
 
         {/* Trust & Guarantee Reassurance Bar */}
-        <div className="mt-12 max-w-3xl mx-auto p-4 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-2xs flex flex-wrap items-center justify-around gap-4 text-xs text-ink-600 dark:text-ink-300">
+        <div className="mt-12 max-w-3xl mx-auto p-4.5 rounded-2xl bg-white/90 dark:bg-ink-900/90 backdrop-blur-md border border-border-light dark:border-border-dark shadow-xs flex flex-wrap items-center justify-around gap-4 text-xs text-ink-600 dark:text-ink-300 font-medium">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="font-semibold text-ink-950 dark:text-white">7-Day Full Refund Guarantee</span>
+            <span className="font-bold text-ink-950 dark:text-white">7-Day Full Refund Guarantee</span>
           </div>
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 text-violet-600 shrink-0" />
-            <span>Instant UPI &amp; Card Activation</span>
+            <span className="font-bold text-ink-950 dark:text-white">Instant UPI &amp; Card Activation</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-lavender-100 dark:bg-ink-950 font-bold text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
-              .EDU
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-100 dark:bg-ink-950 font-bold text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
+              CAMPUS
             </span>
-            <span>35% Student &amp; Campus Discount</span>
+            <span className="font-bold text-ink-950 dark:text-white">35% Student &amp; College Discount</span>
           </div>
         </div>
 
@@ -134,4 +141,3 @@ export function HomePricingSection() {
 }
 
 export default HomePricingSection;
-

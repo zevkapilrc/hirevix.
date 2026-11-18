@@ -1116,4 +1116,133 @@
     font-family: 'Instrument Serif', Georgia, serif;
     font-style: italic;
   }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ADVANCED LUXURY SAAS UTILITIES & BACKGROUNDS
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* 10. Ambient Aurora Glow Mesh */
+  .bg-aurora-glow {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 50% -10%, rgba(115, 85, 234, 0.18) 0%, rgba(91, 63, 217, 0.08) 35%, transparent 70%),
+      radial-gradient(circle at 85% 20%, rgba(255, 184, 138, 0.10) 0%, transparent 40%),
+      radial-gradient(circle at 15% 30%, rgba(79, 70, 229, 0.08) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* 11. Architectural Cyber Grid (Light & Dark with Radial Mask) */
+  .bg-cyber-grid {
+    background-size: 36px 36px;
+    background-image: 
+      linear-gradient(to right, rgba(91, 63, 217, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(91, 63, 217, 0.06) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 75% 55% at 50% 30%, #000 50%, transparent 95%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 30%, #000 50%, transparent 95%);
+  }
+
+  .bg-cyber-grid-dark {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
+  }
+
+  /* 12. Glass Cockpit & Floating Elements */
+  .glass-cockpit {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(231, 227, 245, 0.85);
+    box-shadow: 
+      0 1px 2px rgba(18, 13, 43, 0.03),
+      0 16px 40px -10px rgba(91, 63, 217, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .dark .glass-cockpit {
+    background: rgba(18, 13, 43, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      0 1px 2px rgba(0, 0, 0, 0.2),
+      0 16px 40px -10px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* 13. Luminous Primary Glow Button */
+  .btn-glow-primary {
+    background: linear-gradient(135deg, #7355EA 0%, #5B3FD9 100%);
+    box-shadow: 0 0 24px -2px rgba(91, 63, 217, 0.42), 0 2px 4px rgba(18, 13, 43, 0.12);
+    transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-glow-primary:hover {
+    background: linear-gradient(135deg, #7F63F2 0%, #4A31B8 100%);
+    box-shadow: 0 0 34px -2px rgba(91, 63, 217, 0.60), 0 4px 14px rgba(18, 13, 43, 0.16);
+    transform: translateY(-1px);
+  }
+  .btn-glow-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* 14. Scan Beam Radar Animation */
+  @keyframes scanBeam {
+    0% {
+      top: 0%;
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      top: 96%;
+      opacity: 0.3;
+    }
+  }
+  .animate-scan-beam {
+    animation: scanBeam 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* 15. Pulse Glow Ring */
+  @keyframes pulseRing {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+  .pulse-ring-emerald {
+    animation: pulseRing 2.4s infinite;
+  }
+
+  /* 16. Hairline Shimmer Border Card */
+  .card-shimmer-border {
+    position: relative;
+    border-radius: 20px;
+    background: #FFFFFF;
+  }
+  .card-shimmer-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, rgba(115, 85, 234, 0.4) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 184, 138, 0.3) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .dark .card-shimmer-border {
+    background: #120D2B;
+  }
+  .dark .card-shimmer-border::before {
+    background: linear-gradient(135deg, rgba(115, 85, 234, 0.35) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 184, 138, 0.2) 100%);
+  }
 }

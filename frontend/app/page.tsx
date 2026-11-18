@@ -15,6 +15,8 @@ import {
   HomeFaqSection,
   HomeFinalCta,
 } from "@/src/components/home";
+import MasterRecruiterSkimDemo from "@/src/components/landing/master/MasterRecruiterSkimDemo";
+import MasterJdInteractiveDemo from "@/src/components/landing/master/MasterJdInteractiveDemo";
 
 export default function HomePage() {
   return (
@@ -41,16 +43,22 @@ export default function HomePage() {
         {/* 6. Live ATS Diagnostic Demo: Split-screen scan beam and heuristic breakdown */}
         <HomeAtsDemo />
 
-        {/* 7. Career Twin & Skill Passport: Dark graph topology comparing Candidate today vs Target Role */}
+        {/* 7. Recruiter Readability: 6-Second Skim Simulation with Eye-Tracking Heatmaps */}
+        <MasterRecruiterSkimDemo />
+
+        {/* 8. Requisition Calibration: Interactive JD Match & STAR Bullet Rewriter */}
+        <MasterJdInteractiveDemo />
+
+        {/* 9. Career Twin & Skill Passport: Dark graph topology comparing Candidate today vs Target Role */}
         <HomeCareerTwinShowcase />
 
-        {/* 8. Pricing Teaser: Free vs Pro comparison with monthly/annual sliding pill toggle */}
+        {/* 10. Pricing Teaser: Free vs Pro comparison with monthly/annual sliding pill toggle */}
         <HomePricingSection />
 
-        {/* 10. FAQ Accordion: 45° rotating plus-to-cross animation */}
+        {/* 11. FAQ Accordion: 45° rotating plus-to-cross animation */}
         <HomeFaqSection />
 
-        {/* 11. Final High-Conversion Action Billboard: Dark hero surface with file dropzone */}
+        {/* 12. Final High-Conversion Action Billboard: Dark hero surface with file dropzone */}
         <HomeFinalCta />
       </main>
 
