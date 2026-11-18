@@ -22,11 +22,11 @@ import MasterWhoWeServe from "@/src/components/landing/master/MasterWhoWeServe";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-ink-950 text-ink-950 dark:text-white font-sans antialiased selection:bg-lavender-200 selection:text-violet-600 bg-noise-grain overflow-x-hidden">
+    <div className="min-h-screen bg-white dark:bg-ink-950 text-ink-950 dark:text-white font-sans antialiased selection:bg-lavender-200 selection:text-violet-600 bg-noise-grain overflow-x-clip">
       {/* ── Sticky Universal 72px Navbar ── */}
       <HirevixPublicNavbar />
 
-      <main id="main-content" className="relative overflow-x-hidden">
+      <main id="main-content" className="relative overflow-x-clip">
         {/* 1. Hero: Eyebrow + 80px Title with Serif Italic + Vector Trajectory Stream + Tilted ResumeSheet + 3 Floating Chips */}
         <HomeHero />
 

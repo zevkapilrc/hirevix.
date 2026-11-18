@@ -13,34 +13,26 @@ import {
   Settings,
   CreditCard,
   Bell,
-  Layers,
   Send,
   GraduationCap,
   Search,
-  CheckCircle2,
   User,
+  FileText,
 } from "lucide-react";
 import { CommandPalette } from "@/src/components/navigation/CommandPalette";
 import { motion, AnimatePresence } from "framer-motion";
 import { HirevixLogo } from "@/components/ui/HirevixLogo";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
+import { useAuthStore } from "@/src/store/useAuthStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { NavPreviewPanel } from "./NavPreviewPanel";
 import { cn } from "@/lib/utils";
 
-// Centralized navigation dropdown configurations
-import {
-  RESUME_DROPDOWN_CONFIG,
-  TEMPLATES_DROPDOWN_CONFIG,
-  CAREER_DROPDOWN_CONFIG,
-  INTERVIEW_DROPDOWN_CONFIG,
-  JOBS_DROPDOWN_CONFIG,
-  LEARNING_DROPDOWN_CONFIG,
-  TOOLS_DROPDOWN_CONFIG,
-} from "../config";
+// Centralized navigation dropdown configuration (only for Tools before login)
+import { TOOLS_DROPDOWN_CONFIG } from "../config";
 import { NavDropdownSection } from "../types";
 
-interface NavPillar {
+export interface NavPillar {
   id: string;
   label: string;
   href: string;
@@ -48,21 +40,37 @@ interface NavPillar {
   align?: "left" | "center" | "right";
 }
 
-const PRIMARY_NAV_PILLARS: NavPillar[] = [
+/**
+ * 1. PUBLIC STATE (Before user login):
+ * Home, Resume, Templates, Tools (with dropdown), Pricing, About, Log in
+ * Rule: No dropdowns anywhere except Tools!
+ */
+export const PUBLIC_NAV_PILLARS: NavPillar[] = [
   { id: "home", label: "Home", href: "/" },
-  { id: "resume", label: "Resume", href: "/resume", config: RESUME_DROPDOWN_CONFIG, align: "left" },
-  { id: "templates", label: "Templates", href: "/templates", config: TEMPLATES_DROPDOWN_CONFIG, align: "left" },
-  { id: "career", label: "Career", href: "/career", config: CAREER_DROPDOWN_CONFIG, align: "center" },
-  { id: "interview", label: "Interview", href: "/interview", config: INTERVIEW_DROPDOWN_CONFIG, align: "center" },
-  { id: "jobs", label: "Jobs", href: "/jobs", config: JOBS_DROPDOWN_CONFIG, align: "right" },
-  { id: "learning", label: "Learning", href: "/learning", config: LEARNING_DROPDOWN_CONFIG, align: "right" },
-  { id: "tools", label: "Tools", href: "/tools", config: TOOLS_DROPDOWN_CONFIG, align: "right" },
+  { id: "resume", label: "Resume", href: "/resume" },
+  { id: "templates", label: "Templates", href: "/templates" },
+  { id: "tools", label: "Tools", href: "/tools", config: TOOLS_DROPDOWN_CONFIG, align: "center" },
+  { id: "pricing", label: "Pricing", href: "/pricing" },
+  { id: "about", label: "About", href: "/about" },
 ];
 
-function getCategoryColor(pillarId: string) {
-  switch (pillarId) {
-    case "resume":
-      return "bg-violet-50 text-violet-600 border-violet-100 group-hover:bg-violet-600 group-hover:text-white";
+/**
+ * 2. AUTHENTICATED STATE (After user login):
+ * Home, Resume, Templates, Career, Interview, Jobs, Learning, and Profile Icon
+ * Rule: Zero dropdowns on top navigation pillars; direct one-click navigation!
+ */
+export const AUTH_NAV_PILLARS: NavPillar[] = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "resume", label: "Resume", href: "/resume" },
+  { id: "templates", label: "Templates", href: "/templates" },
+  { id: "career", label: "Career", href: "/career" },
+  { id: "interview", label: "Interview", href: "/interview" },
+  { id: "jobs", label: "Jobs", href: "/jobs" },
+  { id: "learning", label: "Learning", href: "/learning" },
+];
+
+function getCategoryColor(categoryKey: string) {
+  switch (categoryKey) {
     case "career":
       return "bg-indigo-50 text-indigo-600 border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white";
     case "interview":
@@ -71,11 +79,11 @@ function getCategoryColor(pillarId: string) {
       return "bg-teal-50 text-teal-600 border-teal-100 group-hover:bg-teal-600 group-hover:text-white";
     case "learning":
       return "bg-amber-50 text-amber-600 border-amber-100 group-hover:bg-amber-600 group-hover:text-white";
-    case "tools":
-      return "bg-sky-50 text-sky-600 border-sky-100 group-hover:bg-sky-600 group-hover:text-white";
-    case "templates":
-    default:
+    case "resume":
       return "bg-violet-50 text-violet-600 border-violet-100 group-hover:bg-violet-600 group-hover:text-white";
+    case "tools":
+    default:
+      return "bg-sky-50 text-sky-600 border-sky-100 group-hover:bg-sky-600 group-hover:text-white";
   }
 }
 
@@ -87,8 +95,24 @@ export function MarketingNavbar({
 }) {
   const pathname = usePathname() || "/";
   const { user, signOut } = useFirebaseAuth();
+  const authStoreUser = useAuthStore((s) => s.user);
   const unreadCount = useNotificationStore((s) => s.unreadCount || 0);
-  const isUserAuthenticated = propAuth !== undefined ? propAuth : !!user;
+
+  const currentUser = user || authStoreUser;
+  const isUserAuthenticated = propAuth !== undefined ? propAuth : Boolean(currentUser);
+
+  const userDisplayName = (user?.displayName || authStoreUser?.name || "") as string;
+  const userEmail = (user?.email || authStoreUser?.email || "") as string;
+  const userInitials = userDisplayName
+    ? userDisplayName
+        .split(" ")
+        .map((n) => n[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase()
+    : userEmail
+    ? userEmail[0].toUpperCase()
+    : "U";
 
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -100,6 +124,8 @@ export function MarketingNavbar({
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const avatarRef = useRef<HTMLDivElement>(null);
+
+  const activePillars = isUserAuthenticated ? AUTH_NAV_PILLARS : PUBLIC_NAV_PILLARS;
 
   // Keyboard shortcut for command palette (Ctrl+K or ⌘K)
   useEffect(() => {
@@ -123,7 +149,7 @@ export function MarketingNavbar({
     };
   }, []);
 
-  // Scroll detection for elevation and background transition
+  // Scroll detection for sticky elevation and background transition
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 8);
@@ -154,13 +180,47 @@ export function MarketingNavbar({
     }, 150);
   };
 
+  const isPillarActive = (pillar: NavPillar) => {
+    if (pillar.href === "/") {
+      return pathname === "/";
+    }
+    if (pillar.id === "resume") {
+      return pathname.startsWith("/resume");
+    }
+    if (pillar.id === "career") {
+      return pathname.startsWith("/career");
+    }
+    if (pillar.id === "interview") {
+      return pathname.startsWith("/interview");
+    }
+    if (pillar.id === "jobs") {
+      return pathname.startsWith("/jobs");
+    }
+    if (pillar.id === "learning") {
+      return pathname.startsWith("/learning") || pathname.startsWith("/learning-hub") || pathname.startsWith("/learning-roadmap");
+    }
+    if (pillar.id === "tools") {
+      return pathname.startsWith("/tools");
+    }
+    if (pillar.id === "templates") {
+      return pathname.startsWith("/templates");
+    }
+    if (pillar.id === "pricing") {
+      return pathname.startsWith("/pricing");
+    }
+    if (pillar.id === "about") {
+      return pathname.startsWith("/about");
+    }
+    return pathname.startsWith(pillar.href);
+  };
+
   return (
     <header
       className={cn(
         "sticky top-0 z-50 w-full h-[72px] transition-all duration-200 select-none",
         isScrolled
           ? "bg-white/95 dark:bg-ink-950/95 backdrop-blur-md border-b border-border-light dark:border-border-dark shadow-xs"
-          : "bg-white/80 dark:bg-ink-950/80 backdrop-blur-sm border-b border-border-light/60 dark:border-border-dark/60"
+          : "bg-white/90 dark:bg-ink-950/90 backdrop-blur-md border-b border-border-light/70 dark:border-border-dark/70"
       )}
     >
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
@@ -169,21 +229,19 @@ export function MarketingNavbar({
           <HirevixLogo size="md" href="/" isDark={false} />
         </div>
 
-        {/* ── Center: Desktop Primary Navigation (Strict 8-Pillar Hierarchy) ── */}
+        {/* ── Center: Desktop Primary Navigation ── */}
         <nav
-          className="hidden xl:flex items-center gap-0.5 text-sm font-medium"
+          className="hidden xl:flex items-center gap-1 text-sm font-medium"
           aria-label="Primary Navigation"
           onMouseLeave={() => {
             setHoveredTab(null);
             handleMouseLeave();
           }}
         >
-          {PRIMARY_NAV_PILLARS.map((pillar) => {
-            const hasDropdown = !!pillar.config;
-            const isPillarActive =
-              pillar.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(pillar.href);
+          {activePillars.map((pillar) => {
+            // Only public Tools has dropdown!
+            const hasDropdown = Boolean(!isUserAuthenticated && pillar.config);
+            const active = isPillarActive(pillar);
             const isOpen = activeDropdown === pillar.id;
 
             if (!hasDropdown) {
@@ -196,10 +254,10 @@ export function MarketingNavbar({
                     setActiveDropdown(null);
                   }}
                   className={cn(
-                    "relative px-3.5 py-2 rounded-full transition-colors duration-150 no-underline",
-                    isPillarActive
+                    "relative px-4 py-2 rounded-full transition-colors duration-150 no-underline font-sans text-sm",
+                    active
                       ? "text-violet-600 font-semibold"
-                      : "text-ink-700 hover:text-ink-950"
+                      : "text-ink-700 hover:text-ink-950 hover:bg-lavender-50/50"
                   )}
                 >
                   {hoveredTab === pillar.id && (
@@ -210,10 +268,10 @@ export function MarketingNavbar({
                     />
                   )}
                   <span>{pillar.label}</span>
-                  {isPillarActive && (
+                  {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-1 left-3.5 right-3.5 h-[2px] bg-violet-600 rounded-full"
+                      className="absolute -bottom-1 left-4 right-4 h-[2px] bg-violet-600 rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -222,14 +280,6 @@ export function MarketingNavbar({
             }
 
             const config = pillar.config!;
-
-            // Determine popover position to prevent screen edge overflow
-            const popoverAlignmentClass =
-              pillar.align === "left"
-                ? "left-0"
-                : pillar.align === "right"
-                ? "right-0"
-                : "left-1/2 -translate-x-1/2";
 
             return (
               <div
@@ -247,8 +297,8 @@ export function MarketingNavbar({
                     href={pillar.href}
                     onClick={() => setActiveDropdown(null)}
                     className={cn(
-                      "relative pl-3.5 pr-1 py-2 rounded-l-full transition-colors duration-150 no-underline flex items-center gap-1",
-                      isPillarActive || isOpen
+                      "relative pl-4 pr-1 py-2 rounded-l-full transition-colors duration-150 no-underline flex items-center gap-1 font-sans text-sm",
+                      active
                         ? "text-violet-600 font-semibold"
                         : "text-ink-700 hover:text-ink-950"
                     )}
@@ -272,8 +322,8 @@ export function MarketingNavbar({
                     aria-expanded={isOpen}
                     aria-label={`Toggle ${pillar.label} menu`}
                     className={cn(
-                      "pr-2.5 pl-0.5 py-2 rounded-r-full transition-colors flex items-center cursor-pointer",
-                      isOpen || isPillarActive
+                      "pr-3 pl-0.5 py-2 rounded-r-full transition-colors flex items-center cursor-pointer",
+                      isOpen || active
                         ? "text-violet-600"
                         : "text-ink-700 hover:text-ink-950"
                     )}
@@ -286,10 +336,10 @@ export function MarketingNavbar({
                     />
                   </button>
 
-                  {isPillarActive && (
+                  {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-1 left-3.5 right-3.5 h-[2px] bg-violet-600 rounded-full"
+                      className="absolute -bottom-1 left-4 right-4 h-[2px] bg-violet-600 rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -303,10 +353,7 @@ export function MarketingNavbar({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className={cn(
-                        "absolute top-full mt-2 w-[680px] p-5 bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark rounded-2xl shadow-xl z-50 grid grid-cols-12 gap-5",
-                        popoverAlignmentClass
-                      )}
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] p-5 bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark rounded-2xl shadow-xl z-50 grid grid-cols-12 gap-5"
                     >
                       {/* Left: Categorized Menu Items (7 cols) */}
                       <div className="col-span-7 space-y-1 text-left">
@@ -326,7 +373,7 @@ export function MarketingNavbar({
 
                         {config.categories.flatMap((cat) => cat.items).map((item) => {
                           const ItemIcon = item.icon;
-                          const iconColorClasses = getCategoryColor(pillar.id);
+                          const iconColorClasses = getCategoryColor(item.categoryKey || pillar.id);
 
                           return (
                             <Link
@@ -396,16 +443,6 @@ export function MarketingNavbar({
 
           {isUserAuthenticated ? (
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Contextual ATS Audit Action */}
-              <Link
-                href="/resume/analyzer"
-                className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lavender-100 border border-border-light text-xs font-semibold text-violet-700 hover:bg-lavender-200 transition-all no-underline"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-violet-600" />
-                <span className="truncate max-w-[140px]">ATS Audit</span>
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-
               {/* Notifications Trigger */}
               <button
                 type="button"
@@ -426,31 +463,21 @@ export function MarketingNavbar({
                 <button
                   type="button"
                   onClick={() => setAvatarOpen((p) => !p)}
-                  className="w-9 h-9 rounded-full bg-violet-600 text-white flex items-center justify-center text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/40 transition-transform hover:scale-105 cursor-pointer shadow-xs"
+                  className="w-9 h-9 rounded-full bg-violet-600 hover:bg-violet-700 text-white flex items-center justify-center text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/40 transition-transform hover:scale-105 cursor-pointer shadow-xs border-2 border-white dark:border-ink-900"
                   aria-label="User account menu"
                 >
-                  {user?.displayName
-                    ? user.displayName
-                        .split(" ")
-                        .map((n) => n[0])
-                        .slice(0, 2)
-                        .join("")
-                        .toUpperCase()
-                    : "HI"}
+                  {userInitials}
                 </button>
 
                 {avatarOpen && (
-                  <div className="absolute right-0 mt-2 w-60 p-2 bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark rounded-2xl shadow-xl z-50 text-left">
+                  <div className="absolute right-0 mt-2 w-64 p-2 bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark rounded-2xl shadow-xl z-50 text-left">
                     <div className="px-3 py-2.5 border-b border-border-light dark:border-border-dark mb-1">
                       <p className="text-xs font-bold text-ink-950 dark:text-white truncate">
-                        {user?.displayName || "Candidate"}
+                        {userDisplayName || "Candidate"}
                       </p>
                       <p className="text-[11px] text-ink-500 truncate font-mono">
-                        {user?.email || ""}
+                        {userEmail}
                       </p>
-                      <div className="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-lavender-100 text-violet-700 border border-violet-200">
-                        CAREER OS ACTIVE
-                      </div>
                     </div>
 
                     <Link
@@ -459,7 +486,7 @@ export function MarketingNavbar({
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
                     >
                       <LayoutDashboard className="w-3.5 h-3.5 text-violet-600" />
-                      <span>Career Dashboard</span>
+                      <span>Dashboard</span>
                     </Link>
 
                     <Link
@@ -467,16 +494,16 @@ export function MarketingNavbar({
                       onClick={() => setAvatarOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
                     >
-                      <User className="w-3.5 h-3.5 text-violet-600" />
+                      <User className="w-3.5 h-3.5 text-indigo-600" />
                       <span>My Profile</span>
                     </Link>
 
                     <Link
-                      href="/resume/my-resumes"
+                      href="/resume"
                       onClick={() => setAvatarOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
                     >
-                      <Layers className="w-3.5 h-3.5 text-violet-600" />
+                      <FileText className="w-3.5 h-3.5 text-violet-600" />
                       <span>My Resumes</span>
                     </Link>
 
@@ -490,7 +517,7 @@ export function MarketingNavbar({
                     </Link>
 
                     <Link
-                      href="/learning/my-learning"
+                      href="/learning?tab=mylearning"
                       onClick={() => setAvatarOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
                     >
@@ -521,10 +548,10 @@ export function MarketingNavbar({
                         type="button"
                         onClick={async () => {
                           setAvatarOpen(false);
-                          await signOut();
+                          await signOut?.();
                           window.location.href = "/";
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg cursor-pointer transition-colors"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg cursor-pointer transition-colors bg-transparent border-none text-left"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                         <span>Sign Out</span>
@@ -538,7 +565,7 @@ export function MarketingNavbar({
             <div className="flex items-center gap-1.5 sm:gap-3">
               <Link
                 href="/login"
-                className="hidden sm:inline-block text-sm font-semibold text-ink-700 hover:text-ink-950 px-3.5 py-2 rounded-xl transition-colors no-underline"
+                className="inline-block text-sm font-semibold text-ink-700 hover:text-ink-950 px-3.5 py-2 rounded-xl transition-colors no-underline"
               >
                 Log in
               </Link>
@@ -575,8 +602,8 @@ export function MarketingNavbar({
             className="fixed inset-0 top-[72px] z-50 bg-white dark:bg-ink-950 flex flex-col justify-between p-6 overflow-y-auto xl:hidden"
           >
             <div className="space-y-2">
-              {PRIMARY_NAV_PILLARS.map((pillar) => {
-                const hasSub = !!pillar.config;
+              {activePillars.map((pillar) => {
+                const hasSub = Boolean(!isUserAuthenticated && pillar.config);
                 const isExpanded = mobileExpandedPillar === pillar.id;
 
                 if (!hasSub) {
@@ -654,7 +681,7 @@ export function MarketingNavbar({
               {!isUserAuthenticated ? (
                 <>
                   <Link
-                    href="/resume/builder"
+                    href="/signup"
                     onClick={() => setMobileMenuOpen(false)}
                     className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm min-h-[44px] shadow-xs no-underline"
                   >
@@ -670,13 +697,34 @@ export function MarketingNavbar({
                   </Link>
                 </>
               ) : (
-                <Link
-                  href="/dashboard"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center py-3.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm min-h-[44px] shadow-xs no-underline"
-                >
-                  Go to Career Dashboard
-                </Link>
+                <div className="space-y-2">
+                  <div className="p-3 rounded-xl bg-lavender-50 dark:bg-ink-900 border border-border-light">
+                    <p className="text-xs font-bold text-ink-950 dark:text-white truncate">
+                      {userDisplayName || "Candidate"}
+                    </p>
+                    <p className="text-[11px] text-ink-500 truncate font-mono">
+                      {userEmail}
+                    </p>
+                  </div>
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full inline-flex items-center justify-center py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm no-underline shadow-xs"
+                  >
+                    Go to Dashboard
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setMobileMenuOpen(false);
+                      await signOut?.();
+                      window.location.href = "/";
+                    }}
+                    className="w-full py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 text-center cursor-pointer border border-rose-200"
+                  >
+                    Sign Out
+                  </button>
+                </div>
               )}
             </div>
           </motion.div>
