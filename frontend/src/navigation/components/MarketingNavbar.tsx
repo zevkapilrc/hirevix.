@@ -223,15 +223,15 @@ export function MarketingNavbar({
           : "bg-white/90 dark:bg-ink-950/90 backdrop-blur-md border-b border-border-light/70 dark:border-border-dark/70"
       )}
     >
-      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
-        {/* ── Left: Brand Logo and Wordmark ── */}
-        <div className="flex items-center gap-4 shrink-0 z-10">
+      <div className="w-full h-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between relative">
+        {/* ── Left Corner: Brand Logo and Wordmark ── */}
+        <div className="flex items-center gap-4 shrink-0 z-20">
           <HirevixLogo size="md" href="/" isDark={false} />
         </div>
 
-        {/* ── Center: Desktop Primary Navigation ── */}
+        {/* ── Center: Desktop Primary Navigation (Strictly Centered in Page) ── */}
         <nav
-          className="hidden xl:flex items-center gap-1 text-sm font-medium"
+          className="hidden xl:flex items-center gap-1 text-sm font-medium absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
           aria-label="Primary Navigation"
           onMouseLeave={() => {
             setHoveredTab(null);
@@ -425,22 +425,9 @@ export function MarketingNavbar({
           })}
         </nav>
 
-        {/* ── Right: Action Buttons & Authenticated Account Cluster ── */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0 z-10">
-          {/* Quick Search / Command Palette Trigger (glass-pill) */}
-          <button
-            type="button"
-            onClick={() => setIsCommandPaletteOpen(true)}
-            className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lavender-50/80 border border-border-light text-xs text-ink-700 hover:border-violet-300 hover:text-ink-950 transition-all cursor-pointer"
-            title="Search pages, tools and commands (Ctrl+K or ⌘K)"
-          >
-            <Search className="w-3.5 h-3.5 text-violet-600" />
-            <span className="text-[11px] font-medium">Search</span>
-            <kbd className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-white dark:bg-ink-900 border border-border-light text-ink-500">
-              ⌘K
-            </kbd>
-          </button>
-
+        {/* ── Right Corner: Action Buttons & Authenticated Account Cluster ── */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 z-20">
+          {/* Search bar removed per user specification */}
           {isUserAuthenticated ? (
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Notifications Trigger */}

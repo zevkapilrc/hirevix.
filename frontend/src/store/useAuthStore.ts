@@ -47,3 +47,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setLoading: (isLoading) => set({ isLoading }),
   setError: (error) => set({ error, isLoading: false }),
 }));
+
+if (typeof window !== "undefined") {
+  (window as any).__useAuthStore = useAuthStore;
+}
