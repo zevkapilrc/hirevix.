@@ -33,7 +33,7 @@ export default function HeroSectionV2() {
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden">
       {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      <HeroPatternOverlay opacity={0.5} variant="dark" />
 
       {/* ── Dark Gradient Background ── */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0B0B0F] via-[#1A0A10] to-[#0B0B0F]" />

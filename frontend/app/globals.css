@@ -1158,18 +1158,24 @@
     inset: 0;
     background-image: url('/patterns/hero-trellis-pattern.jpg');
     background-repeat: repeat;
-    background-size: 420px auto;
+    background-size: 380px auto;
     opacity: 0.5;
     mix-blend-mode: multiply;
+    filter: contrast(200%) brightness(92%);
     pointer-events: none;
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 95%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 95%);
     z-index: 0;
   }
-  .dark .bg-hero-trellis-pattern {
-    filter: invert(1);
-    mix-blend-mode: screen;
-    opacity: 0.30;
+  .dark .bg-hero-trellis-pattern,
+  [data-theme='dark'] .bg-hero-trellis-pattern,
+  .hero-pattern-dark {
+    filter: invert(1) contrast(160%) brightness(120%) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.5 !important;
+  }
+  .hero-pattern-light {
+    filter: contrast(200%) brightness(92%) !important;
+    mix-blend-mode: multiply !important;
+    opacity: 0.5 !important;
   }
 
   /* 12. Glass Cockpit & Floating Elements */

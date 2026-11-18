@@ -32,7 +32,7 @@ export const RedesignedResumeHero: React.FC<RedesignedResumeHeroProps> = ({
   return (
     <div className="relative overflow-hidden rounded-3xl bg-[#18181B] border border-[#51607A] p-6 sm:p-8 shadow-2xl space-y-6">
       {/* 50% Opacity Trellis Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.5} />
+      <HeroPatternOverlay opacity={0.5} variant="dark" />
 
       {/* Subtle Burgundy Ambient Accent */}
       <div className="absolute -top-20 -left-20 w-80 h-80 bg-[#6941F5]/25 rounded-full blur-3xl pointer-events-none" />
