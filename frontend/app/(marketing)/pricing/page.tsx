@@ -16,6 +16,7 @@ import {
   HelpCircle,
   FileCheck2,
   Building2,
+  Sparkles,
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
@@ -49,59 +50,83 @@ export default function PricingPage() {
 
   const COMPARISON_ROWS = [
     {
+      feature: "Active Master Resumes",
+      subtext: "Multiple targeted profiles with version history",
+      free: "1 resume",
+      pro: "10 active resumes",
+      enterprise: "10+ / member",
+      proOnly: false,
+    },
+    {
       feature: "28-Point Deterministic ATS Parser Scans",
       subtext: "Simulates Workday, Greenhouse, Taleo, and Lever tokenizers",
-      free: "3 / month",
-      pro: "Unlimited",
+      free: "2 / month",
+      pro: "30 / month",
+      enterprise: "60 / member / mo",
       proOnly: false,
     },
     {
-      feature: "STAR Bullet Point Rewrite Engine",
-      subtext: "Action verb density, metric verification, and scope validation",
-      free: "5 rewrites / month",
-      pro: "Unlimited",
-      proOnly: false,
-    },
-    {
-      feature: "Verifiable Evidence Chips & Line Citations",
-      subtext: "Anchors every score claim to an exact highlighted sentence",
-      free: "Top 3 flags",
-      pro: "Deep document audit",
-      proOnly: false,
-    },
-    {
-      feature: "Recruiter 6-Second Skim Simulation",
-      subtext: "Countdown timer with visual eye-tracking heatmap breakdown",
-      free: "1 simulation",
-      pro: "Unlimited runs",
-      proOnly: true,
-    },
-    {
-      feature: "Job Description Auto-Tailor (Diff View)",
+      feature: "JD Tailoring & Keyword Matching",
       subtext: "Side-by-side keyword match with line-by-line accept/reject",
       free: "Manual check",
-      pro: "1-Click auto-tailor",
-      proOnly: true,
+      pro: "30 / month",
+      enterprise: "60 / member / mo",
+      proOnly: false,
     },
     {
-      feature: "Live Technical & Behavioral Interview Arena",
+      feature: "AI Mock Interview Arena",
       subtext: "Speech-to-text voice drills with line-by-line rubric evaluation",
-      free: "Question bank only",
-      pro: "Interactive voice screens",
+      free: "2 / month",
+      pro: "30 / month",
+      enterprise: "60 / member / mo",
+      proOnly: false,
+    },
+    {
+      feature: "Career Twin & Skill Passport",
+      subtext: "Career roadmap, skill gap analysis, and verified credentials",
+      free: "Basic roadmap",
+      pro: "Full Twin & Passport",
+      enterprise: "Full + Team Benchmarks",
+      proOnly: false,
+    },
+    {
+      feature: "AI Requests Ceiling",
+      subtext: "Context-aware AI bullet writing, interview prep & career advisory",
+      free: "5 requests / day",
+      pro: "50 requests / day",
+      enterprise: "Unlimited / pooled",
+      proOnly: false,
+    },
+    {
+      feature: "All Premium Resume Templates",
+      subtext: "Executive single-column and corporate ATS verified designs",
+      free: "Standard templates",
+      pro: "All premium templates",
+      enterprise: "All premium + custom",
+      proOnly: false,
+    },
+    {
+      feature: "Dedicated Team Workspace & Admin Dashboard",
+      subtext: "Centralized member onboarding, batch management, and permissions",
+      free: false,
+      pro: false,
+      enterprise: true,
       proOnly: true,
     },
     {
-      feature: "Campus Placement Mode & Cutoff Radar",
-      subtext: "CGPA tier cutoffs, day-1 mass vs product track benchmarks",
-      free: "Standard tier",
-      pro: "Target company matrices",
+      feature: "Team Skill Gap & Placement Readiness Reports",
+      subtext: "Cohort benchmarking and institutional readiness export",
+      free: false,
+      pro: false,
+      enterprise: true,
       proOnly: true,
     },
     {
-      feature: "Helix AI Career Copilot (⌘J)",
-      subtext: "Context-aware assistant for career roadmaps and defense drills",
-      free: "10 queries / day",
-      pro: "Unlimited",
+      feature: "Centralized Billing & Bulk Member Onboarding",
+      subtext: "Consolidated organization invoice with single checkout",
+      free: false,
+      pro: false,
+      enterprise: true,
       proOnly: true,
     },
     {
@@ -109,6 +134,7 @@ export default function PricingPage() {
       subtext: "Zero multi-column crashes, OCR-clean executive typesetting",
       free: true,
       pro: true,
+      enterprise: true,
       proOnly: false,
     },
     {
@@ -116,6 +142,7 @@ export default function PricingPage() {
       subtext: "Zero foreign transaction fees, instant download in Settings",
       free: true,
       pro: true,
+      enterprise: true,
       proOnly: false,
     },
     {
@@ -123,6 +150,7 @@ export default function PricingPage() {
       subtext: "Your resume is never shared with third-party recruiters",
       free: true,
       pro: true,
+      enterprise: true,
       proOnly: false,
     },
   ];
@@ -239,151 +267,312 @@ export default function PricingPage() {
         </div>
       </div>
 
-        {/* ── Two Ledger Columns: Free vs Pro ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">
-          {/* Left Column: Student Free Tier (5 cols) */}
-          <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E9E2FF] p-8 flex flex-col justify-between shadow-xs corner-ticks relative">
+        {/* ── 3-Column Plan Grid: Free, Pro, Enterprise ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-16">
+          
+          {/* ── CARD 01 — FREE ── */}
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-white border border-[#E7E3F5] flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-200">
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-mono uppercase text-[#51607A] tracking-wider">Plan 01</span>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF]">
+              {/* Header */}
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono font-bold text-[#6B6585] uppercase tracking-wider">
+                  01 — FREE
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-semibold">
                   No Card Required
                 </span>
               </div>
-              <h2 className="font-display font-black text-2xl text-[#17143F] tracking-tight">Student Free Tier</h2>
-              <p className="text-xs text-[#51607A] mt-1 leading-relaxed">
-                Everything you need to verify your resume against corporate ATS filters before applying.
+
+              {/* Price */}
+              <div className="flex items-baseline gap-1 my-3">
+                <span className="text-4xl sm:text-5xl font-bold font-display text-[#1B1535] tracking-tight tabular-nums">
+                  ₹0
+                </span>
+              </div>
+
+              {/* Subtitle */}
+              <p className="text-sm font-medium text-[#6B6585] m-0 mb-6">
+                Start your career journey
               </p>
 
-              <div className="my-6 pb-6 border-b border-[#E9E2FF]">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-display font-black text-5xl text-[#17143F] tracking-tight tabular-nums">
-                    ₹0
-                  </span>
-                  <span className="text-xs text-[#51607A] font-mono">free forever</span>
-                </div>
-                <p className="text-[11px] text-[#51607A] mt-1">Renews automatically each calendar month at ₹0.</p>
-              </div>
+              <div className="w-full h-px bg-[#E7E3F5] mb-6" />
 
-              <div className="space-y-3 text-xs text-[#51607A]">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] block font-bold">
-                  Included in Free:
-                </span>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>3 full 28-point ATS scans every calendar month</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Top 3 verifiable evidence chips with line citations</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Executive single-column A4 ATS-clean templates</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>5 STAR bullet rewrite suggestions per month</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Full data privacy & 1-click file deletion anytime</span>
-                </div>
-              </div>
+              {/* Bullet Features */}
+              <ul className="space-y-3.5 text-xs text-[#3B3558] p-0 m-0 list-none">
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Build your first resume</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">2 ATS analyses every month</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Basic career roadmap</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">2 mock interviews every month</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Explore jobs and learning resources</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">5 AI requests every day</span>
+                </li>
+              </ul>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#E7E3F5]">
-              <Link href="/signup" className="block w-full">
+            {/* Card Footer */}
+            <div className="mt-8 pt-6 border-t border-[#E7E3F5] space-y-3">
+              <p className="text-[11px] text-center font-medium text-[#6B6585] m-0">
+                Perfect for getting started
+              </p>
+              <Link href="/resume" className="block no-underline">
                 <button
                   type="button"
                   className="w-full py-3 px-4 rounded-xl border border-[#E7E3F5] text-[#1B1535] font-bold text-xs hover:border-[#5B3FD9] hover:bg-[#FAF8FF] transition-all cursor-pointer"
                 >
-                  Start free — no card needed
+                  Start Free — No Card Needed
                 </button>
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Pro Career OS (7 cols) */}
-          <div className="lg:col-span-7 bg-[#FAF8FF] rounded-2xl border-2 border-[#5B3FD9]/30 p-8 sm:p-10 flex flex-col justify-between shadow-sm relative corner-ticks">
-            <div className="absolute top-4 right-4">
-              <span className="bg-[#5B3FD9] text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded tracking-wider uppercase">
-                RECOMMENDED FOR PLACEMENTS
+          {/* ── CARD 02 — PRO (MOST POPULAR) ── */}
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-gradient-to-b from-[#FAF8FF] via-white to-[#FAF8FF] border-2 border-[#5B3FD9] flex flex-col justify-between shadow-xl shadow-violet-500/10 lg:-translate-y-2 z-10 transition-all duration-200">
+            {/* Most Popular Floating Pill */}
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-[#5B3FD9] to-[#7B57FF] text-white shadow-sm ring-2 ring-white">
+                <Sparkles className="w-3 h-3 text-amber-300" />
+                <span>MOST POPULAR</span>
               </span>
             </div>
 
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-[11px] font-mono uppercase text-[#6941F5] font-bold tracking-wider">Plan 02</span>
+              {/* Header */}
+              <div className="flex items-center justify-between mb-3 mt-1">
+                <span className="text-xs font-mono font-bold text-[#5B3FD9] uppercase tracking-wider">
+                  02 — PRO
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 border border-violet-200 font-semibold">
+                  Individual Candidate
+                </span>
               </div>
-              <h2 className="font-display font-black text-3xl text-[#17143F] tracking-tight">Hirevix Pro</h2>
-              <p className="text-xs text-[#51607A] mt-1 max-w-lg leading-relaxed">
-                Full career operating system for active placement drives, internships, and lateral transitions.
+
+              {/* Price */}
+              <div className="flex items-baseline gap-1 my-3">
+                <span className="text-4xl sm:text-5xl font-bold font-display text-[#1B1535] tracking-tight tabular-nums">
+                  {billingCycle === "annual" ? "₹199" : "₹99"}
+                </span>
+                <span className="text-xs font-mono font-medium text-[#6B6585] ml-1">
+                  {billingCycle === "annual" ? "/ year" : "/ month"}
+                </span>
+              </div>
+
+              {/* Subtitle */}
+              <p className="text-sm font-semibold text-[#5B3FD9] m-0 mb-6">
+                Everything you need to move forward
               </p>
 
-              <div className="my-6 pb-6 border-b border-[#E9E2FF]">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-display font-black text-5xl text-[#6941F5] tracking-tight tabular-nums">
-                    {prices.pro}
-                  </span>
-                  <span className="text-xs text-[#51607A] font-mono font-semibold">{prices.proPeriod}</span>
-                </div>
-                <p className="text-[11px] text-[#51607A] mt-1">
-                  Pay via any Indian UPI app (GPay, PhonePe, Paytm), RuPay, or Credit Card. Instant GST invoice.
-                </p>
-              </div>
+              <div className="w-full h-px bg-[#E7E3F5] mb-6" />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#17143F]">
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Unlimited 28-point ATS scans</span>
-                </div>
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Unlimited STAR bullet rewrites</span>
-                </div>
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Annotated manuscript margin notes</span>
-                </div>
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Live speech-to-text interview drills</span>
-                </div>
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>1-Click JD auto-tailor diff engine</span>
-                </div>
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Campus Placement Mode & cutoffs</span>
-                </div>
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Recruiter 6-second skim simulation</span>
-                </div>
-                <div className="flex items-start gap-2.5 font-medium">
-                  <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>Helix AI Career Copilot (⌘J)</span>
-                </div>
-              </div>
+              {/* Bullet Features */}
+              <ul className="space-y-3.5 text-xs text-[#1B1535] p-0 m-0 list-none">
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">10 active resumes</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">30 full ATS analyses every month</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">30 JD tailorings every month</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">All premium resume templates</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">Career Twin and Skill Passport</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">30 mock interviews every month</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">Unlimited saved jobs and applications</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold">50 AI requests every day</span>
+                </li>
+              </ul>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#E9E2FF] flex flex-col sm:flex-row items-center justify-between gap-4">
+            {/* Card Footer */}
+            <div className="mt-8 pt-6 border-t border-[#E7E3F5] space-y-3">
+              <p className="text-[11px] text-center font-semibold text-[#5B3FD9] m-0">
+                Best for students and professionals
+              </p>
               <button
                 type="button"
                 onClick={() => handleUpgrade(billingCycle === "annual" ? "PRO_199" : "PRO_99")}
-                className="w-full sm:w-auto px-7 py-3 bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#5B3FD9] hover:bg-[#4A31B8] text-white font-bold text-xs shadow-md shadow-violet-500/25 transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99]"
               >
                 <span>{billingCycle === "annual" ? "Upgrade to Pro Annual (₹199)" : "Upgrade to Pro Monthly (₹99)"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
-              <div className="flex items-center gap-2 text-[11px] text-[#51607A] font-mono">
-                <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                <span>Manual UPI QR Payment · Admin Verified</span>
-              </div>
             </div>
           </div>
+
+          {/* ── CARD 03 — ENTERPRISE ── */}
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-white border border-[#E7E3F5] flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-200">
+            <div>
+              {/* Header */}
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono font-bold text-[#6B6585] uppercase tracking-wider">
+                  03 — ENTERPRISE
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                  Colleges &amp; Teams
+                </span>
+              </div>
+
+              {/* Price */}
+              <div className="flex items-baseline gap-1 my-3">
+                <span className="text-4xl sm:text-5xl font-bold font-display text-[#1B1535] tracking-tight tabular-nums">
+                  ₹149
+                </span>
+                <span className="text-xs font-mono font-medium text-[#6B6585] ml-1">
+                  / member / month
+                </span>
+              </div>
+
+              {/* Subtitle */}
+              <p className="text-sm font-medium text-[#6B6585] m-0 mb-6">
+                Build a career-ready organization
+              </p>
+
+              <div className="w-full h-px bg-[#E7E3F5] mb-6" />
+
+              {/* Bullet Features */}
+              <ul className="space-y-3.5 text-xs text-[#3B3558] p-0 m-0 list-none">
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-semibold text-[#1B1535]">Everything included in Pro</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">60 ATS analyses per member/month</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">60 mock interviews per member/month</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Dedicated team workspace</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Centralized member management</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Organization admin dashboard</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Team skill gap analytics</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Placement readiness reports</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Bulk member onboarding</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                  </div>
+                  <span className="font-medium">Centralized billing</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Card Footer */}
+            <div className="mt-8 pt-6 border-t border-[#E7E3F5] space-y-3">
+              <p className="text-[11px] text-center font-medium text-[#6B6585] m-0">
+                Built for colleges and organizations
+              </p>
+              <Link href="/organizations" className="block no-underline">
+                <button
+                  type="button"
+                  className="w-full py-3 px-4 rounded-xl bg-ink-950 text-white font-bold text-xs hover:bg-ink-800 transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+                >
+                  <Building2 className="w-3.5 h-3.5" />
+                  <span>Contact for Organizations</span>
+                </button>
+              </Link>
+            </div>
+          </div>
+
         </div>
 
         {/* ── Real Payment Workflow Sequence ── */}
@@ -511,9 +700,10 @@ export default function PricingPage() {
             <table className="w-full text-left text-xs divide-y divide-[#E9E2FF]">
               <thead className="bg-[#FAF8FF] text-[#17143F] font-mono sticky top-16 z-10">
                 <tr>
-                  <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-[11px]">Feature & Verification Metric</th>
-                  <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-[11px] w-44">Student Free</th>
-                  <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-[11px] w-52 text-[#6941F5]">Hirevix Pro</th>
+                  <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-[11px]">Feature &amp; Verification Metric</th>
+                  <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-[11px] w-36">01 — Free</th>
+                  <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-[11px] w-44 text-[#5B3FD9]">02 — Pro</th>
+                  <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-[11px] w-48 text-[#1B1535]">03 — Enterprise</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E9E2FF]">
@@ -524,7 +714,7 @@ export default function PricingPage() {
                         <span className="font-medium text-[#17143F]">{row.feature}</span>
                         {row.proOnly && (
                           <span className="text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded bg-[#F0ECFF] text-[#6941F5]">
-                            PRO ONLY
+                            TEAM / ENT
                           </span>
                         )}
                       </div>
@@ -541,7 +731,7 @@ export default function PricingPage() {
                         <span className="font-mono text-[11px]">{row.free}</span>
                       )}
                     </td>
-                    <td className="py-3.5 px-5 font-medium text-[#6941F5]">
+                    <td className="py-3.5 px-5 font-medium text-[#5B3FD9]">
                       {typeof row.pro === "boolean" ? (
                         row.pro ? (
                           <Check className="w-4 h-4 text-[#10B981]" />
@@ -550,6 +740,17 @@ export default function PricingPage() {
                         )
                       ) : (
                         <span className="font-mono text-[11px] font-semibold">{row.pro}</span>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-5 font-medium text-[#1B1535]">
+                      {typeof (row as any).enterprise === "boolean" ? (
+                        (row as any).enterprise ? (
+                          <Check className="w-4 h-4 text-[#10B981]" />
+                        ) : (
+                          <X className="w-4 h-4 text-[#51607A]" />
+                        )
+                      ) : (
+                        <span className="font-mono text-[11px] font-semibold">{(row as any).enterprise}</span>
                       )}
                     </td>
                   </tr>
