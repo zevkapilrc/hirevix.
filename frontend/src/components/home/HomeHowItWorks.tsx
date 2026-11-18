@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { UploadCloud, ShieldCheck, FileEdit, Send, CheckCircle2, ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { ScoreRing } from "@/src/components/ui/ScoreRing";
@@ -11,6 +12,8 @@ interface StepItem {
   description: string;
   badge: string;
   accent: string;
+  href: string;
+  actionLabel: string;
   preview: React.ReactNode;
 }
 
@@ -21,6 +24,8 @@ const STEPS: StepItem[] = [
     description: "Dual-engine parser extracts text glyphs, font hierarchy, and layout tokens without graphic table traps.",
     badge: "Under 10 Seconds",
     accent: "text-violet-600 bg-violet-50 border-violet-200",
+    href: "/resume/analyzer",
+    actionLabel: "Try Free Parser",
     preview: (
       <div className="p-3 bg-lavender-50 dark:bg-ink-900 rounded-xl border border-border-light dark:border-border-dark space-y-1.5 text-left font-mono text-[10px]">
         <div className="flex items-center justify-between text-violet-600 font-bold">
@@ -39,6 +44,8 @@ const STEPS: StepItem[] = [
     description: "Evaluated against 28 screening heuristics used by Workday, Greenhouse, Taleo, and Lever recruiters.",
     badge: "28 Checks",
     accent: "text-indigo-600 bg-indigo-50 border-indigo-200",
+    href: "/resume/analyzer",
+    actionLabel: "View Heuristics",
     preview: (
       <div className="p-3 bg-lavender-50 dark:bg-ink-900 rounded-xl border border-border-light dark:border-border-dark flex items-center gap-3 text-left">
         <ScoreRing score={88} size="sm" showBandLabel={false} />
@@ -55,6 +62,8 @@ const STEPS: StepItem[] = [
     description: "Turn passive task recitations into quantifiable engineering achievements with zero fabricated claims.",
     badge: "Zero Hallucination",
     accent: "text-amber-600 bg-amber-50 border-amber-200",
+    href: "/resume/builder",
+    actionLabel: "STAR Rewriter",
     preview: (
       <div className="p-2.5 bg-lavender-50 dark:bg-ink-900 rounded-xl border border-border-light dark:border-border-dark space-y-1 text-left text-[10px]">
         <span className="line-through text-red-500 font-mono block">Helped build fast backend</span>
@@ -68,6 +77,8 @@ const STEPS: StepItem[] = [
     description: "Practice personalized mock interview rounds and track applications through visual Kanban stages.",
     badge: "Direct Pipeline",
     accent: "text-teal-600 bg-teal-50 border-teal-200",
+    href: "/interview/mock",
+    actionLabel: "Enter Mock Arena",
     preview: (
       <div className="p-3 bg-lavender-50 dark:bg-ink-900 rounded-xl border border-border-light dark:border-border-dark text-left space-y-1 text-[11px]">
         <div className="flex items-center justify-between">
@@ -132,6 +143,17 @@ export function HomeHowItWorks() {
               {/* Code-Rendered Mini Preview */}
               <div className="mt-2">
                 {step.preview}
+              </div>
+
+              {/* Direct Step Action Link */}
+              <div className="pt-3.5 mt-3 border-t border-border-light dark:border-border-dark flex items-center justify-between">
+                <Link
+                  href={step.href}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 transition-colors no-underline group cursor-pointer"
+                >
+                  <span>{step.actionLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
               </div>
             </div>
           ))}

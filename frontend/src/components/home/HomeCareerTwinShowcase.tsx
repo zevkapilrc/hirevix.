@@ -103,39 +103,67 @@ export function HomeCareerTwinShowcase() {
                 </svg>
 
                 {/* Central Candidate Node */}
-                <div className="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 border-2 border-white/40 flex flex-col items-center justify-center shadow-xl text-center p-2">
+                <Link
+                  href="/career/twin"
+                  className="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-violet-600 to-indigo-700 border-2 border-white/40 flex flex-col items-center justify-center shadow-xl text-center p-2 hover:scale-105 hover:border-white transition-all cursor-pointer no-underline group"
+                  title="Click to explore your interactive Career Twin"
+                >
                   <span className="text-[10px] font-mono uppercase tracking-wider text-violet-200">You Today</span>
-                  <span className="text-xs font-bold text-white leading-tight mt-0.5">Systems Eng II</span>
+                  <span className="text-xs font-bold text-white leading-tight mt-0.5 group-hover:underline">Systems Eng II</span>
                   <span className="text-[9px] font-mono text-emerald-300 font-bold">Level 4</span>
-                </div>
+                </Link>
 
                 {/* Orbiting Verified Nodes (Left) */}
-                <div className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md">
+                <Link
+                  href="/career/skill-passport"
+                  className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md hover:scale-105 hover:border-emerald-400 transition-all cursor-pointer no-underline"
+                  title="Verified skill: Go Engine (View in Skill Passport)"
+                >
                   <span>Go Engine</span>
                   <span className="text-white font-bold">✓</span>
-                </div>
-                <div className="absolute top-1 left-1/2 -translate-x-1/2 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md">
+                </Link>
+                <Link
+                  href="/career/skill-passport"
+                  className="absolute top-1 left-1/2 -translate-x-1/2 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md hover:scale-105 hover:border-emerald-400 transition-all cursor-pointer no-underline"
+                  title="Verified skill: Kafka 140k req/s (View in Skill Passport)"
+                >
                   <span>Kafka 140k req/s</span>
                   <span className="text-white font-bold">✓</span>
-                </div>
-                <div className="absolute bottom-6 left-6 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md">
+                </Link>
+                <Link
+                  href="/career/skill-passport"
+                  className="absolute bottom-6 left-6 z-10 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 shadow-md hover:scale-105 hover:border-emerald-400 transition-all cursor-pointer no-underline"
+                  title="Verified skill: P99 Latency Tuning (View in Skill Passport)"
+                >
                   <span>P99 Latency Tuning</span>
                   <span className="text-white font-bold">✓</span>
-                </div>
+                </Link>
 
                 {/* Orbiting Target Competency Nodes (Right) */}
-                <div className="absolute top-6 right-4 z-10 px-2.5 py-1 rounded-lg bg-violet-950/90 border border-violet-500/40 text-[10px] font-mono text-violet-300 flex items-center gap-1.5 shadow-md">
+                <Link
+                  href="/career/skill-gap"
+                  className="absolute top-6 right-4 z-10 px-2.5 py-1 rounded-lg bg-violet-950/90 border border-violet-500/40 text-[10px] font-mono text-violet-300 flex items-center gap-1.5 shadow-md hover:scale-105 hover:border-violet-400 transition-all cursor-pointer no-underline"
+                  title="Target gap: Multi-Region Raft (+15% score)"
+                >
                   <span>Multi-Region Raft</span>
                   <span className="text-peach font-bold">+15%</span>
-                </div>
-                <div className="absolute top-1/2 -translate-y-1/2 right-2 z-10 px-2.5 py-1 rounded-lg bg-peach/20 border border-peach/40 text-[10px] font-mono text-peach flex items-center gap-1.5 shadow-md">
+                </Link>
+                <Link
+                  href="/career/roadmap"
+                  className="absolute top-1/2 -translate-y-1/2 right-2 z-10 px-2.5 py-1 rounded-lg bg-peach/20 border border-peach/40 text-[10px] font-mono text-peach flex items-center gap-1.5 shadow-md hover:scale-105 hover:border-peach transition-all cursor-pointer no-underline"
+                  title="Target milestone: Staff Architecture Goal"
+                >
                   <span>Staff Architecture</span>
                   <span className="text-white font-bold">&rarr; Goal</span>
-                </div>
-                <div className="absolute bottom-6 right-6 z-10 px-2.5 py-1 rounded-lg bg-violet-950/90 border border-violet-500/40 text-[10px] font-mono text-violet-300 flex items-center gap-1.5 shadow-md">
+                </Link>
+                <Link
+                  href="/career/skill-gap"
+                  className="absolute bottom-6 right-6 z-10 px-2.5 py-1 rounded-lg bg-violet-950/90 border border-violet-500/40 text-[10px] font-mono text-violet-300 flex items-center gap-1.5 shadow-md hover:scale-105 hover:border-violet-400 transition-all cursor-pointer no-underline"
+                  title="Target gap: Org Mentorship (+10% score)"
+                >
                   <span>Org Mentorship</span>
                   <span className="text-peach font-bold">+10%</span>
-                </div>
+                </Link>
               </div>
 
               {/* Status Footer */}

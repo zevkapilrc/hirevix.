@@ -19,6 +19,7 @@ export interface FileDropzoneProps {
   onJobDescriptionChange?: (jd: string) => void;
   className?: string;
   sampleAction?: () => void;
+  variant?: "default" | "dark";
 }
 
 /**
@@ -42,10 +43,12 @@ export function FileDropzone({
   onJobDescriptionChange,
   className = "",
   sampleAction,
+  variant = "default",
 }: FileDropzoneProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [isJdOpen, setIsJdOpen] = useState(false);
+  const isDark = variant === "dark";
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -92,7 +95,13 @@ export function FileDropzone({
         onClick={() => !selectedFile && !uploading && fileInputRef.current?.click()}
         className={cn(
           "relative p-8 sm:p-12 rounded-[28px] border-2 border-dashed transition-all text-center select-none",
-          selectedFile
+          isDark
+            ? selectedFile
+              ? "border-white/20 bg-white/10 shadow-xs"
+              : isDragOver
+              ? "border-violet-400 bg-violet-950/40 shadow-lg scale-[1.01]"
+              : "border-white/20 bg-white/5 hover:bg-white/10 hover:border-violet-400 cursor-pointer"
+            : selectedFile
             ? "border-[#E7E3F5] bg-white shadow-xs"
             : isDragOver
             ? "border-[#5B3FD9] bg-[#F3EFFF] shadow-md scale-[1.01]"
@@ -102,15 +111,20 @@ export function FileDropzone({
         {selectedFile ? (
           /* Selected File View */
           <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#F3EFFF] border border-[#E9E2FF] flex items-center justify-center text-[#5B3FD9] mb-4 shadow-xs">
+            <div className={cn(
+              "w-16 h-16 rounded-2xl flex items-center justify-center mb-4 shadow-xs",
+              isDark
+                ? "bg-violet-950/70 border border-violet-500/40 text-violet-300"
+                : "bg-[#F3EFFF] border border-[#E9E2FF] text-[#5B3FD9]"
+            )}>
               <FileText className="w-8 h-8" />
             </div>
 
-            <h3 className="font-display font-bold text-[#1B1535] text-base sm:text-lg truncate max-w-md">
+            <h3 className={cn("font-display font-bold text-base sm:text-lg truncate max-w-md", isDark ? "text-white" : "text-[#1B1535]")}>
               {selectedFile instanceof File ? selectedFile.name : selectedFile.name}
             </h3>
 
-            <p className="font-mono text-xs text-[#6B6585] mt-1">
+            <p className={cn("font-mono text-xs mt-1", isDark ? "text-ink-300" : "text-[#6B6585]")}>
               {selectedFile instanceof File
                 ? `${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB`
                 : selectedFile.size}{" "}
@@ -119,13 +133,13 @@ export function FileDropzone({
 
             {uploading ? (
               <div className="w-full max-w-sm mt-6">
-                <div className="flex items-center justify-between text-xs font-mono text-[#6B6585] mb-1.5">
+                <div className={cn("flex items-center justify-between text-xs font-mono mb-1.5", isDark ? "text-ink-300" : "text-[#6B6585]")}>
                   <span>Extracting & Parsing...</span>
-                  <span className="font-bold text-[#5B3FD9]">{uploadProgress}%</span>
+                  <span className="font-bold text-violet-400">{uploadProgress}%</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#E9E2FF] overflow-hidden">
+                <div className={cn("w-full h-2 rounded-full overflow-hidden", isDark ? "bg-white/10" : "bg-[#E9E2FF]")}>
                   <div
-                    className="h-full bg-[#5B3FD9] transition-all duration-150 rounded-full"
+                    className="h-full bg-violet-600 transition-all duration-150 rounded-full"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -149,7 +163,12 @@ export function FileDropzone({
                       e.stopPropagation();
                       onRemoveFile();
                     }}
-                    className="p-2 rounded-xl text-[#6B6585] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors border-none bg-transparent cursor-pointer"
+                    className={cn(
+                      "p-2 rounded-xl transition-colors border-none bg-transparent cursor-pointer",
+                      isDark
+                        ? "text-ink-400 hover:text-red-400 hover:bg-white/10"
+                        : "text-[#6B6585] hover:text-[#DC2626] hover:bg-[#FEF2F2]"
+                    )}
                     aria-label="Remove selected resume"
                   >
                     <X className="w-4 h-4" />
@@ -161,18 +180,26 @@ export function FileDropzone({
         ) : (
           /* Empty / Upload Prompt View */
           <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#F3EFFF] border border-[#E9E2FF] flex items-center justify-center text-[#5B3FD9] mb-4 transition-transform group-hover:scale-105 shadow-2xs">
+            <div className={cn(
+              "w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105 shadow-2xs",
+              isDark
+                ? "bg-white/10 border border-white/15 text-violet-300"
+                : "bg-[#F3EFFF] border border-[#E9E2FF] text-[#5B3FD9]"
+            )}>
               <UploadCloud className="w-8 h-8 stroke-[1.75]" />
             </div>
 
-            <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#1B1535]">
+            <h3 className={cn("font-display font-extrabold text-xl sm:text-2xl", isDark ? "text-white" : "text-[#1B1535]")}>
               Drop your resume here, or{" "}
-              <span className="text-[#5B3FD9] underline decoration-[#D9CEFF] underline-offset-4">
+              <span className={cn(
+                "underline underline-offset-4",
+                isDark ? "text-peach decoration-peach/40" : "text-[#5B3FD9] decoration-[#D9CEFF]"
+              )}>
                 browse
               </span>
             </h3>
 
-            <p className="font-sans text-xs sm:text-sm text-[#6B6585] mt-2 max-w-sm leading-relaxed">
+            <p className={cn("font-sans text-xs sm:text-sm mt-2 max-w-sm leading-relaxed", isDark ? "text-ink-300" : "text-[#6B6585]")}>
               Accepts PDF, DOCX, or TXT (up to 5 MB). Zero PII shared with third parties.
             </p>
 
@@ -181,7 +208,12 @@ export function FileDropzone({
               {["PDF", "DOCX", "TXT"].map((fmt) => (
                 <span
                   key={fmt}
-                  className="px-2.5 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[10px] font-mono font-bold text-[#6B6585]"
+                  className={cn(
+                    "px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold",
+                    isDark
+                      ? "bg-white/10 border border-white/15 text-ink-300"
+                      : "bg-white border border-[#E7E3F5] text-[#6B6585]"
+                  )}
                 >
                   {fmt}
                 </span>

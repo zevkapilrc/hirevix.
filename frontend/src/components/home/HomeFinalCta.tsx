@@ -64,9 +64,9 @@ export function HomeFinalCta() {
             {/* Quick File Dropzone in Code */}
             <div className="pt-4 max-w-lg mx-auto">
               <FileDropzone
+                variant="dark"
                 onFileSelect={handleFileAccepted}
                 maxSizeBytes={5 * 1024 * 1024}
-                className="bg-white/5 border-white/20 text-ink-300 hover:bg-white/10"
               />
             </div>
 

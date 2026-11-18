@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { ArrowRight, HelpCircle } from "lucide-react";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Accordion, AccordionItem } from "@/src/components/ui/Accordion";
 
@@ -104,6 +106,26 @@ export function HomeFaqSection() {
 
         {/* Accordion with 45° Rotating Plus-to-Cross Animation */}
         <Accordion items={FAQ_ITEMS} />
+
+        {/* Support & College Placement Reassurance Card */}
+        <div className="mt-12 p-6 rounded-2xl bg-lavender-50/70 dark:bg-ink-900 border border-border-light dark:border-border-dark flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div className="space-y-1">
+            <h3 className="text-sm font-bold text-ink-950 dark:text-white m-0 flex items-center justify-center sm:justify-start gap-2">
+              <HelpCircle className="w-4 h-4 text-violet-600" />
+              <span>Have a specific question or university cohort inquiry?</span>
+            </h3>
+            <p className="text-xs text-ink-500 dark:text-ink-400 m-0">
+              Our engineering support team and placement cell specialists respond directly within 2 hours.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-ink-800 border border-border-light dark:border-border-dark hover:border-violet-300 dark:hover:border-violet-700 text-xs font-semibold text-ink-950 dark:text-white transition-all shadow-2xs hover:shadow-xs no-underline group cursor-pointer"
+          >
+            <span>Contact Support</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </div>
 
       </div>
     </section>

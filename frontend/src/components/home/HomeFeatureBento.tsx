@@ -49,7 +49,7 @@ export function HomeFeatureBento() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
           
           {/* Bento 1: Resume Suite (7 cols, large) */}
-          <div className="lg:col-span-7 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:border-violet-300 dark:hover:border-violet-700 transition-all flex flex-col justify-between">
+          <div className="lg:col-span-7 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:shadow-md hover:border-violet-300 dark:hover:border-violet-700 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 flex items-center justify-center">
@@ -92,16 +92,16 @@ export function HomeFeatureBento() {
             <div className="pt-6 mt-6 border-t border-border-light dark:border-border-dark">
               <Link
                 href="/resume/analyzer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-700 transition-colors no-underline"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-violet-50 hover:bg-violet-100/90 dark:bg-violet-950/40 dark:hover:bg-violet-900/50 text-violet-700 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800/60 font-semibold text-xs transition-all duration-150 group no-underline"
               >
                 <span>Launch ATS Diagnostic</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
 
           {/* Bento 2: Career Roadmap & Twin (5 cols) */}
-          <div className="lg:col-span-5 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between">
+          <div className="lg:col-span-5 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 flex items-center justify-center">
@@ -138,16 +138,16 @@ export function HomeFeatureBento() {
             <div className="pt-6 mt-6 border-t border-border-light dark:border-border-dark">
               <Link
                 href="/career/roadmap"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition-colors no-underline"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100/90 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 font-semibold text-xs transition-all duration-150 group no-underline"
               >
                 <span>Explore Career Roadmap</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
 
           {/* Bento 3: Mock Interview Arena (5 cols) */}
-          <div className="lg:col-span-5 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:border-rose-300 dark:hover:border-rose-700 transition-all flex flex-col justify-between">
+          <div className="lg:col-span-5 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:shadow-md hover:border-rose-300 dark:hover:border-rose-700 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center justify-center">
@@ -180,16 +180,16 @@ export function HomeFeatureBento() {
             <div className="pt-6 mt-6 border-t border-border-light dark:border-border-dark">
               <Link
                 href="/interview/mock"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:text-rose-800 transition-colors no-underline"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100/90 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-semibold text-xs transition-all duration-150 group no-underline"
               >
                 <span>Launch Mock Arena</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
 
           {/* Bento 4: Jobs & Kanban Tracker (7 cols, large) */}
-          <div className="lg:col-span-7 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:border-teal-300 dark:hover:border-teal-700 transition-all flex flex-col justify-between">
+          <div className="lg:col-span-7 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:shadow-md hover:border-teal-300 dark:hover:border-teal-700 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center">
@@ -230,16 +230,16 @@ export function HomeFeatureBento() {
             <div className="pt-6 mt-6 border-t border-border-light dark:border-border-dark">
               <Link
                 href="/jobs/tracker"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 hover:text-teal-900 transition-colors no-underline"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100/90 dark:bg-teal-950/40 dark:hover:bg-teal-900/50 text-teal-800 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800/60 font-semibold text-xs transition-all duration-150 group no-underline"
               >
                 <span>Open Application Tracker</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
 
           {/* Bento 5: Learning Tracks (6 cols) */}
-          <div className="lg:col-span-6 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition-all flex flex-col justify-between">
+          <div className="lg:col-span-6 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center">
@@ -271,16 +271,16 @@ export function HomeFeatureBento() {
             <div className="pt-6 mt-6 border-t border-border-light dark:border-border-dark">
               <Link
                 href="/learning/paths"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:text-amber-900 transition-colors no-underline"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100/90 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 font-semibold text-xs transition-all duration-150 group no-underline"
               >
                 <span>Browse Learning Tracks</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
 
           {/* Bento 6: Career Utilities & Tools (6 cols) */}
-          <div className="lg:col-span-6 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:border-sky-300 dark:hover:border-sky-700 transition-all flex flex-col justify-between">
+          <div className="lg:col-span-6 p-7 sm:p-8 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-xs hover:shadow-md hover:border-sky-300 dark:hover:border-sky-700 transition-all duration-200 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 flex items-center justify-center">
@@ -312,10 +312,10 @@ export function HomeFeatureBento() {
             <div className="pt-6 mt-6 border-t border-border-light dark:border-border-dark">
               <Link
                 href="/tools"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 dark:text-sky-300 hover:text-sky-900 transition-colors no-underline"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100/90 dark:bg-sky-950/40 dark:hover:bg-sky-900/50 text-sky-800 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 font-semibold text-xs transition-all duration-150 group no-underline"
               >
                 <span>Explore All Career Tools</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>

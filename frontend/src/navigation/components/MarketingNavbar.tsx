@@ -543,7 +543,7 @@ export function MarketingNavbar({
                 Log in
               </Link>
               <Link
-                href="/resume/builder"
+                href="/signup"
                 className="btn-sheen inline-flex items-center justify-center gap-1 px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs no-underline"
               >
                 <span>Sign up</span>

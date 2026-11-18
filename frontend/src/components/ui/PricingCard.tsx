@@ -124,15 +124,16 @@ export function PricingCard({
       {/* Action CTA */}
       <div className="mt-8 pt-4 border-t border-[#E7E3F5]">
         {ctaHref ? (
-          <Link href={ctaHref} className="block w-full">
-            <Button
-              variant={isPopular ? "primary" : "secondary"}
-              size="md"
-              className="w-full"
-              disabled={isCurrentPlan}
-            >
-              {resolvedCtaText}
-            </Button>
+          <Link
+            href={ctaHref}
+            className={cn(
+              "w-full inline-flex items-center justify-center font-semibold font-sans select-none rounded-xl transition-all duration-150 cursor-pointer no-underline text-center text-xs sm:text-sm px-5 py-2.5 min-h-[40px] h-10",
+              isPopular
+                ? "btn-sheen bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white shadow-xs"
+                : "bg-white dark:bg-ink-900 border border-[#E7E3F5] text-[#1B1535] dark:text-white hover:bg-[#FAF8FF] dark:hover:bg-ink-800"
+            )}
+          >
+            <span>{resolvedCtaText}</span>
           </Link>
         ) : (
           <Button

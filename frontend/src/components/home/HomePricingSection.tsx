@@ -56,6 +56,13 @@ export function HomePricingSection() {
               }`}
             >
               <span>Annual Plan</span>
+              <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold uppercase transition-colors ${
+                billingCycle === "annual"
+                  ? "bg-emerald-400 text-ink-950"
+                  : "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
+              }`}>
+                Save 83%
+              </span>
             </button>
           </div>
         </div>
@@ -98,9 +105,27 @@ export function HomePricingSection() {
               "Complete Learning Path tracks and verified Skill Passport",
             ]}
             ctaText="Upgrade to Pro Candidate"
-            ctaHref="/pricing"
+            ctaHref={`/pricing?cycle=${billingCycle}`}
           />
 
+        </div>
+
+        {/* Trust & Guarantee Reassurance Bar */}
+        <div className="mt-12 max-w-3xl mx-auto p-4 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-2xs flex flex-wrap items-center justify-around gap-4 text-xs text-ink-600 dark:text-ink-300">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span className="font-semibold text-ink-950 dark:text-white">7-Day Full Refund Guarantee</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Check className="w-4 h-4 text-violet-600 shrink-0" />
+            <span>Instant UPI &amp; Card Activation</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-lavender-100 dark:bg-ink-950 font-bold text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
+              .EDU
+            </span>
+            <span>35% Student &amp; Campus Discount</span>
+          </div>
         </div>
 
       </div>

@@ -60,6 +60,18 @@ export function HomeHero() {
               </Link>
             </div>
 
+            {/* Quick Sample Profile Trigger */}
+            <div className="flex items-center gap-2 pt-1 text-xs text-ink-500">
+              <span className="font-mono text-[11px] text-ink-400">No resume file yet?</span>
+              <Link
+                href="/resume/analyze?sample=true"
+                className="font-semibold text-violet-600 hover:text-violet-700 underline underline-offset-2 flex items-center gap-1 transition-colors no-underline cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+                <span>Test live with sample profile &rarr;</span>
+              </Link>
+            </div>
+
             {/* Factual Trust Row (Real Numbers Only) */}
             <div className="pt-4 border-t border-border-light dark:border-border-dark">
               <div className="grid grid-cols-2 gap-3 text-xs text-ink-500 dark:text-ink-400 font-medium">
@@ -102,11 +114,16 @@ export function HomeHero() {
               initial={{ y: 0 }}
               animate={{ y: [-6, 6, -6] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-3 left-0 sm:left-4 z-30 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-ink-900/90 backdrop-blur-md border border-border-light dark:border-border-dark shadow-md text-xs"
+              className="absolute -top-3 left-0 sm:left-4 z-30"
             >
-              <div className="w-2 h-2 rounded-full bg-violet-600" />
-              <span className="font-semibold text-ink-950 dark:text-white">Keywords:</span>
-              <span className="font-mono font-bold text-violet-600">+12 Verified</span>
+              <Link
+                href="/resume/analyzer"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-ink-900/95 backdrop-blur-md border border-border-light dark:border-border-dark shadow-md text-xs hover:border-violet-400 hover:shadow-lg transition-all no-underline cursor-pointer group"
+              >
+                <div className="w-2 h-2 rounded-full bg-violet-600 group-hover:scale-125 transition-transform" />
+                <span className="font-semibold text-ink-950 dark:text-white">Keywords:</span>
+                <span className="font-mono font-bold text-violet-600">+12 Verified</span>
+              </Link>
             </motion.div>
 
             {/* Chip 2: Top-Right (Recruiter Verdict Ring) */}
@@ -114,13 +131,18 @@ export function HomeHero() {
               initial={{ y: 0 }}
               animate={{ y: [6, -6, 6] }}
               transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute top-6 -right-2 sm:right-2 z-30 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-ink-900/90 backdrop-blur-md border border-border-light dark:border-border-dark shadow-md text-xs"
+              className="absolute top-6 -right-2 sm:right-2 z-30"
             >
-              <ScoreRing score={94} size="sm" showBandLabel={false} />
-              <div>
-                <div className="text-[10px] uppercase font-bold text-ink-400">Recruiter Verdict</div>
-                <div className="font-bold text-emerald-600 text-[11px]">Strong Match · 94%</div>
-              </div>
+              <Link
+                href="/resume/analyzer"
+                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-ink-900/95 backdrop-blur-md border border-border-light dark:border-border-dark shadow-md text-xs hover:border-emerald-400 hover:shadow-lg transition-all no-underline cursor-pointer group"
+              >
+                <ScoreRing score={94} size="sm" showBandLabel={false} />
+                <div>
+                  <div className="text-[10px] uppercase font-bold text-ink-400">Recruiter Verdict</div>
+                  <div className="font-bold text-emerald-600 text-[11px] group-hover:underline">Strong Match · 94%</div>
+                </div>
+              </Link>
             </motion.div>
 
             {/* Chip 3: Bottom-Right (Next Best Action) */}
@@ -128,27 +150,35 @@ export function HomeHero() {
               initial={{ y: 0 }}
               animate={{ y: [-5, 5, -5] }}
               transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute -bottom-4 right-0 sm:right-6 z-30 flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/90 dark:bg-ink-900/90 backdrop-blur-md border border-violet-200 dark:border-violet-800 shadow-lg text-xs"
+              className="absolute -bottom-4 right-0 sm:right-6 z-30"
             >
-              <div className="w-6 h-6 rounded-lg bg-violet-50 dark:bg-violet-950/60 text-violet-600 flex items-center justify-center shrink-0">
-                <Sparkles className="w-3.5 h-3.5" />
-              </div>
-              <div>
-                <div className="text-[9px] font-bold uppercase tracking-wider text-violet-600">Next Best Action</div>
-                <div className="text-xs font-semibold text-ink-950 dark:text-white">Quantify latency on line 14 &rarr;</div>
-              </div>
+              <Link
+                href="/resume/analyzer"
+                className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/95 dark:bg-ink-900/95 backdrop-blur-md border border-violet-200 dark:border-violet-800 shadow-lg text-xs hover:border-violet-500 hover:shadow-xl transition-all no-underline cursor-pointer group"
+              >
+                <div className="w-6 h-6 rounded-lg bg-violet-50 dark:bg-violet-950/60 text-violet-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <Sparkles className="w-3.5 h-3.5" />
+                </div>
+                <div>
+                  <div className="text-[9px] font-bold uppercase tracking-wider text-violet-600">Next Best Action</div>
+                  <div className="text-xs font-semibold text-ink-950 dark:text-white group-hover:text-violet-600 transition-colors">Quantify latency on line 14 &rarr;</div>
+                </div>
+              </Link>
             </motion.div>
 
             {/* Main Tilted ResumeSheet */}
-            <div className="transform rotate-1 hover:rotate-0 transition-transform duration-300 max-w-sm sm:max-w-md w-full">
+            <Link
+              href="/resume/analyzer"
+              className="block transform rotate-1 hover:rotate-0 transition-transform duration-300 max-w-sm sm:max-w-md w-full no-underline cursor-pointer group"
+            >
               <ResumeSheet
                 name="Alex Chen"
                 role="Staff Systems Engineer"
                 score={94}
                 isScanning={true}
-                className="shadow-xl"
+                className="shadow-xl group-hover:shadow-2xl transition-shadow"
               />
-            </div>
+            </Link>
           </div>
 
         </div>
