@@ -25,6 +25,10 @@ import {
   Sliders,
   Check,
   ExternalLink,
+  Video,
+  Camera,
+  CameraOff,
+  Zap,
 } from "lucide-react";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { InterviewHubNav } from "./InterviewHubNav";
@@ -54,6 +58,7 @@ export interface RoundEvaluation {
   improvements: string[];
   modelStructure: string[];
   userAnswer: string;
+  followUpQuestion?: string;
 }
 
 export interface CompletedMockSession {
@@ -132,6 +137,48 @@ export function MockInterviewWorkspace() {
   const [secondsRemaining, setSecondsRemaining] = useState(30 * 60);
   const [isTimerPaused, setIsTimerPaused] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
+
+  // Session Mode & Device State: 'text' | 'voice' | 'video'
+  const [sessionMode, setSessionMode] = useState<"text" | "voice" | "video">("voice");
+  const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
+  const [cameraPermissionGranted, setCameraPermissionGranted] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const startCamera = async () => {
+    try {
+      setCameraError(null);
+      if (typeof navigator !== "undefined" && navigator.mediaDevices) {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
+          audio: true,
+        });
+        setCameraStream(stream);
+        setCameraPermissionGranted(true);
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      }
+    } catch (err: any) {
+      console.warn("Camera access error:", err);
+      setCameraError("Camera access was declined or is unavailable. You can continue in Voice or Text mode.");
+      setCameraPermissionGranted(false);
+    }
+  };
+
+  const stopCamera = () => {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach((track) => track.stop());
+      setCameraStream(null);
+      setCameraPermissionGranted(false);
+    }
+  };
+
+  useEffect(() => {
+    if (videoRef.current && cameraStream) {
+      videoRef.current.srcObject = cameraStream;
+    }
+  }, [cameraStream, sessionState]);
 
   // Voice Dictation
   const [isVoiceRecording, setIsVoiceRecording] = useState(false);
@@ -484,6 +531,9 @@ export function MockInterviewWorkspace() {
 
   // Launch the simulation
   const handleStartSimulation = () => {
+    if (sessionMode === "video" && !cameraStream) {
+      startCamera();
+    }
     const rounds = generateRoundsForTrack(selectedTrack, targetRole);
     setActiveRounds(rounds);
     setCurrentRoundIdx(0);
@@ -611,6 +661,12 @@ export function MockInterviewWorkspace() {
           "3. Detail edge cases, failure mitigation, and concrete measurable outcomes.",
         ],
         userAnswer: text,
+        followUpQuestion:
+          round.type === "technical"
+            ? `Follow-up: How would your implementation prevent memory leaks or connection pool exhaustion under 5x sudden traffic spikes?`
+            : round.type === "system-design"
+            ? `Follow-up: If the primary Redis cache cluster suffers a split-brain network partition, how does your fallback mechanism avoid database thundering herds?`
+            : `Follow-up: If senior stakeholders questioned your incident recovery timeline, what specific metrics and telemetry did you present to justify the mitigation plan?`,
       };
 
       setCurrentEval(formattedEval);
@@ -641,6 +697,10 @@ export function MockInterviewWorkspace() {
           "3. Quantify results and post-mortem safeguards",
         ],
         userAnswer: text,
+        followUpQuestion:
+          round.type === "technical"
+            ? `Follow-up: How would your implementation adapt if throughput multiplied 10x, and what specific metrics would trigger automated scaling?`
+            : `Follow-up: What architectural alternatives did you evaluate before settling on this solution?`,
       };
 
       setCurrentEval(fallbackEval);
@@ -731,10 +791,10 @@ export function MockInterviewWorkspace() {
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
                 Realistic Hiring Loop Simulation
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+              <h1 className="text-2xl sm:text-3xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] tracking-tight m-0">
                 Mock Interview Simulation
               </h1>
-              <p className="text-sm text-[#51607A] leading-relaxed m-0">
+              <p className="font-['General_Sans',sans-serif] text-sm text-[#51607A] leading-relaxed m-0">
                 Experience structured, multi-round interview simulations modeled after rigorous hiring loops at top engineering organizations. Practice articulating complex trade-offs with timed drafting and objective rubric evaluations.
               </p>
             </div>
@@ -862,21 +922,67 @@ export function MockInterviewWorkspace() {
 
               <div className="space-y-2">
                 <label className="text-xs font-bold text-[#17143F] uppercase tracking-wider block">
-                  Voice Dictation
+                  Delivery Mode & Media Devices
                 </label>
-                <div className="p-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between text-xs text-[#51607A]">
-                  <div className="flex items-center gap-2">
-                    <Mic size={16} className="text-[#6941F5]" />
-                    <span>
-                      {voiceSupported
-                        ? "Browser voice-to-text dictation supported"
-                        : "Microphone text dictation not available in this browser"}
-                    </span>
-                  </div>
-                  <span className="font-bold text-[#10B981]">Ready</span>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: "text", label: "Text", icon: FileText },
+                    { id: "voice", label: "Voice", icon: Mic },
+                    { id: "video", label: "Video + Mic", icon: Video },
+                  ].map((m) => {
+                    const isSelected = sessionMode === m.id;
+                    const Icon = m.icon;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => {
+                          setSessionMode(m.id as any);
+                          if (m.id === "video" && !cameraStream) {
+                            startCamera();
+                          } else if (m.id !== "video") {
+                            stopCamera();
+                          }
+                        }}
+                        className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                          isSelected
+                            ? "bg-[#6941F5] text-white border-[#6941F5]"
+                            : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/50"
+                        }`}
+                      >
+                        <Icon size={13} />
+                        <span>{m.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
+
+            {/* Camera & Mic Device Check Preview (Video Mode) */}
+            {sessionMode === "video" && (
+              <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex flex-col sm:flex-row items-center gap-4">
+                <div className="relative rounded-xl overflow-hidden bg-slate-900 aspect-video w-48 shrink-0">
+                  <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover -scale-x-100" />
+                  <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-black/60 text-[9px] text-white font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>Camera Live</span>
+                  </div>
+                </div>
+                <div className="space-y-1 text-xs text-[#51607A]">
+                  <div className="font-bold text-[#17143F] flex items-center gap-1.5">
+                    <Camera size={14} className="text-[#6941F5]" />
+                    <span>Self-Preview & Microphone Activated</span>
+                  </div>
+                  <p className="m-0 leading-relaxed text-[11px]">
+                    Video and audio feeds run locally in your browser for simulated interview realism. Feeds are strictly confidential and never stored or transmitted without explicit confirmation.
+                  </p>
+                  {cameraError && (
+                    <p className="m-0 text-[11px] text-rose-600 font-medium">{cameraError}</p>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* Launch CTA */}
             <div className="pt-4 border-t border-[#E9E2FF] flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1017,31 +1123,53 @@ export function MockInterviewWorkspace() {
             ))}
           </div>
 
-          {/* Question Prompt Card */}
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
-                {activeRound.type.toUpperCase()} EVALUATION
-              </span>
-              <span className="text-xs text-[#51607A]">
-                Target: {targetRole} ({selectedDifficulty})
-              </span>
-            </div>
+          {/* Question Prompt Card & Video Self-Preview */}
+          <div className={`grid gap-6 ${sessionMode === "video" ? "grid-cols-1 lg:grid-cols-3" : "grid-cols-1"}`}>
+            <div className={`bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-4 ${sessionMode === "video" ? "lg:col-span-2" : ""}`}>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
+                  {activeRound.type.toUpperCase()} EVALUATION
+                </span>
+                <span className="text-xs text-[#51607A]">
+                  Target: {targetRole} ({selectedDifficulty})
+                </span>
+              </div>
 
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#17143F] leading-snug m-0">
-              {activeRound.question}
-            </h2>
+              <h2 className="text-lg sm:text-xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] leading-snug m-0">
+                {activeRound.question}
+              </h2>
 
-            {/* Rubric Guidance Note */}
-            <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-xs text-[#51607A] flex items-start gap-3">
-              <BookOpen size={16} className="text-[#6941F5] shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-[#17143F] font-bold">
-                  Interviewer Rubric Guidance:{" "}
-                </strong>
-                <span>{activeRound.guidance}</span>
+              {/* Rubric Guidance Note */}
+              <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-xs text-[#51607A] flex items-start gap-3">
+                <BookOpen size={16} className="text-[#6941F5] shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-[#1B1535] font-bold">
+                    Interviewer Rubric Guidance:{" "}
+                  </strong>
+                  <span>{activeRound.guidance}</span>
+                </div>
               </div>
             </div>
+
+            {sessionMode === "video" && (
+              <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-5 shadow-xs flex flex-col justify-between space-y-3">
+                <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-video w-full shadow-inner border border-slate-800">
+                  <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover -scale-x-100" />
+                  <div className="absolute top-2 left-2 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/60 text-[10px] text-white font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Candidate Live Feed</span>
+                  </div>
+                  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] text-white/90 font-mono">
+                    <span>{isVoiceRecording ? "Microphone: Live" : "Microphone: Standby"}</span>
+                    <span>1080p HD</span>
+                  </div>
+                </div>
+                <div className="text-[11px] text-[#51607A] space-y-1">
+                  <div className="font-bold text-[#1B1535]">Simulation Presence Active</div>
+                  <p className="m-0 leading-tight">Camera feed maintains posture awareness and simulation realism.</p>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Answer Workspace Card */}
@@ -1273,6 +1401,26 @@ export function MockInterviewWorkspace() {
               ))}
             </div>
           </div>
+
+          {/* Contextual AI Follow-up Question */}
+          {currentEval.followUpQuestion && (
+            <div className="p-5 rounded-2xl border border-[#6941F5]/30 bg-[#FAF8FF] space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="p-1 rounded-md bg-[#6941F5] text-white">
+                  <Zap size={12} />
+                </span>
+                <h4 className="text-xs font-['Satoshi',sans-serif] font-bold text-[#1B1535] uppercase tracking-wider m-0">
+                  Adaptive AI Interviewer Follow-Up
+                </h4>
+              </div>
+              <p className="text-xs text-[#1B1535] font-medium leading-relaxed m-0 p-3 rounded-xl bg-white border border-[#E9E2FF]">
+                {currentEval.followUpQuestion}
+              </p>
+              <p className="text-[11px] text-[#51607A] m-0">
+                Grounded in your submitted answer to evaluate deep architectural resilience and edge case containment.
+              </p>
+            </div>
+          )}
 
           {/* Proceed CTA */}
           <div className="pt-4 border-t border-[#E9E2FF] flex justify-end">

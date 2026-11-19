@@ -13,10 +13,11 @@ import {
   ChevronRight,
   ShieldCheck,
   CheckCircle2,
+  BarChart3,
 } from "lucide-react";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 
-export type InterviewNavTabId = "overview" | "questions" | "prep" | "mock";
+export type InterviewNavTabId = "overview" | "questions" | "prep" | "mock" | "analytics";
 
 interface Props {
   activeTab: InterviewNavTabId;
@@ -70,6 +71,13 @@ export function InterviewHubNav({
       icon: Video,
       description: "Realistic 5-round simulation",
     },
+    {
+      id: "analytics" as const,
+      label: "Performance & Analytics",
+      href: "/interview/analytics",
+      icon: BarChart3,
+      description: "Detailed readiness & trends",
+    },
   ];
 
   return (
@@ -105,7 +113,9 @@ export function InterviewHubNav({
                   ? "Library"
                   : tab.id === "prep"
                   ? "21 Days"
-                  : "5 Rounds"}
+                  : tab.id === "mock"
+                  ? "5 Rounds"
+                  : "Analytics"}
               </span>
             </Link>
           );

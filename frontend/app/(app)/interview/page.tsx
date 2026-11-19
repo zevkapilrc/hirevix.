@@ -7,6 +7,7 @@ import { InterviewOverviewWorkspace } from "@/src/components/interview/Interview
 import { QuestionBankWorkspace } from "@/src/components/interview/QuestionBankWorkspace";
 import { InterviewPrepWorkspace } from "@/src/components/interview/InterviewPrepWorkspace";
 import { MockInterviewWorkspace } from "@/src/components/interview/MockInterviewWorkspace";
+import { InterviewAnalyticsWorkspace } from "@/src/components/interview/InterviewAnalyticsWorkspace";
 
 function InterviewContent() {
   const searchParams = useSearchParams();
@@ -22,6 +23,10 @@ function InterviewContent() {
 
   if (tab === "mock") {
     return <MockInterviewWorkspace />;
+  }
+
+  if (tab === "analytics") {
+    return <InterviewAnalyticsWorkspace />;
   }
 
   return <InterviewOverviewWorkspace />;

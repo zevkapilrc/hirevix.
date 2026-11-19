@@ -8,45 +8,75 @@ import {
 export function calculateInterviewReadiness(
   userSkills: string[] = [],
   resumeData?: any,
-  completedPracticeIds: string[] = []
+  completedPracticeIds: string[] = [],
+  completedMockCount: number = 0
 ): InterviewReadiness {
   const normSkills = userSkills.map((s) => s.toLowerCase());
   const hasResume = Boolean(resumeData);
   const practiceCount = completedPracticeIds.length;
+  const hasEvidence = userSkills.length > 0 || hasResume || practiceCount > 0 || completedMockCount > 0;
 
   // Domain score calculations based on detected evidence
-  const hasPythonOrLang = normSkills.some((s) => ["python", "javascript", "typescript", "java", "c++"].includes(s));
+  const hasPythonOrLang = normSkills.some((s) => ["python", "javascript", "typescript", "java", "c++", "go"].includes(s));
   const hasDsa = normSkills.some((s) => ["data structures", "algorithms", "dsa", "leetcode"].includes(s));
-  const hasSystemDesign = normSkills.some((s) => ["system design", "architecture", "microservices", "distributed systems", "docker", "kubernetes"].includes(s));
-  const hasBackend = normSkills.some((s) => ["sql", "fastapi", "node", "rest apis", "databases"].includes(s));
-  const hasAI = normSkills.some((s) => ["machine learning", "deep learning", "pytorch", "llm", "rag"].includes(s));
+  const hasSystemDesign = normSkills.some((s) => ["system design", "architecture", "microservices", "distributed systems", "docker", "kubernetes", "aws", "gcp"].includes(s));
+  const hasBackend = normSkills.some((s) => ["sql", "fastapi", "node", "rest apis", "databases", "postgresql", "mongodb"].includes(s));
+  const hasAI = normSkills.some((s) => ["machine learning", "deep learning", "pytorch", "llm", "rag", "langchain", "tensorflow"].includes(s));
 
-  const coding = Math.min(95, (hasPythonOrLang ? 50 : 25) + (hasDsa ? 25 : 10) + Math.min(20, practiceCount * 5));
-  const technical = Math.min(95, (hasBackend ? 45 : 20) + (hasAI ? 35 : 20) + (hasResume ? 15 : 0));
-  const systemDesign = Math.min(90, (hasSystemDesign ? 45 : 20) + (practiceCount > 2 ? 20 : 10) + (hasResume ? 15 : 5));
-  const behavioral = Math.min(95, 65 + (hasResume ? 15 : 0) + (practiceCount > 0 ? 10 : 0));
-  const communication = Math.min(92, 70 + (hasResume ? 10 : 0));
-  const roleKnowledge = Math.min(94, 60 + (hasBackend || hasAI ? 20 : 0));
+  // 5 Canonical Dimensions:
+  // 1. Technical Knowledge: Core domain foundations, language internals, database & architecture principles
+  const technicalKnowledge = hasEvidence
+    ? Math.min(95, (hasBackend ? 40 : 20) + (hasAI ? 30 : 15) + (hasResume ? 15 : 0) + Math.min(10, practiceCount * 3))
+    : 0;
 
-  const overallScore = Math.round(
-    coding * 0.25 +
-    technical * 0.25 +
-    systemDesign * 0.2 +
-    behavioral * 0.15 +
-    communication * 0.1 +
-    roleKnowledge * 0.05
-  );
+  // 2. Problem Solving: Algorithmic proficiency, DSA patterns, trade-off analysis
+  const problemSolving = hasEvidence
+    ? Math.min(95, (hasPythonOrLang ? 40 : 20) + (hasDsa ? 30 : 10) + Math.min(25, practiceCount * 5))
+    : 0;
+
+  // 3. Communication: Technical articulation, structured explanations, trade-off clarity
+  const communication = hasEvidence
+    ? Math.min(92, 55 + (hasResume ? 15 : 0) + Math.min(20, completedMockCount * 10))
+    : 0;
+
+  // 4. Behavioral Preparation: STAR framework readiness, incident management, team collaboration
+  const behavioralPreparation = hasEvidence
+    ? Math.min(94, 50 + (hasResume ? 20 : 0) + (practiceCount > 0 ? 10 : 0) + Math.min(15, completedMockCount * 8))
+    : 0;
+
+  // 5. Practical Experience: Real project defense, production debugging, system trade-offs
+  const practicalExperience = hasEvidence
+    ? Math.min(92, (hasResume ? 45 : 15) + (hasSystemDesign ? 25 : 10) + Math.min(20, completedMockCount * 10))
+    : 0;
+
+  const overallScore = hasEvidence
+    ? Math.round(
+        technicalKnowledge * 0.25 +
+        problemSolving * 0.25 +
+        communication * 0.2 +
+        behavioralPreparation * 0.15 +
+        practicalExperience * 0.15
+      )
+    : 0;
 
   return {
     overallScore,
-    monthlyDelta: 6,
-    coding,
-    technical,
-    systemDesign,
-    behavioral,
+    monthlyDelta: hasEvidence ? 6 : 0,
+    hasSufficientData: hasEvidence,
+    technicalKnowledge,
+    problemSolving,
     communication,
-    roleKnowledge,
-    explainableWhy: `Readiness benchmarked across 6 core interview dimensions using your verified profile skills and resume project evidence.`,
+    behavioralPreparation,
+    practicalExperience,
+    // Backward compatibility
+    coding: problemSolving,
+    technical: technicalKnowledge,
+    systemDesign: practicalExperience,
+    behavioral: behavioralPreparation,
+    roleKnowledge: technicalKnowledge,
+    explainableWhy: hasEvidence
+      ? `Readiness benchmarked across 5 core dimensions using verified profile skills, resume evidence, and completed practice drills.`
+      : `Complete your initial diagnostic session or practice drill to establish your baseline interview readiness index.`,
   };
 }
 

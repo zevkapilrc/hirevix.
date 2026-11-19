@@ -78,11 +78,17 @@ export interface DomainReadiness {
 export interface InterviewReadiness {
   overallScore: number;
   monthlyDelta: number;
+  hasSufficientData: boolean;
+  technicalKnowledge: number;
+  problemSolving: number;
+  communication: number;
+  behavioralPreparation: number;
+  practicalExperience: number;
+  // Backward compatibility fields
   coding: number;
   technical: number;
   systemDesign: number;
   behavioral: number;
-  communication: number;
   roleKnowledge: number;
   explainableWhy: string;
 }
@@ -136,7 +142,18 @@ export interface DsaTopic {
 export interface InterviewQuestion {
   id: string;
   title: string;
-  category: "Coding" | "Technical" | "System Design" | "Behavioral" | "AI Engineering";
+  category:
+    | "Coding"
+    | "Technical"
+    | "System Design"
+    | "Behavioral"
+    | "AI Engineering"
+    | "Programming & OOP"
+    | "AI & GenAI"
+    | "Databases & SQL"
+    | "Cloud & DevOps"
+    | "HR & Culture"
+    | string;
   topic: string;
   difficulty: "Easy" | "Medium" | "Hard";
   estimatedMinutes: number;

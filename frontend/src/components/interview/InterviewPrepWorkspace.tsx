@@ -290,12 +290,12 @@ export function InterviewPrepWorkspace() {
               <span>Interview Arena &bull; Personal Practice Workspace</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#17143F] tracking-tight leading-tight m-0">
-              Structured Interview Preparation
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] tracking-tight leading-tight m-0">
+              Structured Interview Preparation Plan
             </h1>
 
-            <p className="font-sans text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
-              Progress through a structured 21-day curriculum and rehearse high-yield technical and behavioral challenges with live concept analysis.
+            <p className="font-['General_Sans',sans-serif] text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
+              Progress through a structured 21-day curriculum tailored for {targetRole} and rehearse high-yield technical, architectural, and behavioral challenges with live concept analysis.
             </p>
           </div>
 

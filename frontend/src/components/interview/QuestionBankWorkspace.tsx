@@ -89,6 +89,82 @@ FROM employees;`,
     approach: "Outline: 1. Deepen technical domain mastery in scalable systems (Years 1-2); 2. Lead complex architectural initiatives and mentor junior engineers (Years 3-4); 3. Influence engineering standards and roadmap execution (Year 5).",
     isSolved: false,
   },
+  {
+    id: "q-python-gil-concurrency",
+    title: "Python GIL Internals & CPU-bound vs I/O-bound Concurrency",
+    category: "Programming & OOP",
+    topic: "Python Internals",
+    difficulty: "Medium",
+    estimatedMinutes: 20,
+    companyTags: ["Meta", "OpenAI", "Databricks", "Stripe"],
+    roleTags: ["AI Engineer", "Backend Engineer", "Software Engineer"],
+    whyAsked: "Tests understanding of CPython's memory management, reference counting thread-safety, and multiprocessing vs asyncio trade-offs.",
+    expectedSkills: ["CPython GIL", "Thread Switching / Syscheck", "Multiprocessing vs Asyncio", "No-GIL PEP 703"],
+    hints: [
+      "CPython requires GIL because its memory manager is not thread-safe with reference counts.",
+      "I/O-bound tasks release the GIL during syscalls, making threading or asyncio effective.",
+      "CPU-bound tasks require multiple OS processes via multiprocessing or native C-extensions.",
+    ],
+    approach: "Explain: 1. GIL is a mutex preventing race conditions in PyObject reference counts; 2. Threads release GIL on I/O blocking syscalls; 3. For CPU tasks, threading creates lock contention (convoy effect); 4. Modern alternatives include multiprocessing, concurrent.futures.ProcessPoolExecutor, and free-threaded Python 3.13.",
+    isSolved: false,
+  },
+  {
+    id: "q-genai-rag-chunking-eval",
+    title: "Production RAG Architecture: Chunking Strategies & Embedding Drift Mitigation",
+    category: "AI & GenAI",
+    topic: "Retrieval-Augmented Generation",
+    difficulty: "Hard",
+    estimatedMinutes: 30,
+    companyTags: ["OpenAI", "Anthropic", "Google", "Scale AI"],
+    roleTags: ["AI Engineer", "ML Engineer", "Data Scientist"],
+    whyAsked: "Evaluates ability to design production-grade RAG systems beyond naive LangChain tutorials.",
+    expectedSkills: ["Context-Aware Chunking", "HNSW vs IVF Vector Indexing", "Reciprocal Rank Fusion", "Embedding Drift"],
+    hints: [
+      "Fixed token chunking breaks sentence boundaries and semantic coherence.",
+      "Hierarchical chunking (parent-child documents) preserves full context for LLM generation while matching precise chunks for retrieval.",
+      "Re-ranking models (Cohere/BGE) filter out irrelevant retrieved passages before context window packing.",
+    ],
+    approach: "Detail: 1. Ingestion: Document-aware parsing (Markdown/PDF hierarchy) with sliding windows and overlap; 2. Retrieval: Hybrid search (BM25 sparse + dense vector embeddings) fused with RRF; 3. Post-retrieval: Cross-encoder re-ranking; 4. Generation: Guardrails against hallucination with citation verification.",
+    isSolved: false,
+  },
+  {
+    id: "q-sys-design-rate-limiter",
+    title: "Design a Distributed Rate Limiter Sustaining 1,000,000 QPS",
+    category: "System Design",
+    topic: "Distributed Systems",
+    difficulty: "Hard",
+    estimatedMinutes: 35,
+    companyTags: ["Stripe", "Uber", "Cloudflare", "Amazon"],
+    roleTags: ["Backend Engineer", "System Architect", "DevOps / Cloud"],
+    whyAsked: "Tests knowledge of distributed state management, token bucket vs sliding window logs, and low-latency caching under high contention.",
+    expectedSkills: ["Token Bucket Algorithm", "Redis Cluster & Lua Scripts", "Race Condition Prevention", "Edge Rate Limiting"],
+    hints: [
+      "Naive get-and-increment operations in Redis create race conditions under high concurrency.",
+      "Atomic execution via Redis Lua scripts or sliding window counters in memory avoids lock overhead.",
+      "Consider edge rate limiting (Cloudflare Workers/Envoy) to drop malicious spikes before reaching core services.",
+    ],
+    approach: "Architect: 1. Envoy proxy tier executes local in-memory token bucket for fast-rejection; 2. Centralized Redis cluster stores rate limits per user/IP using Lua atomic eval; 3. Sliding window counter with 1-second buckets; 4. Return HTTP 429 Too Many Requests with Retry-After header.",
+    isSolved: false,
+  },
+  {
+    id: "q-behavioral-conflict-direction",
+    title: "Navigating a Fundamental Architectural Disagreement with a Senior Peer (STAR)",
+    category: "Behavioral",
+    topic: "Leadership & Conflict Resolution",
+    difficulty: "Medium",
+    estimatedMinutes: 20,
+    companyTags: ["Google", "Amazon", "Microsoft", "Netflix"],
+    roleTags: ["All Roles"],
+    whyAsked: "Assesses technical humility, evidence-driven persuasion, disagree-and-commit maturity, and stakeholder empathy.",
+    expectedSkills: ["STAR Methodology", "Evidence-Based Decision Making", "Disagree & Commit", "Psychological Safety"],
+    hints: [
+      "Focus on the shared goal (latency SLA, developer velocity, system reliability) rather than personal egos.",
+      "Explain how you ran an objective spike/benchmark or prototype to let empirical data decide the path.",
+      "Conclude with how both engineers supported the final direction without residual friction.",
+    ],
+    approach: "Use STAR: Situation: Disagreement on Kafka vs SQS for event streaming; Task: Align on architecture before Q3 code freeze; Action: Built a 3-day load-test benchmark measuring p99 latency and operational overhead; Result: Selected SQS based on team size, saving 40 hours/mo maintenance.",
+    isSolved: false,
+  },
 ];
 
 export function QuestionBankWorkspace() {
@@ -97,16 +173,25 @@ export function QuestionBankWorkspace() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
-  const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [selectedRole, setSelectedRole] = useState("All");
+  const [selectedStatus, setSelectedStatus] = useState<"All" | "Saved" | "Learned" | "Needs Revision">("All");
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [learnedIds, setLearnedIds] = useState<string[]>([]);
+  const [revisionIds, setRevisionIds] = useState<string[]>([]);
   const [activeQuestion, setActiveQuestion] = useState<InterviewQuestion | null>(null);
 
-  // Load saved question bookmarks
+  // Load saved bookmarks, learned, and revision tracking
   useEffect(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("hirevix_saved_interview_questions");
         if (stored) setSavedIds(JSON.parse(stored));
+
+        const storedLearned = localStorage.getItem("hirevix_learned_questions");
+        if (storedLearned) setLearnedIds(JSON.parse(storedLearned));
+
+        const storedRevision = localStorage.getItem("hirevix_revision_questions");
+        if (storedRevision) setRevisionIds(JSON.parse(storedRevision));
       } catch {}
     }
   }, []);
@@ -116,10 +201,10 @@ export function QuestionBankWorkspace() {
     let updated: string[];
     if (savedIds.includes(id)) {
       updated = savedIds.filter((item) => item !== id);
-      toast.success("Question removed from saved bookmarks.");
+      toast.success("Question removed from bookmarks.");
     } else {
       updated = [...savedIds, id];
-      toast.success("Question bookmarked in Question Bank!");
+      toast.success("Question bookmarked!");
     }
     setSavedIds(updated);
     if (typeof window !== "undefined") {
@@ -127,15 +212,65 @@ export function QuestionBankWorkspace() {
     }
   };
 
+  // Toggle learned status
+  const toggleLearnedQuestion = (id: string) => {
+    let updated: string[];
+    if (learnedIds.includes(id)) {
+      updated = learnedIds.filter((item) => item !== id);
+      toast.success("Unmarked from learned.");
+    } else {
+      updated = [...learnedIds, id];
+      // remove from revision if learned
+      const updatedRev = revisionIds.filter((item) => item !== id);
+      setRevisionIds(updatedRev);
+      if (typeof window !== "undefined") {
+        localStorage.setItem("hirevix_revision_questions", JSON.stringify(updatedRev));
+      }
+      toast.success("Marked as Learned!");
+    }
+    setLearnedIds(updated);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("hirevix_learned_questions", JSON.stringify(updated));
+    }
+  };
+
+  // Toggle revision status
+  const toggleRevisionQuestion = (id: string) => {
+    let updated: string[];
+    if (revisionIds.includes(id)) {
+      updated = revisionIds.filter((item) => item !== id);
+      toast.success("Removed from revision queue.");
+    } else {
+      updated = [...revisionIds, id];
+      toast.success("Added to Needs Revision!");
+    }
+    setRevisionIds(updated);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("hirevix_revision_questions", JSON.stringify(updated));
+    }
+  };
+
   const CATEGORIES = [
     "All",
     "Coding",
     "System Design",
-    "AI Engineering",
-    "Behavioral",
-    "SQL",
+    "Programming & OOP",
+    "AI & GenAI",
+    "Databases & SQL",
     "Cloud & DevOps",
+    "Behavioral",
     "HR & Culture",
+  ];
+
+  const ROLES = [
+    "All",
+    "AI Engineer",
+    "Software Engineer",
+    "Backend Engineer",
+    "Frontend Engineer",
+    "Full Stack",
+    "Data Scientist",
+    "DevOps / Cloud",
   ];
 
   const DIFFICULTIES = ["All", "Easy", "Medium", "Hard"];
@@ -148,14 +283,30 @@ export function QuestionBankWorkspace() {
     return EXTENDED_QUESTIONS.filter((q) => {
       // Category match
       if (selectedCategory !== "All" && q.category !== selectedCategory) {
-        return false;
+        // loose match on sub-category
+        if (!q.category.toLowerCase().includes(selectedCategory.toLowerCase().split(" ")[0])) {
+          return false;
+        }
       }
       // Difficulty match
       if (selectedDifficulty !== "All" && q.difficulty !== selectedDifficulty) {
         return false;
       }
-      // Saved only match
-      if (showSavedOnly && !savedIds.includes(q.id)) {
+      // Role match
+      if (selectedRole !== "All") {
+        const matchesRole = q.roleTags?.some((r) =>
+          r.toLowerCase().includes(selectedRole.toLowerCase()) || r.toLowerCase() === "all roles"
+        );
+        if (!matchesRole) return false;
+      }
+      // Status match
+      if (selectedStatus === "Saved" && !savedIds.includes(q.id)) {
+        return false;
+      }
+      if (selectedStatus === "Learned" && !learnedIds.includes(q.id)) {
+        return false;
+      }
+      if (selectedStatus === "Needs Revision" && !revisionIds.includes(q.id)) {
         return false;
       }
       // Search query match
@@ -170,7 +321,7 @@ export function QuestionBankWorkspace() {
       }
       return true;
     });
-  }, [selectedCategory, selectedDifficulty, showSavedOnly, savedIds, searchQuery]);
+  }, [selectedCategory, selectedDifficulty, selectedRole, selectedStatus, savedIds, learnedIds, revisionIds, searchQuery]);
 
   return (
     <div className="space-y-8 pb-16 text-left max-w-7xl mx-auto font-sans">
@@ -186,28 +337,46 @@ export function QuestionBankWorkspace() {
               <span>Interview Arena &bull; Curated Question Bank</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#17143F] tracking-tight leading-tight m-0">
-              Searchable Interview Question Library
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] tracking-tight leading-tight m-0">
+              Curated Interview Question Library
             </h1>
 
-            <p className="font-sans text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
+            <p className="font-['General_Sans',sans-serif] text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
               Inspect real technical, architectural, and behavioral questions asked by top tech employers, complete with structured frameworks and time-space analysis.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setShowSavedOnly(!showSavedOnly)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
-                showSavedOnly
-                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                  : "bg-white border-[#E9E2FF] text-[#17143F] hover:bg-[#FAF8FF]"
-              }`}
-            >
-              <Bookmark size={14} className={showSavedOnly ? "fill-white" : ""} />
-              <span>Saved Questions ({savedIds.length})</span>
-            </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            {(["All", "Saved", "Learned", "Needs Revision"] as const).map((st) => {
+              const isSelected = selectedStatus === st;
+              const count =
+                st === "Saved"
+                  ? savedIds.length
+                  : st === "Learned"
+                  ? learnedIds.length
+                  : st === "Needs Revision"
+                  ? revisionIds.length
+                  : null;
+              return (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setSelectedStatus(st)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
+                    isSelected
+                      ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
+                      : "bg-white border-[#E9E2FF] text-[#1B1535] hover:bg-[#FAF8FF]"
+                  }`}
+                >
+                  <span>{st}</span>
+                  {count !== null && (
+                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? "bg-white/20" : "bg-[#FAF8FF] text-[#51607A]"}`}>
+                      {count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -215,7 +384,7 @@ export function QuestionBankWorkspace() {
         <div className="pt-6 space-y-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             {/* Search Input */}
-            <div className="relative w-full sm:w-96">
+            <div className="relative w-full sm:w-80">
               <Search
                 size={14}
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A]"
@@ -224,31 +393,50 @@ export function QuestionBankWorkspace() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by topic, keyword, or problem name..."
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-medium text-[#17143F] bg-white focus:outline-none focus:ring-2 focus:ring-[#6941F5]/20"
+                placeholder="Search topic, concept, or problem..."
+                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-medium text-[#1B1535] bg-white focus:outline-none focus:ring-2 focus:ring-[#6941F5]/20"
               />
             </div>
 
-            {/* Difficulty Filter */}
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <span className="text-[11px] font-mono font-bold text-[#51607A] uppercase shrink-0">
-                Difficulty:
-              </span>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                {DIFFICULTIES.map((diff) => (
-                  <button
-                    key={diff}
-                    type="button"
-                    onClick={() => setSelectedDifficulty(diff)}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
-                      selectedDifficulty === diff
-                        ? "bg-[#6941F5] border-[#6941F5] text-white"
-                        : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
-                    }`}
-                  >
-                    {diff}
-                  </button>
-                ))}
+            {/* Role Filter & Difficulty Filter */}
+            <div className="flex items-center gap-3 w-full sm:w-auto flex-wrap">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-mono font-bold text-[#51607A] uppercase shrink-0">
+                  Role:
+                </span>
+                <select
+                  value={selectedRole}
+                  onChange={(e) => setSelectedRole(e.target.value)}
+                  className="px-2.5 py-1.5 rounded-lg border border-[#E9E2FF] text-xs font-medium text-[#1B1535] bg-white cursor-pointer"
+                >
+                  {ROLES.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-mono font-bold text-[#51607A] uppercase shrink-0">
+                  Difficulty:
+                </span>
+                <div className="flex items-center gap-1">
+                  {DIFFICULTIES.map((diff) => (
+                    <button
+                      key={diff}
+                      type="button"
+                      onClick={() => setSelectedDifficulty(diff)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
+                        selectedDifficulty === diff
+                          ? "bg-[#6941F5] border-[#6941F5] text-white"
+                          : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#1B1535]"
+                      }`}
+                    >
+                      {diff}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -281,14 +469,16 @@ export function QuestionBankWorkspace() {
           </span>
           {(selectedCategory !== "All" ||
             selectedDifficulty !== "All" ||
-            showSavedOnly ||
+            selectedRole !== "All" ||
+            selectedStatus !== "All" ||
             searchQuery.trim()) && (
             <button
               type="button"
               onClick={() => {
                 setSelectedCategory("All");
                 setSelectedDifficulty("All");
-                setShowSavedOnly(false);
+                setSelectedRole("All");
+                setSelectedStatus("All");
                 setSearchQuery("");
               }}
               className="text-[#6941F5] font-bold hover:underline cursor-pointer"
@@ -516,27 +706,55 @@ export function QuestionBankWorkspace() {
                 </div>
               )}
 
-              {/* Actions */}
-              <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => toggleSaveQuestion(activeQuestion.id)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#51607A] hover:text-[#17143F] cursor-pointer"
-                >
-                  <Bookmark
-                    size={14}
-                    className={
-                      savedIds.includes(activeQuestion.id)
-                        ? "fill-[#6941F5] text-[#6941F5]"
-                        : ""
-                    }
-                  />
-                  <span>
-                    {savedIds.includes(activeQuestion.id)
-                      ? "Saved in Bookmarks"
-                      : "Save to Bookmarks"}
-                  </span>
-                </button>
+              {/* Actions Footer */}
+              <div className="pt-4 border-t border-[#E9E2FF] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleSaveQuestion(activeQuestion.id)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E9E2FF] text-xs font-bold text-[#51607A] hover:text-[#17143F] bg-white cursor-pointer"
+                  >
+                    <Bookmark
+                      size={14}
+                      className={
+                        savedIds.includes(activeQuestion.id)
+                          ? "fill-[#6941F5] text-[#6941F5]"
+                          : ""
+                      }
+                    />
+                    <span>
+                      {savedIds.includes(activeQuestion.id)
+                        ? "Saved"
+                        : "Bookmark"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleLearnedQuestion(activeQuestion.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${
+                      learnedIds.includes(activeQuestion.id)
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                        : "bg-white border-[#E9E2FF] text-[#51607A] hover:text-[#17143F]"
+                    }`}
+                  >
+                    <CheckCircle2 size={14} className={learnedIds.includes(activeQuestion.id) ? "text-emerald-600" : ""} />
+                    <span>{learnedIds.includes(activeQuestion.id) ? "Learned" : "Mark Learned"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleRevisionQuestion(activeQuestion.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${
+                      revisionIds.includes(activeQuestion.id)
+                        ? "bg-amber-50 text-amber-700 border-amber-300"
+                        : "bg-white border-[#E9E2FF] text-[#51607A] hover:text-[#17143F]"
+                    }`}
+                  >
+                    <Clock size={14} className={revisionIds.includes(activeQuestion.id) ? "text-amber-600" : ""} />
+                    <span>{revisionIds.includes(activeQuestion.id) ? "Needs Revision" : "Review Later"}</span>
+                  </button>
+                </div>
 
                 <Link
                   href="/interview/prep"
