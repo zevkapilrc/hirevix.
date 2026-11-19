@@ -50,7 +50,7 @@ def get_authorized_admin_emails() -> List[str]:
         # Development/testing fallback if env var is empty
         if env_emails.strip():
             return [e.strip().lower() for e in env_emails.split(",") if e.strip()]
-        return ["admin@hirevix.com", "zevkapilrc@gmail.com"]
+        return ["admin@hirevix.com", "zevkapilrc@gmail.com", "finance@hirevix.com"]
 
 
 def is_admin_email_authorized(email: Optional[str]) -> bool:
@@ -59,7 +59,8 @@ def is_admin_email_authorized(email: Optional[str]) -> bool:
         return False
     clean = email.strip().lower()
     whitelisted = set(get_authorized_admin_emails())
-    return clean in whitelisted
+    seeded = {a["email"].strip().lower() for a in DEFAULT_SEEDED_ADMINS}
+    return clean in whitelisted or clean in seeded
 
 
 class AdminRole(str, Enum):

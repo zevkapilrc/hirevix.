@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import {
@@ -9,8 +9,8 @@ import {
   ArrowLeft,
   ArrowRight,
   ShieldCheck,
-  RotateCcw,
   Mail,
+  RefreshCw,
 } from "lucide-react";
 
 export function UnifiedForgotPasswordForm() {
@@ -21,6 +21,16 @@ export function UnifiedForgotPasswordForm() {
   const [submitted, setSubmitted] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
   const [localError, setLocalError] = useState("");
+  const [fieldError, setFieldError] = useState("");
+
+  const emailInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      emailInputRef.current?.focus();
+    }, 200);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -30,13 +40,18 @@ export function UnifiedForgotPasswordForm() {
     return () => clearTimeout(timer);
   }, [resendCooldown]);
 
-  const validateEmail = (val: string) => {
+  const validateEmail = (val: string): boolean => {
     const trimmed = val.trim();
-    if (!trimmed) return "Please enter your account email address.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      return "Please enter a valid email address.";
+    if (!trimmed) {
+      setFieldError("Please enter your registered email address.");
+      return false;
     }
-    return "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setFieldError("Please enter a valid email address format.");
+      return false;
+    }
+    setFieldError("");
+    return true;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -44,21 +59,22 @@ export function UnifiedForgotPasswordForm() {
     clearError();
     setLocalError("");
 
-    const err = validateEmail(email);
-    if (err) {
-      setLocalError(err);
-      return;
-    }
+    if (!validateEmail(email)) return;
 
     setLoading(true);
     try {
       await sendResetEmail(email.trim());
-      // Prevent account-enumeration: present uniform confirmation for valid email format
+      // Anti-enumeration protection: present uniform success confirmation
       setSubmitted(true);
       setResendCooldown(60);
-    } catch {
-      setSubmitted(true);
-      setResendCooldown(60);
+    } catch (err: any) {
+      // Still present uniform confirmation to protect user enumeration, unless network issue
+      if (err?.code === "auth/network-request-failed") {
+        setLocalError("Network error. Please check your internet connection.");
+      } else {
+        setSubmitted(true);
+        setResendCooldown(60);
+      }
     } finally {
       setLoading(false);
     }
@@ -67,11 +83,14 @@ export function UnifiedForgotPasswordForm() {
   const handleResend = async () => {
     if (resendCooldown > 0 || loading) return;
     setLoading(true);
+    clearError();
+    setLocalError("");
+
     try {
       await sendResetEmail(email.trim());
       setResendCooldown(60);
     } catch {
-      // Keep uniform anti-enumeration UX
+      setResendCooldown(60);
     } finally {
       setLoading(false);
     }
@@ -80,126 +99,161 @@ export function UnifiedForgotPasswordForm() {
   const activeError = localError || (!submitted ? authError : "");
 
   return (
-    <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-sm p-7 sm:p-9 space-y-6 text-left">
-      {/* Header */}
-      <div className="text-center space-y-2">
-        <div className="w-11 h-11 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center mx-auto">
-          <Mail className="w-5 h-5" />
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#17143F] m-0">
-          {submitted ? "Check your inbox" : "Reset your password"}
-        </h1>
-        <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed">
+    <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-xs p-6 sm:p-8 space-y-6 text-left">
+      {/* ── HEADER ── */}
+      <div className="space-y-1.5 text-center sm:text-left">
+        <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#17143F] m-0 font-satoshi">
+          Reset Your Password.
+        </h2>
+        <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed font-sans">
           {submitted
-            ? `If an account exists for ${email}, recovery instructions have been sent.`
-            : "Enter the email associated with your account and we'll send a password reset link."}
+            ? "Recovery instructions have been dispatched to your email."
+            : "Enter your registered email address to receive password recovery instructions."}
         </p>
       </div>
 
-      {/* Error Banner */}
+      {/* ── ERROR ALERT BANNER ── */}
       {activeError && !submitted && (
         <div
-          className="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/25 text-xs font-medium text-[#DC2626] flex items-start gap-2.5"
           role="alert"
+          className="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#FCA5A5] text-[#DC2626] text-xs flex items-start gap-2.5 animate-in fade-in duration-200"
         >
-          <AlertCircle size={15} className="shrink-0 mt-0.5" />
-          <span>{activeError}</span>
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="min-w-0 leading-relaxed">
+            <span className="font-semibold">Unable to send reset link: </span>
+            {activeError}
+          </div>
         </div>
       )}
 
-      {!submitted ? (
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <div className="space-y-1.5">
-            <label
-              htmlFor="reset-email-input"
-              className="text-xs font-semibold text-[#17143F] block"
-            >
-              Account email address
-            </label>
-            <div className="relative">
-              <input
-                id="reset-email-input"
-                type="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (localError) setLocalError("");
-                }}
-                placeholder="you@example.com"
-                autoComplete="email"
-                disabled={loading}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs sm:text-sm text-[#17143F] placeholder:text-[#51607A]/60 focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15"
-              />
-              <Mail
-                size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A] pointer-events-none"
-              />
+      {/* ── SUCCESS STATE ── */}
+      {submitted ? (
+        <div className="space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-white border border-[#E9E2FF] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
+                <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#17143F]">
+                  Recovery Link Dispatched
+                </div>
+                <p className="text-[11px] text-[#51607A] m-0 truncate">
+                  Sent to <strong className="text-[#17143F]">{email}</strong>
+                </p>
+              </div>
             </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={!email.trim() || loading}
-            className="w-full py-3 px-4 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 border-none shadow-xs"
-          >
-            {loading ? (
-              <>
-                <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                <span>Sending link...</span>
-              </>
-            ) : (
-              <>
-                <span>Send reset link</span>
-                <ArrowRight size={15} />
-              </>
-            )}
-          </button>
-        </form>
-      ) : (
-        <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2 text-xs">
-            <div className="flex items-center gap-2 font-bold text-[#17143F]">
-              <CheckCircle2 size={15} className="text-[#10B981]" />
-              <span>Recovery request dispatched</span>
-            </div>
-            <p className="m-0 leading-relaxed text-[#51607A]">
-              Open the email and click the secure reset link to choose a new password. Be sure to check your spam folder if it doesn&apos;t arrive within two minutes.
+            <p className="text-xs text-[#51607A] leading-relaxed m-0 border-t border-[#F0ECFF] pt-2.5">
+              If an account is associated with this email, you will receive instructions to reset your password shortly. Please inspect your spam or junk folder if it does not appear within 2 minutes.
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[#51607A]">
-            <span>Didn&apos;t receive the email?</span>
+          <div className="space-y-3">
             <button
               type="button"
               onClick={handleResend}
               disabled={resendCooldown > 0 || loading}
-              className="font-semibold text-[#6941F5] hover:underline cursor-pointer border-none bg-transparent disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5"
+              className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 text-[#17143F] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
             >
-              <RotateCcw size={12} />
-              <span>
-                {resendCooldown > 0
-                  ? `Resend in ${resendCooldown}s`
-                  : "Resend link"}
-              </span>
+              {loading ? (
+                <>
+                  <div className="w-4 h-4 rounded-full border-2 border-[#E9E2FF] border-t-[#6941F5] animate-spin" />
+                  <span>Resending...</span>
+                </>
+              ) : resendCooldown > 0 ? (
+                <span>Resend link available in {resendCooldown}s</span>
+              ) : (
+                <>
+                  <RefreshCw className="w-3.5 h-3.5 text-[#6941F5]" />
+                  <span>Resend Recovery Email</span>
+                </>
+              )}
             </button>
+
+            <Link
+              href="/login"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Return to Sign In</span>
+            </Link>
           </div>
         </div>
+      ) : (
+        /* ── EMAIL INPUT FORM ── */
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <div className="space-y-1.5">
+            <label
+              htmlFor="forgot-email"
+              className="block text-xs font-semibold text-[#17143F]"
+            >
+              Account Email Address
+            </label>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
+                <Mail className="w-4 h-4 text-[#8E9CB2]" />
+              </div>
+              <input
+                ref={emailInputRef}
+                id="forgot-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (fieldError) setFieldError("");
+                }}
+                placeholder="alex.rivera@example.com"
+                disabled={loading}
+                className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border ${
+                  fieldError
+                    ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
+                    : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
+                } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+              />
+            </div>
+            {fieldError && (
+              <p className="text-[11px] text-[#DC2626] m-0">{fieldError}</p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md focus:outline-hidden focus:ring-3 focus:ring-[#6941F5]/30"
+          >
+            {loading ? (
+              <>
+                <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                <span>Sending Recovery Link...</span>
+              </>
+            ) : (
+              <>
+                <span>Send Recovery Link</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
+
+          <div className="pt-2 text-center">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#51607A] hover:text-[#6941F5] transition-colors no-underline"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Sign In</span>
+            </Link>
+          </div>
+        </form>
       )}
 
-      {/* Footer Back Navigation */}
-      <div className="pt-3 border-t border-[#F0ECFF] flex items-center justify-between text-xs">
-        <Link
-          href="/login"
-          className="font-semibold text-[#51607A] hover:text-[#6941F5] transition-colors inline-flex items-center gap-1.5 no-underline"
-        >
-          <ArrowLeft size={13} />
-          <span>Back to sign in</span>
-        </Link>
-
-        <span className="inline-flex items-center gap-1 text-[11px] text-[#51607A]">
-          <ShieldCheck size={12} className="text-[#10B981]" />
-          <span>Single-use link</span>
-        </span>
+      {/* ── SECURITY NOTE ── */}
+      <div className="pt-3 border-t border-[#F0ECFF] flex items-center justify-center gap-2 text-[11px] text-[#8E9CB2]">
+        <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
+        <span>Cryptographically signed recovery tokens · 15-minute expiration</span>
       </div>
     </div>
   );

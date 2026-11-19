@@ -149,6 +149,7 @@ def create_app() -> FastAPI:
 
     # ── Auth (kept at root /auth for backwards compat) ──────────
     app.include_router(auth.router, prefix="/auth", tags=["auth"])
+    app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
     app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
 
     # ── Resume & Tailoring Intelligence ─────────────────────────

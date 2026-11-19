@@ -15,6 +15,7 @@ import {
   AlertCircle,
   LogOut,
   ShieldCheck,
+  Clock,
 } from "lucide-react";
 
 export default function VerifyPage() {
@@ -62,18 +63,18 @@ export default function VerifyPage() {
         setIsVerified(true);
         setStatusMessage({
           type: "success",
-          text: "Email address verified successfully.",
+          text: "Email address verified successfully. Welcome to Hirevix!",
         });
       } else {
         setStatusMessage({
           type: "info",
-          text: "Verification has not been confirmed yet. Open the link in your inbox, then click Refresh Status.",
+          text: "Verification not confirmed yet. Click the link in your email, then click Refresh Status.",
         });
       }
     } catch (err: any) {
       setStatusMessage({
         type: "error",
-        text: err?.message || "Unable to refresh verification status right now.",
+        text: err?.message || "Unable to refresh verification status. Check your connection.",
       });
     } finally {
       setCheckingStatus(false);
@@ -81,7 +82,15 @@ export default function VerifyPage() {
   };
 
   const handleResendVerification = async () => {
-    if (!auth.currentUser || resendCooldown > 0) return;
+    if (!auth.currentUser) {
+      setStatusMessage({
+        type: "error",
+        text: "Your session has expired. Please sign in again.",
+      });
+      return;
+    }
+
+    if (resendCooldown > 0 || isResending) return;
 
     setIsResending(true);
     setStatusMessage(null);
@@ -90,178 +99,177 @@ export default function VerifyPage() {
       setResendCooldown(60);
       setStatusMessage({
         type: "success",
-        text: `Verification email sent to ${auth.currentUser.email}.`,
+        text: "A fresh verification link has been dispatched to your email.",
       });
     } catch (err: any) {
-      const msg =
-        err?.code === "auth/too-many-requests"
-          ? "Too many verification emails requested. Please wait a few minutes before retrying."
-          : err?.message || "Failed to send verification email.";
-      setStatusMessage({
-        type: "error",
-        text: msg,
-      });
+      if (err?.code === "auth/too-many-requests") {
+        setStatusMessage({
+          type: "error",
+          text: "Too many verification requests. Please wait a few moments before retrying.",
+        });
+        setResendCooldown(120);
+      } else {
+        setStatusMessage({
+          type: "error",
+          text: err?.message || "Could not dispatch verification email. Please try again later.",
+        });
+      }
     } finally {
       setIsResending(false);
     }
   };
 
+  const userEmail = user?.email || "your registered email";
+
   return (
     <AuthLayout>
-      <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-sm p-7 sm:p-9 text-center space-y-6">
-        {loading ? (
-          <div className="py-10 space-y-3">
-            <div className="w-8 h-8 border-2 border-[#6941F5] border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs text-[#51607A] m-0">
-              Checking account verification state...
-            </p>
+      <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-xs p-6 sm:p-8 space-y-6 text-left">
+        {/* ── HEADER ── */}
+        <div className="space-y-1.5 text-center sm:text-left">
+          <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#17143F] m-0 font-satoshi">
+            {isVerified ? "Email Verified" : "Verify Your Email"}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed font-sans">
+            {isVerified
+              ? "Your candidate account is fully verified and activated."
+              : `Confirm your email address (${userEmail}) to unlock all features.`}
+          </p>
+        </div>
+
+        {/* ── STATUS MESSAGE ── */}
+        {statusMessage && (
+          <div
+            role="alert"
+            className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 animate-in fade-in duration-200 ${
+              statusMessage.type === "success"
+                ? "bg-[#F0FDF4] border-[#86EFAC] text-[#16A34A]"
+                : statusMessage.type === "error"
+                ? "bg-[#FEF2F2] border-[#FCA5A5] text-[#DC2626]"
+                : "bg-[#FAF8FF] border-[#E9E2FF] text-[#6941F5]"
+            }`}
+          >
+            {statusMessage.type === "success" ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+            ) : statusMessage.type === "error" ? (
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            ) : (
+              <Clock className="w-4 h-4 shrink-0 mt-0.5" />
+            )}
+            <div className="min-w-0 leading-relaxed">{statusMessage.text}</div>
           </div>
-        ) : !user ? (
-          <div className="space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center mx-auto">
-              <Mail className="w-5 h-5" />
+        )}
+
+        {/* ── VERIFIED SUCCESS STATE ── */}
+        {isVerified ? (
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-white border border-[#E9E2FF] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
+                <CheckCircle2 className="w-6 h-6 text-[#10B981]" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#17143F]">
+                  Identity Verified
+                </div>
+                <p className="text-[11px] text-[#51607A] m-0">
+                  Your profile is authorized to access all Hirevix intelligence tools.
+                </p>
+              </div>
             </div>
-            <div className="space-y-1.5">
-              <h1 className="text-2xl font-bold text-[#17143F] m-0">
-                Sign in to verify your email
-              </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed">
-                Sign in with your account credentials to check verification status or request a fresh verification link.
-              </p>
-            </div>
-            <div className="space-y-2.5 pt-1">
-              <Link
-                href="/login?redirect=/verify"
-                className="inline-flex items-center justify-center w-full py-3 px-5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-semibold transition-colors no-underline shadow-xs"
-              >
-                <span>Sign in</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center w-full py-2.5 px-4 text-xs font-semibold text-[#51607A] hover:text-[#6941F5] no-underline"
-              >
-                Create a new account
-              </Link>
-            </div>
-          </div>
-        ) : isVerified || user.emailVerified ? (
-          <div className="space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#FAF8FF] text-[#10B981] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <div className="space-y-1.5">
-              <h1 className="text-2xl font-bold text-[#17143F] m-0">
-                Email verified
-              </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed">
-                <strong className="text-[#17143F]">{user.email}</strong> has been verified. Continue setting up your career workspace.
-              </p>
-            </div>
-            <div className="space-y-2.5 pt-1">
-              <button
-                type="button"
-                onClick={() => router.push("/career-onboarding")}
-                className="inline-flex items-center justify-center w-full py-3 px-5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-none shadow-xs"
-              >
-                <span>Continue to Career Setup</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </button>
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center justify-center w-full py-2.5 px-4 text-xs font-semibold text-[#51607A] hover:text-[#6941F5] no-underline"
-              >
-                Go straight to Dashboard
-              </Link>
-            </div>
+
+            <Link
+              href="/dashboard"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
+            >
+              <span>Continue to Career Dashboard</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         ) : (
+          /* ── PENDING VERIFICATION STATE ── */
           <div className="space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center mx-auto">
-              <Mail className="w-5 h-5" />
-            </div>
+            <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-white border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 shadow-2xs">
+                  <Mail className="w-5 h-5 text-[#6941F5]" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#17143F]">
+                    Verification Link Active
+                  </div>
+                  <p className="text-[11px] text-[#51607A] m-0 truncate">
+                    Sent to <strong className="text-[#17143F]">{userEmail}</strong>
+                  </p>
+                </div>
+              </div>
 
-            <div className="space-y-1.5">
-              <h1 className="text-2xl font-bold text-[#17143F] m-0">
-                Verify your email address
-              </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed">
-                We sent a verification link to{" "}
-                <strong className="text-[#17143F]">{user.email}</strong>. Click the link in your email to activate your account.
+              <p className="text-xs text-[#51607A] leading-relaxed m-0 border-t border-[#F0ECFF] pt-2.5">
+                We sent a secure verification email. Open the link to verify your account, then click Refresh Status below.
               </p>
             </div>
 
-            {statusMessage && (
-              <div
-                className={`p-3.5 rounded-xl border text-xs font-medium text-left flex items-start gap-2.5 ${
-                  statusMessage.type === "error"
-                    ? "bg-[#FEF2F2] border-[#DC2626]/25 text-[#DC2626]"
-                    : statusMessage.type === "success"
-                    ? "bg-[#FAF8FF] border-[#10B981]/25 text-[#10B981]"
-                    : "bg-[#FAF8FF] border-[#E9E2FF] text-[#17143F]"
-                }`}
-              >
-                {statusMessage.type === "error" ? (
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                ) : (
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#10B981]" />
-                )}
-                <span>{statusMessage.text}</span>
-              </div>
-            )}
-
-            <div className="space-y-3 pt-1">
+            <div className="space-y-3">
               <button
                 type="button"
                 onClick={handleCheckVerification}
                 disabled={checkingStatus}
-                className="w-full py-3 px-5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer border-none shadow-xs disabled:opacity-50"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm"
               >
-                <RefreshCw
-                  className={`w-4 h-4 ${checkingStatus ? "animate-spin" : ""}`}
-                />
-                <span>
-                  {checkingStatus
-                    ? "Checking status..."
-                    : "I have verified my email"}
-                </span>
+                {checkingStatus ? (
+                  <>
+                    <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                    <span>Verifying...</span>
+                  </>
+                ) : (
+                  <>
+                    <RefreshCw className="w-4 h-4" />
+                    <span>Refresh Verification Status</span>
+                  </>
+                )}
               </button>
 
               <button
                 type="button"
                 onClick={handleResendVerification}
-                disabled={isResending || resendCooldown > 0}
-                className="w-full py-2.5 px-4 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                disabled={resendCooldown > 0 || isResending}
+                className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 text-[#17143F] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
               >
-                <span>
-                  {isResending
-                    ? "Sending email..."
-                    : resendCooldown > 0
-                    ? `Resend available in ${resendCooldown}s`
-                    : "Resend verification email"}
-                </span>
+                {isResending ? (
+                  <>
+                    <div className="w-4 h-4 rounded-full border-2 border-[#E9E2FF] border-t-[#6941F5] animate-spin" />
+                    <span>Sending email...</span>
+                  </>
+                ) : resendCooldown > 0 ? (
+                  <span>Resend link available in {resendCooldown}s</span>
+                ) : (
+                  <>
+                    <Mail className="w-3.5 h-3.5 text-[#6941F5]" />
+                    <span>Resend Verification Email</span>
+                  </>
+                )}
               </button>
             </div>
 
-            <div className="pt-3 border-t border-[#F0ECFF] flex items-center justify-between text-xs text-[#51607A]">
-              <span className="inline-flex items-center gap-1 text-[11px]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-                <span>Provider verified</span>
-              </span>
+            <div className="pt-2 flex items-center justify-between text-xs text-[#51607A] border-t border-[#F0ECFF]">
               <button
                 type="button"
-                onClick={async () => {
-                  await signOut?.();
-                  router.push("/login");
-                }}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#51607A] hover:text-[#17143F] bg-transparent border-none cursor-pointer"
+                onClick={() => signOut()}
+                className="inline-flex items-center gap-1.5 text-xs text-[#DC2626] hover:underline cursor-pointer bg-transparent border-none p-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span>Switch account</span>
+                <span>Sign out and switch account</span>
               </button>
+              <Link href="/login" className="hover:text-[#6941F5] transition-colors no-underline">
+                Return to Login
+              </Link>
             </div>
           </div>
         )}
+
+        {/* ── SECURITY FOOTER ── */}
+        <div className="pt-3 border-t border-[#F0ECFF] flex items-center justify-center gap-2 text-[11px] text-[#8E9CB2]">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
+          <span>Spam prevention & rate-limited delivery active</span>
+        </div>
       </div>
     </AuthLayout>
   );

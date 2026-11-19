@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import { ProgressiveAuthGateway } from "./ProgressiveAuthGateway";
+import { UnifiedLoginForm } from "./UnifiedLoginForm";
 
 export interface SignInFormProps {
   initialMode?: "signin" | "signup";
 }
 
 export function SignInForm({ initialMode = "signin" }: SignInFormProps) {
-  return <ProgressiveAuthGateway />;
+  return <UnifiedLoginForm />;
 }
 
 export default SignInForm;
