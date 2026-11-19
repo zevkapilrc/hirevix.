@@ -384,15 +384,15 @@ export function MyApplicationsWorkspace() {
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
               Active Career Pipeline
             </span>
-            <span className="text-xs font-bold text-[#51607A]">
+            <span className="text-xs font-bold font-['General_Sans',sans-serif] text-[#51607A]">
               {totalCount} Total Applications Logged
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
             My Applications Workspace
           </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+          <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
             A centralized registry of all your active job submissions, interview stages, and follow-ups. Seamlessly advance stages and launch focused interview defense drills.
           </p>
         </div>

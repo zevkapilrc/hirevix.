@@ -390,15 +390,15 @@ export function ApplicationTrackerWorkspace() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
             Application Tracker Pipeline
           </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+          <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
             Monitor and manage your recruitment progression across all hiring stages. Drag or advance positions, record interview takeaways, and maintain strict follow-up discipline.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto font-['General_Sans',sans-serif]">
           <div className="relative flex-1 sm:w-64 min-w-[140px]">
             <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -439,13 +439,25 @@ export function ApplicationTrackerWorkspace() {
           return (
             <div
               key={stage.id}
-              className="bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF] p-3.5 flex flex-col gap-3 min-h-[480px]"
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = "move";
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                const idStr = e.dataTransfer.getData("text/plain");
+                const appId = parseInt(idStr, 10);
+                if (!isNaN(appId)) {
+                  handleMoveStage(appId, stage.id);
+                }
+              }}
+              className="bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF] p-3.5 flex flex-col gap-3 min-h-[480px] transition-colors"
             >
               {/* Column Header */}
               <div className="flex items-center justify-between px-1.5 pb-2 border-b border-[#E9E2FF]">
                 <div className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${stage.dot}`} />
-                  <h3 className="text-xs font-extrabold text-[#17143F] uppercase tracking-wider m-0">
+                  <h3 className="text-xs font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
                     {stage.title}
                   </h3>
                 </div>
@@ -464,7 +476,12 @@ export function ApplicationTrackerWorkspace() {
                   stageApps.map((app) => (
                     <div
                       key={app.id}
-                      className="bg-white rounded-xl border border-[#E9E2FF] p-3.5 shadow-2xs hover:border-[#6941F5]/40 hover:shadow-xs transition space-y-2.5 text-left"
+                      draggable
+                      onDragStart={(e) => {
+                        e.dataTransfer.setData("text/plain", app.id.toString());
+                        e.dataTransfer.effectAllowed = "move";
+                      }}
+                      className="bg-white rounded-xl border border-[#E9E2FF] p-3.5 shadow-2xs hover:border-[#6941F5]/40 hover:shadow-xs transition space-y-2.5 text-left cursor-grab active:cursor-grabbing"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>

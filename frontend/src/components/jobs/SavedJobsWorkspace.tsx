@@ -131,15 +131,15 @@ export function SavedJobsWorkspace() {
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
               Saved Job Shortlist
             </span>
-            <span className="text-xs font-bold text-[#51607A]">
+            <span className="text-xs font-bold font-['General_Sans',sans-serif] text-[#51607A]">
               {savedJobsList.length} Position{savedJobsList.length !== 1 ? "s" : ""} Bookmarked
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
             Saved Jobs & Shortlist
           </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+          <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
             Review, organize, and prioritize the career opportunities you have bookmarked. Track application deadlines and advance directly into structured interview preparation.
           </p>
         </div>

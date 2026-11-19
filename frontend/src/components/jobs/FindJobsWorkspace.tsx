@@ -127,9 +127,13 @@ export function FindJobsWorkspace() {
   };
 
   // Toggle Save / Bookmark
-  const handleToggleSave = (job: NormalizedJob) => {
+  const handleToggleSave = async (job: NormalizedJob) => {
     if (isJobSaved(job.id)) {
       removeSavedJob(job.id);
+      try {
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+        await fetch(`${backendUrl}/api/v1/jobs/saved/${job.id}`, { method: "DELETE" });
+      } catch {}
       toast.success(`Removed "${job.title}" from saved jobs`);
     } else {
       saveJob({
@@ -146,6 +150,27 @@ export function FindJobsWorkspace() {
         missingSkills: (job as any).calculatedMatch?.missingSkills || [],
         savedAt: new Date().toISOString(),
       });
+      try {
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+        await fetch(`${backendUrl}/api/v1/jobs/saved`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: "default_user",
+            jobId: job.id,
+            title: job.title,
+            company: job.company,
+            location: job.location,
+            workMode: job.workMode,
+            salaryDisplay: job.salaryDisplay,
+            source: job.source,
+            applicationUrl: job.applicationUrl,
+            matchScore: (job as any).calculatedMatch?.overallScore || 85,
+            matchedSkills: (job as any).calculatedMatch?.matchedSkills || [],
+            missingSkills: (job as any).calculatedMatch?.missingSkills || [],
+          }),
+        });
+      } catch {}
       toast.success(`Saved "${job.title}" to shortlist!`);
     }
   };
@@ -204,18 +229,37 @@ export function FindJobsWorkspace() {
         }
 
         if (selectedJobType !== "all") {
-          if (
-            job.employmentType?.toLowerCase() !== selectedJobType.toLowerCase()
-          ) {
+          const typeStr = (job.employmentType || "").toLowerCase();
+          const titleStr = (job.title || "").toLowerCase();
+          const descStr = (job.description || "").toLowerCase();
+          if (selectedJobType === "internship") {
+            const isInternOrFresher =
+              typeStr.includes("intern") ||
+              titleStr.includes("intern") ||
+              descStr.includes("intern") ||
+              titleStr.includes("fresher") ||
+              typeStr.includes("fresher") ||
+              titleStr.includes("trainee") ||
+              titleStr.includes("graduate");
+            if (!isInternOrFresher) return false;
+          } else if (typeStr !== selectedJobType.toLowerCase()) {
             return false;
           }
         }
 
         if (selectedExperience !== "all") {
-          if (
-            job.experienceLevel?.toLowerCase() !==
-            selectedExperience.toLowerCase()
-          ) {
+          const exp = (job.experienceLevel || "").toLowerCase();
+          const titleStr = (job.title || "").toLowerCase();
+          if (selectedExperience === "entry") {
+            const isEntry =
+              exp.includes("entry") ||
+              exp.includes("junior") ||
+              exp.includes("associate") ||
+              titleStr.includes("junior") ||
+              titleStr.includes("associate") ||
+              titleStr.includes("entry");
+            if (!isEntry) return false;
+          } else if (!exp.includes(selectedExperience.toLowerCase())) {
             return false;
           }
         }
@@ -266,14 +310,14 @@ export function FindJobsWorkspace() {
 
         <div className="relative z-10 space-y-6">
           <div className="max-w-3xl space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block font-['General_Sans',sans-serif]">
               Intelligent Job Discovery
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
-              Find Career Opportunities
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+              Find Opportunities That Move Your Career Forward.
             </h1>
-            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-              Discover verified engineering, architecture, and technology positions matched precisely to your technical skills, experience depth, and career roadmap.
+            <p className="text-xs sm:text-sm lg:text-base font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+              Discover relevant jobs, understand your fit and manage every application from one place.
             </p>
           </div>
 
@@ -290,7 +334,7 @@ export function FindJobsWorkspace() {
               placeholder="Job title, keywords, or specialized skills (e.g. Distributed Systems, Kubernetes)..."
               value={keywordQuery}
               onChange={(e) => setKeywordQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm bg-white border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:border-[#6941F5] transition"
+              className="w-full pl-10 pr-4 py-3 text-xs sm:text-sm font-['General_Sans',sans-serif] bg-white border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:border-[#6941F5] transition"
             />
           </div>
 
@@ -300,7 +344,7 @@ export function FindJobsWorkspace() {
             <select
               value={locationQuery}
               onChange={(e) => setLocationQuery(e.target.value)}
-              className="w-full pl-10 pr-8 py-3 text-xs sm:text-sm bg-white border border-[#E9E2FF] rounded-xl text-[#17143F] focus:outline-none focus:border-[#6941F5] transition cursor-pointer appearance-none"
+              className="w-full pl-10 pr-8 py-3 text-xs sm:text-sm font-['General_Sans',sans-serif] bg-white border border-[#E9E2FF] rounded-xl text-[#17143F] focus:outline-none focus:border-[#6941F5] transition cursor-pointer appearance-none"
             >
               <option value="All Locations">All Locations</option>
               <option value="Bengaluru">Bengaluru</option>
@@ -314,7 +358,7 @@ export function FindJobsWorkspace() {
 
           <button
             type="submit"
-            className="w-full md:w-auto px-7 py-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+            className="w-full md:w-auto px-7 py-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-bold font-['General_Sans',sans-serif] transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"
           >
             <span>Search Jobs</span>
             <ChevronRight size={15} />
@@ -328,10 +372,15 @@ export function FindJobsWorkspace() {
               type="button"
               onClick={() => {
                 setSelectedWorkMode("all");
+                setSelectedJobType("all");
+                setSelectedExperience("all");
                 setOnlyHighMatch(false);
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer border ${
-                selectedWorkMode === "all" && !onlyHighMatch
+              className={`px-3 py-1.5 rounded-xl font-bold font-['General_Sans',sans-serif] transition cursor-pointer border ${
+                selectedWorkMode === "all" &&
+                selectedJobType === "all" &&
+                selectedExperience === "all" &&
+                !onlyHighMatch
                   ? "bg-[#17143F] border-[#17143F] text-white"
                   : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF]"
               }`}
@@ -341,12 +390,28 @@ export function FindJobsWorkspace() {
 
             <button
               type="button"
+              onClick={() => {
+                setSelectedJobType(
+                  selectedJobType === "internship" ? "all" : "internship"
+                );
+              }}
+              className={`px-3 py-1.5 rounded-xl font-bold font-['General_Sans',sans-serif] transition cursor-pointer border ${
+                selectedJobType === "internship"
+                  ? "bg-[#6941F5] border-[#6941F5] text-white"
+                  : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF]"
+              }`}
+            >
+              Internships & Fresher
+            </button>
+
+            <button
+              type="button"
               onClick={() =>
                 setSelectedWorkMode(
                   selectedWorkMode === "Remote" ? "all" : "Remote"
                 )
               }
-              className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer border ${
+              className={`px-3 py-1.5 rounded-xl font-bold font-['General_Sans',sans-serif] transition cursor-pointer border ${
                 selectedWorkMode === "Remote"
                   ? "bg-[#6941F5] border-[#6941F5] text-white"
                   : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF]"
@@ -357,8 +422,24 @@ export function FindJobsWorkspace() {
 
             <button
               type="button"
+              onClick={() => {
+                setSelectedExperience(
+                  selectedExperience === "entry" ? "all" : "entry"
+                );
+              }}
+              className={`px-3 py-1.5 rounded-xl font-bold font-['General_Sans',sans-serif] transition cursor-pointer border ${
+                selectedExperience === "entry"
+                  ? "bg-[#6941F5] border-[#6941F5] text-white"
+                  : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF]"
+              }`}
+            >
+              Entry & Associate
+            </button>
+
+            <button
+              type="button"
               onClick={() => setOnlyHighMatch(!onlyHighMatch)}
-              className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer border ${
+              className={`px-3 py-1.5 rounded-xl font-bold font-['General_Sans',sans-serif] transition cursor-pointer border ${
                 onlyHighMatch
                   ? "bg-emerald-600 border-emerald-600 text-white"
                   : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF]"
@@ -369,11 +450,11 @@ export function FindJobsWorkspace() {
           </div>
 
           <div className="flex items-center gap-2 text-xs text-[#51607A]">
-            <span className="font-semibold">Sort:</span>
+            <span className="font-semibold font-['General_Sans',sans-serif]">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl px-3 py-1.5 text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
+              className="bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl px-3 py-1.5 text-xs font-bold font-['General_Sans',sans-serif] text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
             >
               <option value="match">Highest Match Score</option>
               <option value="recent">Recently Posted</option>
@@ -469,7 +550,7 @@ export function FindJobsWorkspace() {
                           </span>
                         </div>
 
-                        <h3 className="text-base font-extrabold text-[#17143F] leading-snug m-0">
+                        <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                           {job.title}
                         </h3>
 
@@ -546,7 +627,7 @@ export function FindJobsWorkspace() {
                   </span>
                 </div>
 
-                <h2 className="text-xl font-extrabold text-[#17143F] leading-snug m-0">
+                <h2 className="text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                   {selectedJob.title}
                 </h2>
 
@@ -619,10 +700,10 @@ export function FindJobsWorkspace() {
 
               {/* Job Description Body */}
               <div className="space-y-3">
-                <h3 className="text-xs font-extrabold text-[#17143F] uppercase tracking-wider m-0">
+                <h3 className="text-xs font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
                   Role Overview & Responsibilities
                 </h3>
-                <div className="text-xs text-[#51607A] leading-relaxed whitespace-pre-line space-y-2 font-sans">
+                <div className="text-xs font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed whitespace-pre-line space-y-2">
                   {selectedJob.description}
                 </div>
               </div>
@@ -630,7 +711,7 @@ export function FindJobsWorkspace() {
               {/* Required Skills */}
               {selectedJob.skills && selectedJob.skills.length > 0 && (
                 <div className="space-y-3 pt-3 border-t border-[#E9E2FF]">
-                  <h3 className="text-xs font-extrabold text-[#17143F] uppercase tracking-wider m-0">
+                  <h3 className="text-xs font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
                     Required Competencies
                   </h3>
                   <div className="flex flex-wrap gap-2">

@@ -6,11 +6,14 @@ AI job explainer, saved jobs persistence, and diagnostic test endpoints.
 """
 
 from typing import Dict, List, Any, Optional
+from datetime import datetime
 from pydantic import BaseModel
 from fastapi import APIRouter, Body, Query, HTTPException, status, Header, Depends
 from sqlalchemy.orm import Session
+from sqlalchemy import func, desc, or_
 
 from ..database import get_db
+from ..models.application import JobApplication
 from ..core.entitlements import (
     resolve_user_from_request,
     get_user_subscription_status,
@@ -177,13 +180,9 @@ async def search_jobs(
             filter_params=search_params,
         )
 
-        # Free tier is server-side capped to top 5 matches
-        if not is_pro:
-            visible_jobs = jobs[:5]
-            pro_gated = len(jobs) > 5
-        else:
-            visible_jobs = jobs
-            pro_gated = False
+        # All aggregated jobs visible across tiers (no paywall gating on discovery)
+        visible_jobs = jobs
+        pro_gated = False
 
         return {
             "success": True,
@@ -191,19 +190,19 @@ async def search_jobs(
             "pagination": {
                 "page": page,
                 "limit": limit,
-                "hasMore": (total_matching > (page * limit)) if is_pro else False,
+                "hasMore": (total_matching > (page * limit)),
             },
             "providers": stats,
             "total": total_matching,
             "totalUniqueJobs": total_matching,
             "sources": sources,
             "entitlements": {
-                "is_pro": is_pro,
+                "is_pro": True,
                 "state": sub_status["state"],
-                "pro_gated": pro_gated,
+                "pro_gated": False,
                 "visible_count": len(visible_jobs),
                 "total_available": total_matching,
-                "upgrade_prompt": None if is_pro else "Upgrade to Hirevix Pro to unlock 50+ matches with salary telemetry and recruiter connections."
+                "upgrade_prompt": None,
             }
         }
     except Exception as e:
@@ -385,12 +384,65 @@ class SavedJobPayload(BaseModel):
 
 
 @router.get("/saved")
-async def get_saved_jobs(userId: str = Query("default_user")):
-    """Get all saved jobs for a specific user."""
-    user_jobs = [
-        job_data for key, job_data in SAVED_JOBS_STORE.items()
+async def get_saved_jobs(
+    userId: str = Query("default_user"),
+    authorization: Optional[str] = Header(None),
+    x_user_email: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """Get all saved jobs for a specific user with DB persistence and in-memory fallback."""
+    user_jobs = []
+
+    # Try retrieving from DB if user resolved
+    try:
+        user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+        if user:
+            db_saved = (
+                db.query(JobApplication)
+                .filter(
+                    JobApplication.user_id == user.id,
+                    func.lower(JobApplication.status) == "saved",
+                )
+                .order_by(desc(JobApplication.updated_at))
+                .all()
+            )
+
+            for item in db_saved:
+                user_jobs.append({
+                    "id": item.job_id or str(item.id),
+                    "db_id": item.id,
+                    "title": item.role,
+                    "company": item.company,
+                    "location": item.location or "Remote",
+                    "workMode": "Remote" if "remote" in (item.location or "").lower() else "On-site",
+                    "salaryDisplay": item.salary or "Competitive",
+                    "source": item.source or "Saved Jobs",
+                    "applicationUrl": item.job_url or "#",
+                    "companyLogo": None,
+                    "postedDateFormatted": "Saved",
+                    "matchScore": item.match_score or 85,
+                    "matchedSkills": [],
+                    "missingSkills": [],
+                    "notes": item.notes,
+                    "savedAt": item.created_at.isoformat() if item.created_at else "Recently",
+                    "status": "Saved",
+                })
+    except Exception as e:
+        print(f"[Saved Jobs DB retrieval error]: {e}")
+
+    # Merge with memory store
+    mem_jobs = [
+        job_data
+        for key, job_data in SAVED_JOBS_STORE.items()
         if key.startswith(f"{userId}:")
     ]
+
+    seen_ids = {j["id"] for j in user_jobs}
+    for m in mem_jobs:
+        if m["id"] not in seen_ids:
+            user_jobs.append(m)
+            seen_ids.add(m["id"])
+
     return {
         "success": True,
         "userId": userId,
@@ -400,9 +452,15 @@ async def get_saved_jobs(userId: str = Query("default_user")):
 
 
 @router.post("/saved")
-async def save_job(payload: SavedJobPayload):
-    """Save a job to user's saved list with duplicate prevention."""
+async def save_job(
+    payload: SavedJobPayload,
+    authorization: Optional[str] = Header(None),
+    x_user_email: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """Save a job to user's saved list with duplicate prevention and DB persistence."""
     key = f"{payload.userId}:{payload.jobId}"
+    now_iso = datetime.utcnow().isoformat()
     SAVED_JOBS_STORE[key] = {
         "id": payload.jobId,
         "title": payload.title,
@@ -418,20 +476,85 @@ async def save_job(payload: SavedJobPayload):
         "matchedSkills": payload.matchedSkills,
         "missingSkills": payload.missingSkills,
         "notes": payload.notes,
-        "savedAt": payload.notes or "2026-08-09T00:00:00Z",
-        "status": "Saved"
+        "savedAt": now_iso,
+        "status": "Saved",
     }
+
+    # Persist to DB if user resolved
+    try:
+        user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+        if user:
+            existing = (
+                db.query(JobApplication)
+                .filter(
+                    JobApplication.user_id == user.id,
+                    JobApplication.job_id == payload.jobId,
+                )
+                .first()
+            )
+            if existing:
+                existing.status = "Saved"
+                if payload.notes:
+                    existing.notes = payload.notes
+            else:
+                new_app = JobApplication(
+                    user_id=user.id,
+                    job_id=payload.jobId,
+                    company=payload.company,
+                    role=payload.title,
+                    job_url=payload.applicationUrl,
+                    source=payload.source or "Find Jobs",
+                    status="Saved",
+                    location=payload.location,
+                    salary=payload.salaryDisplay,
+                    match_score=payload.matchScore or 85.0,
+                    notes=payload.notes,
+                    date_found=datetime.utcnow(),
+                )
+                db.add(new_app)
+            db.commit()
+    except Exception as e:
+        print(f"[Save Job DB persistence error]: {e}")
+        db.rollback()
+
     return {"success": True, "message": "Job saved successfully", "key": key}
 
 
 @router.delete("/saved/{job_id}")
-async def delete_saved_job(job_id: str, userId: str = Query("default_user")):
+async def delete_saved_job(
+    job_id: str,
+    userId: str = Query("default_user"),
+    authorization: Optional[str] = Header(None),
+    x_user_email: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
     """Remove a job from user's saved list."""
     key = f"{userId}:{job_id}"
     if key in SAVED_JOBS_STORE:
         del SAVED_JOBS_STORE[key]
-        return {"success": True, "message": "Job removed from saved"}
-    return {"success": True, "message": "Job was not in saved list"}
+
+    try:
+        user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+        if user:
+            db_job = (
+                db.query(JobApplication)
+                .filter(
+                    JobApplication.user_id == user.id,
+                    or_(
+                        JobApplication.job_id == job_id,
+                        JobApplication.id == (int(job_id) if job_id.isdigit() else -1),
+                    ),
+                )
+                .first()
+            )
+            if db_job:
+                db.delete(db_job)
+                db.commit()
+    except Exception as e:
+        print(f"[Delete Saved Job DB error]: {e}")
+        db.rollback()
+
+    return {"success": True, "message": "Job removed from saved"}
 
 
 # ── DIRECT APPLY TRACKING ────────────────────────────────────────────────
