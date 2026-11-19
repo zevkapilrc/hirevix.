@@ -27,13 +27,21 @@ import { LearningHubNav } from "./LearningHubNav";
 const CATEGORIES = [
   "All",
   "Programming",
-  "Web Development",
-  "Computer Science",
-  "Databases",
-  "Machine Learning",
-  "Cloud & DevOps",
-  "Cybersecurity",
+  "Data",
+  "Artificial Intelligence",
+  "Development",
+  "Infrastructure",
+  "Professional",
 ];
+
+const DOMAIN_CATEGORY_MAP: Record<string, string[]> = {
+  "Programming": ["programming", "computer science"],
+  "Data": ["data science", "databases", "data"],
+  "Artificial Intelligence": ["machine learning", "generative ai", "artificial intelligence", "ai"],
+  "Development": ["web development", "ui/ux design", "development"],
+  "Infrastructure": ["cloud & devops", "cybersecurity", "infrastructure"],
+  "Professional": ["professional", "software engineering", "system design"],
+};
 
 const DIFFICULTIES = ["All", "beginner", "intermediate", "advanced"];
 
@@ -60,9 +68,14 @@ export function CoursesWorkspace() {
       }
 
       if (selectedCategory !== "All") {
-        if (
-          course.category?.toLowerCase() !== selectedCategory.toLowerCase()
-        ) {
+        const catKey = selectedCategory.toLowerCase();
+        const courseCat = course.category?.toLowerCase() || "";
+        const allowedInDomain = DOMAIN_CATEGORY_MAP[selectedCategory] || [catKey];
+        const matchesCategory =
+          courseCat === catKey ||
+          allowedInDomain.includes(courseCat) ||
+          course.skills.some((s) => allowedInDomain.some((d) => s.toLowerCase().includes(d)));
+        if (!matchesCategory) {
           return false;
         }
       }
@@ -94,7 +107,7 @@ export function CoursesWorkspace() {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
             Verified Technical Courses
           </h1>
           <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
@@ -189,7 +202,7 @@ export function CoursesWorkspace() {
             <BookOpen size={24} />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+            <h3 className="text-lg font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
               No courses match your filter
             </h3>
             <p className="text-xs text-[#51607A] leading-relaxed max-w-md mx-auto m-0">
@@ -246,7 +259,7 @@ export function CoursesWorkspace() {
                     </button>
                   </div>
 
-                  <h3 className="text-base font-extrabold text-[#17143F] leading-snug m-0">
+                  <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                     {course.title}
                   </h3>
 
@@ -292,7 +305,7 @@ export function CoursesWorkspace() {
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
                   {selectedCourseModal.provider}
                 </span>
-                <h3 className="text-xl font-extrabold text-[#17143F] mt-1 m-0">
+                <h3 className="text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] mt-1 m-0">
                   {selectedCourseModal.title}
                 </h3>
                 <p className="text-xs text-[#51607A] mt-0.5 m-0">

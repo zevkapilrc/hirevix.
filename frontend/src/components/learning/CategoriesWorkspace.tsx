@@ -28,6 +28,7 @@ interface CategoryMeta {
   icon: any;
   resourceCategoryKey: string;
   relatedPathId: string;
+  topics: string[];
 }
 
 const CATEGORY_LIST: CategoryMeta[] = [
@@ -39,62 +40,68 @@ const CATEGORY_LIST: CategoryMeta[] = [
     icon: Terminal,
     resourceCategoryKey: "Programming",
     relatedPathId: "python-fundamentals",
+    topics: ["Syntax & Control Flow", "OOP & Abstraction", "Algorithms & Complexity", "Unit Testing", "Memory Management"],
   },
   {
-    id: "web-dev",
+    id: "data",
+    title: "Data Engineering & Analytics",
+    description:
+      "Database schema modeling, SQL query optimization, ETL pipelines, transaction isolation, and distributed data lakes.",
+    icon: Database,
+    resourceCategoryKey: "Data",
+    relatedPathId: "data-analyst",
+    topics: ["SQL Fundamentals", "Schema Design", "Query Optimization", "Data Warehousing", "ETL Pipelines"],
+  },
+  {
+    id: "artificial-intelligence",
+    title: "Artificial Intelligence & ML",
+    description:
+      "Statistical modeling, linear algebra foundations, deep neural networks, model training, LLMs, and RAG architectures.",
+    icon: Layers,
+    resourceCategoryKey: "Artificial Intelligence",
+    relatedPathId: "ai-engineer",
+    topics: ["Linear Algebra", "PyTorch / TensorFlow", "Vector Embeddings", "RAG Systems", "Evaluation Metrics"],
+  },
+  {
+    id: "development",
     title: "Web & Full-Stack Development",
     description:
-      "Frontend component architectures, reactive state management, server-side rendering, RESTful APIs, and full-stack integration.",
+      "Modern component architectures, reactive state management, server-side rendering, RESTful APIs, and full-stack integration.",
     icon: Code2,
-    resourceCategoryKey: "Web Development",
+    resourceCategoryKey: "Development",
     relatedPathId: "full-stack-developer",
+    topics: ["Component Architecture", "State Management", "SSR & Next.js", "REST & GraphQL", "Web Performance"],
   },
   {
-    id: "computer-science",
-    title: "Computer Science & Data Structures",
-    description:
-      "Foundational computer science theory, abstract data structures, algorithmic complexity, graph traversal, and dynamic programming.",
-    icon: Cpu,
-    resourceCategoryKey: "Computer Science",
-    relatedPathId: "ai-engineer",
-  },
-  {
-    id: "databases",
-    title: "SQL & Relational Databases",
-    description:
-      "Database schema modeling, SQL query optimization, transaction isolation levels, indexing strategies, and database sharding.",
-    icon: Database,
-    resourceCategoryKey: "Databases",
-    relatedPathId: "data-analyst",
-  },
-  {
-    id: "machine-learning",
-    title: "Machine Learning & AI",
-    description:
-      "Statistical modeling, linear algebra foundations, deep neural networks, model training, loss functions, and evaluation metrics.",
-    icon: Layers,
-    resourceCategoryKey: "Machine Learning",
-    relatedPathId: "data-scientist",
-  },
-  {
-    id: "cloud-devops",
+    id: "infrastructure",
     title: "Cloud Infrastructure & DevOps",
     description:
       "Containerization with Docker, Kubernetes orchestration, Linux system administration, CI/CD pipelines, and cloud hosting.",
     icon: Server,
-    resourceCategoryKey: "Cloud & DevOps",
+    resourceCategoryKey: "Infrastructure",
     relatedPathId: "devops-engineer",
+    topics: ["Docker Containers", "Kubernetes", "Linux Administration", "CI/CD Automation", "Infrastructure as Code"],
   },
   {
-    id: "cybersecurity",
-    title: "Cybersecurity & Defensive Systems",
+    id: "professional",
+    title: "Professional & System Architecture",
     description:
-      "Network security protocols, application vulnerability auditing, encryption primitives, incident response, and defense-in-depth.",
+      "System design at scale, microservices, architectural patterns, technical communication, and production reliability.",
     icon: Shield,
-    resourceCategoryKey: "Cybersecurity",
-    relatedPathId: "cybersecurity",
+    resourceCategoryKey: "Professional",
+    relatedPathId: "cloud-engineer",
+    topics: ["High-Level System Design", "Microservices", "Observability", "Code Review Standards", "Technical Leadership"],
   },
 ];
+
+const CATEGORY_DOMAIN_MATCH: Record<string, string[]> = {
+  programming: ["programming", "computer science"],
+  data: ["data science", "databases", "data"],
+  "artificial-intelligence": ["machine learning", "generative ai", "artificial intelligence", "ai"],
+  development: ["web development", "ui/ux design", "development"],
+  infrastructure: ["cloud & devops", "cybersecurity", "infrastructure"],
+  professional: ["professional", "software engineering", "system design"],
+};
 
 export function CategoriesWorkspace() {
   const [selectedCatId, setSelectedCatId] = useState<string>("programming");
@@ -107,14 +114,15 @@ export function CategoriesWorkspace() {
 
   // Filter courses for this category
   const matchingCourses = useMemo(() => {
-    return CURATED_FREE_RESOURCES.filter(
-      (r) =>
-        r.category?.toLowerCase() ===
-          selectedCategory.resourceCategoryKey.toLowerCase() ||
-        r.skills.some((s) =>
-          selectedCategory.title.toLowerCase().includes(s.toLowerCase())
-        )
-    );
+    const domainKeys = CATEGORY_DOMAIN_MATCH[selectedCategory.id] || [selectedCategory.resourceCategoryKey.toLowerCase()];
+    return CURATED_FREE_RESOURCES.filter((r) => {
+      const cat = r.category?.toLowerCase() || "";
+      return (
+        domainKeys.includes(cat) ||
+        r.skills.some((s) => domainKeys.some((dk) => s.toLowerCase().includes(dk))) ||
+        selectedCategory.topics.some((t) => r.description.toLowerCase().includes(t.toLowerCase()) || r.title.toLowerCase().includes(t.toLowerCase()))
+      );
+    });
   }, [selectedCategory]);
 
   // Related Path
@@ -137,11 +145,11 @@ export function CategoriesWorkspace() {
               Learning Taxonomy
             </span>
             <span className="text-xs font-bold text-[#51607A]">
-              7 Core Engineering Disciplines
+              6 Core Engineering Disciplines
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
             Domain Categories
           </h1>
           <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
@@ -158,8 +166,8 @@ export function CategoriesWorkspace() {
         </Link>
       </div>
 
-      {/* ── 03. CATEGORY GRID CARDS ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* ── 03. CATEGORY GRID CARDS (6 PRIMARY DOMAINS) ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {CATEGORY_LIST.map((cat) => {
           const Icon = cat.icon;
           const isSelected = cat.id === selectedCategory.id;
@@ -186,7 +194,7 @@ export function CategoriesWorkspace() {
                   <Icon size={18} />
                 </span>
 
-                <h3 className="text-sm font-extrabold text-[#17143F] leading-snug m-0">
+                <h3 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                   {cat.title}
                 </h3>
 
@@ -206,17 +214,30 @@ export function CategoriesWorkspace() {
 
       {/* ── 04. SELECTED CATEGORY SPOTLIGHT ── */}
       <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
-          <div>
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
+          <div className="space-y-2">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
               Domain Overview
             </span>
-            <h2 className="text-xl font-extrabold text-[#17143F] mt-1 m-0">
+            <h2 className="text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] mt-1 m-0">
               {selectedCategory.title}
             </h2>
-            <p className="text-xs text-[#51607A] mt-0.5 m-0">
+            <p className="text-xs text-[#51607A] mt-0.5 m-0 leading-relaxed max-w-2xl">
               {selectedCategory.description}
             </p>
+
+            {/* Core Topics in this Domain */}
+            <div className="pt-2 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-[#1B1535] mr-1">Core Topics:</span>
+              {selectedCategory.topics.map((t, i) => (
+                <span
+                  key={i}
+                  className="px-2.5 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-medium text-[#6941F5]"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
 
           {relatedPath && (
@@ -233,7 +254,7 @@ export function CategoriesWorkspace() {
         {/* Courses in this Category */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-[#17143F] uppercase tracking-wider m-0">
+            <h3 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
               Verified Courses in this Domain ({matchingCourses.length})
             </h3>
             <Link
@@ -262,7 +283,7 @@ export function CategoriesWorkspace() {
                     <span className="text-[#51607A]">{c.duration}</span>
                   </div>
 
-                  <h4 className="text-sm font-extrabold text-[#17143F] leading-snug m-0">
+                  <h4 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                     {c.title}
                   </h4>
 

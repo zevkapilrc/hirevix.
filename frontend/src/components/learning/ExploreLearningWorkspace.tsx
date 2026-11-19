@@ -106,19 +106,19 @@ export function ExploreLearningWorkspace() {
 
         <div className="relative z-10 space-y-6">
           <div className="max-w-3xl space-y-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block font-['General_Sans',sans-serif]">
             Verified Technical Education
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
-            Explore Career Learning & Curriculums
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+            Learn Skills. Build Expertise. Move Forward.
           </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-            Master production-grade software engineering, distributed systems, machine learning, and cloud infrastructure through verified open-access coursework from world-class universities and institutions.
+          <p className="text-xs sm:text-sm lg:text-base font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+            Discover practical learning resources and develop the skills that move your career forward.
           </p>
         </div>
 
         {/* Global Learning Search */}
-        <div className="relative max-w-2xl">
+        <div className="relative max-w-2xl font-['General_Sans',sans-serif]">
           <div className="relative">
             <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -152,7 +152,7 @@ export function ExploreLearningWorkspace() {
                   className="p-3 hover:bg-[#FAF8FF] rounded-xl cursor-pointer transition flex items-center justify-between text-xs"
                 >
                   <div className="space-y-0.5">
-                    <span className="font-extrabold text-[#17143F] block">
+                    <span className="font-bold font-['Satoshi',sans-serif] text-[#1B1535] block">
                       {res.title}
                     </span>
                     <span className="text-[11px] text-[#51607A]">
@@ -167,10 +167,10 @@ export function ExploreLearningWorkspace() {
         </div>
 
         {/* Real Metrics Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#E9E2FF]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#E9E2FF] font-['General_Sans',sans-serif]">
           {[
-            { label: "Curated Curriculums", val: "35 Verified", sub: "Courses & Tutorials" },
-            { label: "Career Learning Paths", val: "7 Roadmaps", sub: "End-to-End Tracks" },
+            { label: "Curated Curriculums", val: "35+ Verified", sub: "Courses & Tutorials" },
+            { label: "Career Learning Paths", val: "10 Roadmaps", sub: "End-to-End Tracks" },
             { label: "Top University Sources", val: "MIT, Harvard, Stanford", sub: "100% Free / Open-Access" },
             { label: "Capstone Projects", val: "12 Engineering", sub: "Portfolio Ready" },
           ].map((item, idx) => (
@@ -178,7 +178,7 @@ export function ExploreLearningWorkspace() {
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#51607A] block">
                 {item.label}
               </span>
-              <div className="text-base sm:text-lg font-extrabold text-[#17143F]">
+              <div className="text-base sm:text-lg font-bold font-['Satoshi',sans-serif] text-[#1B1535]">
                 {item.val}
               </div>
               <p className="text-[11px] text-[#51607A] m-0">{item.sub}</p>
@@ -201,7 +201,7 @@ export function ExploreLearningWorkspace() {
               </span>
             </div>
 
-            <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+            <h3 className="text-lg font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
               {activePath.title}
             </h3>
 
@@ -244,7 +244,7 @@ export function ExploreLearningWorkspace() {
       <div className="space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-[#E9E2FF]">
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#17143F] m-0">
+            <h2 className="text-lg sm:text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
               Career Learning Paths
             </h2>
             <p className="text-xs text-[#51607A] mt-0.5 m-0">
@@ -277,7 +277,7 @@ export function ExploreLearningWorkspace() {
                   </span>
                 </div>
 
-                <h3 className="text-base font-extrabold text-[#17143F] leading-snug m-0">
+                <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                   {path.title}
                 </h3>
 
@@ -324,7 +324,7 @@ export function ExploreLearningWorkspace() {
       <div className="space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-[#E9E2FF]">
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#17143F] m-0">
+            <h2 className="text-lg sm:text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
               Verified Course Catalog
             </h2>
             <p className="text-xs text-[#51607A] mt-0.5 m-0">
@@ -376,7 +376,7 @@ export function ExploreLearningWorkspace() {
                     </button>
                   </div>
 
-                  <h3 className="text-sm font-extrabold text-[#17143F] leading-snug m-0">
+                  <h3 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                     {course.title}
                   </h3>
 
@@ -413,7 +413,7 @@ export function ExploreLearningWorkspace() {
       <div className="space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-[#E9E2FF]">
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#17143F] m-0">
+            <h2 className="text-lg sm:text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
               Production Capstone Blueprints
             </h2>
             <p className="text-xs text-[#51607A] mt-0.5 m-0">
@@ -447,7 +447,7 @@ export function ExploreLearningWorkspace() {
                   </span>
                 </div>
 
-                <h3 className="text-base font-extrabold text-[#17143F] leading-snug m-0">
+                <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
                   {proj.title}
                 </h3>
 
@@ -490,7 +490,7 @@ export function ExploreLearningWorkspace() {
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
                   {selectedCourseModal.provider}
                 </span>
-                <h3 className="text-xl font-extrabold text-[#17143F] mt-1 m-0">
+                <h3 className="text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] mt-1 m-0">
                   {selectedCourseModal.title}
                 </h3>
                 <p className="text-xs text-[#51607A] mt-0.5 m-0">

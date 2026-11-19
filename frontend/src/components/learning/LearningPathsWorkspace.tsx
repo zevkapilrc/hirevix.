@@ -88,11 +88,11 @@ export function LearningPathsWorkspace() {
               Curated Career Tracks
             </span>
             <span className="text-xs font-bold text-[#51607A]">
-              7 Canonical Engineering Learning Paths
+              10 Canonical Engineering Learning Paths
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17143F] tracking-tight m-0">
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
             Career Learning Paths
           </h1>
           <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
@@ -155,7 +155,7 @@ export function LearningPathsWorkspace() {
               </span>
             </div>
 
-            <h2 className="text-2xl font-extrabold text-[#17143F] leading-snug m-0">
+            <h2 className="text-2xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
               {selectedPath.title}
             </h2>
 
@@ -222,7 +222,7 @@ export function LearningPathsWorkspace() {
         {/* ── 05. STEP-BY-STEP CURRICULUM SEQUENCE ── */}
         <div className="space-y-4 pt-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#17143F] uppercase tracking-wider m-0">
+            <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
               Curriculum Sequence ({selectedPath.steps.length} Steps)
             </h3>
             <span className="text-xs text-[#51607A]">
@@ -303,7 +303,7 @@ export function LearningPathsWorkspace() {
         {/* ── 06. RECOMMENDED CAPSTONE PROJECTS ── */}
         {pathProjects.length > 0 && (
           <div className="space-y-4 pt-6 border-t border-[#E9E2FF]">
-            <h3 className="text-base font-extrabold text-[#17143F] uppercase tracking-wider m-0">
+            <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
               Recommended Capstone Projects
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
