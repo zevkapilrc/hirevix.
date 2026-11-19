@@ -25,6 +25,9 @@ import { HirevixLogo } from "@/components/ui/HirevixLogo";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
+import { NotificationDropdown } from "./NotificationDropdown";
+import { NotificationCenterDrawer } from "@/src/components/notifications/NotificationCenterDrawer";
+import { NotificationPermissionModal } from "@/src/components/notifications/NotificationPermissionModal";
 import { NavPreviewPanel } from "./NavPreviewPanel";
 import { UserAccountDropdown } from "@/components/navigation/UserAccountDropdown";
 import { cn } from "@/lib/utils";
@@ -121,10 +124,48 @@ export function MarketingNavbar({
   const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const fetchNotifications = useNotificationStore((s) => s.fetchNotifications);
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const activePillars = isUserAuthenticated ? AUTH_NAV_PILLARS : PUBLIC_NAV_PILLARS;
+
+  // Real-time notification synchronization and reactive bell events
+  useEffect(() => {
+    const uid = (currentUser as any)?.uid || (currentUser as any)?.id || "default_user";
+    fetchNotifications(uid);
+
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        fetchNotifications(uid);
+      }
+    }, 30000);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        fetchNotifications(uid);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    const handleOpenNotifications = () => {
+      if (typeof window !== "undefined" && window.innerWidth < 768) {
+        setIsDrawerOpen(true);
+        setIsNotificationsOpen(false);
+      } else {
+        setIsNotificationsOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("hirevix-open-notifications", handleOpenNotifications);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("hirevix-open-notifications", handleOpenNotifications);
+    };
+  }, [currentUser, fetchNotifications]);
 
   // Keyboard shortcut for command palette (Ctrl+K or ⌘K)
   useEffect(() => {
@@ -417,20 +458,39 @@ export function MarketingNavbar({
           {/* Search bar removed per user specification */}
           {isUserAuthenticated ? (
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Notifications Trigger */}
-              <button
-                type="button"
-                onClick={() => {
-                  window.dispatchEvent(new CustomEvent("hirevix-open-notifications"));
-                }}
-                className="relative p-2 rounded-full text-ink-700 hover:text-ink-950 hover:bg-lavender-50 transition-colors cursor-pointer"
-                aria-label={`Notifications (${unreadCount} unread)`}
-              >
-                <Bell className="w-4 h-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-violet-600 ring-2 ring-white" />
-                )}
-              </button>
+              {/* Notifications Trigger & Desktop Dropdown Anchor */}
+              <div className="relative">
+                <button
+                  id="hirevix-notification-bell"
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (typeof window !== "undefined" && window.innerWidth < 768) {
+                      setIsDrawerOpen(true);
+                      setIsNotificationsOpen(false);
+                    } else {
+                      setIsNotificationsOpen((prev) => !prev);
+                    }
+                  }}
+                  className="relative p-2 rounded-full text-ink-700 hover:text-ink-950 hover:bg-lavender-50 transition-colors cursor-pointer"
+                  aria-label={`Notifications (${unreadCount} unread)`}
+                  aria-expanded={isNotificationsOpen}
+                >
+                  <Bell className="w-4 h-4" />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-violet-600 ring-2 ring-white" />
+                  )}
+                </button>
+
+                <NotificationDropdown
+                  isOpen={isNotificationsOpen}
+                  onClose={() => setIsNotificationsOpen(false)}
+                  onOpenFullDrawer={() => {
+                    setIsNotificationsOpen(false);
+                    setIsDrawerOpen(true);
+                  }}
+                />
+              </div>
 
               {/* User Account Dropdown */}
               <UserAccountDropdown align="right" />
@@ -616,6 +676,21 @@ export function MarketingNavbar({
                     >
                       My Resumes
                     </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setIsDrawerOpen(true);
+                      }}
+                      className="p-2.5 rounded-lg bg-violet-50 text-violet-700 font-semibold text-center flex items-center justify-center gap-1.5 cursor-pointer border-none"
+                    >
+                      <span>Notifications</span>
+                      {unreadCount > 0 && (
+                        <span className="px-1.5 py-0.2 rounded-full bg-violet-600 text-white text-[10px] font-bold">
+                          {unreadCount}
+                        </span>
+                      )}
+                    </button>
                     <Link
                       href="/settings"
                       onClick={() => setMobileMenuOpen(false)}
@@ -647,6 +722,15 @@ export function MarketingNavbar({
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
       />
+
+      {/* Mobile Notification Center Drawer */}
+      <NotificationCenterDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+      />
+
+      {/* Contextual Push Notification Permission Modal */}
+      <NotificationPermissionModal />
     </header>
   );
 }

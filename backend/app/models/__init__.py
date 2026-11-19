@@ -31,6 +31,12 @@ from .career_intelligence_system import (
     TailoringSessionRecord,
 )
 from .application import JobApplication
+from .notification import (
+    Notification,
+    NotificationDelivery,
+    NotificationPreference,
+    PushSubscription,
+)
 
 __all__ = [
     # User
@@ -93,4 +99,9 @@ __all__ = [
     "CareerMission",
     "CareerTwinTarget",
     "TailoringSessionRecord",
+    # Notification Intelligence System
+    "Notification",
+    "NotificationDelivery",
+    "NotificationPreference",
+    "PushSubscription",
 ]

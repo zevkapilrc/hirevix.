@@ -71,6 +71,21 @@ export const useLearningStore = create<LearningStoreState>()(
       toggleCompleteModule: (moduleId: string) =>
         set((state) => {
           const isDone = state.completedModuleIds.includes(moduleId);
+          if (!isDone && typeof window !== "undefined") {
+            fetch("/api/notifications", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                userId: "default_user",
+                type: "SKILL_GAP_UPDATE",
+                title: "Skill Module Completed!",
+                message: `You completed learning module "${moduleId}". Your competency readiness improved.`,
+                actionUrl: "/learning",
+                priority: "NORMAL",
+                channels: ["IN_APP", "PUSH"],
+              }),
+            }).catch(() => {});
+          }
           return {
             completedModuleIds: isDone
               ? state.completedModuleIds.filter((id) => id !== moduleId)

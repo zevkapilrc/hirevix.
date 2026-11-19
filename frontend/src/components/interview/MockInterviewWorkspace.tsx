@@ -762,6 +762,21 @@ export function MockInterviewWorkspace() {
         } catch {}
       }
 
+      // Dispatch domain event notification for mock interview completion
+      fetch("/api/notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: "default_user",
+          type: "INTERVIEW_RESULT",
+          title: "Mock Interview Evaluation Ready",
+          message: `Your ${completedSession.track} simulation scored ${completedSession.overallScore}%. Review your rubric diagnostic.`,
+          actionUrl: "/interview",
+          priority: "NORMAL",
+          channels: ["IN_APP", "PUSH"],
+        }),
+      }).catch(() => {});
+
       setSessionState("completed");
     }
   };

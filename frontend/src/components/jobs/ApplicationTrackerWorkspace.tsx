@@ -249,6 +249,22 @@ export function ApplicationTrackerWorkspace() {
     } catch {
       toast.success(`Updated stage to ${targetStage}`);
     }
+
+    // Dispatch real-time domain event notification
+    const targetApp = applications.find((a) => a.id === appId);
+    fetch("/api/notifications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        userId: "default_user",
+        type: "NEW_JOB_MATCH",
+        title: "Application Pipeline Updated",
+        message: `${targetApp?.role || "Role"} at ${targetApp?.company || "Company"} advanced to "${targetStage}".`,
+        actionUrl: "/jobs/tracker",
+        priority: "NORMAL",
+        channels: ["IN_APP", "PUSH"],
+      }),
+    }).catch(() => {});
   };
 
   // Delete

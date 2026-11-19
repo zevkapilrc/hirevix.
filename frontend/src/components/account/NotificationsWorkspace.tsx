@@ -14,18 +14,24 @@ import {
   Compass,
   Mic,
   CreditCard,
-  ShieldCheck,
+  GraduationCap,
+  Sliders,
+  Settings,
+  Sparkles,
   Smartphone,
   Laptop,
   Monitor,
-  Sliders,
+  Flame,
 } from "lucide-react";
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
 import { AccountHubNav } from "./AccountHubNav";
+import { NotificationSettingsPanel } from "@/src/components/notifications/NotificationSettingsPanel";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
-import { NotificationType } from "@/src/types/notifications";
+import { AppNotification, NotificationType } from "@/src/types/notifications";
 import toast from "react-hot-toast";
+
+type TabType = "ALL" | "UNREAD" | "IMPORTANT" | "PREFERENCES";
 
 type NotificationCategoryFilter =
   | "ALL"
@@ -33,25 +39,30 @@ type NotificationCategoryFilter =
   | "RESUME"
   | "CAREER"
   | "INTERVIEW"
-  | "BILLING";
+  | "LEARNING"
+  | "BILLING"
+  | "SYSTEM";
 
 function getCategoryMeta(type: NotificationType) {
   if (type.startsWith("JOB_") || type === "NEW_JOB_MATCH" || type === "URGENT_JOB_MATCH" || type === "DAILY_JOB_DIGEST") {
-    return { label: "Jobs", icon: Briefcase, badgeClass: "bg-[#FAF8FF] text-[#10B981]" };
+    return { label: "Jobs", icon: Briefcase, badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200" };
   }
   if (type.startsWith("RESUME_")) {
-    return { label: "Resume", icon: FileText, badgeClass: "bg-[#F0ECFF] text-[#6941F5]" };
+    return { label: "Resume", icon: FileText, badgeClass: "bg-violet-50 text-violet-700 border-violet-200" };
   }
-  if (type.includes("CAREER") || type.includes("SKILL") || type.includes("GROWTH")) {
-    return { label: "Career", icon: Compass, badgeClass: "bg-[#FAF8FF] text-[#6941F5]" };
+  if (type.includes("CAREER") || type.includes("GROWTH")) {
+    return { label: "Career", icon: Compass, badgeClass: "bg-amber-50 text-amber-700 border-amber-200" };
+  }
+  if (type.includes("LEARNING") || type.includes("SKILL")) {
+    return { label: "Learning", icon: GraduationCap, badgeClass: "bg-blue-50 text-blue-700 border-blue-200" };
   }
   if (type.startsWith("INTERVIEW_")) {
-    return { label: "Interview", icon: Mic, badgeClass: "bg-[#F0ECFF] text-[#5427D9]" };
+    return { label: "Interview", icon: Mic, badgeClass: "bg-purple-50 text-purple-700 border-purple-200" };
   }
   if (type.startsWith("PAYMENT_") || type.startsWith("SUBSCRIPTION_")) {
-    return { label: "Billing", icon: CreditCard, badgeClass: "bg-[#FAF8FF] text-[#B45309]" };
+    return { label: "Billing", icon: CreditCard, badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200" };
   }
-  return { label: "System", icon: Bell, badgeClass: "bg-[#FAF8FF] text-[#51607A]" };
+  return { label: "System", icon: Bell, badgeClass: "bg-slate-50 text-slate-700 border-slate-200" };
 }
 
 function formatTime(isoString: string): string {
@@ -69,6 +80,37 @@ function formatTime(isoString: string): string {
   } catch {
     return "Recently";
   }
+}
+
+function groupNotificationsByPeriod(notifs: AppNotification[]): [string, AppNotification[]][] {
+  const groups: { [key: string]: AppNotification[] } = {
+    Today: [],
+    Yesterday: [],
+    "Earlier this week": [],
+    Older: [],
+  };
+
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const startOfYesterday = startOfToday - 86400000;
+  const startOfWeek = startOfToday - 6 * 86400000;
+
+  for (const notif of notifs) {
+    const t = new Date(notif.createdAt || notif.sentAt).getTime();
+    if (t >= startOfToday) {
+      groups.Today.push(notif);
+    } else if (t >= startOfYesterday) {
+      groups.Yesterday.push(notif);
+    } else if (t >= startOfWeek) {
+      groups["Earlier this week"].push(notif);
+    } else {
+      groups.Older.push(notif);
+    }
+  }
+
+  return (Object.entries(groups) as [string, AppNotification[]][]).filter(
+    ([_, items]) => items.length > 0
+  );
 }
 
 export function NotificationsWorkspace() {
@@ -94,9 +136,8 @@ export function NotificationsWorkspace() {
     revokeDevice,
   } = useNotificationStore();
 
-  const [readFilter, setReadFilter] = useState<"ALL" | "UNREAD">("ALL");
-  const [categoryFilter, setCategoryFilter] =
-    useState<NotificationCategoryFilter>("ALL");
+  const [activeTab, setActiveTab] = useState<TabType>("ALL");
+  const [categoryFilter, setCategoryFilter] = useState<NotificationCategoryFilter>("ALL");
   const [togglingPush, setTogglingPush] = useState(false);
 
   useEffect(() => {
@@ -105,18 +146,32 @@ export function NotificationsWorkspace() {
     fetchRegisteredDevices(userId);
   }, [userId, fetchNotifications, fetchPreferences, fetchRegisteredDevices]);
 
+  const importantCount = useMemo(() => {
+    return notifications.filter((n) => n.priority === "HIGH" || n.priority === "CRITICAL").length;
+  }, [notifications]);
+
   const filteredNotifications = useMemo(() => {
     return notifications.filter((n) => {
-      if (readFilter === "UNREAD" && n.isRead) return false;
+      // Tab filter
+      if (activeTab === "UNREAD" && n.isRead) return false;
+      if (activeTab === "IMPORTANT" && n.priority !== "HIGH" && n.priority !== "CRITICAL") return false;
+
+      // Category filter
       const meta = getCategoryMeta(n.type);
       if (categoryFilter === "JOBS" && meta.label !== "Jobs") return false;
       if (categoryFilter === "RESUME" && meta.label !== "Resume") return false;
       if (categoryFilter === "CAREER" && meta.label !== "Career") return false;
       if (categoryFilter === "INTERVIEW" && meta.label !== "Interview") return false;
+      if (categoryFilter === "LEARNING" && meta.label !== "Learning") return false;
       if (categoryFilter === "BILLING" && meta.label !== "Billing") return false;
+      if (categoryFilter === "SYSTEM" && meta.label !== "System") return false;
       return true;
     });
-  }, [notifications, readFilter, categoryFilter]);
+  }, [notifications, activeTab, categoryFilter]);
+
+  const groupedNotifications = useMemo(() => {
+    return groupNotificationsByPeriod(filteredNotifications);
+  }, [filteredNotifications]);
 
   const handleMarkAllRead = async () => {
     await markAllAsRead(userId);
@@ -179,7 +234,7 @@ export function NotificationsWorkspace() {
                 )}
               </div>
               <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
-                Review alerts from resume analyses, matched jobs, payment verifications, and interview schedules.
+                Unified career intelligence: resume audits, matched jobs, mock interview feedback, and milestone reminders.
               </p>
             </div>
 
@@ -205,28 +260,42 @@ export function NotificationsWorkspace() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Feed (7 cols) */}
-            <div className="lg:col-span-7 space-y-4">
-              {/* Filter Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF]">
-                  {(["ALL", "UNREAD"] as const).map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setReadFilter(tab)}
-                      className={`px-3.5 py-1 rounded-full text-xs font-semibold cursor-pointer border-none transition-all ${
-                        readFilter === tab
-                          ? "bg-[#6941F5] text-white shadow-xs"
-                          : "bg-transparent text-[#51607A] hover:text-[#17143F]"
-                      }`}
-                    >
-                      {tab === "ALL" ? `All (${notifications.length})` : `Unread (${unreadCount})`}
-                    </button>
-                  ))}
-                </div>
+          {/* Master View Tabs: All, Unread, Important, Preferences & Devices */}
+          <div className="flex items-center gap-2 border-b border-[#E9E2FF] pb-2 overflow-x-auto scrollbar-none">
+            {[
+              { id: "ALL" as const, label: `All (${notifications.length})`, icon: Bell },
+              { id: "UNREAD" as const, label: `Unread (${unreadCount})`, icon: Sparkles },
+              { id: "IMPORTANT" as const, label: `Important (${importantCount})`, icon: Flame },
+              { id: "PREFERENCES" as const, label: "Preferences & Devices", icon: Sliders },
+            ].map((tab) => {
+              const TabIcon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all border-none ${
+                    isActive
+                      ? "bg-[#6941F5] text-white shadow-xs"
+                      : "bg-[#FAF8FF] text-[#51607A] hover:text-[#17143F] hover:bg-[#F0ECFF]"
+                  }`}
+                >
+                  <TabIcon className="w-3.5 h-3.5" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
+          {activeTab === "PREFERENCES" ? (
+            /* Dedicated Full Settings & Devices Workspace */
+            <NotificationSettingsPanel />
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left Feed (7 cols) */}
+              <div className="lg:col-span-7 space-y-5">
+                {/* Category Filter Pills */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
@@ -235,7 +304,9 @@ export function NotificationsWorkspace() {
                       { id: "RESUME", label: "Resume" },
                       { id: "CAREER", label: "Career" },
                       { id: "INTERVIEW", label: "Interview" },
+                      { id: "LEARNING", label: "Learning" },
                       { id: "BILLING", label: "Billing" },
+                      { id: "SYSTEM", label: "System" },
                     ] as const
                   ).map((cat) => (
                     <button
@@ -244,7 +315,7 @@ export function NotificationsWorkspace() {
                       onClick={() => setCategoryFilter(cat.id)}
                       className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all ${
                         categoryFilter === cat.id
-                          ? "bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/30"
+                          ? "bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/40"
                           : "bg-white text-[#51607A] hover:text-[#17143F] border border-[#E9E2FF]"
                       }`}
                     >
@@ -252,291 +323,309 @@ export function NotificationsWorkspace() {
                     </button>
                   ))}
                 </div>
-              </div>
 
-              {/* Feed List */}
-              {loading && notifications.length === 0 ? (
-                <div className="space-y-3 animate-pulse">
-                  <div className="h-20 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]" />
-                  <div className="h-20 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]" />
-                </div>
-              ) : filteredNotifications.length === 0 ? (
-                <div className="p-8 rounded-[20px] bg-[#FAF8FF] border border-[#E9E2FF] text-center space-y-2.5">
-                  <Bell className="w-8 h-8 text-[#6941F5] mx-auto opacity-70" />
-                  <h3 className="text-sm font-bold text-[#17143F] m-0">
-                    {readFilter === "UNREAD"
-                      ? "You are all caught up"
-                      : "No notifications match this view"}
-                  </h3>
-                  <p className="text-xs text-[#51607A] max-w-sm mx-auto m-0 leading-relaxed">
-                    Notifications appear here automatically when resume audits complete, job alerts trigger, or payments are reviewed.
-                  </p>
-                  {categoryFilter !== "ALL" || readFilter !== "ALL" ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setReadFilter("ALL");
-                        setCategoryFilter("ALL");
-                      }}
-                      className="mt-1 px-4 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] cursor-pointer"
-                    >
-                      Show all notifications
-                    </button>
-                  ) : null}
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {filteredNotifications.map((notif) => {
-                    const meta = getCategoryMeta(notif.type);
-                    const CatIcon = meta.icon;
-                    return (
-                      <div
-                        key={notif.id}
-                        className={`p-4 sm:p-5 rounded-[18px] border transition-all flex items-start justify-between gap-4 ${
-                          notif.isRead
-                            ? "bg-white border-[#E9E2FF]"
-                            : "bg-[#FAF8FF] border-[#6941F5]/35 shadow-2xs"
-                        }`}
+                {/* Feed Content */}
+                {loading && notifications.length === 0 ? (
+                  <div className="space-y-3 animate-pulse">
+                    <div className="h-20 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]" />
+                    <div className="h-20 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]" />
+                  </div>
+                ) : groupedNotifications.length === 0 ? (
+                  <div className="p-8 rounded-[20px] bg-[#FAF8FF] border border-[#E9E2FF] text-center space-y-2.5">
+                    <Bell className="w-8 h-8 text-[#6941F5] mx-auto opacity-70" />
+                    <h3 className="text-sm font-bold text-[#17143F] m-0">
+                      {activeTab === "UNREAD"
+                        ? "You are all caught up"
+                        : "No notifications match this filter"}
+                    </h3>
+                    <p className="text-xs text-[#51607A] max-w-sm mx-auto m-0 leading-relaxed">
+                      Notifications appear here automatically when resume audits finish, high-match jobs open, or milestone goals advance.
+                    </p>
+                    {categoryFilter !== "ALL" || activeTab !== "ALL" ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveTab("ALL");
+                          setCategoryFilter("ALL");
+                        }}
+                        className="mt-1 px-4 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] cursor-pointer"
                       >
-                        <div className="flex items-start gap-3.5 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-white border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
-                            <CatIcon className="w-4 h-4" />
-                          </div>
-
-                          <div className="min-w-0 space-y-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span
-                                className={`px-2 py-0.2 rounded-full text-[10px] font-semibold ${meta.badgeClass}`}
-                              >
-                                {meta.label}
-                              </span>
-                              <span className="text-[11px] text-[#51607A]">
-                                {formatTime(notif.createdAt)}
-                              </span>
-                              {!notif.isRead && (
-                                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-                              )}
-                            </div>
-
-                            <h3 className="text-sm font-bold text-[#17143F] m-0">
-                              {notif.title}
-                            </h3>
-                            <p className="text-xs text-[#51607A] m-0 leading-relaxed">
-                              {notif.message}
-                            </p>
-
-                            {notif.actionUrl && (
-                              <div className="pt-1.5">
-                                <Link
-                                  href={notif.actionUrl}
-                                  onClick={() => {
-                                    if (!notif.isRead) markAsRead(notif.id, userId);
-                                  }}
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:underline no-underline"
-                                >
-                                  <span>Open details</span>
-                                  <ExternalLink className="w-3 h-3" />
-                                </Link>
-                              </div>
-                            )}
-                          </div>
+                        Reset filters
+                      </button>
+                    ) : null}
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    {groupedNotifications.map(([period, items]) => (
+                      <div key={period} className="space-y-2.5">
+                        <div className="text-[11px] font-bold text-[#51607A] tracking-wider uppercase px-1">
+                          {period} ({items.length})
                         </div>
 
-                        <div className="flex items-center gap-1 shrink-0">
-                          {!notif.isRead && (
-                            <button
-                              type="button"
-                              onClick={() => markAsRead(notif.id, userId)}
-                              className="p-1.5 rounded-lg text-[#6941F5] hover:bg-[#F0ECFF] bg-transparent border-none cursor-pointer"
-                              title="Mark as read"
-                            >
-                              <Check className="w-4 h-4" />
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => deleteNotification(notif.id, userId)}
-                            className="p-1.5 rounded-lg text-[#51607A] hover:text-[#DC2626] hover:bg-[#FEF2F2] bg-transparent border-none cursor-pointer"
-                            title="Delete notification"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
+                        <div className="space-y-3">
+                          {items.map((notif) => {
+                            const meta = getCategoryMeta(notif.type);
+                            const CatIcon = meta.icon;
+                            const isImportant = notif.priority === "HIGH" || notif.priority === "CRITICAL";
+
+                            return (
+                              <div
+                                key={notif.id}
+                                className={`p-4 sm:p-5 rounded-[18px] border transition-all flex items-start justify-between gap-4 ${
+                                  notif.isRead
+                                    ? "bg-white border-[#E9E2FF]"
+                                    : "bg-[#FAF8FF] border-[#6941F5]/35 shadow-2xs"
+                                }`}
+                              >
+                                <div className="flex items-start gap-3.5 min-w-0">
+                                  <div className="w-9 h-9 rounded-xl bg-white border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                                    <CatIcon className="w-4 h-4" />
+                                  </div>
+
+                                  <div className="min-w-0 space-y-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span
+                                        className={`px-2 py-0.2 rounded-full text-[10px] font-semibold border ${meta.badgeClass}`}
+                                      >
+                                        {meta.label}
+                                      </span>
+                                      {isImportant && (
+                                        <span className="px-2 py-0.2 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                          Priority
+                                        </span>
+                                      )}
+                                      <span className="text-[11px] text-[#51607A]">
+                                        {formatTime(notif.createdAt)}
+                                      </span>
+                                      {!notif.isRead && (
+                                        <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+                                      )}
+                                    </div>
+
+                                    <h3 className="text-sm font-bold text-[#17143F] m-0">
+                                      {notif.title}
+                                    </h3>
+                                    <p className="text-xs text-[#51607A] m-0 leading-relaxed">
+                                      {notif.message}
+                                    </p>
+
+                                    {notif.actionUrl && (
+                                      <div className="pt-1.5">
+                                        <Link
+                                          href={notif.actionUrl}
+                                          onClick={() => {
+                                            if (!notif.isRead) markAsRead(notif.id, userId);
+                                          }}
+                                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:underline no-underline"
+                                        >
+                                          <span>Open details</span>
+                                          <ExternalLink className="w-3 h-3" />
+                                        </Link>
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-1 shrink-0">
+                                  {!notif.isRead && (
+                                    <button
+                                      type="button"
+                                      onClick={() => markAsRead(notif.id, userId)}
+                                      className="p-1.5 rounded-lg text-[#6941F5] hover:bg-[#F0ECFF] bg-transparent border-none cursor-pointer"
+                                      title="Mark as read"
+                                    >
+                                      <Check className="w-4 h-4" />
+                                    </button>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => deleteNotification(notif.id, userId)}
+                                    className="p-1.5 rounded-lg text-[#51607A] hover:text-[#DC2626] hover:bg-[#FEF2F2] bg-transparent border-none cursor-pointer"
+                                    title="Delete notification"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Right Controls (5 cols): Channels & Devices */}
-            <div className="lg:col-span-5 space-y-6">
-              {/* Delivery Channels */}
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4 text-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-[#F0ECFF]">
-                  <div>
-                    <h2 className="text-base font-bold text-[#17143F] m-0">
-                      Delivery Channels
-                    </h2>
-                    <p className="text-[11px] text-[#51607A] m-0 mt-0.5">
-                      Control push alerts, email digests, and topic subscriptions.
-                    </p>
-                  </div>
-                  <Link
-                    href="/preferences"
-                    className="text-xs font-semibold text-[#6941F5] hover:underline no-underline flex items-center gap-1"
-                  >
-                    <Sliders className="w-3 h-3" />
-                    <span>Quiet hours</span>
-                  </Link>
-                </div>
-
-                {/* Browser Push Master Card */}
-                <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3">
-                  <div>
-                    <div className="font-bold text-[#17143F]">
-                      Browser Push Notifications
-                    </div>
-                    <div className="text-[11px] text-[#51607A] mt-0.5">
-                      Status:{" "}
-                      <strong className="text-[#17143F]">
-                        {preferences?.pushEnabled ? "Active" : "Off"}
-                      </strong>{" "}
-                      ({permissionState})
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={togglingPush}
-                    onClick={handleTogglePush}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer border-none transition-colors ${
-                      preferences?.pushEnabled
-                        ? "bg-white text-[#51607A] border border-[#E9E2FF] hover:text-[#17143F]"
-                        : "bg-[#6941F5] text-white hover:bg-[#5427D9]"
-                    }`}
-                  >
-                    {togglingPush
-                      ? "Updating..."
-                      : preferences?.pushEnabled
-                      ? "Disable"
-                      : "Enable"}
-                  </button>
-                </div>
-
-                {/* Topic Checkboxes */}
-                {preferences ? (
-                  <div className="space-y-2.5 pt-1">
-                    {[
-                      {
-                        key: "emailEnabled",
-                        label: "Email Notifications",
-                        desc: "Important alerts and account activity sent to your email.",
-                        val: Boolean(preferences.emailEnabled),
-                      },
-                      {
-                        key: "jobAlerts",
-                        label: "Matched Job Alerts",
-                        desc: "New roles matching your saved preferences and skills.",
-                        val: Boolean(preferences.jobAlerts),
-                      },
-                      {
-                        key: "resumeUpdates",
-                        label: "Resume Analysis Updates",
-                        desc: "Completion notices when ATS scans finish processing.",
-                        val: Boolean(preferences.resumeUpdates),
-                      },
-                      {
-                        key: "interviewReminders",
-                        label: "Interview Preparation Reminders",
-                        desc: "Practice schedules and session score summaries.",
-                        val: Boolean(preferences.interviewReminders),
-                      },
-                      {
-                        key: "subscriptionUpdates",
-                        label: "Billing & Payment Verification",
-                        desc: "Receipts, UTR status updates, and plan renewals.",
-                        val: Boolean(preferences.subscriptionUpdates),
-                      },
-                    ].map((pref) => (
-                      <label
-                        key={pref.key}
-                        className="p-3 rounded-xl bg-white border border-[#E9E2FF] flex items-center justify-between gap-3 cursor-pointer hover:border-[#6941F5]/30 transition-colors"
-                      >
-                        <div>
-                          <div className="font-semibold text-[#17143F]">
-                            {pref.label}
-                          </div>
-                          <div className="text-[11px] text-[#51607A]">
-                            {pref.desc}
-                          </div>
-                        </div>
-                        <input
-                          type="checkbox"
-                          checked={pref.val}
-                          onChange={() => handleTogglePref(pref.key, pref.val)}
-                          className="w-4 h-4 accent-[#6941F5] cursor-pointer shrink-0"
-                        />
-                      </label>
                     ))}
                   </div>
-                ) : (
-                  <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] text-[#51607A]">
-                    Sign in to load and persist notification topic preferences.
-                  </div>
                 )}
               </div>
 
-              {/* Registered Push Devices */}
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3 text-xs">
-                <div className="pb-2 border-b border-[#F0ECFF]">
-                  <h3 className="text-sm font-bold text-[#17143F] m-0">
-                    Registered Push Devices ({registeredDevices.length})
-                  </h3>
-                  <p className="text-[11px] text-[#51607A] m-0 mt-0.5">
-                    Browsers actively subscribed to web push notifications.
-                  </p>
-                </div>
-
-                {registeredDevices.length === 0 ? (
-                  <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] text-[#51607A]">
-                    No browser push endpoints registered for this account yet.
+              {/* Right Controls (5 cols): Channels & Devices Quick Card */}
+              <div className="lg:col-span-5 space-y-6">
+                {/* Delivery Channels Quick Card */}
+                <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4 text-xs">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#F0ECFF]">
+                    <div>
+                      <h2 className="text-base font-bold text-[#17143F] m-0">
+                        Delivery Channels
+                      </h2>
+                      <p className="text-[11px] text-[#51607A] m-0 mt-0.5">
+                        Control push alerts, email digests, and preferences.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("PREFERENCES")}
+                      className="text-xs font-semibold text-[#6941F5] hover:underline no-underline flex items-center gap-1 bg-transparent border-none cursor-pointer"
+                    >
+                      <Settings className="w-3 h-3" />
+                      <span>Full Settings</span>
+                    </button>
                   </div>
-                ) : (
-                  <div className="space-y-2">
-                    {registeredDevices.map((dev) => {
-                      const DevIcon = getDeviceIcon(dev.deviceType);
-                      return (
-                        <div
-                          key={dev.id || dev.endpoint}
-                          className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3"
+
+                  {/* Browser Push Master Switch */}
+                  <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-bold text-[#17143F]">
+                        Browser Push Notifications
+                      </div>
+                      <div className="text-[11px] text-[#51607A] mt-0.5">
+                        Status:{" "}
+                        <strong className="text-[#17143F]">
+                          {preferences?.pushEnabled ? "Active" : "Off"}
+                        </strong>{" "}
+                        ({permissionState})
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={togglingPush}
+                      onClick={handleTogglePush}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer border-none transition-colors ${
+                        preferences?.pushEnabled
+                          ? "bg-white text-[#51607A] border border-[#E9E2FF] hover:text-[#17143F]"
+                          : "bg-[#6941F5] text-white hover:bg-[#5427D9]"
+                      }`}
+                    >
+                      {togglingPush
+                        ? "Updating..."
+                        : preferences?.pushEnabled
+                        ? "Disable"
+                        : "Enable"}
+                    </button>
+                  </div>
+
+                  {/* Topic Checkboxes */}
+                  {preferences ? (
+                    <div className="space-y-2.5 pt-1">
+                      {[
+                        {
+                          key: "emailEnabled",
+                          label: "Email Notifications",
+                          desc: "Important alerts and account activity sent to your email.",
+                          val: Boolean(preferences.emailEnabled),
+                        },
+                        {
+                          key: "jobAlerts",
+                          label: "Matched Job Alerts",
+                          desc: "New roles matching your saved preferences and skills.",
+                          val: Boolean(preferences.jobAlerts),
+                        },
+                        {
+                          key: "resumeUpdates",
+                          label: "Resume Analysis Updates",
+                          desc: "Completion notices when ATS scans finish processing.",
+                          val: Boolean(preferences.resumeUpdates),
+                        },
+                        {
+                          key: "interviewReminders",
+                          label: "Interview Preparation Reminders",
+                          desc: "Practice schedules and session score summaries.",
+                          val: Boolean(preferences.interviewReminders),
+                        },
+                        {
+                          key: "subscriptionUpdates",
+                          label: "Billing & Payment Verification",
+                          desc: "Receipts, UTR status updates, and plan renewals.",
+                          val: Boolean(preferences.subscriptionUpdates),
+                        },
+                      ].map((pref) => (
+                        <label
+                          key={pref.key}
+                          className="p-3 rounded-xl bg-white border border-[#E9E2FF] flex items-center justify-between gap-3 cursor-pointer hover:border-[#6941F5]/30 transition-colors"
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <DevIcon className="w-4 h-4 text-[#6941F5] shrink-0" />
-                            <div className="min-w-0">
-                              <div className="font-semibold text-[#17143F] truncate">
-                                {dev.browser} on {dev.os}
-                              </div>
-                              <div className="text-[10px] text-[#51607A]">
-                                {dev.deviceType} · Active{" "}
-                                {formatTime(dev.lastActiveAt)}
-                              </div>
+                          <div>
+                            <div className="font-semibold text-[#17143F]">
+                              {pref.label}
+                            </div>
+                            <div className="text-[11px] text-[#51607A]">
+                              {pref.desc}
                             </div>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => revokeDevice(dev.endpoint, userId)}
-                            className="text-[11px] font-semibold text-[#DC2626] hover:underline bg-transparent border-none cursor-pointer shrink-0"
-                          >
-                            Revoke
-                          </button>
-                        </div>
-                      );
-                    })}
+                          <input
+                            type="checkbox"
+                            checked={pref.val}
+                            onChange={() => handleTogglePref(pref.key, pref.val)}
+                            className="w-4 h-4 accent-[#6941F5] cursor-pointer shrink-0"
+                          />
+                        </label>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] text-[#51607A]">
+                      Sign in to load and persist notification topic preferences.
+                    </div>
+                  )}
+                </div>
+
+                {/* Registered Push Devices */}
+                <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3 text-xs">
+                  <div className="pb-2 border-b border-[#F0ECFF]">
+                    <h3 className="text-sm font-bold text-[#17143F] m-0">
+                      Registered Push Devices ({registeredDevices.length})
+                    </h3>
+                    <p className="text-[11px] text-[#51607A] m-0 mt-0.5">
+                      Browsers actively subscribed to web push notifications.
+                    </p>
                   </div>
-                )}
+
+                  {registeredDevices.length === 0 ? (
+                    <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] text-[#51607A]">
+                      No browser push endpoints registered for this account yet. Click &quot;Enable&quot; above to connect this device.
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {registeredDevices.map((dev) => {
+                        const DevIcon = getDeviceIcon(dev.deviceType);
+                        return (
+                          <div
+                            key={dev.id || dev.endpoint}
+                            className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <DevIcon className="w-4 h-4 text-[#6941F5] shrink-0" />
+                              <div className="min-w-0">
+                                <div className="font-semibold text-[#17143F] truncate">
+                                  {dev.browser} on {dev.os}
+                                </div>
+                                <div className="text-[10px] text-[#51607A]">
+                                  {dev.deviceType} · Active{" "}
+                                  {formatTime(dev.lastActiveAt)}
+                                </div>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => revokeDevice(dev.endpoint, userId)}
+                              className="text-[11px] font-semibold text-[#DC2626] hover:underline bg-transparent border-none cursor-pointer shrink-0"
+                            >
+                              Revoke
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </HirevixAppShell>
@@ -544,4 +633,3 @@ export function NotificationsWorkspace() {
 }
 
 export default NotificationsWorkspace;
-

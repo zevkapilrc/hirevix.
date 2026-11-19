@@ -39,8 +39,8 @@ self.addEventListener("push", (event) => {
   const body = payload.body || payload.message || "New career opportunity matches your verified profile.";
   const actionUrl = payload.actionUrl || payload.data?.actionUrl || "/dashboard";
   const notificationId = payload.id || payload.notificationId || payload.data?.id || `push_${Date.now()}`;
-  const icon = payload.icon || "/icons/icon-192x192.png";
-  const badge = payload.badge || "/icons/badge-72x72.png";
+  const icon = payload.icon || "/logo-192.png";
+  const badge = payload.badge || "/favicon.ico";
   const tag = payload.tag || payload.data?.type || "hirevix-general";
 
   const options = {

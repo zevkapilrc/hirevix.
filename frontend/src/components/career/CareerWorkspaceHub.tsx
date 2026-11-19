@@ -1320,10 +1320,11 @@ export function CareerWorkspaceHub({
   // Detail Modal / Drawer state
   const [inspectingRole, setInspectingRole] = useState<CareerRoleItem | null>(null);
 
-  // Toggle milestone completion with persistence
+  // Toggle milestone completion with persistence and domain notification dispatch
   const toggleMilestone = (milestoneId: string) => {
     setCompletedMilestones((prev) => {
-      const updated = { ...prev, [milestoneId]: !prev[milestoneId] };
+      const willBeDone = !prev[milestoneId];
+      const updated = { ...prev, [milestoneId]: willBeDone };
       if (typeof window !== "undefined") {
         try {
           localStorage.setItem("hirevix_career_roadmap_milestones", JSON.stringify(updated));
@@ -1331,6 +1332,24 @@ export function CareerWorkspaceHub({
           console.warn("Failed saving milestone to localStorage", e);
         }
       }
+
+      if (willBeDone) {
+        // Dispatch domain notification event for verified milestone
+        fetch("/api/notifications", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: "default_user",
+            type: "GROWTH_PATH_UPDATE",
+            title: "Career Milestone Completed!",
+            message: `Milestone verified in your ${activeRole?.title || "Career"} roadmap. Keep progressing!`,
+            actionUrl: "/career",
+            priority: "NORMAL",
+            channels: ["IN_APP", "PUSH"],
+          }),
+        }).catch(() => {});
+      }
+
       return updated;
     });
   };

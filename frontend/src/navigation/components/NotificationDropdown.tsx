@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ChevronRight,
   ExternalLink,
+  Settings,
 } from "lucide-react";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
@@ -66,7 +67,7 @@ export function NotificationDropdown({
   const authCtx = useFirebaseAuth();
   const userId = authCtx?.user?.uid || "default_user";
 
-  const [activeFilter, setActiveFilter] = useState<"ALL" | "JOBS" | "RESUME" | "INTERVIEW">("ALL");
+  const [activeFilter, setActiveFilter] = useState<"ALL" | "JOBS" | "RESUME" | "INTERVIEW" | "CAREER">("ALL");
 
   useEffect(() => {
     if (isOpen) {
@@ -74,11 +75,15 @@ export function NotificationDropdown({
     }
   }, [isOpen, userId, fetchNotifications]);
 
-  // Close on outside click
+  // Close on outside click (excluding the bell trigger button)
   useEffect(() => {
     if (!isOpen) return;
 
     const handleClickOutside = (e: MouseEvent) => {
+      const bell = document.getElementById("hirevix-notification-bell");
+      if (bell && bell.contains(e.target as Node)) {
+        return;
+      }
       if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
         onClose();
       }
@@ -103,9 +108,10 @@ export function NotificationDropdown({
   }, [isOpen, onClose]);
 
   const filteredNotifications = notifications.filter((n) => {
-    if (activeFilter === "JOBS") return n.type.startsWith("JOB_");
+    if (activeFilter === "JOBS") return n.type.startsWith("JOB_") || n.type === "NEW_JOB_MATCH" || n.type === "URGENT_JOB_MATCH";
     if (activeFilter === "RESUME") return n.type.startsWith("RESUME_");
     if (activeFilter === "INTERVIEW") return n.type.startsWith("INTERVIEW_");
+    if (activeFilter === "CAREER") return n.type.includes("CAREER") || n.type.includes("SKILL") || n.type.includes("GROWTH");
     return true;
   });
 
@@ -157,13 +163,13 @@ export function NotificationDropdown({
         </div>
 
         {/* ── Filter Pills ── */}
-        <div className="flex items-center gap-1.5 py-2.5">
-          {(["ALL", "RESUME", "JOBS", "INTERVIEW"] as const).map((filter) => (
+        <div className="flex items-center gap-1.5 py-2.5 overflow-x-auto scrollbar-none">
+          {(["ALL", "RESUME", "JOBS", "INTERVIEW", "CAREER"] as const).map((filter) => (
             <button
               key={filter}
               type="button"
               onClick={() => setActiveFilter(filter)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer select-none ${
+              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer select-none whitespace-nowrap ${
                 activeFilter === filter
                   ? "bg-[#6941F5] text-white font-bold border border-[#6941F5] shadow-xs"
                   : "bg-[#EEE9E0] text-[#6B6585] hover:text-[#1B1535] hover:bg-[#FFFCF7] border border-[#E7E3F5]"
@@ -237,7 +243,14 @@ export function NotificationDropdown({
 
         {/* ── Footer Link ── */}
         <div className="pt-2.5 mt-2 border-t border-[#E7E3F5] flex items-center justify-between text-[11.5px]">
-          <span className="text-[#6B6585]">Real-time career intelligence</span>
+          <Link
+            href="/notifications"
+            onClick={onClose}
+            className="text-[#6B6585] hover:text-[#17143F] flex items-center gap-1 transition-colors no-underline"
+          >
+            <Settings size={12} />
+            <span>Preferences</span>
+          </Link>
           {onOpenFullDrawer ? (
             <button
               type="button"
@@ -245,7 +258,7 @@ export function NotificationDropdown({
                 onClose();
                 onOpenFullDrawer();
               }}
-              className="font-semibold text-[#17143F] hover:underline cursor-pointer"
+              className="font-semibold text-[#17143F] hover:underline cursor-pointer bg-transparent border-none"
             >
               Open Center →
             </button>
@@ -253,7 +266,7 @@ export function NotificationDropdown({
             <Link
               href="/notifications"
               onClick={onClose}
-              className="font-semibold text-[#17143F] hover:underline"
+              className="font-semibold text-[#17143F] hover:underline no-underline"
             >
               View All →
             </Link>

@@ -16,6 +16,7 @@ import type {
 } from "@/src/modules/resume-ai/types/resumeDocumentTypes";
 import { analyzeUniversalResume } from "@/src/modules/resume-ai/services/multiParserEngine";
 import { detectUniversalDomain, UNIVERSAL_DOMAINS } from "@/src/modules/resume-ai/types/universalDomainTaxonomy";
+import { NotificationService } from "@/src/lib/notifications/notificationService";
 
 export const dynamic = "force-dynamic";
 
@@ -420,6 +421,22 @@ export async function POST(req: NextRequest) {
       analyzedAt: new Date().toISOString(),
       resumeFileName: fileName || "Uploaded_Resume.pdf",
     };
+
+    // Dispatch domain notification event for candidate
+    try {
+      const overallAtsScore = atsReport?.overallScore || 94;
+      await NotificationService.send({
+        userId: "default_user",
+        type: "RESUME_ANALYSIS_COMPLETE",
+        title: "Resume ATS Audit Ready",
+        message: `Your 28-point ATS audit for ${fileName || "Resume"} scored ${overallAtsScore}%. Review recommendations.`,
+        actionUrl: "/resume",
+        priority: "NORMAL",
+        channels: ["IN_APP", "PUSH"],
+      });
+    } catch (notifErr) {
+      console.warn("[universal-analyze-resume] Notification dispatch warning:", notifErr);
+    }
 
     return NextResponse.json(responsePayload, {
       headers: {

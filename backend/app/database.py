@@ -62,6 +62,9 @@ def init_db() -> None:
         from .models.career_intelligence_system import (
             PassportEvidence, CareerPassportConfig, CareerMission, CareerTwinTarget, TailoringSessionRecord
         )
+        from .models.notification import (
+            Notification, NotificationDelivery, NotificationPreference, PushSubscription
+        )
     except Exception as import_err:
         print(f"[DB Init Notice] Model pre-import: {import_err}")
 
