@@ -105,8 +105,9 @@ export default function AdminLoginPage() {
       if (res.access_token) {
         setSuccess(true);
         toast.success("Administrator session authorized.");
+        const redirectPath = res.redirect_url || (res.role === "FINANCE_ADMIN" || res.admin?.role === "FINANCE_ADMIN" ? "/admin/finance/overview" : "/admin/overview");
         setTimeout(() => {
-          router.push("/admin");
+          router.push(redirectPath);
         }, 400);
         return;
       }
@@ -150,11 +151,12 @@ export default function AdminLoginPage() {
 
     setLoading(true);
     try {
-      await adminService.verify2FA(email.trim(), code, tempToken);
+      const authRes = await adminService.verify2FA(email.trim(), code, tempToken);
       setSuccess(true);
       toast.success("Security token authorized. Opening console...");
+      const redirectPath = authRes?.redirect_url || (authRes?.role === "FINANCE_ADMIN" || authRes?.admin?.role === "FINANCE_ADMIN" ? "/admin/finance/overview" : "/admin/overview");
       setTimeout(() => {
-        router.push("/admin");
+        router.push(redirectPath);
       }, 400);
     } catch (err: any) {
       setErrorMessage(err.message || "Invalid or expired verification code.");

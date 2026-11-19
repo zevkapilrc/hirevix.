@@ -8,6 +8,17 @@ const ADMIN_USER_KEY = "hv_admin_user";
 const LAST_ACTIVITY_KEY = "hv_admin_last_activity";
 const INACTIVITY_TIMEOUT_MS = 20 * 60 * 1000; // 20 minutes
 
+export type AdminRole = "SUPER_ADMIN" | "FINANCE_ADMIN";
+
+export interface AdminUserSession {
+  id: string;
+  name: string;
+  email: string;
+  role: AdminRole;
+  permissions?: string[];
+  redirect_url?: string;
+}
+
 export interface AdminUser {
   id: string;
   name: string;
@@ -178,6 +189,8 @@ export const adminService = {
     access_token?: string;
     refresh_token?: string;
     admin?: any;
+    role?: AdminRole;
+    redirect_url?: string;
   }> {
     const res = await fetch(`${BACKEND_URL}/api/admin/auth/login`, {
       method: "POST",
@@ -221,12 +234,50 @@ export const adminService = {
     return data;
   },
 
-  async verifyAdmin(): Promise<{ authenticated: boolean; admin: any }> {
+  async verifyAdmin(): Promise<{ authenticated: boolean; admin: any; role: AdminRole; permissions: string[]; redirect_url: string }> {
     const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/auth/verify`);
     if (!res.ok) {
       throw new Error(`Admin session expired or unauthorized (Status: ${res.status})`);
     }
-    return res.json();
+    const data = await res.json();
+    if (typeof window !== "undefined" && data.admin) {
+      sessionStorage.setItem(ADMIN_USER_KEY, JSON.stringify({
+        ...data.admin,
+        role: data.role || data.admin.role,
+        permissions: data.permissions || [],
+        redirect_url: data.redirect_url
+      }));
+    }
+    return data;
+  },
+
+  getStoredUser(): AdminUserSession | null {
+    if (typeof window === "undefined") return null;
+    const raw = sessionStorage.getItem(ADMIN_USER_KEY);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  },
+
+  isSuperAdmin(): boolean {
+    const user = this.getStoredUser();
+    return user?.role === "SUPER_ADMIN";
+  },
+
+  isFinanceAdmin(): boolean {
+    const user = this.getStoredUser();
+    return user?.role === "FINANCE_ADMIN";
+  },
+
+  hasPermission(permission: string): boolean {
+    const user = this.getStoredUser();
+    if (!user) return false;
+    if (user.role === "SUPER_ADMIN") return true;
+    if (!user.permissions) return false;
+    return user.permissions.includes(permission) || user.permissions.includes("admin.full_access");
   },
 
   async logout(): Promise<void> {
@@ -515,7 +566,7 @@ export const adminService = {
     return res.json();
   },
 
-  async inviteAdmin(email: string, name: string, role: string = "ADMIN", initialPassword?: string): Promise<any> {
+  async inviteAdmin(email: string, name: string, role: AdminRole = "FINANCE_ADMIN", initialPassword?: string): Promise<any> {
     const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/security/admins/invite`, {
       method: "POST",
       body: JSON.stringify({ email, name, role, initial_password: initialPassword }),
@@ -532,7 +583,33 @@ export const adminService = {
       method: "POST",
       body: JSON.stringify({ status, reason }),
     });
-    if (!res.ok) throw new Error("Failed to toggle admin status");
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Failed to toggle admin status" }));
+      throw new Error(err.detail || "Failed to toggle admin status");
+    }
+    return res.json();
+  },
+
+  async updateAdminRole(adminId: string, role: AdminRole, reason: string = "Administrative role change"): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/security/admins/${adminId}/role`, {
+      method: "POST",
+      body: JSON.stringify({ role, reason }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Failed to update admin role" }));
+      throw new Error(err.detail || "Failed to update admin role");
+    }
+    return res.json();
+  },
+
+  async deleteAdmin(adminId: string): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/security/admins/${adminId}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Failed to delete admin" }));
+      throw new Error(err.detail || "Failed to delete admin");
+    }
     return res.json();
   },
 
@@ -658,6 +735,104 @@ export const adminService = {
       body: JSON.stringify(streamData),
     });
     if (!res.ok) throw new Error("Failed to register taxonomy stream");
+    return res.json();
+  },
+
+  // ── DEDICATED FINANCE OPERATIONS (FINANCE_ADMIN & SUPER_ADMIN) ──
+  async getFinanceOverview(): Promise<{
+    success: boolean;
+    metrics: {
+      total_revenue_inr: number;
+      monthly_revenue_inr: number;
+      today_revenue_inr: number;
+      estimated_mrr_inr: number;
+      total_transactions_count: number;
+      approved_count: number;
+      pending_count: number;
+      rejected_count: number;
+      refunded_count: number;
+      total_refunded_amount_inr: number;
+      success_rate_pct: number;
+      gateway_status: string;
+      subscribers: {
+        free: number;
+        pro: number;
+        enterprise: number;
+        total_active_accounts: number;
+      };
+    };
+    recent_transactions: any[];
+  }> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/overview`);
+    if (!res.ok) throw new Error("Failed to load financial overview");
+    return res.json();
+  },
+
+  async getFinancePayments(search?: string, statusFilter?: string, plan?: string): Promise<any[]> {
+    const params = new URLSearchParams();
+    if (search) params.append("search", search);
+    if (statusFilter) params.append("status_filter", statusFilter);
+    if (plan && plan !== "ALL") params.append("plan", plan);
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/payments?${params.toString()}`);
+    if (!res.ok) throw new Error("Failed to load financial transaction ledger");
+    return res.json();
+  },
+
+  async getFinanceSubscriptions(): Promise<any[]> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/subscriptions`);
+    if (!res.ok) throw new Error("Failed to load customer subscription records");
+    return res.json();
+  },
+
+  async getFinanceRefunds(): Promise<any[]> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/refunds`);
+    if (!res.ok) throw new Error("Failed to load refund records");
+    return res.json();
+  },
+
+  async initiateRefund(paymentId: string, reason: string, amount?: number): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/refunds/initiate`, {
+      method: "POST",
+      body: JSON.stringify({ payment_id: paymentId, reason, amount }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Failed to initiate refund" }));
+      throw new Error(err.detail || "Failed to initiate refund workflow");
+    }
+    return res.json();
+  },
+
+  async getFinanceReconciliation(): Promise<{
+    gateway: string;
+    reconciliation_status: string;
+    total_records: number;
+    reconciled_count: number;
+    pending_count: number;
+    discrepancy_count: number;
+    matched_volume_inr: number;
+    last_synced_at: string;
+    discrepancy_items: any[];
+  }> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/reconciliation`);
+    if (!res.ok) throw new Error("Failed to load payment reconciliation data");
+    return res.json();
+  },
+
+  async getFinanceReports(): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/reports`);
+    if (!res.ok) throw new Error("Failed to load financial analytics reports");
+    return res.json();
+  },
+
+  async exportFinanceReport(): Promise<Blob> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/reports/export`);
+    if (!res.ok) throw new Error("Failed to export financial report CSV");
+    return res.blob();
+  },
+
+  async getFinanceAuditLogs(limit: number = 50): Promise<any[]> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/audit?limit=${limit}`);
+    if (!res.ok) throw new Error("Failed to load financial audit logs");
     return res.json();
   },
 };

@@ -25,7 +25,7 @@ class AdminUser(Base):
     email = Column(String(255), unique=True, index=True, nullable=False)
     name = Column(String(255), nullable=False)
     hashed_password = Column(String(255), nullable=False)
-    role = Column(String(32), default="ADMIN", nullable=False)  # SUPER_ADMIN, ADMIN, FINANCE_ADMIN, SUPPORT_ADMIN
+    role = Column(String(32), default="SUPER_ADMIN", nullable=False)  # Exactly two roles: SUPER_ADMIN, FINANCE_ADMIN
     
     # Mandatory 2FA Attributes
     totp_secret = Column(String(128), nullable=True)

@@ -42,46 +42,67 @@ interface NavGroup {
   }[];
 }
 
-const ADMIN_NAVIGATION: NavGroup[] = [
+const SUPER_ADMIN_NAVIGATION: NavGroup[] = [
   {
     title: "OVERVIEW",
     items: [
-      { label: "Console Overview", href: "/admin", icon: LayoutDashboard },
+      { label: "Console Overview", href: "/admin/overview", icon: LayoutDashboard },
     ],
   },
   {
-    title: "PLATFORM MANAGEMENT",
+    title: "PLATFORM GOVERNANCE",
     items: [
       { label: "Users & Accounts", href: "/admin/users", icon: Users },
       { label: "Organizations", href: "/admin/organizations", icon: Building2 },
       { label: "Careers & Taxonomy", href: "/admin/careers", icon: Compass },
       { label: "Resume Audits", href: "/admin/resumes", icon: FileText },
-      { label: "Job Market Engine", href: "/admin/jobs", icon: Briefcase },
+      { label: "Job Ingestion", href: "/admin/jobs", icon: Briefcase },
     ],
   },
   {
-    title: "OPERATIONS & FINANCE",
+    title: "OPERATIONS & REVENUE",
     items: [
       {
-        label: "Payments & UPI",
+        label: "Payment Transactions",
         href: "/admin/payments",
         icon: CreditCard,
-        badge: "Reviews",
-        badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
+        badge: "Ledger",
+        badgeColor: "bg-purple-100 text-[#5427D9] border-purple-200",
       },
       { label: "Subscriptions", href: "/admin/subscriptions", icon: CheckCircle2 },
-      { label: "Reports & Analytics", href: "/admin/analytics", icon: BarChart3 },
+      { label: "Refunds & Disputes", href: "/admin/finance/refunds", icon: ShieldAlert },
+      { label: "Revenue Analytics", href: "/admin/finance/reports", icon: BarChart3 },
       { label: "Support Desk", href: "/admin/support", icon: HelpCircle },
       { label: "Broadcast Notices", href: "/admin/notifications", icon: Bell },
     ],
   },
   {
-    title: "SYSTEM & GOVERNANCE",
+    title: "INFRASTRUCTURE & SECURITY",
     items: [
       { label: "System Telemetry", href: "/admin/system-health", icon: Activity },
-      { label: "Engine Telemetry", href: "/admin/ai", icon: Cpu },
-      { label: "Security & Audit Logs", href: "/admin/security", icon: ShieldCheck },
-      { label: "Platform Settings", href: "/admin/settings", icon: Settings },
+      { label: "AI Engine Telemetry", href: "/admin/ai", icon: Cpu },
+      { label: "Admins & Roles", href: "/admin/admins", icon: ShieldCheck },
+    ],
+  },
+];
+
+const FINANCE_ADMIN_NAVIGATION: NavGroup[] = [
+  {
+    title: "FINANCE OPERATIONS",
+    items: [
+      { label: "Finance Overview", href: "/admin/finance/overview", icon: LayoutDashboard },
+      {
+        label: "Payment Ledger",
+        href: "/admin/finance/payments",
+        icon: CreditCard,
+        badge: "Live",
+        badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+      },
+      { label: "Subscriptions", href: "/admin/finance/subscriptions", icon: CheckCircle2 },
+      { label: "Refunds & Disputes", href: "/admin/finance/refunds", icon: ShieldAlert },
+      { label: "Reconciliation Desk", href: "/admin/finance/reconciliation", icon: Activity },
+      { label: "Revenue Reports", href: "/admin/finance/reports", icon: BarChart3 },
+      { label: "Financial Audit Logs", href: "/admin/finance/audit-logs", icon: ShieldCheck },
     ],
   },
 ];
@@ -159,9 +180,40 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
+  const role: "SUPER_ADMIN" | "FINANCE_ADMIN" = adminUser?.role === "FINANCE_ADMIN" ? "FINANCE_ADMIN" : "SUPER_ADMIN";
+  const navigation = role === "FINANCE_ADMIN" ? FINANCE_ADMIN_NAVIGATION : SUPER_ADMIN_NAVIGATION;
+
+  // Allowed paths for Finance Admin
+  const isFinanceAllowed = (path: string) => {
+    return (
+      path.startsWith("/admin/finance") ||
+      path === "/admin/payments" ||
+      path === "/admin/subscriptions" ||
+      path.startsWith("/admin/payments/")
+    );
+  };
+
+  const isRestrictedForFinance = role === "FINANCE_ADMIN" && !isFinanceAllowed(pathname) && pathname !== "/admin";
+
+  if (isRestrictedForFinance) {
+    return (
+      <div className="min-h-screen bg-[#FAF8FF] flex items-center justify-center p-6">
+        <AccessRestricted
+          currentRole="FINANCE_ADMIN"
+          requiredRole="SUPER_ADMIN"
+          workspaceName="Hirevix Super Admin Governance"
+          onLogout={() => {
+            adminService.logout();
+            router.push("/admin/login");
+          }}
+        />
+      </div>
+    );
+  }
+
   // Compute active page title from navigation
-  let activePageTitle = "Console Overview";
-  for (const group of ADMIN_NAVIGATION) {
+  let activePageTitle = role === "FINANCE_ADMIN" ? "Finance Overview" : "Console Overview";
+  for (const group of navigation) {
     for (const item of group.items) {
       if (item.href === pathname || (item.href !== "/admin" && pathname.startsWith(item.href))) {
         activePageTitle = item.label;
@@ -190,9 +242,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {/* Header Branding */}
           <div className="h-16 px-6 border-b border-[#E9E2FF] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <HirevixLogo size="sm" showText={true} showBadge={false} href="/admin" isDark={false} />
-              <span className="px-2 py-0.5 rounded-md bg-[#F0ECFF] text-[#5427D9] border border-[#E9E2FF] text-[10px] font-bold uppercase tracking-wider">
-                Admin
+              <HirevixLogo size="sm" showText={true} showBadge={false} href={role === "FINANCE_ADMIN" ? "/admin/finance/overview" : "/admin/overview"} isDark={false} />
+              <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${
+                role === "FINANCE_ADMIN"
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                  : "bg-[#F0ECFF] text-[#5427D9] border-[#E9E2FF]"
+              }`}>
+                {role === "FINANCE_ADMIN" ? "Finance" : "Super Admin"}
               </span>
             </div>
             <button
@@ -205,7 +261,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           {/* Grouped Navigation Links */}
           <nav className="flex-1 overflow-y-auto px-3.5 py-4 space-y-6">
-            {ADMIN_NAVIGATION.map((group) => (
+            {navigation.map((group) => (
               <div key={group.title} className="space-y-1">
                 <div className="px-3 text-[10px] font-bold text-[#51607A]/80 uppercase tracking-[0.12em] mb-2">
                   {group.title}

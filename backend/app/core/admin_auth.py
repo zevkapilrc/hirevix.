@@ -63,66 +63,99 @@ def is_admin_email_authorized(email: Optional[str]) -> bool:
 
 
 class AdminRole(str, Enum):
+    """
+    Hirevix Final Administrative Roles.
+    Strictly supports exactly TWO administrative roles:
+    1. SUPER_ADMIN: Full platform authority.
+    2. FINANCE_ADMIN: Financial operations exclusively.
+    """
     SUPER_ADMIN = "SUPER_ADMIN"
-    ADMIN = "ADMIN"
-    INSTITUTION_ADMIN = "INSTITUTION_ADMIN"
     FINANCE_ADMIN = "FINANCE_ADMIN"
-    SUPPORT_ADMIN = "SUPPORT_ADMIN"
-    CONTENT_ADMIN = "CONTENT_ADMIN"
 
+
+# ── GRANULAR RBAC PERMISSIONS ──
+SUPER_ADMIN_PERMISSIONS: List[str] = [
+    # Universal Super Admin Master Permission
+    "admin.full_access",
+    
+    # Platform Governance & Telemetry
+    "platform.overview.read",
+    "platform.config.manage",
+    "platform.feature_flags.manage",
+    "platform.analytics.read",
+    "platform.announcements.manage",
+    
+    # Candidate & Account Management
+    "users.read",
+    "users.manage",
+    "users.suspend",
+    "users.activity.read",
+    
+    # All Five Core Product Modules
+    "modules.career.manage",
+    "modules.resume.manage",
+    "modules.interview.manage",
+    "modules.jobs.manage",
+    "modules.learning.manage",
+    
+    # AI Routing & Infrastructure
+    "ai.usage.read",
+    "ai.routing.manage",
+    "infra.health.read",
+    
+    # Financial Governance & Audits
+    "finance.overview.read",
+    "finance.payments.read",
+    "finance.subscriptions.read",
+    "finance.refunds.read",
+    "finance.refunds.initiate",
+    "finance.reconciliation.read",
+    "finance.reports.read",
+    "finance.reports.export",
+    "finance.audit.read",
+    
+    # Security & Administrator Governance
+    "security.audit.read",
+    "security.admins.manage",
+    "security.policies.manage",
+    
+    # Legacy Action Permission Keys (Preserved for compatibility)
+    "users:read", "users:write", "users:delete", "users:reset_password",
+    "payments:read", "payments:verify", "payments:write", "payments:override",
+    "subscriptions:read", "subscriptions:write", "subscriptions:override",
+    "resumes:read", "resumes:view_content",
+    "jobs:read", "jobs:write", "jobs:disable",
+    "ai:read", "ai:write", "ai:retry",
+    "notifications:read", "notifications:send",
+    "support:read", "support:reply",
+    "analytics:read",
+    "settings:read", "settings:write",
+    "security:read", "security:write",
+    "audit_logs:read",
+    "admins:manage"
+]
+
+FINANCE_ADMIN_PERMISSIONS: List[str] = [
+    # Exclusively Financial Operations Permissions
+    "finance.overview.read",
+    "finance.payments.read",
+    "finance.subscriptions.read",
+    "finance.refunds.read",
+    "finance.refunds.initiate",
+    "finance.reconciliation.read",
+    "finance.reports.read",
+    "finance.reports.export",
+    "finance.audit.read",
+    
+    # Legacy Financial Keys
+    "payments:read",
+    "subscriptions:read",
+    "analytics:read"
+]
 
 ROLE_PERMISSIONS: Dict[AdminRole, List[str]] = {
-    AdminRole.SUPER_ADMIN: [
-        "users:read", "users:write", "users:delete", "users:reset_password",
-        "payments:read", "payments:verify", "payments:write", "payments:override",
-        "subscriptions:read", "subscriptions:write", "subscriptions:override",
-        "resumes:read", "resumes:view_content",
-        "jobs:read", "jobs:write", "jobs:disable",
-        "ai:read", "ai:write", "ai:retry",
-        "notifications:read", "notifications:send",
-        "support:read", "support:reply",
-        "analytics:read",
-        "settings:read", "settings:write",
-        "security:read", "security:write",
-        "audit_logs:read",
-        "admins:manage"
-    ],
-    AdminRole.ADMIN: [
-        "users:read", "users:write", "users:reset_password",
-        "payments:read", "payments:verify", "payments:write",
-        "subscriptions:read", "subscriptions:write",
-        "resumes:read", "resumes:view_content",
-        "jobs:read", "jobs:write", "jobs:disable",
-        "ai:read", "ai:retry",
-        "notifications:read", "notifications:send",
-        "support:read", "support:reply",
-        "analytics:read",
-        "settings:read",
-        "audit_logs:read"
-    ],
-    AdminRole.INSTITUTION_ADMIN: [
-        "users:read",
-        "resumes:read",
-        "analytics:read",
-        "audit_logs:read"
-    ],
-    AdminRole.FINANCE_ADMIN: [
-        "payments:read", "payments:verify", "payments:write",
-        "subscriptions:read", "subscriptions:write",
-        "analytics:read",
-        "audit_logs:read"
-    ],
-    AdminRole.SUPPORT_ADMIN: [
-        "users:read", "users:reset_password",
-        "resumes:read", "resumes:view_content",
-        "support:read", "support:reply",
-        "notifications:read", "notifications:send",
-        "audit_logs:read"
-    ],
-    AdminRole.CONTENT_ADMIN: [
-        "jobs:read", "jobs:write", "jobs:disable",
-        "careers:read", "careers:write"
-    ]
+    AdminRole.SUPER_ADMIN: SUPER_ADMIN_PERMISSIONS,
+    AdminRole.FINANCE_ADMIN: FINANCE_ADMIN_PERMISSIONS,
 }
 
 
@@ -131,21 +164,35 @@ class AdminUserRecord:
         self.id = id
         self.email = email.lower().strip()
         self.name = name
-        self.role = role
+        self.role = role if isinstance(role, AdminRole) else AdminRole(role)
         self.status = status
         self.created_at = datetime.utcnow().isoformat()
         self.last_login_at = datetime.utcnow().isoformat()
+        self.permissions: List[str] = ROLE_PERMISSIONS.get(self.role, [])
+
+    def has_permission(self, permission: str) -> bool:
+        """Evaluate if caller possesses required permission or master super admin permission."""
+        if self.role == AdminRole.SUPER_ADMIN or "admin.full_access" in self.permissions:
+            return True
+        return permission in self.permissions
+
+    def get_redirect_url(self) -> str:
+        """Route to respective authorized landing console."""
+        if self.role == AdminRole.FINANCE_ADMIN:
+            return "/admin/finance/overview"
+        return "/admin/overview"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "id": self.id,
             "email": self.email,
             "name": self.name,
-            "role": self.role.value if isinstance(self.role, AdminRole) else str(self.role),
+            "role": self.role.value,
             "status": self.status,
             "created_at": self.created_at,
             "last_login_at": self.last_login_at,
-            "permissions": ROLE_PERMISSIONS.get(self.role if isinstance(self.role, AdminRole) else AdminRole(self.role), [])
+            "permissions": self.permissions,
+            "redirect_url": self.get_redirect_url(),
         }
 
 
@@ -161,16 +208,16 @@ DEFAULT_SEEDED_ADMINS = [
     {
         "id": "adm_super_02",
         "email": "admin@hirevix.com",
-        "name": "Hirevix Operations Admin",
+        "name": "Hirevix Operations Super Admin",
         "role": AdminRole.SUPER_ADMIN.value,
         "password": "HirevixAdmin@2026!"
     },
     {
-        "id": "adm_super_03",
-        "email": "admin@hirevix.ai",
-        "name": "Hirevix AI Systems Admin",
-        "role": AdminRole.ADMIN.value,
-        "password": "HirevixAdmin@2026!"
+        "id": "adm_fin_01",
+        "email": "finance@hirevix.com",
+        "name": "Hirevix Finance Administrator",
+        "role": AdminRole.FINANCE_ADMIN.value,
+        "password": "HirevixFinance@2026!"
     }
 ]
 
@@ -423,10 +470,15 @@ def authenticate_admin_step1(
     }
     if not is_prod:
         # Development / test mode convenience only; strictly omitted in production (SEC-08)
+        resolved_role = AdminRole(admin.role) if admin.role in AdminRole._value2member_map_ else AdminRole.SUPER_ADMIN
+        admin_rec = AdminUserRecord(admin.id, admin.email, admin.name, resolved_role, "ACTIVE")
         response_data["dev_code_hint"] = otp_code
         response_data["access_token"] = tokens["access_token"]
         response_data["refresh_token"] = tokens["refresh_token"]
-        response_data["admin"] = admin.to_dict()
+        response_data["admin"] = admin_rec.to_dict()
+        response_data["role"] = resolved_role.value
+        response_data["permissions"] = admin_rec.permissions
+        response_data["redirect_url"] = admin_rec.get_redirect_url()
         response_data["token_type"] = "bearer"
         response_data["expires_in"] = 900
         response_data["expires_at"] = tokens["expires_at"]
@@ -497,9 +549,14 @@ def verify_admin_step2_2fa(
     )
 
     tokens = create_admin_tokens(admin.email, admin.role)
+    resolved_role = AdminRole(admin.role) if admin.role in AdminRole._value2member_map_ else AdminRole.SUPER_ADMIN
+    admin_rec = AdminUserRecord(admin.id, admin.email, admin.name, resolved_role, "ACTIVE")
     return {
         **tokens,
-        "admin": admin.to_dict()
+        "admin": admin_rec.to_dict(),
+        "role": resolved_role.value,
+        "permissions": admin_rec.permissions,
+        "redirect_url": admin_rec.get_redirect_url()
     }
 
 
@@ -563,7 +620,7 @@ async def get_current_admin(
         id=admin.id,
         email=admin.email,
         name=admin.name,
-        role=AdminRole(admin.role) if admin.role in AdminRole._value2member_map_ else AdminRole.ADMIN,
+        role=AdminRole(admin.role) if admin.role in AdminRole._value2member_map_ else AdminRole.SUPER_ADMIN,
         status="ACTIVE" if admin.is_active else "SUSPENDED"
     )
 
@@ -578,3 +635,20 @@ def require_admin_role(required_roles: List[AdminRole]):
             )
         return admin
     return role_checker
+
+
+def require_permission(permission: str):
+    """
+    Enforce granular server-side administrative permission.
+    SUPER_ADMIN (with admin.full_access) has full authority across all domains.
+    FINANCE_ADMIN is strictly bounded to financial permissions.
+    Rejects any unauthorized request with HTTP 403 Forbidden.
+    """
+    async def permission_checker(admin: AdminUserRecord = Depends(get_current_admin)) -> AdminUserRecord:
+        if not admin.has_permission(permission):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Access denied: Role '{admin.role.value}' does not possess required permission '{permission}'."
+            )
+        return admin
+    return permission_checker

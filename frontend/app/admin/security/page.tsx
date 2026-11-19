@@ -34,7 +34,7 @@ export default function AdminSecurityPage() {
   const [inviteForm, setInviteForm] = useState({
     email: "",
     name: "",
-    role: "ADMIN",
+    role: "FINANCE_ADMIN",
   });
   const [inviting, setInviting] = useState(false);
   const [selectedLog, setSelectedLog] = useState<any | null>(null);
@@ -73,7 +73,7 @@ export default function AdminSecurityPage() {
       const res = await adminService.inviteAdmin(
         inviteForm.email,
         inviteForm.name,
-        inviteForm.role
+        inviteForm.role as any
       );
       toast.success(`Admin privileges granted to ${inviteForm.email}.`);
       if (res.temporary_password) {
@@ -535,21 +535,11 @@ export default function AdminSecurityPage() {
                   }
                   className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 py-2 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
                 >
-                  <option value="ADMIN">ADMIN - Full Platform Operations</option>
-                  <option value="SUPER_ADMIN">
-                    SUPER_ADMIN - Root Access & Admin Lifecycle
-                  </option>
-                  <option value="INSTITUTION_ADMIN">
-                    INSTITUTION_ADMIN - University Cohort View
-                  </option>
                   <option value="FINANCE_ADMIN">
-                    FINANCE_ADMIN - Payment Verification & Ledger
+                    FINANCE_ADMIN — Financial Operations & Ledger Exclusively
                   </option>
-                  <option value="SUPPORT_ADMIN">
-                    SUPPORT_ADMIN - Candidate Support Desk
-                  </option>
-                  <option value="CONTENT_ADMIN">
-                    CONTENT_ADMIN - Career Pathways & Taxonomy
+                  <option value="SUPER_ADMIN">
+                    SUPER_ADMIN — Full Platform Governance & Admin Lifecycle
                   </option>
                 </select>
               </div>

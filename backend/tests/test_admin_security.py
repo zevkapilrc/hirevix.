@@ -79,18 +79,18 @@ def setup_test_data():
     )
     db.add(super_admin)
 
-    # Create Support Agent (limited role)
-    support_admin = AdminUser(
-        id="adm_support",
-        email="support@hirevix.com",
-        name="Support Agent",
-        hashed_password=hash_password("Support123!"),
-        role=AdminRole.SUPPORT_ADMIN.value,
+    # Create Finance Admin (strictly financial operations role)
+    finance_admin = AdminUser(
+        id="adm_finance",
+        email="finance@hirevix.com",
+        name="Finance Officer",
+        hashed_password=hash_password("Finance123!"),
+        role=AdminRole.FINANCE_ADMIN.value,
         is_active=True,
         totp_secret="JBSWY3DPEHPK3PXP",
         failed_login_attempts=0,
     )
-    db.add(support_admin)
+    db.add(finance_admin)
 
     # Create Admin 2 for clean 2FA flow
     admin2 = AdminUser(
@@ -98,7 +98,7 @@ def setup_test_data():
         email="admin2@hirevix.com",
         name="Admin Two",
         hashed_password=hash_password("AdminPass123!"),
-        role=AdminRole.ADMIN.value,
+        role=AdminRole.SUPER_ADMIN.value,
         is_active=True,
         totp_secret="JBSWY3DPEHPK3PXP",
         failed_login_attempts=0,
@@ -223,22 +223,22 @@ def test_mandatory_2fa_and_lockout():
 
 
 def test_server_side_rbac_role_guarding():
-    """Verify that lower admin roles (Support) cannot access Super Admin endpoints."""
+    """Verify that Finance Admin cannot access Super Admin governance endpoints."""
     setup_test_data()
 
-    # Tokens for Support Agent
-    support_tokens = create_admin_tokens("support@hirevix.com", AdminRole.SUPPORT_ADMIN)
-    support_headers = {"Authorization": f"Bearer {support_tokens['access_token']}"}
+    # Tokens for Finance Admin
+    finance_tokens = create_admin_tokens("finance@hirevix.com", AdminRole.FINANCE_ADMIN)
+    finance_headers = {"Authorization": f"Bearer {finance_tokens['access_token']}"}
 
-    # Support agent cannot view admin accounts list
-    resp = client.get("/api/admin/security/admins", headers=support_headers)
-    assert resp.status_code == 403, f"Expected 403 Forbidden for SUPPORT_AGENT on admin list, got {resp.status_code}"
+    # Finance Admin cannot view admin accounts list
+    resp = client.get("/api/admin/security/admins", headers=finance_headers)
+    assert resp.status_code == 403, f"Expected 403 Forbidden for FINANCE_ADMIN on admin list, got {resp.status_code}"
 
-    # Support agent cannot invite new admins
+    # Finance Admin cannot invite new admins
     resp = client.post(
         "/api/admin/security/admins/invite",
-        headers=support_headers,
-        json={"email": "newbie@hirevix.com", "name": "Newbie", "role": "admin"},
+        headers=finance_headers,
+        json={"email": "newbie@hirevix.com", "name": "Newbie", "role": "FINANCE_ADMIN"},
     )
     assert resp.status_code == 403
 
