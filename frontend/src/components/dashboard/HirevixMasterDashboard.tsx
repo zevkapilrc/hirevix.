@@ -43,6 +43,7 @@ import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useSavedJobsStore } from "@/src/store/useSavedJobsStore";
 import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
+import { PersonalizedRecommendationsWidget } from "./PersonalizedRecommendationsWidget";
 
 export function HirevixMasterDashboard() {
   const { user } = useFirebaseAuth();
@@ -674,117 +675,9 @@ export function HirevixMasterDashboard() {
 
         {/* ── SECTION 4 & 5: NEXT ACTIONS & CHRONOLOGICAL TIMELINE (12 COLS) ── */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Personalized Next Actions (7 cols) */}
+          {/* Left: Personalized Next Actions / Recommendations (7 cols) */}
           <section className="lg:col-span-7 space-y-6">
-            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#E9E2FF] shadow-2xs">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E9E2FF]">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h2 className="text-base sm:text-lg font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
-                      Personalized Next Actions
-                    </h2>
-                    <p className="text-xs text-[#51607A] m-0 mt-0.5">
-                      Contextual recommendations calculated from your profile, diagnostics and goals.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 space-y-3.5">
-                {(data?.next_actions || [
-                  {
-                    id: "act-1",
-                    module: "resume",
-                    title: "Optimize resume bullet impact metrics",
-                    description: "Add quantifiable results (revenue, latency, users) to boost your ATS score from 74% to 85%+.",
-                    reason: "Because your ATS impact score is currently 68%",
-                    cta_label: "Audit in Resume Studio",
-                    cta_url: "/resume/analyze",
-                    priority: "high",
-                    badge: "High Priority",
-                  },
-                  {
-                    id: "act-2",
-                    module: "interview",
-                    title: `Run mock behavioral interview for ${targetRole}`,
-                    description: "Practice answering STAR-method situational prompts to build verbal confidence.",
-                    reason: "Because you haven't completed a mock interview this week",
-                    cta_label: "Practice Interview",
-                    cta_url: "/interview",
-                    priority: "medium",
-                    badge: "Readiness",
-                  },
-                  {
-                    id: "act-3",
-                    module: "jobs",
-                    title: "Apply to 3 matched full-time openings",
-                    description: "3 new software roles matching your skill profile were detected in the pipeline.",
-                    reason: "Based on 85%+ match with your active profile",
-                    cta_label: "View Matches",
-                    cta_url: "/jobs",
-                    priority: "high",
-                    badge: "Opportunities",
-                  },
-                ]).map((action: any) => {
-                  const modBadge = getModuleBadge(action.module);
-                  const isHigh = action.priority === "high";
-
-                  return (
-                    <div
-                      key={action.id}
-                      className="p-4 sm:p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] hover:border-[#6941F5]/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                    >
-                      <div className="space-y-1.5 flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${modBadge.color}`}
-                          >
-                            {modBadge.label}
-                          </span>
-                          {action.badge && (
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                isHigh
-                                  ? "bg-rose-100 text-rose-700 border border-rose-200"
-                                  : "bg-slate-100 text-slate-700 border border-slate-200"
-                              }`}
-                            >
-                              {action.badge}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="text-sm font-bold text-[#1B1535]">
-                          {action.title}
-                        </div>
-
-                        <p className="text-xs text-[#51607A] leading-relaxed m-0">
-                          {action.description}
-                        </p>
-
-                        {action.reason && (
-                          <div className="text-[11px] font-medium text-[#6941F5] flex items-center gap-1 pt-0.5">
-                            <span>↳</span>
-                            <span>{action.reason}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      <Link
-                        href={action.cta_url}
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold no-underline shrink-0 shadow-2xs transition-colors self-start sm:self-center"
-                      >
-                        <span>{action.cta_label}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <PersonalizedRecommendationsWidget />
 
             {/* Chronological Activity Timeline */}
             <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#E9E2FF] shadow-2xs">

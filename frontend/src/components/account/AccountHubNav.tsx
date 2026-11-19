@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   TrendingUp,
   Bookmark,
+  Sparkles,
 } from "lucide-react";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
@@ -21,6 +22,7 @@ import { paymentService } from "@/src/lib/services/paymentService";
 
 export type AccountHubTab =
   | "dashboard"
+  | "recommendations"
   | "profile"
   | "saved"
   | "progress"
@@ -73,6 +75,7 @@ export function AccountHubNav({ activeTab, subscriptionState }: AccountHubNavPro
     badge?: number;
   }> = [
     { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { id: "recommendations", label: "Recommendations", href: "/recommendations", icon: Sparkles },
     { id: "progress", label: "My Progress", href: "/dashboard/progress", icon: TrendingUp },
     { id: "saved", label: "Saved Items", href: "/dashboard/saved", icon: Bookmark },
     { id: "profile", label: "Profile", href: "/profile", icon: User },

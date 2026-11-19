@@ -65,6 +65,9 @@ def init_db() -> None:
         from .models.notification import (
             Notification, NotificationDelivery, NotificationPreference, PushSubscription
         )
+        from .models.recommendation import (
+            RecommendationItem, RecommendationFeedback, RecommendationPreferences
+        )
     except Exception as import_err:
         print(f"[DB Init Notice] Model pre-import: {import_err}")
 

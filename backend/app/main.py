@@ -24,6 +24,7 @@ from .routes import (
     payments,
     enterprise,
     dashboard,
+    recommendations,
 )
 from .routes import career_intelligence
 from .routes import career_dna
@@ -220,6 +221,10 @@ def create_app() -> FastAPI:
 
     app.include_router(notifications.router, prefix="/api/v1/notifications", tags=["notifications"])
     app.include_router(notifications.router, prefix="/notifications", tags=["notifications-legacy"])
+
+    # ── Recommendation Intelligence Engine ─────────────────────
+    app.include_router(recommendations.router, tags=["recommendations"])
+    app.include_router(recommendations.router, prefix="/api/v1", tags=["recommendations"])
 
     return app
 

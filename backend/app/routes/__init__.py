@@ -8,6 +8,7 @@ from . import (
     learning_path,
     notifications,
     progress,
+    recommendations,
 )
 
 # V1 resume routes are imported separately in main.py
@@ -23,5 +24,6 @@ __all__ = [
     "learning_path",
     "notifications",
     "progress",
+    "recommendations",
     "resume_v1",
 ]

@@ -37,6 +37,11 @@ from .notification import (
     NotificationPreference,
     PushSubscription,
 )
+from .recommendation import (
+    RecommendationItem,
+    RecommendationFeedback,
+    RecommendationPreferences,
+)
 
 __all__ = [
     # User
@@ -104,4 +109,8 @@ __all__ = [
     "NotificationDelivery",
     "NotificationPreference",
     "PushSubscription",
+    # Recommendation Intelligence Engine
+    "RecommendationItem",
+    "RecommendationFeedback",
+    "RecommendationPreferences",
 ]
