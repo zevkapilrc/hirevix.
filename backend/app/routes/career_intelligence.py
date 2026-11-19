@@ -24,6 +24,7 @@ from ..services.ai.candidate_intelligence_engine import candidate_intelligence_e
 from ..services.ai.career_path_engine import career_path_engine
 from ..core.auth_resolver import get_current_authenticated_user
 from ..services.career_intelligence_service import CareerIntelligenceService
+from ..services.career_path_adaptation import CareerPathAdaptationEngine
 from ..models.career_intelligence_system import CareerPassportConfig, CareerTwinTarget, CareerMission
 
 router = APIRouter()
@@ -805,4 +806,298 @@ def create_custom_mission(
     db.commit()
     db.refresh(m)
     return {"success": True, "data": {"id": m.id, "title": m.title, "status": m.status}}
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 4. CAREER EXPLORER, ADAPTIVE PATH ENGINE & TRANSPARENT READINESS
+# ══════════════════════════════════════════════════════════════════════════════
+
+@router.get("/roles")
+def get_career_roles_catalog(
+    search: Optional[str] = None,
+    domain: Optional[str] = None,
+    level: Optional[str] = None,
+    page: int = 1,
+    limit: int = 20,
+):
+    """
+    Returns curated, versioned multi-domain Career Roles Catalog
+    across Technology, AI, Data Science, Cybersecurity, Cloud, Product,
+    Design, Finance, Healthcare, Law, Agriculture, and Operations.
+    """
+    try:
+        catalog = CareerPathAdaptationEngine.get_roles_catalog(
+            search=search,
+            domain=domain,
+            level=level,
+            page=page,
+            limit=limit,
+        )
+        return {"success": True, "data": catalog}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/roles/{role_id}")
+def get_career_role_details(role_id: str):
+    """
+    Returns complete structured profile for a specific career role,
+    including core responsibilities, skills, progression, and learning requirements.
+    """
+    role = CareerPathAdaptationEngine.get_role_by_id(role_id)
+    if not role:
+        raise HTTPException(status_code=404, detail=f"Role with ID '{role_id}' not found.")
+    return {"success": True, "data": role}
+
+
+@router.post("/roles/compare")
+def compare_career_roles_matrix(
+    payload: Dict[str, Any] = Body(...),
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Compares 2 to 4 roles side by side across skills, responsibilities,
+    learning curves, and user competency alignment.
+    """
+    role_ids = payload.get("role_ids", [])
+    if not role_ids or len(role_ids) < 2:
+        raise HTTPException(status_code=400, detail="Please provide at least 2 role identifiers to compare.")
+
+    user_skills = payload.get("user_skills")
+    if not user_skills:
+        user = resolve_user_from_request(db, authorization=authorization)
+        if user:
+            profile = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+            if profile and profile.core_skills:
+                user_skills = profile.core_skills
+
+    try:
+        comp = CareerPathAdaptationEngine.compare_roles(role_ids, user_skills=user_skills)
+        return {"success": True, "data": comp}
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/roles/save")
+def save_role_to_targets(
+    payload: Dict[str, Any] = Body(...),
+    user: User = Depends(get_current_authenticated_user),
+    db: Session = Depends(get_db),
+):
+    """Saves a career role to candidate's tracked targets."""
+    role_title = payload.get("title") or payload.get("target_role")
+    if not role_title:
+        raise HTTPException(status_code=400, detail="Role title is required.")
+
+    profile = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+    if not profile:
+        profile = CareerProfile(user_id=user.id, target_roles=[role_title])
+        db.add(profile)
+    else:
+        existing = profile.target_roles or []
+        if role_title not in existing:
+            profile.target_roles = existing + [role_title]
+    
+    db.commit()
+    return {"success": True, "message": f"'{role_title}' saved to target roles."}
+
+
+@router.post("/path/generate")
+def generate_personalized_career_path_endpoint(
+    payload: Dict[str, Any] = Body(...),
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Generates a structured, evidence-grounded 4-stage personalized Career Path
+    with realistic milestones, capstones, and timeline derived strictly from weekly hours.
+    """
+    target_role = payload.get("target_role", "AI Systems Engineer")
+    weekly_hours = int(payload.get("weekly_hours", 10))
+    current_level = payload.get("current_level", "Junior")
+    current_skills = payload.get("current_skills")
+
+    if not current_skills:
+        user = resolve_user_from_request(db, authorization=authorization)
+        if user:
+            profile = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+            if profile and profile.core_skills:
+                current_skills = profile.core_skills
+
+    try:
+        path = CareerPathAdaptationEngine.generate_personalized_career_path(
+            target_role=target_role,
+            current_skills=current_skills,
+            weekly_hours=weekly_hours,
+            current_level=current_level,
+        )
+        return {"success": True, "data": path}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/path/adapt")
+def adapt_career_path_endpoint(
+    payload: Dict[str, Any] = Body(...),
+    user: User = Depends(get_current_authenticated_user),
+    db: Session = Depends(get_db),
+):
+    """
+    Adapts an existing Career Path:
+    - Strictly preserves completed milestones and stages
+    - Unlocks newly eligible stages when prerequisites are met
+    - Recalculates remaining effort and timeline based on weekly hours
+    - Explains what adapted and why
+    """
+    existing_path = payload.get("existing_path")
+    if not existing_path:
+        raise HTTPException(status_code=400, detail="Existing path object is required for adaptation.")
+
+    completed_ids = payload.get("completed_milestone_ids", [])
+    weekly_hours = payload.get("weekly_hours")
+
+    # Fetch newly attached user evidence to automatically link
+    evidence = CareerIntelligenceService.list_evidence(db, user.id)
+
+    try:
+        adapted = CareerPathAdaptationEngine.adapt_career_path(
+            existing_path=existing_path,
+            completed_milestone_ids=completed_ids,
+            new_evidence=evidence,
+            weekly_hours=weekly_hours,
+        )
+        return {"success": True, "data": adapted}
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/path/active")
+def get_active_career_path(
+    user: User = Depends(get_current_authenticated_user),
+    db: Session = Depends(get_db),
+):
+    """
+    Retrieves the candidate's active Career Path and progress.
+    If none saved, generates one dynamically based on their primary Career Twin target.
+    """
+    twin = CareerIntelligenceService.get_or_create_twin(db, user)
+    target_role = twin.get("target_role", "AI Systems Engineer")
+    evidence = CareerIntelligenceService.list_evidence(db, user.id)
+    profile = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+
+    current_skills = profile.core_skills if profile and profile.core_skills else [e["skill_name"] for e in evidence]
+
+    path = CareerPathAdaptationEngine.generate_personalized_career_path(
+        target_role=target_role,
+        current_skills=current_skills,
+        weekly_hours=12,
+        current_level=profile.career_level if profile and profile.career_level else "Junior",
+    )
+
+    return {"success": True, "data": path}
+
+
+@router.get("/readiness/breakdown")
+def get_career_readiness_breakdown(
+    target_role: Optional[str] = None,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Calculates and returns a fully transparent 6-dimensional Career Readiness evaluation:
+    1. Technical Skill Coverage (30%)
+    2. Skill Proficiency & Depth (20%)
+    3. Practical Project Evidence (20%)
+    4. Relevant Experience & Work History (15%)
+    5. Education & Certifications (10%)
+    6. Interview & Communication Readiness (5%)
+    """
+    user = resolve_user_from_request(db, authorization=authorization)
+    if user:
+        twin = CareerIntelligenceService.get_or_create_twin(db, user, target_role_override=target_role)
+        evidence = CareerIntelligenceService.list_evidence(db, user.id)
+        profile_row = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+        profile_dict = {
+            "experienceYears": profile_row.experience_years if profile_row else 0,
+            "interviewReadinessScore": profile_row.interview_readiness_score if profile_row else 65,
+            "projects": profile_row.project_entries if profile_row else [],
+        }
+    else:
+        twin = {"target_role": target_role or "AI Systems Engineer", "readiness_score": 45}
+        evidence = []
+        profile_dict = {"experienceYears": 0, "interviewReadinessScore": 60, "projects": []}
+
+    breakdown = CareerPathAdaptationEngine.calculate_transparent_readiness(
+        twin=twin,
+        evidence_list=evidence,
+        profile=profile_dict,
+    )
+    return {"success": True, "data": breakdown}
+
+
+@router.get("/skills/gap")
+def get_career_skills_gap(
+    target_role: Optional[str] = None,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Detailed skill gap matrix comparing verified candidate competencies vs target role requirements.
+    Categorizes skills by verification tier: self_reported, resume_extracted, assessment_completed, evidence_verified.
+    """
+    role_name = target_role or "AI Systems Engineer"
+    role_obj = None
+    for r in CareerPathAdaptationEngine.get_roles_catalog()["items"]:
+        if r["title"].lower() == role_name.lower() or r["id"].lower() == role_name.lower():
+            role_obj = r
+            break
+    if not role_obj:
+        role_obj = CareerPathAdaptationEngine.get_role_by_id("ai-systems-engineer")
+
+    user = resolve_user_from_request(db, authorization=authorization)
+    verified_map: Dict[str, str] = {}
+    if user:
+        evidence = CareerIntelligenceService.list_evidence(db, user.id)
+        for ev in evidence:
+            sname = ev.get("skill_name", "").lower()
+            verified_map[sname] = ev.get("verification_status", "evidence_attached")
+
+        profile = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+        if profile and profile.core_skills:
+            for s in profile.core_skills:
+                if s.lower() not in verified_map:
+                    verified_map[s.lower()] = "resume_extracted"
+
+    gap_items = []
+    for s in role_obj["required_skills"]:
+        s_lower = s.lower()
+        if s_lower in verified_map:
+            v_status = verified_map[s_lower]
+            has_skill = True
+        else:
+            v_status = "unverified_gap"
+            has_skill = False
+
+        gap_items.append({
+            "skill": s,
+            "required_for": role_obj["title"],
+            "has_competency": has_skill,
+            "verification_status": v_status,
+            "priority": "Critical" if not has_skill else "Maintained",
+            "recommended_action": f"Complete challenge for {s} to earn verified Passport badge." if not has_skill else "Evidence verified.",
+        })
+
+    return {
+        "success": True,
+        "target_role": role_obj["title"],
+        "total_required": len(role_obj["required_skills"]),
+        "verified_count": sum(1 for g in gap_items if g["has_competency"]),
+        "gap_matrix": gap_items,
+    }
+
 
