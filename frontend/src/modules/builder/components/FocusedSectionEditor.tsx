@@ -282,6 +282,7 @@ export function FocusedSectionEditor({
 
         {(activeSection === "technicalSkills" || activeSection === "softSkills") && (
           <SkillsEditor
+            initialCategory={activeSection === "softSkills" ? "soft" : "technical"}
             skills={resumeData.skills}
             onChange={(updated) =>
               onUpdateResumeData((prev) => ({

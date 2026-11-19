@@ -102,10 +102,12 @@ export function ResumeStudioWorkspace() {
   });
 
   // ── Autosave ──
-  const { status: saveStatus, forceSave: triggerSaveNow } = useAutosave({
+  const { status: saveStatus, lastSavedFormatted, forceSave: triggerSaveNow } = useAutosave({
     resumeData,
     templateId,
     themeId,
+    font,
+    spacing,
     docTitle,
   });
 
@@ -257,6 +259,7 @@ export function ResumeStudioWorkspace() {
           docTitle={docTitle}
           onUpdateDocTitle={setDocTitle}
           saveStatus={saveStatus}
+          lastSavedFormatted={lastSavedFormatted}
           qualityScore={qualityReport.score}
           canUndo={canUndo}
           canRedo={canRedo}

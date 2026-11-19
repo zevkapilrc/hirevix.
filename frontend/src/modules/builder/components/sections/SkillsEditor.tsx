@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Plus, X, Tag } from "lucide-react";
 import { SkillCategoryMap } from "@/src/modules/templates/types/template-types";
+
+export type SkillCategoryKey = "technical" | "frameworks" | "tools" | "languages" | "soft";
 
 interface SkillsEditorProps {
   skills: SkillCategoryMap | Record<string, string[]>;
   onChange: (updated: SkillCategoryMap) => void;
+  initialCategory?: SkillCategoryKey;
 }
-
-type SkillCategoryKey = "technical" | "frameworks" | "tools" | "languages" | "soft";
 
 const CATEGORY_LABELS: Record<SkillCategoryKey, string> = {
   technical: "Technical & Core Skills",
@@ -27,9 +28,15 @@ const SUGGESTED_SKILLS: Record<SkillCategoryKey, string[]> = {
   soft: ["Cross-functional Leadership", "Agile / Scrum", "Technical Mentorship", "Stakeholder Communication", "Problem Solving"],
 };
 
-export function SkillsEditor({ skills, onChange }: SkillsEditorProps) {
-  const [activeCategory, setActiveCategory] = useState<SkillCategoryKey>("technical");
+export function SkillsEditor({ skills, onChange, initialCategory = "technical" }: SkillsEditorProps) {
+  const [activeCategory, setActiveCategory] = useState<SkillCategoryKey>(initialCategory);
   const [newSkillInput, setNewSkillInput] = useState("");
+
+  useEffect(() => {
+    if (initialCategory) {
+      setActiveCategory(initialCategory);
+    }
+  }, [initialCategory]);
 
   // Normalize skill map
   const skillMap: SkillCategoryMap = {

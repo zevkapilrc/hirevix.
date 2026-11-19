@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   X,
   ShieldCheck,
@@ -36,6 +36,15 @@ export function QualityAssistantDrawer({
   const report: QualityReport = useMemo(() => {
     return evaluateResumeQuality(resumeData);
   }, [resumeData]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -79,6 +88,7 @@ export function QualityAssistantDrawer({
 
           <button
             type="button"
+            data-testid="quality-drawer-close-btn"
             onClick={onClose}
             className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#E9E2FF]/60 transition-colors border-none bg-transparent cursor-pointer"
             aria-label="Close quality assistant"

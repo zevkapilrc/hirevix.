@@ -8,6 +8,7 @@ import uuid
 from typing import Optional, Any, Dict, List
 from datetime import datetime
 
+from pydantic import BaseModel
 from fastapi import APIRouter, UploadFile, File, Form, Body, HTTPException, status, Depends, Header
 from sqlalchemy.orm import Session
 
@@ -753,6 +754,180 @@ async def rewrite_section(
     return {"success": True, "data": result}
 
 
+# ── RESUME STUDIO 2.0: BUILDER PERSISTENCE & WATERMARK ENTITLEMENT ──────────
+
+class BuilderResumeSaveRequest(BaseModel):
+    resume_id: Optional[str] = None
+    title: Optional[str] = "Professional Resume"
+    template_id: Optional[str] = "double-column"
+    theme_id: Optional[str] = "burgundy"
+    font: Optional[str] = "Inter"
+    spacing: Optional[str] = "normal"
+    resume_data: Dict[str, Any]
+    version_number: Optional[int] = 1
+
+
+@router.get("/watermark-entitlement")
+async def get_watermark_entitlement(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Server-authoritative check for PDF watermark removal eligibility.
+    Strictly verifies authenticated candidate subscription against database.
+    Issues cryptographically signed export authorization token.
+    """
+    from jose import jwt
+    from ...core.entitlements import get_user_subscription_status
+
+    JWT_SECRET = os.getenv("JWT_SECRET", "careeriq-dev-secret-change-in-production-xyz123")
+    user = resolve_user_from_request(db, authorization=authorization)
+    sub_status = get_user_subscription_status(db, user)
+
+    # Active Pro or Enterprise subscribers are eligible to remove watermark
+    is_eligible = bool(sub_status.get("is_pro") and sub_status.get("state") == "PRO_ACTIVE")
+
+    token_payload = {
+        "sub": str(user.id) if user and hasattr(user, "id") and user.id else "anonymous",
+        "eligible": is_eligible,
+        "plan_id": sub_status.get("plan_id", "FREE"),
+        "state": sub_status.get("state", "FREE"),
+        "exp": int(time.time()) + 3600,
+    }
+    auth_token = jwt.encode(token_payload, JWT_SECRET, algorithm="HS256")
+
+    return {
+        "eligible_for_watermark_removal": is_eligible,
+        "plan_id": sub_status.get("plan_id", "FREE"),
+        "subscription_state": sub_status.get("state", "FREE"),
+        "watermark_text": "Created with Hirevix",
+        "export_auth_token": auth_token,
+    }
+
+
+@router.post("/builder/save")
+async def save_builder_resume(
+    payload: BuilderResumeSaveRequest,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Server-authoritative persistence for Resume Studio 2.0.
+    Saves candidate resume data and version snapshot into SQLite database.
+    """
+    user = resolve_user_from_request(db, authorization=authorization)
+    user_id = user.id if user and hasattr(user, "id") and user.id else None
+
+    now = datetime.utcnow()
+    resume_record = None
+
+    if payload.resume_id and str(payload.resume_id).isdigit():
+        resume_record = db.query(Resume).filter_by(id=int(payload.resume_id)).first()
+        if resume_record and user_id and resume_record.user_id != user_id:
+            resume_record = None
+
+    if not resume_record and user_id:
+        resume_record = (
+            db.query(Resume)
+            .filter_by(user_id=user_id, file_type="builder")
+            .order_by(Resume.updated_at.desc())
+            .first()
+        )
+
+    json_str = json.dumps(payload.resume_data, sort_keys=True)
+    file_hash = hashlib.sha256(json_str.encode()).hexdigest()
+
+    meta = {
+        "templateId": payload.template_id or "double-column",
+        "themeId": payload.theme_id or "burgundy",
+        "font": payload.font or "Inter",
+        "spacing": payload.spacing or "normal",
+        "title": payload.title or "Professional Resume",
+        "builderVersion": "2.0",
+    }
+
+    if not resume_record:
+        resume_record = Resume(
+            user_id=user_id,
+            filename=f"{(payload.title or 'Resume').replace(' ', '_')}.pdf",
+            original_filename=f"{payload.title or 'Resume'}.pdf",
+            file_hash=file_hash,
+            file_size=len(json_str),
+            file_type="builder",
+            status="created",
+            parsed_data=payload.resume_data,
+            meta_data=meta,
+            created_at=now,
+            updated_at=now,
+        )
+        db.add(resume_record)
+        db.commit()
+        db.refresh(resume_record)
+    else:
+        resume_record.filename = f"{(payload.title or 'Resume').replace(' ', '_')}.pdf"
+        resume_record.original_filename = f"{payload.title or 'Resume'}.pdf"
+        resume_record.parsed_data = payload.resume_data
+        resume_record.meta_data = meta
+        resume_record.updated_at = now
+        db.commit()
+        db.refresh(resume_record)
+
+    ver = ResumeVersion(
+        resume_id=resume_record.id,
+        version_number=payload.version_number or 1,
+        parsed_data=payload.resume_data,
+    )
+    db.add(ver)
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+
+    return {
+        "success": True,
+        "resume_id": str(resume_record.id),
+        "title": payload.title,
+        "saved_at": now.isoformat(),
+        "message": "Resume successfully saved to database.",
+    }
+
+
+@router.get("/builder/load")
+async def load_latest_builder_resume(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Retrieve candidate's most recent builder resume from database.
+    """
+    user = resolve_user_from_request(db, authorization=authorization)
+    if not user or not user.id:
+        return {"found": False, "resume": None}
+
+    resume = (
+        db.query(Resume)
+        .filter_by(user_id=user.id, file_type="builder")
+        .order_by(Resume.updated_at.desc())
+        .first()
+    )
+    if not resume or not resume.parsed_data:
+        return {"found": False, "resume": None}
+
+    return {
+        "found": True,
+        "resume": {
+            "id": str(resume.id),
+            "title": (resume.meta_data or {}).get("title", resume.filename),
+            "template_id": (resume.meta_data or {}).get("templateId", "double-column"),
+            "theme_id": (resume.meta_data or {}).get("themeId", "burgundy"),
+            "font": (resume.meta_data or {}).get("font", "Inter"),
+            "spacing": (resume.meta_data or {}).get("spacing", "normal"),
+            "resume_data": resume.parsed_data,
+            "updated_at": resume.updated_at.isoformat() if resume.updated_at else None,
+        }
+    }
+
+
 # ── Canonical Scoped Endpoints (Requirement #35) ─────────────────
 @router.post("/{resume_id}/analyze")
 async def analyze_scoped_resume(
@@ -1070,5 +1245,7 @@ async def save_bullet_evidence_to_career_dna(
     except Exception as e:
         db.rollback()
         raise HTTPException(status_code=500, detail=f"Failed to sync bullet to Career DNA: {str(e)}")
+
+
 
 

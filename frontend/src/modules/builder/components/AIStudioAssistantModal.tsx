@@ -53,6 +53,15 @@ export function AIStudioAssistantModal({
     }
   }, [isOpen, originalText, initialMode]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isOpen, onClose]);
+
   const generateSuggestion = (text: string, currentMode: AIStudioMode) => {
     setIsGenerating(true);
     setTimeout(() => {
@@ -100,6 +109,7 @@ export function AIStudioAssistantModal({
 
           <button
             type="button"
+            data-testid="ai-modal-close-btn"
             onClick={onClose}
             className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#E9E2FF]/60 transition-colors cursor-pointer border-none bg-transparent"
             title="Close Assistant"
@@ -254,6 +264,7 @@ export function AIStudioAssistantModal({
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-[#E9E2FF] bg-[#FFFFFF]">
           <button
             type="button"
+            data-testid="ai-modal-reject-btn"
             onClick={onClose}
             className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-semibold text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F] transition-colors cursor-pointer border border-transparent hover:border-[#E9E2FF]"
           >

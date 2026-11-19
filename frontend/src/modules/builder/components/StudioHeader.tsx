@@ -29,6 +29,7 @@ interface StudioHeaderProps {
   docTitle: string;
   onUpdateDocTitle: (newTitle: string) => void;
   saveStatus: AutosaveStatus;
+  lastSavedFormatted?: string;
   qualityScore: number;
   canUndo: boolean;
   canRedo: boolean;
@@ -49,6 +50,7 @@ export function StudioHeader({
   docTitle,
   onUpdateDocTitle,
   saveStatus,
+  lastSavedFormatted,
   qualityScore,
   canUndo,
   canRedo,
@@ -80,31 +82,58 @@ export function StudioHeader({
     switch (saveStatus) {
       case "saving":
         return (
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#6941F5]">
+          <span
+            data-testid="studio-save-status-badge"
+            className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6941F5]"
+            title="Persisting changes to server..."
+          >
             <RefreshCw className="w-3 h-3 animate-spin" />
             <span className="hidden sm:inline">Saving...</span>
           </span>
         );
       case "saved":
         return (
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#10B981]">
-            <Cloud className="w-3 h-3" />
-            <span className="hidden sm:inline">Saved</span>
+          <span
+            data-testid="studio-save-status-badge"
+            className="flex items-center gap-1.5 text-[11px] font-semibold text-[#10B981]"
+            title={lastSavedFormatted || "All changes saved securely"}
+          >
+            <Cloud className="w-3.5 h-3.5 text-[#10B981]" />
+            <span className="hidden sm:inline">{lastSavedFormatted || "Saved"}</span>
+          </span>
+        );
+      case "unsaved":
+        return (
+          <span
+            data-testid="studio-save-status-badge"
+            className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-600"
+            title="Unsaved changes pending auto-save..."
+          >
+            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+            <span className="hidden sm:inline">Unsaved</span>
           </span>
         );
       case "error":
         return (
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#EF4444]">
-            <CloudOff className="w-3 h-3" />
+          <span
+            data-testid="studio-save-status-badge"
+            className="flex items-center gap-1.5 text-[11px] font-semibold text-red-600"
+            title="Save failed. Your data is backed up locally."
+          >
+            <CloudOff className="w-3.5 h-3.5 text-red-600" />
             <span className="hidden sm:inline">Save Failed</span>
           </span>
         );
       case "offline":
       default:
         return (
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#51607A]">
-            <Cloud className="w-3 h-3 text-[#51607A]" />
-            <span className="hidden sm:inline">Local</span>
+          <span
+            data-testid="studio-save-status-badge"
+            className="flex items-center gap-1.5 text-[11px] font-semibold text-[#51607A]"
+            title="Working offline. Changes cached in local storage."
+          >
+            <Cloud className="w-3.5 h-3.5 text-[#51607A]" />
+            <span className="hidden sm:inline">Offline (Saved)</span>
           </span>
         );
     }
@@ -179,7 +208,7 @@ export function StudioHeader({
           )}
         </div>
 
-        {/* Save indicator */}
+        {/* Save indicator badge */}
         <div className="pl-1 sm:pl-2">{getSaveBadge()}</div>
       </div>
 
@@ -261,9 +290,10 @@ export function StudioHeader({
         {/* Download PDF Primary Action */}
         <button
           type="button"
+          data-testid="studio-download-pdf-btn"
           onClick={onDownloadPDF}
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
-          title="Print & Download PDF"
+          title="Print & Download PDF (Ctrl+P)"
         >
           <Download className="w-3.5 h-3.5" />
           <span className="hidden xs:inline">Download PDF</span>

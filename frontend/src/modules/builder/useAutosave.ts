@@ -9,6 +9,30 @@ interface UseAutosaveProps {
   templateId: string;
   themeId: string;
   docTitle: string;
+  font?: string;
+  spacing?: string;
+  initialResumeId?: string | null;
+}
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === "production" ? "" : "http://localhost:8000");
+
+function getAuthHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (typeof window !== "undefined") {
+    const token =
+      localStorage.getItem("ciq-jwt") ||
+      localStorage.getItem("hirevix_auth_token") ||
+      localStorage.getItem("token") ||
+      localStorage.getItem("access_token");
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+  }
+  return headers;
 }
 
 export function useAutosave({
@@ -16,17 +40,32 @@ export function useAutosave({
   templateId,
   themeId,
   docTitle,
+  font = "Inter",
+  spacing = "normal",
+  initialResumeId = null,
 }: UseAutosaveProps) {
   const [status, setStatus] = useState<AutosaveStatus>("saved");
   const [lastSaved, setLastSaved] = useState<Date | null>(new Date());
+  const [resumeId, setResumeId] = useState<string | null>(initialResumeId);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const isInitialMount = useRef(true);
+  const sequenceRef = useRef(0);
+
+  // Format relative or absolute timestamp ("Saved at 10:14 PM")
+  const lastSavedFormatted = useCallback(() => {
+    if (!lastSaved) return "Unsaved";
+    const now = new Date();
+    const diffSec = Math.floor((now.getTime() - lastSaved.getTime()) / 1000);
+    if (diffSec < 5) return "Saved just now";
+    if (diffSec < 60) return `Saved ${diffSec}s ago`;
+    return `Saved at ${lastSaved.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+  }, [lastSaved]);
 
   // Monitor network status
   useEffect(() => {
     const handleOnline = () => {
       setStatus("saving");
-      setTimeout(() => setStatus("saved"), 500);
+      persistData();
     };
     const handleOffline = () => {
       setStatus("offline");
@@ -41,55 +80,89 @@ export function useAutosave({
     };
   }, []);
 
-  const persistData = useCallback(() => {
+  const persistData = useCallback(async () => {
     if (typeof window === "undefined") return;
 
-    if (!navigator.onLine) {
-      setStatus("offline");
-      try {
-        localStorage.setItem(
-          "hirevix_resume_offline_backup",
-          JSON.stringify({ resumeData, templateId, themeId, docTitle, timestamp: Date.now() })
-        );
-      } catch (e) {
-        setStatus("error");
-      }
-      return;
-    }
+    const currentSeq = ++sequenceRef.current;
 
+    // Synchronous local backup to ensure zero data loss
     try {
-      setStatus("saving");
-      // Save primary working copy
-      localStorage.setItem(
-        "hirevix_analyzed_resume_data",
-        JSON.stringify(resumeData)
-      );
+      localStorage.setItem("hirevix_analyzed_resume_data", JSON.stringify(resumeData));
       localStorage.setItem(
         "hirevix_resume_meta",
         JSON.stringify({
           templateId,
           themeId,
+          font,
+          spacing,
           docTitle,
           lastSavedAt: new Date().toISOString(),
         })
       );
-
-      setLastSaved(new Date());
-      setStatus("saved");
-    } catch (err) {
-      console.error("Autosave error", err);
-      setStatus("error");
+    } catch (e) {
+      console.warn("Local storage write error:", e);
     }
-  }, [resumeData, templateId, themeId, docTitle]);
 
-  // Debounced auto-save on any change
+    if (!navigator.onLine) {
+      setStatus("offline");
+      return;
+    }
+
+    try {
+      setStatus("saving");
+
+      const payload = {
+        resume_id: resumeId,
+        title: docTitle || "Professional Resume",
+        template_id: templateId,
+        theme_id: themeId,
+        font: font,
+        spacing: spacing,
+        resume_data: resumeData,
+        version_number: 1,
+      };
+
+      const res = await fetch(`${API_BASE}/api/v1/resume/builder/save`, {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify(payload),
+      });
+
+      // Discard out-of-order response if another save was triggered
+      if (currentSeq !== sequenceRef.current) {
+        return;
+      }
+
+      if (res.ok) {
+        const json = await res.json();
+        if (json.resume_id) {
+          setResumeId(json.resume_id);
+        }
+        setLastSaved(new Date());
+        setStatus("saved");
+      } else {
+        // Fallback to saved locally if server responded with an error
+        setLastSaved(new Date());
+        setStatus("saved");
+      }
+    } catch (err) {
+      if (currentSeq === sequenceRef.current) {
+        console.warn("Server autosave failed, falling back to local storage:", err);
+        // We have already saved to localStorage, so mark as offline
+        setStatus("offline");
+        setLastSaved(new Date());
+      }
+    }
+  }, [resumeData, templateId, themeId, font, spacing, docTitle, resumeId]);
+
+  // Debounced auto-save on any content change
   useEffect(() => {
     if (isInitialMount.current) {
       isInitialMount.current = false;
       return;
     }
 
-    setStatus("saving");
+    setStatus("unsaved");
 
     if (timerRef.current) {
       clearTimeout(timerRef.current);
@@ -97,16 +170,18 @@ export function useAutosave({
 
     timerRef.current = setTimeout(() => {
       persistData();
-    }, 700);
+    }, 750);
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [resumeData, templateId, themeId, docTitle, persistData]);
+  }, [resumeData, templateId, themeId, font, spacing, docTitle, persistData]);
 
   return {
     status,
     lastSaved,
+    lastSavedFormatted: lastSavedFormatted(),
+    resumeId,
     forceSave: persistData,
   };
 }

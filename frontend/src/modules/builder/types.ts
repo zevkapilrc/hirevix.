@@ -2,7 +2,7 @@ import { ResumeData, SectionId, TemplateFont, TemplateSpacing } from "@/src/modu
 
 export type BuilderTab = "content" | "design" | "layout" | "ai";
 
-export type AutosaveStatus = "saving" | "saved" | "offline" | "error";
+export type AutosaveStatus = "saving" | "saved" | "unsaved" | "offline" | "error";
 
 export interface EditorSectionMeta {
   id: SectionId;

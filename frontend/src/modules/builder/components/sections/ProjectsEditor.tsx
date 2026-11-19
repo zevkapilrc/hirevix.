@@ -5,6 +5,7 @@ import {
   FolderGit2,
   Plus,
   Trash2,
+  Copy,
   ChevronDown,
   ChevronUp,
   FileEdit,
@@ -61,6 +62,24 @@ export function ProjectsEditor({
   const handleDeleteProject = (id: string) => {
     onChange(projects.filter((proj) => proj.id !== id));
     if (expandedId === id) setExpandedId(null);
+  };
+
+  const handleDuplicateProject = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const existing = projects.find((proj) => proj.id === id);
+    if (!existing) return;
+    const duplicated: ProjectItem = {
+      ...existing,
+      id: "proj-" + Date.now().toString(36),
+      name: existing.name ? `${existing.name} (Copy)` : "Project (Copy)",
+      technologies: [...(existing.technologies || [])],
+      achievements: [...(existing.achievements || [""])],
+    };
+    const targetIdx = projects.findIndex((proj) => proj.id === id);
+    const updated = [...projects];
+    updated.splice(targetIdx + 1, 0, duplicated);
+    onChange(updated);
+    setExpandedId(duplicated.id);
   };
 
   const handleAddBullet = (projectId: string) => {
@@ -174,6 +193,16 @@ export function ProjectsEditor({
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0 ml-2">
+                  <button
+                    type="button"
+                    data-testid={`duplicate-project-${proj.id}`}
+                    onClick={(e) => handleDuplicateProject(proj.id, e)}
+                    className="p-1.5 rounded-lg text-[#51607A] hover:text-[#6941F5] hover:bg-[#F0ECFF] transition-colors cursor-pointer border-none bg-transparent"
+                    title="Duplicate project"
+                    aria-label="Duplicate project"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                  </button>
                   <button
                     type="button"
                     onClick={(e) => {

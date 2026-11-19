@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { GraduationCap, Plus, Trash2, ChevronDown, ChevronUp } from "lucide-react";
+import { GraduationCap, Plus, Trash2, Copy, ChevronDown, ChevronUp } from "lucide-react";
 import { Education } from "@/src/modules/templates/types/template-types";
 
 interface EducationEditorProps {
@@ -35,6 +35,23 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
     e.stopPropagation();
     onChange(education.filter((edu) => edu.id !== id));
     if (expandedId === id) setExpandedId(null);
+  };
+
+  const handleDuplicateEdu = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const existing = education.find((edu) => edu.id === id);
+    if (!existing) return;
+    const duplicated: Education = {
+      ...existing,
+      id: `edu_${Date.now()}`,
+      degree: existing.degree ? `${existing.degree} (Copy)` : "Degree (Copy)",
+      honors: [...(existing.honors || [])],
+    };
+    const targetIdx = education.findIndex((edu) => edu.id === id);
+    const updated = [...education];
+    updated.splice(targetIdx + 1, 0, duplicated);
+    onChange(updated);
+    setExpandedId(duplicated.id);
   };
 
   const handleUpdateField = (id: string, field: keyof Education, val: any) => {
@@ -110,6 +127,16 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      data-testid={`duplicate-edu-${edu.id}`}
+                      onClick={(e) => handleDuplicateEdu(edu.id, e)}
+                      className="p-1.5 rounded-lg text-[#51607A] hover:text-[#6941F5] hover:bg-[#F0ECFF] transition-colors cursor-pointer border-none bg-transparent"
+                      title="Duplicate this education entry"
+                      aria-label="Duplicate this education entry"
+                    >
+                      <Copy size={13} />
+                    </button>
                     <button
                       type="button"
                       onClick={(e) => handleDeleteEdu(edu.id, e)}
