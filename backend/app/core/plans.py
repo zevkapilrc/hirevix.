@@ -12,6 +12,7 @@ class PlanTier(str, Enum):
     FREE = "FREE"
     PRO_99 = "PRO_99"
     PRO_199 = "PRO_199"
+    ENTERPRISE_149 = "ENTERPRISE_149"
 
 
 # Official Plan Definitions
@@ -19,16 +20,18 @@ PLANS: Dict[str, Dict[str, Any]] = {
     PlanTier.FREE.value: {
         "id": PlanTier.FREE.value,
         "name": "Free",
-        "display_name": "Free",
+        "display_name": "Free (₹0)",
         "price": 0.0,
         "currency": "INR",
         "billing_interval": "forever",
         "is_paid": False,
         "features": [
-            "1 Master Resume Profile",
-            "Basic ATS Keyword Match",
-            "Standard Interview Preparation",
-            "Public Job Listings"
+            "Build your first resume",
+            "2 ATS analyses every month",
+            "Basic career roadmap",
+            "2 mock interviews every month",
+            "Explore jobs and learning resources",
+            "5 AI requests every day"
         ]
     },
     PlanTier.PRO_99.value: {
@@ -41,11 +44,37 @@ PLANS: Dict[str, Dict[str, Any]] = {
         "duration_days": 30,
         "is_paid": True,
         "features": [
-            "Unlimited Universal ATS Resume Analyses",
-            "Domain Blueprints (Agri, Health, Law, Tech)",
-            "AI Interview Arena with Real-time Scoring",
-            "Career Radar Market Telemetry",
-            "Priority Job Application Matching"
+            "10 active resumes",
+            "30 full ATS analyses every month",
+            "30 JD tailorings every month",
+            "All premium resume templates",
+            "Career Twin and Skill Passport",
+            "30 mock interviews every month",
+            "Unlimited saved jobs and applications",
+            "50 AI requests every day"
+        ]
+    },
+    PlanTier.ENTERPRISE_149.value: {
+        "id": PlanTier.ENTERPRISE_149.value,
+        "name": "Enterprise",
+        "display_name": "Enterprise (₹149 / member / month)",
+        "price": 149.0,
+        "currency": "INR",
+        "billing_interval": "monthly",
+        "duration_days": 30,
+        "is_paid": True,
+        "is_per_seat": True,
+        "features": [
+            "Everything included in Pro",
+            "60 ATS analyses per member/month",
+            "60 mock interviews per member/month",
+            "Dedicated team workspace",
+            "Centralized member management",
+            "Organization admin dashboard",
+            "Team skill gap analytics",
+            "Placement readiness reports",
+            "Bulk member onboarding",
+            "Centralized billing"
         ]
     },
     PlanTier.PRO_199.value: {
@@ -75,6 +104,13 @@ PLAN_ALIASES: Dict[str, str] = {
     "pro99": PlanTier.PRO_99.value,
     "monthly": PlanTier.PRO_99.value,
     "pro_monthly": PlanTier.PRO_99.value,
+    "enterprise": PlanTier.ENTERPRISE_149.value,
+    "enterprise_149": PlanTier.ENTERPRISE_149.value,
+    "enterprise149": PlanTier.ENTERPRISE_149.value,
+    "org": PlanTier.ENTERPRISE_149.value,
+    "organization": PlanTier.ENTERPRISE_149.value,
+    "college": PlanTier.ENTERPRISE_149.value,
+    "team": PlanTier.ENTERPRISE_149.value,
     "pro_plus": PlanTier.PRO_199.value,
     "pro_199": PlanTier.PRO_199.value,
     "pro199": PlanTier.PRO_199.value,

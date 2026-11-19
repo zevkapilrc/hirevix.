@@ -4,7 +4,7 @@
  */
 
 export interface PlanConfig {
-  id: "FREE" | "PRO_99" | "PRO_199";
+  id: "FREE" | "PRO_99" | "PRO_199" | "ENTERPRISE_149";
   name: string;
   displayName: string;
   badge: string;
@@ -14,6 +14,7 @@ export interface PlanConfig {
   durationDays: number;
   isPaid: boolean;
   popular?: boolean;
+  isPerSeat?: boolean;
   features: string[];
 }
 
@@ -29,18 +30,19 @@ export const PLANS: Record<string, PlanConfig> = {
     durationDays: 0,
     isPaid: false,
     features: [
-      "1 master resume profile",
-      "Basic ATS keyword match and scoring",
-      "Standard interview practice",
-      "Public job matches access",
-      "Career path explorer",
+      "Build your first resume",
+      "2 ATS analyses every month",
+      "Basic career roadmap",
+      "2 mock interviews every month",
+      "Explore jobs and learning resources",
+      "5 AI requests every day",
     ],
   },
   PRO_99: {
     id: "PRO_99",
     name: "Pro Monthly",
     displayName: "Pro Monthly",
-    badge: "Recommended",
+    badge: "Most Popular",
     price: 99,
     currency: "INR",
     billingInterval: "monthly",
@@ -48,12 +50,38 @@ export const PLANS: Record<string, PlanConfig> = {
     isPaid: true,
     popular: true,
     features: [
-      "Unlimited ATS resume audits",
-      "Role blueprints across major industries",
-      "Interactive mock interview practice with live feedback",
-      "Career path salary and market benchmarks",
-      "Personalized job matches and gap analysis",
-      "Downloadable tailored resume packs",
+      "10 active resumes",
+      "30 full ATS analyses every month",
+      "30 JD tailorings every month",
+      "All premium resume templates",
+      "Career Twin and Skill Passport",
+      "30 mock interviews every month",
+      "Unlimited saved jobs and applications",
+      "50 AI requests every day",
+    ],
+  },
+  ENTERPRISE_149: {
+    id: "ENTERPRISE_149",
+    name: "Enterprise",
+    displayName: "Enterprise",
+    badge: "Organizations",
+    price: 149,
+    currency: "INR",
+    billingInterval: "monthly",
+    durationDays: 30,
+    isPaid: true,
+    isPerSeat: true,
+    features: [
+      "Everything included in Pro",
+      "60 ATS analyses per member/month",
+      "60 mock interviews per member/month",
+      "Dedicated team workspace",
+      "Centralized member management",
+      "Organization admin dashboard",
+      "Team skill gap analytics",
+      "Placement readiness reports",
+      "Bulk member onboarding",
+      "Centralized billing",
     ],
   },
   PRO_199: {
@@ -80,6 +108,7 @@ export const PLANS: Record<string, PlanConfig> = {
 export const CANONICAL_PLANS: PlanConfig[] = [
   PLANS.FREE,
   PLANS.PRO_99,
+  PLANS.ENTERPRISE_149,
   PLANS.PRO_199,
 ];
 
@@ -93,6 +122,17 @@ export function resolvePlanConfig(planId: string): PlanConfig {
     norm === "pro_monthly"
   ) {
     return PLANS.PRO_99;
+  }
+  if (
+    norm === "enterprise" ||
+    norm === "enterprise_149" ||
+    norm === "enterprise149" ||
+    norm === "org" ||
+    norm === "organization" ||
+    norm === "team" ||
+    norm === "college"
+  ) {
+    return PLANS.ENTERPRISE_149;
   }
   if (
     norm === "pro_plus" ||
