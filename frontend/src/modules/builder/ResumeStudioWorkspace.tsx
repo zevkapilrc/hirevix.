@@ -1,0 +1,496 @@
+"use client";
+
+import React, { useState, useEffect, useMemo, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
+import { ResumeData, SectionId, TemplateFont, TemplateSpacing } from "@/src/modules/templates/types/template-types";
+import { StudioHeader } from "./components/StudioHeader";
+import { SectionNavRail, CANONICAL_SECTION_METAS } from "./components/SectionNavRail";
+import { FocusedSectionEditor } from "./components/FocusedSectionEditor";
+import { LiveDocumentPreview } from "./components/LiveDocumentPreview";
+import { QualityAssistantDrawer } from "./components/QualityAssistantDrawer";
+import { TemplateCustomizerDrawer } from "./components/TemplateCustomizerDrawer";
+import { VersionManagerModal } from "./components/VersionManagerModal";
+import { AIStudioAssistantModal, AIStudioMode } from "./components/AIStudioAssistantModal";
+import { MobileBottomActionBar, MobileStudioMode } from "./components/MobileBottomActionBar";
+import { useResumeVersions, ResumeVersion } from "./useResumeVersions";
+import { useResumeHistory } from "./useResumeHistory";
+import { useAutosave } from "./useAutosave";
+import { evaluateResumeQuality } from "./qualityAssistant";
+
+const ALL_SECTION_KEYS = CANONICAL_SECTION_METAS.map((m) => m.key);
+
+export function ResumeStudioWorkspace() {
+  const router = useRouter();
+
+  const {
+    resumeData,
+    setResumeData,
+    templateId,
+    setTemplateId,
+    themeId,
+    setThemeId,
+    font,
+    setFont,
+    spacing,
+    setSpacing,
+    sectionOrder: storeSectionOrder,
+    setSectionOrder: setStoreSectionOrder,
+  } = useTemplateEngineStore();
+
+  // ── Document Title ──
+  const [docTitle, setDocTitle] = useState(() => {
+    return resumeData?.personalInfo?.fullName
+      ? `${resumeData.personalInfo.fullName} - Resume`
+      : "Software Engineer Resume";
+  });
+
+  // Keep title updated if fullName was initially empty
+  useEffect(() => {
+    if (resumeData?.personalInfo?.fullName && docTitle === "Software Engineer Resume") {
+      setDocTitle(`${resumeData.personalInfo.fullName} - Resume`);
+    }
+  }, [resumeData?.personalInfo?.fullName, docTitle]);
+
+  // ── Section Ordering & Visibility ──
+  // Ensure all 14 canonical sections exist in navigation order
+  const [activeSectionOrder, setActiveSectionOrder] = useState<string[]>(() => {
+    const existing = storeSectionOrder as string[];
+    const combined = [...existing];
+    ALL_SECTION_KEYS.forEach((key) => {
+      if (!combined.includes(key)) {
+        combined.push(key);
+      }
+    });
+    return combined;
+  });
+
+  const [activeSection, setActiveSection] = useState<string>("personalInfo");
+  const [hiddenSections, setHiddenSections] = useState<string[]>([]);
+
+  // ── Version Management ──
+  const {
+    versions,
+    activeVersion,
+    activeVersionId,
+    createVersion,
+    duplicateVersion,
+    renameVersion,
+    deleteVersion,
+    switchVersion,
+    saveActiveVersion,
+  } = useResumeVersions(resumeData, templateId, themeId, (targetVersion: ResumeVersion) => {
+    setResumeData(targetVersion.resumeData);
+    setTemplateId(targetVersion.templateId);
+    setThemeId(targetVersion.themeId);
+    setDocTitle(targetVersion.title);
+  });
+
+  // ── Undo / Redo History Stack ──
+  const { canUndo, canRedo, undo, redo } = useResumeHistory({
+    resumeData,
+    templateId,
+    themeId,
+    font,
+    spacing,
+    sectionOrder: storeSectionOrder,
+    onRestore: (snapshot) => {
+      setResumeData(snapshot.resumeData);
+      if (snapshot.templateId) setTemplateId(snapshot.templateId);
+      if (snapshot.themeId) setThemeId(snapshot.themeId);
+    },
+  });
+
+  // ── Autosave ──
+  const { status: saveStatus, forceSave: triggerSaveNow } = useAutosave({
+    resumeData,
+    templateId,
+    themeId,
+    docTitle,
+  });
+
+  // Keep active version persisted when saving
+  useEffect(() => {
+    if (saveStatus === "saved") {
+      saveActiveVersion(resumeData, templateId, themeId, docTitle);
+    }
+  }, [saveStatus, resumeData, templateId, themeId, docTitle, saveActiveVersion]);
+
+  // ── Quality Assistant Real-Time Score ──
+  const qualityReport = useMemo(() => {
+    return evaluateResumeQuality(resumeData);
+  }, [resumeData]);
+
+  // ── Drawers & Modals State ──
+  const [isQualityDrawerOpen, setIsQualityDrawerOpen] = useState(false);
+  const [isCustomizerDrawerOpen, setIsCustomizerDrawerOpen] = useState(false);
+  const [isVersionModalOpen, setIsVersionModalOpen] = useState(false);
+  const [isPreviewVisible, setIsPreviewVisible] = useState(true);
+
+  // Mobile mode: "edit" | "preview" | "customize"
+  const [mobileMode, setMobileMode] = useState<MobileStudioMode>("edit");
+
+  // AI Assistant Modal State
+  const [aiModal, setAiModal] = useState<{
+    isOpen: boolean;
+    originalText: string;
+    sectionContext: string;
+    mode: AIStudioMode;
+    onApply: (improved: string) => void;
+  }>({
+    isOpen: false,
+    originalText: "",
+    sectionContext: "Experience Bullet",
+    mode: "star_bullet",
+    onApply: () => {},
+  });
+
+  const handleOpenAIAssistant = useCallback(
+    (text: string, context: string, mode: AIStudioMode, onApply: (improved: string) => void) => {
+      setAiModal({
+        isOpen: true,
+        originalText: text,
+        sectionContext: context,
+        mode,
+        onApply,
+      });
+    },
+    []
+  );
+
+  const handleGlobalAITrigger = () => {
+    if (activeSection === "summary") {
+      handleOpenAIAssistant(
+        resumeData.summary || "",
+        "Professional Summary",
+        "executive_summary",
+        (newText) => {
+          setResumeData({ ...resumeData, summary: newText });
+        }
+      );
+    } else {
+      const firstExpBullet = resumeData.experience?.[0]?.achievements?.[0] || "";
+      handleOpenAIAssistant(
+        firstExpBullet,
+        "Work Experience",
+        "star_bullet",
+        (newText) => {
+          if (resumeData.experience?.[0]) {
+            const exp = [...resumeData.experience];
+            exp[0].achievements = [newText, ...(exp[0].achievements?.slice(1) || [])];
+            setResumeData({ ...resumeData, experience: exp });
+          }
+        }
+      );
+    }
+  };
+
+  // Section visibility toggle
+  const handleToggleSectionVisibility = useCallback((sectionKey: string) => {
+    setHiddenSections((prev) =>
+      prev.includes(sectionKey) ? prev.filter((k) => k !== sectionKey) : [...prev, sectionKey]
+    );
+  }, []);
+
+  // Section reordering
+  const handleReorderSections = useCallback(
+    (newOrder: string[]) => {
+      setActiveSectionOrder(newOrder);
+      // Synchronize canonical SectionIds back to store
+      const validStoreIds = newOrder.filter((k) =>
+        ["summary", "experience", "projects", "skills", "education", "certifications", "achievements", "languages", "volunteer", "publications", "customSections"].includes(k)
+      ) as SectionId[];
+      setStoreSectionOrder(validStoreIds);
+    },
+    [setStoreSectionOrder]
+  );
+
+  // Add custom section
+  const handleAddCustomSection = useCallback(() => {
+    const newId = `custom_${Date.now()}`;
+    const newSec = {
+      id: newId,
+      title: "Special Honors & Projects",
+      content: "Custom domain achievements and special recognitions.",
+      items: ["Delivered specialized production deployment under SLA."],
+    };
+    setResumeData({
+      ...resumeData,
+      customSections: [...(resumeData.customSections || []), newSec],
+    });
+    setActiveSection("customSections");
+  }, [resumeData, setResumeData]);
+
+  // High-Fidelity PDF Export via print dialog
+  const handleDownloadPDF = () => {
+    window.print();
+  };
+
+  // Keyboard Shortcuts (Ctrl+Z, Ctrl+Y, Ctrl+P)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) {
+          if (canRedo) redo();
+        } else {
+          if (canUndo) undo();
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        if (canRedo) redo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        handleDownloadPDF();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [canUndo, canRedo, undo, redo]);
+
+  return (
+    <div className="flex flex-col h-full w-full bg-[#FFFFFF] text-navy-900 overflow-hidden relative select-none">
+      {/* ── 1. STUDIO HEADER ── */}
+      <div className="print:hidden">
+        <StudioHeader
+          docTitle={docTitle}
+          onUpdateDocTitle={setDocTitle}
+          saveStatus={saveStatus}
+          qualityScore={qualityReport.score}
+          canUndo={canUndo}
+          canRedo={canRedo}
+          onUndo={undo}
+          onRedo={redo}
+          onOpenTemplates={() => setIsCustomizerDrawerOpen(true)}
+          onOpenQualityAssistant={() => setIsQualityDrawerOpen(true)}
+          onOpenAIAssistant={handleGlobalAITrigger}
+          onOpenVersionManager={() => setIsVersionModalOpen(true)}
+          onOpenATSAnalyzer={() => router.push("/resume/analyze")}
+          onDownloadPDF={handleDownloadPDF}
+          isPreviewVisible={isPreviewVisible}
+          onTogglePreview={() => setIsPreviewVisible(!isPreviewVisible)}
+          activeVersionTitle={activeVersion?.title}
+        />
+      </div>
+
+      {/* ── 2. DESKTOP WORKSPACE (3-COLUMN ARCHITECTURE) ── */}
+      <div className="hidden md:flex flex-1 min-h-0 overflow-hidden print:hidden">
+        {/* Left Rail: Section Navigation Rail (260px) */}
+        <SectionNavRail
+          activeSection={activeSection}
+          onSelectSection={setActiveSection}
+          sectionOrder={activeSectionOrder}
+          onReorderSections={handleReorderSections}
+          hiddenSections={hiddenSections}
+          onToggleSectionVisibility={handleToggleSectionVisibility}
+          resumeData={resumeData}
+          onAddCustomSection={handleAddCustomSection}
+        />
+
+        {/* Center-Left Canvas: Focused Section Editor */}
+        <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden border-r border-[#E9E2FF]">
+          <FocusedSectionEditor
+            activeSection={activeSection}
+            resumeData={resumeData}
+            onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+            onOpenAIAssistant={handleOpenAIAssistant}
+          />
+        </main>
+
+        {/* Right Panel: Live Document Preview */}
+        {isPreviewVisible && (
+          <aside className="w-[500px] lg:w-[580px] xl:w-[640px] shrink-0 h-full flex flex-col overflow-hidden">
+            <LiveDocumentPreview
+              resumeData={resumeData}
+              hiddenSections={hiddenSections}
+              templateId={templateId}
+              themeId={themeId}
+              font={font}
+              spacing={spacing}
+              isExpanded={false}
+              onToggleExpand={() => setIsPreviewVisible(!isPreviewVisible)}
+              onOpenCustomizer={() => setIsCustomizerDrawerOpen(true)}
+              onDownloadPDF={handleDownloadPDF}
+            />
+          </aside>
+        )}
+      </div>
+
+      {/* ── 3. MOBILE WORKSPACE (PURPOSE-BUILT 3-MODE ARCHITECTURE) ── */}
+      <div className="md:hidden flex-1 flex flex-col min-h-0 overflow-hidden pb-16 print:hidden">
+        {/* Mobile Mode 1: Edit Mode */}
+        {mobileMode === "edit" && (
+          <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+            {/* Horizontal Section Picker Tabs */}
+            <div className="px-3 py-2 bg-[#FAF8FF] border-b border-[#E9E2FF] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
+              {activeSectionOrder.map((secKey) => {
+                const meta = CANONICAL_SECTION_METAS.find((m) => m.key === secKey);
+                const isSelected = activeSection === secKey;
+                return (
+                  <button
+                    key={secKey}
+                    type="button"
+                    onClick={() => setActiveSection(secKey)}
+                    className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                      isSelected
+                        ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
+                        : "bg-white text-[#51607A] border-[#E9E2FF]"
+                    }`}
+                  >
+                    {meta?.label || secKey}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Focused Section Editor */}
+            <div className="flex-1 overflow-y-auto">
+              <FocusedSectionEditor
+                activeSection={activeSection}
+                resumeData={resumeData}
+                onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+                onOpenAIAssistant={handleOpenAIAssistant}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Mobile Mode 2: Preview Mode */}
+        {mobileMode === "preview" && (
+          <div className="flex-1 h-full overflow-hidden">
+            <LiveDocumentPreview
+              resumeData={resumeData}
+              hiddenSections={hiddenSections}
+              templateId={templateId}
+              themeId={themeId}
+              font={font}
+              spacing={spacing}
+              onOpenCustomizer={() => setIsCustomizerDrawerOpen(true)}
+              onDownloadPDF={handleDownloadPDF}
+            />
+          </div>
+        )}
+
+        {/* Mobile Mode 3: Customize Mode */}
+        {mobileMode === "customize" && (
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="p-4 bg-white rounded-2xl border border-[#E9E2FF] shadow-xs">
+              <h3 className="text-sm font-bold text-[#17143F] mb-1">Mobile Design Studio</h3>
+              <p className="text-xs text-[#51607A] mb-3">
+                Customize templates, typography and colors on your mobile device.
+              </p>
+              <button
+                type="button"
+                onClick={() => setIsCustomizerDrawerOpen(true)}
+                className="w-full py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition-all cursor-pointer border-none shadow-xs"
+              >
+                Open Full Template Customizer
+              </button>
+            </div>
+
+            {/* Section Visibility Manager for Mobile */}
+            <div className="p-4 bg-white rounded-2xl border border-[#E9E2FF] shadow-xs">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#17143F] mb-2">
+                Section Visibility (Hiding preserves data)
+              </h4>
+              <div className="space-y-1.5">
+                {activeSectionOrder.map((secKey) => {
+                  const meta = CANONICAL_SECTION_METAS.find((m) => m.key === secKey);
+                  const isHidden = hiddenSections.includes(secKey);
+                  return (
+                    <div
+                      key={secKey}
+                      className="flex items-center justify-between p-2 rounded-lg border border-[#E9E2FF] bg-[#FAF8FF] text-xs"
+                    >
+                      <span className="font-semibold text-[#17143F]">{meta?.label || secKey}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleSectionVisibility(secKey)}
+                        className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer border-none ${
+                          isHidden
+                            ? "bg-[#E5A000]/15 text-[#B88000]"
+                            : "bg-[#10B981]/15 text-[#10B981]"
+                        }`}
+                      >
+                        {isHidden ? "Hidden" : "Visible"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ── 4. MOBILE BOTTOM ACTION BAR ── */}
+      <MobileBottomActionBar
+        activeMode={mobileMode}
+        onSelectMode={setMobileMode}
+        onOpenAI={handleGlobalAITrigger}
+        qualityScore={qualityReport.score}
+        onOpenQuality={() => setIsQualityDrawerOpen(true)}
+      />
+
+      {/* ── 5. DRAWERS & MODALS ── */}
+      <QualityAssistantDrawer
+        isOpen={isQualityDrawerOpen}
+        onClose={() => setIsQualityDrawerOpen(false)}
+        resumeData={resumeData}
+        onNavigateToSection={(target) => {
+          setActiveSection(target);
+          setIsQualityDrawerOpen(false);
+        }}
+        onOpenATSAnalyzer={() => router.push("/resume/analyze")}
+      />
+
+      <TemplateCustomizerDrawer
+        isOpen={isCustomizerDrawerOpen}
+        onClose={() => setIsCustomizerDrawerOpen(false)}
+        currentTemplateId={templateId}
+        onSelectTemplate={(tId) => setTemplateId(tId)}
+        currentThemeId={themeId}
+        onSelectTheme={(thId) => setThemeId(thId)}
+        currentFont={font}
+        onSelectFont={(f) => setFont(f)}
+        currentSpacing={spacing}
+        onSelectSpacing={(sp) => setSpacing(sp)}
+      />
+
+      <VersionManagerModal
+        isOpen={isVersionModalOpen}
+        onClose={() => setIsVersionModalOpen(false)}
+        versions={versions}
+        activeVersionId={activeVersionId}
+        onSwitchVersion={switchVersion}
+        onCreateVersion={createVersion}
+        onDuplicateVersion={duplicateVersion}
+        onRenameVersion={renameVersion}
+        onDeleteVersion={deleteVersion}
+      />
+
+      <AIStudioAssistantModal
+        isOpen={aiModal.isOpen}
+        originalText={aiModal.originalText}
+        sectionContext={aiModal.sectionContext}
+        initialMode={aiModal.mode}
+        onClose={() => setAiModal((prev) => ({ ...prev, isOpen: false }))}
+        onApply={aiModal.onApply}
+      />
+
+      {/* ── 6. PRINT ONLY RENDERER (Clean High-Fidelity PDF) ── */}
+      <div className="hidden print:block fixed inset-0 bg-white z-[9999] p-0 m-0">
+        <LiveDocumentPreview
+          resumeData={resumeData}
+          hiddenSections={hiddenSections}
+          templateId={templateId}
+          themeId={themeId}
+          font={font}
+          spacing={spacing}
+          className="bg-white border-none p-0 m-0"
+        />
+      </div>
+    </div>
+  );
+}

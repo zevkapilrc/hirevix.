@@ -1,0 +1,332 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  Undo2,
+  Redo2,
+  LayoutTemplate,
+  ShieldCheck,
+  Sparkles,
+  Download,
+  MoreVertical,
+  Check,
+  Cloud,
+  CloudOff,
+  RefreshCw,
+  Edit2,
+  Layers,
+  BarChart3,
+  FileJson,
+  FileText,
+  Eye,
+  EyeOff
+} from "lucide-react";
+import { AutosaveStatus } from "../types";
+
+interface StudioHeaderProps {
+  docTitle: string;
+  onUpdateDocTitle: (newTitle: string) => void;
+  saveStatus: AutosaveStatus;
+  qualityScore: number;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+  onOpenTemplates: () => void;
+  onOpenQualityAssistant: () => void;
+  onOpenAIAssistant: () => void;
+  onOpenVersionManager: () => void;
+  onOpenATSAnalyzer: () => void;
+  onDownloadPDF: () => void;
+  isPreviewVisible: boolean;
+  onTogglePreview: () => void;
+  activeVersionTitle?: string;
+}
+
+export function StudioHeader({
+  docTitle,
+  onUpdateDocTitle,
+  saveStatus,
+  qualityScore,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
+  onOpenTemplates,
+  onOpenQualityAssistant,
+  onOpenAIAssistant,
+  onOpenVersionManager,
+  onOpenATSAnalyzer,
+  onDownloadPDF,
+  isPreviewVisible,
+  onTogglePreview,
+  activeVersionTitle,
+}: StudioHeaderProps) {
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [tempTitle, setTempTitle] = useState(docTitle);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+
+  const handleTitleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (tempTitle.trim()) {
+      onUpdateDocTitle(tempTitle.trim());
+    }
+    setIsEditingTitle(false);
+  };
+
+  const getSaveBadge = () => {
+    switch (saveStatus) {
+      case "saving":
+        return (
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#6941F5]">
+            <RefreshCw className="w-3 h-3 animate-spin" />
+            <span className="hidden sm:inline">Saving...</span>
+          </span>
+        );
+      case "saved":
+        return (
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#10B981]">
+            <Cloud className="w-3 h-3" />
+            <span className="hidden sm:inline">Saved</span>
+          </span>
+        );
+      case "error":
+        return (
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#EF4444]">
+            <CloudOff className="w-3 h-3" />
+            <span className="hidden sm:inline">Save Failed</span>
+          </span>
+        );
+      case "offline":
+      default:
+        return (
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#51607A]">
+            <Cloud className="w-3 h-3 text-[#51607A]" />
+            <span className="hidden sm:inline">Local</span>
+          </span>
+        );
+    }
+  };
+
+  const getQualityBadgeColor = () => {
+    if (qualityScore >= 85) return "bg-[#ECFDF5] text-[#10B981] border-[#A7F3D0]";
+    if (qualityScore >= 70) return "bg-[#FFFBEB] text-[#F59E0B] border-[#FDE68A]";
+    return "bg-[#FEF2F2] text-[#EF4444] border-[#FECACA]";
+  };
+
+  return (
+    <header className="h-14 px-3 sm:px-5 bg-white border-b border-[#E9E2FF] flex items-center justify-between shrink-0 select-none z-30 shadow-2xs">
+      {/* ── Left: Back Link & Document Title ── */}
+      <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#51607A] hover:text-[#17143F] transition-colors p-1.5 rounded-lg hover:bg-[#FAF8FF]"
+          title="Back to Dashboard / My Resumes"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span className="hidden md:inline">Dashboard</span>
+        </Link>
+
+        <span className="w-px h-4 bg-[#E9E2FF] hidden sm:block" />
+
+        {/* Editable Title */}
+        <div className="min-w-0">
+          {isEditingTitle ? (
+            <form onSubmit={handleTitleSubmit} className="flex items-center gap-1">
+              <input
+                type="text"
+                value={tempTitle}
+                autoFocus
+                onBlur={() => {
+                  if (tempTitle.trim()) onUpdateDocTitle(tempTitle.trim());
+                  setIsEditingTitle(false);
+                }}
+                onChange={(e) => setTempTitle(e.target.value)}
+                className="px-2 py-0.5 text-xs font-bold text-[#17143F] border border-[#6941F5] rounded bg-white focus:outline-none max-w-[200px] sm:max-w-[280px]"
+              />
+              <button
+                type="submit"
+                className="p-1 text-[#6941F5] hover:bg-[#F0ECFF] rounded border-none bg-transparent cursor-pointer"
+              >
+                <Check className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          ) : (
+            <div
+              onClick={() => {
+                setTempTitle(docTitle);
+                setIsEditingTitle(true);
+              }}
+              className="group flex items-center gap-1.5 cursor-pointer max-w-[180px] sm:max-w-[280px]"
+              title="Click to rename document"
+            >
+              <h1 className="text-xs sm:text-sm font-bold text-[#17143F] truncate">{docTitle}</h1>
+              <Edit2 className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+            </div>
+          )}
+
+          {/* Version badge */}
+          {activeVersionTitle && (
+            <button
+              type="button"
+              onClick={onOpenVersionManager}
+              className="text-[10px] text-[#6941F5] font-semibold hover:underline flex items-center gap-1 cursor-pointer border-none bg-transparent p-0 -mt-0.5"
+            >
+              <span>{activeVersionTitle}</span>
+            </button>
+          )}
+        </div>
+
+        {/* Save indicator */}
+        <div className="pl-1 sm:pl-2">{getSaveBadge()}</div>
+      </div>
+
+      {/* ── Center: Undo/Redo Controls ── */}
+      <div className="hidden lg:flex items-center gap-1 bg-[#FAF8FF] px-1.5 py-1 rounded-xl border border-[#E9E2FF]">
+        <button
+          type="button"
+          onClick={onUndo}
+          disabled={!canUndo}
+          className="p-1 rounded-lg text-[#51607A] hover:text-[#17143F] disabled:opacity-30 hover:bg-[#E9E2FF]/40 transition-colors border-none bg-transparent cursor-pointer"
+          title="Undo (Ctrl+Z)"
+          aria-label="Undo"
+        >
+          <Undo2 className="w-3.5 h-3.5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={onRedo}
+          disabled={!canRedo}
+          className="p-1 rounded-lg text-[#51607A] hover:text-[#17143F] disabled:opacity-30 hover:bg-[#E9E2FF]/40 transition-colors border-none bg-transparent cursor-pointer"
+          title="Redo (Ctrl+Y)"
+          aria-label="Redo"
+        >
+          <Redo2 className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {/* ── Right: Studio Actions & PDF Export ── */}
+      <div className="flex items-center gap-2">
+        {/* Quality Score Pill */}
+        <button
+          type="button"
+          data-testid="studio-header-quality-btn"
+          onClick={onOpenQualityAssistant}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${getQualityBadgeColor()}`}
+          title="Open Resume Quality Assistant"
+        >
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+          <span>Quality: {qualityScore}</span>
+        </button>
+
+        {/* Template Switcher */}
+        <button
+          type="button"
+          data-testid="studio-header-templates-btn"
+          onClick={onOpenTemplates}
+          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+          title="Browse & customize templates"
+        >
+          <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
+          <span>Templates</span>
+        </button>
+
+        {/* AI Assistant Quick Toggle */}
+        <button
+          type="button"
+          data-testid="studio-header-ai-btn"
+          onClick={onOpenAIAssistant}
+          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/25 text-xs font-semibold transition-all cursor-pointer"
+          title="Open AI Studio Writing Assistant"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>AI Assistant</span>
+        </button>
+
+        {/* Preview Toggle (Desktop/Tablet) */}
+        <button
+          type="button"
+          data-testid="studio-header-preview-toggle"
+          onClick={onTogglePreview}
+          className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#51607A] border border-[#E9E2FF] text-xs font-medium cursor-pointer"
+          title={isPreviewVisible ? "Hide preview pane" : "Show preview pane"}
+        >
+          {isPreviewVisible ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+          <span>{isPreviewVisible ? "Hide Preview" : "Show Preview"}</span>
+        </button>
+
+        {/* Download PDF Primary Action */}
+        <button
+          type="button"
+          onClick={onDownloadPDF}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
+          title="Print & Download PDF"
+        >
+          <Download className="w-3.5 h-3.5" />
+          <span className="hidden xs:inline">Download PDF</span>
+        </button>
+
+        {/* More Actions Dropdown */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setShowMoreMenu(!showMoreMenu)}
+            className="p-1.5 rounded-xl text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] border border-[#E9E2FF] transition-all cursor-pointer bg-white"
+            title="More actions"
+            aria-label="More actions"
+          >
+            <MoreVertical className="w-4 h-4" />
+          </button>
+
+          {showMoreMenu && (
+            <div
+              onClick={() => setShowMoreMenu(false)}
+              className="absolute right-0 top-full mt-2 w-48 rounded-xl bg-white border border-[#E9E2FF] shadow-xl py-1.5 z-50 text-xs animate-in fade-in zoom-in-95 duration-100"
+            >
+              <button
+                type="button"
+                onClick={onOpenVersionManager}
+                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 cursor-pointer border-none bg-transparent"
+              >
+                <Layers className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Version Manager</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenATSAnalyzer}
+                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 cursor-pointer border-none bg-transparent"
+              >
+                <BarChart3 className="w-3.5 h-3.5 text-[#10B981]" />
+                <span>28-Point ATS Lab</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenTemplates}
+                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 sm:hidden cursor-pointer border-none bg-transparent"
+              >
+                <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Templates & Styles</span>
+              </button>
+
+              <div className="my-1 border-t border-[#E9E2FF]" />
+
+              <button
+                type="button"
+                onClick={onDownloadPDF}
+                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 cursor-pointer border-none bg-transparent"
+              >
+                <Download className="w-3.5 h-3.5 text-[#51607A]" />
+                <span>Print Preview</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

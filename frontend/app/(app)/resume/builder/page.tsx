@@ -6,7 +6,7 @@ import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplat
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
 import { convertAnalysisResultToResumeData } from "@/src/modules/templates/utils/resumeDataAdapter";
-import { ResumeBuilderWorkspace } from "@/src/modules/builder/ResumeBuilderWorkspace";
+import { ResumeStudioWorkspace } from "@/src/modules/builder/ResumeStudioWorkspace";
 import { LatticeLoader } from "@/src/components/ui/LatticeLoader";
 import { MarketingNavbar } from "@/src/navigation/components/MarketingNavbar";
 
@@ -72,7 +72,7 @@ function ResumeBuilderPageContent() {
 
       {/* ── 2. LIVE RESUME BUILDER WORKSPACE ── */}
       <main className="flex-1 flex flex-col min-h-0 h-[calc(100vh-68px)] overflow-hidden relative">
-        <ResumeBuilderWorkspace />
+        <ResumeStudioWorkspace />
       </main>
     </div>
   );
