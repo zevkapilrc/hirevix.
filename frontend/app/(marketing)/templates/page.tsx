@@ -269,7 +269,7 @@ export default function TemplatesHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-[#1B1535] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#5B3FD9]">
+    <div className="min-h-screen bg-[#FAF8FF] text-[#1B1535] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#5B3FD9] overflow-x-clip">
       {/* ── PROTECTED MARKETING NAVBAR (PRESERVED UNTOUCHED) ── */}
       <MarketingNavbar />
 
@@ -419,8 +419,8 @@ export default function TemplatesHubPage() {
               </div>
 
               {/* Right Column: Hero Visual Overlapping Document Showcase */}
-              <div className="lg:col-span-5 relative flex items-center justify-center">
-                <div className="relative w-full max-w-[460px] h-[480px]">
+              <div className="lg:col-span-5 relative flex items-center justify-center overflow-hidden py-4 max-w-full">
+                <div className="relative w-full max-w-[340px] sm:max-w-[460px] h-[380px] sm:h-[480px]">
                   {/* Decorative Ambient Aura */}
                   <div className="absolute -inset-4 bg-gradient-to-tr from-[#5B3FD9]/15 via-transparent to-[#FAF8FF] rounded-3xl blur-2xl pointer-events-none" />
 
@@ -1643,23 +1643,26 @@ export default function TemplatesHubPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#1B1535]/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#1B1535]/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6"
         >
-          <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-[#E7E3F5] shadow-2xl p-6 sm:p-8 relative text-left">
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-4xl w-full max-h-[90vh] sm:max-h-[92vh] overflow-y-auto border border-[#E7E3F5] shadow-2xl p-4 sm:p-8 relative text-left">
+            {/* Mobile Drag Indicator */}
+            <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-3 sm:hidden" />
+
             {/* Close Button */}
             <button
               type="button"
               onClick={() => setPreviewItem(null)}
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6B6585] hover:text-[#1B1535] flex items-center justify-center transition-colors cursor-pointer z-10"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6B6585] hover:text-[#1B1535] flex items-center justify-center transition-colors cursor-pointer z-10"
               aria-label="Close Preview"
             >
               <X className="w-4 h-4" />
             </button>
 
             {/* Modal Body */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
               {/* Left Column: Live Scaled Document Preview Box */}
-              <div className="md:col-span-6 bg-[#FAF8FF] rounded-2xl p-4 border border-[#E7E3F5] flex flex-col items-center justify-center relative">
+              <div className="md:col-span-6 bg-[#FAF8FF] rounded-2xl p-3 sm:p-4 border border-[#E7E3F5] flex flex-col items-center justify-center relative overflow-hidden">
                 {/* Navigation Arrows */}
                 <div className="absolute top-2 left-2 flex items-center gap-1 z-10">
                   <button
@@ -1686,8 +1689,7 @@ export default function TemplatesHubPage() {
                 </div>
 
                 <div
-                  className="relative aspect-[1/1.414] bg-white rounded shadow-md overflow-hidden select-none mt-7"
-                  style={{ width: "320px", height: "452px" }}
+                  className="relative aspect-[1/1.414] bg-white rounded shadow-md overflow-hidden select-none mt-7 w-[260px] sm:w-[320px] max-w-full"
                 >
                   {previewItem.type === "resume" && (
                     <div

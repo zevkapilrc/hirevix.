@@ -363,7 +363,7 @@ export default function PricingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-white text-[#17143F] font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5] overflow-x-clip">
       {/* ── 01. GLOBAL PRESERVED NAVBAR ── */}
       <MarketingNavbar />
 
@@ -791,8 +791,8 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-2xl border border-[#E9E2FF] bg-white shadow-xs">
-            <table className="w-full text-left text-xs divide-y divide-[#E9E2FF]">
+          <div className="w-full overflow-x-auto rounded-2xl border border-[#E9E2FF] bg-white shadow-xs -mx-4 px-4 sm:mx-0 sm:px-0">
+            <table className="w-full text-left text-xs divide-y divide-[#E9E2FF] min-w-[580px]">
               <thead className="bg-[#FAF8FF] text-[#1B1535] font-mono sticky top-0 z-10">
                 <tr>
                   <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px]">Feature &amp; Metric</th>

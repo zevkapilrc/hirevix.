@@ -436,7 +436,7 @@ export function MarketingNavbar({
               <UserAccountDropdown align="right" />
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="hidden sm:flex items-center gap-1.5 sm:gap-3">
               <Link
                 href="/login"
                 className="inline-block text-sm font-semibold text-ink-700 hover:text-ink-950 px-3.5 py-2 rounded-xl transition-colors no-underline"

@@ -451,7 +451,7 @@ export function ApplicationTrackerWorkspace() {
                   handleMoveStage(appId, stage.id);
                 }
               }}
-              className="bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF] p-3.5 flex flex-col gap-3 min-h-[480px] transition-colors"
+              className="bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF] p-3.5 flex flex-col gap-3 min-h-[160px] sm:min-h-[480px] transition-colors"
             >
               {/* Column Header */}
               <div className="flex items-center justify-between px-1.5 pb-2 border-b border-[#E9E2FF]">

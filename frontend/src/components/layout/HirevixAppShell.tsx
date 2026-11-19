@@ -53,7 +53,7 @@ export function HirevixAppShell({
       )}
 
       {/* ── Main Content Container (Widescreen 1720px width) ── */}
-      <main className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8">
+      <main className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 pb-24 lg:pb-8">
         {children}
       </main>
     </div>

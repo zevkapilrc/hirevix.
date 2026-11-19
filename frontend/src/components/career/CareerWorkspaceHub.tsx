@@ -1449,9 +1449,9 @@ export function CareerWorkspaceHub({
         <section className="p-6 sm:p-8 rounded-[24px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] shadow-xs">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
-                <Compass className="w-3.5 h-3.5" />
-                <span>Career Intelligence Platform &bull; Professional Guidance</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3 max-w-full">
+                <Compass className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Career Intelligence Platform &bull; Professional Guidance</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#17143F] tracking-tight leading-tight m-0">
@@ -1548,7 +1548,7 @@ export function CareerWorkspaceHub({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#51607A] shrink-0">
+            <div className="flex items-center gap-2 text-xs text-[#51607A] flex-wrap sm:flex-nowrap">
               <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
               <span className="text-[11px] sm:text-xs">Grounded in verified industry competencies &bull; Zero fake stats</span>
             </div>
