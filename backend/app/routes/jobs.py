@@ -5,6 +5,7 @@ personalized resume recommendations, interactive match breakdown,
 AI job explainer, saved jobs persistence, and diagnostic test endpoints.
 """
 
+import os
 from typing import Dict, List, Any, Optional
 from datetime import datetime
 from pydantic import BaseModel
@@ -30,12 +31,27 @@ from ..services.jobs.models import (
 from ..services.jobs.jsearch_service import jsearch_service
 from ..services.jobs.adzuna_service import adzuna_service
 from ..services.jobs.active_jobs_service import active_jobs_service
-from ..services.jobs.job_aggregation_service import job_aggregation_service
+from ..services.jobs.arbeitnow_service import arbeitnow_service
+from ..services.jobs.remotive_service import remotive_service
+from ..services.jobs.jobicy_service import jobicy_service
+from ..services.jobs.job_aggregation_service import job_aggregation_service, DISCOVERY_CATEGORIES
 from ..services.jobs.personalized_job_matcher import personalized_job_matcher
 from ..services.jobs.job_explainer import job_explainer
 from ..services.jobs.apply_url_resolver import apply_url_resolver
 
 router = APIRouter(tags=["Universal Job Match"])
+
+
+# ── DISCOVERY CATEGORIES ENDPOINT ───────────────────────────────────────
+
+@router.get("/categories")
+async def get_discovery_categories():
+    """Return the 20 verified job discovery categories with metadata and slugs."""
+    return {
+        "success": True,
+        "count": len(DISCOVERY_CATEGORIES),
+        "categories": list(DISCOVERY_CATEGORIES.values()),
+    }
 
 
 # ── DIAGNOSTIC DEBUG ENDPOINTS (PHASE 2 & 3) ─────────────────────────────
@@ -75,6 +91,8 @@ async def debug_adzuna_endpoint(
         "error": None if len(jobs) > 0 else "Failed to retrieve from Adzuna",
         "appIdConfigured": bool(adzuna_service.app_id),
         "appKeyConfigured": bool(adzuna_service.app_key),
+        "debug_app_id": adzuna_service.app_id,
+        "debug_env_keys": [k for k in os.environ.keys() if "ADZUNA" in k or "RAPID" in k],
         "sample": jobs[0].dict() if jobs else None,
     }
 
@@ -85,7 +103,7 @@ async def debug_active_jobs_endpoint(
     location: str = Query("India", description="Location"),
 ):
     """Directly test Active Jobs DB provider and return raw & normalized counts."""
-    jobs = await active_jobs_service.fetch_jobs(query=q, location=location, page=1, results_per_page=10)
+    jobs = await active_jobs_service.fetch_jobs(query=q, location=location, page=1, limit=10)
     return {
         "success": len(jobs) > 0,
         "provider": "active_jobs_db",
@@ -102,21 +120,34 @@ async def debug_active_jobs_endpoint(
 @router.get("/debug/all")
 async def debug_all_endpoint(
     q: str = Query("software", description="Search query"),
-    location: str = Query("Chennai", description="Location"),
+    location: str = Query("All", description="Location"),
+    country: Optional[str] = Query("India", description="Country"),
 ):
-    """Directly test all 3 providers, aggregation, deduplication, and return full pipeline counts."""
+    """Directly test all 6 providers, aggregation, deduplication, and return full pipeline counts."""
     jsearch_res = await debug_jsearch_endpoint(q=q, location=location)
     adzuna_res = await debug_adzuna_endpoint(q=q, location=location)
     active_res = await debug_active_jobs_endpoint(q=q, location=location)
 
-    jobs, total, sources, stats = await job_aggregation_service.aggregate_jobs(query=q, location=location, page=1, limit=20)
+    # Test open free providers
+    arbeitnow_jobs = await arbeitnow_service.fetch_jobs(query=q, location=location, limit=10)
+    remotive_jobs = await remotive_service.fetch_jobs(query=q, location=location, limit=10)
+    jobicy_jobs = await jobicy_service.fetch_jobs(query=q, location=location, limit=10)
+
+    jobs, total, sources, stats = await job_aggregation_service.aggregate_jobs(
+        query=q, location=location, country=country, page=1, limit=20
+    )
 
     return {
-        "jsearch": jsearch_res,
-        "adzuna": adzuna_res,
-        "active_jobs_db": active_res,
+        "providers": {
+            "adzuna": adzuna_res,
+            "arbeitnow": {"success": len(arbeitnow_jobs) > 0, "count": len(arbeitnow_jobs)},
+            "remotive": {"success": len(remotive_jobs) > 0, "count": len(remotive_jobs)},
+            "jobicy": {"success": len(jobicy_jobs) > 0, "count": len(jobicy_jobs)},
+            "jsearch": jsearch_res,
+            "active_jobs_db": active_res,
+        },
         "aggregation": {
-            "combinedRaw": jsearch_res["rawCount"] + adzuna_res["rawCount"] + active_res["rawCount"],
+            "combinedRaw": adzuna_res["rawCount"] + len(arbeitnow_jobs) + len(remotive_jobs) + len(jobicy_jobs) + jsearch_res["rawCount"] + active_res["rawCount"],
             "deduplicated": len(jobs),
             "totalAvailable": total,
             "sourcesActive": sources,
@@ -132,13 +163,16 @@ async def debug_all_endpoint(
 async def search_jobs(
     q: Optional[str] = Query(None, description="Job title, skill, or keyword"),
     keyword: Optional[str] = Query(None, description="Alias for q"),
-    location: Optional[str] = Query("All", description="City, state, or country"),
+    location: Optional[str] = Query("All", description="City, state, or region"),
+    country: Optional[str] = Query(None, description="Country filter (e.g. India, United States, Germany)"),
     remote: Optional[bool] = Query(None, description="Filter remote only"),
     work_mode: Optional[str] = Query(None, description="Remote, Hybrid, On-site, or All"),
     employment_type: Optional[str] = Query(None, description="Full-time, Part-time, Contract, Internship"),
-    experience_level: Optional[str] = Query(None, description="Entry-Level, Mid-Level, Senior"),
+    experience_level: Optional[str] = Query(None, description="Entry-Level, Mid-Level, Senior, Lead"),
     salary_min: Optional[float] = Query(None, description="Minimum salary filter"),
-    industry: Optional[str] = Query(None, description="Industry category filter"),
+    industry: Optional[str] = Query(None, description="Industry filter"),
+    category: Optional[str] = Query(None, description="Category slug from /categories"),
+    source: Optional[str] = Query(None, description="Provider filter (adzuna, arbeitnow, remotive, jobicy)"),
     sort: str = Query("best_match", description="best_match, newest, salary_high, salary_low"),
     page: int = Query(1, ge=1, description="Page number"),
     limit: int = Query(20, ge=1, le=50, description="Results per page"),
@@ -146,26 +180,28 @@ async def search_jobs(
     x_user_email: Optional[str] = Header(None, alias="x-user-email"),
     db: Session = Depends(get_db),
 ):
-    """Search marketplace jobs across Adzuna, JSearch, and Active Jobs DB with filtering and pagination."""
+    """Search marketplace jobs across all 6 providers with high-volume discovery, multi-country routing, and filtering."""
     query = q or keyword or ""
     loc = location or "All"
-    print(f"[JOBS] Request received: search query='{query}', location='{loc}', page={page}, limit={limit}")
+    print(f"[JOBS] Request: query='{query}', country='{country}', location='{loc}', category='{category}', page={page}")
 
     # Determine user subscription tier
     user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
     sub_status = get_user_subscription_status(db, user)
-    is_pro = sub_status["is_pro"]
 
     try:
         search_params = JobSearchParams(
             q=query,
-            location=location,
+            location=loc,
+            country=country,
             remote=remote,
             workMode=work_mode,
             employmentType=employment_type,
             experienceLevel=experience_level,
             salaryMin=salary_min,
             industry=industry,
+            category=category,
+            source=source,
             sort=sort,
             page=page,
             limit=limit,
@@ -174,15 +210,16 @@ async def search_jobs(
         jobs, total_matching, sources, stats = await job_aggregation_service.aggregate_jobs(
             query=query,
             location=loc,
+            country=country,
             remote_only=bool(remote or (work_mode and work_mode.lower() == "remote")),
+            category=category,
+            source=source,
             page=page,
             limit=limit,
             filter_params=search_params,
         )
 
-        # All aggregated jobs visible across tiers (no paywall gating on discovery)
         visible_jobs = jobs
-        pro_gated = False
 
         return {
             "success": True,

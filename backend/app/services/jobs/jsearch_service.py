@@ -273,9 +273,11 @@ class JSearchService(BaseJobProvider):
         self,
         query: str,
         location: str = "India",
+        country: Optional[str] = None,
         page: int = 1,
         limit: int = 20,
         remote_only: bool = False,
+        category: Optional[str] = None,
     ) -> List[NormalizedJob]:
         """Fetch jobs from JSearch API with structured logging and state normalization."""
         if not self.is_configured:

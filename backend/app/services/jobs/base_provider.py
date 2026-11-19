@@ -5,7 +5,16 @@ Defines the standardized interface for all job data providers
 """
 
 from abc import ABC, abstractmethod
+import os
+from pathlib import Path
 from typing import List, Optional, Dict, Any
+from dotenv import load_dotenv
+
+# Ensure root .env and frontend/.env.local are guaranteed loaded across environments
+_ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent
+load_dotenv(_ROOT_DIR / ".env", override=True)
+load_dotenv(_ROOT_DIR / "frontend" / ".env.local", override=True)
+
 from .models import NormalizedJob
 
 
@@ -35,9 +44,11 @@ class BaseJobProvider(ABC):
         self,
         query: str,
         location: str = "India",
+        country: Optional[str] = None,
         page: int = 1,
         limit: int = 20,
         remote_only: bool = False,
+        category: Optional[str] = None,
     ) -> List[NormalizedJob]:
         """
         Fetch, normalize, and return a list of NormalizedJob items.

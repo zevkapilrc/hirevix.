@@ -116,6 +116,7 @@ class JobRecommendationResponse(BaseModel):
 class JobSearchParams(BaseModel):
     q: Optional[str] = None
     location: Optional[str] = None
+    country: Optional[str] = None
     remote: Optional[bool] = None
     workMode: Optional[str] = None  # "All", "Remote", "Hybrid", "On-site"
     employmentType: Optional[str] = None

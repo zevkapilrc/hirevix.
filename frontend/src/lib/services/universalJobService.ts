@@ -102,6 +102,7 @@ export interface JobSearchParams {
   q?: string;
   keyword?: string;
   location?: string;
+  country?: string;
   remote?: boolean;
   workMode?: string;
   employmentType?: string;
@@ -195,6 +196,9 @@ export class UniversalJobService {
     const query = params.q || params.keyword || "";
     if (query) searchParams.set("q", query);
     if (params.location) searchParams.set("location", params.location);
+    if (params.country) searchParams.set("country", params.country);
+    if (params.category) searchParams.set("category", params.category);
+    if (params.source) searchParams.set("source", params.source);
     if (params.remote !== undefined) searchParams.set("remote", String(params.remote));
     if (params.workMode) searchParams.set("work_mode", params.workMode);
     if (params.employmentType) searchParams.set("employment_type", params.employmentType);
@@ -249,6 +253,46 @@ export class UniversalJobService {
       total: 0,
       totalUniqueJobs: 0,
       sources: [],
+    };
+  }
+
+  /**
+   * Fetch 20 verified job discovery categories from backend.
+   */
+  async getCategories(): Promise<{ success: boolean; categories: Array<{ slug: string; name: string; badge: string; keywords: string[] }> }> {
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/v1/jobs/categories`);
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch (e) {
+      console.warn("[JobService] Failed to fetch categories from backend:", e);
+    }
+    return { success: false, categories: [] };
+  }
+
+  /**
+   * High-capacity recommended jobs search with full parameter support.
+   */
+  async getRecommendedJobs(
+    query: string = "",
+    location: string = "All",
+    country: string = "",
+    category: string = "",
+    page: number = 1
+  ): Promise<{ items: NormalizedJob[]; total: number; sources: string[] }> {
+    const res = await this.searchMarketplaceJobs({
+      q: query,
+      location,
+      country,
+      category,
+      page,
+      limit: 20,
+    });
+    return {
+      items: res.jobs || [],
+      total: res.total || 0,
+      sources: res.sources || [],
     };
   }
 

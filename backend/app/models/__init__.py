@@ -42,6 +42,7 @@ from .recommendation import (
     RecommendationFeedback,
     RecommendationPreferences,
 )
+from .contact import ContactRequest
 
 __all__ = [
     # User
@@ -113,4 +114,6 @@ __all__ = [
     "RecommendationItem",
     "RecommendationFeedback",
     "RecommendationPreferences",
+    # Contact Us System
+    "ContactRequest",
 ]

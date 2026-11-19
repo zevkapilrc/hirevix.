@@ -21,6 +21,33 @@ from .india_geography_resolver import india_geography_resolver, ALL_INDIAN_STATE
 from .apply_url_resolver import apply_url_resolver
 
 
+COUNTRY_CODE_MAP = {
+    "india": "in", "in": "in",
+    "united states": "us", "usa": "us", "us": "us",
+    "united kingdom": "gb", "uk": "gb", "gb": "gb", "great britain": "gb",
+    "canada": "ca", "ca": "ca",
+    "australia": "au", "au": "au",
+    "germany": "de", "de": "de", "deutschland": "de",
+    "france": "fr", "fr": "fr",
+    "singapore": "sg", "sg": "sg",
+    "south africa": "za", "za": "za",
+    "netherlands": "nl", "nl": "nl",
+    "new zealand": "nz", "nz": "nz",
+}
+
+COUNTRY_NAME_MAP = {
+    "in": "India", "us": "United States", "gb": "United Kingdom",
+    "ca": "Canada", "au": "Australia", "de": "Germany", "fr": "France",
+    "sg": "Singapore", "za": "South Africa", "nl": "Netherlands", "nz": "New Zealand"
+}
+
+COUNTRY_CURRENCY_MAP = {
+    "in": "INR", "us": "USD", "gb": "GBP", "ca": "CAD",
+    "au": "AUD", "de": "EUR", "fr": "EUR", "sg": "SGD",
+    "za": "ZAR", "nl": "EUR", "nz": "NZD"
+}
+
+
 class AdzunaService(BaseJobProvider):
     def __init__(self):
         self.default_country = "in"
@@ -167,7 +194,7 @@ class AdzunaService(BaseJobProvider):
             return f"{curr_symbol}{int(min_val):,} / yr"
         return "Competitive Salary"
 
-    def normalize(self, raw: Dict[str, Any], idx: int = 0) -> NormalizedJob:
+    def normalize(self, raw: Dict[str, Any], idx: int = 0, country_code: str = "in") -> NormalizedJob:
         job_id = str(raw.get("id") or f"adzuna-{idx}")
         title = raw.get("title", "").replace("<strong>", "").replace("</strong>", "").strip() or "Professional Role"
         
@@ -180,10 +207,18 @@ class AdzunaService(BaseJobProvider):
         location_obj = raw.get("location", {})
         loc_display = location_obj.get("display_name", "") if isinstance(location_obj, dict) else str(location_obj)
         
-        # High-precision State & City Resolution via IndiaGeographyResolver
-        resolved_city, resolved_state, normalized_loc = india_geography_resolver.resolve_city_and_state(
-            loc_display, f"{title} {desc}"
-        )
+        country_name = COUNTRY_NAME_MAP.get(country_code, "India")
+        currency = COUNTRY_CURRENCY_MAP.get(country_code, "INR")
+
+        if country_code == "in":
+            # High-precision State & City Resolution via IndiaGeographyResolver
+            resolved_city, resolved_state, normalized_loc = india_geography_resolver.resolve_city_and_state(
+                loc_display, f"{title} {desc}"
+            )
+        else:
+            normalized_loc = loc_display or country_name
+            resolved_city = loc_display.split(",")[0].strip() if "," in loc_display else (loc_display or None)
+            resolved_state = loc_display.split(",")[1].strip() if "," in loc_display else None
         
         # Clean up company logo
         clean_comp_domain = re.sub(r'[^a-zA-Z0-9]', '', company_name.lower())
@@ -200,7 +235,6 @@ class AdzunaService(BaseJobProvider):
 
         sal_min = raw.get("salary_min")
         sal_max = raw.get("salary_max")
-        currency = "INR"
         salary_display = self._format_salary(sal_min, sal_max, currency)
 
         cat_obj = raw.get("category", {})
@@ -219,12 +253,11 @@ class AdzunaService(BaseJobProvider):
             or "#"
         )
 
-        # Universal Apply Resolution (follow redirects where safe, detect ATS & direct employer)
         resolved_apply = apply_url_resolver.resolve_apply_url(
             raw_url=raw_target_url,
             company=company_name,
             source="adzuna",
-            follow_redirects=False # Note: fast path during search, full async resolution available
+            follow_redirects=False
         )
 
         return NormalizedJob(
@@ -238,7 +271,7 @@ class AdzunaService(BaseJobProvider):
             description=desc or f"{title} at {company_name}",
             summary=summary,
             location=normalized_loc,
-            country="India",
+            country=country_name,
             city=resolved_city or None,
             state=resolved_state or None,
             workMode=work_mode,
@@ -271,6 +304,7 @@ class AdzunaService(BaseJobProvider):
                 "category_label": cat_tag,
                 "attribution": "Jobs by Adzuna",
                 "resolved_state": resolved_state,
+                "country_code": country_code,
             }
         )
 
@@ -294,39 +328,58 @@ class AdzunaService(BaseJobProvider):
     async def fetch_jobs(
         self,
         query: str,
-        country: Optional[str] = None,
         location: str = "",
+        country: Optional[str] = None,
         page: int = 1,
         limit: int = 50,
         remote_only: bool = False,
+        category: Optional[str] = None,
     ) -> List[NormalizedJob]:
         """
-        Fetch jobs from Adzuna API with high-capacity batching.
-        If a State is queried (e.g. Tamil Nadu, Karnataka), automatically expands to
-        its primary tech/urban hiring hubs to guarantee complete regional discovery.
+        Fetch jobs from Adzuna API with high-capacity batching and dynamic country routing.
+        Supports: in (India), us (USA), gb (UK), ca (Canada), au (Australia), de (Germany),
+        fr (France), sg (Singapore), za (South Africa), nl (Netherlands), nz (New Zealand).
         """
         if not self.is_configured:
             print("[ADZUNA] Request skipped: Missing App ID or App Key")
             return []
 
+        c_input = (country or "").strip().lower()
+        loc_input = (location or "").strip().lower()
+
+        # Resolve country code from explicit country parameter or location
+        country_code = "in"
+        if c_input in COUNTRY_CODE_MAP:
+            country_code = COUNTRY_CODE_MAP[c_input]
+        elif loc_input in COUNTRY_CODE_MAP:
+            country_code = COUNTRY_CODE_MAP[loc_input]
+        elif country and len(country) == 2:
+            country_code = country.lower()
+
         safe_query = query if query and query.lower() != "all" else "Software Engineer"
-        country_code = country if (country and len(country) == 2) else "in"
         page_size = min(max(limit, 20), 50)
         url = f"https://api.adzuna.com/v1/api/jobs/{country_code}/search/{page}"
 
-        # Determine if queried location is an Indian state
-        canonical_state = india_geography_resolver.match_canonical_state(location)
         search_locations: List[str] = []
+        canonical_state = None
 
-        if canonical_state:
-            # Query top urban and tech hiring hubs for the state
-            hubs = india_geography_resolver.get_state_search_hubs(canonical_state)
-            valid_hubs = [h for h in hubs if h.lower() != canonical_state.lower()]
-            search_locations = valid_hubs[:3] + [canonical_state]
-        elif location and location.lower() not in ["all", "all india", "india", ""]:
-            search_locations = [location]
+        if country_code == "in":
+            # Determine if queried location is an Indian state
+            canonical_state = india_geography_resolver.match_canonical_state(location)
+            if canonical_state:
+                hubs = india_geography_resolver.get_state_search_hubs(canonical_state)
+                valid_hubs = [h for h in hubs if h.lower() != canonical_state.lower()]
+                search_locations = valid_hubs[:3] + [canonical_state]
+            elif location and location.lower() not in ["all", "all india", "india", "worldwide", ""]:
+                search_locations = [location]
+            else:
+                search_locations = [""]
         else:
-            search_locations = [""]
+            # International search
+            if location and location.lower() not in ["all", "all locations", "worldwide", country_code, ""]:
+                search_locations = [location]
+            else:
+                search_locations = [""]
 
         fetch_tasks = []
         for loc in search_locations:
@@ -347,14 +400,14 @@ class AdzunaService(BaseJobProvider):
         for loc, resp in zip(search_locations, responses):
             if isinstance(resp, tuple) and resp[0] == 200:
                 raw_list = resp[1].get("results", [])
-                print(f"[ADZUNA] Results for '{loc}': {len(raw_list)}")
+                print(f"[ADZUNA] ({country_code.upper()}) Results for '{loc}': {len(raw_list)}")
                 all_collected_results.extend(raw_list)
 
-        # Normalize and assign state & city
-        normalized_jobs = [self.normalize(r, idx) for idx, r in enumerate(all_collected_results)]
+        # Normalize and assign state & city with country code
+        normalized_jobs = [self.normalize(r, idx, country_code=country_code) for idx, r in enumerate(all_collected_results)]
         
-        # If a state was explicitly requested, verify state membership
-        if canonical_state:
+        # If an Indian state was explicitly requested, verify state membership
+        if canonical_state and country_code == "in":
             state_filtered = [
                 j for j in normalized_jobs
                 if india_geography_resolver.is_job_in_state(j.state, j.location, canonical_state)

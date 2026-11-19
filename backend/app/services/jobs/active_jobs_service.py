@@ -213,9 +213,11 @@ class ActiveJobsService(BaseJobProvider):
         self,
         query: str = "",
         location: str = "",
+        country: Optional[str] = None,
         page: int = 1,
         limit: int = 20,
         remote_only: bool = False,
+        category: Optional[str] = None,
     ) -> List[NormalizedJob]:
         """Fetch jobs from Active Jobs DB API with isolated error handling and structured logs."""
         if not self.is_configured:

@@ -14,6 +14,9 @@ export async function GET(req: NextRequest) {
     const { searchParams } = req.nextUrl;
     const query = searchParams.get("q") || searchParams.get("keyword") || searchParams.get("role") || "";
     const location = searchParams.get("location") || searchParams.get("loc") || "All";
+    const country = searchParams.get("country") || "";
+    const category = searchParams.get("category") || "";
+    const source = searchParams.get("source") || "";
     const page = searchParams.get("page") || "1";
     const limit = searchParams.get("limit") || "20";
     const workMode = searchParams.get("work_mode") || "";
@@ -27,6 +30,9 @@ export async function GET(req: NextRequest) {
     const backendParams = new URLSearchParams();
     if (query) backendParams.set("q", query);
     if (location) backendParams.set("location", location);
+    if (country) backendParams.set("country", country);
+    if (category) backendParams.set("category", category);
+    if (source) backendParams.set("source", source);
     if (page) backendParams.set("page", page);
     if (limit) backendParams.set("limit", limit);
     if (workMode) backendParams.set("work_mode", workMode);
@@ -44,7 +50,7 @@ export async function GET(req: NextRequest) {
       method: "GET",
       headers: { "Content-Type": "application/json" },
       cache: "no-store",
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(15000),
     });
 
     if (!res.ok) {

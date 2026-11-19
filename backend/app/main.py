@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
 load_dotenv()
+load_dotenv("frontend/.env.local")
 
 import os
 from fastapi import FastAPI
@@ -25,6 +26,7 @@ from .routes import (
     enterprise,
     dashboard,
     recommendations,
+    contact,
 )
 from .routes import career_intelligence
 from .routes import career_dna
@@ -225,6 +227,10 @@ def create_app() -> FastAPI:
     # ── Recommendation Intelligence Engine ─────────────────────
     app.include_router(recommendations.router, tags=["recommendations"])
     app.include_router(recommendations.router, prefix="/api/v1", tags=["recommendations"])
+
+    # ── Contact Us System ──────────────────────────────────────
+    app.include_router(contact.router, prefix="/api/v1/contact", tags=["contact"])
+    app.include_router(contact.router, prefix="/api/contact", tags=["contact-legacy"])
 
     return app
 
