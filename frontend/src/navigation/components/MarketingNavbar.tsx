@@ -26,6 +26,7 @@ import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { NavPreviewPanel } from "./NavPreviewPanel";
+import { UserAccountDropdown } from "@/components/navigation/UserAccountDropdown";
 import { cn } from "@/lib/utils";
 
 // Centralized navigation dropdown configuration (only for Tools before login)
@@ -117,13 +118,11 @@ export function MarketingNavbar({
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpandedPillar, setMobileExpandedPillar] = useState<string | null>(null);
-  const [avatarOpen, setAvatarOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const avatarRef = useRef<HTMLDivElement>(null);
 
   const activePillars = isUserAuthenticated ? AUTH_NAV_PILLARS : PUBLIC_NAV_PILLARS;
 
@@ -138,7 +137,6 @@ export function MarketingNavbar({
       }
       if (e.key === "Escape") {
         setActiveDropdown(null);
-        setAvatarOpen(false);
         setMobileMenuOpen(false);
       }
     };
@@ -156,17 +154,6 @@ export function MarketingNavbar({
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Click outside to close user avatar menu
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (avatarRef.current && !avatarRef.current.contains(e.target as Node)) {
-        setAvatarOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleMouseEnter = (pillarId: string) => {
@@ -445,108 +432,8 @@ export function MarketingNavbar({
                 )}
               </button>
 
-              {/* User Avatar Menu */}
-              <div className="relative" ref={avatarRef}>
-                <button
-                  type="button"
-                  onClick={() => setAvatarOpen((p) => !p)}
-                  className="w-9 h-9 rounded-full bg-violet-600 hover:bg-violet-700 text-white flex items-center justify-center text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/40 transition-transform hover:scale-105 cursor-pointer shadow-xs border-2 border-white dark:border-ink-900"
-                  aria-label="User account menu"
-                >
-                  {userInitials}
-                </button>
-
-                {avatarOpen && (
-                  <div className="absolute right-0 mt-2 w-64 p-2 bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark rounded-2xl shadow-xl z-50 text-left">
-                    <div className="px-3 py-2.5 border-b border-border-light dark:border-border-dark mb-1">
-                      <p className="text-xs font-bold text-ink-950 dark:text-white truncate">
-                        {userDisplayName || "Candidate"}
-                      </p>
-                      <p className="text-[11px] text-ink-500 truncate font-mono">
-                        {userEmail}
-                      </p>
-                    </div>
-
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setAvatarOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
-                    >
-                      <LayoutDashboard className="w-3.5 h-3.5 text-violet-600" />
-                      <span>Dashboard</span>
-                    </Link>
-
-                    <Link
-                      href="/profile"
-                      onClick={() => setAvatarOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
-                    >
-                      <User className="w-3.5 h-3.5 text-indigo-600" />
-                      <span>My Profile</span>
-                    </Link>
-
-                    <Link
-                      href="/resume"
-                      onClick={() => setAvatarOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
-                    >
-                      <FileText className="w-3.5 h-3.5 text-violet-600" />
-                      <span>My Resumes</span>
-                    </Link>
-
-                    <Link
-                      href="/jobs/applications"
-                      onClick={() => setAvatarOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
-                    >
-                      <Send className="w-3.5 h-3.5 text-teal-600" />
-                      <span>My Applications</span>
-                    </Link>
-
-                    <Link
-                      href="/learning?tab=mylearning"
-                      onClick={() => setAvatarOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
-                    >
-                      <GraduationCap className="w-3.5 h-3.5 text-amber-600" />
-                      <span>My Learning</span>
-                    </Link>
-
-                    <Link
-                      href="/settings"
-                      onClick={() => setAvatarOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
-                    >
-                      <Settings className="w-3.5 h-3.5 text-ink-500" />
-                      <span>Settings</span>
-                    </Link>
-
-                    <Link
-                      href="/pricing"
-                      onClick={() => setAvatarOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 hover:text-violet-600 rounded-lg no-underline transition-colors"
-                    >
-                      <CreditCard className="w-3.5 h-3.5 text-violet-600" />
-                      <span>Plan &amp; Billing</span>
-                    </Link>
-
-                    <div className="pt-1 mt-1 border-t border-border-light dark:border-border-dark">
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          setAvatarOpen(false);
-                          await signOut?.();
-                          window.location.href = "/";
-                        }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg cursor-pointer transition-colors bg-transparent border-none text-left"
-                      >
-                        <LogOut className="w-3.5 h-3.5" />
-                        <span>Sign Out</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
+              {/* User Account Dropdown */}
+              <UserAccountDropdown align="right" />
             </div>
           ) : (
             <div className="flex items-center gap-1.5 sm:gap-3">
@@ -693,13 +580,50 @@ export function MarketingNavbar({
                       {userEmail}
                     </p>
                   </div>
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm no-underline shadow-xs"
-                  >
-                    Go to Dashboard
-                  </Link>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-2.5 rounded-lg bg-violet-50 text-violet-700 font-semibold text-center no-underline hover:bg-violet-100"
+                    >
+                      Dashboard
+                    </Link>
+                    <Link
+                      href="/profile"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                    >
+                      Profile
+                    </Link>
+                    <Link
+                      href="/dashboard/saved"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                    >
+                      Saved Items
+                    </Link>
+                    <Link
+                      href="/dashboard/progress"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                    >
+                      My Progress
+                    </Link>
+                    <Link
+                      href="/resume"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                    >
+                      My Resumes
+                    </Link>
+                    <Link
+                      href="/settings"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                    >
+                      Settings
+                    </Link>
+                  </div>
                   <button
                     type="button"
                     onClick={async () => {
@@ -707,7 +631,7 @@ export function MarketingNavbar({
                       await signOut?.();
                       window.location.href = "/";
                     }}
-                    className="w-full py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 text-center cursor-pointer border border-rose-200"
+                    className="w-full py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 text-center cursor-pointer border border-rose-200 mt-2"
                   >
                     Sign Out
                   </button>

@@ -23,6 +23,7 @@ from .routes import (
     cover_letter,
     payments,
     enterprise,
+    dashboard,
 )
 from .routes import career_intelligence
 from .routes import career_dna
@@ -201,6 +202,9 @@ def create_app() -> FastAPI:
     app.include_router(enterprise.router, prefix="/enterprise", tags=["enterprise-legacy"])
 
     # ── Supporting Routes ───────────────────────────────────────
+    app.include_router(dashboard.router, prefix="/api/v1/dashboard", tags=["dashboard"])
+    app.include_router(dashboard.router, prefix="/api/dashboard", tags=["dashboard-legacy"])
+
     app.include_router(progress.router, prefix="/api/v1/progress", tags=["progress"])
     app.include_router(progress.router, prefix="/progress", tags=["progress-legacy"])
 
