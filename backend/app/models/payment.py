@@ -49,12 +49,15 @@ class Payment(Base):
     transaction_reference = Column(String(128), unique=True, index=True, nullable=True) # UTR number
     screenshot_path = Column(String(512), nullable=True) # Local filesystem storage path
     screenshot_url = Column(String(512), nullable=True)  # Authenticated API stream endpoint
+    seats = Column(Integer, default=1, nullable=False)   # Multiplier for Enterprise seat billing
+    expiry_at = Column(DateTime, nullable=True)          # Payment validity window (2 hours)
+    action_required_note = Column(Text, nullable=True)   # Operator clarification request note
     
     # Lifecycle Statuses
-    # payment_status: pending | submitted | verified | rejected | cancelled
+    # payment_status: pending | submitted | action_required | verified | rejected | expired | cancelled
     payment_status = Column(String(32), default="pending", nullable=False, index=True)
     
-    # verification_status: pending | approved | rejected
+    # verification_status: pending | action_required | approved | rejected
     verification_status = Column(String(32), default="pending", nullable=False, index=True)
     
     # Administrative Actions & Audit Data
@@ -72,6 +75,12 @@ class Payment(Base):
         is_annual = "199" in str(self.plan_id) or "annual" in str(self.plan_id).lower() or "yearly" in str(self.plan_id).lower()
         billing_interval = "yearly" if is_annual else "monthly"
         duration_days = 365 if is_annual else 30
+        formatted_status = self.payment_status.upper()
+        if self.payment_status == "action_required" or self.verification_status == "action_required":
+            formatted_status = "ACTION_REQUIRED"
+        elif self.payment_status == "submitted" or (self.payment_status == "pending" and self.transaction_reference):
+            formatted_status = "UNDER_REVIEW"
+
         return {
             "id": self.payment_id,
             "internal_id": self.id,
@@ -92,9 +101,12 @@ class Payment(Base):
             "transaction_reference": self.transaction_reference,
             "utr": self.transaction_reference,
             "screenshot_url": self.screenshot_url,
+            "seats": self.seats or 1,
+            "expiry_at": self.expiry_at.isoformat() if self.expiry_at else None,
+            "action_required_note": self.action_required_note,
             "payment_status": self.payment_status,
             "verification_status": self.verification_status,
-            "status": self.payment_status.upper(),
+            "status": formatted_status,
             "admin_note": self.admin_note,
             "verified_by": self.verified_by,
             "verified_at": self.verified_at.isoformat() if self.verified_at else None,
@@ -121,6 +133,7 @@ class Subscription(Base):
     
     # status: ACTIVE | EXPIRED | CANCELLED
     status = Column(String(32), default="ACTIVE", nullable=False, index=True)
+    seats = Column(Integer, default=1, nullable=False) # Multiplier for Enterprise seat billing
     
     started_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     expires_at = Column(DateTime, nullable=True)
@@ -136,6 +149,7 @@ class Subscription(Base):
             "plan_id": self.plan_id,
             "payment_id": self.payment_id,
             "status": self.status,
+            "seats": self.seats or 1,
             "started_at": self.started_at.isoformat() if self.started_at else None,
             "expires_at": self.expires_at.isoformat() if self.expires_at else None,
             "created_at": self.created_at.isoformat() if self.created_at else None,

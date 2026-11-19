@@ -27,6 +27,8 @@ interface QRPaymentModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultPlanId?: string;
+  defaultSeats?: number;
+  existingPayment?: any | null;
   onSuccess?: () => void;
 }
 
@@ -72,11 +74,18 @@ export default function QRPaymentModal({
   isOpen,
   onClose,
   defaultPlanId = "PRO_99",
+  defaultSeats = 5,
+  existingPayment = null,
   onSuccess,
 }: QRPaymentModalProps) {
   const router = useRouter();
 
-  const [selectedPlanId, setSelectedPlanId] = useState<string>(defaultPlanId);
+  const [selectedPlanId, setSelectedPlanId] = useState<string>(
+    existingPayment?.plan_id || defaultPlanId
+  );
+  const [enterpriseSeats, setEnterpriseSeats] = useState<number>(
+    existingPayment?.seats || defaultSeats || 5
+  );
   const [order, setOrder] = useState<PaymentOrderResponse | null>(null);
   const [isSyncingBackend, setIsSyncingBackend] = useState<boolean>(false);
   const [orderError, setOrderError] = useState<string>("");
@@ -88,9 +97,13 @@ export default function QRPaymentModal({
   const [animKey, setAnimKey] = useState<number>(0);
 
   // Form submission state
-  const [utrNumber, setUtrNumber] = useState<string>("");
+  const [utrNumber, setUtrNumber] = useState<string>(
+    existingPayment?.transaction_reference || existingPayment?.utr || ""
+  );
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
-  const [screenshotPreview, setScreenshotPreview] = useState<string>("");
+  const [screenshotPreview, setScreenshotPreview] = useState<string>(
+    existingPayment?.screenshot_url || ""
+  );
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [copiedUpi, setCopiedUpi] = useState<boolean>(false);
   const [copiedAmount, setCopiedAmount] = useState<boolean>(false);
@@ -100,12 +113,23 @@ export default function QRPaymentModal({
 
   const activePlan = resolvePlanConfig(selectedPlanId);
 
-  // Sync selected plan with defaultPlanId prop when modal opens
+  // Sync selected plan with defaultPlanId or existingPayment prop when modal opens
   useEffect(() => {
-    if (isOpen && defaultPlanId) {
-      setSelectedPlanId(defaultPlanId);
+    if (isOpen) {
+      if (existingPayment) {
+        if (existingPayment.plan_id) setSelectedPlanId(existingPayment.plan_id);
+        if (existingPayment.seats) setEnterpriseSeats(existingPayment.seats);
+        if (existingPayment.transaction_reference || existingPayment.utr) {
+          setUtrNumber(existingPayment.transaction_reference || existingPayment.utr);
+        }
+        if (existingPayment.screenshot_url) {
+          setScreenshotPreview(existingPayment.screenshot_url);
+        }
+      } else if (defaultPlanId) {
+        setSelectedPlanId(defaultPlanId);
+      }
     }
-  }, [isOpen, defaultPlanId]);
+  }, [isOpen, defaultPlanId, existingPayment]);
 
   // Fast Instant Generation + Concurrently Sync Order with Backend
   useEffect(() => {
@@ -123,7 +147,13 @@ export default function QRPaymentModal({
     }
 
     const plan = resolvePlanConfig(selectedPlanId);
-    const amount = plan.price || (selectedPlanId === "PRO_199" ? 199 : 99);
+    let amount = 99;
+    if (selectedPlanId === "ENTERPRISE_149") {
+      amount = 149 * Math.max(1, enterpriseSeats);
+    } else if (selectedPlanId === "PRO_199") {
+      amount = 199;
+    }
+
     const tempOrderId = `ORD-${Date.now().toString().slice(-6)}`;
     const instantUri = buildOptimisticUpiUri(
       DEFAULT_UPI_ID,
@@ -134,17 +164,19 @@ export default function QRPaymentModal({
 
     // 1. Instant generation: set order state and generate QR data URL immediately (0ms wait!)
     const optimisticOrder: PaymentOrderResponse = {
-      payment_id: "PENDING_INIT",
-      order_id: tempOrderId,
+      payment_id: existingPayment?.payment_id || "PENDING_INIT",
+      order_id: existingPayment?.order_id || tempOrderId,
       plan_id: selectedPlanId,
       plan_name: plan.name,
       amount: amount,
+      seats: selectedPlanId === "ENTERPRISE_149" ? enterpriseSeats : 1,
       currency: "INR",
       upi_id: DEFAULT_UPI_ID,
       business_name: DEFAULT_BUSINESS_NAME,
       upi_uri: instantUri,
-      payment_status: "pending",
-      verification_status: "pending",
+      payment_status: existingPayment?.payment_status || "pending",
+      verification_status: existingPayment?.verification_status || "pending",
+      action_required_note: existingPayment?.action_required_note,
       created_at: new Date().toISOString(),
     };
 
@@ -159,7 +191,8 @@ export default function QRPaymentModal({
     });
 
     // 2. Concurrently fetch authoritative order from backend without blocking UI
-    const orderPromise = paymentService.createPaymentOrder(selectedPlanId);
+    const seatsToPass = selectedPlanId === "ENTERPRISE_149" ? enterpriseSeats : 1;
+    const orderPromise = paymentService.createPaymentOrder(selectedPlanId, seatsToPass);
     pendingOrderPromiseRef.current = orderPromise;
 
     orderPromise
@@ -184,7 +217,7 @@ export default function QRPaymentModal({
           setOrderError(msg);
         }
       });
-  }, [isOpen, selectedPlanId, retryCount]);
+  }, [isOpen, selectedPlanId, enterpriseSeats, retryCount]);
 
   // Clean up object URLs
   useEffect(() => {
@@ -267,9 +300,15 @@ export default function QRPaymentModal({
       return;
     }
 
+    // Enforce mandatory screenshot requirement
+    if (!screenshotFile && !screenshotPreview && !order?.screenshot_url && !existingPayment?.screenshot_url) {
+      toast.error("Payment screenshot receipt is strictly required for manual UPI verification.");
+      return;
+    }
+
     try {
       setSubmitting(true);
-      let targetPaymentId = order.payment_id;
+      let targetPaymentId = existingPayment?.payment_id || order.payment_id;
 
       // If background order initialization is still in flight, await it
       if (targetPaymentId === "PENDING_INIT" && pendingOrderPromiseRef.current) {
@@ -286,7 +325,10 @@ export default function QRPaymentModal({
       }
 
       if (targetPaymentId === "PENDING_INIT") {
-        const fresh = await paymentService.createPaymentOrder(selectedPlanId);
+        const fresh = await paymentService.createPaymentOrder(
+          selectedPlanId,
+          selectedPlanId === "ENTERPRISE_149" ? enterpriseSeats : 1
+        );
         targetPaymentId = fresh.payment_id;
       }
 
@@ -298,7 +340,6 @@ export default function QRPaymentModal({
 
       setSubmittedPayment(res.payment);
       toast.success("Payment submitted for verification!");
-      if (onSuccess) onSuccess();
     } catch (err: any) {
       toast.error(err.message || "Failed to submit payment proof.");
     } finally {
@@ -386,6 +427,7 @@ export default function QRPaymentModal({
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <button
                 onClick={() => {
+                  if (onSuccess) onSuccess();
                   onClose();
                   router.push("/dashboard/payments");
                 }}
@@ -396,7 +438,10 @@ export default function QRPaymentModal({
               </button>
 
               <button
-                onClick={onClose}
+                onClick={() => {
+                  if (onSuccess) onSuccess();
+                  onClose();
+                }}
                 className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white border border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF] text-xs font-bold transition cursor-pointer"
               >
                 Close
@@ -408,33 +453,93 @@ export default function QRPaymentModal({
           <div className="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
             
             {/* Plan Switcher */}
-            <div className="grid grid-cols-2 gap-2 p-1 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]">
+            <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]">
               <button
                 type="button"
                 onClick={() => setSelectedPlanId("PRO_99")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer border text-center ${
+                className={`py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer border text-center ${
                   selectedPlanId === "PRO_99"
                     ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
                     : "bg-transparent text-[#51607A] border-transparent hover:bg-white"
                 }`}
               >
-                <div className="font-bold text-sm">Pro Monthly ₹99</div>
-                <div className="text-[10px] opacity-85">30 Days Pro Access</div>
+                <div className="font-bold text-xs sm:text-sm">Pro ₹99</div>
+                <div className="text-[10px] opacity-85">Monthly</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSelectedPlanId("ENTERPRISE_149")}
+                className={`py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer border text-center ${
+                  selectedPlanId === "ENTERPRISE_149"
+                    ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
+                    : "bg-transparent text-[#51607A] border-transparent hover:bg-white"
+                }`}
+              >
+                <div className="font-bold text-xs sm:text-sm">Enterprise ₹149</div>
+                <div className="text-[10px] opacity-85">Per Member</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setSelectedPlanId("PRO_199")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer border text-center ${
+                className={`py-2 px-2 rounded-xl text-xs font-bold transition cursor-pointer border text-center ${
                   selectedPlanId === "PRO_199"
                     ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
                     : "bg-transparent text-[#51607A] border-transparent hover:bg-white"
                 }`}
               >
-                <div className="font-bold text-sm">Pro Annual ₹199</div>
-                <div className="text-[10px] opacity-85">365 Days Executive Access</div>
+                <div className="font-bold text-xs sm:text-sm">Annual ₹199</div>
+                <div className="text-[10px] opacity-85">365 Days</div>
               </button>
             </div>
+
+            {/* Enterprise Seat Selector */}
+            {selectedPlanId === "ENTERPRISE_149" && (
+              <div className="p-3 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF] flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-[#17143F]">Team Member Seats</div>
+                  <div className="text-[10px] text-[#51607A]">
+                    ₹149/seat/mo • Subtotal: <strong className="text-[#6941F5]">₹{149 * enterpriseSeats}</strong>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEnterpriseSeats((s) => Math.max(1, s - 1))}
+                    className="w-7 h-7 rounded-lg bg-white border border-[#E9E2FF] flex items-center justify-center text-xs font-bold text-[#17143F] hover:bg-[#F0ECFF] cursor-pointer"
+                  >
+                    -
+                  </button>
+                  <span className="w-8 text-center font-bold font-mono text-xs text-[#17143F]">
+                    {enterpriseSeats}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEnterpriseSeats((s) => Math.min(100, s + 1))}
+                    className="w-7 h-7 rounded-lg bg-white border border-[#E9E2FF] flex items-center justify-center text-xs font-bold text-[#17143F] hover:bg-[#F0ECFF] cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Action Required Notice Banner if present */}
+            {(order?.action_required_note || existingPayment?.action_required_note) && (
+              <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-1">
+                <div className="font-bold flex items-center gap-1.5 text-amber-800">
+                  <AlertTriangle size={15} />
+                  <span>Action Required by Finance Desk</span>
+                </div>
+                <p className="text-[11px] leading-relaxed text-amber-900 m-0 font-medium">
+                  "{order?.action_required_note || existingPayment?.action_required_note}"
+                </p>
+                <p className="text-[10px] text-amber-700 m-0">
+                  Please upload a clearer screenshot receipt or provide the corrected 12-digit UTR reference below.
+                </p>
+              </div>
+            )}
 
             {/* Non-blocking Auth Warning if Guest */}
             {orderError && (
@@ -642,11 +747,16 @@ export default function QRPaymentModal({
                     />
                   </div>
 
-                  {/* Screenshot Upload (Optional) */}
+                  {/* Screenshot Upload (Mandatory) */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-[#17143F] flex items-center justify-between">
-                      <span>Payment Screenshot (Optional but Recommended)</span>
-                      <span className="text-[10px] font-normal text-[#51607A]">PNG, JPG up to 5MB</span>
+                      <span className="flex items-center gap-1">
+                        <span>Payment Screenshot Receipt</span>
+                        <span className="text-rose-500 font-bold">*</span>
+                      </span>
+                      <span className="text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded">
+                        Mandatory
+                      </span>
                     </label>
 
                     {screenshotPreview ? (

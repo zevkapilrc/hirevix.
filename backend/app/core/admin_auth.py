@@ -140,6 +140,9 @@ FINANCE_ADMIN_PERMISSIONS: List[str] = [
     # Exclusively Financial Operations Permissions
     "finance.overview.read",
     "finance.payments.read",
+    "finance.payments.verify",
+    "finance.payments.write",
+    "finance.payments.request_info",
     "finance.subscriptions.read",
     "finance.refunds.read",
     "finance.refunds.initiate",
@@ -148,8 +151,12 @@ FINANCE_ADMIN_PERMISSIONS: List[str] = [
     "finance.reports.export",
     "finance.audit.read",
     
-    # Legacy Financial Keys
+    # Financial Verification & Processing Keys
     "payments:read",
+    "payments:verify",
+    "payments:write",
+    "payments:override",
+    "payments:request_info",
     "subscriptions:read",
     "analytics:read"
 ]

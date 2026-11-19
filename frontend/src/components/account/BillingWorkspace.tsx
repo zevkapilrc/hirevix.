@@ -125,6 +125,15 @@ export function BillingWorkspace() {
     const s = (statusStr || "").toLowerCase();
     const v = (verificationStatus || "").toLowerCase();
 
+    if (s === "action_required" || v === "action_required") {
+      return (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+          <AlertCircle className="w-3 h-3 text-amber-600" />
+          <span>Action Required</span>
+        </span>
+      );
+    }
+
     if (s === "verified" || v === "approved") {
       return (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8FF] text-[#10B981] border border-[#10B981]/20">
@@ -146,7 +155,7 @@ export function BillingWorkspace() {
     return (
       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8FF] text-[#B45309] border border-[#F59E0B]/30">
         <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
-        <span>Pending Verification</span>
+        <span>Under Review</span>
       </span>
     );
   };
@@ -157,6 +166,13 @@ export function BillingWorkspace() {
 
   const subState = subscriptionInfo?.state || "FREE";
   const subDetails = subscriptionInfo?.subscription || {};
+
+  const actionRequiredPayment = payments.find(
+    (p) =>
+      p.payment_status === "action_required" ||
+      p.verification_status === "action_required" ||
+      (p as any).status === "ACTION_REQUIRED"
+  );
 
   return (
     <HirevixAppShell showNextBestAction={false}>
@@ -202,6 +218,34 @@ export function BillingWorkspace() {
               </Link>
             </div>
           </div>
+
+          {/* Action Required Alert Banner */}
+          {actionRequiredPayment && (
+            <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3 text-amber-900">
+                <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-sm font-bold block text-amber-950">
+                    Clarification Required on Payment ({actionRequiredPayment.order_id || actionRequiredPayment.payment_id})
+                  </strong>
+                  <p className="text-xs text-amber-900 mt-0.5 m-0 font-medium">
+                    "{actionRequiredPayment.action_required_note || "Our finance team requested clarification or updated payment proof."}"
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedPayment(actionRequiredPayment);
+                  setUpgradePlanId(actionRequiredPayment.plan_id || "PRO_99");
+                  setShowUpgradeModal(true);
+                }}
+                className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shrink-0 border-none cursor-pointer shadow-xs transition"
+              >
+                Upload Clarification
+              </button>
+            </div>
+          )}
 
           {/* Error / Unauthenticated State */}
           {loadError && (
@@ -535,6 +579,7 @@ export function BillingWorkspace() {
                           <td className="py-3.5 px-5">
                             <span className="font-bold text-[#17143F] block">
                               {p.selected_plan || p.plan}
+                              {p.seats && p.seats > 1 ? ` (${p.seats} seats)` : ""}
                             </span>
                             <span className="text-[10px] font-mono text-[#51607A]">
                               {p.payment_id}
@@ -783,9 +828,15 @@ export function BillingWorkspace() {
         {/* Preserved Authoritative UPI QR Payment Modal */}
         <QRPaymentModal
           isOpen={showUpgradeModal}
-          onClose={() => setShowUpgradeModal(false)}
+          onClose={() => {
+            setShowUpgradeModal(false);
+            setSelectedPayment(null);
+          }}
           defaultPlanId={upgradePlanId}
+          existingPayment={selectedPayment}
           onSuccess={() => {
+            setShowUpgradeModal(false);
+            setSelectedPayment(null);
             fetchBillingData();
           }}
         />

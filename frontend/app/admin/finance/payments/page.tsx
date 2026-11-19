@@ -120,6 +120,7 @@ export default function FinancePaymentsPage() {
             <option value="">All Statuses</option>
             <option value="verified">Verified / Approved</option>
             <option value="pending">Pending Review</option>
+            <option value="action_required">Action Required</option>
             <option value="refunded">Refunded</option>
             <option value="rejected">Rejected</option>
           </select>
@@ -131,6 +132,7 @@ export default function FinancePaymentsPage() {
           >
             <option value="">All Plans</option>
             <option value="PRO">Pro Tier</option>
+            <option value="ENTERPRISE">Enterprise Tier</option>
             <option value="PLUS">Pro Plus Tier</option>
           </select>
 
@@ -175,6 +177,7 @@ export default function FinancePaymentsPage() {
                 {payments.map((p) => {
                   const isVerified = ["verified", "approved", "completed"].includes(p.payment_status);
                   const isRefunded = ["refunded", "REFUNDED"].includes(p.payment_status);
+                  const isActionRequired = ["action_required", "action-required"].includes(p.payment_status);
                   const isPending = ["pending", "submitted"].includes(p.payment_status);
 
                   return (
@@ -187,15 +190,36 @@ export default function FinancePaymentsPage() {
                         <div className="font-mono text-[11px] text-[#51607A]">{p.user_email}</div>
                       </td>
                       <td className="px-5 py-3.5 font-semibold text-[#17143F]">
-                        {p.plan_id || "PRO"}
+                        {p.selected_plan || p.plan_id || "PRO"}
+                        {p.seats && p.seats > 1 ? ` (${p.seats} seats)` : ""}
                       </td>
                       <td className="px-5 py-3.5 font-mono font-bold text-[#17143F]">
                         ₹{Number(p.amount || 0).toLocaleString("en-IN")}
                       </td>
                       <td className="px-5 py-3.5">
                         <ConsoleStatusBadge
-                          label={isRefunded ? "Refunded" : isVerified ? "Verified" : isPending ? "Pending" : "Rejected"}
-                          tone={isRefunded ? "amber" : isVerified ? "emerald" : isPending ? "purple" : "rose"}
+                          label={
+                            isRefunded
+                              ? "Refunded"
+                              : isVerified
+                              ? "Verified"
+                              : isActionRequired
+                              ? "Action Req"
+                              : isPending
+                              ? "Pending"
+                              : "Rejected"
+                          }
+                          tone={
+                            isRefunded
+                              ? "amber"
+                              : isVerified
+                              ? "emerald"
+                              : isActionRequired
+                              ? "amber"
+                              : isPending
+                              ? "purple"
+                              : "rose"
+                          }
                           dot
                         />
                       </td>

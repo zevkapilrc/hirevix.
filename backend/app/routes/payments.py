@@ -43,7 +43,8 @@ router = APIRouter()
 
 # ── REQUEST / RESPONSE SCHEMAS ──
 class CreatePaymentRequest(BaseModel):
-    plan_id: str = Field(..., description="Plan identifier, e.g. PRO_99 or PRO_199")
+    plan_id: str = Field(..., description="Plan identifier, e.g. PRO_99, ENTERPRISE_149, or PRO_199")
+    seats: Optional[int] = Field(1, description="Number of team seats (strictly required/used for Enterprise tier)")
 
 
 class SubmitPaymentJsonRequest(BaseModel):
@@ -163,16 +164,23 @@ async def create_payment(
 ):
     """
     Initialize a UPI QR payment order for the requested plan.
-    Server calculates the price; frontend amounts are not trusted.
+    Server calculates the price and seat multiplier; frontend amounts are not trusted.
     """
     try:
         return PaymentService.create_payment_order(
             db=db,
             user=user,
             plan_id=payload.plan_id,
+            seats=payload.seats or 1,
         )
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Error: {e}")
 
 
 @router.post("/submit")
@@ -184,8 +192,29 @@ async def submit_payment(
     db: Session = Depends(get_db),
 ):
     """
-    Submit UPI transaction reference (UTR) and optional payment screenshot proof.
-    Verifies duplicate UTRs, validates file size/type, and marks payment as submitted.
+    Submit UPI transaction reference (UTR) and mandatory payment screenshot proof.
+    Verifies duplicate UTRs, validates file size/magic bytes, and marks payment as submitted (UNDER_REVIEW).
+    """
+    return await PaymentService.submit_payment_proof(
+        db=db,
+        user=user,
+        payment_id=payment_id,
+        transaction_reference=transaction_reference,
+        screenshot_file=proof,
+    )
+
+
+@router.post("/requests/{payment_id}/evidence")
+async def submit_payment_evidence_by_path(
+    payment_id: str,
+    transaction_reference: str = Form(...),
+    proof: Optional[UploadFile] = File(None),
+    user: User = Depends(get_current_user_or_guest),
+    db: Session = Depends(get_db),
+):
+    """
+    Alternative endpoint to submit or update proof evidence directly referencing payment_id in URL path.
+    Useful for candidates resolving an ACTION_REQUIRED clarification inquiry.
     """
     return await PaymentService.submit_payment_proof(
         db=db,

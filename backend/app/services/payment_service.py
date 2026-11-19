@@ -207,10 +207,11 @@ class PaymentService:
         db: Session,
         user: User,
         plan_id: str,
+        seats: int = 1,
     ) -> Dict[str, Any]:
         """
         Step 1: Initialize payment record and generate dynamic UPI QR parameters.
-        Server verifies plan price and gateway acceptance; frontend cannot alter amounts.
+        Server calculates plan price and seat multiplier; frontend amounts are not trusted.
         """
         config = PaymentService.get_payment_config(db)
         if not config.is_active:
@@ -233,12 +234,16 @@ class PaymentService:
                 detail="Selected plan is free and does not require a payment transaction."
             )
 
-        amount = float(plan_details["price"])
+        validated_seats = max(1, int(seats or 1)) if plan_details.get("is_per_seat") else 1
+        unit_price = float(plan_details["price"])
+        amount = round(unit_price * validated_seats, 2)
         currency = plan_details.get("currency", "INR")
         selected_plan = plan_details.get("name", canonical_plan_id)
+        now = datetime.utcnow()
+        expiry_at = now + timedelta(hours=2)
 
         # Prevent duplicate orders from accidental double-clicks or retries within 15 minutes
-        recent_threshold = datetime.utcnow() - timedelta(minutes=15)
+        recent_threshold = now - timedelta(minutes=15)
         existing_order = (
             db.query(Payment)
             .filter(
@@ -246,6 +251,7 @@ class PaymentService:
                 Payment.plan_id == canonical_plan_id,
                 Payment.payment_status == "pending",
                 Payment.transaction_reference.is_(None),
+                Payment.seats == validated_seats,
                 Payment.created_at >= recent_threshold,
             )
             .order_by(Payment.created_at.desc())
@@ -267,6 +273,7 @@ class PaymentService:
                 "billing_interval": "yearly" if is_annual else "monthly",
                 "duration_days": 365 if is_annual else 30,
                 "amount": float(existing_order.amount),
+                "seats": existing_order.seats or 1,
                 "currency": existing_order.currency,
                 "upi_id": config.upi_id,
                 "business_name": config.payee_name,
@@ -275,7 +282,8 @@ class PaymentService:
                 "instructions": config.instructions,
                 "payment_status": existing_order.payment_status,
                 "verification_status": existing_order.verification_status,
-                "created_at": existing_order.created_at.isoformat() if existing_order.created_at else datetime.utcnow().isoformat(),
+                "expiry_at": existing_order.expiry_at.isoformat() if existing_order.expiry_at else (existing_order.created_at + timedelta(hours=2)).isoformat(),
+                "created_at": existing_order.created_at.isoformat() if existing_order.created_at else now.isoformat(),
             }
 
         # Generate unique IDs
@@ -302,6 +310,8 @@ class PaymentService:
             plan_id=canonical_plan_id,
             selected_plan=selected_plan,
             amount=amount,
+            seats=validated_seats,
+            expiry_at=expiry_at,
             currency=currency,
             payment_method="UPI",
             upi_id=merchant_upi_id,
@@ -319,11 +329,13 @@ class PaymentService:
             action="PAYMENT_CREATED",
             target_type="PAYMENT",
             target_id=payment_id,
-            details=f"Order created for {user.email} - Plan {selected_plan} (₹{amount})",
+            details=f"Order created for {user.email} - Plan {selected_plan} ({validated_seats} seats, ₹{amount})",
             metadata_json={
                 "order_id": order_id,
                 "amount": amount,
+                "seats": validated_seats,
                 "plan_id": canonical_plan_id,
+                "expiry_at": expiry_at.isoformat(),
             }
         )
         db.add(audit)
@@ -337,6 +349,7 @@ class PaymentService:
             "billing_interval": plan_details.get("billing_interval", "monthly"),
             "duration_days": plan_details.get("duration_days", 30),
             "amount": amount,
+            "seats": validated_seats,
             "currency": currency,
             "upi_id": merchant_upi_id,
             "business_name": business_name,
@@ -345,6 +358,7 @@ class PaymentService:
             "instructions": config.instructions,
             "payment_status": payment.payment_status,
             "verification_status": payment.verification_status,
+            "expiry_at": expiry_at.isoformat(),
             "created_at": payment.created_at.isoformat(),
         }
 
@@ -385,6 +399,16 @@ class PaymentService:
                 detail="This payment has already been verified and approved."
             )
 
+        # Check order expiry
+        now = datetime.utcnow()
+        if payment.expiry_at and now > payment.expiry_at:
+            payment.payment_status = "expired"
+            db.commit()
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="This payment order has expired. Please initiate a fresh order from pricing."
+            )
+
         clean_utr = str(transaction_reference).strip()
         if not clean_utr or len(clean_utr) < 6:
             raise HTTPException(
@@ -395,6 +419,14 @@ class PaymentService:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Transaction reference exceeds maximum length of 64 characters."
+            )
+
+        # Enforce mandatory transaction screenshot receipt
+        has_new_screenshot = screenshot_file is not None and bool(screenshot_file.filename)
+        if not has_new_screenshot and not payment.screenshot_path:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Transaction screenshot / payment receipt is strictly required for manual UPI verification."
             )
 
         # ── DUPLICATE PAYMENT PROTECTION ──
@@ -413,10 +445,10 @@ class PaymentService:
             )
 
         # ── PAYMENT SCREENSHOT STORAGE & VALIDATION ──
-        screenshot_path = None
-        screenshot_url = None
+        screenshot_path = payment.screenshot_path
+        screenshot_url = payment.screenshot_url
 
-        if screenshot_file and screenshot_file.filename:
+        if has_new_screenshot:
             file_ext = os.path.splitext(screenshot_file.filename)[1].lower()
             if file_ext not in ALLOWED_IMAGE_EXTENSIONS:
                 raise HTTPException(
@@ -451,12 +483,12 @@ class PaymentService:
 
         # Update Payment record
         payment.transaction_reference = clean_utr
-        if screenshot_path:
-            payment.screenshot_path = screenshot_path
-            payment.screenshot_url = screenshot_url
+        payment.screenshot_path = screenshot_path
+        payment.screenshot_url = screenshot_url
+        payment.action_required_note = None  # Clear any clarification notice upon resubmission
         payment.payment_status = "submitted"
         payment.verification_status = "pending"
-        payment.updated_at = datetime.utcnow()
+        payment.updated_at = now
 
         db.commit()
         db.refresh(payment)
@@ -484,6 +516,61 @@ class PaymentService:
             "success": True,
             "message": "Payment submitted successfully.",
             "sub_message": "Your payment is under verification. Pro access will be activated after admin verification.",
+            "payment": payment.to_dict(),
+        }
+
+    @staticmethod
+    def request_more_information(
+        db: Session,
+        payment_id: str,
+        admin_email: str,
+        note: str,
+    ) -> Dict[str, Any]:
+        """
+        Operator action: Request clarification or updated screenshot proof from candidate.
+        Transitions payment to 'action_required' state and dispatches in-app notification.
+        """
+        payment = PaymentService.get_payment_by_id(db, payment_id)
+        if not payment:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Payment record '{payment_id}' not found."
+            )
+
+        clean_note = (note or "").strip()
+        if not clean_note:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="A clarification note explaining what is required from the candidate is required."
+            )
+
+        now = datetime.utcnow()
+        payment.payment_status = "action_required"
+        payment.verification_status = "action_required"
+        payment.action_required_note = clean_note
+        payment.updated_at = now
+
+        audit = PaymentAuditLog(
+            log_id=f"log_{uuid.uuid4().hex[:8]}",
+            admin_id=admin_email,
+            action="PAYMENT_ACTION_REQUIRED",
+            target_type="PAYMENT",
+            target_id=payment.payment_id,
+            details=f"Admin {admin_email} requested clarification: {clean_note}",
+            metadata_json={"note": clean_note, "utr": payment.transaction_reference}
+        )
+        db.add(audit)
+        db.commit()
+        db.refresh(payment)
+
+        dispatch_notification_safe(
+            payment.user_id,
+            f"Payment Clarification Required: On order {payment.order_id}, the finance team requested: \"{clean_note}\". Please update your submission from your billing page."
+        )
+
+        return {
+            "success": True,
+            "message": "Clarification request dispatched to candidate.",
             "payment": payment.to_dict(),
         }
 
@@ -592,6 +679,7 @@ class PaymentService:
             plan_id=payment.plan_id,
             payment_id=payment.payment_id,
             status="ACTIVE",
+            seats=payment.seats or 1,
             started_at=started_at,
             expires_at=expires_at,
         )
@@ -604,10 +692,11 @@ class PaymentService:
             action="PAYMENT_APPROVED",
             target_type="PAYMENT",
             target_id=payment.payment_id,
-            details=f"Admin {admin_email} approved payment of ₹{payment.amount} for {payment.user_email}. Subscription {sub_id} activated (expires {expires_at.strftime('%Y-%m-%d')}).",
+            details=f"Admin {admin_email} approved payment of ₹{payment.amount} ({payment.seats or 1} seats) for {payment.user_email}. Subscription {sub_id} activated (expires {expires_at.strftime('%Y-%m-%d')}).",
             metadata_json={
                 "admin_note": admin_note,
                 "amount": payment.amount,
+                "seats": payment.seats or 1,
                 "sub_id": sub_id,
                 "utr": payment.transaction_reference,
                 "expires_at": expires_at.isoformat(),
@@ -622,7 +711,7 @@ class PaymentService:
         # Dispatch real in-app notification to candidate
         dispatch_notification_safe(
             payment.user_id,
-            f"Pro Plan Activated! Your payment (Order: {payment.order_id}) was verified. Access is active until {expires_at.strftime('%b %d, %Y')}."
+            f"Plan Activated! Your {payment.selected_plan} subscription (Order: {payment.order_id}) was verified. Access is active until {expires_at.strftime('%b %d, %Y')}."
         )
 
         return {

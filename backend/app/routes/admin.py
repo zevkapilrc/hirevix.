@@ -72,6 +72,9 @@ class RejectPaymentRequest(BaseModel):
     reason: str = "Invalid UTR / Payment Screenshot unverified"
     admin_note: Optional[str] = None
 
+class RequestPaymentInfoRequest(BaseModel):
+    note: str = "Please upload a clearer screenshot or verify your 12-digit UTR reference."
+
 class ApprovePaymentRequest(BaseModel):
     admin_note: str = "Payment verified successfully."
 
@@ -459,6 +462,13 @@ async def list_payments(
                     Payment.verification_status == "pending",
                 )
             )
+        elif s in ("action_required", "action-required", "clarification"):
+            query = query.filter(
+                or_(
+                    Payment.payment_status == "action_required",
+                    Payment.verification_status == "action_required",
+                )
+            )
         elif s in ("verified", "approved", "completed"):
             query = query.filter(
                 or_(
@@ -792,6 +802,33 @@ async def reject_payment(
         f"Admin rejected payment {payment.payment_id}. Reason: {reason}",
         before_state={"payment_status": before_status},
         after_state={"payment_status": "rejected", "reason": reason},
+        ip_address=client_ip, user_agent=request.headers.get("user-agent")
+    )
+    return res
+
+
+@router.post("/payments/{payment_id}/request-info")
+async def request_payment_info(
+    payment_id: str,
+    body: RequestPaymentInfoRequest,
+    request: Request,
+    admin: AdminUserRecord = Depends(require_permission("payments:override")),
+    db: Session = Depends(get_db),
+):
+    """Request clarification or updated screenshot proof from candidate."""
+    client_ip = request.client.host if request.client else "unknown"
+    payment = PaymentService.get_payment_by_id(db, payment_id)
+    if not payment:
+        raise HTTPException(status_code=404, detail=f"Payment record '{payment_id}' not found")
+
+    before_status = payment.payment_status or "UNKNOWN"
+    res = PaymentService.request_more_information(db, payment.payment_id, admin.email, body.note)
+
+    log_admin_audit(
+        db, admin.email, "REQUEST_PAYMENT_INFO", "PAYMENT", payment.payment_id,
+        f"Admin requested clarification on payment {payment.payment_id}: {body.note}",
+        before_state={"payment_status": before_status},
+        after_state={"payment_status": "action_required", "note": body.note},
         ip_address=client_ip, user_agent=request.headers.get("user-agent")
     )
     return res

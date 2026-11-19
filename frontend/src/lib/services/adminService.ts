@@ -47,19 +47,22 @@ export interface AdminPayment {
   selected_plan?: string;
   plan_id?: string;
   amount: number;
+  seats?: number;
   currency: string;
   upi_id?: string;
   utr?: string;
   transaction_reference?: string;
   screenshot_url?: string;
   payment_date: string;
-  status: "PENDING" | "SUBMITTED" | "VERIFIED" | "REJECTED" | "CANCELLED";
+  status: "PENDING" | "SUBMITTED" | "UNDER_REVIEW" | "ACTION_REQUIRED" | "VERIFIED" | "APPROVED" | "REJECTED" | "EXPIRED" | "CANCELLED";
   payment_status?: string;
   verification_status?: string;
   submitted_at: string;
   verified_at?: string;
   verified_by?: string;
   admin_note?: string;
+  action_required_note?: string;
+  expiry_at?: string;
   rejection_reason?: string;
 }
 
@@ -403,6 +406,15 @@ export const adminService = {
       body: JSON.stringify({ reason }),
     });
     if (!res.ok) throw new Error("Failed to reject payment");
+    return res.json();
+  },
+
+  async requestPaymentInfo(paymentId: string, note: string): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/payments/${paymentId}/request-info`, {
+      method: "POST",
+      body: JSON.stringify({ note }),
+    });
+    if (!res.ok) throw new Error("Failed to request clarification on payment");
     return res.json();
   },
 

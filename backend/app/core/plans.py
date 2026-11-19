@@ -141,7 +141,11 @@ def get_plan(plan_id: str) -> Dict[str, Any]:
     return PLANS[canonical_id]
 
 
-def get_plan_price(plan_id: str) -> float:
-    """Retrieve official server-side price for a given plan."""
+def get_plan_price(plan_id: str, seats: int = 1) -> float:
+    """Retrieve official server-side price for a given plan (including seat multiplier)."""
     plan = get_plan(plan_id)
-    return float(plan["price"])
+    unit_price = float(plan["price"])
+    if plan.get("is_per_seat"):
+        valid_seats = max(1, int(seats))
+        return round(unit_price * valid_seats, 2)
+    return round(unit_price, 2)

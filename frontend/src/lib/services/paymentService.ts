@@ -13,14 +13,18 @@ export interface PaymentOrderResponse {
   plan_id: string;
   plan_name: string;
   amount: number;
+  seats?: number;
   currency: string;
   upi_id: string;
   business_name: string;
   upi_uri: string;
   qr_image_url?: string;
   instructions?: string;
+  screenshot_url?: string;
   payment_status: string;
   verification_status: string;
+  expiry_at?: string;
+  action_required_note?: string;
   created_at: string;
 }
 
@@ -36,16 +40,19 @@ export interface PaymentRecord {
   plan: string;
   selected_plan: string;
   amount: number;
+  seats?: number;
   currency: string;
   payment_method: string;
   upi_id?: string;
   transaction_reference?: string;
   utr?: string;
   screenshot_url?: string;
-  payment_status: "pending" | "submitted" | "verified" | "rejected" | "cancelled";
-  verification_status: "pending" | "approved" | "rejected";
-  status: "PENDING" | "SUBMITTED" | "VERIFIED" | "REJECTED" | "CANCELLED";
+  payment_status: "pending" | "submitted" | "action_required" | "verified" | "rejected" | "expired" | "cancelled";
+  verification_status: "pending" | "action_required" | "approved" | "rejected";
+  status: "PENDING" | "SUBMITTED" | "UNDER_REVIEW" | "ACTION_REQUIRED" | "VERIFIED" | "APPROVED" | "REJECTED" | "EXPIRED" | "CANCELLED";
   admin_note?: string;
+  action_required_note?: string;
+  expiry_at?: string;
   verified_by?: string;
   verified_at?: string;
   created_at?: string;
@@ -162,9 +169,9 @@ async function getAuthHeaders(): Promise<Record<string, string>> {
 export const paymentService = {
   /**
    * Initialize payment order and generate UPI QR parameters.
-   * Plan price is computed strictly on the backend.
+   * Plan price and seat multipliers are computed strictly on the backend.
    */
-  async createPaymentOrder(planId: string): Promise<PaymentOrderResponse> {
+  async createPaymentOrder(planId: string, seats?: number): Promise<PaymentOrderResponse> {
     const authHeaders = await getAuthHeaders();
     if (!authHeaders["Authorization"]) {
       throw new Error("Authentication required. Please sign in to proceed.");
@@ -177,7 +184,7 @@ export const paymentService = {
     const res = await fetch(`${BACKEND_URL}/api/payments/create`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ plan_id: planId }),
+      body: JSON.stringify({ plan_id: planId, seats: seats || 1 }),
     });
 
     if (!res.ok) {

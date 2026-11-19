@@ -45,7 +45,7 @@ export default function AdminPaymentsPage() {
   const [proofBlobUrl, setProofBlobUrl] = useState<string | null>(null);
   const [loadingProof, setLoadingProof] = useState<boolean>(false);
   const [pendingDecision, setPendingDecision] = useState<{
-    mode: "verify" | "reject";
+    mode: "verify" | "reject" | "request_info";
     payment: AdminPayment;
   } | null>(null);
 
@@ -212,6 +212,12 @@ export default function AdminPaymentsPage() {
         reason || "Payment verified successfully."
       );
       toast.success("Payment verified and subscription record activated.");
+    } else if (pendingDecision.mode === "request_info") {
+      await adminService.requestPaymentInfo(
+        paymentId,
+        reason || "Please provide a clearer screenshot or check your UTR."
+      );
+      toast.success("Clarification request sent to candidate.");
     } else {
       await adminService.rejectPayment(paymentId, reason);
       toast.success("Payment marked as rejected.");
@@ -317,6 +323,7 @@ export default function AdminPaymentsPage() {
       <div className="flex flex-wrap items-center gap-2">
         {[
           { label: "Pending Verification", value: "PENDING" },
+          { label: "Action Required", value: "ACTION_REQUIRED" },
           { label: "Verified / Approved", value: "VERIFIED" },
           { label: "Rejected Submissions", value: "REJECTED" },
           { label: "All Payment Records", value: "" },
@@ -356,6 +363,7 @@ export default function AdminPaymentsPage() {
         >
           <option value="ALL">All Plans</option>
           <option value="99">Pro ₹99</option>
+          <option value="ENTERPRISE">Enterprise ₹149</option>
           <option value="199">Pro+ ₹199</option>
         </select>
       </ConsoleSearchBar>
@@ -520,6 +528,20 @@ export default function AdminPaymentsPage() {
                   ₹{selectedPayment.amount}
                 </strong>
               </div>
+              {selectedPayment.seats && selectedPayment.seats > 1 ? (
+                <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
+                  <span className="text-[#51607A]">Team Member Seats:</span>
+                  <strong className="text-[#6941F5] font-mono">
+                    {selectedPayment.seats} Seats (₹149/seat)
+                  </strong>
+                </div>
+              ) : null}
+              {selectedPayment.action_required_note ? (
+                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                  <span className="font-bold block text-amber-950">Clarification Request:</span>
+                  <span>"{selectedPayment.action_required_note}"</span>
+                </div>
+              ) : null}
               <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
                 <span className="text-[#51607A]">Payment / Order ID:</span>
                 <strong className="font-mono text-[#17143F]">
@@ -622,6 +644,18 @@ export default function AdminPaymentsPage() {
                 type="button"
                 onClick={() =>
                   setPendingDecision({
+                    mode: "request_info",
+                    payment: selectedPayment,
+                  })
+                }
+                className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100 cursor-pointer"
+              >
+                Request Clarification
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setPendingDecision({
                     mode: "reject",
                     payment: selectedPayment,
                   })
@@ -648,16 +682,18 @@ export default function AdminPaymentsPage() {
         </div>
       )}
 
-      {/* Explicit Confirmation Modal before Approve/Reject */}
+      {/* Explicit Confirmation Modal before Approve/Reject/Request Clarification */}
       <ConsoleConfirmDialog
         open={Boolean(pendingDecision)}
         onClose={() => setPendingDecision(null)}
         onConfirm={handleConfirmDecision}
         variant={pendingDecision?.mode === "reject" ? "danger" : "primary"}
-        requireReason={pendingDecision?.mode === "reject"}
+        requireReason={pendingDecision?.mode === "reject" || pendingDecision?.mode === "request_info"}
         title={
           pendingDecision?.mode === "verify"
             ? "Confirm Payment Verification"
+            : pendingDecision?.mode === "request_info"
+            ? "Request Payment Clarification"
             : "Confirm Payment Rejection"
         }
         description={
@@ -668,22 +704,30 @@ export default function AdminPaymentsPage() {
                   pendingDecision.payment.utr ||
                   "N/A"
                 }) and activate the candidate's subscription?`
+              : pendingDecision.mode === "request_info"
+              ? `Request updated screenshot proof or clarified UTR from ${pendingDecision.payment.user_email}? The order will be marked ACTION_REQUIRED and the candidate will receive an in-app notice.`
               : `Reject payment from ${pendingDecision.payment.user_email}? The candidate will be notified of your rejection reason.`
             : ""
         }
         confirmLabel={
           pendingDecision?.mode === "verify"
             ? "Approve & Activate Plan"
+            : pendingDecision?.mode === "request_info"
+            ? "Dispatch Clarification Request"
             : "Reject Payment"
         }
         reasonLabel={
           pendingDecision?.mode === "verify"
             ? "Verification Audit Note"
+            : pendingDecision?.mode === "request_info"
+            ? "Clarification Message for Candidate"
             : "Rejection Reason"
         }
         defaultReason={
           pendingDecision?.mode === "verify"
             ? "Payment verified via UPI UTR audit."
+            : pendingDecision?.mode === "request_info"
+            ? "Screenshot is unreadable / UTR reference does not match merchant transaction time. Please upload a clear receipt."
             : "Transaction reference could not be verified."
         }
       />
