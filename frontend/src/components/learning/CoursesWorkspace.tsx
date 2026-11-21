@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
   BookOpen,
@@ -12,180 +12,242 @@ import {
   CheckCircle2,
   X,
   ChevronRight,
+  ChevronLeft,
   RotateCcw,
   GraduationCap,
   Layers,
   Tag,
+  Star,
+  Users,
+  Play,
+  Sparkles,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
-import { CURATED_FREE_RESOURCES } from "@/src/modules/learning/data/curatedFreeResources";
 import { LearningResource } from "@/src/modules/learning/types";
 import { LearningHubNav } from "./LearningHubNav";
+import { CoursePlayerModal } from "./CoursePlayerModal";
 
 const CATEGORIES = [
   "All",
-  "Programming",
-  "Data",
-  "Artificial Intelligence",
-  "Development",
-  "Infrastructure",
-  "Professional",
+  "Programming & Software Engineering",
+  "Artificial Intelligence & Machine Learning",
+  "Data Science & Analytics",
+  "Web & Mobile Development",
+  "Cloud Computing & DevOps",
+  "Cybersecurity & Networks",
+  "UI/UX Design & Product",
+  "Business, Management & Professional Skills",
 ];
 
-const DOMAIN_CATEGORY_MAP: Record<string, string[]> = {
-  "Programming": ["programming", "computer science"],
-  "Data": ["data science", "databases", "data"],
-  "Artificial Intelligence": ["machine learning", "generative ai", "artificial intelligence", "ai"],
-  "Development": ["web development", "ui/ux design", "development"],
-  "Infrastructure": ["cloud & devops", "cybersecurity", "infrastructure"],
-  "Professional": ["professional", "software engineering", "system design"],
-};
+const ACCESS_TYPES = [
+  { label: "All Access", value: "all" },
+  { label: "100% Free", value: "free" },
+  { label: "Free to Audit", value: "audit" },
+  { label: "Paid / Certificate", value: "paid" },
+];
 
 const DIFFICULTIES = ["All", "beginner", "intermediate", "advanced"];
 
 export function CoursesWorkspace() {
-  const { toggleSaveResource, isResourceSaved } = useLearningStore();
+  const {
+    toggleSaveResource,
+    isResourceSaved,
+    enrollInCourse,
+    enrolledCourseIds,
+    completedLessonIds,
+  } = useLearningStore();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
+  const [selectedAccessType, setSelectedAccessType] = useState("all");
+  const [sortBy, setSortBy] = useState("popular");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize] = useState(12);
+
+  // API State
+  const [courses, setCourses] = useState<LearningResource[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(true);
+
+  // Active Modals
   const [selectedCourseModal, setSelectedCourseModal] =
     useState<LearningResource | null>(null);
+  const [playerCourse, setPlayerCourse] = useState<LearningResource | null>(
+    null
+  );
 
-  // Filtered Courses
-  const filteredCourses = useMemo(() => {
-    return CURATED_FREE_RESOURCES.filter((course) => {
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const matches =
-          course.title.toLowerCase().includes(q) ||
-          course.provider.toLowerCase().includes(q) ||
-          course.description.toLowerCase().includes(q) ||
-          course.skills.some((s) => s.toLowerCase().includes(q));
-        if (!matches) return false;
-      }
+  // Fetch courses from API
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
 
-      if (selectedCategory !== "All") {
-        const catKey = selectedCategory.toLowerCase();
-        const courseCat = course.category?.toLowerCase() || "";
-        const allowedInDomain = DOMAIN_CATEGORY_MAP[selectedCategory] || [catKey];
-        const matchesCategory =
-          courseCat === catKey ||
-          allowedInDomain.includes(courseCat) ||
-          course.skills.some((s) => allowedInDomain.some((d) => s.toLowerCase().includes(d)));
-        if (!matchesCategory) {
-          return false;
+    const params = new URLSearchParams();
+    if (selectedCategory !== "All") params.set("category", selectedCategory);
+    if (selectedDifficulty !== "All") params.set("difficulty", selectedDifficulty);
+    if (selectedAccessType !== "all") params.set("access_type", selectedAccessType);
+    if (searchQuery.trim()) params.set("search", searchQuery.trim());
+    if (sortBy) params.set("sort_by", sortBy);
+    params.set("page", String(currentPage));
+    params.set("limit", String(pageSize));
+
+    fetch(`/api/learning/courses?${params.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (mounted && data.success) {
+          setCourses(data.courses || []);
+          setTotalCount(data.total || 0);
+          setTotalPages(data.total_pages || 1);
         }
-      }
+      })
+      .catch((err) => {
+        console.error("Failed to fetch courses:", err);
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
 
-      if (selectedDifficulty !== "All") {
-        if (course.difficulty !== selectedDifficulty) {
-          return false;
-        }
-      }
+    return () => {
+      mounted = false;
+    };
+  }, [
+    selectedCategory,
+    selectedDifficulty,
+    selectedAccessType,
+    searchQuery,
+    sortBy,
+    currentPage,
+    pageSize,
+  ]);
 
-      return true;
-    });
-  }, [searchQuery, selectedCategory, selectedDifficulty]);
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory("All");
+    setSelectedDifficulty("All");
+    setSelectedAccessType("all");
+    setSortBy("popular");
+    setCurrentPage(1);
+  };
 
   return (
     <div className="w-full max-w-7xl mx-auto space-y-8 pb-16 font-sans">
-      {/* ── 01. SHARED LEARNING NAVIGATION HUB ── */}
+      {/* ── 01. NAVIGATION HUB ── */}
       <LearningHubNav activeTab="courses" />
 
       {/* ── 02. HEADER BANNER ── */}
       <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-3xl space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
-              Course Catalog
-            </span>
-            <span className="text-xs font-bold text-[#51607A]">
-              {CURATED_FREE_RESOURCES.length} Open-Access Courses & Resources
-            </span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
-            Verified Technical Courses
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+            Verified Global Course Catalog
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
+            Structured Courses from World-Class Providers
           </h1>
           <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-            Browse accredited courses, hands-on tutorials, and official documentation from leading computer science departments and open-source foundations.
+            Explore 125+ verified curriculums across 8 engineering & business domains from Harvard, MIT, Google, Microsoft, DeepLearning.AI, and freeCodeCamp.
           </p>
         </div>
 
-        <Link
-          href="/learning/paths"
-          className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs shrink-0 no-underline"
-        >
-          <GraduationCap size={15} />
-          <span>Explore Learning Paths</span>
-        </Link>
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="px-4 py-3 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center">
+            <span className="text-xl font-bold font-['Satoshi'] text-[#6941F5] block">
+              {totalCount}
+            </span>
+            <span className="text-[10px] font-semibold text-[#51607A] uppercase tracking-wider">
+              Verified Courses
+            </span>
+          </div>
+        </div>
       </div>
 
-      {/* ── 03. TOOLBAR & FILTERS ── */}
-      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-4 shadow-2xs space-y-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Search bar */}
-          <div className="relative w-full md:w-96">
+      {/* ── 03. FILTER & SEARCH TOOLBAR ── */}
+      <div className="bg-white rounded-[24px] border border-[#E9E2FF] p-5 shadow-xs space-y-4">
+        {/* Top search & dropdown row */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          {/* Search Box */}
+          <div className="relative flex-1">
             <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Filter by course, skill, or provider (e.g. CS50, React, MIT)..."
+              placeholder="Search across 125+ courses by title, skill, or provider (e.g. PyTorch, Next.js, Docker, Harvard)..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:bg-white focus:border-[#6941F5] transition"
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#1B1535] placeholder-[#51607A]/60 focus:outline-none focus:bg-white focus:border-[#6941F5] transition"
             />
           </div>
 
-          {/* Difficulty selector */}
-          <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-            <div className="flex items-center gap-2 text-xs text-[#51607A]">
-              <span className="font-semibold">Difficulty:</span>
-              <select
-                value={selectedDifficulty}
-                onChange={(e) => setSelectedDifficulty(e.target.value)}
-                className="bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl px-3 py-1.5 text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
-              >
-                {DIFFICULTIES.map((d) => (
-                  <option key={d} value={d}>
-                    {d === "All" ? "All Levels" : d.charAt(0).toUpperCase() + d.slice(1)}
-                  </option>
-                ))}
-              </select>
+          {/* Quick Filters */}
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Access Type Pills */}
+            <div className="flex items-center gap-1 bg-[#FAF8FF] p-1 rounded-xl border border-[#E9E2FF]">
+              {ACCESS_TYPES.map((type) => (
+                <button
+                  key={type.value}
+                  onClick={() => {
+                    setSelectedAccessType(type.value);
+                    setCurrentPage(1);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                    selectedAccessType === type.value
+                      ? "bg-[#6941F5] text-white shadow-xs"
+                      : "text-[#51607A] hover:text-[#1B1535]"
+                  }`}
+                >
+                  {type.label}
+                </button>
+              ))}
             </div>
 
-            {(searchQuery || selectedCategory !== "All" || selectedDifficulty !== "All") && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("All");
-                  setSelectedDifficulty("All");
-                }}
-                className="text-xs font-bold text-[#6941F5] hover:underline flex items-center gap-1 cursor-pointer"
-              >
-                <RotateCcw size={12} />
-                <span>Reset</span>
-              </button>
-            )}
+            {/* Difficulty Selector */}
+            <select
+              value={selectedDifficulty}
+              onChange={(e) => {
+                setSelectedDifficulty(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="px-3 py-2 text-xs font-semibold bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#1B1535] focus:outline-none focus:border-[#6941F5]"
+            >
+              {DIFFICULTIES.map((d) => (
+                <option key={d} value={d}>
+                  {d === "All" ? "All Levels" : d.charAt(0).toUpperCase() + d.slice(1)}
+                </option>
+              ))}
+            </select>
+
+            {/* Sort Selector */}
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="px-3 py-2 text-xs font-semibold bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#1B1535] focus:outline-none focus:border-[#6941F5]"
+            >
+              <option value="popular">Most Popular</option>
+              <option value="rating">Highest Rated</option>
+              <option value="duration_asc">Shortest Duration</option>
+            </select>
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-[#E9E2FF] no-scrollbar">
+        {/* Domain Category Scroll Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 custom-scrollbar">
           {CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
               <button
                 key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 border ${
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setCurrentPage(1);
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${
                   isSelected
-                    ? "bg-[#17143F] border-[#17143F] text-white"
-                    : "bg-[#FAF8FF] border-[#E9E2FF] text-[#51607A] hover:bg-white hover:text-[#17143F]"
+                    ? "bg-[#1B1535] text-white shadow-xs"
+                    : "bg-[#FAF8FF] text-[#51607A] hover:text-[#1B1535] border border-[#E9E2FF]"
                 }`}
               >
                 {cat}
@@ -195,100 +257,151 @@ export function CoursesWorkspace() {
         </div>
       </div>
 
-      {/* ── 04. COURSES GALLERY ── */}
-      {filteredCourses.length === 0 ? (
-        <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-12 text-center shadow-xs space-y-4 max-w-2xl mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center mx-auto text-[#6941F5]">
-            <BookOpen size={24} />
+      {/* ── 04. COURSE CARDS GRID ── */}
+      {loading ? (
+        <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-16 text-center space-y-3">
+          <div className="w-8 h-8 border-2 border-[#6941F5] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs text-[#51607A] font-mono">Loading verified courses...</p>
+        </div>
+      ) : courses.length === 0 ? (
+        <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-12 text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center mx-auto text-[#6941F5]">
+            <BookOpen className="w-6 h-6" />
           </div>
-          <div className="space-y-1">
-            <h3 className="text-lg font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
-              No courses match your filter
-            </h3>
-            <p className="text-xs text-[#51607A] leading-relaxed max-w-md mx-auto m-0">
-              Try switching your category or clearing search keywords to view all verified open-access courses.
-            </p>
-          </div>
+          <h3 className="text-base font-bold text-[#1B1535]">No courses found</h3>
+          <p className="text-xs text-[#51607A] max-w-sm mx-auto">
+            No course matches your current filter combination. Try resetting your search or filters.
+          </p>
           <button
-            type="button"
-            onClick={() => {
-              setSearchQuery("");
-              setSelectedCategory("All");
-              setSelectedDifficulty("All");
-            }}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-xs cursor-pointer"
+            onClick={handleResetFilters}
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[#6941F5] bg-[#6941F5]/10 hover:bg-[#6941F5]/15 transition"
           >
-            Reset Filters
+            Reset All Filters
           </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCourses.map((course) => {
-            const saved = isResourceSaved(course.id);
+          {courses.map((course) => {
+            const isSaved = isResourceSaved(course.id);
+            const isEnrolled = enrolledCourseIds.includes(course.id);
+            const accessTypeLabel = course.access_type || course.accessType || "Completely Free";
+            const isFree = accessTypeLabel.toLowerCase().includes("free") && !accessTypeLabel.toLowerCase().includes("audit");
 
             return (
               <div
                 key={course.id}
-                onClick={() => setSelectedCourseModal(course)}
-                className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-2xs hover:border-[#6941F5]/40 hover:shadow-xs transition cursor-pointer flex flex-col justify-between space-y-4 text-left"
+                className="bg-white rounded-[24px] border border-[#E9E2FF] p-6 hover:shadow-md transition-all flex flex-col justify-between group relative overflow-hidden"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5]">
+                  {/* Provider & Access Badge */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-[#6941F5] bg-[#6941F5]/10 px-2.5 py-0.5 rounded-full truncate">
                       {course.provider}
                     </span>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleSaveResource(course.id);
-                        toast.success(
-                          saved
-                            ? "Removed from saved courses"
-                            : "Saved to My Learning!"
-                        );
-                      }}
-                      className={`p-1.5 rounded-lg border transition ${
-                        saved
-                          ? "bg-[#F0ECFF] border-[#6941F5] text-[#6941F5]"
-                          : "bg-white border-[#E9E2FF] text-[#51607A] hover:text-[#17143F]"
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0 ${
+                        isFree
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-blue-50 text-blue-700 border border-blue-200"
                       }`}
                     >
-                      <Bookmark size={13} className={saved ? "fill-current" : ""} />
-                    </button>
+                      {accessTypeLabel}
+                    </span>
                   </div>
 
-                  <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
+                  {/* Course Title */}
+                  <h3
+                    onClick={() => setSelectedCourseModal(course)}
+                    className="text-base font-bold font-['Satoshi'] text-[#1B1535] group-hover:text-[#6941F5] transition cursor-pointer line-clamp-2 leading-snug"
+                  >
                     {course.title}
                   </h3>
 
-                  <p className="text-xs text-[#51607A] leading-relaxed line-clamp-3 m-0">
+                  {/* Description */}
+                  <p className="text-xs text-[#51607A] line-clamp-2 leading-relaxed">
                     {course.description}
                   </p>
 
+                  {/* Skills Pills */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {course.skills.map((sk, idx) => (
+                    {course.skills.slice(0, 3).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-semibold text-[#17143F]"
+                        className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-medium text-[#51607A]"
                       >
-                        {sk}
+                        {skill}
                       </span>
                     ))}
+                    {course.skills.length > 3 && (
+                      <span className="text-[10px] text-[#51607A] font-semibold">
+                        +{course.skills.length - 3}
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between text-xs text-[#51607A]">
-                  <span className="flex items-center gap-1 font-medium">
-                    <Clock size={12} className="text-[#6941F5]" />
-                    <span>{course.duration}</span>
-                  </span>
+                {/* Card Footer */}
+                <div className="pt-5 mt-4 border-t border-[#E9E2FF]/80 space-y-3">
+                  {/* Meta metrics */}
+                  <div className="flex items-center justify-between text-[11px] text-[#51607A]">
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-[#6941F5]" /> {course.duration}
+                    </span>
+                    <span className="flex items-center gap-1 font-semibold text-[#1B1535]">
+                      <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />{" "}
+                      {course.rating || 4.9}
+                    </span>
+                    <span className="capitalize font-medium">
+                      {course.difficulty}
+                    </span>
+                  </div>
 
-                  <span className="font-bold text-[#6941F5] flex items-center gap-1">
-                    <span>View Details</span>
-                    <ChevronRight size={13} />
-                  </span>
+                  {/* Action Buttons */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setSelectedCourseModal(course)}
+                      className="flex-1 py-2 px-3 rounded-xl bg-[#FAF8FF] hover:bg-[#6941F5]/10 border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:text-[#6941F5] transition text-center"
+                    >
+                      View Syllabus
+                    </button>
+
+                    {course.has_first_party_player ? (
+                      <button
+                        onClick={() => setPlayerCourse(course)}
+                        className="py-2 px-3.5 rounded-xl bg-[#6941F5] hover:bg-[#5835D4] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5"
+                      >
+                        <Play className="w-3 h-3 fill-white" /> Learn
+                      </button>
+                    ) : (
+                      <a
+                        href={course.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2 px-3.5 rounded-xl bg-[#1B1535] hover:bg-black text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 no-underline"
+                      >
+                        <ExternalLink className="w-3 h-3" /> Enroll
+                      </a>
+                    )}
+
+                    <button
+                      onClick={() => {
+                        toggleSaveResource(course.id);
+                        toast.success(
+                          isSaved ? "Removed from saved" : "Saved to My Learning!"
+                        );
+                      }}
+                      className={`p-2 rounded-xl border transition ${
+                        isSaved
+                          ? "bg-[#6941F5]/10 border-[#6941F5] text-[#6941F5]"
+                          : "border-[#E9E2FF] text-[#51607A] hover:text-[#1B1535] hover:bg-[#FAF8FF]"
+                      }`}
+                      aria-label="Bookmark Course"
+                    >
+                      <Bookmark
+                        className={`w-4 h-4 ${isSaved ? "fill-[#6941F5]" : ""}`}
+                      />
+                    </button>
+                  </div>
                 </div>
               </div>
             );
@@ -296,67 +409,112 @@ export function CoursesWorkspace() {
         </div>
       )}
 
-      {/* ── 05. COURSE DETAIL MODAL ── */}
+      {/* ── 05. PAGINATION ── */}
+      {totalPages > 1 && (
+        <div className="bg-white rounded-[20px] border border-[#E9E2FF] p-4 flex items-center justify-between">
+          <button
+            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[#51607A] hover:text-[#1B1535] bg-[#FAF8FF] border border-[#E9E2FF] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1"
+          >
+            <ChevronLeft className="w-4 h-4" /> Previous
+          </button>
+          <span className="text-xs font-semibold text-[#51607A]">
+            Page {currentPage} of {totalPages} ({totalCount} total courses)
+          </span>
+          <button
+            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[#51607A] hover:text-[#1B1535] bg-[#FAF8FF] border border-[#E9E2FF] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1"
+          >
+            Next <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* ── 06. COURSE DETAIL & SYLLABUS MODAL ── */}
       {selectedCourseModal && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between pb-4 border-b border-[#E9E2FF]">
+        <div className="fixed inset-0 z-50 bg-[#120D2B]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+          <div className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar font-sans">
+            <div className="flex items-start justify-between pb-4 border-b border-[#E9E2FF] gap-4">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
+                <span className="text-[11px] font-bold text-[#6941F5] uppercase tracking-wider bg-[#6941F5]/10 px-2.5 py-0.5 rounded-full">
                   {selectedCourseModal.provider}
                 </span>
-                <h3 className="text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] mt-1 m-0">
+                <h3 className="text-xl sm:text-2xl font-bold font-['Satoshi'] text-[#1B1535] mt-1.5">
                   {selectedCourseModal.title}
                 </h3>
-                <p className="text-xs text-[#51607A] mt-0.5 m-0">
-                  Duration: {selectedCourseModal.duration} • Level:{" "}
-                  {selectedCourseModal.difficulty}
-                </p>
+                <div className="flex items-center gap-3 text-xs text-[#51607A] mt-1">
+                  <span className="flex items-center gap-1 font-semibold text-[#1B1535]">
+                    <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />{" "}
+                    {selectedCourseModal.rating || 4.9}
+                  </span>
+                  <span>•</span>
+                  <span>{selectedCourseModal.duration}</span>
+                  <span>•</span>
+                  <span className="capitalize">{selectedCourseModal.difficulty}</span>
+                </div>
               </div>
-
               <button
-                type="button"
                 onClick={() => setSelectedCourseModal(null)}
-                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#1B1535] transition"
               >
-                <X size={16} />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-4 text-xs text-[#51607A] leading-relaxed">
+            <div className="space-y-4 text-xs sm:text-sm text-[#51607A] leading-relaxed">
               <div>
-                <strong className="text-[#17143F] font-bold block mb-1">
+                <strong className="text-[#1B1535] font-bold block mb-1">
                   Course Overview:
                 </strong>
-                <p className="m-0">{selectedCourseModal.description}</p>
+                <p>{selectedCourseModal.description}</p>
               </div>
 
-              <div>
-                <strong className="text-[#17143F] font-bold block mb-1.5">
-                  Core Competencies Covered:
-                </strong>
-                <div className="flex flex-wrap gap-2">
-                  {selectedCourseModal.skills.map((s, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F]"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {selectedCourseModal.topics && selectedCourseModal.topics.length > 0 && (
-                <div>
-                  <strong className="text-[#17143F] font-bold block mb-1">
-                    Modules & Curriculum Topics:
+              {selectedCourseModal.objectives && (
+                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2">
+                  <strong className="text-[#6941F5] font-bold block">
+                    What You'll Learn:
                   </strong>
-                  <ul className="list-disc pl-5 space-y-1 m-0">
-                    {selectedCourseModal.topics.map((t, idx) => (
-                      <li key={idx}>{t}</li>
+                  <ul className="list-disc list-inside space-y-1 text-xs text-[#51607A]">
+                    {selectedCourseModal.objectives.map((obj, i) => (
+                      <li key={i}>{obj}</li>
                     ))}
                   </ul>
+                </div>
+              )}
+
+              {/* Syllabus Outline */}
+              {selectedCourseModal.curriculum && (
+                <div className="space-y-2">
+                  <strong className="text-[#1B1535] font-bold block">
+                    Syllabus Outline:
+                  </strong>
+                  <div className="space-y-2">
+                    {selectedCourseModal.curriculum.map((sec, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="p-3.5 rounded-xl border border-[#E9E2FF] bg-white space-y-1.5"
+                      >
+                        <h4 className="text-xs font-bold text-[#1B1535]">
+                          {sec.section}
+                        </h4>
+                        <div className="space-y-1 pl-3 text-xs text-[#51607A]">
+                          {sec.lessons.map((les, lIdx) => (
+                            <div
+                              key={lIdx}
+                              className="flex items-center justify-between"
+                            >
+                              <span>{les.title}</span>
+                              <span className="text-[11px] font-mono text-[#51607A]">
+                                {les.duration}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -364,48 +522,65 @@ export function CoursesWorkspace() {
             {/* Modal Actions */}
             <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-3">
               <button
-                type="button"
                 onClick={() => {
                   toggleSaveResource(selectedCourseModal.id);
                   toast.success(
                     isResourceSaved(selectedCourseModal.id)
-                      ? "Removed from saved courses"
+                      ? "Removed from saved"
                       : "Saved to My Learning!"
                   );
                 }}
-                className="px-4 py-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-xs font-bold text-[#17143F] transition cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:border-[#6941F5] transition flex items-center gap-1.5"
               >
                 <Bookmark
-                  size={13}
-                  className={
+                  className={`w-4 h-4 ${
                     isResourceSaved(selectedCourseModal.id)
                       ? "fill-[#6941F5] text-[#6941F5]"
                       : ""
-                  }
+                  }`}
                 />
                 <span>
-                  {isResourceSaved(selectedCourseModal.id)
-                    ? "Saved"
-                    : "Save to My Learning"}
+                  {isResourceSaved(selectedCourseModal.id) ? "Saved" : "Save Course"}
                 </span>
               </button>
 
-              <a
-                href={selectedCourseModal.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
-              >
-                <span>Start Learning on Provider Site</span>
-                <ExternalLink size={13} />
-              </a>
+              <div className="flex items-center gap-2">
+                {selectedCourseModal.has_first_party_player && (
+                  <button
+                    onClick={() => {
+                      setPlayerCourse(selectedCourseModal);
+                      setSelectedCourseModal(null);
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5835D4] text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-white" /> Launch Player
+                  </button>
+                )}
+
+                <a
+                  href={selectedCourseModal.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-xl bg-[#1B1535] hover:bg-black text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 no-underline"
+                >
+                  <span>Open on Provider Site</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
+      )}
+
+      {/* ── 07. INTERACTIVE COURSE PLAYER MODAL ── */}
+      {playerCourse && (
+        <CoursePlayerModal
+          course={playerCourse}
+          onClose={() => setPlayerCourse(null)}
+        />
       )}
     </div>
   );
 }
 
 export default CoursesWorkspace;
-

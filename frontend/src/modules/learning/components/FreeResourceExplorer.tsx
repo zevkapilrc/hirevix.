@@ -116,7 +116,7 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
       return true;
     }).sort((a, b) => {
       if (sortBy === "verified") {
-        return b.verifiedAt.localeCompare(a.verifiedAt);
+        return (b.verifiedAt || "").localeCompare(a.verifiedAt || "");
       }
       if (sortBy === "beginner") {
         const order = { beginner: 0, intermediate: 1, advanced: 2 };

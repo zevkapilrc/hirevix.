@@ -23,6 +23,8 @@ from ..config import get_settings
 from ..models.admin_user import AdminUser, AdminAuditLog
 from ..models.payment import Payment, PaymentAuditLog, Subscription
 from ..models.user import User
+from ..models.contact import ContactRequest
+from ..services.contact_service import ContactService
 from ..models.organization import Organization, OrganizationMembership
 from ..services.payment_service import PaymentService
 from ..services.admin.admin_service import admin_service
@@ -2070,3 +2072,127 @@ async def get_financial_audit_logs(
     ).order_by(AdminAuditLog.created_at.desc()).limit(limit).all()
 
     return [l.to_dict() for l in logs]
+
+
+# ── CONTACT US MANAGEMENT (SUPER ADMIN ONLY) ─────────────────────────
+class UpdateContactRequestPayload(BaseModel):
+    status: Optional[str] = None
+    priority: Optional[str] = None
+    internal_notes: Optional[str] = None
+    assigned_admin_id: Optional[str] = None
+
+
+def require_super_admin_contact(admin: AdminUserRecord = Depends(get_current_admin)) -> AdminUserRecord:
+    """
+    Enforces strict RBAC isolation for general Contact Us submissions.
+    SUPER_ADMIN has full governance authority.
+    FINANCE_ADMIN is strictly blocked with HTTP 403 Forbidden.
+    """
+    if admin.role != AdminRole.SUPER_ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access restricted: Finance Admin cannot access general contact requests."
+        )
+    return admin
+
+
+@router.get("/contact-requests")
+async def list_admin_contact_requests(
+    page: int = Query(1, ge=1),
+    limit: int = Query(20, ge=1, le=100),
+    category: Optional[str] = Query(None),
+    status: Optional[str] = Query(None),
+    search: Optional[str] = Query(None),
+    admin: AdminUserRecord = Depends(require_super_admin_contact),
+    db: Session = Depends(get_db),
+):
+    """
+    Super Admin only: List and filter customer contact submissions.
+    """
+    return ContactService.list_requests(
+        db=db,
+        page=page,
+        limit=limit,
+        category=category,
+        status_filter=status,
+        search=search,
+    )
+
+
+@router.get("/contact-requests/stats")
+async def get_admin_contact_stats(
+    admin: AdminUserRecord = Depends(require_super_admin_contact),
+    db: Session = Depends(get_db),
+):
+    """
+    Super Admin only: Retrieve aggregate contact system telemetry and counts.
+    """
+    return ContactService.get_stats(db=db)
+
+
+@router.get("/contact-requests/{id}")
+async def get_admin_contact_request_detail(
+    id: str,
+    admin: AdminUserRecord = Depends(require_super_admin_contact),
+    db: Session = Depends(get_db),
+):
+    """
+    Super Admin only: Retrieve full contact inquiry details by ID or reference ID.
+    """
+    req = ContactService.get_by_id_or_ref(db=db, identifier=id)
+    if not req:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Contact request '{id}' not found."
+        )
+    return req.to_dict()
+
+
+@router.patch("/contact-requests/{id}")
+async def update_admin_contact_request(
+    id: int,
+    payload: UpdateContactRequestPayload,
+    request: Request,
+    admin: AdminUserRecord = Depends(require_super_admin_contact),
+    db: Session = Depends(get_db),
+):
+    """
+    Super Admin only: Update status, priority, assignment, and internal notes with audit trail.
+    """
+    existing = ContactService.get_by_id_or_ref(db=db, identifier=str(id))
+    if not existing:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Contact request '{id}' not found."
+        )
+    before_state = existing.to_dict()
+
+    updated = ContactService.update_request(
+        db=db,
+        req_id=id,
+        status_val=payload.status,
+        priority_val=payload.priority,
+        internal_notes=payload.internal_notes,
+        assigned_admin_id=payload.assigned_admin_id,
+    )
+
+    log_admin_audit(
+        db=db,
+        admin_email=admin.email,
+        action="CONTACT_REQUEST_UPDATED",
+        target_type="CONTACT_REQUEST",
+        target_id=str(updated.id),
+        details=f"Updated contact request {updated.reference_id}: status={updated.status}, priority={updated.priority}",
+        before_state=before_state,
+        after_state=updated.to_dict(),
+        ip_address=request.client.host if request.client else None,
+        user_agent=request.headers.get("User-Agent"),
+        status="SUCCESS"
+    )
+
+    return {
+        "success": True,
+        "message": "Contact request updated successfully.",
+        "data": updated.to_dict()
+    }
+

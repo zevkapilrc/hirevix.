@@ -652,21 +652,6 @@ export class UniversalJobService {
       }
     ];
   }
-
-  /**
-   * Helper to retrieve recommended jobs for candidate query and location.
-   */
-  async getRecommendedJobs(query: string = "Software Engineer", location: string = "India"): Promise<{ items: NormalizedJob[] }> {
-    try {
-      const res = await this.searchMarketplaceJobs({ q: query, location, limit: 12 });
-      if (res && res.success && res.jobs && res.jobs.length > 0) {
-        return { items: res.jobs };
-      }
-    } catch (e) {
-      console.warn("[JobService] getRecommendedJobs search fallback:", e);
-    }
-    return { items: this.getSampleJobs() };
-  }
 }
 
 export const universalJobService = new UniversalJobService();

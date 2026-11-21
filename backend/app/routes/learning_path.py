@@ -12,11 +12,19 @@ from ..database import get_db, SessionLocal
 from ..models.career_profile import LearningResource, UserLearningProgress
 from ..models.career_graph import SkillEvidence
 from ..core.entitlements import resolve_user_from_request
+from ..services.learning.catalog_service import (
+    LearningCatalogService,
+    CATEGORIES_TAXONOMY,
+    ALL_COURSES,
+    CAREER_PATHS_DATA,
+    TOPIC_ASSESSMENTS_DATA,
+    CAPSTONE_PROJECTS_DATA,
+    resolve_ai_learning_assistant,
+)
 from ..services.learning.learning_service import (
     CANONICAL_COURSES,
     CANONICAL_PATHS,
     ASSESSMENTS_CATALOG,
-    resolve_ai_learning_assistant,
 )
 
 from ..authentication import get_current_user_id
@@ -296,50 +304,57 @@ class ProjectSubmitPayload(BaseModel):
     notes: Optional[str] = None
 
 
+@router.get("/categories")
+async def list_categories():
+    """List the 8 canonical learning domains with course counts and popular subcategories."""
+    return {
+        "success": True,
+        "total": len(CATEGORIES_TAXONOMY),
+        "categories": CATEGORIES_TAXONOMY,
+    }
+
+
 @router.get("/courses")
 async def list_courses(
     category: Optional[str] = Query(None, description="Filter by domain category"),
+    sub_category: Optional[str] = Query(None, description="Filter by subcategory"),
     difficulty: Optional[str] = Query(None, description="Filter by difficulty"),
-    search: Optional[str] = Query(None, description="Search term in title or skills"),
+    access_type: Optional[str] = Query(None, description="Filter by access type (free, audit, paid)"),
+    provider: Optional[str] = Query(None, description="Filter by provider name"),
+    search: Optional[str] = Query(None, description="Search term in title, skills, description"),
     q: Optional[str] = Query(None, description="Search term alias"),
+    sort_by: Optional[str] = Query("popular", description="Sort criteria: popular, rating, duration_asc"),
+    page: int = Query(1, ge=1, description="Page number"),
+    limit: int = Query(24, ge=1, le=150, description="Items per page"),
 ):
-    """List structured course catalog with multi-domain taxonomy filters."""
-    courses = CANONICAL_COURSES
-    if category and category.lower() != "all":
-        courses = [c for c in courses if c["category"].lower() == category.lower()]
-    if difficulty and difficulty.lower() != "all":
-        courses = [c for c in courses if c["difficulty"].lower() == difficulty.lower()]
-    
+    """List structured course catalog with multi-domain taxonomy filters, pagination, and sorting."""
     search_term = search or q
-    if search_term:
-        s = search_term.lower().strip()
-        courses = [
-            c for c in courses
-            if s in c["title"].lower()
-            or s in c["provider"].lower()
-            or s in c.get("description", "").lower()
-            or any(s in sk.lower() for sk in c.get("skills", []))
-        ]
-
+    res = LearningCatalogService.get_all_courses(
+        category=category,
+        sub_category=sub_category,
+        difficulty=difficulty,
+        access_type=access_type,
+        provider=provider,
+        search=search_term,
+        sort_by=sort_by,
+        page=page,
+        limit=limit,
+    )
     return {
         "success": True,
-        "total": len(courses),
-        "courses": courses,
-        "categories": ["Programming", "Data", "Artificial Intelligence", "Development", "Infrastructure", "Professional"],
+        "total": res["total"],
+        "page": res["page"],
+        "limit": res["limit"],
+        "total_pages": res["total_pages"],
+        "courses": res["courses"],
+        "categories": [cat["name"] for cat in CATEGORIES_TAXONOMY],
     }
 
 
 @router.get("/courses/{course_id}")
 async def get_course_details(course_id: str):
     """Retrieve full course details, learning objectives, curriculum, and lessons."""
-    c_norm = course_id.lower().replace("res-", "").replace("course-", "")
-    course = next(
-        (
-            c for c in CANONICAL_COURSES
-            if c["id"] == course_id or c["id"].lower().replace("res-", "").replace("course-", "") == c_norm
-        ),
-        None,
-    )
+    course = LearningCatalogService.get_course_by_id(course_id)
     if not course:
         raise HTTPException(status_code=404, detail="Course not found")
     return {"success": True, "course": course}
@@ -351,17 +366,7 @@ async def list_learning_paths(
     role: Optional[str] = Query(None),
 ):
     """List canonical structured learning paths for career roles."""
-    paths = CANONICAL_PATHS
-    if category and category.lower() != "all":
-        paths = [p for p in paths if p["category"].lower() == category.lower()]
-    if role:
-        r = role.lower()
-        paths = [
-            p for p in paths
-            if r in p["short_title"].lower()
-            or any(r in tr.lower() for tr in p.get("target_roles", []))
-        ]
-
+    paths = LearningCatalogService.get_career_paths(category=category, role=role)
     return {
         "success": True,
         "total": len(paths),
@@ -372,10 +377,30 @@ async def list_learning_paths(
 @router.get("/paths/{path_id}")
 async def get_learning_path_details(path_id: str):
     """Retrieve full learning path stages, prerequisites, and milestone criteria."""
-    path = next((p for p in CANONICAL_PATHS if p["id"] == path_id), None)
+    path = LearningCatalogService.get_career_path_by_id(path_id)
     if not path:
         raise HTTPException(status_code=404, detail="Learning path not found")
     return {"success": True, "path": path}
+
+
+@router.get("/assessments")
+async def list_assessments():
+    """List all available topic assessments with question counts and passing scores."""
+    return {
+        "success": True,
+        "total": len(TOPIC_ASSESSMENTS_DATA),
+        "assessments": LearningCatalogService.get_assessments(),
+    }
+
+
+@router.get("/projects")
+async def list_projects():
+    """List all capstone engineering project briefs with rubrics and deliverables."""
+    return {
+        "success": True,
+        "total": len(CAPSTONE_PROJECTS_DATA),
+        "projects": LearningCatalogService.get_projects(),
+    }
 
 
 @router.post("/enroll")

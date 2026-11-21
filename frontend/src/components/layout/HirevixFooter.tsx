@@ -225,6 +225,11 @@ export function HirevixFooter() {
               </li>
               <li>
                 <Link href="/contact" className="text-ink-300 hover:text-white transition-colors no-underline">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-ink-300 hover:text-white transition-colors no-underline">
                   Help Center &amp; Support
                 </Link>
               </li>

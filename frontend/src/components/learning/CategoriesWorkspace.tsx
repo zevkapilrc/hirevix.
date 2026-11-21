@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Layers,
@@ -10,310 +10,240 @@ import {
   Database,
   Server,
   Shield,
+  Compass,
+  GraduationCap,
   ArrowRight,
   BookOpen,
-  GraduationCap,
-  Clock,
   ChevronRight,
-  ExternalLink,
 } from "lucide-react";
-import { CURATED_FREE_RESOURCES } from "@/src/modules/learning/data/curatedFreeResources";
-import { CAREER_LEARNING_PATHS } from "@/src/modules/learning/data/careerLearningPaths";
 import { LearningHubNav } from "./LearningHubNav";
 
 interface CategoryMeta {
   id: string;
-  title: string;
+  name: string;
   description: string;
-  icon: any;
-  resourceCategoryKey: string;
+  iconName: string;
+  courseCount: number;
+  subcategories: string[];
+  targetRoles: string[];
   relatedPathId: string;
-  topics: string[];
 }
 
-const CATEGORY_LIST: CategoryMeta[] = [
+const DEFAULT_CATEGORIES: CategoryMeta[] = [
   {
     id: "programming",
-    title: "Programming & Software Engineering",
-    description:
-      "Core programming languages, object-oriented design, functional programming, memory models, and standard engineering patterns.",
-    icon: Terminal,
-    resourceCategoryKey: "Programming",
-    relatedPathId: "python-fundamentals",
-    topics: ["Syntax & Control Flow", "OOP & Abstraction", "Algorithms & Complexity", "Unit Testing", "Memory Management"],
-  },
-  {
-    id: "data",
-    title: "Data Engineering & Analytics",
-    description:
-      "Database schema modeling, SQL query optimization, ETL pipelines, transaction isolation, and distributed data lakes.",
-    icon: Database,
-    resourceCategoryKey: "Data",
-    relatedPathId: "data-analyst",
-    topics: ["SQL Fundamentals", "Schema Design", "Query Optimization", "Data Warehousing", "ETL Pipelines"],
+    name: "Programming & Software Engineering",
+    description: "Core programming languages, algorithms, data structures, low-level systems, and software engineering patterns in Python, Java, C++, Go, and Rust.",
+    iconName: "Terminal",
+    courseCount: 18,
+    subcategories: ["Python", "Java", "C++", "Go", "Rust", "Algorithms", "System Design"],
+    targetRoles: ["Software Engineer", "Backend Developer", "Systems Programmer"],
+    relatedPathId: "path-backend-systems",
   },
   {
     id: "artificial-intelligence",
-    title: "Artificial Intelligence & ML",
-    description:
-      "Statistical modeling, linear algebra foundations, deep neural networks, model training, LLMs, and RAG architectures.",
-    icon: Layers,
-    resourceCategoryKey: "Artificial Intelligence",
-    relatedPathId: "ai-engineer",
-    topics: ["Linear Algebra", "PyTorch / TensorFlow", "Vector Embeddings", "RAG Systems", "Evaluation Metrics"],
+    name: "Artificial Intelligence & Machine Learning",
+    description: "Supervised algorithms, deep learning neural networks, transformers, generative AI, LLMs, prompt engineering, and autonomous agent frameworks.",
+    iconName: "Cpu",
+    courseCount: 18,
+    subcategories: ["Machine Learning", "Deep Learning", "Generative AI", "LLMs", "Prompt Engineering", "RAG", "AI Agents"],
+    targetRoles: ["AI Engineer", "ML Engineer", "AI Research Scientist"],
+    relatedPathId: "path-ai-engineer",
   },
   {
-    id: "development",
-    title: "Web & Full-Stack Development",
-    description:
-      "Modern component architectures, reactive state management, server-side rendering, RESTful APIs, and full-stack integration.",
-    icon: Code2,
-    resourceCategoryKey: "Development",
-    relatedPathId: "full-stack-developer",
-    topics: ["Component Architecture", "State Management", "SSR & Next.js", "REST & GraphQL", "Web Performance"],
+    id: "data-science",
+    name: "Data Science & Analytics",
+    description: "Relational SQL querying, statistical inference, data wrangling with Pandas, business intelligence dashboards (Tableau, Power BI), and data pipelines.",
+    iconName: "Database",
+    courseCount: 17,
+    subcategories: ["SQL & Databases", "Data Analysis", "Business Intelligence", "Data Engineering", "Mathematics"],
+    targetRoles: ["Data Analyst", "Data Scientist", "Analytics Engineer"],
+    relatedPathId: "path-data-scientist",
   },
   {
-    id: "infrastructure",
-    title: "Cloud Infrastructure & DevOps",
-    description:
-      "Containerization with Docker, Kubernetes orchestration, Linux system administration, CI/CD pipelines, and cloud hosting.",
-    icon: Server,
-    resourceCategoryKey: "Infrastructure",
-    relatedPathId: "devops-engineer",
-    topics: ["Docker Containers", "Kubernetes", "Linux Administration", "CI/CD Automation", "Infrastructure as Code"],
+    id: "web-mobile",
+    name: "Web & Mobile Development",
+    description: "Modern full-stack web and cross-platform mobile engineering: React, Next.js, TypeScript, Node.js, FastAPI, Flutter, and React Native.",
+    iconName: "Code2",
+    courseCount: 17,
+    subcategories: ["Frontend", "Full Stack", "Backend", "TypeScript", "Mobile"],
+    targetRoles: ["Full Stack Developer", "Frontend Engineer", "Mobile App Developer"],
+    relatedPathId: "path-fullstack-engineer",
   },
   {
-    id: "professional",
-    title: "Professional & System Architecture",
-    description:
-      "System design at scale, microservices, architectural patterns, technical communication, and production reliability.",
-    icon: Shield,
-    resourceCategoryKey: "Professional",
-    relatedPathId: "cloud-engineer",
-    topics: ["High-Level System Design", "Microservices", "Observability", "Code Review Standards", "Technical Leadership"],
+    id: "cloud-devops",
+    name: "Cloud Computing & DevOps",
+    description: "Cloud-native infrastructure and automation: AWS, Microsoft Azure, Google Cloud, Docker containerization, Kubernetes orchestration, and Terraform IaC.",
+    iconName: "Server",
+    courseCount: 15,
+    subcategories: ["AWS", "Azure", "Google Cloud", "DevOps", "Kubernetes", "Terraform"],
+    targetRoles: ["Cloud Architect", "DevOps Engineer", "Site Reliability Engineer (SRE)"],
+    relatedPathId: "path-cloud-devops",
+  },
+  {
+    id: "cybersecurity",
+    name: "Cybersecurity & Networks",
+    description: "Enterprise defensive security, application security (OWASP Top 10), penetration testing, cryptography, network protocols, Wireshark, and intrusion detection.",
+    iconName: "Shield",
+    courseCount: 15,
+    subcategories: ["Information Security", "Web Security", "Computer Networking", "System Security", "Cryptography"],
+    targetRoles: ["Cybersecurity Analyst", "Security Engineer", "SOC Analyst"],
+    relatedPathId: "path-cybersecurity-analyst",
+  },
+  {
+    id: "design-product",
+    name: "UI/UX Design & Product",
+    description: "Interface craft and user experience strategy: Figma Auto Layout, design systems, usability heuristics, user research, wireframing, and product management.",
+    iconName: "Compass",
+    courseCount: 11,
+    subcategories: ["UI Design", "UX Research", "Design Systems", "Product Management", "Design Thinking"],
+    targetRoles: ["Product Designer", "UI/UX Designer", "Product Manager"],
+    relatedPathId: "path-uiux-designer",
+  },
+  {
+    id: "business-management",
+    name: "Business, Management & Professional Skills",
+    description: "Essential career and leadership competencies: Agile project management, Scrum Master practices, technical writing for engineers, and principled negotiation.",
+    iconName: "GraduationCap",
+    courseCount: 14,
+    subcategories: ["Project Management", "Agile & Scrum", "Technical Writing", "Entrepreneurship", "Business Strategy"],
+    targetRoles: ["Agile Delivery Lead", "Project Manager", "Scrum Master"],
+    relatedPathId: "path-agile-project-manager",
   },
 ];
 
-const CATEGORY_DOMAIN_MATCH: Record<string, string[]> = {
-  programming: ["programming", "computer science"],
-  data: ["data science", "databases", "data"],
-  "artificial-intelligence": ["machine learning", "generative ai", "artificial intelligence", "ai"],
-  development: ["web development", "ui/ux design", "development"],
-  infrastructure: ["cloud & devops", "cybersecurity", "infrastructure"],
-  professional: ["professional", "software engineering", "system design"],
-};
-
 export function CategoriesWorkspace() {
-  const [selectedCatId, setSelectedCatId] = useState<string>("programming");
+  const [categories, setCategories] = useState<CategoryMeta[]>(DEFAULT_CATEGORIES);
 
-  const selectedCategory = useMemo(() => {
-    return (
-      CATEGORY_LIST.find((c) => c.id === selectedCatId) || CATEGORY_LIST[0]
-    );
-  }, [selectedCatId]);
+  useEffect(() => {
+    fetch("/api/learning/categories")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.categories) {
+          const mapped: CategoryMeta[] = data.categories.map((cat: any) => ({
+            id: cat.slug || cat.id,
+            name: cat.name,
+            description: cat.description,
+            iconName: cat.icon,
+            courseCount: cat.course_count,
+            subcategories: cat.subcategories || [],
+            targetRoles: cat.target_roles || [],
+            relatedPathId: `path-${cat.slug || cat.id}`,
+          }));
+          setCategories(mapped);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
-  // Filter courses for this category
-  const matchingCourses = useMemo(() => {
-    const domainKeys = CATEGORY_DOMAIN_MATCH[selectedCategory.id] || [selectedCategory.resourceCategoryKey.toLowerCase()];
-    return CURATED_FREE_RESOURCES.filter((r) => {
-      const cat = r.category?.toLowerCase() || "";
-      return (
-        domainKeys.includes(cat) ||
-        r.skills.some((s) => domainKeys.some((dk) => s.toLowerCase().includes(dk))) ||
-        selectedCategory.topics.some((t) => r.description.toLowerCase().includes(t.toLowerCase()) || r.title.toLowerCase().includes(t.toLowerCase()))
-      );
-    });
-  }, [selectedCategory]);
-
-  // Related Path
-  const relatedPath = useMemo(() => {
-    return CAREER_LEARNING_PATHS.find(
-      (p) => p.id === selectedCategory.relatedPathId
-    );
-  }, [selectedCategory]);
+  const renderIcon = (name: string) => {
+    switch (name) {
+      case "Terminal":
+        return <Terminal className="w-6 h-6 text-[#6941F5]" />;
+      case "Cpu":
+        return <Cpu className="w-6 h-6 text-[#6941F5]" />;
+      case "Database":
+        return <Database className="w-6 h-6 text-[#6941F5]" />;
+      case "Code2":
+        return <Code2 className="w-6 h-6 text-[#6941F5]" />;
+      case "Server":
+        return <Server className="w-6 h-6 text-[#6941F5]" />;
+      case "Shield":
+        return <Shield className="w-6 h-6 text-[#6941F5]" />;
+      case "Compass":
+        return <Compass className="w-6 h-6 text-[#6941F5]" />;
+      default:
+        return <GraduationCap className="w-6 h-6 text-[#6941F5]" />;
+    }
+  };
 
   return (
     <div className="w-full max-w-7xl mx-auto space-y-8 pb-16 font-sans">
-      {/* ── 01. SHARED LEARNING NAVIGATION HUB ── */}
+      {/* ── 01. NAVIGATION HUB ── */}
       <LearningHubNav activeTab="categories" />
 
       {/* ── 02. HEADER BANNER ── */}
       <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-3xl space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
-              Learning Taxonomy
-            </span>
-            <span className="text-xs font-bold text-[#51607A]">
-              6 Core Engineering Disciplines
-            </span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
-            Domain Categories
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+            Curriculum Taxonomy
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
+            8 Primary Engineering & Leadership Disciplines
           </h1>
           <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-            Explore verified curriculums organized by technical discipline. Navigate directly to foundational courses and structured career learning paths.
+            Browse structured learning domains organized by industry competency frameworks, career outcomes, and verified course catalogs.
           </p>
         </div>
-
-        <Link
-          href="/learning/courses"
-          className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs shrink-0 no-underline"
-        >
-          <BookOpen size={15} />
-          <span>View All Courses</span>
-        </Link>
       </div>
 
-      {/* ── 03. CATEGORY GRID CARDS (6 PRIMARY DOMAINS) ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {CATEGORY_LIST.map((cat) => {
-          const Icon = cat.icon;
-          const isSelected = cat.id === selectedCategory.id;
-
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCatId(cat.id)}
-              className={`p-5 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between space-y-3 ${
-                isSelected
-                  ? "border-[#6941F5] bg-[#FAF8FF] ring-1 ring-[#6941F5] shadow-xs"
-                  : "border-[#E9E2FF] bg-white hover:border-[#6941F5]/40"
-              }`}
-            >
-              <div className="space-y-2">
-                <span
-                  className={`p-2 rounded-xl inline-block border ${
-                    isSelected
-                      ? "bg-[#6941F5] text-white border-[#6941F5]"
-                      : "bg-[#FAF8FF] text-[#6941F5] border-[#E9E2FF]"
-                  }`}
-                >
-                  <Icon size={18} />
+      {/* ── 03. CATEGORIES GRID ── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {categories.map((cat) => (
+          <div
+            key={cat.id}
+            className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 hover:shadow-md transition-all flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-4">
+              {/* Category Header */}
+              <div className="flex items-start justify-between gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center shrink-0">
+                  {renderIcon(cat.iconName)}
+                </div>
+                <span className="text-xs font-bold text-[#6941F5] bg-[#6941F5]/10 px-3 py-1 rounded-full border border-[#6941F5]/20">
+                  {cat.courseCount} Verified Courses
                 </span>
+              </div>
 
-                <h3 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
-                  {cat.title}
+              <div>
+                <h3 className="text-lg font-bold font-['Satoshi'] text-[#1B1535] m-0">
+                  {cat.name}
                 </h3>
-
-                <p className="text-xs text-[#51607A] leading-relaxed line-clamp-2 m-0">
+                <p className="text-xs sm:text-sm text-[#51607A] mt-1.5 leading-relaxed m-0">
                   {cat.description}
                 </p>
               </div>
 
-              <div className="flex items-center gap-1 text-xs font-bold text-[#6941F5] pt-1">
-                <span>{isSelected ? "Selected Domain" : "View Courses"}</span>
-                <ChevronRight size={13} />
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* ── 04. SELECTED CATEGORY SPOTLIGHT ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
-          <div className="space-y-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
-              Domain Overview
-            </span>
-            <h2 className="text-xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] mt-1 m-0">
-              {selectedCategory.title}
-            </h2>
-            <p className="text-xs text-[#51607A] mt-0.5 m-0 leading-relaxed max-w-2xl">
-              {selectedCategory.description}
-            </p>
-
-            {/* Core Topics in this Domain */}
-            <div className="pt-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold text-[#1B1535] mr-1">Core Topics:</span>
-              {selectedCategory.topics.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-2.5 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-medium text-[#6941F5]"
-                >
-                  {t}
+              {/* Subcategories */}
+              <div className="space-y-1.5 pt-1">
+                <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider block">
+                  Core Topics:
                 </span>
-              ))}
-            </div>
-          </div>
-
-          {relatedPath && (
-            <Link
-              href={`/learning/paths?id=${relatedPath.id}`}
-              className="px-4 py-2 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] hover:border-[#6941F5] text-xs font-bold text-[#6941F5] transition flex items-center gap-1.5 no-underline shrink-0"
-            >
-              <GraduationCap size={14} />
-              <span>Related Path: {relatedPath.shortTitle}</span>
-            </Link>
-          )}
-        </div>
-
-        {/* Courses in this Category */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
-              Verified Courses in this Domain ({matchingCourses.length})
-            </h3>
-            <Link
-              href="/learning/courses"
-              className="text-xs font-bold text-[#6941F5] hover:underline no-underline"
-            >
-              Open Full Catalog &rarr;
-            </Link>
-          </div>
-
-          {matchingCourses.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#51607A] bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]">
-              No courses directly tagged under this category. Explore related courses in the catalog.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {matchingCourses.map((c) => (
-                <div
-                  key={c.id}
-                  className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] hover:bg-white hover:border-[#6941F5]/40 transition space-y-3 text-left"
-                >
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-[#E9E2FF] text-[#6941F5]">
-                      {c.provider}
-                    </span>
-                    <span className="text-[#51607A]">{c.duration}</span>
-                  </div>
-
-                  <h4 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] leading-snug m-0">
-                    {c.title}
-                  </h4>
-
-                  <p className="text-xs text-[#51607A] line-clamp-2 leading-relaxed m-0">
-                    {c.description}
-                  </p>
-
-                  <div className="pt-2 border-t border-[#E9E2FF] flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-[#10B981]">
-                      Open Access
-                    </span>
-                    <a
-                      href={c.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-bold text-[#6941F5] hover:underline flex items-center gap-1 no-underline"
+                <div className="flex flex-wrap gap-1.5">
+                  {cat.subcategories.map((sub, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-medium text-[#1B1535]"
                     >
-                      <span>Learn on Site</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
+                      {sub}
+                    </span>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          )}
-        </div>
+
+            {/* Actions */}
+            <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-3">
+              <Link
+                href={`/learning/paths`}
+                className="text-xs font-semibold text-[#51607A] hover:text-[#1B1535] no-underline flex items-center gap-1"
+              >
+                View Career Path <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+
+              <Link
+                href={`/learning/courses?category=${encodeURIComponent(cat.name)}`}
+                className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5835D4] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
+              >
+                <span>Browse {cat.courseCount} Courses</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
 export default CategoriesWorkspace;
-

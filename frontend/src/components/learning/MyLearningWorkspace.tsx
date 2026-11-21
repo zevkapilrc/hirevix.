@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
   Target,
@@ -19,6 +19,7 @@ import {
   Flame,
   Award,
   PlayCircle,
+  Play,
   FileCheck,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -28,6 +29,7 @@ import { CAREER_LEARNING_PATHS } from "@/src/modules/learning/data/careerLearnin
 import { CURATED_FREE_RESOURCES } from "@/src/modules/learning/data/curatedFreeResources";
 import { PROJECT_CATALOG } from "@/src/modules/learning/data/projectCatalog";
 import { LearningHubNav } from "./LearningHubNav";
+import { CoursePlayerModal } from "./CoursePlayerModal";
 
 export function MyLearningWorkspace() {
   const {
@@ -39,6 +41,8 @@ export function MyLearningWorkspace() {
     toggleSaveResource,
     toggleCompleteModule,
   } = useLearningStore();
+
+  const [playerCourse, setPlayerCourse] = useState<any | null>(null);
 
   // Active Path & Current Step
   const activePath = useMemo(() => {
@@ -599,6 +603,14 @@ export function MyLearningWorkspace() {
           </div>
         </div>
       </div>
+
+      {/* ── 08. MODAL COURSE PLAYER ── */}
+      {playerCourse && (
+        <CoursePlayerModal
+          course={playerCourse}
+          onClose={() => setPlayerCourse(null)}
+        />
+      )}
     </div>
   );
 }

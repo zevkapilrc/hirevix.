@@ -5,21 +5,26 @@ import { StudyPlan, ProjectBrief, LearningResource } from "../types";
 interface LearningStoreState {
   activePathId: string;
   enrolledPathIds: string[];
+  enrolledCourseIds: string[];
   completedModuleIds: string[];
   completedLessonIds: string[];
   completedProjectIds: string[];
   savedResourceIds: string[];
   studyPlan: StudyPlan | null;
 
-  // Active Modals
+  // Active Modals & Player
   activeSkillModal: string | null;
   activeProjectModal: ProjectBrief | null;
   activeResourceModal: LearningResource | null;
+  activePlayerCourse: LearningResource | null;
+  activeQuizModal: any | null;
+  activeProjectSubmissionModal: any | null;
   isAIAssistantOpen: boolean;
 
   // Actions
   setActivePathId: (pathId: string) => void;
   enrollInPath: (pathId: string) => void;
+  enrollInCourse: (courseId: string) => void;
   toggleCompleteModule: (moduleId: string) => void;
   toggleCompleteLesson: (lessonId: string) => void;
   toggleCompleteProject: (projectId: string) => void;
@@ -33,6 +38,12 @@ interface LearningStoreState {
   closeProjectModal: () => void;
   openResourceModal: (resource: LearningResource) => void;
   closeResourceModal: () => void;
+  openPlayer: (course: LearningResource) => void;
+  closePlayer: () => void;
+  openQuizModal: (quiz: any) => void;
+  closeQuizModal: () => void;
+  openProjectSubmissionModal: (project: any) => void;
+  closeProjectSubmissionModal: () => void;
   setAIAssistantOpen: (isOpen: boolean) => void;
 }
 
@@ -41,15 +52,19 @@ export const useLearningStore = create<LearningStoreState>()(
     (set, get) => ({
       activePathId: "ai-engineer",
       enrolledPathIds: ["ai-engineer"],
+      enrolledCourseIds: ["course-py-official", "course-deeplearning-ai-ml-spec"],
       completedModuleIds: ["mod-python"], // realistic starting completion
-      completedLessonIds: [],
+      completedLessonIds: ["l-py-1", "l-py-2"],
       completedProjectIds: [],
-      savedResourceIds: ["res-py-official-docs", "res-cs50p"],
+      savedResourceIds: ["course-py-official", "course-cs50p", "course-react-official"],
       studyPlan: null,
 
       activeSkillModal: null,
       activeProjectModal: null,
       activeResourceModal: null,
+      activePlayerCourse: null,
+      activeQuizModal: null,
+      activeProjectSubmissionModal: null,
       isAIAssistantOpen: false,
 
       setActivePathId: (pathId: string) =>
@@ -66,6 +81,13 @@ export const useLearningStore = create<LearningStoreState>()(
             ? state.enrolledPathIds
             : [...state.enrolledPathIds, pathId],
           activePathId: pathId,
+        })),
+
+      enrollInCourse: (courseId: string) =>
+        set((state) => ({
+          enrolledCourseIds: state.enrolledCourseIds.includes(courseId)
+            ? state.enrolledCourseIds
+            : [...state.enrolledCourseIds, courseId],
         })),
 
       toggleCompleteModule: (moduleId: string) =>
@@ -135,6 +157,12 @@ export const useLearningStore = create<LearningStoreState>()(
       closeProjectModal: () => set({ activeProjectModal: null }),
       openResourceModal: (resource: LearningResource) => set({ activeResourceModal: resource }),
       closeResourceModal: () => set({ activeResourceModal: null }),
+      openPlayer: (course: LearningResource) => set({ activePlayerCourse: course }),
+      closePlayer: () => set({ activePlayerCourse: null }),
+      openQuizModal: (quiz: any) => set({ activeQuizModal: quiz }),
+      closeQuizModal: () => set({ activeQuizModal: null }),
+      openProjectSubmissionModal: (project: any) => set({ activeProjectSubmissionModal: project }),
+      closeProjectSubmissionModal: () => set({ activeProjectSubmissionModal: null }),
       setAIAssistantOpen: (isOpen: boolean) => set({ isAIAssistantOpen: isOpen }),
     }),
     {
@@ -142,6 +170,7 @@ export const useLearningStore = create<LearningStoreState>()(
       partialize: (state) => ({
         activePathId: state.activePathId,
         enrolledPathIds: state.enrolledPathIds,
+        enrolledCourseIds: state.enrolledCourseIds,
         completedModuleIds: state.completedModuleIds,
         completedLessonIds: state.completedLessonIds,
         completedProjectIds: state.completedProjectIds,

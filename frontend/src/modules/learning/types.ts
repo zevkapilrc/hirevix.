@@ -25,20 +25,41 @@ export interface LearningResource {
   description: string;
   provider: string;
   providerUrl?: string;
+  provider_url?: string;
   url: string;
-  isExternal: boolean;
-  resourceType: ResourceType;
-  accessType: ResourceAccessType;
+  isExternal?: boolean;
+  resourceType?: ResourceType;
+  accessType?: ResourceAccessType;
+  access_type?: string;
+  price?: string;
   skills: string[];
-  careerPaths: string[];
+  careerPaths?: string[];
   difficulty: DifficultyLevel;
   duration: string;
   language: string;
-  verifiedAt: string;
+  verifiedAt?: string;
+  verified_at?: string;
   topics?: string[];
   prerequisites?: string[];
   rating?: number;
+  students_count?: string;
+  studentsCount?: string;
   category?: string;
+  sub_category?: string;
+  format?: string;
+  has_first_party_player?: boolean;
+  objectives?: string[];
+  curriculum?: Array<{
+    section: string;
+    lessons: Array<{
+      id?: string;
+      title: string;
+      duration: string;
+      type?: string;
+      video_id?: string;
+      content?: string;
+    }>;
+  }>;
 }
 
 export interface LearningLesson {
