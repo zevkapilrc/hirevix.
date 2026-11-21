@@ -91,47 +91,23 @@ const DEMO_PREVIEW_DATA = {
   recruiterVerdict: "Strong Match",
   oneLineSummary:
     "Strong technical foundation and measurable achievements, with minor opportunities to quantify early project outcomes and eliminate passive duty verbs.",
-  categories: [
-    { name: "Content Quality", score: 88, max: 100 },
-    { name: "Format & Structure", score: 92, max: 100 },
-    { name: "Keywords & Role Fit", score: 82, max: 100 },
-    { name: "Quantified Impact", score: 76, max: 100 },
-    { name: "Machine Readability", score: 95, max: 100 },
-  ],
-  rawText: `ALEX MERCER
-Bengaluru, India · alex.mercer@email.com · github.com/alex-dev · linkedin.com/in/alexmercer
-
-PROFESSIONAL SUMMARY
-Full Stack Engineer with 2+ years of production experience designing TypeScript APIs and React design systems. Reduced API latency by 35% across distributed edge services.
-
-EXPERIENCE
-Senior Software Engineer | CloudStack Inc. | 2023 - Present
-• Architected multi-region distributed microservices in TypeScript and Node.js handling 14,000 requests per minute with 99.98% uptime.
-• Reduced client bundle payload by 42% through Webpack code-splitting and dynamic imports, improving Core Web Vitals to 96.
-• Refactored legacy merchant checkout pipelines into atomic React components.
-
-Software Engineer | DevPulse Technologies | 2021 - 2023
-• Built real-time analytics dashboards using Next.js 14, React, and WebSocket streaming for 85,000 daily active enterprise users.
-• Developed automated CI/CD deployment pipelines using Docker, GitHub Actions, and AWS ECS.
-
-EDUCATION
-B.Tech in Computer Science & Engineering | Anna University | 2017 - 2021
-CGPA: 8.8 / 10.0
-
-TECHNICAL SKILLS
-Languages: TypeScript, JavaScript, Python, Go, SQL
-Frontend: React, Next.js, Tailwind CSS, Redux Toolkit, Webpack, Jest
-Backend & Cloud: Node.js, Express, PostgreSQL, Redis, Docker, AWS (S3, ECS, Lambda), Git`,
+  score_breakdown: {
+    content: 85,
+    format: 90,
+    keywords: 88,
+    impact: 75,
+    readability: 96,
+  },
   checks28: [
-    { id: 1, name: "Single-Column Machine Readability", category: "layout", status: "PASS", earned_points: 4, max_points: 4, evidence: "Single-column layout verified. No multi-column or text box table streams detected.", recommendation: "Maintain single-column hierarchy across all versions." },
-    { id: 2, name: "Standard Character Encoding (UTF-8)", category: "layout", status: "PASS", earned_points: 4, max_points: 4, evidence: "Valid UTF-8 stream without replacement glyphs.", recommendation: "Encoding standard satisfied." },
-    { id: 3, name: "Primary Contact Anchor Extraction", category: "contact", status: "PASS", earned_points: 4, max_points: 4, evidence: "Email and phone extracted cleanly in first 3 lines.", recommendation: "Contact anchors verified." },
-    { id: 4, name: "Online Professional Portfolio URL", category: "contact", status: "PASS", earned_points: 3, max_points: 3, evidence: "GitHub and LinkedIn URLs validated in header.", recommendation: "Online proof verified." },
-    { id: 5, name: "Recognized Section Headers", category: "structure", status: "PASS", earned_points: 4, max_points: 4, evidence: "Experience, Education, Skills, and Summary sections recognized.", recommendation: "Structure conforms to ATS standards." },
-    { id: 6, name: "Reverse Chronological Timeline", category: "structure", status: "PASS", earned_points: 4, max_points: 4, evidence: "Roles ordered with latest positions first.", recommendation: "Timeline ordering verified." },
-    { id: 7, name: "Google XYZ Impact Formula Density", category: "impact", status: "WARN", earned_points: 2.5, max_points: 4, evidence: "One checkout bullet lacks explicit percentage or throughput outcome.", recommendation: "Quantify merchant checkout refactor outcome with latency or conversion percentage." },
-    { id: 8, name: "Action Verb Opening on Bullets", category: "content", status: "PASS", earned_points: 4, max_points: 4, evidence: "Bullets begin with high-impact verbs (Architected, Reduced, Built).", recommendation: "Strong verb density confirmed." },
-    { id: 9, name: "Cloud & Containerization Evidence", category: "skills", status: "PASS", earned_points: 4, max_points: 4, evidence: "Docker, AWS ECS, and GitHub Actions verified.", recommendation: "DevOps competencies validated." },
+    { id: 1, name: "Single-Column Machine Readability", pillar: "Parsability", category: "layout", status: "PASS", earned_points: 4, max_points: 4, evidence: "Single-column layout verified. No multi-column or text box table streams detected.", recommendation: "Maintain single-column hierarchy across all versions." },
+    { id: 2, name: "Standard Character Encoding (UTF-8)", pillar: "Parsability", category: "layout", status: "PASS", earned_points: 4, max_points: 4, evidence: "Valid UTF-8 stream without replacement glyphs.", recommendation: "Encoding standard satisfied." },
+    { id: 3, name: "Primary Contact Anchor Extraction", pillar: "Parsability", category: "contact", status: "PASS", earned_points: 4, max_points: 4, evidence: "Email and phone extracted cleanly in first 3 lines.", recommendation: "Contact anchors verified." },
+    { id: 4, name: "Online Professional Portfolio URL", pillar: "Keywords", category: "contact", status: "PASS", earned_points: 3, max_points: 3, evidence: "GitHub and LinkedIn URLs validated in header.", recommendation: "Online proof verified." },
+    { id: 5, name: "Recognized Section Headers", pillar: "Structure", category: "structure", status: "PASS", earned_points: 4, max_points: 4, evidence: "Experience, Education, Skills, and Summary sections recognized.", recommendation: "Structure conforms to ATS standards." },
+    { id: 6, name: "Reverse Chronological Timeline", pillar: "Structure", category: "structure", status: "PASS", earned_points: 4, max_points: 4, evidence: "Roles ordered with latest positions first.", recommendation: "Timeline ordering verified." },
+    { id: 7, name: "Google XYZ Impact Formula Density", pillar: "Quantification & Impact", category: "impact", status: "WARN", earned_points: 2.5, max_points: 4, evidence: "One checkout bullet lacks explicit percentage or throughput outcome.", recommendation: "Quantify merchant checkout refactor outcome with latency or conversion percentage." },
+    { id: 8, name: "Action Verb Opening on Bullets", pillar: "Readability & Action Verbs", category: "content", status: "PASS", earned_points: 4, max_points: 4, evidence: "Bullets begin with high-impact verbs (Architected, Reduced, Built).", recommendation: "Strong verb density confirmed." },
+    { id: 9, name: "Cloud & Containerization Evidence", pillar: "Keywords", category: "skills", status: "PASS", earned_points: 4, max_points: 4, evidence: "Docker, AWS ECS, and GitHub Actions verified.", recommendation: "DevOps competencies validated." },
   ],
   extractedSkills: ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Python", "SQL", "PostgreSQL", "Docker", "AWS", "Git", "Tailwind CSS"],
   matchedSkills: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Docker"],
@@ -543,12 +519,54 @@ export default function ResumeReportPage() {
       : [];
 
     const sb = raw.score_breakdown || raw.scoreBreakdown || raw.analysisPayload?.score_breakdown || {};
+
+    // Dynamic, calculated category derivation from 28 checks when raw breakdown keys are missing
+    const computePillarScore = (pillarTerms: string[], fallback: number): number => {
+      const matchingChecks = checks28.filter((c: any) =>
+        pillarTerms.some((term) =>
+          (c.pillar && String(c.pillar).toLowerCase().includes(term.toLowerCase())) ||
+          (c.category && String(c.category).toLowerCase().includes(term.toLowerCase())) ||
+          (c.name && String(c.name).toLowerCase().includes(term.toLowerCase()))
+        )
+      );
+      if (matchingChecks.length > 0) {
+        const earned = matchingChecks.reduce(
+          (sum: number, c: any) =>
+            sum + (Number(c.earned_points) || (c.status === "PASS" ? Number(c.max_points) || 4 : (c.status === "WARN" ? (Number(c.max_points) || 4) * 0.6 : 0))),
+          0
+        );
+        const max = matchingChecks.reduce((sum: number, c: any) => sum + (Number(c.max_points) || 4), 0);
+        if (max > 0) return Math.min(100, Math.max(0, Math.round((earned / max) * 100)));
+      }
+      return fallback;
+    };
+
     const categories = [
-      { name: "Content Quality", score: sb.content ?? raw.categoryScores?.content?.percentage ?? 88, max: 100 },
-      { name: "Format & Structure", score: sb.format ?? raw.categoryScores?.structure?.percentage ?? 92, max: 100 },
-      { name: "Keywords & Role Fit", score: sb.keywords ?? raw.categoryScores?.skills?.percentage ?? 82, max: 100 },
-      { name: "Quantified Impact", score: sb.impact ?? raw.categoryScores?.impact?.percentage ?? 76, max: 100 },
-      { name: "Machine Readability", score: sb.readability ?? raw.categoryScores?.layout?.percentage ?? 95, max: 100 },
+      {
+        name: "Content Quality",
+        score: sb.content ?? computePillarScore(["Readability & Action Verbs", "Action Verbs", "Content", "Readability & Tone"], atsScore),
+        max: 100,
+      },
+      {
+        name: "Format & Structure",
+        score: sb.format ?? computePillarScore(["Structure", "Section Completeness", "Structure & Length"], atsScore),
+        max: 100,
+      },
+      {
+        name: "Keywords & Role Fit",
+        score: sb.keywords ?? computePillarScore(["Keywords", "Keyword Presence", "Skills"], atsScore),
+        max: 100,
+      },
+      {
+        name: "Quantified Impact",
+        score: sb.impact ?? computePillarScore(["Quantification & Impact", "Quantification", "Impact"], Math.max(35, atsScore - 12)),
+        max: 100,
+      },
+      {
+        name: "Machine Readability",
+        score: sb.readability ?? computePillarScore(["Parsability", "Formatting & Parseability", "Layout"], Math.min(100, atsScore + 5)),
+        max: 100,
+      },
     ];
 
     const verificationReport = raw.verification_report || raw.verificationReport || raw.analysisPayload?.verification_report || null;
@@ -613,7 +631,7 @@ export default function ResumeReportPage() {
         name: "Work History & Experience",
         status: raw.structured_experience?.length > 0 || rawText.toLowerCase().includes("experience") ? "Strong" : "Needs Quantification",
         summary: "Audits reverse chronological ordering, action verb density, and Google XYZ impact metrics.",
-        score: categories.find((c) => c.name.includes("Impact"))?.score || 76,
+        score: categories.find((c) => c.name.includes("Impact"))?.score ?? atsScore,
         evidence: `${checks28.filter((c: any) => c.category === "experience" || c.category === "impact").length} experience criteria evaluated.`,
         recommendation: "Every bullet should follow Action Verb + Technical Context + Measurable Outcome.",
       },
@@ -622,7 +640,7 @@ export default function ResumeReportPage() {
         name: "Education & Credentials",
         status: raw.structured_education?.length > 0 || rawText.toLowerCase().includes("education") ? "Verified" : "Review",
         summary: "Checks standard university degree format, completion dates, and campus eligibility.",
-        score: categories.find((c) => c.name.includes("Format"))?.score || 92,
+        score: categories.find((c) => c.name.includes("Format"))?.score ?? atsScore,
         evidence: "Degree credentials detected in document stream.",
         recommendation: "List degree title, institution, graduation year, and GPA/honors clearly.",
       },
@@ -631,7 +649,7 @@ export default function ResumeReportPage() {
         name: "Skills & Core Competencies",
         status: extractedSkills.length >= 6 ? "Strong" : "Expand Coverage",
         summary: "Categorizes languages, frameworks, cloud tools, and domain specializations.",
-        score: categories.find((c) => c.name.includes("Keywords"))?.score || 82,
+        score: categories.find((c) => c.name.includes("Keywords"))?.score ?? atsScore,
         evidence: `${extractedSkills.length} discrete skills detected from resume text.`,
         recommendation: "Group skills into distinct buckets (Languages, Frameworks, Cloud, Databases).",
       },
@@ -658,7 +676,7 @@ export default function ResumeReportPage() {
       resumeLines: [] as ResumeLine[],
       issues: raw.issues || [],
       verificationReport,
-      parsabilityConfidence: raw.parsabilityConfidence || raw.parsability_confidence || 95,
+      parsabilityConfidence: raw.parsabilityConfidence || raw.parsability_confidence || (raw.metadata?.word_count ? Math.min(100, Math.max(50, raw.metadata.word_count > 100 ? 95 : 75)) : atsScore),
       keyStrengths,
       highPriorityFixes,
       recruiterSummary,
@@ -2047,7 +2065,7 @@ export default function ResumeReportPage() {
         candidateName={data.candidateName}
         targetRole={data.targetRole}
         atsScore={data.atsScore}
-        careerReadiness={data.categories?.[0]?.score || 82}
+        careerReadiness={data.categories?.[0]?.score || data.atsScore || 75}
       />
 
       <AtsChecks28Modal

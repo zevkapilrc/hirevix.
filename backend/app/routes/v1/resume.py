@@ -136,6 +136,9 @@ def persist_resume_analysis(
     result["checks28"] = checks_28
     result["checks"] = checks_28
     result["extractedSkills"] = skills_detected
+    if "score_breakdown" not in result or not result["score_breakdown"]:
+        result["score_breakdown"] = compute_score_breakdown(checks_28, overall_val)
+    result["scoreBreakdown"] = result["score_breakdown"]
 
     analysis = db.query(ResumeAnalysis).filter(ResumeAnalysis.analysis_id == analysis_id, ResumeAnalysis.resume_id == resume.id).first()
     if not analysis:
@@ -218,6 +221,33 @@ def build_api_response(data: Any, analysis_id: Optional[str] = None, status_name
             "version": "8.0",
             "timestamp": "2026-07-30T22:42:08Z",
         }
+    }
+
+
+def compute_score_breakdown(checks: list, default_score: float = 75.0) -> dict:
+    """Dynamically derive 5-dimension category breakdown from 28 deterministic checks."""
+    if not checks:
+        val = int(default_score)
+        return {"content": val, "format": val, "keywords": val, "impact": val, "readability": val}
+
+    def _pillar_score(terms: list, fallback: float) -> int:
+        matched = [
+            c for c in checks
+            if any(term.lower() in str(c.get("pillar", "")).lower() or term.lower() in str(c.get("category", "")).lower() for term in terms)
+        ]
+        if matched:
+            earned = sum(float(c.get("earned_points", 0)) for c in matched)
+            max_pts = sum(float(c.get("max_points", 0)) for c in matched)
+            if max_pts > 0:
+                return round((earned / max_pts) * 100)
+        return int(fallback)
+
+    return {
+        "content": _pillar_score(["readability & action", "action verb", "readability & tone"], default_score),
+        "format": _pillar_score(["structure", "section completeness", "structure & length"], default_score),
+        "keywords": _pillar_score(["keyword", "skill"], default_score),
+        "impact": _pillar_score(["quantification", "impact"], default_score),
+        "readability": _pillar_score(["parsability", "formatting"], default_score),
     }
 
 
@@ -412,7 +442,12 @@ async def get_analysis(
             data["extractedSkills"] = analysis.skills_detected or []
         data["overallScore"] = analysis.overall_score or data.get("overallScore") or 75
         data["atsScore"] = analysis.ats_score or data.get("atsScore") or 75
+        # Ensure dynamic, non-fake score_breakdown is always present
+        if "score_breakdown" not in data or not isinstance(data.get("score_breakdown"), dict) or not data["score_breakdown"]:
+            data["score_breakdown"] = compute_score_breakdown(data.get("checks28", []), data["overallScore"])
+        data["scoreBreakdown"] = data["score_breakdown"]
     else:
+        calculated_sb = compute_score_breakdown(analysis.checks_28 or [], analysis.overall_score or 75.0)
         data = {
             "analysisId": analysis.analysis_id,
             "resumeId": str(analysis.resume_id),
@@ -429,6 +464,8 @@ async def get_analysis(
             },
             "overallScore": analysis.overall_score,
             "atsScore": analysis.ats_score,
+            "score_breakdown": calculated_sb,
+            "scoreBreakdown": calculated_sb,
             "strengths": analysis.strengths or [],
             "weaknesses": analysis.weaknesses or [],
             "recommendations": analysis.improvements or [],
@@ -490,9 +527,13 @@ async def get_dashboard(analysis_id: str):
 
 
 @router.get("/report/{analysis_id}")
-async def get_report(analysis_id: str):
-    """GET /api/v1/report/{id} - Retrieve Executive Report payload by ID."""
-    return build_api_response({"analysisId": analysis_id, "reportVersion": "2.0"}, analysis_id=analysis_id)
+async def get_report(
+    analysis_id: str,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """GET /api/v1/report/{id} - Retrieve complete Executive Report payload by ID."""
+    return await get_analysis(analysis_id=analysis_id, authorization=authorization, db=db)
 
 
 @router.get("/jobs/{analysis_id}")

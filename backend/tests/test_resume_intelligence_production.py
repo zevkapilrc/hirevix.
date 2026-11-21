@@ -10,6 +10,7 @@ import io
 import asyncio
 import hashlib
 import uuid
+import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -196,6 +197,7 @@ def test_e_multi_domain_adaptive_ats():
     assert ats_law["overallATSScore"] >= 65
 
 
+@pytest.mark.asyncio
 async def test_g_anti_hallucination_missing_fields():
     """Test G: Strict anti-hallucination - absent fields must not be invented."""
     resume_bytes = create_missing_fields_resume()

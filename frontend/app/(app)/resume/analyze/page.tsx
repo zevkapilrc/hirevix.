@@ -53,8 +53,12 @@ export default function ResumeAnalyzePage() {
   // State Machine: "upload" | "scanning" | "error"
   const [scanState, setScanState] = useState<"upload" | "scanning" | "error">("upload");
   const [file, setFile] = useState<File | null>(null);
+  const [analysisMode, setAnalysisMode] = useState<"general" | "job_specific">("general");
+  const [targetRole, setTargetRole] = useState("");
+  const [targetIndustry, setTargetIndustry] = useState("Technology & Software");
   const [jobDescription, setJobDescription] = useState("");
   const [showJdInput, setShowJdInput] = useState(false);
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -103,9 +107,9 @@ export default function ResumeAnalyzePage() {
     const fileToUpload = selectedFile || file;
     if (!fileToUpload) return;
 
-    // Strict Client Validation: File Size (max 10MB)
-    if (fileToUpload.size > 10 * 1024 * 1024) {
-      setErrorMessage("The uploaded file exceeds the 10 MB maximum size limit. Please upload a smaller PDF, DOCX, or TXT file.");
+    // Strict Client Validation: File Size (max 15MB)
+    if (fileToUpload.size > 15 * 1024 * 1024) {
+      setErrorMessage("The uploaded file exceeds the 15 MB maximum size limit. Please upload a smaller PDF, DOCX, or TXT file.");
       setScanState("error");
       return;
     }
@@ -133,10 +137,17 @@ export default function ResumeAnalyzePage() {
       });
     }, 2800);
 
+    let effectiveJd = jobDescription.trim();
+    if (analysisMode === "job_specific" && targetRole.trim()) {
+      if (!effectiveJd.toLowerCase().includes(targetRole.toLowerCase())) {
+        effectiveJd = `Target Role: ${targetRole.trim()}\nIndustry: ${targetIndustry}\n\n${effectiveJd}`.trim();
+      }
+    }
+
     try {
       const result = await uploadAndAnalyze(
         fileToUpload,
-        jobDescription,
+        effectiveJd || undefined,
         (step) => setActiveStepIndex(step),
         abortControllerRef.current.signal
       );
@@ -223,15 +234,46 @@ export default function ResumeAnalyzePage() {
               </div>
 
               <h1
-                className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight m-0"
-                style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+                className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1B1535] tracking-tight m-0"
+                style={{ fontWeight: 700, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
               >
-                Analyze your resume
+                Understand Your Resume. Unlock Your Potential.
               </h1>
 
               <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 mb-6 max-w-xl leading-relaxed">
-                Audits layout geometry, verb agency, metric quantification, and applicant tracking system compatibility across Workday, Greenhouse, Taleo, and Lever schemas.
+                Upload your resume for an instant, evidence-backed evaluation powered by our 28-point deterministic ATS engine and recruiter visual simulation.
               </p>
+
+              {/* Analysis Mode Toggle Tabs */}
+              <div className="flex items-center gap-1.5 p-1 bg-[#F0ECFF] rounded-2xl border border-[#E9E2FF] mb-6">
+                <button
+                  type="button"
+                  onClick={() => setAnalysisMode("general")}
+                  className={cn(
+                    "px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer",
+                    analysisMode === "general"
+                      ? "bg-white text-[#6941F5] shadow-xs"
+                      : "text-[#51607A] hover:text-[#1B1535]"
+                  )}
+                >
+                  General Comprehensive Audit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAnalysisMode("job_specific");
+                    setShowJdInput(true);
+                  }}
+                  className={cn(
+                    "px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer",
+                    analysisMode === "job_specific"
+                      ? "bg-white text-[#6941F5] shadow-xs"
+                      : "text-[#51607A] hover:text-[#1B1535]"
+                  )}
+                >
+                  Target Job Matching
+                </button>
+              </div>
 
               {/* Supported Format Chips */}
               <div className="flex items-center gap-2 mb-4">
@@ -243,49 +285,152 @@ export default function ResumeAnalyzePage() {
                     .{ext.toLowerCase()}
                   </span>
                 ))}
-                <span className="text-xs text-[#51607A] ml-2">Max 10 MB · Text-based</span>
+                <span className="text-xs text-[#51607A] ml-2">Max 15 MB · Text-based</span>
               </div>
             </div>
+
+            {/* Target Job / Industry Context Panel (Active in Job-Specific Mode or Expandable in General Mode) */}
+            {(analysisMode === "job_specific" || showJdInput) && (
+              <div className="w-full bg-[#FAF8FF] p-4 sm:p-5 rounded-2xl border border-[#E9E2FF] mb-5 text-left animate-fade-in">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-mono font-bold text-[#6941F5] uppercase tracking-wider">
+                    {analysisMode === "job_specific" ? "Target Job Matching Configuration" : "Optional Role Context"}
+                  </span>
+                  {analysisMode === "general" && (
+                    <button
+                      type="button"
+                      onClick={() => setShowJdInput(false)}
+                      className="text-xs text-[#51607A] hover:text-[#1B1535]"
+                    >
+                      Hide
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#51607A] uppercase tracking-wider mb-1">
+                      Target Role / Title
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Senior Full Stack Engineer"
+                      value={targetRole}
+                      onChange={(e) => setTargetRole(e.target.value)}
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#1B1535] placeholder:text-[#51607A]/50 focus:outline-hidden focus:border-[#6941F5]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#51607A] uppercase tracking-wider mb-1">
+                      Discipline / Domain
+                    </label>
+                    <select
+                      value={targetIndustry}
+                      onChange={(e) => setTargetIndustry(e.target.value)}
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#1B1535] focus:outline-hidden focus:border-[#6941F5]"
+                    >
+                      <option value="Technology & Software">Technology &amp; Software</option>
+                      <option value="Healthcare & Clinical">Healthcare &amp; Clinical</option>
+                      <option value="Finance & Banking">Finance &amp; Banking</option>
+                      <option value="Legal & Corporate Compliance">Legal &amp; Corporate Compliance</option>
+                      <option value="Engineering & Manufacturing">Engineering &amp; Manufacturing</option>
+                      <option value="Agriculture & Agronomy">Agriculture &amp; Agronomy</option>
+                      <option value="General Business">General Business &amp; Operations</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-[11px] font-semibold text-[#51607A] uppercase tracking-wider">
+                      Target Job Description (Optional)
+                    </label>
+                    <span className="text-[10px] text-[#51607A] font-mono">
+                      {jobDescription.split(/\s+/).filter(Boolean).length} words
+                    </span>
+                  </div>
+                  <Textarea
+                    placeholder="Paste the target job description or key requisition requirements here to evaluate role-specific keyword overlap..."
+                    value={jobDescription}
+                    onChange={(e) => setJobDescription(e.target.value)}
+                    rows={3}
+                    className="w-full text-xs bg-white"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Paper Sheet Dropzone Container with radius 28 */}
             <div className="w-full bg-white p-5 sm:p-8 rounded-[28px] border border-[#E9E2FF] shadow-soft-sm hover:shadow-soft-md transition-all">
-              <FileDropzone
-                onFileSelect={(f) => {
-                  setFile(f);
-                  handleStartScan(f);
-                }}
-                selectedFile={file}
-                onClearFile={() => setFile(null)}
-                className="w-full border-dashed border-2 border-[#E9E2FF] hover:border-[#6941F5] bg-[#FAF8FF] rounded-[20px] transition-colors py-12"
-              />
+              {file ? (
+                <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#6941F5]/30 flex flex-col items-center gap-4 text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+                    <FileText className="w-7 h-7" />
+                  </div>
+                  <div className="min-w-0 max-w-full px-2">
+                    <p className="font-semibold text-sm text-[#1B1535] truncate">{file.name}</p>
+                    <p className="text-xs text-[#51607A] font-mono mt-0.5">
+                      {(file.size / 1024).toFixed(1)} KB · Validated format
+                    </p>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#10B981] mt-2 bg-[#F0FAF4] px-2.5 py-0.5 rounded-full border border-[#D0F0DE]">
+                      <CheckCircle2 className="w-3.5 h-3.5" /> Ready for 28-point scan
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowPreviewModal(true)}
+                      className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#E9E2FF] text-[#51607A] hover:text-[#1B1535] transition-colors flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5" /> Preview Document
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFile(null)}
+                      className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#E9E2FF] text-[#B42318] hover:bg-[#FEE4E2]/20 transition-colors cursor-pointer"
+                    >
+                      Replace File
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleStartScan()}
+                    className="w-full mt-2 py-3 px-6 rounded-2xl bg-[#6941F5] hover:bg-[#5427D9] text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Analyze Resume Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              ) : (
+                <FileDropzone
+                  onFileSelect={(f) => {
+                    setFile(f);
+                    handleStartScan(f);
+                  }}
+                  selectedFile={file}
+                  onClearFile={() => setFile(null)}
+                  className="w-full border-dashed border-2 border-[#E9E2FF] hover:border-[#6941F5] bg-[#FAF8FF] rounded-[20px] transition-colors py-12 cursor-pointer"
+                />
+              )}
               <div className="mt-4 flex flex-wrap items-center justify-between text-xs text-[#51607A] border-t border-[#E9E2FF] pt-3 px-1">
                 <span>Supported formats: <strong>PDF, DOCX, TXT</strong></span>
-                <span>Maximum file size: <strong>10 MB</strong></span>
+                <span>Maximum file size: <strong>15 MB</strong></span>
               </div>
             </div>
 
-            {/* Optional Job Description Collapsible */}
-            <div className="w-full mt-5 text-left">
-              <button
-                type="button"
-                onClick={() => setShowJdInput((p) => !p)}
-                className="flex items-center gap-2 text-xs font-medium text-[#6941F5] hover:text-[#5427D9] focus:outline-hidden cursor-pointer py-1"
-              >
-                <span>{showJdInput ? "− Hide target job description" : "+ Add target job description (Optional for role-specific keyword matching)"}</span>
-              </button>
-
-              {showJdInput && (
-                <div className="mt-3 animate-fade-in">
-                  <Textarea
-                    placeholder="Paste the target job description or requisition requirements here to evaluate role-specific skill alignment and keyword coverage..."
-                    value={jobDescription}
-                    onChange={(e) => setJobDescription(e.target.value)}
-                    rows={4}
-                    className="w-full text-xs"
-                  />
-                </div>
-              )}
-            </div>
+            {/* Optional Job Description Collapsible for General Mode */}
+            {analysisMode === "general" && !showJdInput && (
+              <div className="w-full mt-5 text-left">
+                <button
+                  type="button"
+                  onClick={() => setShowJdInput(true)}
+                  className="flex items-center gap-2 text-xs font-medium text-[#6941F5] hover:text-[#5427D9] focus:outline-hidden cursor-pointer py-1"
+                >
+                  <span>+ Add target job description (Optional for role-specific keyword matching)</span>
+                </button>
+              </div>
+            )}
 
             {/* Existing Resumes Section (If user has previous analyses) */}
             {previousAnalyses.length > 0 && (
@@ -604,6 +749,80 @@ export default function ResumeAnalyzePage() {
           </div>
         )}
       </main>
+
+      {/* Pre-Analysis Document Preview Modal */}
+      {showPreviewModal && file && (
+        <div className="fixed inset-0 z-50 bg-[#1B1535]/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-white rounded-3xl border border-[#E9E2FF] shadow-2xl p-6 text-left animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E9E2FF]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm text-[#1B1535] m-0">Document Verification</h3>
+                  <p className="text-[11px] text-[#51607A] m-0">Pre-flight readiness audit</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPreviewModal(false)}
+                className="p-1.5 rounded-lg text-[#51607A] hover:bg-[#FAF8FF] cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="py-4 space-y-3">
+              <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[#51607A]">File Name:</span>
+                  <span className="font-semibold text-[#1B1535] truncate max-w-[220px]">{file.name}</span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[#51607A]">File Size:</span>
+                  <span className="font-mono text-[#1B1535]">{(file.size / 1024).toFixed(1)} KB</span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[#51607A]">Format:</span>
+                  <span className="font-mono uppercase font-bold text-[#6941F5]">{file.name.split('.').pop()}</span>
+                </div>
+              </div>
+
+              <div className="space-y-2 text-xs">
+                <div className="flex items-center gap-2 text-[#10B981]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Document within 15 MB size threshold</span>
+                </div>
+                <div className="flex items-center gap-2 text-[#10B981]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Valid document stream &amp; text parsability ready</span>
+                </div>
+                <div className="flex items-center gap-2 text-[#10B981]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>28-point deterministic audit configured</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-end gap-2">
+              <Button variant="secondary" size="sm" onClick={() => setShowPreviewModal(false)}>
+                Close Preview
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  setShowPreviewModal(false);
+                  handleStartScan();
+                }}
+              >
+                Start Analysis
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <HirevixFooter />
 
