@@ -95,25 +95,25 @@ export function TailorToJdModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl bg-white rounded-3xl border border-[#E9E2FF] shadow-soft-lg flex flex-col max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-left">
+    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+      <div className="w-full max-w-4xl bg-white rounded-2xl sm:rounded-3xl border border-[#E9E2FF] shadow-soft-lg flex flex-col max-h-[96vh] sm:max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-left">
         
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-[#E9E2FF] bg-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#6941F5] text-white flex items-center justify-center">
+        <div className="p-4 sm:p-6 border-b border-[#E9E2FF] bg-white flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shrink-0">
               <GitCompare className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-serif text-lg sm:text-xl text-[#17143F] font-normal m-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-serif text-base sm:text-xl text-[#17143F] font-normal m-0">
                   One-Click Job Description Tailoring
                 </h3>
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F5FAF7] text-[#1F8A5B] border border-[#A8E1CD]">
+                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F5FAF7] text-[#1F8A5B] border border-[#A8E1CD] whitespace-nowrap">
                   Zero Hallucination Guaranteed
                 </span>
               </div>
-              <p className="font-sans text-xs text-[#51607A] m-0 mt-0.5">
+              <p className="font-sans text-xs text-[#51607A] m-0 mt-0.5 line-clamp-1 sm:line-clamp-none">
                 Rephrase existing bullet points into JD-aligned vocabulary with line-by-line accept/reject controls.
               </p>
             </div>
@@ -122,7 +122,7 @@ export function TailorToJdModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer transition-colors"
+            className="p-2 rounded-xl text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer transition-colors shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
           >
             <X className="w-5 h-5" />
           </button>

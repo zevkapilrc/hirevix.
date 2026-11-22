@@ -320,6 +320,7 @@ export default function ResumeReportPage() {
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<any>(null);
   const [activeTab, setActiveTab] = useState("overview");
+  const [mobileOverviewView, setMobileOverviewView] = useState<"fixes" | "manuscript">("fixes");
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null);
   const [issuesList, setIssuesList] = useState<ResumeIssue[]>([]);
 
@@ -882,17 +883,17 @@ export default function ResumeReportPage() {
         </div>
       )}
 
-      <main id="main-content" className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12">
+      <main id="main-content" className="flex-1 w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-12 py-4 sm:py-8 lg:py-12 pb-24 md:pb-12">
         {/* ── 1. Top Action & Navigation Bar ── */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-6 border-b border-[#E9E2FF]">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-[#6941F5] bg-[#F0ECFF] px-2.5 py-0.5 rounded-full border border-[#E9E2FF]">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-[#E9E2FF]">
+          <div className="w-full lg:w-auto min-w-0">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider font-semibold text-[#6941F5] bg-[#F0ECFF] px-2.5 py-0.5 rounded-full border border-[#E9E2FF] whitespace-nowrap">
                 ATS Analysis Report · Pro Free Tier
               </span>
               <span className="text-xs text-[#51607A]">· {data.analyzedAt}</span>
             </div>
-            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#17143F] m-0">
+            <h1 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-[#17143F] m-0 truncate max-w-[280px] sm:max-w-xl lg:max-w-none">
               {data.fileName}
             </h1>
             <p className="text-xs text-[#51607A] mt-1 font-sans">
@@ -900,59 +901,63 @@ export default function ResumeReportPage() {
             </p>
           </div>
 
-          {/* Signature Action Buttons */}
-          <div className="flex items-center flex-wrap gap-2">
-            {/* Primary Action: Direct Transfer into Resume Builder */}
+          {/* Signature Action Buttons — Mobile-Optimized Grid & Horizontal Ribbon */}
+          <div className="w-full lg:w-auto flex flex-col sm:flex-row sm:items-center gap-2.5">
+            {/* Primary Action: Direct Transfer into Resume Builder (Full width on mobile) */}
             <button
               type="button"
               onClick={handleOpenInBuilder}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#6941F5] hover:bg-[#5427D9] text-white border-none shadow-soft-sm hover:shadow-soft-md transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#6941F5] hover:bg-[#5427D9] text-white border-none shadow-soft-sm hover:shadow-soft-md transition-all cursor-pointer min-h-[44px]"
             >
-              <FileEdit className="w-3.5 h-3.5" />
+              <FileEdit className="w-4 h-4" />
               <span>Edit in Builder</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setIsRecruiterSimOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5] transition-all cursor-pointer shadow-2xs"
-            >
-              <Eye className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>See like a recruiter</span>
-            </button>
+            {/* Secondary Action Pills in a smooth horizontal scroll container on mobile */}
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:flex-wrap shrink-0 touch-pan-x">
+              <button
+                type="button"
+                onClick={() => setIsRecruiterSimOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5] transition-all cursor-pointer shadow-2xs whitespace-nowrap shrink-0 min-h-[38px]"
+              >
+                <Eye className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>See like a recruiter</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setIsTailorToJdOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5] transition-all cursor-pointer shadow-2xs"
-            >
-              <Target className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Tailor to JD</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setIsTailorToJdOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5] transition-all cursor-pointer shadow-2xs whitespace-nowrap shrink-0 min-h-[38px]"
+              >
+                <Target className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Tailor to JD</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setIsPassportOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5] transition-all cursor-pointer shadow-2xs"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-              <span>Health Passport</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setIsPassportOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5] transition-all cursor-pointer shadow-2xs whitespace-nowrap shrink-0 min-h-[38px]"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
+                <span>Health Passport</span>
+              </button>
 
-            <Link href="/resume/analyze">
-              <Button variant="secondary" size="sm" leftIcon={<RotateCcw className="w-3.5 h-3.5" />}>
-                Re-upload
+              <Link href="/resume/analyze" className="shrink-0">
+                <Button variant="secondary" size="sm" leftIcon={<RotateCcw className="w-3.5 h-3.5" />} className="whitespace-nowrap min-h-[38px]">
+                  Re-upload
+                </Button>
+              </Link>
+
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<Download className="w-3.5 h-3.5" />}
+                onClick={() => window.print()}
+                className="whitespace-nowrap shrink-0 min-h-[38px]"
+              >
+                Export
               </Button>
-            </Link>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<Download className="w-3.5 h-3.5" />}
-              onClick={() => window.print()}
-            >
-              Export
-            </Button>
+            </div>
           </div>
         </div>
 
@@ -977,36 +982,47 @@ export default function ResumeReportPage() {
         )}
 
         {/* ── Evidence Grounding & Verification Metadata Bar ── */}
-        <div className="flex items-center flex-wrap gap-2.5 mt-4 text-[11px] text-[#51607A]">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono">
+        <div className="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar py-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:flex-wrap shrink-0 touch-pan-x text-[11px] text-[#51607A]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono whitespace-nowrap shrink-0">
             <CheckCircle2 className="w-3 h-3 text-[#10B981]" />
             Evidence-Grounded (Zero Hallucination)
           </span>
           {data.verificationReport?.evidence_grounding_rate && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono whitespace-nowrap shrink-0">
               Grounding Rate: {data.verificationReport.evidence_grounding_rate}%
             </span>
           )}
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono whitespace-nowrap shrink-0">
             Parse Reliability: {data.parsabilityConfidence}%
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] font-mono whitespace-nowrap shrink-0">
             Mode: {data.mode === "job_matched" ? "Target Job Matched" : "Universal ATS Quality (No JD)"}
           </span>
         </div>
 
         {/* ── 2. Top Row Score Matrix & Progress History ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 my-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 my-6 sm:my-8 items-stretch">
           
           {/* Main ATS Readiness Ring + 28 Checks CTA */}
-          <Card padding="lg" className="lg:col-span-4 flex flex-col items-center justify-between text-center bg-white border-[#E9E2FF] shadow-xs">
+          <Card padding="lg" className="lg:col-span-4 flex flex-col items-center justify-between text-center bg-white border-[#E9E2FF] shadow-xs p-4 sm:p-6">
             <div className="space-y-3 flex flex-col items-center">
-              <ReadinessRing
-                score={data.atsScore}
-                size="lg"
-                label="ATS Readiness Score"
-                sublabel="Deterministic 28-point parser benchmark"
-              />
+              {/* Responsive Ring Size: md (120px) on mobile, lg (160px) on sm+ */}
+              <div className="block sm:hidden">
+                <ReadinessRing
+                  score={data.atsScore}
+                  size="md"
+                  label="ATS Readiness Score"
+                  sublabel="Deterministic 28-point parser benchmark"
+                />
+              </div>
+              <div className="hidden sm:block">
+                <ReadinessRing
+                  score={data.atsScore}
+                  size="lg"
+                  label="ATS Readiness Score"
+                  sublabel="Deterministic 28-point parser benchmark"
+                />
+              </div>
               <div>
                 <span
                   className={cn(
@@ -1020,11 +1036,11 @@ export default function ResumeReportPage() {
             </div>
 
             {/* 28 Transparent Checks Modal Trigger */}
-            <div className="w-full mt-5 pt-4 border-t border-[#E9E2FF] flex flex-col gap-2">
+            <div className="w-full mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-[#E9E2FF] flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => setIsAtsChecksOpen(true)}
-                className="w-full py-2 px-3 rounded-xl bg-[#F0ECFF] hover:bg-[#E9E2FF] text-[#6941F5] text-xs font-semibold border border-[#E9E2FF] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 sm:py-2 px-3 rounded-xl bg-[#F0ECFF] hover:bg-[#E9E2FF] text-[#6941F5] text-xs font-semibold border border-[#E9E2FF] transition-all flex items-center justify-center gap-1.5 cursor-pointer min-h-[42px]"
               >
                 <Sliders className="w-3.5 h-3.5" />
                 <span>Inspect All 28 Deterministic Checks ({data.checks28.length || 28})</span>
@@ -1038,7 +1054,7 @@ export default function ResumeReportPage() {
           </Card>
 
           {/* Category Scores + Executive Assessment */}
-          <Card padding="lg" className="lg:col-span-8 flex flex-col justify-between text-left bg-white border-[#E9E2FF] shadow-xs">
+          <Card padding="lg" className="lg:col-span-8 flex flex-col justify-between text-left bg-white border-[#E9E2FF] shadow-xs p-4 sm:p-6">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#6941F5] font-semibold block">
@@ -1053,16 +1069,29 @@ export default function ResumeReportPage() {
               </p>
             </div>
 
-            <div className="mt-6 pt-6 border-t border-[#E9E2FF] grid grid-cols-2 sm:grid-cols-5 gap-4">
-              {data.categories.map((cat: any) => (
-                <div key={cat.name} className="flex flex-col">
-                  <span className="font-display font-bold text-2xl text-[#17143F] tabular-nums">
+            <div className="mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-[#E9E2FF] grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-4">
+              {data.categories.map((cat: any, idx: number) => (
+                <div
+                  key={cat.name}
+                  className={cn(
+                    "flex flex-col p-3 rounded-xl bg-[#FAF8FF]/60 border border-[#E9E2FF]/80 sm:bg-transparent sm:border-none sm:p-0",
+                    idx === 4 && "col-span-2 sm:col-span-1"
+                  )}
+                >
+                  <span className="font-display font-bold text-xl sm:text-2xl text-[#17143F] tabular-nums">
                     {cat.score}
                     <span className="text-xs text-[#51607A] font-normal">/100</span>
                   </span>
-                  <span className="text-xs text-[#51607A] mt-0.5 leading-snug">
+                  <span className="text-xs text-[#51607A] mt-0.5 leading-snug font-medium">
                     {cat.name}
                   </span>
+                  {/* Mini progress bar on mobile */}
+                  <div className="w-full bg-[#E9E2FF] h-1.5 rounded-full mt-2 overflow-hidden sm:hidden">
+                    <div
+                      className="bg-[#6941F5] h-full rounded-full transition-all duration-500"
+                      style={{ width: `${Math.min(100, Math.max(0, cat.score))}%` }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -1070,206 +1099,247 @@ export default function ResumeReportPage() {
         </div>
 
         {/* ── 3. Tabs Navigation ── */}
-        <div className="mb-6">
+        <div className="mb-6 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
           <Tabs defaultValue="overview" value={activeTab} onChange={setActiveTab}>
-            <TabsList>
-              <TabsTrigger value="overview">Overview &amp; Manuscript</TabsTrigger>
-              <TabsTrigger value="strengths">Strengths &amp; Fixes</TabsTrigger>
-              <TabsTrigger value="sections">Section-Level Review</TabsTrigger>
-              <TabsTrigger value="ats">28 ATS Checks</TabsTrigger>
-              <TabsTrigger value="keywords">Keywords &amp; JD Match</TabsTrigger>
-              <TabsTrigger value="skills">Skills Taxonomy</TabsTrigger>
-              <TabsTrigger value="bullets">Bullet Improvements</TabsTrigger>
-              <TabsTrigger value="campus">Campus Placement Mode</TabsTrigger>
+            <TabsList className="w-full justify-start overflow-x-auto no-scrollbar scroll-smooth flex-nowrap shrink-0 py-1.5 px-1.5 gap-1.5 touch-pan-x">
+              <TabsTrigger value="overview" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">Overview &amp; Manuscript</TabsTrigger>
+              <TabsTrigger value="strengths" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">Strengths &amp; Fixes</TabsTrigger>
+              <TabsTrigger value="sections" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">Section-Level Review</TabsTrigger>
+              <TabsTrigger value="ats" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">28 ATS Checks</TabsTrigger>
+              <TabsTrigger value="keywords" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">Keywords &amp; JD Match</TabsTrigger>
+              <TabsTrigger value="skills" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">Skills Taxonomy</TabsTrigger>
+              <TabsTrigger value="bullets" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">Bullet Improvements</TabsTrigger>
+              <TabsTrigger value="campus" className="whitespace-nowrap shrink-0 text-xs sm:text-sm py-2 px-3 sm:px-4 min-h-[40px]">Campus Placement Mode</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
 
         {/* ── 4. TAB 1: 60/40 Split Annotated Manuscript & Actionable Findings ── */}
         {activeTab === "overview" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
-            
-            {/* Left 60%: Annotated Resume with Margin Notes & Evidence Chips */}
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E9E2FF] shadow-2xs p-6 sm:p-8 font-sans">
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E9E2FF]">
-                <span className="text-xs font-mono font-semibold text-[#51607A] uppercase tracking-wider">
-                  Annotated Manuscript View
-                </span>
-                <span className="text-xs text-[#6941F5] font-medium flex items-center gap-1">
-                  <span>Click note to jump to suggested fix</span>
-                </span>
-              </div>
-
-              {data.resumeLines && data.resumeLines.length > 0 ? (
-                <div className="space-y-2 text-sm leading-relaxed max-h-[800px] overflow-y-auto pr-1">
-                  {data.resumeLines.map((line: ResumeLine) => {
-                    if (line.section === "divider") {
-                      return <div key={line.lineNum} className="h-2" />;
-                    }
-
-                    const isHeading = line.section === "heading";
-                    const isHeader = line.section === "header";
-                    const isJobHeader = line.section === "job-header";
-
-                    return (
-                      <div
-                        key={line.lineNum}
-                        className={cn(
-                          "relative flex flex-col sm:flex-row items-start sm:items-baseline justify-between gap-2 p-1.5 rounded-lg transition-colors",
-                          line.note && "bg-[#F0ECFF]/60 border-l-2 border-[#6941F5] pl-2.5"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            isHeader && "font-display font-bold text-xl text-[#17143F]",
-                            isHeading && "font-mono font-bold text-xs uppercase tracking-wider text-[#6941F5] pt-2",
-                            isJobHeader && "font-semibold text-[#17143F] pt-1",
-                            !isHeader && !isHeading && !isJobHeader && "text-[#51607A]"
-                          )}
-                        >
-                          {line.text}
-                        </span>
-
-                        {line.note && (
-                          <div className="shrink-0 mt-1 sm:mt-0">
-                            <MarginNote
-                              type={line.note.type}
-                              label={line.note.label}
-                              onClick={() => setSelectedIssueId(line.note?.issueId || null)}
-                            />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="p-8 text-center text-sm text-[#51607A] bg-[#FAF8FF] rounded-xl border border-dashed border-[#E9E2FF] space-y-2">
-                  <FileText className="w-8 h-8 text-[#51607A] mx-auto" />
-                  <p className="font-semibold text-[#17143F]">Extracted Text Layer Rendered</p>
-                  <p className="text-xs text-[#51607A] max-w-md mx-auto">
-                    The document was evaluated against our 28-point engine. If this was a scanned image or styled canvas, review the 28 Checks tab for layout diagnostics.
-                  </p>
-                </div>
-              )}
+          <div className="space-y-4">
+            {/* Mobile View Switcher between Actionable Findings & Manuscript (< lg) */}
+            <div className="lg:hidden p-1 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setMobileOverviewView("fixes")}
+                className={cn(
+                  "flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 min-h-[40px] cursor-pointer",
+                  mobileOverviewView === "fixes"
+                    ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
+                    : "text-[#51607A] hover:text-[#17143F]"
+                )}
+              >
+                <AlertCircle className="w-3.5 h-3.5 text-[#B42318]" />
+                <span>Actionable Fixes ({issuesList.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileOverviewView("manuscript")}
+                className={cn(
+                  "flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 min-h-[40px] cursor-pointer",
+                  mobileOverviewView === "manuscript"
+                    ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
+                    : "text-[#51607A] hover:text-[#17143F]"
+                )}
+              >
+                <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Annotated Manuscript</span>
+              </button>
             </div>
 
-            {/* Right 40%: Grouped Actionable Findings */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-display font-bold text-lg text-[#17143F] m-0">
-                    Actionable Findings ({issuesList.length})
-                  </h3>
-                  <p className="text-xs text-[#51607A] m-0 mt-0.5">
-                    Strict priority order. Max 2 clicks to apply.
-                  </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
+              {/* Left 60%: Annotated Resume with Margin Notes & Evidence Chips */}
+              <div
+                className={cn(
+                  "lg:col-span-7 bg-white rounded-2xl border border-[#E9E2FF] shadow-2xs p-4 sm:p-6 lg:p-8 font-sans",
+                  mobileOverviewView === "fixes" ? "hidden lg:block" : "block"
+                )}
+              >
+                <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E9E2FF]">
+                  <span className="text-xs font-mono font-semibold text-[#51607A] uppercase tracking-wider">
+                    Annotated Manuscript View
+                  </span>
+                  <span className="text-xs text-[#6941F5] font-medium flex items-center gap-1">
+                    <span>Click note to jump to suggested fix</span>
+                  </span>
                 </div>
-                <span className="text-xs text-[#51607A] font-mono">
-                  {issuesList.filter((i) => i.applied).length} resolved
-                </span>
-              </div>
 
-              <div className="space-y-3">
-                {issuesList.map((iss) => (
-                  <Card
-                    key={iss.id}
-                    padding="md"
-                    className={cn(
-                      "transition-all duration-160 border text-left bg-white",
-                      selectedIssueId === iss.id
-                        ? "border-[#6941F5] ring-2 ring-[#6941F5]/10 shadow-sm"
-                        : "border-[#E9E2FF]"
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
-                        {iss.severity === "critical" && (
-                          <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FDF2F2] text-[#B42318] border border-[#FEF2F2]">
-                            Critical
+                {data.resumeLines && data.resumeLines.length > 0 ? (
+                  <div className="space-y-2 text-sm leading-relaxed max-h-[800px] overflow-y-auto pr-1">
+                    {data.resumeLines.map((line: ResumeLine) => {
+                      if (line.section === "divider") {
+                        return <div key={line.lineNum} className="h-2" />;
+                      }
+
+                      const isHeading = line.section === "heading";
+                      const isHeader = line.section === "header";
+                      const isJobHeader = line.section === "job-header";
+
+                      return (
+                        <div
+                          key={line.lineNum}
+                          className={cn(
+                            "relative flex flex-col sm:flex-row items-start sm:items-baseline justify-between gap-2 p-1.5 rounded-lg transition-colors",
+                            line.note && "bg-[#F0ECFF]/60 border-l-2 border-[#6941F5] pl-2.5"
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              isHeader && "font-display font-bold text-xl text-[#17143F]",
+                              isHeading && "font-mono font-bold text-xs uppercase tracking-wider text-[#6941F5] pt-2",
+                              isJobHeader && "font-semibold text-[#17143F] pt-1",
+                              !isHeader && !isHeading && !isJobHeader && "text-[#51607A]"
+                            )}
+                          >
+                            {line.text}
                           </span>
-                        )}
-                        {iss.severity === "warning" && (
-                          <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FDF9F0] text-[#9A6700] border border-[#FCEECF]">
-                            Improve
-                          </span>
-                        )}
-                        {iss.severity === "good" && (
-                          <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F0FAF4] text-[#10B981] border border-[#D0F0DE]">
-                            Verified
-                          </span>
-                        )}
-                        <span className="text-xs text-[#51607A]">{iss.category}</span>
-                      </div>
 
-                      {iss.applied && (
-                        <span className="text-xs text-[#10B981] font-semibold flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>{iss.validated ? "Validated" : "Applied"}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <h4 className="font-sans font-bold text-sm text-[#17143F] mt-2 leading-snug">
-                      {iss.title}
-                    </h4>
-
-                    <p className="text-xs text-[#51607A] mt-1.5 leading-relaxed">
-                      {iss.whyItMatters}
-                    </p>
-
-                    <div className="mt-3 p-3 bg-[#FAF8FF] rounded-xl border border-[#E9E2FF] text-xs space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono uppercase text-[#6941F5] font-bold">
-                          Suggested Fix (Action-Context-Result)
-                        </span>
-                        {iss.validated && (
-                          <span className="text-[10px] font-mono text-[#10B981] font-semibold flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3" />
-                            <span>Validated against your input</span>
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[#17143F] font-sans leading-relaxed m-0">
-                        {iss.suggestedFix}
-                      </p>
-                    </div>
-
-                    {!iss.applied && iss.severity !== "good" && (
-                      <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t border-[#E9E2FF]">
-                        <span className="text-[11px] text-[#51607A]">
-                          Est. impact: <strong className="text-[#10B981] font-mono">+3 to +4 pts</strong>
-                        </span>
-
-                        <div className="flex items-center gap-2">
-                          {iss.category.toLowerCase().includes("impact") ||
-                          iss.title.toLowerCase().includes("quantify") ||
-                          iss.id.includes("bullet") ? (
-                            <Button
-                              variant="tint"
-                              size="sm"
-                              onClick={() => {
-                                setActiveBulletForNumber(iss.evidence);
-                                setActiveIssueIdForNumber(iss.id);
-                                setIsNeedsNumberOpen(true);
-                              }}
-                            >
-                              Provide real metric
-                            </Button>
-                          ) : (
-                            <Button
-                              variant="tint"
-                              size="sm"
-                              onClick={() => handleApplyFix(iss.id)}
-                            >
-                              Apply 1-click fix
-                            </Button>
+                          {line.note && (
+                            <div className="shrink-0 mt-1 sm:mt-0">
+                              <MarginNote
+                                type={line.note.type}
+                                label={line.note.label}
+                                onClick={() => setSelectedIssueId(line.note?.issueId || null)}
+                              />
+                            </div>
                           )}
                         </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="p-8 text-center text-sm text-[#51607A] bg-[#FAF8FF] rounded-xl border border-dashed border-[#E9E2FF] space-y-2">
+                    <FileText className="w-8 h-8 text-[#51607A] mx-auto" />
+                    <p className="font-semibold text-[#17143F]">Extracted Text Layer Rendered</p>
+                    <p className="text-xs text-[#51607A] max-w-md mx-auto">
+                      The document was evaluated against our 28-point engine. If this was a scanned image or styled canvas, review the 28 Checks tab for layout diagnostics.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Right 40%: Grouped Actionable Findings */}
+              <div
+                className={cn(
+                  "lg:col-span-5 space-y-4",
+                  mobileOverviewView === "manuscript" ? "hidden lg:block" : "block"
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-display font-bold text-lg text-[#17143F] m-0">
+                      Actionable Findings ({issuesList.length})
+                    </h3>
+                    <p className="text-xs text-[#51607A] m-0 mt-0.5">
+                      Strict priority order. Max 2 clicks to apply.
+                    </p>
+                  </div>
+                  <span className="text-xs text-[#51607A] font-mono">
+                    {issuesList.filter((i) => i.applied).length} resolved
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {issuesList.map((iss) => (
+                    <Card
+                      key={iss.id}
+                      padding="md"
+                      className={cn(
+                        "transition-all duration-160 border text-left bg-white p-4 sm:p-5",
+                        selectedIssueId === iss.id
+                          ? "border-[#6941F5] ring-2 ring-[#6941F5]/10 shadow-sm"
+                          : "border-[#E9E2FF]"
+                      )}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          {iss.severity === "critical" && (
+                            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FDF2F2] text-[#B42318] border border-[#FEF2F2]">
+                              Critical
+                            </span>
+                          )}
+                          {iss.severity === "warning" && (
+                            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FDF9F0] text-[#9A6700] border border-[#FCEECF]">
+                              Improve
+                            </span>
+                          )}
+                          {iss.severity === "good" && (
+                            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F0FAF4] text-[#10B981] border border-[#D0F0DE]">
+                              Verified
+                            </span>
+                          )}
+                          <span className="text-xs text-[#51607A]">{iss.category}</span>
+                        </div>
+
+                        {iss.applied && (
+                          <span className="text-xs text-[#10B981] font-semibold flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>{iss.validated ? "Validated" : "Applied"}</span>
+                          </span>
+                        )}
                       </div>
-                    )}
-                  </Card>
-                ))}
+
+                      <h4 className="font-sans font-bold text-sm text-[#17143F] mt-2 leading-snug">
+                        {iss.title}
+                      </h4>
+
+                      <p className="text-xs text-[#51607A] mt-1.5 leading-relaxed">
+                        {iss.whyItMatters}
+                      </p>
+
+                      <div className="mt-3 p-3 bg-[#FAF8FF] rounded-xl border border-[#E9E2FF] text-xs space-y-1.5">
+                        <div className="flex items-center justify-between flex-wrap gap-1">
+                          <span className="text-[10px] font-mono uppercase text-[#6941F5] font-bold">
+                            Suggested Fix (Action-Context-Result)
+                          </span>
+                          {iss.validated && (
+                            <span className="text-[10px] font-mono text-[#10B981] font-semibold flex items-center gap-1">
+                              <ShieldCheck className="w-3 h-3" />
+                              <span>Validated against your input</span>
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[#17143F] font-sans leading-relaxed m-0">
+                          {iss.suggestedFix}
+                        </p>
+                      </div>
+
+                      {!iss.applied && iss.severity !== "good" && (
+                        <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t border-[#E9E2FF]">
+                          <span className="text-[11px] text-[#51607A]">
+                            Est. impact: <strong className="text-[#10B981] font-mono">+3 to +4 pts</strong>
+                          </span>
+
+                          <div className="flex items-center gap-2">
+                            {iss.category.toLowerCase().includes("impact") ||
+                            iss.title.toLowerCase().includes("quantify") ||
+                            iss.id.includes("bullet") ? (
+                              <Button
+                                variant="tint"
+                                size="sm"
+                                onClick={() => {
+                                  setActiveBulletForNumber(iss.evidence);
+                                  setActiveIssueIdForNumber(iss.id);
+                                  setIsNeedsNumberOpen(true);
+                                }}
+                              >
+                                Provide real metric
+                              </Button>
+                            ) : (
+                              <Button
+                                variant="tint"
+                                size="sm"
+                                onClick={() => handleApplyFix(iss.id)}
+                              >
+                                Apply 1-click fix
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </Card>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -2030,6 +2100,40 @@ export default function ResumeReportPage() {
                 </button>
               </Link>
             </div>
+          </div>
+        </div>
+
+        {/* ── Mobile Floating Quick Action Dock (Screens < md) ── */}
+        <div className="md:hidden fixed bottom-[74px] left-3 right-3 z-50 bg-white/95 backdrop-blur-md border border-[#E9E2FF] rounded-2xl p-2.5 px-3.5 shadow-soft-lg flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#F0ECFF] border border-[#E9E2FF] flex items-center justify-center font-display font-black text-sm text-[#6941F5] tabular-nums shrink-0">
+              {data.atsScore}
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="text-[10px] font-mono text-[#51607A] uppercase leading-none">ATS Score</span>
+              <span className="text-xs font-bold text-[#10B981] leading-tight truncate">
+                {data.recruiterVerdict || "Strong Match"}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsAtsChecksOpen(true)}
+              className="p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold flex items-center justify-center min-h-[40px] min-w-[40px] cursor-pointer"
+              title="Inspect 28 ATS Checks"
+            >
+              <Sliders className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenInBuilder}
+              className="py-2.5 px-3.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-soft-sm flex items-center gap-1.5 min-h-[40px] cursor-pointer"
+            >
+              <FileEdit className="w-3.5 h-3.5" />
+              <span>Edit in Builder</span>
+            </button>
           </div>
         </div>
       </main>

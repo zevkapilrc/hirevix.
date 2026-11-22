@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   CheckCircle2,
   XCircle,
@@ -78,6 +78,16 @@ export function AtsChecks28Modal({
   const [filter, setFilter] = useState<"ALL" | "FAILED" | "PASSED">("ALL");
   const [expandedCheckId, setExpandedCheckId] = useState<number | null>(null);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const displayChecks: AtsCheck[] = (checks && Array.isArray(checks) && checks.length > 0)
@@ -102,25 +112,25 @@ export function AtsChecks28Modal({
   });
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#6941F5]/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl bg-white rounded-3xl border border-[#E5EAF1] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-left">
+    <div className="fixed inset-0 z-50 bg-[#6941F5]/40 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+      <div className="w-full max-w-4xl bg-white rounded-2xl sm:rounded-3xl border border-[#E5EAF1] shadow-2xl flex flex-col max-h-[96vh] sm:max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-left">
         
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-[#E5EAF1] bg-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-xs">
+        <div className="p-4 sm:p-6 border-b border-[#E5EAF1] bg-white flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-xs shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-serif text-lg sm:text-xl text-[#172B45] font-normal m-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-serif text-base sm:text-xl text-[#172B45] font-normal m-0">
                   28 Deterministic ATS Checks
                 </h3>
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F0FAF4] text-[#18794E] border border-[#D0F0DE]">
+                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F0FAF4] text-[#18794E] border border-[#D0F0DE] whitespace-nowrap">
                   {passedCount} / {displayChecks.length} Passed
                 </span>
               </div>
-              <p className="font-sans text-xs text-[#536174] m-0 mt-0.5">
+              <p className="font-sans text-xs text-[#536174] m-0 mt-0.5 line-clamp-1 sm:line-clamp-none">
                 Evaluated deterministically against Workday, Greenhouse, Taleo, and Lever parsing standards.
               </p>
             </div>
@@ -129,16 +139,16 @@ export function AtsChecks28Modal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#758196] hover:text-[#172B45] hover:bg-[#F4F6F9] cursor-pointer transition-colors"
+            className="p-2 rounded-xl text-[#758196] hover:text-[#172B45] hover:bg-[#F4F6F9] cursor-pointer transition-colors shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Filter Strip */}
-        <div className="px-6 py-3 border-b border-[#E5EAF1] bg-[#F4F6F9] flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-mono text-[#758196] text-[11px] uppercase font-bold">Filter:</span>
+        <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-[#E5EAF1] bg-[#F4F6F9] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 touch-pan-x">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-xs shrink-0">
+            <span className="font-mono text-[#758196] text-[11px] uppercase font-bold shrink-0">Filter:</span>
             {[
               { id: "ALL", label: `All (${displayChecks.length})` },
               { id: "FAILED", label: `Issues (${failedCount})` },
@@ -148,7 +158,7 @@ export function AtsChecks28Modal({
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id as any)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-sans font-semibold cursor-pointer border transition-colors ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-sans font-semibold cursor-pointer border transition-colors shrink-0 min-h-[32px] ${
                   filter === f.id
                     ? "bg-[#6941F5] text-white border-[#6941F5]"
                     : "bg-white text-[#172B45] border-[#E5EAF1] hover:bg-[#FAF8FF]"
@@ -159,20 +169,20 @@ export function AtsChecks28Modal({
             ))}
           </div>
 
-          <span className="text-[11px] font-mono text-[#758196]">
+          <span className="text-[11px] font-mono text-[#758196] hidden md:inline shrink-0">
             Evidence-Grounded Rules
           </span>
         </div>
 
         {/* Checks List */}
-        <div className="p-6 overflow-y-auto flex-1 space-y-3">
+        <div className="p-3.5 sm:p-6 overflow-y-auto flex-1 space-y-2.5 sm:space-y-3">
           {filteredChecks.map((check) => {
             const isExpanded = expandedCheckId === check.id;
 
             return (
               <div
                 key={check.id}
-                className={`p-4 rounded-2xl border transition-all ${
+                className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border transition-all ${
                   check.passed
                     ? "bg-white border-[#E5EAF1] hover:border-[#18794E]"
                     : "bg-[#FDF9F0] border-[#FCEECF]"
