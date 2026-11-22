@@ -4,7 +4,8 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary, PhotoAvatar
+  hasTraining, hasSummary, hasPublications, hasAwards,
+  hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge, PhotoAvatar
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
@@ -170,9 +171,85 @@ export function ModernTemplate({ data, theme, font, spacing }: TemplateProps) {
               </div>
             </section>
           )}
+
+          {/* Publications */}
+          {hasPublications(data.publications) && (
+            <section className="space-y-1.5 break-inside-avoid">
+              <h2 className="text-xs font-bold uppercase tracking-wider pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+                Publications
+              </h2>
+              {data.publications!.map((pub, idx) => (
+                <div key={pub.id || idx} className="text-xs">
+                  <div className="font-bold text-[#171717]">"{pub.title}"</div>
+                  <div className="text-[11px] text-[#5F5F5F]">{pub.publisher} {pub.date ? `• ${pub.date}` : ""}</div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* Honors & Awards */}
+          {hasAwards(data.awards) && (
+            <section className="space-y-1.5 break-inside-avoid">
+              <h2 className="text-xs font-bold uppercase tracking-wider pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+                Awards
+              </h2>
+              {data.awards!.map((aw, idx) => (
+                <div key={aw.id || idx} className="text-xs">
+                  <div className="font-bold text-[#171717]">{aw.title}</div>
+                  <div className="text-[11px] text-[#5F5F5F]">{aw.issuer}</div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* Volunteer */}
+          {hasVolunteer(data.volunteer) && (
+            <section className="space-y-1.5 break-inside-avoid">
+              <h2 className="text-xs font-bold uppercase tracking-wider pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+                Volunteer
+              </h2>
+              {data.volunteer!.map((vol, idx) => (
+                <div key={vol.id || idx} className="text-xs">
+                  <div className="font-bold text-[#171717]">{vol.role}</div>
+                  <div className="text-[11px] text-[#5F5F5F]">{vol.organization}</div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* Custom Sections */}
+          {hasCustomSections(data.customSections) && (
+            <div className="space-y-2 break-inside-avoid">
+              {data.customSections!.map((cs, idx) => (
+                <section key={cs.id || idx} className="space-y-1">
+                  <h2 className="text-xs font-bold uppercase tracking-wider pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+                    {cs.title}
+                  </h2>
+                  <p className="text-xs text-[#3A3A3A] leading-relaxed">{cs.content}</p>
+                </section>
+              ))}
+            </div>
+          )}
+
+          {/* References */}
+          {hasReferences(data.references) && (
+            <section className="space-y-1 break-inside-avoid">
+              <h2 className="text-xs font-bold uppercase tracking-wider pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+                References
+              </h2>
+              {data.references!.map((ref, idx) => (
+                <div key={ref.id || idx} className="text-xs">
+                  <strong className="text-[#171717]">{ref.name}</strong>
+                  {ref.title && <div className="text-[#5F5F5F] text-[11px]">{ref.title}</div>}
+                </div>
+              ))}
+            </section>
+          )}
         </div>
 
       </div>
+
+      <WatermarkBadge isPro={Boolean(data.preferences?.isPro)} />
     </div>
   );
 }

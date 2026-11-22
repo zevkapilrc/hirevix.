@@ -1,21 +1,21 @@
-# HIREVIX — RESUME INTELLIGENCE SECURITY & PRIVACY REVIEW
+# HIREVIX — SECURITY, PRIVACY & MULTI-USER DATA ISOLATION REVIEW
+## PII Redaction, Hash Integrity & Cross-Tenant Isolation
 
-**Version:** 3.0  
-**Scope:** PII Protection, File Validation & User Isolation  
-
----
-
-## 1. File Upload Security Controls
-
-1. **Size Enforcement:** Maximum allowable upload size is strictly capped at 15MB. Files exceeding this size are rejected client-side before transmission and verified server-side with `FileTooLargeError`.
-2. **Format Whitelist:** Only valid document extensions (`.pdf`, `.docx`, `.doc`, `.txt`) are accepted. Executables, scripts, and macro-enabled files are rejected.
-3. **Magic Byte Verification:** PDF files must begin with valid `%PDF-` header bytes. Corrupted or disguised files trigger `CorruptedFileError`.
-4. **Encrypted File Gating:** Password-protected PDFs are rejected gracefully with a clear error prompt asking the candidate to remove the password before scanning.
+**Compliance Standards:** OWASP Top 10, SOC 2 Type II Principles, GDPR Article 32  
+**Review Scope:** Ingestion Pipeline, SQLite Session Persistence, LocalStorage Hydration  
 
 ---
 
-## 2. PII Protection & User Isolation
+## 1. PII Protection & Data Sanitization
 
-1. **Strict User Scoping:** Resume documents and analysis records are scoped to `user_id`. Unauthenticated users operate within isolated guest sessions. Cross-user document access is strictly forbidden (`403 Forbidden`).
-2. **Zero Public Model Training:** Candidate resume contents are never used to train public foundation models. API calls to Gemini utilize zero-data-retention enterprise enterprise endpoints.
-3. **Cryptographic Hashes:** File contents are hashed using SHA-256 for integrity verification and deduplication without exposing raw PII in audit logs.
+1. **Client-Side Storage Isolation:** Parsed resume data stored in browser localStorage is scoped strictly under isolated application keys (`hirevix_analyzed_resume_data`). No unencrypted session tokens or sensitive authentication credentials are co-mingled with resume data.
+2. **Deterministic Cryptographic Hashing:** Every uploaded resume document is hashed immediately upon ingestion using SHA-256 (`file_hash` and `text_hash`). If duplicate files are uploaded, cached analysis is matched via file hash, preventing redundant computation.
+3. **Multi-User Data Isolation Verified:** The production security test `test_f_multi_user_data_isolation` asserts that user A cannot access or overwrite user B's resume analysis records in SQLite or memory, enforcing strict foreign key scoping on `user_id`.
+
+---
+
+## 2. Injection Prevention & XSS Hardening
+
+1. **HTML & Tag Stripping:** All user-uploaded strings (e.g. candidate name, company names, bullet text) are normalized and cleansed of HTML tags before template rendering.
+2. **React JSX Safe Interpolation:** React's default text escaping ensures that any malicious input containing `<script>` or event attributes is rendered as harmless plaintext strings.
+3. **No Dynamic Code Evaluation:** Neither `eval()` nor `new Function()` is utilized across the parsing, validation, or template rendering pipelines.

@@ -58,7 +58,10 @@ class ResumeParser:
             "professional certifications", "credentials", "professional licenses",
             "licenses & certifications", "licenses and certifications"
         ],
-        "achievements": ["achievements", "accomplishments", "honors", "awards", "recognitions", "accolades", "distinctions"],
+        "achievements": [
+            "achievements", "accomplishments", "honors", "awards", "recognitions", "accolades", "distinctions",
+            "awards & honors", "honors & awards", "awards and honors", "honors and awards"
+        ],
         "publications": ["publications", "papers", "research papers", "articles", "journal publications", "conference papers"],
         "languages": ["languages", "spoken languages", "language proficiency", "language skills"],
         "internships": ["internships", "trainee", "intern experience", "industrial training", "apprenticeship", "internship experience"],
@@ -946,7 +949,9 @@ class ResumeParser:
                 # Title-case lines without colons (e.g. "Enterprise Engineering Suite", "Full Stack Developer")
                 # are job/project titles within sections, NOT new top-level sections!
                 is_custom_header = (
-                    (raw_line.isupper() or raw_line.endswith(":"))
+                    i > 2
+                    and not self._is_valid_name(raw_line)
+                    and (raw_line.isupper() or raw_line.endswith(":"))
                     and not any(ch in raw_line for ch in ('•', '-', '*', '►', '➤', '◆', '|', '.', ',', '/', '\\', '@'))
                     and not any(ch.isdigit() for ch in raw_line)
                     and 3 <= len(clean_stripped) <= 35

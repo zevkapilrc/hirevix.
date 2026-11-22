@@ -4,7 +4,8 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary
+  hasTraining, hasSummary, hasPublications, hasAwards,
+  hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
@@ -146,6 +147,109 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
             </div>
           </section>
         )}
+
+        {/* 8. Certifications */}
+        {hasCertifications(data.certifications) && (
+          <section className="space-y-1.5 break-inside-avoid">
+            <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
+              Licenses & Certifications
+            </h2>
+            <div className="space-y-1 text-xs">
+              {data.certifications.map((cert, idx) => (
+                <div key={cert.id || idx} className="flex justify-between items-baseline">
+                  <div>
+                    <strong className="text-[#171717]">{cert.name}</strong>
+                    {cert.issuer && <span className="text-[#4A4A4A]"> - {cert.issuer}</span>}
+                  </div>
+                  {cert.date && <span className="text-[11px] font-mono text-[#5F5F5F]">{cert.date}</span>}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 9. Publications */}
+        {hasPublications(data.publications) && (
+          <section className="space-y-1.5 break-inside-avoid">
+            <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
+              Publications & Research
+            </h2>
+            <div className="space-y-1 text-xs">
+              {data.publications!.map((pub, idx) => (
+                <div key={pub.id || idx} className="flex justify-between items-baseline">
+                  <div>
+                    <strong className="text-[#171717]">"{pub.title}"</strong>
+                    {pub.publisher && <span className="text-[#4A4A4A]"> - {pub.publisher}</span>}
+                  </div>
+                  {pub.date && <span className="text-[11px] font-mono text-[#5F5F5F]">{pub.date}</span>}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 10. Volunteer Experience */}
+        {hasVolunteer(data.volunteer) && (
+          <section className="space-y-1.5 break-inside-avoid">
+            <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
+              Volunteer & Community Leadership
+            </h2>
+            <div className="space-y-1 text-xs">
+              {data.volunteer!.map((vol, idx) => (
+                <div key={vol.id || idx} className="flex justify-between items-baseline">
+                  <div>
+                    <strong className="text-[#171717]">{vol.role}</strong>
+                    {vol.organization && <span className="text-[#4A4A4A]">, {vol.organization}</span>}
+                    {vol.description && <p className="text-[#3A3A3A] mt-0.5">{vol.description}</p>}
+                  </div>
+                  {vol.date && <span className="text-[11px] font-mono text-[#5F5F5F]">{vol.date}</span>}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 11. Custom Sections */}
+        {hasCustomSections(data.customSections) && (
+          <section className="space-y-2 break-inside-avoid">
+            {data.customSections!.map((cs, idx) => (
+              <div key={cs.id || idx} className="space-y-1">
+                <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
+                  {cs.title}
+                </h2>
+                {cs.items && cs.items.length > 0 ? (
+                  <ul className="list-disc list-outside ml-4 space-y-0.5 text-xs text-[#2A2A2A]">
+                    {cs.items.map((it, i) => (
+                      <li key={i}>{it}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-[#3A3A3A] leading-relaxed">{cs.content}</p>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* 12. References */}
+        {hasReferences(data.references) && (
+          <section className="space-y-1 break-inside-avoid">
+            <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
+              Professional References
+            </h2>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              {data.references!.map((ref, idx) => (
+                <div key={ref.id || idx}>
+                  <strong className="text-[#171717]">{ref.name}</strong>
+                  {ref.title && <div className="text-[#5F5F5F] text-[11px]">{ref.title}{ref.company ? ` at ${ref.company}` : ""}</div>}
+                  {ref.contact && <div className="text-[10.5px] font-mono text-[#73706D]">{ref.contact}</div>}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <WatermarkBadge isPro={Boolean(data.preferences?.isPro)} />
       </div>
     </div>
   );

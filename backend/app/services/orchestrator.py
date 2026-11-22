@@ -167,10 +167,18 @@ class MultiStageOrchestrator:
             if s and (s.strip() if isinstance(s, str) else (s.get("content", "").strip() if isinstance(s, dict) else bool(s)))
         ])
 
-        # Structured Section Extraction (Experience & Projects)
+        # Structured Section Extraction (All Sections)
         structured_sections_data = get_structured_sections(sections)
         parsed_exp_entries = structured_sections_data["experience"]["entries"]
         parsed_proj_entries = structured_sections_data["projects"]["entries"]
+        parsed_edu_entries = structured_sections_data["education"]["entries"]
+        parsed_cert_entries = structured_sections_data["certifications"]["entries"]
+        parsed_ach_entries = structured_sections_data["achievements"]["entries"]
+        parsed_pub_entries = structured_sections_data["publications"]["entries"]
+        parsed_vol_entries = structured_sections_data["volunteer"]["entries"]
+        parsed_train_entries = structured_sections_data["training"]["entries"]
+        parsed_ref_entries = structured_sections_data["references"]["entries"]
+        parsed_custom_entries = structured_sections_data["custom_sections"]["entries"]
 
         extraction_succeeded = (
             word_count >= 15 and (detected_sections_count >= 1 or char_count >= 150)
@@ -239,18 +247,18 @@ class MultiStageOrchestrator:
                 "summary": structured_json["summary"]["value"],
                 "careerObjective": None
             },
-            "education": sections.get("education") and [sections.get("education")] or [],
-            "experience": sections.get("experience") and [sections.get("experience")] or [],
+            "education": parsed_edu_entries if parsed_edu_entries else (sections.get("education") and [sections.get("education")] or []),
+            "experience": parsed_exp_entries if parsed_exp_entries else (sections.get("experience") and [sections.get("experience")] or []),
             "internships": sections.get("internships") and [sections.get("internships")] or [],
-            "projects": sections.get("projects") and [sections.get("projects")] or [],
+            "projects": parsed_proj_entries if parsed_proj_entries else (sections.get("projects") and [sections.get("projects")] or []),
             "skills": parsed.get("extracted_skills", {}),
-            "certifications": sections.get("certifications") and [sections.get("certifications")] or [],
-            "achievements": sections.get("achievements") and [sections.get("achievements")] or [],
-            "awards": [],
+            "certifications": parsed_cert_entries if parsed_cert_entries else (sections.get("certifications") and [sections.get("certifications")] or []),
+            "achievements": parsed_ach_entries if parsed_ach_entries else (sections.get("achievements") and [sections.get("achievements")] or []),
+            "awards": parsed_ach_entries if parsed_ach_entries else [],
             "languages": sections.get("languages") and [sections.get("languages")] or [],
             "research": [],
-            "volunteer": sections.get("volunteer") and [sections.get("volunteer")] or [],
-            "references": [],
+            "volunteer": parsed_vol_entries if parsed_vol_entries else (sections.get("volunteer") and [sections.get("volunteer")] or []),
+            "references": parsed_ref_entries if parsed_ref_entries else [],
             "validationReport": {
                 "missingFields": [k for k, v in structured_json.items() if v.get("confidence", 0) == 0],
                 "invalidFields": [k for k, v in structured_json.items() if 0 < v.get("confidence", 0) < 70],
@@ -776,7 +784,11 @@ class MultiStageOrchestrator:
             "skills": improvement_result.get("organizedSkills", {}),
             "experience": parsed_exp_entries,
             "projects": parsed_proj_entries,
-            "education": sections.get("education") and [sections.get("education")] or [],
+            "education": parsed_edu_entries,
+            "certifications": parsed_cert_entries,
+            "achievements": parsed_ach_entries,
+            "publications": parsed_pub_entries,
+            "custom_sections": parsed_custom_entries,
         }
         grounded_data, multi_ai_confidence = cross_validator.validate_and_ground(
             raw_text=text,
@@ -819,16 +831,28 @@ class MultiStageOrchestrator:
             "candidate": unified_candidate,
             "contact": unified_contact,
             "summary": unified_summary,
-            "education": sections.get("education") and [sections.get("education")] or [],
+            "education": parsed_edu_entries if parsed_edu_entries else (sections.get("education") and [sections.get("education")] or []),
+            "structured_education": parsed_edu_entries,
             "experience": sections.get("experience") and [sections.get("experience")] or [],
             "structured_experience": parsed_exp_entries,
             "internships": sections.get("internships") and [sections.get("internships")] or [],
             "projects": sections.get("projects") and [sections.get("projects")] or [],
             "structured_projects": parsed_proj_entries,
             "skills": improvement_result.get("organizedSkills", {}),
-            "certifications": sections.get("certifications") and [sections.get("certifications")] or [],
-            "achievements": sections.get("achievements") and [sections.get("achievements")] or [],
-            "custom_sections": (gemini_intel and gemini_intel.get("custom_sections")) or sections.get("custom_sections", []),
+            "certifications": parsed_cert_entries if parsed_cert_entries else (sections.get("certifications") and [sections.get("certifications")] or []),
+            "structured_certifications": parsed_cert_entries,
+            "achievements": parsed_ach_entries if parsed_ach_entries else (sections.get("achievements") and [sections.get("achievements")] or []),
+            "structured_achievements": parsed_ach_entries,
+            "publications": parsed_pub_entries,
+            "structured_publications": parsed_pub_entries,
+            "volunteer": parsed_vol_entries,
+            "structured_volunteer": parsed_vol_entries,
+            "training": parsed_train_entries,
+            "structured_training": parsed_train_entries,
+            "references": parsed_ref_entries,
+            "structured_references": parsed_ref_entries,
+            "custom_sections": parsed_custom_entries if parsed_custom_entries else ((gemini_intel and gemini_intel.get("custom_sections")) or sections.get("custom_sections", [])),
+            "structured_custom_sections": parsed_custom_entries,
             "gemini_intelligence": gemini_intel,
             "traceable_optimizations": (gemini_intel and gemini_intel.get("traceable_optimizations")) or [],
             "document_structure": (gemini_intel and gemini_intel.get("document_structure")) or {},

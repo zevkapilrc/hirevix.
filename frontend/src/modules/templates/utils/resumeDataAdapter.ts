@@ -7,6 +7,12 @@ import {
   ProjectItem,
   CertificationItem,
   AchievementItem,
+  PublicationItem,
+  TrainingItem,
+  AwardItem,
+  VolunteerItem,
+  ReferenceItem,
+  CustomSectionItem,
 } from "../types/template-types";
 import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
 
@@ -345,15 +351,39 @@ export function convertAnalysisResultToResumeData(
   if (Array.isArray(rawEducation) && rawEducation.length > 0) {
     educationList = rawEducation.map((edu: any, idx: number) => {
       if (typeof edu === "string") {
+        // Smart heuristic separation of Institution and Degree from raw text line
+        const parts = edu.split(/\s*[|•–—]\s*/).filter(Boolean);
+        let inst = "";
+        let deg = edu;
+        let yr = "";
+        let gpa = "";
+
+        const yearM = edu.match(/\b((?:19|20)\d{2})\b/);
+        if (yearM) yr = yearM[1];
+
+        const gpaM = edu.match(/(?:gpa|cgpa|grade|score)[\s:]*([0-9.]+(?:\s*\/\s*[0-9.]+)?%?)/i);
+        if (gpaM) gpa = gpaM[1];
+
+        if (parts.length >= 2) {
+          const instIdx = parts.findIndex((p) => /university|college|institute|school|academy/i.test(p));
+          if (instIdx !== -1) {
+            inst = parts[instIdx];
+            deg = parts.filter((_, i) => i !== instIdx && !/^\d{4}$/.test(_)).join(", ");
+          } else {
+            inst = parts[0];
+            deg = parts.slice(1).join(", ");
+          }
+        }
+
         return {
           id: `edu-${idx}`,
-          institution: "",
-          degree: edu,
+          institution: inst,
+          degree: deg || "Degree / Program",
           field: "",
           location: location || "",
           startDate: "",
-          endDate: "",
-          grade: "",
+          endDate: yr,
+          grade: gpa,
           honors: [],
         };
       }
@@ -429,7 +459,186 @@ export function convertAnalysisResultToResumeData(
     });
   }
 
-  // 9. ── Extract Languages ──
+  // 9. ── Extract Publications ──
+  let publicationList: PublicationItem[] = [];
+  const rawPublications =
+    analysisResult.structured_publications ||
+    analysisResult.publications ||
+    original?.publications ||
+    extractedJson?.publications ||
+    [];
+
+  if (Array.isArray(rawPublications) && rawPublications.length > 0) {
+    publicationList = rawPublications.map((pub: any, idx: number) => {
+      if (typeof pub === "string") {
+        return {
+          id: `pub-${idx}`,
+          title: pub,
+          publisher: "",
+          date: "",
+          url: "",
+        };
+      }
+      return {
+        id: pub.id || `pub-${idx}`,
+        title: pub.title || `Publication ${idx + 1}`,
+        publisher: pub.publisher || pub.journal || pub.conference || "",
+        date: pub.date || pub.year || "",
+        url: pub.url || pub.doi || "",
+      };
+    });
+  }
+
+  // 10. ── Extract Training & Courses ──
+  let trainingList: TrainingItem[] = [];
+  const rawTraining =
+    analysisResult.structured_training ||
+    analysisResult.training ||
+    analysisResult.courses ||
+    original?.training ||
+    extractedJson?.training ||
+    [];
+
+  if (Array.isArray(rawTraining) && rawTraining.length > 0) {
+    trainingList = rawTraining.map((tr: any, idx: number) => {
+      if (typeof tr === "string") {
+        return {
+          id: `train-${idx}`,
+          name: tr,
+          institution: "",
+          date: "",
+          description: "",
+        };
+      }
+      return {
+        id: tr.id || `train-${idx}`,
+        name: tr.name || tr.title || "",
+        institution: tr.institution || tr.organization || tr.provider || "",
+        date: tr.date || tr.year || "",
+        description: tr.description || "",
+      };
+    });
+  }
+
+  // 11. ── Extract Awards ──
+  let awardList: AwardItem[] = [];
+  const rawAwards =
+    analysisResult.structured_awards ||
+    analysisResult.awards ||
+    original?.awards ||
+    extractedJson?.awards ||
+    [];
+
+  if (Array.isArray(rawAwards) && rawAwards.length > 0) {
+    awardList = rawAwards.map((aw: any, idx: number) => {
+      if (typeof aw === "string") {
+        return {
+          id: `award-${idx}`,
+          title: aw,
+          issuer: "",
+          date: "",
+          description: "",
+        };
+      }
+      return {
+        id: aw.id || `award-${idx}`,
+        title: aw.title || `Award ${idx + 1}`,
+        issuer: aw.issuer || aw.organization || "",
+        date: aw.date || aw.year || "",
+        description: aw.description || "",
+      };
+    });
+  }
+
+  // 12. ── Extract Volunteer Experience ──
+  let volunteerList: VolunteerItem[] = [];
+  const rawVolunteer =
+    analysisResult.structured_volunteer ||
+    analysisResult.volunteer ||
+    original?.volunteer ||
+    extractedJson?.volunteer ||
+    [];
+
+  if (Array.isArray(rawVolunteer) && rawVolunteer.length > 0) {
+    volunteerList = rawVolunteer.map((vol: any, idx: number) => {
+      if (typeof vol === "string") {
+        return {
+          id: `vol-${idx}`,
+          role: vol,
+          organization: "",
+          date: "",
+          description: "",
+        };
+      }
+      return {
+        id: vol.id || `vol-${idx}`,
+        role: vol.role || vol.title || "Volunteer",
+        organization: vol.organization || vol.org || "",
+        date: vol.date || vol.dates || "",
+        description: vol.description || "",
+      };
+    });
+  }
+
+  // 13. ── Extract References ──
+  let referenceList: ReferenceItem[] = [];
+  const rawReferences =
+    analysisResult.structured_references ||
+    analysisResult.references ||
+    original?.references ||
+    extractedJson?.references ||
+    [];
+
+  if (Array.isArray(rawReferences) && rawReferences.length > 0) {
+    referenceList = rawReferences.map((ref: any, idx: number) => {
+      if (typeof ref === "string") {
+        return {
+          id: `ref-${idx}`,
+          name: ref,
+          title: "",
+          company: "",
+          contact: "",
+        };
+      }
+      return {
+        id: ref.id || `ref-${idx}`,
+        name: ref.name || "",
+        title: ref.title || ref.role || "",
+        company: ref.company || ref.organization || "",
+        contact: ref.contact || ref.email || ref.phone || "",
+      };
+    });
+  }
+
+  // 14. ── Extract Custom Sections ──
+  let customSectionsList: CustomSectionItem[] = [];
+  const rawCustom =
+    analysisResult.structured_custom_sections ||
+    analysisResult.custom_sections ||
+    analysisResult.customSections ||
+    original?.custom_sections ||
+    [];
+
+  if (Array.isArray(rawCustom) && rawCustom.length > 0) {
+    customSectionsList = rawCustom.map((cs: any, idx: number) => {
+      if (typeof cs === "string") {
+        return {
+          id: `custom-${idx}`,
+          title: `Additional Section ${idx + 1}`,
+          content: cs,
+          items: [cs],
+        };
+      }
+      return {
+        id: cs.id || `custom-${idx}`,
+        title: cs.title || cs.label || `Section ${idx + 1}`,
+        content: cs.content || (Array.isArray(cs.items) ? cs.items.join("\n") : ""),
+        items: Array.isArray(cs.items) ? cs.items : cs.content ? [cs.content] : [],
+      };
+    });
+  }
+
+  // 15. ── Extract Languages ──
   let languagesList: string[] = [];
   if (Array.isArray(analysisResult.languages)) {
     languagesList = analysisResult.languages;
@@ -455,6 +664,12 @@ export function convertAnalysisResultToResumeData(
     projects: projectsList,
     certifications: certList,
     achievements: achievementList,
+    publications: publicationList,
+    training: trainingList,
+    awards: awardList,
+    volunteer: volunteerList,
+    references: referenceList,
+    customSections: customSectionsList,
     languages: languagesList,
   };
 }

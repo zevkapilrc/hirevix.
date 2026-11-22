@@ -4,7 +4,8 @@ import React from "react";
 import {
   ResumeData, TemplateTheme, TemplateFont, TemplateSpacing,
   WorkExperience, Education, SkillCategoryMap, ProjectItem,
-  CertificationItem, AchievementItem, TrainingItem
+  CertificationItem, AchievementItem, TrainingItem,
+  PublicationItem, AwardItem, VolunteerItem, ReferenceItem, CustomSectionItem
 } from "../../types/template-types";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
@@ -51,6 +52,35 @@ export function hasTraining(training?: TrainingItem[]): boolean {
 
 export function hasSummary(summary?: string): boolean {
   return Boolean(summary && summary.trim().length > 0);
+}
+
+export function hasPublications(pub?: PublicationItem[]): boolean {
+  return Boolean(pub && pub.length > 0 && pub.some((p) => p.title && p.title.trim()));
+}
+
+export function hasAwards(awards?: AwardItem[]): boolean {
+  return Boolean(awards && awards.length > 0 && awards.some((a) => a.title && a.title.trim()));
+}
+
+export function hasVolunteer(vol?: VolunteerItem[]): boolean {
+  return Boolean(vol && vol.length > 0 && vol.some((v) => (v.role && v.role.trim()) || (v.organization && v.organization.trim())));
+}
+
+export function hasReferences(ref?: ReferenceItem[]): boolean {
+  return Boolean(ref && ref.length > 0 && ref.some((r) => r.name && r.name.trim()));
+}
+
+export function hasCustomSections(custom?: CustomSectionItem[]): boolean {
+  return Boolean(custom && custom.length > 0 && custom.some((c) => (c.title && c.title.trim()) || (c.content && c.content.trim())));
+}
+
+export function WatermarkBadge({ isPro = false }: { isPro?: boolean }) {
+  if (isPro) return null;
+  return (
+    <footer className="w-full text-center pt-6 pb-2 text-[10px] text-[#A8A29E] font-sans tracking-wide uppercase select-none print:text-[9px]">
+      Created with Hirevix.com • Resume Intelligence
+    </footer>
+  );
 }
 
 // ── UTILITY: Company Initials Extractor ───────────────────────────

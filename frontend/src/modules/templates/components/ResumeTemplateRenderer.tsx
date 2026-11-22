@@ -239,6 +239,32 @@ export function ResumeTemplateRenderer({
         fontFamily: fontFamilyStyle,
       }}
     >
+      <style>{`
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 10mm 8mm;
+          }
+          body {
+            background: white !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .resume-print-page {
+            box-shadow: none !important;
+            border: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: auto !important;
+            padding: 0 !important;
+            margin: 0 !important;
+          }
+          section, .break-inside-avoid {
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+          }
+        }
+      `}</style>
       <div style={{ fontFamily: fontFamilyStyle }}>
         {renderTemplateComponent()}
       </div>

@@ -270,6 +270,10 @@ def parse_experience_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
         if not stripped:
             continue
 
+        if current_entry and not current_entry.get("bullets") and not current_entry.get("date_range") and _has_date(stripped) and len(stripped) < 60:
+            current_entry["date_range"] = _extract_date_range(stripped)
+            continue
+
         if _is_title_line(stripped) and not _is_bullet(stripped):
             if current_entry and (current_entry.get("bullets") or current_entry.get("title")):
                 entries.append(current_entry)
@@ -372,6 +376,10 @@ def parse_project_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
             continue
 
         is_new_project = False
+        if current_entry and not current_entry.get("bullets") and not current_entry.get("date_range") and _has_date(stripped) and len(stripped) < 60:
+            current_entry["date_range"] = _extract_date_range(stripped)
+            continue
+
         if _is_title_line(stripped) and not _is_bullet(stripped):
             is_new_project = True
         elif not _is_bullet(stripped) and len(stripped) < 80 and stripped[0:1].isupper():
@@ -382,13 +390,22 @@ def parse_project_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
                 entries.append(current_entry)
 
             links = re.findall(r'https?://[^\s<>"]+', stripped)
+            gh_bare = re.findall(r'(?:https?://)?(?:www\.)?github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', stripped)
+            for g in gh_bare:
+                full_g = g if g.startswith("http") else f"https://{g}"
+                if full_g not in links:
+                    links.append(full_g)
+
             github_link = next((l for l in links if "github" in l.lower()), None)
             demo_link = next((l for l in links if "github" not in l.lower()), None)
 
             name = stripped
             for link in links:
                 name = name.replace(link, "").strip()
+            for g in gh_bare:
+                name = name.replace(g, "").strip()
             name = re.sub(r'[|–—]\s*$', '', name).strip()
+            name = re.sub(r'^\s*[|–—]', '', name).strip()
             name = re.sub(r'\(\s*\)', '', name).strip()
 
             tech_stack = _extract_tech_stack(stripped)
@@ -467,12 +484,476 @@ def parse_project_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
     return entries
 
 
-def get_structured_sections(sections: Dict[str, str]) -> Dict[str, Any]:
+def parse_education_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
+    """
+    Parse raw education section text into structured education entries.
+    Extracts institution, degree, field of study, dates, grade/GPA, honors, location.
+    Zero-hallucination: returns empty strings for fields not present in source text.
+    """
+    if not raw_text or len(raw_text.strip()) < 10:
+        return []
+
+    lines = [l.strip() for l in raw_text.split("\n") if l.strip()]
+    if not lines:
+        return []
+
+    degree_pattern = r'\b(?:bachelor(?:[\s\']s)?|master(?:[\s\']s)?|doctor(?:ate)?|ph\.?d\.?|b\.?tech|m\.?tech|b\.?e\.?|m\.?e\.?|bca|mca|bba|mba|b\.?sc|m\.?sc|b\.?s\.?|m\.?s\.?|diploma|associate(?:[\s\']s)?|higher secondary|secondary school|hsc|sslc|class\s+(?:xii|x|12|10)|high school)\b'
+    institution_pattern = r'\b(?:university|college|institute|school|academy|polytechnic|vidyapeeth|campus)\b'
+    grade_pattern = r'(?:gpa|cgpa|grade|score|marks|percentage)[\s:]*([0-9]+(?:\.[0-9]+)?(?:\s*\/\s*[0-9]+(?:\.[0-9]+)?)?%?)|\b([0-9]+\.[0-9]+\s*\/\s*[0-9]+(?:\.[0-9]+)?)\b|\b([6-9]\d(?:\.\d+)?%)\b'
+
+    entries: List[Dict[str, Any]] = []
+    current_entry: Optional[Dict[str, Any]] = None
+
+    for line in lines:
+        has_deg = bool(re.search(degree_pattern, line, re.IGNORECASE))
+        has_inst = bool(re.search(institution_pattern, line, re.IGNORECASE))
+
+        is_new = False
+        if current_entry:
+            if has_deg and current_entry.get("degree"):
+                is_new = True
+            elif has_inst and current_entry.get("institution") and not has_deg:
+                is_new = True
+            elif (has_deg or has_inst) and current_entry.get("endDate") and not (has_deg and not current_entry.get("degree")):
+                is_new = True
+
+        if is_new or current_entry is None:
+            if current_entry and (current_entry.get("institution") or current_entry.get("degree")):
+                entries.append(current_entry)
+            current_entry = {
+                "id": f"edu-{len(entries) + 1}",
+                "institution": "",
+                "degree": "",
+                "field": "",
+                "location": "",
+                "startDate": "",
+                "endDate": "",
+                "grade": "",
+                "honors": [],
+                "raw_text": line,
+            }
+
+        # Extract dates
+        dates = _extract_date_range(line)
+        if dates:
+            parts = re.split(r'[-–—]', dates)
+            if len(parts) == 2:
+                current_entry["startDate"] = parts[0].strip()
+                current_entry["endDate"] = parts[1].strip()
+            else:
+                current_entry["endDate"] = dates.strip()
+        elif not current_entry["endDate"]:
+            year_match = re.search(r'\b((?:19|20)\d{2})\b', line)
+            if year_match:
+                current_entry["endDate"] = year_match.group(1)
+
+        # Extract grade / GPA
+        grade_m = re.search(grade_pattern, line, re.IGNORECASE)
+        if grade_m and not current_entry["grade"]:
+            g_val = next((g for g in grade_m.groups() if g), "")
+            if g_val:
+                current_entry["grade"] = g_val.strip()
+
+        # Extract subparts (pipe, bullet, dash delimited)
+        subparts = [p.strip() for p in re.split(r'\s*[|•–—]\s*', line) if p.strip()]
+        for part in subparts:
+            if dates and part in dates:
+                continue
+            if current_entry["grade"] and part == current_entry["grade"]:
+                continue
+            if re.match(r'^(?:gpa|cgpa|grade|score)[\s:]*', part, re.IGNORECASE):
+                continue
+            if re.match(r'^\d{4}$', part):
+                continue
+
+            if re.search(institution_pattern, part, re.IGNORECASE) and not current_entry["institution"]:
+                current_entry["institution"] = part
+            elif re.search(degree_pattern, part, re.IGNORECASE) and not current_entry["degree"]:
+                field_m = re.search(r'\b(?:in|of)\s+([A-Za-z\s&,]+)', part, re.IGNORECASE)
+                if field_m and not current_entry["field"]:
+                    current_entry["field"] = field_m.group(1).strip()
+                    current_entry["degree"] = part[:field_m.start()].strip() or part
+                else:
+                    current_entry["degree"] = part
+            elif not current_entry["institution"] and not current_entry["degree"]:
+                if any(w in part.lower() for w in ["technology", "sciences", "arts", "engineering", "studies"]):
+                    current_entry["degree"] = part
+                else:
+                    current_entry["institution"] = part
+            elif current_entry["degree"] and not current_entry["field"] and not re.search(institution_pattern, part, re.IGNORECASE):
+                current_entry["field"] = part
+            elif not current_entry["location"] and any(loc in part.lower() for loc in ["india", "usa", "uk", "california", "boston", "chennai", "bangalore", "delhi", "mumbai", "london", "singapore", "toronto"]):
+                current_entry["location"] = part
+
+    if current_entry and (current_entry.get("institution") or current_entry.get("degree")):
+        entries.append(current_entry)
+
+    for entry in entries:
+        if not entry["degree"] and entry["institution"]:
+            deg_m = re.search(degree_pattern, entry["institution"], re.IGNORECASE)
+            if deg_m:
+                entry["degree"] = entry["institution"]
+                entry["institution"] = ""
+        if not entry["institution"] and not entry["degree"] and entry.get("raw_text"):
+            entry["degree"] = entry["raw_text"][:60]
+
+    return entries
+
+
+def parse_certification_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
+    """
+    Parse raw certifications text into structured certification entries.
+    Extracts credential name, issuer/organization, issue date, credential URL/ID.
+    """
+    if not raw_text or len(raw_text.strip()) < 8:
+        return []
+
+    lines = [l.strip() for l in raw_text.split("\n") if l.strip()]
+    entries: List[Dict[str, Any]] = []
+
+    known_issuers = [
+        "AWS", "Amazon Web Services", "Google Cloud", "Google", "Microsoft", "Azure",
+        "Coursera", "edX", "Udemy", "LinkedIn", "Oracle", "Cisco", "CompTIA", "Linux Foundation",
+        "Scrum Alliance", "PMI", "Project Management Institute", "Harvard", "Stanford",
+        "MIT", "DeepLearning.AI", "IBM", "Databricks", "Snowflake", "Salesforce", "HashiCorp"
+    ]
+
+    for line in lines:
+        cleaned = _clean_bullet(line)
+        if len(cleaned) < 5:
+            continue
+
+        urls = re.findall(r'https?://[^\s<>"]+', cleaned)
+        cred_url = urls[0] if urls else ""
+        for u in urls:
+            cleaned = cleaned.replace(u, "").strip()
+
+        date_val = _extract_date_range(cleaned) or ""
+        if not date_val:
+            year_m = re.search(r'\b((?:19|20)\d{2})\b', cleaned)
+            if year_m:
+                date_val = year_m.group(1)
+        if date_val:
+            cleaned = re.sub(r'\s*\(\s*' + re.escape(date_val) + r'\s*\)', '', cleaned).strip()
+
+        issuer = ""
+        for ki in known_issuers:
+            if re.search(r'\b' + re.escape(ki) + r'\b', cleaned, re.IGNORECASE):
+                issuer = ki
+                break
+
+        name = cleaned
+        parts = [p.strip() for p in re.split(r'\s*[|–—]\s*', cleaned) if p.strip()]
+        if len(parts) >= 2:
+            name = parts[0]
+            if not issuer:
+                issuer = parts[1]
+        elif " by " in cleaned.lower():
+            p = re.split(r'\s+by\s+', cleaned, flags=re.IGNORECASE)
+            name = p[0].strip()
+            if not issuer and len(p) > 1:
+                issuer = p[1].strip()
+
+        name = re.sub(r'[,|–—\(\)]\s*$', '', name).strip()
+        issuer = re.sub(r'[,|–—\(\)]\s*$', '', issuer).strip()
+
+        entries.append({
+            "id": f"cert-{len(entries) + 1}",
+            "name": name or cleaned,
+            "issuer": issuer,
+            "date": date_val,
+            "credentialUrl": cred_url,
+            "raw_text": line,
+        })
+
+    return entries
+
+
+def parse_achievement_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
+    """
+    Parse raw achievements and honors text into structured achievement entries.
+    Extracts achievement title, description, and date.
+    """
+    if not raw_text or len(raw_text.strip()) < 8:
+        return []
+
+    lines = [l.strip() for l in raw_text.split("\n") if l.strip()]
+    entries: List[Dict[str, Any]] = []
+
+    for line in lines:
+        cleaned = _clean_bullet(line)
+        if len(cleaned) < 6:
+            continue
+
+        date_val = _extract_date_range(cleaned) or ""
+        if not date_val:
+            year_m = re.search(r'\b((?:19|20)\d{2})\b', cleaned)
+            if year_m:
+                date_val = year_m.group(1)
+
+        title = cleaned
+        desc = cleaned
+        parts = [p.strip() for p in re.split(r'\s*[|:–—]\s*', cleaned, maxsplit=1) if p.strip()]
+        if len(parts) >= 2 and len(parts[0]) <= 65:
+            title = parts[0]
+            desc = parts[1]
+
+        entries.append({
+            "id": f"ach-{len(entries) + 1}",
+            "title": title,
+            "description": desc,
+            "date": date_val,
+            "raw_text": line,
+        })
+
+    return entries
+
+
+def parse_publication_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
+    """
+    Parse raw publications/papers into structured publication entries.
+    Extracts title, publisher/conference, date, and URL/DOI.
+    """
+    if not raw_text or len(raw_text.strip()) < 10:
+        return []
+
+    lines = [l.strip() for l in raw_text.split("\n") if l.strip()]
+    entries: List[Dict[str, Any]] = []
+
+    for line in lines:
+        cleaned = _clean_bullet(line)
+        if len(cleaned) < 10:
+            continue
+
+        urls = re.findall(r'https?://[^\s<>"]+', cleaned)
+        doi_m = re.search(r'\b10\.\d{4,9}/[-._;()/:A-Za-z0-9]+\b', cleaned)
+        url = urls[0] if urls else (f"https://doi.org/{doi_m.group(0)}" if doi_m else "")
+
+        date_val = _extract_date_range(cleaned) or ""
+        if not date_val:
+            year_m = re.search(r'\b((?:19|20)\d{2})\b', cleaned)
+            if year_m:
+                date_val = year_m.group(1)
+
+        title = cleaned
+        publisher = ""
+        quotes = re.findall(r'["\u201c\u201d\']([^"\u201c\u201d\']+)["\u201c\u201d\']', cleaned)
+        if quotes:
+            title = quotes[0]
+            rem = cleaned.replace(quotes[0], "").strip('"\' ,;:-')
+            publisher = rem
+        else:
+            parts = [p.strip() for p in re.split(r'\s*[|–—,]\s*', cleaned) if p.strip()]
+            if len(parts) >= 2:
+                title = parts[0]
+                publisher = parts[1]
+
+        entries.append({
+            "id": f"pub-{len(entries) + 1}",
+            "title": title,
+            "publisher": publisher,
+            "date": date_val,
+            "url": url,
+            "raw_text": line,
+        })
+
+    return entries
+
+
+def parse_volunteer_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
+    """
+    Parse volunteer experience into structured volunteer entries.
+    Groups organization, role, date range, and contribution descriptions.
+    """
+    if not raw_text or len(raw_text.strip()) < 8:
+        return []
+
+    lines = [l.strip() for l in raw_text.split("\n") if l.strip()]
+    entries: List[Dict[str, Any]] = []
+    current_entry: Optional[Dict[str, Any]] = None
+
+    for line in lines:
+        cleaned = _clean_bullet(line)
+        if len(cleaned) < 5:
+            continue
+
+        is_bullet = _is_bullet(line)
+        has_dt = _has_date(line)
+
+        if current_entry and has_dt and not current_entry.get("date") and not is_bullet:
+            current_entry["date"] = _extract_date_range(cleaned) or cleaned
+            continue
+
+        if current_entry and is_bullet:
+            current_entry["description"] = (current_entry["description"] + " " + cleaned).strip()
+            continue
+
+        if current_entry:
+            entries.append(current_entry)
+
+        date_val = _extract_date_range(cleaned) or ""
+        role = cleaned
+        org = ""
+        desc = ""
+
+        parts = [p.strip() for p in re.split(r'\s*[|–—,@]\s*', cleaned) if p.strip()]
+        if len(parts) >= 2:
+            role = parts[0]
+            org = parts[1]
+            if len(parts) > 2:
+                desc = " - ".join(parts[2:])
+
+        current_entry = {
+            "id": f"vol-{len(entries) + 1}",
+            "role": role,
+            "organization": org,
+            "date": date_val,
+            "description": desc,
+            "raw_text": line,
+        }
+
+    if current_entry:
+        entries.append(current_entry)
+
+    return entries
+
+
+def parse_training_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
+    """
+    Parse training/workshops into structured training entries.
+    """
+    if not raw_text or len(raw_text.strip()) < 8:
+        return []
+
+    lines = [l.strip() for l in raw_text.split("\n") if l.strip()]
+    entries: List[Dict[str, Any]] = []
+
+    for line in lines:
+        cleaned = _clean_bullet(line)
+        if len(cleaned) < 6:
+            continue
+
+        date_val = _extract_date_range(cleaned) or ""
+        name = cleaned
+        inst = ""
+        desc = cleaned
+
+        parts = [p.strip() for p in re.split(r'\s*[|–—,]\s*', cleaned) if p.strip()]
+        if len(parts) >= 2:
+            name = parts[0]
+            inst = parts[1]
+            if len(parts) > 2:
+                desc = " - ".join(parts[2:])
+
+        entries.append({
+            "id": f"train-{len(entries) + 1}",
+            "name": name,
+            "institution": inst,
+            "date": date_val,
+            "description": desc,
+            "raw_text": line,
+        })
+
+    return entries
+
+
+def parse_reference_entries(raw_text: Optional[str]) -> List[Dict[str, Any]]:
+    """
+    Parse references into structured reference entries.
+    Excludes generic 'available upon request' strings.
+    """
+    if not raw_text or len(raw_text.strip()) < 8:
+        return []
+
+    if re.search(r'available\s+upon\s+request', raw_text, re.IGNORECASE):
+        return []
+
+    lines = [l.strip() for l in raw_text.split("\n") if l.strip()]
+    entries: List[Dict[str, Any]] = []
+
+    for line in lines:
+        cleaned = _clean_bullet(line)
+        if len(cleaned) < 5 or re.search(r'available\s+upon\s+request', cleaned, re.IGNORECASE):
+            continue
+
+        email_m = re.search(r'[\w\.-]+@[\w\.-]+\.\w+', cleaned)
+        phone_m = re.search(r'\b(?:\+?\d{1,3}[\s\-]?)?\(?\d{2,5}\)?[\s\-]?\d{3,4}[\s\-]?\d{3,4}\b', cleaned)
+        contact = email_m.group(0) if email_m else (phone_m.group(0) if phone_m else "")
+
+        parts = [p.strip() for p in re.split(r'\s*[|–—,]\s*', cleaned) if p.strip()]
+        name = parts[0] if parts else cleaned
+        title = parts[1] if len(parts) > 1 else ""
+        company = parts[2] if len(parts) > 2 else ""
+
+        entries.append({
+            "id": f"ref-{len(entries) + 1}",
+            "name": name,
+            "title": title,
+            "company": company,
+            "contact": contact,
+            "raw_text": line,
+        })
+
+    return entries
+
+
+def parse_custom_section_entries(sections: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    Parse all non-standard / custom resume sections into canonical CustomSection items.
+    Preserves specialized sections like leadership, extracurricular, research, clinical training, etc.
+    """
+    standard_keys = {
+        "header", "summary", "experience", "education", "skills", "projects",
+        "certifications", "achievements", "publications", "languages",
+        "volunteer", "training", "references", "internships", "courses", "interests"
+    }
+
+    entries: List[Dict[str, Any]] = []
+    custom_list = sections.get("custom_sections", [])
+    if isinstance(custom_list, list):
+        for idx, item in enumerate(custom_list):
+            if isinstance(item, dict):
+                label = item.get("label") or item.get("key", "").replace("custom_", "").replace("_", " ").title()
+                content = item.get("content", "")
+                bullets = [_clean_bullet(l) for l in content.split("\n") if _is_bullet(l) or len(l.strip()) > 15]
+                entries.append({
+                    "id": f"custom-{idx + 1}",
+                    "title": label,
+                    "content": content,
+                    "items": bullets if bullets else ([content] if content else []),
+                })
+
+    for k, v in sections.items():
+        if k in standard_keys or k == "custom_sections":
+            continue
+        if isinstance(v, str) and len(v.strip()) > 5:
+            title = k.replace("custom_", "").replace("_", " ").title()
+            bullets = [_clean_bullet(l) for l in v.split("\n") if _is_bullet(l) or len(l.strip()) > 15]
+            if not any(e["title"].lower() == title.lower() for e in entries):
+                entries.append({
+                    "id": f"custom-{len(entries) + 1}",
+                    "title": title,
+                    "content": v.strip(),
+                    "items": bullets if bullets else [v.strip()],
+                })
+
+    return entries
+
+
+def get_structured_sections(sections: Dict[str, Any]) -> Dict[str, Any]:
     """
     Main entry point: Takes raw sections dict and returns structured parsing for all sections.
     """
     experience_entries = parse_experience_entries(sections.get("experience"))
     project_entries = parse_project_entries(sections.get("projects"))
+    education_entries = parse_education_entries(sections.get("education"))
+    certification_entries = parse_certification_entries(sections.get("certifications"))
+    achievement_entries = parse_achievement_entries(sections.get("achievements"))
+    publication_entries = parse_publication_entries(sections.get("publications"))
+    volunteer_entries = parse_volunteer_entries(sections.get("volunteer"))
+    training_entries = parse_training_entries(sections.get("training"))
+    reference_entries = parse_reference_entries(sections.get("references"))
+    custom_entries = parse_custom_section_entries(sections)
 
     all_exp_bullets = [b for e in experience_entries for b in e.get("bullets", [])]
     all_proj_bullets = [b for p in project_entries for b in p.get("bullets", [])]
@@ -504,8 +985,40 @@ def get_structured_sections(sections: Dict[str, str]) -> Dict[str, Any]:
             "total_bullets": len(all_proj_bullets),
             "total_metrics": len(set(all_proj_metrics)),
         },
+        "education": {
+            "entries": education_entries,
+            "entry_count": len(education_entries),
+        },
+        "certifications": {
+            "entries": certification_entries,
+            "entry_count": len(certification_entries),
+        },
+        "achievements": {
+            "entries": achievement_entries,
+            "entry_count": len(achievement_entries),
+        },
+        "publications": {
+            "entries": publication_entries,
+            "entry_count": len(publication_entries),
+        },
+        "volunteer": {
+            "entries": volunteer_entries,
+            "entry_count": len(volunteer_entries),
+        },
+        "training": {
+            "entries": training_entries,
+            "entry_count": len(training_entries),
+        },
+        "references": {
+            "entries": reference_entries,
+            "entry_count": len(reference_entries),
+        },
+        "custom_sections": {
+            "entries": custom_entries,
+            "entry_count": len(custom_entries),
+        },
         "global_stats": {
-            "total_entries": len(experience_entries) + len(project_entries),
+            "total_entries": len(experience_entries) + len(project_entries) + len(education_entries),
             "total_bullets": total_bullets,
             "total_metrics": total_metrics,
             "quantification_rate": quantification_rate,
