@@ -152,10 +152,10 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                 </div>
 
                 {isExpanded && (
-                  <div className="p-3.5 space-y-3 border-t border-[#E9E2FF] bg-white">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-4 space-y-3.5 border-t border-[#E9E2FF] bg-white">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Degree <span className="text-[#6941F5] font-bold">*</span>
                         </label>
                         <input
@@ -163,12 +163,12 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                           value={edu.degree || ""}
                           onChange={(e) => handleUpdateField(edu.id, "degree", e.target.value)}
                           placeholder="e.g. Bachelor of Science"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Field of Study / Major
                         </label>
                         <input
@@ -176,13 +176,13 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                           value={edu.field || ""}
                           onChange={(e) => handleUpdateField(edu.id, "field", e.target.value)}
                           placeholder="e.g. Computer Science"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                      <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                         Institution / University <span className="text-[#6941F5] font-bold">*</span>
                       </label>
                       <input
@@ -190,13 +190,13 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                         value={edu.institution || ""}
                         onChange={(e) => handleUpdateField(edu.id, "institution", e.target.value)}
                         placeholder="e.g. Stanford University"
-                        className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                        className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                       />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Location
                         </label>
                         <input
@@ -204,12 +204,12 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                           value={edu.location || ""}
                           onChange={(e) => handleUpdateField(edu.id, "location", e.target.value)}
                           placeholder="Stanford, CA"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Graduation Year
                         </label>
                         <input
@@ -217,12 +217,12 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                           value={edu.endDate || ""}
                           onChange={(e) => handleUpdateField(edu.id, "endDate", e.target.value)}
                           placeholder="2020 (or May 2024)"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           GPA / Honors (Optional)
                         </label>
                         <input
@@ -230,7 +230,7 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                           value={edu.grade || ""}
                           onChange={(e) => handleUpdateField(edu.id, "grade", e.target.value)}
                           placeholder="e.g. 3.9 / 4.0 or Cum Laude"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
                     </div>

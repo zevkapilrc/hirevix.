@@ -134,7 +134,7 @@ export function VolunteerEditor({
               {isExpanded && (
                 <div className="p-3.5 pt-0 border-t border-[#E9E2FF] mt-1 space-y-3 bg-white">
                   <div className="pt-2">
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                       Volunteer Role / Title <span className="text-[#6941F5] font-bold">*</span>
                     </label>
                     <input
@@ -142,54 +142,54 @@ export function VolunteerEditor({
                       value={item.role}
                       onChange={(e) => handleUpdate(item.id, { role: e.target.value })}
                       placeholder="e.g. Open Source Mentor & Contributor"
-                      className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                      className="w-full h-11 px-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                      <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                         Organization
                       </label>
                       <div className="relative">
-                        <Building className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#51607A]/70" />
+                        <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#51607A]/70" />
                         <input
                           type="text"
                           value={item.organization}
                           onChange={(e) => handleUpdate(item.id, { organization: e.target.value })}
                           placeholder="e.g. Non-profit / Open Source Org"
-                          className="w-full h-9.5 pl-8 pr-3 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                          className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                      <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                         Timeline
                       </label>
                       <div className="relative">
-                        <Calendar className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#51607A]/70" />
+                        <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#51607A]/70" />
                         <input
                           type="text"
                           value={item.date}
                           onChange={(e) => handleUpdate(item.id, { date: e.target.value })}
                           placeholder="2022 - Present"
-                          className="w-full h-9.5 pl-8 pr-3 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                          className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                         />
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                       Description of Impact
                     </label>
                     <textarea
-                      rows={2}
+                      rows={3}
                       value={item.description || ""}
                       onChange={(e) => handleUpdate(item.id, { description: e.target.value })}
                       placeholder="Mentored junior engineers and contributed bug fixes to core open source repositories..."
-                      className="w-full p-2.5 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-none font-medium placeholder:text-[#51607A]/50"
+                      className="w-full p-3 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-y font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                     />
                   </div>
                 </div>

@@ -19,6 +19,7 @@ export interface TemplatePreviewProps {
   fallbackData?: any;
   className?: string;
   priority?: boolean;
+  forceImage?: boolean;
 }
 
 export function TemplatePreview({
@@ -30,6 +31,7 @@ export function TemplatePreview({
   className = "",
   previewUrl,
   priority = false,
+  forceImage = false,
 }: TemplatePreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.35);
@@ -61,8 +63,8 @@ export function TemplatePreview({
   const [imgFailed, setImgFailed] = useState(false);
   const imageSrc = previewUrl || `/templates/previews/${id}.svg`;
 
-  // When logged in with candidate data, render live with user resume; otherwise show preview image (with live fallback on error)
-  const showLiveRenderer = (category === "resume" && isPersonalized) || imgFailed;
+  // When forceImage is requested, prioritize showing the crisp preview graphic
+  const showLiveRenderer = !forceImage && (((category === "resume" && isPersonalized && !previewUrl)) || imgFailed);
 
   return (
     <div

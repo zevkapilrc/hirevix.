@@ -81,7 +81,7 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
 
         {/* Full Name */}
         <div className="flex-1 min-w-0">
-          <label className="block text-xs font-semibold text-[#17143F] mb-1">
+          <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
             Full Name <span className="text-[#6941F5] font-bold">*</span>
           </label>
           <div className="relative">
@@ -90,16 +90,16 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
               value={personalInfo.fullName || ""}
               onChange={(e) => onChange({ fullName: e.target.value })}
               placeholder="e.g. Alex Mercer"
-              className="w-full h-9.5 pl-9 pr-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+              className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
             />
-            <User size={14} className="absolute left-3 top-2.5 text-[#51607A]/70 pointer-events-none" />
+            <User size={16} className="absolute left-3.5 top-3 text-[#51607A]/70 pointer-events-none" />
           </div>
         </div>
       </div>
 
       {/* Professional Title */}
       <div>
-        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
           Professional Title <span className="text-[#6941F5] font-bold">*</span>
         </label>
         <input
@@ -107,14 +107,14 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
           value={personalInfo.professionalTitle || ""}
           onChange={(e) => onChange({ professionalTitle: e.target.value })}
           placeholder="e.g. Senior Software Engineer / Distributed Systems"
-          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
         />
       </div>
 
       {/* Email & Phone Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-[#17143F] mb-1">
+          <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
             Email Address <span className="text-[#6941F5] font-bold">*</span>
           </label>
           <div className="relative">
@@ -123,14 +123,14 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
               value={personalInfo.email || ""}
               onChange={(e) => onChange({ email: e.target.value })}
               placeholder="alex.mercer@example.com"
-              className="w-full h-9.5 pl-9 pr-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+              className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
             />
-            <Mail size={14} className="absolute left-3 top-2.5 text-[#51607A]/70 pointer-events-none" />
+            <Mail size={16} className="absolute left-3.5 top-3 text-[#51607A]/70 pointer-events-none" />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#17143F] mb-1">
+          <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
             Phone Number <span className="text-[#6941F5] font-bold">*</span>
           </label>
           <div className="relative">
@@ -139,17 +139,17 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
               value={personalInfo.phone || ""}
               onChange={(e) => onChange({ phone: e.target.value })}
               placeholder="+1 (555) 019-2834"
-              className="w-full h-9.5 pl-9 pr-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+              className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
             />
-            <Phone size={14} className="absolute left-3 top-2.5 text-[#51607A]/70 pointer-events-none" />
+            <Phone size={16} className="absolute left-3.5 top-3 text-[#51607A]/70 pointer-events-none" />
           </div>
         </div>
       </div>
 
       {/* Location & LinkedIn */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="block text-xs font-semibold text-[#17143F] mb-1">
+          <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
             Location (City, Country / Remote)
           </label>
           <div className="relative">
@@ -158,14 +158,14 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
               value={personalInfo.location || ""}
               onChange={(e) => onChange({ location: e.target.value })}
               placeholder="San Francisco, CA (or Remote)"
-              className="w-full h-9.5 pl-9 pr-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+              className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
             />
-            <MapPin size={14} className="absolute left-3 top-2.5 text-[#51607A]/70 pointer-events-none" />
+            <MapPin size={16} className="absolute left-3.5 top-3 text-[#51607A]/70 pointer-events-none" />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#17143F] mb-1">
+          <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
             LinkedIn Profile
           </label>
           <div className="relative">
@@ -174,9 +174,9 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
               value={personalInfo.linkedin || ""}
               onChange={(e) => onChange({ linkedin: e.target.value })}
               placeholder="linkedin.com/in/username"
-              className="w-full h-9.5 pl-9 pr-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+              className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
             />
-            <LinkedinIcon size={14} className="absolute left-3 top-2.5 text-[#51607A]/70 pointer-events-none" />
+            <LinkedinIcon size={16} className="absolute left-3.5 top-3 text-[#51607A]/70 pointer-events-none" />
           </div>
         </div>
       </div>
@@ -194,9 +194,9 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
         </button>
 
         {showAdvancedLinks && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#E9E2FF] animate-in fade-in duration-150">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-3 pt-3 border-t border-[#E9E2FF] animate-in fade-in duration-150">
             <div>
-              <label className="block text-xs font-semibold text-[#17143F] mb-1">
+              <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                 Portfolio / Website
               </label>
               <div className="relative">
@@ -205,14 +205,14 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
                   value={personalInfo.portfolio || ""}
                   onChange={(e) => onChange({ portfolio: e.target.value })}
                   placeholder="https://yourdomain.com"
-                  className="w-full h-9.5 pl-9 pr-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                  className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                 />
-                <Globe size={14} className="absolute left-3 top-2.5 text-[#51607A]/70 pointer-events-none" />
+                <Globe size={16} className="absolute left-3.5 top-3 text-[#51607A]/70 pointer-events-none" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#17143F] mb-1">
+              <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                 GitHub Profile
               </label>
               <div className="relative">
@@ -221,9 +221,9 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
                   value={personalInfo.github || ""}
                   onChange={(e) => onChange({ github: e.target.value })}
                   placeholder="github.com/username"
-                  className="w-full h-9.5 pl-9 pr-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                  className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                 />
-                <GithubIcon size={14} className="absolute left-3 top-2.5 text-[#51607A]/70 pointer-events-none" />
+                <GithubIcon size={16} className="absolute left-3.5 top-3 text-[#51607A]/70 pointer-events-none" />
               </div>
             </div>
           </div>

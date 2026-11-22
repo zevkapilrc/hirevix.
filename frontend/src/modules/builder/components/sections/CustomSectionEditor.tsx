@@ -155,7 +155,7 @@ export function CustomSectionEditor({
               {isExpanded && (
                 <div className="p-3.5 pt-0 border-t border-[#E9E2FF] mt-1 space-y-3 bg-white">
                   <div className="pt-2">
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                       Section Title <span className="text-[#6941F5] font-bold">*</span>
                     </label>
                     <input
@@ -163,27 +163,27 @@ export function CustomSectionEditor({
                       value={sec.title}
                       onChange={(e) => handleUpdate(sec.id, { title: e.target.value })}
                       placeholder="e.g. Speaking Engagements & Conferences"
-                      className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                      className="w-full h-11 px-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                       Optional Introductory Note
                     </label>
                     <textarea
-                      rows={2}
+                      rows={3}
                       value={sec.content}
                       onChange={(e) => handleUpdate(sec.id, { content: e.target.value })}
                       placeholder="Invited keynote speaker at regional technology symposiums..."
-                      className="w-full p-2.5 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-none font-medium placeholder:text-[#51607A]/50"
+                      className="w-full p-3 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-y font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                     />
                   </div>
 
                   {/* Bullet items */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-semibold text-[#17143F]">
+                      <label className="text-[13px] font-semibold text-[#17143F]">
                         Bullet Points
                       </label>
                       <button
@@ -196,10 +196,10 @@ export function CustomSectionEditor({
                       </button>
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {(sec.items || []).map((bullet, bIdx) => (
-                        <div key={bIdx} className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5] shrink-0" />
+                        <div key={bIdx} className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-[#6941F5] shrink-0" />
                           <input
                             type="text"
                             value={bullet}
@@ -207,14 +207,14 @@ export function CustomSectionEditor({
                               handleUpdateBullet(sec.id, bIdx, e.target.value)
                             }
                             placeholder="Detail item..."
-                            className="flex-1 h-9 px-3 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                            className="flex-1 h-11 px-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                           />
                           <button
                             type="button"
                             onClick={() => handleDeleteBullet(sec.id, bIdx)}
-                            className="p-1.5 rounded-lg text-[#51607A] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer border-none bg-transparent"
+                            className="p-2 rounded-lg text-[#51607A] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer border-none bg-transparent"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
                       ))}

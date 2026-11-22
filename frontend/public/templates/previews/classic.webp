@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <g transform="translate(60, 50)" class="font-sans">
+      <!-- Header -->
+      <text x="0" y="24" class="bold" font-size="24" fill="#111827">ALEX MORGAN</text>
+      <text x="0" y="44" class="medium" font-size="11" fill="#4B5563">Bengaluru, India • alex.morgan@hirevix.demo • +91 98765 43210 • linkedin.com/in/alexmorgan • github.com/alexmorgan</text>
+      <line x1="0" y1="56" x2="680" y2="56" stroke="#D1D5DB" stroke-width="1.5" />
+
+      <!-- Summary -->
+      <text x="0" y="80" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">PROFESSIONAL SUMMARY</text>
+      <line x1="0" y1="88" x2="680" y2="88" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="106" class="regular" font-size="10.5" fill="#374151">Results-driven AI &amp; Software Systems Architect with 5+ years of experience designing and deploying production-grade distributed</text>
+      <text x="0" y="122" class="regular" font-size="10.5" fill="#374151">machine learning pipelines, high-throughput microservices, and reliable cloud infrastructures. Proven track record leading squads,</text>
+      <text x="0" y="138" class="regular" font-size="10.5" fill="#374151">reducing inference latency by 44%, and engineering automated CI/CD evaluation harnesses processing 12M daily requests.</text>
+
+      <!-- Skills -->
+      <text x="0" y="174" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">TECHNICAL SKILLS &amp; CORE COMPETENCIES</text>
+      <line x1="0" y1="182" x2="680" y2="182" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="200" class="semibold" font-size="10.5" fill="#111827">Programming Languages: <tspan class="regular" fill="#4B5563">Python, TypeScript, SQL, Go, C++, Java, Bash</tspan></text>
+      <text x="0" y="218" class="semibold" font-size="10.5" fill="#111827">AI &amp; Machine Learning: <tspan class="regular" fill="#4B5563">PyTorch, Hugging Face, LangChain, vLLM, TensorRT, Scikit-Learn, VectorDB</tspan></text>
+      <text x="0" y="236" class="semibold" font-size="10.5" fill="#111827">Cloud &amp; DevOps: <tspan class="regular" fill="#4B5563">AWS (ECS, S3, SageMaker), Docker, Kubernetes, CI/CD, Terraform, Prometheus</tspan></text>
+      <text x="0" y="254" class="semibold" font-size="10.5" fill="#111827">Databases &amp; Messaging: <tspan class="regular" fill="#4B5563">PostgreSQL, Redis, Apache Kafka, Elasticsearch, DynamoDB</tspan></text>
+
+      <!-- Experience -->
+      <text x="0" y="290" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">PROFESSIONAL EXPERIENCE</text>
+      <line x1="0" y1="298" x2="680" y2="298" stroke="#E5E7EB" stroke-width="1" />
+
+      <!-- Job 1 -->
+      <text x="0" y="320" class="bold" font-size="11.5" fill="#111827">Staff AI Systems Engineer — NeuralScale Technologies</text>
+      <text x="680" y="320" class="medium" font-size="10.5" fill="#6B7280" text-anchor="end">2022 – Present | Bengaluru, India</text>
+      <circle cx="6" cy="338" r="2" fill="#111827" />
+      <text x="16" y="342" class="regular" font-size="10" fill="#374151">Architected distributed RAG inference pipeline reducing p99 latency by 44% across 12M monthly API queries.</text>
+      <circle cx="6" cy="356" r="2" fill="#111827" />
+      <text x="16" y="360" class="regular" font-size="10" fill="#374151">Trained and quantized domain-specific embedding models boosting enterprise search retrieval precision from 82% to 95%.</text>
+      <circle cx="6" cy="374" r="2" fill="#111827" />
+      <text x="16" y="378" class="regular" font-size="10" fill="#374151">Orchestrated multi-tenant GPU inference clusters on AWS EKS, slashing operational compute spend by $140,000 annually.</text>
+      <circle cx="6" cy="392" r="2" fill="#111827" />
+      <text x="16" y="396" class="regular" font-size="10" fill="#374151">Mentored 6 software engineers and standardized telemetry observability dashboards using Grafana and OpenTelemetry.</text>
+
+      <!-- Job 2 -->
+      <text x="0" y="430" class="bold" font-size="11.5" fill="#111827">Senior Machine Learning Engineer — CloudVector Analytics</text>
+      <text x="680" y="430" class="medium" font-size="10.5" fill="#6B7280" text-anchor="end">2020 – 2022 | Hyderabad, India</text>
+      <circle cx="6" cy="448" r="2" fill="#111827" />
+      <text x="16" y="452" class="regular" font-size="10" fill="#374151">Constructed real-time streaming data ingestion pipeline ingesting 3TB daily logs over Apache Kafka with 99.99% availability.</text>
+      <circle cx="6" cy="466" r="2" fill="#111827" />
+      <text x="16" y="470" class="regular" font-size="10" fill="#374151">Deployed semantic caching layer in Redis, decreasing repetitive LLM token generation expenditure by 36%.</text>
+      <circle cx="6" cy="484" r="2" fill="#111827" />
+      <text x="16" y="488" class="regular" font-size="10" fill="#374151">Collaborated with product teams to ship automated customer churn detection models yielding 91% predictive accuracy.</text>
+
+      <!-- Job 3 -->
+      <text x="0" y="522" class="bold" font-size="11.5" fill="#111827">Software Development Engineer — Apex Infotech Systems</text>
+      <text x="680" y="522" class="medium" font-size="10.5" fill="#6B7280" text-anchor="end">2018 – 2020 | Pune, India</text>
+      <circle cx="6" cy="540" r="2" fill="#111827" />
+      <text x="16" y="544" class="regular" font-size="10" fill="#374151">Engineered resilient REST and gRPC microservices using Python and PostgreSQL serving 40,000 active concurrent users.</text>
+      <circle cx="6" cy="558" r="2" fill="#111827" />
+      <text x="16" y="562" class="regular" font-size="10" fill="#374151">Refactored legacy monolith into Docker containers, accelerating squad release deployment cycles from bi-weekly to daily.</text>
+
+      <!-- Projects -->
+      <text x="0" y="600" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">KEY TECHNICAL PROJECTS &amp; OPEN SOURCE</text>
+      <line x1="0" y1="608" x2="680" y2="608" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="628" class="bold" font-size="11" fill="#111827">Hirevix Career Intelligence Engine (Lead Maintainer)</text>
+      <text x="680" y="628" class="medium" font-size="10" fill="#6B7280" text-anchor="end">Python, FastAPI, VectorDB, Next.js</text>
+      <circle cx="6" cy="646" r="2" fill="#111827" />
+      <text x="16" y="650" class="regular" font-size="10" fill="#374151">Built an open-source deterministic resume parsing engine with 1,800+ GitHub stars, achieving 99.8% field extraction accuracy.</text>
+      
+      <text x="0" y="674" class="bold" font-size="11" fill="#111827">Distributed Vector Cache Proxy</text>
+      <text x="680" y="674" class="medium" font-size="10" fill="#6B7280" text-anchor="end">Go, Redis, Qdrant, Docker</text>
+      <circle cx="6" cy="692" r="2" fill="#111827" />
+      <text x="16" y="696" class="regular" font-size="10" fill="#374151">Engineered high-performance reverse proxy for similarity caching, handling 8,000 RPS with sub-5ms lookup latency.</text>
+
+      <!-- Education -->
+      <text x="0" y="736" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">EDUCATION &amp; ACADEMIC CREDENTIALS</text>
+      <line x1="0" y1="744" x2="680" y2="744" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="764" class="bold" font-size="11" fill="#111827">Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering</text>
+      <text x="680" y="764" class="medium" font-size="10.5" fill="#6B7280" text-anchor="end">2014 – 2018</text>
+      <text x="0" y="780" class="medium" font-size="10" fill="#4B5563">National Institute of Technology (NIT) • First Class with Distinction (CGPA: 8.9 / 10.0)</text>
+
+      <!-- Certifications -->
+      <text x="0" y="818" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">HONORS, AWARDS &amp; CERTIFICATIONS</text>
+      <line x1="0" y1="826" x2="680" y2="826" stroke="#E5E7EB" stroke-width="1" />
+      <text x="0" y="846" class="regular" font-size="10" fill="#374151">• <tspan class="semibold">AWS Certified Solutions Architect – Professional</tspan> (Validation ID: AWS-84920482)</text>
+      <text x="0" y="864" class="regular" font-size="10" fill="#374151">• <tspan class="semibold">Deep Learning Specialization</tspan> by Andrew Ng (DeepLearning.AI / Coursera)</text>
+      <text x="0" y="882" class="regular" font-size="10" fill="#374151">• 1st Place Winner — All-India Smart Systems Hackathon (Over 800 participating teams)</text>
+      <text x="0" y="900" class="regular" font-size="10" fill="#374151">• Speaker at PyData 2023: "Scaling Inference Pipelines with Speculative Decoding and Quantization"</text>
+    </g>
+  
+</svg>

@@ -227,9 +227,9 @@ export function ProjectsEditor({
               {/* Collapsible Content */}
               {isExpanded && (
                 <div className="p-3.5 pt-0 border-t border-[#E9E2FF] mt-1 space-y-3 bg-white">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                      <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                         Project Name <span className="text-[#6941F5] font-bold">*</span>
                       </label>
                       <input
@@ -239,16 +239,16 @@ export function ProjectsEditor({
                           handleUpdateProject(proj.id, { name: e.target.value })
                         }
                         placeholder="e.g. Distributed Stream Analytics Platform"
-                        className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                        className="w-full h-11 px-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                      <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                         Live Demo URL
                       </label>
                       <div className="relative">
-                        <ExternalLink className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#51607A]/70" />
+                        <ExternalLink className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#51607A]/70" />
                         <input
                           type="url"
                           value={proj.url || ""}
@@ -256,17 +256,17 @@ export function ProjectsEditor({
                             handleUpdateProject(proj.id, { url: e.target.value })
                           }
                           placeholder="https://..."
-                          className="w-full h-9.5 pl-8 pr-3 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                          className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                      <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                         Source Code / GitHub
                       </label>
                       <div className="relative">
-                        <GithubIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#51607A]/70" />
+                        <GithubIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A]/70" />
                         <input
                           type="url"
                           value={proj.github || ""}
@@ -274,7 +274,7 @@ export function ProjectsEditor({
                             handleUpdateProject(proj.id, { github: e.target.value })
                           }
                           placeholder="github.com/..."
-                          className="w-full h-9.5 pl-8 pr-3 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                          className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                         />
                       </div>
                     </div>
@@ -282,14 +282,14 @@ export function ProjectsEditor({
 
                   {/* Technologies Tags */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1.5">
+                    <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                       Technologies & Tools
                     </label>
                     <div className="flex flex-wrap gap-1.5 mb-2">
                       {(proj.technologies || []).map((tech) => (
                         <span
                           key={tech}
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#F0ECFF] text-[#6941F5] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F0ECFF] text-[#6941F5] text-xs font-semibold"
                         >
                           {tech}
                           <button
@@ -304,7 +304,7 @@ export function ProjectsEditor({
                     </div>
                     <div className="flex gap-2">
                       <div className="relative flex-1">
-                        <Code2 className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#51607A]/70" />
+                        <Code2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#51607A]/70" />
                         <input
                           type="text"
                           value={techInputs[proj.id] || ""}
@@ -318,13 +318,13 @@ export function ProjectsEditor({
                             }
                           }}
                           placeholder="Type tech (e.g. Next.js, Redis) & press Enter"
-                          className="w-full h-9 pl-8 pr-3 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50"
+                          className="w-full h-11 pl-10 pr-3.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                         />
                       </div>
                       <button
                         type="button"
                         onClick={() => handleAddTech(proj.id)}
-                        className="h-9 px-3 rounded-xl bg-[#F0ECFF] text-[#6941F5] hover:bg-[#6941F5] hover:text-white border border-[#6941F5]/25 text-xs font-semibold transition-colors cursor-pointer"
+                        className="h-11 px-4 rounded-xl bg-[#F0ECFF] text-[#6941F5] hover:bg-[#6941F5] hover:text-white border border-[#6941F5]/25 text-xs font-bold transition-colors cursor-pointer shrink-0 shadow-2xs"
                       >
                         Add
                       </button>
@@ -333,8 +333,8 @@ export function ProjectsEditor({
 
                   {/* Summary / Description */}
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-semibold text-[#17143F]">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="text-[13px] font-semibold text-[#17143F]">
                         Overview / Scope
                       </label>
                       {onAIImprove && (
@@ -355,20 +355,20 @@ export function ProjectsEditor({
                       )}
                     </div>
                     <textarea
-                      rows={2}
+                      rows={3}
                       value={proj.description}
                       onChange={(e) =>
                         handleUpdateProject(proj.id, { description: e.target.value })
                       }
                       placeholder="Brief 1-2 sentence overview of the project architecture and goal..."
-                      className="w-full p-2.5 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-none font-medium placeholder:text-[#51607A]/50"
+                      className="w-full p-3 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-y font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                     />
                   </div>
 
                   {/* Bullet Points / Achievements */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-semibold text-[#17143F]">
+                      <label className="text-[13px] font-semibold text-[#17143F]">
                         Key Features & Metrics
                       </label>
                       <button
@@ -381,18 +381,18 @@ export function ProjectsEditor({
                       </button>
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {(proj.achievements || []).map((bullet, bIdx) => (
-                        <div key={bIdx} className="flex items-start gap-1.5 group">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5] mt-2.5 shrink-0" />
+                        <div key={bIdx} className="flex items-start gap-2 group">
+                          <span className="w-2 h-2 rounded-full bg-[#6941F5] mt-3 shrink-0" />
                           <textarea
-                            rows={1}
+                            rows={2}
                             value={bullet}
                             onChange={(e) =>
                               handleUpdateBullet(proj.id, bIdx, e.target.value)
                             }
                             placeholder="Engineered real-time data ingestion pipeline handling 100K+ events/sec..."
-                            className="flex-1 p-2 text-xs sm:text-[13px] rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-none font-medium placeholder:text-[#51607A]/50"
+                            className="flex-1 p-2.5 text-sm rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-y font-medium placeholder:text-[#51607A]/50 shadow-2xs"
                           />
                           {onAIImprove && (
                             <button
@@ -405,18 +405,18 @@ export function ProjectsEditor({
                                 }
                               }}
                               title="Refine bullet with STAR metrics"
-                              className="p-1.5 rounded-lg text-[#51607A] hover:text-[#6941F5] hover:bg-[#F0ECFF] transition-colors shrink-0 cursor-pointer border-none bg-transparent"
+                              className="p-2 rounded-lg text-[#51607A] hover:text-[#6941F5] hover:bg-[#F0ECFF] transition-colors shrink-0 cursor-pointer border-none bg-transparent mt-1"
                             >
-                              <FileEdit className="w-3.5 h-3.5" />
+                              <FileEdit className="w-4 h-4" />
                             </button>
                           )}
                           <button
                             type="button"
                             onClick={() => handleDeleteBullet(proj.id, bIdx)}
                             title="Remove bullet"
-                            className="p-1.5 rounded-lg text-[#51607A] hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer border-none bg-transparent"
+                            className="p-2 rounded-lg text-[#51607A] hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer border-none bg-transparent mt-1"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
                       ))}

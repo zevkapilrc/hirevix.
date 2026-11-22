@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1130" viewBox="0 0 800 1130" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; }
+      .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif; letter-spacing: -0.02em; }
+      .font-serif { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .medium { font-weight: 500; }
+      .regular { font-weight: 400; }
+    </style>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="800" height="1130" fill="url(#bgGrad)" />
+  <rect width="800" height="1130" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+  
+    <g transform="translate(60, 45)" class="font-sans">
+      <!-- Centered Header with Burgundy Bar -->
+      <g transform="translate(340, 25)">
+        <text x="0" y="0" class="bold font-serif" font-size="24" fill="#111827" text-anchor="middle" letter-spacing="1">ALEX MORGAN</text>
+        <text x="0" y="20" class="semibold" font-size="11.5" fill="#6E1423" text-anchor="middle" letter-spacing="1.5">VICE PRESIDENT OF ENGINEERING &amp; ENTERPRISE SYSTEMS</text>
+        <text x="0" y="38" class="regular" font-size="10" fill="#4B5563" text-anchor="middle">alex.morgan@hirevix.demo | +91 98765 43210 | Bengaluru, India | linkedin.com/in/alexmorgan</text>
+      </g>
+      <line x1="120" y1="78" x2="560" y2="78" stroke="#6E1423" stroke-width="2" />
+
+      <!-- Executive Profile -->
+      <text x="0" y="108" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">EXECUTIVE PROFILE</text>
+      <line x1="0" y1="116" x2="680" y2="116" stroke="#D1D5DB" stroke-width="1" />
+      <text x="0" y="134" class="regular" font-size="10" fill="#374151">Enterprise technology executive with 8+ years leading multi-disciplinary engineering organizations, driving digital transformation,</text>
+      <text x="0" y="150" class="regular" font-size="10" fill="#374151">and delivering $40M+ in commercial revenue value. Deep architectural governance in AI platforms, distributed cloud systems,</text>
+      <text x="0" y="166" class="regular" font-size="10" fill="#374151">and SOC2/ISO-compliant infrastructure across banking, fintech, and enterprise SaaS.</text>
+
+      <!-- Executive Competencies -->
+      <text x="0" y="200" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">EXECUTIVE CORE COMPETENCIES</text>
+      <line x1="0" y1="208" x2="680" y2="208" stroke="#D1D5DB" stroke-width="1" />
+      <g transform="translate(0, 220)">
+        <rect x="0" y="0" width="220" height="20" rx="3" fill="#F8FAFC" stroke="#E2E8F0" />
+                  <text x="8" y="14" class="medium" font-size="9.5" fill="#1E293B">✓ Global Squad Leadership (80+ FTE)</text><rect x="230" y="0" width="220" height="20" rx="3" fill="#F8FAFC" stroke="#E2E8F0" />
+                  <text x="238" y="14" class="medium" font-size="9.5" fill="#1E293B">✓ AI &amp; Data Transformation</text><rect x="460" y="0" width="220" height="20" rx="3" fill="#F8FAFC" stroke="#E2E8F0" />
+                  <text x="468" y="14" class="medium" font-size="9.5" fill="#1E293B">✓ P&amp;L &amp; Capex/Opex Budgeting</text><rect x="0" y="26" width="220" height="20" rx="3" fill="#F8FAFC" stroke="#E2E8F0" />
+                  <text x="8" y="40" class="medium" font-size="9.5" fill="#1E293B">✓ Enterprise Architecture Governance</text><rect x="230" y="26" width="220" height="20" rx="3" fill="#F8FAFC" stroke="#E2E8F0" />
+                  <text x="238" y="40" class="medium" font-size="9.5" fill="#1E293B">✓ Cloud Infrastructure Optimization</text><rect x="460" y="26" width="220" height="20" rx="3" fill="#F8FAFC" stroke="#E2E8F0" />
+                  <text x="468" y="40" class="medium" font-size="9.5" fill="#1E293B">✓ Executive Board Advisory</text>
+      </g>
+
+      <!-- Professional Experience -->
+      <text x="0" y="295" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">LEADERSHIP &amp; PROFESSIONAL EXPERIENCE</text>
+      <line x1="0" y1="303" x2="680" y2="303" stroke="#D1D5DB" stroke-width="1" />
+
+      <text x="0" y="324" class="bold" font-size="11.5" fill="#111827">Vice President of Technology &amp; Engineering — FinMetric Global</text>
+      <text x="680" y="324" class="medium" font-size="10" fill="#6B7280" text-anchor="end">2021 – Present | Bengaluru</text>
+      <text x="12" y="342" class="regular" font-size="9.8" fill="#374151">• Governed engineering roadmaps across 5 squads (65 engineers), delivering real-time credit scoring processing $60M daily volume.</text>
+      <text x="12" y="358" class="regular" font-size="9.8" fill="#374151">• Reduced cloud infrastructure operational expenditures by 32% ($480,000/yr) through automated FinOps orchestration.</text>
+      <text x="12" y="374" class="regular" font-size="9.8" fill="#374151">• Championed company-wide SOC2 Type II and ISO 27001 data compliance certification with zero critical vulnerabilities.</text>
+
+      <text x="0" y="408" class="bold" font-size="11.5" fill="#111827">Director of Software Architecture — CloudVector Analytics</text>
+      <text x="680" y="408" class="medium" font-size="10" fill="#6B7280" text-anchor="end">2018 – 2021 | Hyderabad</text>
+      <text x="12" y="426" class="regular" font-size="9.8" fill="#374151">• Re-architected core analytics ingestion pipeline scaling from 500k to 12M events per second with 99.995% uptime.</text>
+      <text x="12" y="442" class="regular" font-size="9.8" fill="#374151">• Formulated developer career progression matrix, reducing technical engineering turnover from 24% to 7% over 3 years.</text>
+
+      <!-- Board &amp; Governance -->
+      <text x="0" y="478" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">BOARD ADVISORY &amp; GOVERNANCE</text>
+      <line x1="0" y1="486" x2="680" y2="486" stroke="#D1D5DB" stroke-width="1" />
+      <text x="0" y="506" class="bold" font-size="10.5" fill="#111827">Technical Advisory Board Member — VectorScale Ventures</text>
+      <text x="680" y="506" class="medium" font-size="10" fill="#6B7280" text-anchor="end">2022 – Present</text>
+      <text x="12" y="524" class="regular" font-size="9.8" fill="#374151">• Advise 6 portfolio enterprise SaaS startups on cloud migration, AI safety frameworks, and tech organizational scaling.</text>
+
+      <!-- Academic Background -->
+      <text x="0" y="558" class="bold" font-size="11.5" fill="#111827" letter-spacing="1">ACADEMIC BACKGROUND &amp; HONORS</text>
+      <line x1="0" y1="566" x2="680" y2="566" stroke="#D1D5DB" stroke-width="1" />
+      <text x="0" y="586" class="bold" font-size="10.5" fill="#111827">Executive Master of Business Administration (EMBA) — Technology Management</text>
+      <text x="680" y="586" class="medium" font-size="10" fill="#6B7280" text-anchor="end">2019 – 2021</text>
+      <text x="0" y="608" class="bold" font-size="10.5" fill="#111827">B.Tech in Computer Science &amp; Engineering — National Institute of Technology</text>
+      <text x="680" y="608" class="medium" font-size="10" fill="#6B7280" text-anchor="end">2012 – 2016</text>
+    </g>
+  
+</svg>

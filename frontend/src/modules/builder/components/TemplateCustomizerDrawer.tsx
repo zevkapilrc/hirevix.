@@ -18,6 +18,7 @@ import {
   RESUME_BUILDER_THEMES,
 } from "@/src/modules/templates/types/template-types";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
+import { TemplatePreview } from "@/src/modules/templates/components/TemplatePreview";
 
 interface TemplateCustomizerDrawerProps {
   isOpen: boolean;
@@ -185,17 +186,29 @@ export function TemplateCustomizerDrawer({
                     <div
                       key={t.id}
                       onClick={() => onSelectTemplate(t.id)}
-                      className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+                      className={`group p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                         isSelected
-                          ? "bg-[#F0ECFF]/30 border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-sm"
+                          ? "bg-[#F0ECFF]/40 border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-sm"
                           : "bg-white border-[#E9E2FF] hover:border-[#6941F5]/50 hover:shadow-xs"
                       }`}
                     >
                       <div>
-                        <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs font-bold text-[#17143F]">{t.name}</span>
+                        {/* Visual Template Preview Thumbnail */}
+                        <div className="w-full aspect-[1/1.3] mb-2.5 rounded-lg overflow-hidden border border-[#E9E2FF] bg-[#FAF8FF] relative shadow-2xs group-hover:border-[#6941F5]/40 transition-colors">
+                          <TemplatePreview
+                            id={t.id}
+                            name={t.name}
+                            category="resume"
+                            defaultTheme={t.defaultTheme}
+                            previewUrl={`/templates/previews/${t.id}.svg`}
+                            forceImage={true}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-xs font-bold text-[#17143F] truncate">{t.name}</span>
                           {isSelected && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-[#6941F5] text-white text-[9px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded-md bg-[#6941F5] text-white text-[9px] font-bold shrink-0">
                               Active
                             </span>
                           )}
@@ -205,7 +218,7 @@ export function TemplateCustomizerDrawer({
                         </p>
                       </div>
 
-                      <div className="mt-3 pt-2.5 border-t border-[#E9E2FF]/80 flex items-center justify-between text-[10px]">
+                      <div className="mt-2.5 pt-2 border-t border-[#E9E2FF]/80 flex items-center justify-between text-[10px]">
                         <span className="font-semibold text-[#10B981]">{t.atsScore}% ATS</span>
                         <span className="text-[#51607A] font-medium">{t.layoutType}</span>
                       </div>

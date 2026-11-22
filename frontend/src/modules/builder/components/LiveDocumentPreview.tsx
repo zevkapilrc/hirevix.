@@ -9,6 +9,7 @@ import {
   FileCheck,
   FileText,
   Download,
+  Loader2,
   Eye,
   Columns,
   Sparkles,
@@ -41,6 +42,7 @@ interface LiveDocumentPreviewProps {
   onToggleExpand?: () => void;
   onOpenCustomizer?: () => void;
   onDownloadPDF?: () => void;
+  isExportingPDF?: boolean;
   className?: string;
 }
 
@@ -76,6 +78,7 @@ export function LiveDocumentPreview({
   onToggleExpand,
   onOpenCustomizer,
   onDownloadPDF,
+  isExportingPDF = false,
   className = "",
 }: LiveDocumentPreviewProps) {
   const [zoom, setZoom] = useState<number>(85); // Default comfortable 85% scale
@@ -379,11 +382,18 @@ export function LiveDocumentPreview({
             <button
               type="button"
               onClick={onDownloadPDF}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
+              disabled={isExportingPDF}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] disabled:opacity-75 text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
               title="Download print-ready PDF"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">PDF</span>
+              {isExportingPDF ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Download className="w-3.5 h-3.5" />
+              )}
+              <span className="hidden sm:inline">
+                {isExportingPDF ? "Exporting..." : "PDF"}
+              </span>
             </button>
           )}
         </div>

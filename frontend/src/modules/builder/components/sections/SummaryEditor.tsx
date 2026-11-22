@@ -55,11 +55,11 @@ export function SummaryEditor({
       {/* ── Textarea ── */}
       <div className="relative">
         <textarea
-          rows={5}
+          rows={6}
           value={summary}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Results-oriented Software Engineer with 6+ years designing fault-tolerant distributed cloud services, high-throughput streaming pipelines, and leading cross-functional engineering teams..."
-          className="w-full p-3 text-xs sm:text-[13px] leading-relaxed rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 resize-y font-medium"
+          className="w-full p-4 text-sm sm:text-[14px] leading-relaxed rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 resize-y font-medium shadow-2xs"
         />
       </div>
 

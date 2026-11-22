@@ -116,7 +116,7 @@ export function SkillsEditor({ skills, onChange, initialCategory = "technical" }
 
       {/* ── Add Skill Input Box ── */}
       <div>
-        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
           Add {CATEGORY_LABELS[activeCategory]}
         </label>
         <div className="flex items-center gap-2">
@@ -131,12 +131,12 @@ export function SkillsEditor({ skills, onChange, initialCategory = "technical" }
               }
             }}
             placeholder={`Type ${activeCategory} skill and press Enter...`}
-            className="flex-1 h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+            className="flex-1 h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
           />
           <button
             type="button"
             onClick={() => handleAddSkill()}
-            className="h-9.5 px-3.5 rounded-xl bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#6941F5]/25 text-xs font-bold transition-all cursor-pointer shadow-2xs shrink-0"
+            className="h-11 px-5 rounded-xl bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#6941F5]/25 text-xs font-bold transition-all cursor-pointer shadow-2xs shrink-0"
           >
             Add
           </button>

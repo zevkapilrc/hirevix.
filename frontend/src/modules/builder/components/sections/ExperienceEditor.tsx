@@ -229,11 +229,11 @@ export function ExperienceEditor({
 
                 {/* ── Collapsible Role Body ── */}
                 {isExpanded && (
-                  <div className="p-3.5 space-y-3.5 border-t border-[#E9E2FF] bg-[#FFFFFF]">
+                  <div className="p-4 space-y-4 border-t border-[#E9E2FF] bg-[#FFFFFF]">
                     {/* Job Title & Company */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Job Title <span className="text-[#6941F5] font-bold">*</span>
                         </label>
                         <input
@@ -241,12 +241,12 @@ export function ExperienceEditor({
                           value={exp.position || ""}
                           onChange={(e) => handleUpdateField(exp.id, "position", e.target.value)}
                           placeholder="e.g. Senior Software Engineer"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Company / Organization <span className="text-[#6941F5] font-bold">*</span>
                         </label>
                         <input
@@ -254,21 +254,21 @@ export function ExperienceEditor({
                           value={exp.company || ""}
                           onChange={(e) => handleUpdateField(exp.id, "company", e.target.value)}
                           placeholder="e.g. Stripe, Acme Corp"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
                     </div>
 
                     {/* Employment Type & Location */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Employment Type
                         </label>
                         <select
                           value={(exp as any).employmentType || "Full-time"}
                           onChange={(e) => handleUpdateField(exp.id, "employmentType" as any, e.target.value)}
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all font-medium cursor-pointer"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all font-medium cursor-pointer shadow-2xs"
                         >
                           {EMPLOYMENT_TYPES.map((type) => (
                             <option key={type} value={type}>
@@ -279,7 +279,7 @@ export function ExperienceEditor({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Location
                         </label>
                         <input
@@ -287,15 +287,15 @@ export function ExperienceEditor({
                           value={exp.location || ""}
                           onChange={(e) => handleUpdateField(exp.id, "location", e.target.value)}
                           placeholder="San Francisco, CA (or Remote)"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
                     </div>
 
                     {/* Dates & Current checkbox */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                        <label className="block text-[13px] font-semibold text-[#17143F] mb-1.5">
                           Start Date
                         </label>
                         <input
@@ -303,16 +303,16 @@ export function ExperienceEditor({
                           value={exp.startDate || ""}
                           onChange={(e) => handleUpdateField(exp.id, "startDate", e.target.value)}
                           placeholder="e.g. Jan 2021"
-                          className="w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium"
+                          className="w-full h-11 px-3.5 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 font-medium shadow-2xs"
                         />
                       </div>
 
                       <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <label className="text-xs font-semibold text-[#17143F]">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="text-[13px] font-semibold text-[#17143F]">
                             End Date
                           </label>
-                          <label className="inline-flex items-center gap-1.5 text-[11px] text-[#51607A] cursor-pointer">
+                          <label className="inline-flex items-center gap-1.5 text-xs text-[#51607A] cursor-pointer">
                             <input
                               type="checkbox"
                               checked={Boolean(exp.current)}
@@ -328,7 +328,7 @@ export function ExperienceEditor({
                           value={exp.current ? "Present" : exp.endDate || ""}
                           onChange={(e) => handleUpdateField(exp.id, "endDate", e.target.value)}
                           placeholder="e.g. Present, Mar 2023"
-                          className={`w-full h-9.5 px-3 text-xs sm:text-[13px] rounded-xl border outline-none transition-all font-medium ${
+                          className={`w-full h-11 px-3.5 text-sm rounded-xl border outline-none transition-all font-medium shadow-2xs ${
                             exp.current
                               ? "bg-slate-50 border-[#E9E2FF] text-[#51607A]/60 cursor-not-allowed"
                               : "bg-white border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F]"
@@ -361,7 +361,7 @@ export function ExperienceEditor({
                                 value={ach}
                                 onChange={(e) => handleUpdateBullet(exp.id, achIdx, e.target.value)}
                                 placeholder="Engineered high-throughput event streaming with Kafka, reducing end-to-end latency by 35%..."
-                                className="w-full p-2.5 text-xs sm:text-[13px] rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all resize-none placeholder:text-[#51607A]/50 font-normal leading-relaxed pr-16"
+                                className="w-full min-h-[76px] p-3 text-sm rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all resize-y placeholder:text-[#51607A]/50 font-normal leading-relaxed pr-16 shadow-2xs"
                               />
 
                               {/* Right bullet actions: AI improve & delete */}

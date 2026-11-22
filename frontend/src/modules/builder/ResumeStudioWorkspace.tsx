@@ -223,9 +223,71 @@ export function ResumeStudioWorkspace() {
     setActiveSection("customSections");
   }, [resumeData, setResumeData]);
 
-  // High-Fidelity PDF Export via print dialog
-  const handleDownloadPDF = () => {
-    window.print();
+  const [isExportingPDF, setIsExportingPDF] = useState(false);
+
+  // High-Fidelity Direct PDF Export with fallback to print dialog
+  const handleDownloadPDF = async () => {
+    if (isExportingPDF) return;
+    const element =
+      document.getElementById("hirevix-resume-print-canvas") ||
+      document.getElementById("resume-live-preview-paper");
+
+    if (!element) {
+      window.print();
+      return;
+    }
+
+    try {
+      setIsExportingPDF(true);
+      const html2pdfModule = await import("html2pdf.js");
+      const html2pdf = (html2pdfModule as any).default || html2pdfModule;
+
+      const cleanDocTitle = (docTitle || "Hirevix_Resume")
+        .replace(/[^a-zA-Z0-9_\-\s]/g, "")
+        .trim()
+        .replace(/\s+/g, "_");
+
+      // Clone canvas so preview scale/zoom does not alter standard A4 PDF dimensions
+      const clone = element.cloneNode(true) as HTMLElement;
+      clone.style.transform = "none";
+      clone.style.margin = "0";
+      clone.style.padding = "0";
+      clone.style.width = "794px";
+      clone.style.maxWidth = "794px";
+      clone.style.minHeight = "1123px";
+      clone.style.boxShadow = "none";
+      clone.style.border = "none";
+      clone.style.position = "fixed";
+      clone.style.left = "-99999px";
+      clone.style.top = "0";
+      clone.style.zIndex = "-9999";
+      clone.style.backgroundColor = "#ffffff";
+      document.body.appendChild(clone);
+
+      const opt = {
+        margin: [0, 0, 0, 0],
+        filename: `${cleanDocTitle || "Hirevix_Resume"}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          letterRendering: true,
+          logging: false,
+          backgroundColor: "#ffffff",
+          windowWidth: 794,
+        },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["avoid-all", "css", "legacy"] },
+      };
+
+      await html2pdf().set(opt).from(clone).save();
+      clone.remove();
+    } catch (err) {
+      console.warn("Direct PDF generation fallback to print:", err);
+      window.print();
+    } finally {
+      setIsExportingPDF(false);
+    }
   };
 
   // Keyboard Shortcuts (Ctrl+Z, Ctrl+Y, Ctrl+P)
@@ -271,6 +333,7 @@ export function ResumeStudioWorkspace() {
           onOpenVersionManager={() => setIsVersionModalOpen(true)}
           onOpenATSAnalyzer={() => router.push("/resume/analyze")}
           onDownloadPDF={handleDownloadPDF}
+          isExportingPDF={isExportingPDF}
           isPreviewVisible={isPreviewVisible}
           onTogglePreview={() => setIsPreviewVisible(!isPreviewVisible)}
           activeVersionTitle={activeVersion?.title}
@@ -315,6 +378,7 @@ export function ResumeStudioWorkspace() {
               onToggleExpand={() => setIsPreviewVisible(!isPreviewVisible)}
               onOpenCustomizer={() => setIsCustomizerDrawerOpen(true)}
               onDownloadPDF={handleDownloadPDF}
+              isExportingPDF={isExportingPDF}
             />
           </aside>
         )}
@@ -371,6 +435,7 @@ export function ResumeStudioWorkspace() {
               spacing={spacing}
               onOpenCustomizer={() => setIsCustomizerDrawerOpen(true)}
               onDownloadPDF={handleDownloadPDF}
+              isExportingPDF={isExportingPDF}
             />
           </div>
         )}

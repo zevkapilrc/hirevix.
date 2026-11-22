@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Sparkles,
   Download,
+  Loader2,
   MoreVertical,
   Check,
   Cloud,
@@ -41,6 +42,7 @@ interface StudioHeaderProps {
   onOpenVersionManager: () => void;
   onOpenATSAnalyzer: () => void;
   onDownloadPDF: () => void;
+  isExportingPDF?: boolean;
   isPreviewVisible: boolean;
   onTogglePreview: () => void;
   activeVersionTitle?: string;
@@ -62,6 +64,7 @@ export function StudioHeader({
   onOpenVersionManager,
   onOpenATSAnalyzer,
   onDownloadPDF,
+  isExportingPDF = false,
   isPreviewVisible,
   onTogglePreview,
   activeVersionTitle,
@@ -292,11 +295,18 @@ export function StudioHeader({
           type="button"
           data-testid="studio-download-pdf-btn"
           onClick={onDownloadPDF}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
+          disabled={isExportingPDF}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] disabled:opacity-75 text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
           title="Print & Download PDF (Ctrl+P)"
         >
-          <Download className="w-3.5 h-3.5" />
-          <span className="hidden xs:inline">Download PDF</span>
+          {isExportingPDF ? (
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          ) : (
+            <Download className="w-3.5 h-3.5" />
+          )}
+          <span className="hidden xs:inline">
+            {isExportingPDF ? "Exporting PDF..." : "Download PDF"}
+          </span>
         </button>
 
         {/* More Actions Dropdown */}
