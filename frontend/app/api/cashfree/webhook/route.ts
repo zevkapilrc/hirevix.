@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as crypto from "crypto";
 
+export const dynamic = "force-dynamic";
+
 /**
  * Hirevix Production Cashfree Signed Webhook Handler (SEC-02, BLK-02)
  *

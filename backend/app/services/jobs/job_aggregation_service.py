@@ -294,7 +294,7 @@ class JobAggregationService:
             if not provider.is_configured:
                 continue
             for q in queries_to_fetch:
-                tasks.append(
+                task = asyncio.create_task(
                     provider.fetch_jobs(
                         query=q,
                         location=location,
@@ -305,24 +305,31 @@ class JobAggregationService:
                         category=category,
                     )
                 )
+                tasks.append(task)
                 task_meta.append((provider.name, provider.display_name, q))
 
-        # Execute all tasks in parallel with error boundary isolation
-        results = await asyncio.gather(*tasks, return_exceptions=True)
+        # Execute all tasks in parallel with 4.5s timeout ceiling for fast response
+        if tasks:
+            done, pending = await asyncio.wait(tasks, timeout=4.5)
+            for p in pending:
+                p.cancel()
 
-        # Collect results and update stats
-        for (prov_name, prov_display, q), res in zip(task_meta, results):
-            if isinstance(res, list) and len(res) > 0:
-                all_jobs.extend(res)
-                if prov_display not in providers_used:
-                    providers_used.append(prov_display)
+            task_to_meta = {t: meta for t, meta in zip(tasks, task_meta)}
+            for t in done:
+                try:
+                    res = t.result()
+                    prov_name, prov_display, q = task_to_meta[t]
+                    if isinstance(res, list) and len(res) > 0:
+                        all_jobs.extend(res)
+                        if prov_display not in providers_used:
+                            providers_used.append(prov_display)
 
-                curr_stat = provider_stats.get(prov_name, {"success": True, "count": 0})
-                curr_stat["success"] = True
-                curr_stat["count"] = curr_stat.get("count", 0) + len(res)
-                provider_stats[prov_name] = curr_stat
-            elif isinstance(res, Exception):
-                print(f"[AGGREGATION] Provider '{prov_name}' error for query '{q}': {res}")
+                        curr_stat = provider_stats.get(prov_name, {"success": True, "count": 0})
+                        curr_stat["success"] = True
+                        curr_stat["count"] = curr_stat.get("count", 0) + len(res)
+                        provider_stats[prov_name] = curr_stat
+                except Exception as err:
+                    pass
 
         raw_count = len(all_jobs)
         print(f"[AGGREGATION] Combined Raw Count across providers: {raw_count}")

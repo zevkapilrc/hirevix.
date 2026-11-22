@@ -1,0 +1,376 @@
+{
+  "api": [
+    {
+      "name": "Health Check",
+      "url": "http://127.0.0.1:8000/health",
+      "status": 200,
+      "avg_ms": 83.03,
+      "min_ms": 12.37,
+      "max_ms": 341.53,
+      "p95_ms": 341.53,
+      "x_response_time": "N/A"
+    },
+    {
+      "name": "System Status",
+      "url": "http://127.0.0.1:8000/api/v1/system/status",
+      "status": 200,
+      "avg_ms": 22.0,
+      "min_ms": 2.72,
+      "max_ms": 30.03,
+      "p95_ms": 30.03,
+      "x_response_time": "N/A"
+    },
+    {
+      "name": "Learning Categories",
+      "url": "http://127.0.0.1:8000/api/v1/learning/categories",
+      "status": 200,
+      "avg_ms": 16.63,
+      "min_ms": 11.46,
+      "max_ms": 26.95,
+      "p95_ms": 26.95,
+      "x_response_time": "N/A"
+    },
+    {
+      "name": "Learning Courses",
+      "url": "http://127.0.0.1:8000/api/v1/learning/courses",
+      "status": 200,
+      "avg_ms": 24.98,
+      "min_ms": 16.46,
+      "max_ms": 28.12,
+      "p95_ms": 28.12,
+      "x_response_time": "N/A"
+    },
+    {
+      "name": "Payment Config",
+      "url": "http://127.0.0.1:8000/api/v1/payments/config",
+      "status": 200,
+      "avg_ms": 41.45,
+      "min_ms": 24.69,
+      "max_ms": 97.77,
+      "p95_ms": 97.77,
+      "x_response_time": "N/A"
+    }
+  ],
+  "missing_indexes": [
+    [
+      "admin_audit_logs",
+      "status"
+    ],
+    [
+      "admin_users",
+      "role"
+    ],
+    [
+      "admin_users",
+      "created_at"
+    ],
+    [
+      "applications",
+      "role"
+    ],
+    [
+      "applications",
+      "resume_id"
+    ],
+    [
+      "applications",
+      "created_at"
+    ],
+    [
+      "ats_results",
+      "created_at"
+    ],
+    [
+      "badges",
+      "user_id"
+    ],
+    [
+      "career_dna_versions",
+      "created_at"
+    ],
+    [
+      "career_goals",
+      "status"
+    ],
+    [
+      "career_goals",
+      "created_at"
+    ],
+    [
+      "career_missions",
+      "created_at"
+    ],
+    [
+      "career_passport_configs",
+      "created_at"
+    ],
+    [
+      "career_profiles",
+      "created_at"
+    ],
+    [
+      "career_reports",
+      "created_at"
+    ],
+    [
+      "career_twin_targets",
+      "created_at"
+    ],
+    [
+      "decision_actions",
+      "created_at"
+    ],
+    [
+      "decision_bottlenecks",
+      "status"
+    ],
+    [
+      "decision_bottlenecks",
+      "created_at"
+    ],
+    [
+      "decision_career_states",
+      "created_at"
+    ],
+    [
+      "graph_career_intents",
+      "role"
+    ],
+    [
+      "graph_career_intents",
+      "created_at"
+    ],
+    [
+      "graph_experiences",
+      "role"
+    ],
+    [
+      "graph_experiences",
+      "created_at"
+    ],
+    [
+      "graph_next_best_actions",
+      "status"
+    ],
+    [
+      "graph_next_best_actions",
+      "created_at"
+    ],
+    [
+      "graph_projects",
+      "role"
+    ],
+    [
+      "graph_projects",
+      "created_at"
+    ],
+    [
+      "graph_skill_evidence",
+      "created_at"
+    ],
+    [
+      "graph_skill_relationships",
+      "created_at"
+    ],
+    [
+      "graph_skills",
+      "category"
+    ],
+    [
+      "graph_skills",
+      "created_at"
+    ],
+    [
+      "interview_blueprints",
+      "created_at"
+    ],
+    [
+      "interview_memories",
+      "role"
+    ],
+    [
+      "interview_memories",
+      "created_at"
+    ],
+    [
+      "interview_profiles",
+      "created_at"
+    ],
+    [
+      "interview_progress",
+      "status"
+    ],
+    [
+      "interview_questions",
+      "created_at"
+    ],
+    [
+      "interview_reports",
+      "created_at"
+    ],
+    [
+      "interview_resources",
+      "created_at"
+    ],
+    [
+      "interview_sessions",
+      "status"
+    ],
+    [
+      "interview_strengths",
+      "category"
+    ],
+    [
+      "interview_topics",
+      "category"
+    ],
+    [
+      "interview_topics",
+      "status"
+    ],
+    [
+      "interview_topics",
+      "created_at"
+    ],
+    [
+      "interview_weaknesses",
+      "category"
+    ],
+    [
+      "interviews",
+      "user_id"
+    ],
+    [
+      "interviews",
+      "created_at"
+    ],
+    [
+      "job_applications",
+      "role"
+    ],
+    [
+      "job_interview_plans",
+      "created_at"
+    ],
+    [
+      "job_matches",
+      "created_at"
+    ],
+    [
+      "learning_resources",
+      "created_at"
+    ],
+    [
+      "notification_deliveries",
+      "created_at"
+    ],
+    [
+      "notification_preferences",
+      "created_at"
+    ],
+    [
+      "organization_memberships",
+      "role"
+    ],
+    [
+      "organizations",
+      "created_at"
+    ],
+    [
+      "otp_codes",
+      "user_id"
+    ],
+    [
+      "otp_codes",
+      "created_at"
+    ],
+    [
+      "passport_evidence",
+      "created_at"
+    ],
+    [
+      "project_interview_profiles",
+      "created_at"
+    ],
+    [
+      "push_subscriptions",
+      "created_at"
+    ],
+    [
+      "question_relationships",
+      "created_at"
+    ],
+    [
+      "recommendation_preferences",
+      "created_at"
+    ],
+    [
+      "resume_analyses",
+      "user_id"
+    ],
+    [
+      "resume_analyses",
+      "created_at"
+    ],
+    [
+      "resume_analyses",
+      "resume_id"
+    ],
+    [
+      "resume_analyses",
+      "analysis_id"
+    ],
+    [
+      "resume_claims",
+      "resume_id"
+    ],
+    [
+      "resume_claims",
+      "created_at"
+    ],
+    [
+      "resume_versions",
+      "created_at"
+    ],
+    [
+      "resumes",
+      "status"
+    ],
+    [
+      "saved_interview_questions",
+      "created_at"
+    ],
+    [
+      "skill_assessments",
+      "category"
+    ],
+    [
+      "skill_assessments",
+      "created_at"
+    ],
+    [
+      "skill_gap_reports",
+      "created_at"
+    ],
+    [
+      "subscriptions",
+      "created_at"
+    ],
+    [
+      "tailoring_sessions",
+      "role"
+    ],
+    [
+      "user_learning_progress",
+      "created_at"
+    ],
+    [
+      "users",
+      "created_at"
+    ],
+    [
+      "users",
+      "role"
+    ]
+  ]
+}

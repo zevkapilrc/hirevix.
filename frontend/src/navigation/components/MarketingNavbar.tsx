@@ -277,6 +277,7 @@ export function MarketingNavbar({
                 <Link
                   key={pillar.id}
                   href={pillar.href}
+                  prefetch={true}
                   onMouseEnter={() => {
                     setHoveredTab(pillar.id);
                     setActiveDropdown(null);
@@ -323,6 +324,7 @@ export function MarketingNavbar({
                 <div className="flex items-center">
                   <Link
                     href={pillar.href}
+                    prefetch={true}
                     onClick={() => setActiveDropdown(null)}
                     className={cn(
                       "relative pl-4 pr-1 py-2 rounded-l-full transition-colors duration-150 no-underline flex items-center gap-1 font-sans text-sm",

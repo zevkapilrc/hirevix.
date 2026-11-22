@@ -90,8 +90,10 @@ export const Dropdown: React.FC<DropdownProps> = ({
                   disabled={item.disabled}
                   onClick={() => {
                     if (item.disabled) return;
-                    item.onClick();
                     setIsOpen(false);
+                    requestAnimationFrame(() => {
+                      item.onClick();
+                    });
                   }}
                   className={`w-full px-3 py-2 text-xs font-sans rounded-btn text-left flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
                     item.disabled

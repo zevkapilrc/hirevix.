@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Health Check",
+    "url": "http://127.0.0.1:8000/health",
+    "status": 200,
+    "avg_ms": 23.49,
+    "min_ms": 2.92,
+    "max_ms": 57.64,
+    "p95_ms": 57.64,
+    "server_time": "0.53ms"
+  },
+  {
+    "name": "System Status",
+    "url": "http://127.0.0.1:8000/api/v1/system/status",
+    "status": 200,
+    "avg_ms": 14.79,
+    "min_ms": 2.83,
+    "max_ms": 25.9,
+    "p95_ms": 25.9,
+    "server_time": "0.38ms"
+  },
+  {
+    "name": "Jobs Categories",
+    "url": "http://127.0.0.1:8000/api/v1/jobs/categories",
+    "status": 200,
+    "avg_ms": 48.3,
+    "min_ms": 3.04,
+    "max_ms": 157.03,
+    "p95_ms": 157.03,
+    "server_time": "0.83ms"
+  },
+  {
+    "name": "Jobs Search (remote)",
+    "url": "http://127.0.0.1:8000/api/v1/jobs/search?q=developer&remote=true&limit=10",
+    "status": 200,
+    "avg_ms": 926.97,
+    "min_ms": 26.92,
+    "max_ms": 4522.09,
+    "p95_ms": 4522.09,
+    "server_time": "1.95ms"
+  },
+  {
+    "name": "Learning Categories",
+    "url": "http://127.0.0.1:8000/api/v1/learning/categories",
+    "status": 200,
+    "avg_ms": 45.64,
+    "min_ms": 3.55,
+    "max_ms": 191.05,
+    "p95_ms": 191.05,
+    "server_time": "1.29ms"
+  },
+  {
+    "name": "Learning Courses",
+    "url": "http://127.0.0.1:8000/api/v1/learning/courses?limit=10",
+    "status": 200,
+    "avg_ms": 12.31,
+    "min_ms": 4.11,
+    "max_ms": 28.08,
+    "p95_ms": 28.08,
+    "server_time": "1.94ms"
+  },
+  {
+    "name": "Interview Questions",
+    "url": "http://127.0.0.1:8000/api/v1/interview/questions?limit=10",
+    "status": 200,
+    "avg_ms": 27.94,
+    "min_ms": 16.71,
+    "max_ms": 39.87,
+    "p95_ms": 39.87,
+    "server_time": "4.28ms"
+  },
+  {
+    "name": "Interview Taxonomy",
+    "url": "http://127.0.0.1:8000/api/v1/interview/questions/taxonomy",
+    "status": 200,
+    "avg_ms": 20.94,
+    "min_ms": 2.95,
+    "max_ms": 28.62,
+    "p95_ms": 28.62,
+    "server_time": "1.18ms"
+  },
+  {
+    "name": "Payment Config",
+    "url": "http://127.0.0.1:8000/api/v1/payments/config",
+    "status": 200,
+    "avg_ms": 19.88,
+    "min_ms": 4.36,
+    "max_ms": 27.85,
+    "p95_ms": 27.85,
+    "server_time": "2.23ms"
+  }
+]

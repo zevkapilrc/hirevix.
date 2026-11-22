@@ -169,6 +169,7 @@ export function MobileBottomNav() {
               <Link
                 key={tab.id}
                 href={tab.href}
+                prefetch={true}
                 aria-current={active ? "page" : undefined}
                 className={`flex-1 min-h-[48px] flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all active:scale-95 no-underline ${
                   active

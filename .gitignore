@@ -57,6 +57,8 @@ venv/
 *.sqlite
 *.sqlite3
 *.db-journal
+*.db-shm
+*.db-wal
 
 # User uploads and generated data
 backend/uploads/

@@ -42,7 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isSpinning = loading ?? isLoading ?? false;
 
     const baseStyles =
-      "inline-flex items-center justify-center font-semibold font-sans select-none rounded-xl transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:ring-offset-2 active:scale-[0.98]";
+      "inline-flex items-center justify-center font-semibold font-sans select-none rounded-xl transition-[transform,background-color,border-color,box-shadow,opacity] duration-75 ease-out cursor-pointer disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:ring-offset-2 active:scale-[0.97] transform-gpu will-change-transform";
 
     const sizeStyles = {
       sm: "text-xs px-3.5 py-1.5 gap-1.5 min-h-[32px] h-8",
