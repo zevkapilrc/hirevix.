@@ -35,7 +35,7 @@ export function SummaryEditor({
     <div className="space-y-3">
       {/* ── Top Bar: Label & Action ── */}
       <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold text-[#17143F]">
+        <label className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
           Executive Career Summary
         </label>
 
@@ -43,10 +43,10 @@ export function SummaryEditor({
           <button
             type="button"
             onClick={handleAI}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#6941F5]/25 text-xs font-semibold transition-all duration-150 cursor-pointer shadow-2xs group"
+            className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#6941F5]/25 text-xs font-semibold transition-all duration-150 cursor-pointer shadow-xs group"
             title="Enhance executive summary phrasing and impact"
           >
-            <FileEdit size={12} className="text-[#6941F5] group-hover:text-white transition-colors" />
+            <FileEdit size={11} className="text-[#6941F5] group-hover:text-white transition-colors" />
             <span>Refine Phrasing</span>
           </button>
         )}
@@ -55,22 +55,22 @@ export function SummaryEditor({
       {/* ── Textarea ── */}
       <div className="relative">
         <textarea
-          rows={6}
+          rows={5}
           value={summary}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Results-oriented Software Engineer with 6+ years designing fault-tolerant distributed cloud services, high-throughput streaming pipelines, and leading cross-functional engineering teams..."
-          className="w-full p-4 text-sm sm:text-[14px] leading-relaxed rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 text-[#17143F] outline-none transition-all placeholder:text-[#51607A]/50 resize-y font-medium shadow-2xs"
+          className="w-full p-3 text-xs leading-relaxed rounded-lg bg-white border border-[#E2E8F0] focus:border-[#6941F5] focus:ring-1 focus:ring-[#6941F5]/20 text-[#17143F] outline-none transition-all placeholder:text-[#94A3B8] resize-y font-normal"
         />
       </div>
 
       {/* ── Below Editor Metrics & Relevance ── */}
-      <div className="flex items-center justify-between text-[11px] text-[#51607A] px-1">
+      <div className="flex items-center justify-between text-[11px] text-[#64748B] px-0.5">
         <div className="flex items-center gap-2">
           <span>
             <strong className="font-semibold text-[#17143F]">{words}</strong> words ({chars} chars)
           </span>
 
-          <span className="text-[#E9E2FF]">•</span>
+          <span className="text-[#E2E8F0]">•</span>
 
           {isIdealLength ? (
             <span className="text-[#10B981] font-medium inline-flex items-center gap-1">
@@ -85,14 +85,14 @@ export function SummaryEditor({
               Consider condensing (100+ words)
             </span>
           ) : (
-            <span className="text-[#51607A]">
+            <span className="text-[#64748B]">
               Recommended: 3–4 impactful sentences
             </span>
           )}
         </div>
 
         {/* ATS Relevance indicator */}
-        <div className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-[#10B981] bg-[#F5FAF7] border border-[#A8E1CD] px-2 py-0.5 rounded-full">
+        <div className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-[#10B981] bg-[#F5FAF7] border border-[#A8E1CD] px-2 py-0.5 rounded-md">
           <span>ATS Readable</span>
         </div>
       </div>

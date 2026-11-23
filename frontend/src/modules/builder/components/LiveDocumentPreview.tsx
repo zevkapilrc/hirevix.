@@ -239,18 +239,18 @@ export function LiveDocumentPreview({
   return (
     <section
       aria-label="Live Resume Document Preview"
-      className={`relative flex flex-col h-full bg-[#E5E9F0] border-l border-[#E9E2FF] select-none overflow-hidden ${className}`}
+      className={`relative flex flex-col h-full bg-[#F1F5F9] border-l border-[#E2E8F0] select-none overflow-hidden ${className}`}
     >
-      {/* ── Top Preview Control Bar ── */}
-      <div className="h-12 px-3 sm:px-4 bg-white/95 backdrop-blur-xs border-b border-[#D8DEE9] flex items-center justify-between shrink-0 z-10 shadow-2xs">
+      {/* ── Top Preview Control Bar (Exact h-11 / 44px matching Editor & Rail) ── */}
+      <div className="h-11 px-3 bg-white border-b border-[#E2E8F0] flex items-center justify-between shrink-0 z-10 shadow-2xs">
         {/* Left: Paper size toggle & Plan watermark status */}
         <div className="flex items-center gap-2 min-w-0">
-          <div className="flex items-center bg-[#F0ECFF] p-0.5 rounded-lg border border-[#E9E2FF] shrink-0">
+          <div className="flex items-center bg-[#F1F5F9] p-0.5 rounded-lg border border-[#E2E8F0] shrink-0">
             <button
               type="button"
               onClick={() => setPaperSize("a4")}
-              className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all cursor-pointer border-none ${
-                paperSize === "a4" ? "bg-white text-[#6941F5] shadow-2xs" : "bg-transparent text-[#51607A]"
+              className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer border-none ${
+                paperSize === "a4" ? "bg-white text-[#6941F5] shadow-2xs" : "bg-transparent text-[#64748B]"
               }`}
             >
               A4
@@ -258,8 +258,8 @@ export function LiveDocumentPreview({
             <button
               type="button"
               onClick={() => setPaperSize("letter")}
-              className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all cursor-pointer border-none ${
-                paperSize === "letter" ? "bg-white text-[#6941F5] shadow-2xs" : "bg-transparent text-[#51607A]"
+              className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer border-none ${
+                paperSize === "letter" ? "bg-white text-[#6941F5] shadow-2xs" : "bg-transparent text-[#64748B]"
               }`}
             >
               Letter
@@ -270,28 +270,28 @@ export function LiveDocumentPreview({
           {isWatermarkEligible ? (
             <span
               data-testid="watermark-pro-badge"
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold shadow-2xs"
+              className="hidden 2xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold shadow-2xs"
               title="Active Pro Subscriber: Watermark cleanly removed on export"
             >
               <Sparkles className="w-3 h-3 text-emerald-600" />
-              <span>PRO • Watermark Free</span>
+              <span>PRO</span>
             </span>
           ) : (
             <span
               data-testid="watermark-free-badge"
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6B6585] text-[10px] font-semibold"
-              title="Free Plan: Watermarked with 'Created with Hirevix'"
+              className="hidden 2xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] text-[10px] font-semibold"
+              title="Free Plan: Watermarked"
             >
               <FileText className="w-3 h-3 text-[#6941F5]" />
-              <span>Free Plan • Watermarked</span>
+              <span>Free</span>
             </span>
           )}
 
           {/* Page Count Guide & Quick Jump Navigation */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <span
               data-testid="preview-page-count-badge"
-              className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[10px] font-bold text-[#51607A]"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#475569] shadow-2xs"
             >
               <span>{totalPages === 1 ? "1 Page" : `${totalPages} Pages (Auto-Paged)`}</span>
             </span>
@@ -299,9 +299,8 @@ export function LiveDocumentPreview({
             {totalPages > 1 && (
               <div
                 data-testid="preview-page-jump-nav"
-                className="hidden lg:flex items-center gap-1 bg-[#FAF8FF] px-1 py-0.5 rounded-lg border border-[#E9E2FF]"
+                className="flex items-center gap-1 bg-[#F8FAFC] px-1 py-0.5 rounded-md border border-[#E2E8F0]"
               >
-                <span className="text-[9px] font-semibold text-[#51607A] px-1">Jump:</span>
                 {pagesData.map((_, idx) => (
                   <button
                     key={idx}
@@ -311,7 +310,7 @@ export function LiveDocumentPreview({
                         .getElementById(`resume-page-sheet-${idx + 1}`)
                         ?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
-                    className="px-1.5 py-0.5 rounded text-[10px] font-bold text-[#6941F5] hover:bg-white hover:shadow-2xs cursor-pointer border-none bg-transparent transition-all"
+                    className="px-1.5 py-0.2 rounded text-[10px] font-bold text-[#6941F5] hover:bg-white hover:shadow-2xs cursor-pointer border-none bg-transparent transition-all"
                     title={`Scroll to Page ${idx + 1}`}
                   >
                     P{idx + 1}
@@ -323,22 +322,22 @@ export function LiveDocumentPreview({
         </div>
 
         {/* Center: Zoom controls */}
-        <div className="flex items-center gap-1 bg-[#FAF8FF] px-2 py-1 rounded-xl border border-[#E9E2FF]">
+        <div className="flex items-center gap-0.5 bg-[#F8FAFC] px-1.5 py-0.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
           <button
             type="button"
             onClick={handleZoomOut}
             disabled={zoom <= 50}
-            className="p-1 rounded text-[#51607A] hover:text-[#17143F] disabled:opacity-30 hover:bg-[#E9E2FF]/50 border-none bg-transparent cursor-pointer"
+            className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
             title="Zoom out (-10%)"
             aria-label="Zoom out"
           >
-            <ZoomOut className="w-3.5 h-3.5" />
+            <ZoomOut className="w-3 h-3" />
           </button>
 
           <button
             type="button"
             onClick={handleResetZoom}
-            className="text-[11px] font-bold text-[#17143F] px-1.5 min-w-[38px] text-center hover:bg-[#E9E2FF]/40 rounded cursor-pointer border-none bg-transparent"
+            className="text-[10px] font-bold text-[#0F172A] px-1 min-w-[34px] text-center hover:bg-white rounded cursor-pointer border-none bg-transparent"
             title="Click to reset to 100%"
           >
             {zoom}%
@@ -348,14 +347,14 @@ export function LiveDocumentPreview({
             type="button"
             onClick={handleZoomIn}
             disabled={zoom >= 150}
-            className="p-1 rounded text-[#51607A] hover:text-[#17143F] disabled:opacity-30 hover:bg-[#E9E2FF]/50 border-none bg-transparent cursor-pointer"
+            className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
             title="Zoom in (+10%)"
             aria-label="Zoom in"
           >
-            <ZoomIn className="w-3.5 h-3.5" />
+            <ZoomIn className="w-3 h-3" />
           </button>
 
-          <span className="w-px h-3.5 bg-[#D8DEE9] mx-0.5" />
+          <span className="w-px h-3 bg-[#E2E8F0] mx-0.5" />
 
           <button
             type="button"
@@ -363,30 +362,21 @@ export function LiveDocumentPreview({
             className="text-[10px] font-semibold text-[#6941F5] hover:underline px-1 cursor-pointer border-none bg-transparent"
             title="Fit to width (85%)"
           >
-            Width
-          </button>
-
-          <button
-            type="button"
-            onClick={handleFitToPage}
-            className="text-[10px] font-semibold text-[#51607A] hover:text-[#17143F] hover:underline px-1 cursor-pointer border-none bg-transparent hidden sm:inline"
-            title="Fit to page (65%)"
-          >
-            Page
+            Fit
           </button>
         </div>
 
-        {/* Right: Quick actions (Design/Themes, Expand, Download) */}
-        <div className="flex items-center gap-1.5">
+        {/* Right: Quick actions (Design/Themes, Expand) */}
+        <div className="flex items-center gap-1">
           {onOpenCustomizer && (
             <button
               type="button"
               onClick={onOpenCustomizer}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/25 text-xs font-semibold transition-all cursor-pointer"
+              className="h-7 inline-flex items-center gap-1 px-2 rounded-md bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/25 text-[11px] font-semibold transition-all cursor-pointer"
               title="Customize fonts, colors, spacing"
             >
-              <Settings2 className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Style</span>
+              <Settings2 className="w-3 h-3" />
+              <span className="hidden xl:inline">Style</span>
             </button>
           )}
 
@@ -394,11 +384,11 @@ export function LiveDocumentPreview({
             <button
               type="button"
               onClick={onToggleExpand}
-              className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] border border-[#E9E2FF] transition-all cursor-pointer bg-white"
+              className="h-7 w-7 flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] border border-[#E2E8F0] transition-all cursor-pointer bg-white"
               title={isExpanded ? "Collapse preview" : "Expand preview"}
               aria-label={isExpanded ? "Collapse preview" : "Expand preview"}
             >
-              {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+              {isExpanded ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
             </button>
           )}
 
@@ -407,17 +397,11 @@ export function LiveDocumentPreview({
               type="button"
               onClick={onDownloadPDF}
               disabled={isExportingPDF}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] disabled:opacity-75 text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
-              title="Download print-ready PDF"
+              className="sm:hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-md bg-[#6941F5] text-white text-[11px] font-bold border-none cursor-pointer"
+              title="Download PDF"
             >
-              {isExportingPDF ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Download className="w-3.5 h-3.5" />
-              )}
-              <span className="hidden sm:inline">
-                {isExportingPDF ? "Exporting..." : "PDF"}
-              </span>
+              <Download className="w-3 h-3" />
+              <span>PDF</span>
             </button>
           )}
         </div>

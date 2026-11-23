@@ -56,12 +56,12 @@ export function ResumeStudioWorkspace() {
   }, [resumeData?.personalInfo?.fullName, docTitle]);
 
   // ── Section Ordering & Visibility ──
-  // Ensure all 14 canonical sections exist in navigation order
+  // Ensure all 14 canonical sections exist in navigation order (exclude legacy duplicate unmapped 'skills' key)
   const [activeSectionOrder, setActiveSectionOrder] = useState<string[]>(() => {
-    const existing = storeSectionOrder as string[];
+    const existing = (storeSectionOrder as string[]).filter((k) => k !== "skills");
     const combined = [...existing];
     ALL_SECTION_KEYS.forEach((key) => {
-      if (!combined.includes(key)) {
+      if (key !== "skills" && !combined.includes(key)) {
         combined.push(key);
       }
     });
@@ -389,7 +389,7 @@ export function ResumeStudioWorkspace() {
         />
 
         {/* Center-Left Canvas: Focused Section Editor */}
-        <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden border-r border-[#E9E2FF]">
+        <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden border-r border-[#E2E8F0]">
           <FocusedSectionEditor
             activeSection={activeSection}
             resumeData={resumeData}

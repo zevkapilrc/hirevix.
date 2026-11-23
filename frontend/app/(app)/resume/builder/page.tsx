@@ -8,7 +8,6 @@ import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore
 import { convertAnalysisResultToResumeData } from "@/src/modules/templates/utils/resumeDataAdapter";
 import { ResumeStudioWorkspace } from "@/src/modules/builder/ResumeStudioWorkspace";
 import { LatticeLoader } from "@/src/components/ui/LatticeLoader";
-import { MarketingNavbar } from "@/src/navigation/components/MarketingNavbar";
 
 function ResumeBuilderPageContent() {
   const searchParams = useSearchParams();
@@ -64,14 +63,9 @@ function ResumeBuilderPageContent() {
   }, [analysisResult, setResumeData]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-navy-900 overflow-x-hidden">
-      {/* ── 1. GLOBAL NAVIGATION BAR (Hidden in print) ── */}
-      <div className="print:hidden shrink-0 z-50">
-        <MarketingNavbar />
-      </div>
-
-      {/* ── 2. LIVE RESUME BUILDER WORKSPACE ── */}
-      <main className="flex-1 flex flex-col min-h-0 h-[calc(100vh-68px)] overflow-hidden relative">
+    <div className="h-screen w-screen flex flex-col bg-[#FFFFFF] text-navy-900 overflow-hidden">
+      {/* ── LIVE RESUME BUILDER WORKSPACE (FULL VIEWPORT STUDIO) ── */}
+      <main className="flex-1 flex flex-col min-h-0 h-full overflow-hidden relative">
         <ResumeStudioWorkspace />
       </main>
     </div>

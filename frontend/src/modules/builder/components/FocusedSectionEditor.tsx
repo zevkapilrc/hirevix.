@@ -199,15 +199,19 @@ export function FocusedSectionEditor({
 
   return (
     <div className={`flex-1 flex flex-col h-full overflow-hidden bg-white ${className}`}>
-      {/* ── Section Header Bar ── */}
-      <div className="px-6 py-4 border-b border-[#E9E2FF] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-[#F0ECFF] flex items-center justify-center text-[#6941F5] shrink-0 shadow-2xs">
-            <Icon className="w-5 h-5" />
+      {/* ── Section Header Bar (Exact h-11 / 44px) ── */}
+      <div className="h-11 px-4 border-b border-[#E2E8F0] bg-white flex items-center justify-between shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-6 h-6 rounded-md bg-[#F0ECFF] flex items-center justify-center text-[#6941F5] shrink-0">
+            <Icon className="w-3.5 h-3.5" />
           </div>
-          <div className="min-w-0">
-            <h1 data-testid="section-editor-heading" className="text-base font-bold text-[#17143F] truncate">{sectionMeta.title}</h1>
-            <p className="text-xs text-[#51607A] truncate">{sectionMeta.description}</p>
+          <div className="min-w-0 flex items-center gap-2 flex-1">
+            <h1 data-testid="section-editor-heading" className="text-xs sm:text-[13px] font-bold text-[#0F172A] whitespace-nowrap shrink-0">
+              {sectionMeta.title}
+            </h1>
+            <span className="text-[11px] text-[#64748B] hidden xl:inline truncate">
+              • {sectionMeta.description}
+            </span>
           </div>
         </div>
 
@@ -216,16 +220,16 @@ export function FocusedSectionEditor({
             type="button"
             data-testid="section-ai-polish-btn"
             onClick={handleGlobalSectionAI}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#6941F5]/25 text-xs font-semibold transition-all shadow-2xs cursor-pointer group shrink-0"
+            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#6941F5]/25 text-[11px] font-semibold transition-all shadow-2xs cursor-pointer group shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#6941F5] group-hover:text-white transition-colors" />
+            <Sparkles className="w-3 h-3 text-[#6941F5] group-hover:text-white transition-colors" />
             <span>AI Polish</span>
           </button>
         )}
       </div>
 
       {/* ── Section Editor Form Container ── */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 max-w-3xl">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 max-w-2xl scrollbar-thin">
         {activeSection === "personalInfo" && (
           <PersonalInfoEditor
             personalInfo={resumeData.personalInfo}

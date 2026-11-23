@@ -98,7 +98,7 @@ export function SectionNavRail({
       case "experience": {
         const count = resumeData?.experience?.length || 0;
         const complete = count > 0 && resumeData.experience.some((e) => e.achievements && e.achievements.length > 0);
-        return { count, complete, label: "Work Experience", icon: Briefcase };
+        return { count, complete, label: "Experience", icon: Briefcase };
       }
       case "education": {
         const count = resumeData?.education?.length || 0;
@@ -110,7 +110,7 @@ export function SectionNavRail({
           (resumeData?.skills?.frameworks?.length || 0) +
           (resumeData?.skills?.tools?.length || 0) +
           (resumeData?.skills?.languages?.length || 0);
-        return { count, complete: count >= 3, label: "Technical Skills", icon: Code2 };
+        return { count, complete: count >= 3, label: "Tech Skills", icon: Code2 };
       }
       case "softSkills": {
         const count = resumeData?.skills?.soft?.length || 0;
@@ -122,7 +122,7 @@ export function SectionNavRail({
       }
       case "certifications": {
         const count = resumeData?.certifications?.length || 0;
-        return { count, complete: count > 0, label: "Certifications", icon: Award };
+        return { count, complete: count > 0, label: "Certificates", icon: Award };
       }
       case "internships": {
         const count = resumeData?.training?.length || 0;
@@ -130,7 +130,7 @@ export function SectionNavRail({
       }
       case "achievements": {
         const count = resumeData?.achievements?.length || 0;
-        return { count, complete: count > 0, label: "Achievements", icon: Trophy };
+        return { count, complete: count > 0, label: "Key Awards", icon: Trophy };
       }
       case "publications": {
         const count = resumeData?.publications?.length || 0;
@@ -146,7 +146,7 @@ export function SectionNavRail({
       }
       case "customSections": {
         const count = resumeData?.customSections?.length || 0;
-        return { count, complete: count > 0, label: "Custom Sections", icon: FileCode2 };
+        return { count, complete: count > 0, label: "Custom", icon: FileCode2 };
       }
       default:
         return { count: 0, complete: false, label: key, icon: FileText };
@@ -210,28 +210,27 @@ export function SectionNavRail({
     <aside
       aria-label="Resume Studio Section Navigator"
       className={`${
-        isCollapsed ? "w-16" : "w-[260px]"
-      } shrink-0 border-r border-[#E9E2FF] bg-[#FAF8FF] flex flex-col h-full select-none transition-all duration-200 ${className}`}
+        isCollapsed ? "w-14" : "w-[260px] xl:w-[272px]"
+      } shrink-0 border-r border-[#E2E8F0] bg-[#F8FAFC] flex flex-col h-full select-none transition-all duration-200 ${className}`}
     >
-      {/* ── Section Rail Header ── */}
-      <div className="p-3 border-b border-[#E9E2FF] bg-white flex items-center justify-between">
+      {/* ── Section Rail Header (Exact h-11 / 44px matching Editor & Preview) ── */}
+      <div className="h-11 px-3 border-b border-[#E2E8F0] bg-white flex items-center justify-between shrink-0">
         {!isCollapsed ? (
           <>
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#17143F] flex items-center gap-1.5">
-                <span>Sections</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-[#E9E2FF] text-[#6941F5] text-[10px] font-bold">
-                  {sectionOrder.length}
-                </span>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <h2 className="text-xs font-bold text-[#0F172A] tracking-tight">
+                Sections
               </h2>
-              <p className="text-[11px] text-[#51607A]">Reorder, toggle or edit</p>
+              <span className="px-1.5 py-0.2 rounded-full bg-[#F1F5F9] text-[#64748B] text-[10px] font-bold">
+                {sectionOrder.length}
+              </span>
             </div>
 
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={onAddCustomSection}
-                className="p-1.5 rounded-lg text-[#6941F5] hover:bg-[#F0ECFF] transition-colors border border-[#6941F5]/25 cursor-pointer bg-transparent"
+                className="p-1 rounded-md text-[#6941F5] hover:bg-[#F0ECFF] transition-colors border border-[#6941F5]/25 cursor-pointer bg-transparent"
                 title="Add Custom Section"
                 aria-label="Add Custom Section"
               >
@@ -242,7 +241,7 @@ export function SectionNavRail({
                 type="button"
                 data-testid="collapse-nav-rail-btn"
                 onClick={() => setIsCollapsed(true)}
-                className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition-colors cursor-pointer border border-[#E9E2FF] bg-white"
+                className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer border border-[#E2E8F0] bg-white"
                 title="Collapse sidebar"
                 aria-label="Collapse sidebar"
               >
@@ -256,7 +255,7 @@ export function SectionNavRail({
               type="button"
               data-testid="expand-nav-rail-btn"
               onClick={() => setIsCollapsed(false)}
-              className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition-colors cursor-pointer border border-[#E9E2FF] bg-white"
+              className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer border border-[#E2E8F0] bg-white"
               title="Expand sidebar"
               aria-label="Expand sidebar"
             >
@@ -268,16 +267,16 @@ export function SectionNavRail({
 
       {/* ── Section Completion Progress Bar ── */}
       {!isCollapsed && (
-        <div data-testid="section-progress-container" className="px-3.5 pt-2.5 pb-2 bg-white border-b border-[#E9E2FF]/70">
-          <div className="flex items-center justify-between text-[11px] mb-1 font-semibold">
-            <span className="text-[#17143F]">
-              {completedCount} of {sectionOrder.length} Complete
+        <div data-testid="section-progress-container" className="px-3 py-1.5 bg-white border-b border-[#E2E8F0]">
+          <div className="flex items-center justify-between text-[10.5px] mb-1 font-semibold">
+            <span className="text-[#475569]">
+              {completedCount} of {sectionOrder.length} Done
             </span>
             <span className="text-[#6941F5] font-bold">{completionPercentage}%</span>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-[#E9E2FF] overflow-hidden">
+          <div className="w-full h-1 rounded-full bg-[#E2E8F0] overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#6941F5] to-[#906BFF] transition-all duration-300"
+              className="h-full bg-gradient-to-r from-[#6941F5] to-[#8B5CF6] transition-all duration-300"
               style={{ width: `${completionPercentage}%` }}
             />
           </div>
@@ -329,60 +328,63 @@ export function SectionNavRail({
               onClick={() => onSelectSection(sectionKey)}
               onDragOver={(e) => handleDragOver(e, index)}
               onDrop={() => handleDrop(index)}
-              className={`group relative flex items-center justify-between p-2.5 rounded-xl border transition-all cursor-pointer ${
+              className={`group relative flex items-center justify-between px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
                 isActive
-                  ? "bg-white border-[#6941F5] shadow-xs ring-1 ring-[#6941F5]/20"
-                  : "bg-white/70 hover:bg-white border-[#E9E2FF]/80 hover:border-[#6941F5]/40"
-              } ${isHidden ? "opacity-60 bg-gray-50/70" : ""}`}
+                  ? "bg-[#F5F3FF] border-[#6941F5] shadow-2xs text-[#6941F5]"
+                  : "bg-white/80 hover:bg-white border-[#E2E8F0]/80 hover:border-[#CBD5E1] text-[#334155]"
+              } ${isHidden ? "opacity-50 bg-slate-50" : ""}`}
             >
               {/* Left drag handle + icon + name */}
-              <div className="flex items-center gap-2 min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0 flex-1">
                 <div
                   draggable
                   onDragStart={() => handleDragStart(index)}
-                  className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-600 p-0.5 -ml-1 select-none"
+                  className="cursor-grab active:cursor-grabbing text-slate-300 group-hover:text-slate-500 p-0.5 -ml-0.5 select-none"
                   title="Drag to reorder"
                   aria-label={`Drag ${stats.label}`}
                 >
-                  <GripVertical className="w-3.5 h-3.5" />
+                  <GripVertical className="w-3 h-3" />
                 </div>
 
                 <div
-                  className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+                  className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
                     isActive ? "bg-[#6941F5] text-white" : "bg-[#F0ECFF] text-[#6941F5]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3 h-3" />
                 </div>
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className={`text-xs font-semibold truncate ${
-                        isActive ? "text-[#17143F]" : "text-[#51607A] group-hover:text-[#17143F]"
-                      }`}
-                    >
-                      {stats.label}
-                    </span>
+                <div className="min-w-0 flex-1 flex items-center justify-between gap-1 pr-1">
+                  <span
+                    className={`text-xs font-semibold truncate ${
+                      isActive ? "text-[#0F172A]" : "text-[#334155] group-hover:text-[#0F172A]"
+                    }`}
+                  >
+                    {stats.label}
+                  </span>
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    {stats.count > 0 && (
+                      <span className="text-[10px] text-[#64748B] font-medium">
+                        {stats.count}
+                      </span>
+                    )}
                     {stats.complete ? (
                       <CheckCircle2 className="w-3 h-3 text-[#10B981] shrink-0" />
                     ) : (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E5A000] shrink-0" title="Incomplete" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
                     )}
                   </div>
-                  <span className="text-[10px] text-[#51607A]/75 block truncate">
-                    {stats.count > 0 ? `${stats.count} item${stats.count !== 1 ? "s" : ""}` : "No items yet"}
-                  </span>
                 </div>
               </div>
 
               {/* Right utility buttons: Move Up, Move Down, Visibility Toggle */}
-              <div className="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="flex items-center gap-0.5 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
                 {index > 0 && (
                   <button
                     type="button"
                     onClick={(e) => handleMoveUp(index, e)}
-                    className="p-1 rounded text-gray-400 hover:text-[#6941F5] hover:bg-[#F0ECFF] border-none bg-transparent cursor-pointer"
+                    className="p-1 rounded text-slate-400 hover:text-[#6941F5] hover:bg-slate-100 border-none bg-transparent cursor-pointer"
                     title="Move up"
                     aria-label={`Move ${stats.label} up`}
                   >
@@ -393,7 +395,7 @@ export function SectionNavRail({
                   <button
                     type="button"
                     onClick={(e) => handleMoveDown(index, e)}
-                    className="p-1 rounded text-gray-400 hover:text-[#6941F5] hover:bg-[#F0ECFF] border-none bg-transparent cursor-pointer"
+                    className="p-1 rounded text-slate-400 hover:text-[#6941F5] hover:bg-slate-100 border-none bg-transparent cursor-pointer"
                     title="Move down"
                     aria-label={`Move ${stats.label} down`}
                   >
@@ -409,20 +411,20 @@ export function SectionNavRail({
                   }}
                   className={`p-1 rounded transition-colors border-none bg-transparent cursor-pointer ${
                     isHidden
-                      ? "text-[#E5A000] hover:text-[#B88000]"
-                      : "text-gray-400 hover:text-[#17143F] hover:bg-[#F0ECFF]"
+                      ? "text-amber-600 hover:text-amber-700"
+                      : "text-slate-400 hover:text-[#0F172A] hover:bg-slate-100"
                   }`}
-                  title={isHidden ? "Unhide in document" : "Hide in document"}
-                  aria-label={isHidden ? `Unhide ${stats.label}` : `Hide ${stats.label}`}
+                  title={isHidden ? `Show ${stats.label} in resume` : `Hide ${stats.label} from resume`}
+                  aria-label={isHidden ? `Show ${stats.label}` : `Hide ${stats.label}`}
                 >
-                  {isHidden ? <EyeOff className="w-3 h-3 text-[#E5A000]" /> : <Eye className="w-3 h-3" />}
+                  {isHidden ? <EyeOff className="w-3 h-3 text-amber-500" /> : <Eye className="w-3 h-3" />}
                 </button>
               </div>
 
               {/* Inactive eye-off indicator if hidden & not hovering */}
               {isHidden && (
                 <div className="group-hover:hidden shrink-0">
-                  <EyeOff className="w-3 h-3 text-[#E5A000]" />
+                  <EyeOff className="w-3 h-3 text-amber-500" />
                 </div>
               )}
             </div>

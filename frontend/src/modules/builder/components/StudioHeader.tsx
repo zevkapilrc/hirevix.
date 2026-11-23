@@ -162,22 +162,40 @@ export function StudioHeader({
   };
 
   return (
-    <header className="h-14 px-3 sm:px-5 bg-white border-b border-[#E9E2FF] flex items-center justify-between shrink-0 select-none z-30 shadow-2xs">
-      {/* ── Left: Back Link & Document Title ── */}
-      <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+    <header className="h-12 px-3 sm:px-4 bg-white border-b border-[#E2E8F0] flex items-center justify-between shrink-0 select-none z-30 shadow-xs">
+      {/* ── Left: Brand, Back Link & Document Title ── */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#51607A] hover:text-[#17143F] transition-colors p-1.5 rounded-lg hover:bg-[#FAF8FF]"
-          title="Back to Dashboard / My Resumes"
+          className="flex items-center gap-2 group shrink-0 transition-opacity hover:opacity-90"
+          title="Hirevix Resume Studio"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span className="hidden md:inline">Dashboard</span>
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#6941F5] to-[#8B5CF6] flex items-center justify-center text-white shadow-2xs group-hover:scale-105 transition-transform">
+            <Sparkles className="w-3.5 h-3.5 fill-white/20" />
+          </div>
+          <div className="hidden sm:flex items-center gap-1.5">
+            <span className="text-xs font-black tracking-tight text-[#0F172A]">HIREVIX</span>
+            <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#F0ECFF] text-[#6941F5] tracking-wider uppercase">
+              Studio
+            </span>
+          </div>
         </Link>
 
-        <span className="w-px h-4 bg-[#E9E2FF] hidden sm:block" />
+        <span className="w-px h-4 bg-[#E2E8F0] hidden sm:block" />
+
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] hover:text-[#0F172A] transition-colors p-1 rounded-md hover:bg-[#F8FAFC]"
+          title="Back to Dashboard"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span className="hidden md:inline">My Resumes</span>
+        </Link>
+
+        <span className="w-px h-4 bg-[#E2E8F0] hidden md:block" />
 
         {/* Editable Title */}
-        <div className="min-w-0">
+        <div className="min-w-0 flex items-center gap-1.5">
           {isEditingTitle ? (
             <form onSubmit={handleTitleSubmit} className="flex items-center gap-1">
               <input
@@ -189,13 +207,13 @@ export function StudioHeader({
                   setIsEditingTitle(false);
                 }}
                 onChange={(e) => setTempTitle(e.target.value)}
-                className="px-2 py-0.5 text-xs font-bold text-[#17143F] border border-[#6941F5] rounded bg-white focus:outline-none max-w-[200px] sm:max-w-[280px]"
+                className="px-2 py-0.5 text-xs font-bold text-[#0F172A] border border-[#6941F5] rounded-md bg-white focus:outline-none max-w-[160px] sm:max-w-[240px] shadow-2xs"
               />
               <button
                 type="submit"
                 className="p-1 text-[#6941F5] hover:bg-[#F0ECFF] rounded border-none bg-transparent cursor-pointer"
               >
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3 h-3" />
               </button>
             </form>
           ) : (
@@ -204,11 +222,11 @@ export function StudioHeader({
                 setTempTitle(docTitle);
                 setIsEditingTitle(true);
               }}
-              className="group flex items-center gap-1.5 cursor-pointer max-w-[180px] sm:max-w-[280px]"
+              className="group flex items-center gap-1.5 cursor-pointer max-w-[140px] sm:max-w-[240px] py-0.5 px-1.5 -ml-1.5 rounded-md hover:bg-[#F8FAFC] transition-colors"
               title="Click to rename document"
             >
-              <h1 className="text-xs sm:text-sm font-bold text-[#17143F] truncate">{docTitle}</h1>
-              <Edit2 className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+              <h1 className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">{docTitle}</h1>
+              <Edit2 className="w-3 h-3 text-[#94A3B8] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
             </div>
           )}
 
@@ -217,35 +235,38 @@ export function StudioHeader({
             <button
               type="button"
               onClick={onOpenVersionManager}
-              className="text-[10px] text-[#6941F5] font-semibold hover:underline flex items-center gap-1 cursor-pointer border-none bg-transparent p-0 -mt-0.5"
+              className="hidden lg:inline-flex text-[10px] text-[#6941F5] font-semibold hover:underline items-center gap-1 cursor-pointer border-none bg-transparent p-0"
+              title="Manage resume versions"
             >
-              <span>{activeVersionTitle}</span>
+              <span className="px-1.5 py-0.2 rounded bg-[#FAF8FF] border border-[#E9E2FF]">{activeVersionTitle}</span>
             </button>
           )}
         </div>
 
         {/* Save indicator badge */}
-        <div className="pl-1 sm:pl-2">{getSaveBadge()}</div>
+        <div className="pl-1">{getSaveBadge()}</div>
       </div>
 
       {/* ── Center: Undo/Redo Controls ── */}
-      <div className="hidden lg:flex items-center gap-1 bg-[#FAF8FF] px-1.5 py-1 rounded-xl border border-[#E9E2FF]">
+      <div className="hidden lg:flex items-center bg-[#F8FAFC] p-0.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
         <button
           type="button"
           onClick={onUndo}
           disabled={!canUndo}
-          className="p-1 rounded-lg text-[#51607A] hover:text-[#17143F] disabled:opacity-30 hover:bg-[#E9E2FF]/40 transition-colors border-none bg-transparent cursor-pointer"
+          className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
           title="Undo (Ctrl+Z)"
           aria-label="Undo"
         >
           <Undo2 className="w-3.5 h-3.5" />
         </button>
 
+        <span className="w-px h-3 bg-[#E2E8F0] mx-0.5" />
+
         <button
           type="button"
           onClick={onRedo}
           disabled={!canRedo}
-          className="p-1 rounded-lg text-[#51607A] hover:text-[#17143F] disabled:opacity-30 hover:bg-[#E9E2FF]/40 transition-colors border-none bg-transparent cursor-pointer"
+          className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
           title="Redo (Ctrl+Y)"
           aria-label="Redo"
         >
@@ -254,20 +275,20 @@ export function StudioHeader({
       </div>
 
       {/* ── Right: Studio Actions & PDF Export ── */}
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex items-center gap-1 sm:gap-1.5">
         {/* 1. Fix Mistakes Button */}
         {onOpenFixMistakes && (
           <button
             type="button"
             data-testid="studio-header-fix-mistakes-btn"
             onClick={onOpenFixMistakes}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+            className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/90 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
             title="Review and fix spelling, weak verbs & unquantified metrics"
           >
             <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
             <span className="hidden sm:inline">Fix Mistakes</span>
             {mistakesCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-extrabold">
+              <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[9px] font-extrabold">
                 {mistakesCount}
               </span>
             )}
@@ -280,11 +301,11 @@ export function StudioHeader({
             type="button"
             data-testid="studio-header-tailor-btn"
             onClick={onOpenCheckAndTailor}
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+            className="h-8 hidden md:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
             title="Check ATS score & match job description keywords"
           >
             <Target className="w-3.5 h-3.5 text-[#6941F5]" />
-            <span>Check & Tailor</span>
+            <span>Tailor</span>
           </button>
         )}
 
@@ -294,10 +315,10 @@ export function StudioHeader({
             type="button"
             data-testid="studio-header-rearrange-btn"
             onClick={onOpenRearrange}
-            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+            className="h-8 hidden lg:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
             title="Rearrange resume sections"
           >
-            <Layers className="w-3.5 h-3.5 text-[#51607A]" />
+            <Layers className="w-3.5 h-3.5 text-[#64748B]" />
             <span>Rearrange</span>
           </button>
         )}
@@ -307,7 +328,7 @@ export function StudioHeader({
           type="button"
           data-testid="studio-header-templates-btn"
           onClick={onOpenTemplates}
-          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+          className="h-8 hidden sm:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
           title="Browse & customize templates"
         >
           <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
@@ -320,11 +341,11 @@ export function StudioHeader({
             type="button"
             data-testid="studio-header-design-btn"
             onClick={onOpenDesign}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/25 text-xs font-semibold transition-all cursor-pointer"
+            className="h-8 hidden sm:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
             title="Open Design & Font customization panel"
           >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Design & Font</span>
+            <Sliders className="w-3.5 h-3.5 text-[#6941F5]" />
+            <span>Design</span>
           </button>
         )}
 
@@ -333,7 +354,7 @@ export function StudioHeader({
           type="button"
           data-testid="studio-header-quality-btn"
           onClick={onOpenQualityAssistant}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-bold transition-all cursor-pointer ${getQualityBadgeColor()}`}
+          className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg border text-xs font-bold transition-all cursor-pointer shadow-2xs ${getQualityBadgeColor()}`}
           title="Open Resume Quality Assistant"
         >
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -345,11 +366,10 @@ export function StudioHeader({
           type="button"
           data-testid="studio-header-preview-toggle"
           onClick={onTogglePreview}
-          className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#51607A] border border-[#E9E2FF] text-xs font-medium cursor-pointer"
+          className="h-8 hidden xl:inline-flex items-center justify-center p-2 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A] border border-[#E2E8F0] text-xs font-medium cursor-pointer shadow-2xs"
           title={isPreviewVisible ? "Hide preview pane" : "Show preview pane"}
         >
           {isPreviewVisible ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-          <span>{isPreviewVisible ? "Hide Preview" : "Show Preview"}</span>
         </button>
 
         {/* Download PDF Primary Action */}
@@ -358,7 +378,7 @@ export function StudioHeader({
           data-testid="studio-download-pdf-btn"
           onClick={onDownloadPDF}
           disabled={isExportingPDF}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] disabled:opacity-75 text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
+          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-gradient-to-r from-[#6941F5] to-[#7C3AED] hover:from-[#5A32E6] hover:to-[#6D28D9] disabled:opacity-75 text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
           title="Print & Download PDF (Ctrl+P)"
         >
           {isExportingPDF ? (
@@ -367,7 +387,7 @@ export function StudioHeader({
             <Download className="w-3.5 h-3.5" />
           )}
           <span className="hidden xs:inline">
-            {isExportingPDF ? "Exporting PDF..." : "Download PDF"}
+            {isExportingPDF ? "Exporting..." : "Download PDF"}
           </span>
         </button>
 
@@ -376,7 +396,7 @@ export function StudioHeader({
           <button
             type="button"
             onClick={() => setShowMoreMenu(!showMoreMenu)}
-            className="p-1.5 rounded-xl text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] border border-[#E9E2FF] transition-all cursor-pointer bg-white"
+            className="h-8 w-8 flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] border border-[#E2E8F0] transition-all cursor-pointer bg-white shadow-2xs"
             title="More actions"
             aria-label="More actions"
           >
@@ -386,12 +406,12 @@ export function StudioHeader({
           {showMoreMenu && (
             <div
               onClick={() => setShowMoreMenu(false)}
-              className="absolute right-0 top-full mt-2 w-48 rounded-xl bg-white border border-[#E9E2FF] shadow-xl py-1.5 z-50 text-xs animate-in fade-in zoom-in-95 duration-100"
+              className="absolute right-0 top-full mt-1.5 w-48 rounded-xl bg-white border border-[#E2E8F0] shadow-xl py-1.5 z-50 text-xs animate-in fade-in zoom-in-95 duration-100"
             >
               <button
                 type="button"
                 onClick={onOpenVersionManager}
-                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 cursor-pointer border-none bg-transparent"
+                className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 cursor-pointer border-none bg-transparent"
               >
                 <Layers className="w-3.5 h-3.5 text-[#6941F5]" />
                 <span>Version Manager</span>
@@ -400,7 +420,7 @@ export function StudioHeader({
               <button
                 type="button"
                 onClick={onOpenATSAnalyzer}
-                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 cursor-pointer border-none bg-transparent"
+                className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 cursor-pointer border-none bg-transparent"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-[#10B981]" />
                 <span>28-Point ATS Lab</span>
@@ -409,20 +429,20 @@ export function StudioHeader({
               <button
                 type="button"
                 onClick={onOpenTemplates}
-                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 sm:hidden cursor-pointer border-none bg-transparent"
+                className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 sm:hidden cursor-pointer border-none bg-transparent"
               >
                 <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
                 <span>Templates & Styles</span>
               </button>
 
-              <div className="my-1 border-t border-[#E9E2FF]" />
+              <div className="my-1 border-t border-[#E2E8F0]" />
 
               <button
                 type="button"
                 onClick={onDownloadPDF}
-                className="w-full px-3.5 py-2 text-left text-[#17143F] hover:bg-[#FAF8FF] flex items-center gap-2 cursor-pointer border-none bg-transparent"
+                className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 cursor-pointer border-none bg-transparent"
               >
-                <Download className="w-3.5 h-3.5 text-[#51607A]" />
+                <Download className="w-3.5 h-3.5 text-[#64748B]" />
                 <span>Print Preview</span>
               </button>
             </div>
