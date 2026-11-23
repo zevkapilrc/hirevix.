@@ -54,6 +54,11 @@ import { PlacementModeSection } from "@/src/components/student/PlacementModeSect
 import { getAnalysisById } from "@/src/modules/resume-ai/api/resume-api";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
 import { convertAnalysisResultToResumeData } from "@/src/modules/templates/utils/resumeDataAdapter";
+import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
+import { ResumeReportPersistentNav } from "@/src/components/resume/ResumeReportPersistentNav";
+import { OriginalVsOptimizedDiff } from "@/src/components/resume/OriginalVsOptimizedDiff";
+import { RepetitionAnalyzerCard } from "@/src/components/resume/RepetitionAnalyzerCard";
+import { RecommendedTemplatesCarousel } from "@/src/components/resume/RecommendedTemplatesCarousel";
 import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
 
@@ -798,11 +803,14 @@ export default function ResumeReportPage() {
         });
       }
 
+      // Synchronize directly into Template Engine Store for immediate editing in Studio
+      useTemplateEngineStore.getState().setResumeData(converted);
+
       if (typeof window !== "undefined") {
         localStorage.setItem("hirevix_analyzed_resume_data", JSON.stringify(converted));
       }
-      toast.success("Transferred candidate diagnostic to Live Resume Builder!");
-      router.push("/resume/builder");
+      toast.success("Loaded candidate diagnostic into Resume Studio!");
+      router.push("/resume/builder?from=analysis");
     } catch (e) {
       console.warn("Transfer to builder fallback:", e);
       router.push("/resume/builder");
@@ -1000,8 +1008,58 @@ export default function ResumeReportPage() {
           </span>
         </div>
 
-        {/* ── 2. Top Row Score Matrix & Progress History ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 my-6 sm:my-8 items-stretch">
+        {/* ── Missing 10% Headline Banner (Reference Video 2) ── */}
+        <div className="my-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#FAF8FF] via-white to-[#F0ECFF] border border-[#E9E2FF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+          <div className="space-y-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6941F5] font-mono">
+              ATS Diagnostic Summary
+            </span>
+            <h2 className="text-base sm:text-xl font-bold text-[#17143F] m-0">
+              The missing 10% of your resume isn't your experience — it's your template format.
+            </h2>
+            <p className="text-xs text-[#51607A] m-0">
+              Your resume achieved an ATS parse confidence of {data.parsabilityConfidence || 95}%. Reformatting into an ATS-certified single-column layout recovers up to 14 points.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleOpenInBuilder}
+            className="px-4 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none shrink-0"
+          >
+            Fix in Resume Studio &rarr;
+          </button>
+        </div>
+
+        {/* ── 2-Column Connected Ecosystem Layout: Persistent Left Nav + Main Workspace ── */}
+        <div className="flex items-start gap-8 mt-6">
+          {/* Persistent Left Nav (Sticky) */}
+          <ResumeReportPersistentNav
+            overallScore={data.atsScore}
+            verdict={data.recruiterVerdict}
+            items={[
+              { id: "overview", label: "ATS Parse Rate", status: "pass", score: 95 },
+              { id: "diff-view", label: "Quantified Impact", status: "warn", score: 75 },
+              { id: "repetition", label: "Action Verb Repetition", status: "warn", score: 80 },
+              { id: "sections", label: "Section Completeness", status: "pass", score: 92 },
+              { id: "recommended-templates", label: "Template Compatibility", status: "pass", score: 98 },
+            ]}
+            onSelectSection={(secId) => {
+              if (secId === "diff-view" || secId === "repetition" || secId === "recommended-templates") {
+                const el = document.getElementById(secId);
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              } else if (secId === "tailor-jd") {
+                setIsTailorToJdOpen(true);
+              } else {
+                setActiveTab(secId);
+              }
+            }}
+            onOpenBuilder={handleOpenInBuilder}
+          />
+
+          {/* Right Main Column */}
+          <div className="flex-1 min-w-0 space-y-8">
+            {/* ── 2. Top Row Score Matrix & Progress History ── */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           
           {/* Main ATS Readiness Ring + 28 Checks CTA */}
           <Card padding="lg" className="lg:col-span-4 flex flex-col items-center justify-between text-center bg-white border-[#E9E2FF] shadow-xs p-4 sm:p-6">
@@ -1342,6 +1400,19 @@ export default function ResumeReportPage() {
                 </div>
               </div>
             </div>
+
+            {/* Original vs Optimized Transformation Comparison */}
+            <OriginalVsOptimizedDiff bulletRewrites={data.bulletRewrites} />
+
+            {/* Repetition & Action Verb Diversity Analyzer */}
+            <RepetitionAnalyzerCard />
+
+            {/* Recommended ATS Templates Carousel */}
+            <RecommendedTemplatesCarousel
+              targetRole={data.targetRole}
+              candidateAtsScore={data.atsScore}
+              onSelectTemplate={() => handleOpenInBuilder()}
+            />
           </div>
         )}
 
@@ -2102,6 +2173,8 @@ export default function ResumeReportPage() {
             </div>
           </div>
         </div>
+      </div>
+    </div>
 
         {/* ── Mobile Floating Quick Action Dock (Screens < md) ── */}
         <div className="md:hidden fixed bottom-[74px] left-3 right-3 z-50 bg-white/95 backdrop-blur-md border border-[#E9E2FF] rounded-2xl p-2.5 px-3.5 shadow-soft-lg flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200">

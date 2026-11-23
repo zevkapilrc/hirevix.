@@ -188,6 +188,40 @@ export const TEMPLATE_FONTS: { id: TemplateFont; name: string; category: "Sans-S
 ];
 
 export type TemplateSpacing = "compact" | "normal" | "relaxed";
+export type PageMargins = "narrow" | "balanced" | "wide";
+export type FontSizeScale = "small" | "medium" | "standard" | "large";
+export type LineHeightScale = "condensed" | "normal" | "spacious";
+export type ColumnLayoutVariant = "single" | "two-col-left" | "two-col-balanced" | "two-col-right";
+export type BackgroundPatternId =
+  | "plain"
+  | "subtle-dots"
+  | "grid"
+  | "diagonal"
+  | "geometric"
+  | "header-tint"
+  | "sidebar-tint"
+  | "soft-gradient"
+  | "clean-border"
+  | "architectural"
+  | "tech-matrix"
+  | "executive-band"
+  | "linen"
+  | "blueprint"
+  | "corporate-waves"
+  | "minimal-accent";
+
+export interface DesignSystemSettings {
+  margins: PageMargins;
+  sectionSpacing: TemplateSpacing;
+  fontSize: FontSizeScale;
+  lineHeight: LineHeightScale;
+  columnLayout: ColumnLayoutVariant;
+  customColor?: string;
+  backgroundPattern: BackgroundPatternId;
+  showWatermark: boolean;
+  signatureUrl?: string;
+  signatureType: "none" | "drawn" | "typed" | "uploaded";
+}
 
 export type SectionId =
   | "personalInfo"

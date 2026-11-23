@@ -9,7 +9,10 @@ import { SectionNavRail, CANONICAL_SECTION_METAS } from "./components/SectionNav
 import { FocusedSectionEditor } from "./components/FocusedSectionEditor";
 import { LiveDocumentPreview } from "./components/LiveDocumentPreview";
 import { QualityAssistantDrawer } from "./components/QualityAssistantDrawer";
-import { TemplateCustomizerDrawer } from "./components/TemplateCustomizerDrawer";
+import { TemplateCustomizerDrawer, CustomizerInitialTab } from "./components/TemplateCustomizerDrawer";
+import { FixMistakesDrawer } from "./components/FixMistakesDrawer";
+import { CheckAndTailorDrawer } from "./components/CheckAndTailorDrawer";
+import { RearrangeSectionsModal } from "./components/RearrangeSectionsModal";
 import { VersionManagerModal } from "./components/VersionManagerModal";
 import { AIStudioAssistantModal, AIStudioMode } from "./components/AIStudioAssistantModal";
 import { MobileBottomActionBar, MobileStudioMode } from "./components/MobileBottomActionBar";
@@ -126,8 +129,26 @@ export function ResumeStudioWorkspace() {
   // ── Drawers & Modals State ──
   const [isQualityDrawerOpen, setIsQualityDrawerOpen] = useState(false);
   const [isCustomizerDrawerOpen, setIsCustomizerDrawerOpen] = useState(false);
+  const [customizerTab, setCustomizerTab] = useState<CustomizerInitialTab>("templates");
+  const [isFixMistakesOpen, setIsFixMistakesOpen] = useState(false);
+  const [isCheckAndTailorOpen, setIsCheckAndTailorOpen] = useState(false);
+  const [isRearrangeOpen, setIsRearrangeOpen] = useState(false);
   const [isVersionModalOpen, setIsVersionModalOpen] = useState(false);
   const [isPreviewVisible, setIsPreviewVisible] = useState(true);
+
+  // Compute detected mistakes count for badge
+  const mistakesCount = useMemo(() => {
+    let count = 0;
+    if (!resumeData.personalInfo?.linkedin) count++;
+    if (!resumeData.personalInfo?.github && !resumeData.personalInfo?.portfolio) count++;
+    (resumeData.experience || []).forEach((e) => {
+      (e.achievements || []).forEach((b) => {
+        if (/^(Responsible for|Helped to|Worked on|Handled)/i.test(b.trim())) count++;
+        if (!/\d+%?|\$\d+|\b\d+\b/.test(b) && b.length > 25) count++;
+      });
+    });
+    return Math.min(count, 9);
+  }, [resumeData]);
 
   // Mobile mode: "edit" | "preview" | "customize"
   const [mobileMode, setMobileMode] = useState<MobileStudioMode>("edit");
@@ -327,7 +348,18 @@ export function ResumeStudioWorkspace() {
           canRedo={canRedo}
           onUndo={undo}
           onRedo={redo}
-          onOpenTemplates={() => setIsCustomizerDrawerOpen(true)}
+          onOpenFixMistakes={() => setIsFixMistakesOpen(true)}
+          mistakesCount={mistakesCount}
+          onOpenCheckAndTailor={() => setIsCheckAndTailorOpen(true)}
+          onOpenRearrange={() => setIsRearrangeOpen(true)}
+          onOpenTemplates={() => {
+            setCustomizerTab("templates");
+            setIsCustomizerDrawerOpen(true);
+          }}
+          onOpenDesign={() => {
+            setCustomizerTab("layout");
+            setIsCustomizerDrawerOpen(true);
+          }}
           onOpenQualityAssistant={() => setIsQualityDrawerOpen(true)}
           onOpenAIAssistant={handleGlobalAITrigger}
           onOpenVersionManager={() => setIsVersionModalOpen(true)}
@@ -516,6 +548,7 @@ export function ResumeStudioWorkspace() {
       <TemplateCustomizerDrawer
         isOpen={isCustomizerDrawerOpen}
         onClose={() => setIsCustomizerDrawerOpen(false)}
+        initialTab={customizerTab}
         currentTemplateId={templateId}
         onSelectTemplate={(tId) => setTemplateId(tId)}
         currentThemeId={themeId}
@@ -524,6 +557,34 @@ export function ResumeStudioWorkspace() {
         onSelectFont={(f) => setFont(f)}
         currentSpacing={spacing}
         onSelectSpacing={(sp) => setSpacing(sp)}
+      />
+
+      <FixMistakesDrawer
+        isOpen={isFixMistakesOpen}
+        onClose={() => setIsFixMistakesOpen(false)}
+        resumeData={resumeData}
+        onUpdateResumeData={setResumeData}
+        onNavigateToSection={(target) => {
+          setActiveSection(target);
+          setIsFixMistakesOpen(false);
+        }}
+      />
+
+      <CheckAndTailorDrawer
+        isOpen={isCheckAndTailorOpen}
+        onClose={() => setIsCheckAndTailorOpen(false)}
+        resumeData={resumeData}
+        onUpdateResumeData={setResumeData}
+        onOpenFullReport={() => router.push("/resume/analyze")}
+      />
+
+      <RearrangeSectionsModal
+        isOpen={isRearrangeOpen}
+        onClose={() => setIsRearrangeOpen(false)}
+        sectionOrder={activeSectionOrder}
+        onReorder={handleReorderSections}
+        hiddenSections={hiddenSections}
+        onToggleVisibility={handleToggleSectionVisibility}
       />
 
       <VersionManagerModal

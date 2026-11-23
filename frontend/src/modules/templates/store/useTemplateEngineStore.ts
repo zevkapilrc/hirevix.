@@ -2,7 +2,9 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
   ResumeData, TemplateFont, TemplateSpacing,
-  DEFAULT_RESUME_DATA, SectionId
+  DEFAULT_RESUME_DATA, SectionId,
+  PageMargins, FontSizeScale, LineHeightScale, ColumnLayoutVariant,
+  BackgroundPatternId, DesignSystemSettings
 } from "../types/template-types";
 
 interface TemplateEngineStore {
@@ -15,6 +17,17 @@ interface TemplateEngineStore {
   favoriteTemplateIds: string[];
   recentlyUsedTemplateIds: string[];
   isCustomizerOpen: boolean;
+
+  // Design System Customizations
+  margins: PageMargins;
+  fontSize: FontSizeScale;
+  lineHeight: LineHeightScale;
+  columnLayout: ColumnLayoutVariant;
+  customColor?: string;
+  backgroundPattern: BackgroundPatternId;
+  showWatermark: boolean;
+  signatureUrl?: string;
+  signatureType: "none" | "drawn" | "typed" | "uploaded";
 
   // Actions
   setResumeData: (data: ResumeData) => void;
@@ -38,6 +51,18 @@ interface TemplateEngineStore {
   setSectionOrder: (order: SectionId[]) => void;
   toggleFavorite: (id: string) => void;
   setIsCustomizerOpen: (open: boolean) => void;
+
+  // Design Actions
+  setMargins: (margins: PageMargins) => void;
+  setFontSize: (fontSize: FontSizeScale) => void;
+  setLineHeight: (lineHeight: LineHeightScale) => void;
+  setColumnLayout: (layout: ColumnLayoutVariant) => void;
+  setCustomColor: (color?: string) => void;
+  setBackgroundPattern: (pattern: BackgroundPatternId) => void;
+  setShowWatermark: (show: boolean) => void;
+  setSignatureUrl: (url?: string) => void;
+  setSignatureType: (type: "none" | "drawn" | "typed" | "uploaded") => void;
+
   resetToDefault: () => void;
   resetForNewResume: () => void;
 }
@@ -54,6 +79,27 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       favoriteTemplateIds: ["classic-ats", "modern-pro"],
       recentlyUsedTemplateIds: ["classic-ats"],
       isCustomizerOpen: false,
+
+      // Initial Design System defaults
+      margins: "balanced",
+      fontSize: "standard",
+      lineHeight: "normal",
+      columnLayout: "two-col-left",
+      customColor: undefined,
+      backgroundPattern: "plain",
+      showWatermark: true,
+      signatureUrl: undefined,
+      signatureType: "none",
+
+      setMargins: (margins) => set({ margins }),
+      setFontSize: (fontSize) => set({ fontSize }),
+      setLineHeight: (lineHeight) => set({ lineHeight }),
+      setColumnLayout: (columnLayout) => set({ columnLayout }),
+      setCustomColor: (customColor) => set({ customColor }),
+      setBackgroundPattern: (backgroundPattern) => set({ backgroundPattern }),
+      setShowWatermark: (showWatermark) => set({ showWatermark }),
+      setSignatureUrl: (signatureUrl) => set({ signatureUrl }),
+      setSignatureType: (signatureType) => set({ signatureType }),
 
       setResumeData: (data) => set({ resumeData: data }),
 

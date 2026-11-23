@@ -22,7 +22,10 @@ import {
   FileJson,
   FileText,
   Eye,
-  EyeOff
+  EyeOff,
+  Sliders,
+  Target,
+  Zap,
 } from "lucide-react";
 import { AutosaveStatus } from "../types";
 
@@ -36,6 +39,11 @@ interface StudioHeaderProps {
   canRedo: boolean;
   onUndo: () => void;
   onRedo: () => void;
+  onOpenFixMistakes?: () => void;
+  mistakesCount?: number;
+  onOpenCheckAndTailor?: () => void;
+  onOpenRearrange?: () => void;
+  onOpenDesign?: () => void;
   onOpenTemplates: () => void;
   onOpenQualityAssistant: () => void;
   onOpenAIAssistant: () => void;
@@ -58,6 +66,11 @@ export function StudioHeader({
   canRedo,
   onUndo,
   onRedo,
+  onOpenFixMistakes,
+  mistakesCount = 0,
+  onOpenCheckAndTailor,
+  onOpenRearrange,
+  onOpenDesign,
   onOpenTemplates,
   onOpenQualityAssistant,
   onOpenAIAssistant,
@@ -241,7 +254,80 @@ export function StudioHeader({
       </div>
 
       {/* ── Right: Studio Actions & PDF Export ── */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* 1. Fix Mistakes Button */}
+        {onOpenFixMistakes && (
+          <button
+            type="button"
+            data-testid="studio-header-fix-mistakes-btn"
+            onClick={onOpenFixMistakes}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+            title="Review and fix spelling, weak verbs & unquantified metrics"
+          >
+            <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
+            <span className="hidden sm:inline">Fix Mistakes</span>
+            {mistakesCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-extrabold">
+                {mistakesCount}
+              </span>
+            )}
+          </button>
+        )}
+
+        {/* 2. Check & Tailor Button */}
+        {onOpenCheckAndTailor && (
+          <button
+            type="button"
+            data-testid="studio-header-tailor-btn"
+            onClick={onOpenCheckAndTailor}
+            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+            title="Check ATS score & match job description keywords"
+          >
+            <Target className="w-3.5 h-3.5 text-[#6941F5]" />
+            <span>Check & Tailor</span>
+          </button>
+        )}
+
+        {/* 3. Rearrange Sections Button */}
+        {onOpenRearrange && (
+          <button
+            type="button"
+            data-testid="studio-header-rearrange-btn"
+            onClick={onOpenRearrange}
+            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+            title="Rearrange resume sections"
+          >
+            <Layers className="w-3.5 h-3.5 text-[#51607A]" />
+            <span>Rearrange</span>
+          </button>
+        )}
+
+        {/* 4. Templates Switcher */}
+        <button
+          type="button"
+          data-testid="studio-header-templates-btn"
+          onClick={onOpenTemplates}
+          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+          title="Browse & customize templates"
+        >
+          <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
+          <span>Templates</span>
+        </button>
+
+        {/* 5. Design & Font Drawer */}
+        {onOpenDesign && (
+          <button
+            type="button"
+            data-testid="studio-header-design-btn"
+            onClick={onOpenDesign}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/25 text-xs font-semibold transition-all cursor-pointer"
+            title="Open Design & Font customization panel"
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            <span>Design & Font</span>
+          </button>
+        )}
+
         {/* Quality Score Pill */}
         <button
           type="button"
@@ -251,31 +337,7 @@ export function StudioHeader({
           title="Open Resume Quality Assistant"
         >
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-          <span>Quality: {qualityScore}</span>
-        </button>
-
-        {/* Template Switcher */}
-        <button
-          type="button"
-          data-testid="studio-header-templates-btn"
-          onClick={onOpenTemplates}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer shadow-2xs"
-          title="Browse & customize templates"
-        >
-          <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
-          <span>Templates</span>
-        </button>
-
-        {/* AI Assistant Quick Toggle */}
-        <button
-          type="button"
-          data-testid="studio-header-ai-btn"
-          onClick={onOpenAIAssistant}
-          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/25 text-xs font-semibold transition-all cursor-pointer"
-          title="Open AI Studio Writing Assistant"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>AI Assistant</span>
+          <span>{qualityScore}/100</span>
         </button>
 
         {/* Preview Toggle (Desktop/Tablet) */}

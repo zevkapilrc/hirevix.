@@ -5,6 +5,7 @@ import {
   ResumeData, TemplateFont, TemplateSpacing,
   TEMPLATE_THEMES, TemplateTheme
 } from "../types/template-types";
+import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
 
 // ── 15 DEDICATED TEMPLATE RENDERERS ──
 import { DoubleColumnTemplate } from "../engine/templates/DoubleColumnTemplate";
@@ -99,13 +100,93 @@ export function ResumeTemplateRenderer({
   isThumbnail = false,
   className = "",
 }: ResumeTemplateRendererProps) {
-  // Theme Resolver with robust fallbacks
+  const {
+    margins = "balanced",
+    fontSize = "standard",
+    lineHeight = "normal",
+    customColor,
+    backgroundPattern = "plain",
+    showWatermark = true,
+    signatureUrl,
+    signatureType = "none",
+  } = useTemplateEngineStore();
+
+  // Theme Resolver with robust fallbacks & customColor override
   const theme: TemplateTheme = useMemo(() => {
-    return TEMPLATE_THEMES[themeId] || TEMPLATE_THEMES.burgundy;
-  }, [themeId]);
+    const baseTheme = TEMPLATE_THEMES[themeId] || TEMPLATE_THEMES.burgundy;
+    if (customColor) {
+      return {
+        ...baseTheme,
+        primary: customColor,
+        dark: customColor,
+      };
+    }
+    return baseTheme;
+  }, [themeId, customColor]);
 
   const fontFamilyStyle = useMemo(() => getFontFamilyCSS(font), [font]);
   const spc = useMemo(() => getSpacingConfig(spacing), [spacing]);
+
+  // Dynamic font sizing multiplier
+  const fontSizeStyle = useMemo(() => {
+    if (fontSize === "small") return "0.92em";
+    if (fontSize === "medium") return "0.96em";
+    if (fontSize === "large") return "1.05em";
+    return "1em";
+  }, [fontSize]);
+
+  // Dynamic line height
+  const lineHeightVal = useMemo(() => {
+    if (lineHeight === "condensed") return 1.25;
+    if (lineHeight === "spacious") return 1.65;
+    return 1.45;
+  }, [lineHeight]);
+
+  // Background pattern inline style
+  const backgroundPatternStyle = useMemo(() => {
+    switch (backgroundPattern) {
+      case "subtle-dots":
+        return {
+          backgroundImage: "radial-gradient(#d1d5db 0.8px, transparent 0.8px)",
+          backgroundSize: "16px 16px",
+        };
+      case "grid":
+      case "blueprint":
+      case "architectural":
+        return {
+          backgroundImage:
+            "linear-gradient(to right, #f3f4f6 1px, transparent 1px), linear-gradient(to bottom, #f3f4f6 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        };
+      case "diagonal":
+        return {
+          backgroundImage:
+            "repeating-linear-gradient(45deg, transparent, transparent 10px, #f9fafb 10px, #f9fafb 20px)",
+        };
+      case "soft-gradient":
+        return {
+          backgroundImage: "linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 100%)",
+        };
+      case "header-tint":
+        return {
+          backgroundImage: "linear-gradient(180deg, #F0ECFF 0%, #FFFFFF 160px)",
+        };
+      case "clean-border":
+        return {
+          boxShadow: "inset 0 0 0 1px #E5E7EB",
+        };
+      case "plain":
+      default:
+        return {};
+    }
+  }, [backgroundPattern]);
+
+  // Padding based on margins
+  const marginPaddingClass = useMemo(() => {
+    if (margins === "narrow") return "p-5 sm:p-6";
+    if (margins === "wide") return "p-10 sm:p-12";
+    return "p-8 sm:p-9";
+  }, [margins]);
 
   // Render Component Mapping for all 15 Templates
   const renderTemplateComponent = () => {
@@ -231,12 +312,15 @@ export function ResumeTemplateRenderer({
   return (
     <div
       id="hirevix-resume-print-canvas"
-      className={`resume-print-page bg-white shadow-[0_4px_16px_rgba(23,23,23,0.06)] border border-[#E4E2DE] mx-auto transition-all ${className}`}
+      className={`resume-print-page bg-white shadow-[0_4px_16px_rgba(23,23,23,0.06)] border border-[#E4E2DE] mx-auto transition-all relative ${marginPaddingClass} ${className}`}
       style={{
         width: "100%",
         maxWidth: "794px",
         minHeight: "1123px",
         fontFamily: fontFamilyStyle,
+        fontSize: fontSizeStyle,
+        lineHeight: lineHeightVal,
+        ...backgroundPatternStyle,
       }}
     >
       <style>{`
@@ -267,6 +351,29 @@ export function ResumeTemplateRenderer({
       `}</style>
       <div style={{ fontFamily: fontFamilyStyle }}>
         {renderTemplateComponent()}
+
+        {/* Digital Signature */}
+        {signatureType === "typed" && signatureUrl && (
+          <div className="mt-8 pt-4 border-t border-gray-100 flex flex-col items-end">
+            <span
+              className="text-2xl text-gray-800 italic"
+              style={{ fontFamily: "'Dancing Script', 'Caveat', cursive, serif" }}
+            >
+              {signatureUrl}
+            </span>
+            <span className="text-[9px] uppercase tracking-wider text-gray-400 mt-0.5">
+              Verified Candidate Signature
+            </span>
+          </div>
+        )}
+
+        {/* Hirevix Subtle Branding Watermark */}
+        {showWatermark && (
+          <div className="mt-8 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-400 font-medium select-none">
+            <span>Created with Hirevix Resume Studio</span>
+            <span>hirevix.ai</span>
+          </div>
+        )}
       </div>
     </div>
   );

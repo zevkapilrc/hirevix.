@@ -406,13 +406,13 @@ ${eduText}
         onSelectTemplate={(tId, theme) => {
           setTemplateId(tId);
           if (theme) setThemeId(theme);
-          setViewMode("editor");
+          router.push(`/resume/builder?template=${tId}`);
         }}
         onStartFromScratch={() => {
-          setViewMode("editor");
+          router.push(`/resume/builder?mode=scratch`);
         }}
         onImportResume={() => {
-          setViewMode("editor");
+          router.push(`/resume/builder?mode=imported`);
         }}
       />
     );
