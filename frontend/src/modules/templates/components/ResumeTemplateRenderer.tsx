@@ -33,6 +33,8 @@ export interface ResumeTemplateRendererProps {
   scale?: number;
   isThumbnail?: boolean;
   className?: string;
+  pageNumber?: number;
+  totalPages?: number;
 }
 
 export function getFontFamilyCSS(font?: TemplateFont): string {
@@ -99,6 +101,8 @@ export function ResumeTemplateRenderer({
   scale = 1,
   isThumbnail = false,
   className = "",
+  pageNumber = 1,
+  totalPages = 1,
 }: ResumeTemplateRendererProps) {
   const {
     margins = "balanced",
@@ -309,10 +313,15 @@ export function ResumeTemplateRenderer({
     );
   }
 
+  const isContinuationPage = pageNumber > 1;
+  const isLastPage = pageNumber === totalPages;
+
   return (
     <div
-      id="hirevix-resume-print-canvas"
-      className={`resume-print-page bg-white shadow-[0_4px_16px_rgba(23,23,23,0.06)] border border-[#E4E2DE] mx-auto transition-all relative ${marginPaddingClass} ${className}`}
+      id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
+      className={`resume-print-page bg-white shadow-[0_4px_16px_rgba(23,23,23,0.06)] border border-[#E4E2DE] mx-auto transition-all relative ${
+        isContinuationPage ? "resume-page-continuation" : ""
+      } ${marginPaddingClass} ${className}`}
       style={{
         width: "100%",
         maxWidth: "794px",
@@ -324,6 +333,12 @@ export function ResumeTemplateRenderer({
       }}
     >
       <style>{`
+        .resume-page-continuation header:not(.resume-continuation-header) {
+          display: none !important;
+        }
+        .resume-continuation-header {
+          display: flex !important;
+        }
         @media print {
           @page {
             size: A4 portrait;
@@ -339,9 +354,16 @@ export function ResumeTemplateRenderer({
             border: none !important;
             width: 100% !important;
             max-width: 100% !important;
-            min-height: auto !important;
+            min-height: 297mm !important;
+            height: auto !important;
             padding: 0 !important;
             margin: 0 !important;
+            page-break-after: always !important;
+            break-after: page !important;
+          }
+          .resume-print-page:last-child {
+            page-break-after: avoid !important;
+            break-after: avoid !important;
           }
           section, .break-inside-avoid {
             break-inside: avoid !important;
@@ -350,10 +372,43 @@ export function ResumeTemplateRenderer({
         }
       `}</style>
       <div style={{ fontFamily: fontFamilyStyle }}>
+        {/* Page Continuation Header (Page 2+) */}
+        {isContinuationPage && (
+          <header
+            data-testid="resume-continuation-header"
+            className="resume-continuation-header pb-3 mb-5 border-b-2 flex items-center justify-between"
+            style={{ borderColor: theme.primary }}
+          >
+            <div>
+              <h2 className="text-base font-bold tracking-tight uppercase" style={{ color: theme.dark }}>
+                {data.personalInfo.fullName || "Candidate"}
+              </h2>
+              <p className="text-xs font-semibold tracking-wider uppercase mt-0.5" style={{ color: theme.primary }}>
+                {data.personalInfo.professionalTitle || "Professional"}{" "}
+                <span className="text-[#51607A] font-normal lowercase tracking-normal">
+                  (Page {pageNumber} of {totalPages})
+                </span>
+              </p>
+            </div>
+            <div className="text-right text-[10.5px] text-[#51607A] space-y-0.5 font-mono">
+              <div>{data.personalInfo.email} {data.personalInfo.phone && `• ${data.personalInfo.phone}`}</div>
+              {data.personalInfo.location && <div>{data.personalInfo.location}</div>}
+            </div>
+          </header>
+        )}
+
         {renderTemplateComponent()}
 
-        {/* Digital Signature */}
-        {signatureType === "typed" && signatureUrl && (
+        {/* Page 1 Continuation Hint (When multi-page) */}
+        {!isLastPage && (
+          <div className="mt-6 pt-3 border-t border-dashed border-gray-200 flex items-center justify-between text-[10px] text-gray-400 font-medium select-none print:hidden">
+            <span>Page {pageNumber} of {totalPages}</span>
+            <span className="text-[#6941F5] font-bold">Continued on Page {pageNumber + 1} &rarr;</span>
+          </div>
+        )}
+
+        {/* Digital Signature (Rendered on final page) */}
+        {isLastPage && signatureType === "typed" && signatureUrl && (
           <div className="mt-8 pt-4 border-t border-gray-100 flex flex-col items-end">
             <span
               className="text-2xl text-gray-800 italic"
@@ -367,11 +422,11 @@ export function ResumeTemplateRenderer({
           </div>
         )}
 
-        {/* Hirevix Subtle Branding Watermark */}
-        {showWatermark && (
+        {/* Hirevix Subtle Branding Watermark (Rendered on final page) */}
+        {isLastPage && showWatermark && (
           <div className="mt-8 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-400 font-medium select-none">
             <span>Created with Hirevix Resume Studio</span>
-            <span>hirevix.ai</span>
+            <span>Page {pageNumber} of {totalPages}</span>
           </div>
         )}
       </div>

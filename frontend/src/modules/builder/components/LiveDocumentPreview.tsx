@@ -20,6 +20,11 @@ import {
 } from "lucide-react";
 import { ResumeData, TemplateFont, TemplateSpacing } from "@/src/modules/templates/types/template-types";
 import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
+import {
+  estimateResumeContentHeight,
+  shouldPaginateResume,
+  paginateResumeData
+} from "@/src/modules/templates/utils/resumePaginator";
 
 export type PaperSize = "a4" | "letter";
 
@@ -214,22 +219,12 @@ export function LiveDocumentPreview({
     };
   }, [paperSize]);
 
-  // Measure content height dynamically to compute multi-page indicators
-  useEffect(() => {
-    if (!contentWrapperRef.current) return;
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.target === contentWrapperRef.current) {
-          setDocumentContentHeight(Math.max(paperDimensions.pageHeightPx, entry.contentRect.height));
-        }
-      }
-    });
+  // Intelligent Multi-Page Auto-Splitting & Continuation Flow
+  const pagesData: ResumeData[] = useMemo(() => {
+    return paginateResumeData(visibleResumeData, templateId, spacing);
+  }, [visibleResumeData, templateId, spacing]);
 
-    observer.observe(contentWrapperRef.current);
-    return () => observer.disconnect();
-  }, [paperDimensions.pageHeightPx, visibleResumeData, templateId, themeId, font, spacing]);
-
-  const totalPages = Math.max(1, Math.ceil(documentContentHeight / paperDimensions.pageHeightPx));
+  const totalPages = pagesData.length;
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 10, 150));
   const handleZoomOut = () => setZoom((prev) => Math.max(prev - 10, 50));
@@ -292,10 +287,39 @@ export function LiveDocumentPreview({
             </span>
           )}
 
-          {/* Page Count Guide */}
-          <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[10px] font-semibold text-[#51607A]">
-            <span>{totalPages === 1 ? "1 Page" : `${totalPages} Pages`}</span>
-          </span>
+          {/* Page Count Guide & Quick Jump Navigation */}
+          <div className="flex items-center gap-1.5">
+            <span
+              data-testid="preview-page-count-badge"
+              className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[10px] font-bold text-[#51607A]"
+            >
+              <span>{totalPages === 1 ? "1 Page" : `${totalPages} Pages (Auto-Paged)`}</span>
+            </span>
+
+            {totalPages > 1 && (
+              <div
+                data-testid="preview-page-jump-nav"
+                className="hidden lg:flex items-center gap-1 bg-[#FAF8FF] px-1 py-0.5 rounded-lg border border-[#E9E2FF]"
+              >
+                <span className="text-[9px] font-semibold text-[#51607A] px-1">Jump:</span>
+                {pagesData.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      document
+                        .getElementById(`resume-page-sheet-${idx + 1}`)
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    className="px-1.5 py-0.5 rounded text-[10px] font-bold text-[#6941F5] hover:bg-white hover:shadow-2xs cursor-pointer border-none bg-transparent transition-all"
+                    title={`Scroll to Page ${idx + 1}`}
+                  >
+                    P{idx + 1}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Center: Zoom controls */}
@@ -411,53 +435,82 @@ export function LiveDocumentPreview({
             transform: `scale(${zoom / 100})`,
             transformOrigin: "top center",
             width: `${paperDimensions.width}px`,
-            minHeight: `${paperDimensions.minHeight}px`,
           }}
-          className="transition-transform duration-150 ease-out bg-white rounded-sm shadow-xl print:shadow-none print:m-0 print:p-0 print:border-none print:w-full relative"
+          className="transition-transform duration-150 ease-out flex flex-col items-center print:shadow-none print:m-0 print:p-0 print:border-none print:w-full relative"
         >
-          {/* Multi-Page Boundary Guides (Rendered only on screen, hidden in print) */}
-          {Array.from({ length: totalPages }).map((_, idx) => (
-            idx > 0 && (
-              <div
-                key={idx}
-                style={{ top: `${idx * paperDimensions.pageHeightPx}px` }}
-                className="absolute left-0 right-0 border-b-2 border-dashed border-[#6941F5]/40 pointer-events-none z-20 print:hidden flex items-center justify-between px-3"
-              >
-                <span className="bg-white/95 text-[#6941F5] text-[9px] font-bold px-2 py-0.5 rounded shadow-2xs border border-[#6941F5]/20 -translate-y-1/2">
-                  Page {idx + 1} Break Guide
-                </span>
-                <span className="bg-white/95 text-[#51607A] text-[9px] font-semibold px-2 py-0.5 rounded shadow-2xs border border-[#E9E2FF] -translate-y-1/2">
-                  Standard {paperDimensions.name} (210 × 297mm)
-                </span>
-              </div>
-            )
-          ))}
+          {pagesData.map((pageData, index) => {
+            const pageNum = index + 1;
+            const isLastPage = pageNum === totalPages;
 
-          {/* Actual Unified Resume Template Engine Renderer */}
-          <div ref={contentWrapperRef} className="w-full h-full relative pb-10">
-            <ResumeTemplateRenderer
-              data={visibleResumeData}
-              templateId={templateId}
-              themeId={themeId}
-              font={font}
-              spacing={spacing}
-              scale={1}
-              className="w-full h-full"
-            />
+            return (
+              <React.Fragment key={pageNum}>
+                {/* Visual Page Break Seam divider between Page 1 and Page 2 */}
+                {index > 0 && (
+                  <div
+                    data-testid="resume-page-break-seam"
+                    data-html2pdf-ignore="true"
+                    className="my-6 flex items-center justify-center gap-3 select-none print:hidden w-full max-w-[794px]"
+                  >
+                    <div className="h-px bg-gradient-to-r from-transparent via-[#6941F5]/40 to-transparent flex-1" />
+                    <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#6941F5]/25 text-[#6941F5] text-xs font-bold shadow-xs">
+                      <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
+                      <span>Page {index} End • Page {pageNum} Continuation Below</span>
+                    </div>
+                    <div className="h-px bg-gradient-to-r from-transparent via-[#6941F5]/40 to-transparent flex-1" />
+                  </div>
+                )}
 
-            {/* Server-Authoritative Free Plan Watermark Footer */}
-            {!isWatermarkEligible && (
-              <div
-                data-testid="resume-preview-watermark"
-                className="absolute bottom-2 left-0 right-0 flex items-center justify-center pointer-events-none select-none z-30 opacity-70 print:opacity-85"
-              >
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/85 backdrop-blur-xs border border-[#E9E2FF] text-[#6B6585] text-[10px] font-bold tracking-wider uppercase shadow-2xs">
-                  <Sparkles className="w-3 h-3 text-[#6941F5]" />
-                  <span>{watermarkText}</span>
+                {/* Physical A4 / Letter Sheet */}
+                <div
+                  id={`resume-page-sheet-${pageNum}`}
+                  data-testid={`resume-page-sheet-${pageNum}`}
+                  style={{
+                    width: `${paperDimensions.width}px`,
+                    minHeight: `${paperDimensions.minHeight}px`,
+                  }}
+                  className="resume-sheet-container relative bg-white rounded-sm shadow-xl print:shadow-none print:m-0 print:p-0 print:border-none print:w-full mb-6 print:mb-0 transition-all duration-150"
+                >
+                  {/* Page Number Floating Watermark Pill (Screen only) */}
+                  <div
+                    data-html2pdf-ignore="true"
+                    className="absolute -top-3.5 right-4 z-20 print:hidden select-none"
+                  >
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#17143F] text-white text-[10px] font-bold shadow-sm">
+                      <span>Page {pageNum} of {totalPages}</span>
+                    </span>
+                  </div>
+
+                  {/* Sheet Content with ResumeTemplateRenderer */}
+                  <div className="w-full h-full relative">
+                    <ResumeTemplateRenderer
+                      data={pageData}
+                      templateId={templateId}
+                      themeId={themeId}
+                      font={font}
+                      spacing={spacing}
+                      scale={1}
+                      pageNumber={pageNum}
+                      totalPages={totalPages}
+                      className="w-full h-full"
+                    />
+
+                    {/* Server-Authoritative Free Plan Watermark Footer on final page */}
+                    {!isWatermarkEligible && isLastPage && (
+                      <div
+                        data-testid="resume-preview-watermark"
+                        className="absolute bottom-2 left-0 right-0 flex items-center justify-center pointer-events-none select-none z-30 opacity-70 print:opacity-85"
+                      >
+                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/85 backdrop-blur-xs border border-[#E9E2FF] text-[#6B6585] text-[10px] font-bold tracking-wider uppercase shadow-2xs">
+                          <Sparkles className="w-3 h-3 text-[#6941F5]" />
+                          <span>{watermarkText}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              </React.Fragment>
+            );
+          })}
         </div>
       </div>
     </section>

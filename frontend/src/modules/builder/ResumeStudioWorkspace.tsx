@@ -250,8 +250,8 @@ export function ResumeStudioWorkspace() {
   const handleDownloadPDF = async () => {
     if (isExportingPDF) return;
     const element =
-      document.getElementById("hirevix-resume-print-canvas") ||
-      document.getElementById("resume-live-preview-paper");
+      document.getElementById("resume-live-preview-paper") ||
+      document.getElementById("hirevix-resume-print-canvas");
 
     if (!element) {
       window.print();
@@ -270,6 +270,8 @@ export function ResumeStudioWorkspace() {
 
       // Clone canvas so preview scale/zoom does not alter standard A4 PDF dimensions
       const clone = element.cloneNode(true) as HTMLElement;
+      // Remove any screen-only aids (e.g. page break seam, floating page number pills)
+      clone.querySelectorAll('[data-html2pdf-ignore="true"]').forEach((el) => el.remove());
       clone.style.transform = "none";
       clone.style.margin = "0";
       clone.style.padding = "0";
@@ -298,7 +300,7 @@ export function ResumeStudioWorkspace() {
           windowWidth: 794,
         },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: ["avoid-all", "css", "legacy"] },
+        pagebreak: { mode: ["avoid-all", "css", "legacy"], before: ".resume-page-continuation" },
       };
 
       await html2pdf().set(opt).from(clone).save();
