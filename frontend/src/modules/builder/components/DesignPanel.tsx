@@ -2,385 +2,489 @@
 
 import React, { useState } from "react";
 import {
+  X,
   Palette,
   Type,
-  LayoutGrid,
-  Check,
-  Sparkles,
   Sliders,
-  ShieldCheck,
   Columns,
-  Maximize2,
-  Minimize2,
+  Check,
+  Plus,
+  PenTool,
+  Sparkles,
+  ChevronDown,
 } from "lucide-react";
+import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 import {
-  useTemplateEngineStore,
-} from "@/src/modules/templates/store/useTemplateEngineStore";
-import {
-  RESUME_TEMPLATES_REGISTRY,
-} from "@/src/modules/templates/registry/template-registry";
-import {
-  RESUME_BUILDER_THEMES,
   TemplateFont,
   TemplateSpacing,
+  PageMargins,
+  FontSizeScale,
+  LineHeightScale,
+  ColumnLayoutVariant,
+  BackgroundPatternId,
   TEMPLATE_FONTS,
+  RESUME_BUILDER_THEMES,
 } from "@/src/modules/templates/types/template-types";
 
-const CATEGORIES = [
-  { id: "all", label: "All Templates" },
-  { id: "ats", label: "ATS High-Score" },
-  { id: "modern", label: "Modern & Clean" },
-  { id: "executive", label: "Executive & C-Suite" },
-  { id: "two-column", label: "Two Column" },
-  { id: "academic", label: "Academic & Tech" },
+interface DesignPanelProps {
+  onClose?: () => void;
+}
+
+const COLOR_PRESETS = [
+  { id: "amber", color: "#F59E0B", label: "Warm Amber" },
+  { id: "royal-blue", color: "#2563EB", label: "Royal Blue" },
+  { id: "crimson", color: "#DC2626", label: "Crimson Red" },
+  { id: "purple", color: "#7C3AED", label: "Vivid Purple" },
+  { id: "teal", color: "#0D9488", label: "Deep Teal" },
+  { id: "navy", color: "#1E293B", label: "Executive Navy" },
 ];
 
-export function DesignPanel() {
+const BACKGROUND_SWATCHES: { id: BackgroundPatternId; label: string }[] = [
+  { id: "plain", label: "Plain" },
+  { id: "subtle-dots", label: "Dots" },
+  { id: "grid", label: "Grid" },
+  { id: "diagonal", label: "Diagonal" },
+  { id: "geometric", label: "Geometric" },
+  { id: "header-tint", label: "Header" },
+  { id: "sidebar-tint", label: "Sidebar" },
+  { id: "soft-gradient", label: "Gradient" },
+  { id: "clean-border", label: "Border" },
+  { id: "architectural", label: "Draft" },
+  { id: "tech-matrix", label: "Matrix" },
+  { id: "executive-band", label: "Band" },
+  { id: "linen", label: "Linen" },
+  { id: "blueprint", label: "Blueprint" },
+  { id: "corporate-waves", label: "Waves" },
+  { id: "minimal-accent", label: "Notch" },
+];
+
+export function DesignPanel({ onClose }: DesignPanelProps) {
   const {
-    templateId,
-    setTemplateId,
-    themeId,
-    setThemeId,
-    font,
-    setFont,
+    margins,
+    setMargins,
     spacing,
     setSpacing,
+    themeId,
+    setThemeId,
+    customColor,
+    setCustomColor,
+    font,
+    setFont,
+    fontSize,
+    setFontSize,
+    lineHeight,
+    setLineHeight,
+    columnLayout,
+    setColumnLayout,
+    backgroundPattern,
+    setBackgroundPattern,
+    showWatermark,
+    setShowWatermark,
+    signatureUrl,
+    setSignatureUrl,
+    signatureType,
+    setSignatureType,
+    resumeData,
   } = useTemplateEngineStore();
 
-  const [activeCategory, setActiveCategory] = useState("all");
-  const [activeSubTab, setActiveSubTab] = useState<"templates" | "typography" | "colors" | "layout">("templates");
+  const [isFontDropdownOpen, setIsFontDropdownOpen] = useState(false);
+  const [showColorPicker, setShowColorPicker] = useState(false);
 
-  const filteredTemplates = RESUME_TEMPLATES_REGISTRY.filter((t) => {
-    if (activeCategory === "all") return true;
-    if (t.categories && t.categories.includes(activeCategory)) return true;
-    return t.category === activeCategory;
-  });
+  // Slider helpers:
+  // 1. PAGE SPACING (margins: narrow, balanced, wide)
+  const marginValues: PageMargins[] = ["narrow", "balanced", "wide"];
+  const currentMarginIndex = Math.max(0, marginValues.indexOf(margins));
+
+  const handleMarginChange = (index: number) => {
+    setMargins(marginValues[index] || "balanced");
+  };
+
+  // 2. SECTION SPACING (spacing: compact, normal, relaxed)
+  const spacingValues: TemplateSpacing[] = ["compact", "normal", "relaxed"];
+  const currentSpacingIndex = Math.max(0, spacingValues.indexOf(spacing));
+
+  const handleSpacingChange = (index: number) => {
+    setSpacing(spacingValues[index] || "normal");
+  };
+
+  // 3. FONT SIZE (small, medium, standard, large)
+  const fontSizes: FontSizeScale[] = ["small", "medium", "standard", "large"];
+  const currentFontSizeIndex = Math.max(0, fontSizes.indexOf(fontSize));
+
+  const handleFontSizeChange = (index: number) => {
+    setFontSize(fontSizes[index] || "standard");
+  };
+
+  // 4. LINE HEIGHT (condensed, normal, spacious)
+  const lineHeights: LineHeightScale[] = ["condensed", "normal", "spacious"];
+  const currentLineHeightIndex = Math.max(0, lineHeights.indexOf(lineHeight));
+
+  const handleLineHeightChange = (index: number) => {
+    setLineHeight(lineHeights[index] || "normal");
+  };
+
+  const currentColor = customColor || "#2563EB";
 
   return (
-    <div className="flex flex-col h-full bg-[#FFFFFF]">
-      {/* Sub-tab Navigation */}
-      <div className="flex items-center border-b border-[#E9E2FF] bg-[#FFFFFF] px-2 py-1.5 shrink-0 gap-1 overflow-x-auto no-scrollbar">
-        <button
-          type="button"
-          onClick={() => setActiveSubTab("templates")}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-            activeSubTab === "templates"
-              ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
-              : "text-[#536174] hover:text-[#172B45] hover:bg-black/5"
-          }`}
-        >
-          <LayoutGrid className="w-3.5 h-3.5 text-[#6941F5]" />
-          Templates
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveSubTab("typography")}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-            activeSubTab === "typography"
-              ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
-              : "text-[#536174] hover:text-[#172B45] hover:bg-black/5"
-          }`}
-        >
-          <Type className="w-3.5 h-3.5 text-[#245FA8]" />
-          Typography
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveSubTab("colors")}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-            activeSubTab === "colors"
-              ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
-              : "text-[#536174] hover:text-[#172B45] hover:bg-black/5"
-          }`}
-        >
-          <Palette className="w-3.5 h-3.5 text-[#9A6700]" />
-          Colors
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveSubTab("layout")}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-            activeSubTab === "layout"
-              ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
-              : "text-[#536174] hover:text-[#172B45] hover:bg-black/5"
-          }`}
-        >
-          <Sliders className="w-3.5 h-3.5 text-[#18794E]" />
-          Layout
-        </button>
+    <aside
+      aria-label="Design and Font Studio"
+      className="w-[280px] sm:w-[310px] xl:w-[330px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full select-none shadow-xs z-10"
+    >
+      {/* ── Header ── */}
+      <div className="h-11 px-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
+        <h2 className="text-[13px] font-bold text-[#0F172A] tracking-tight">
+          Design &amp; Font
+        </h2>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors cursor-pointer border-none bg-transparent"
+            title="Close Design & Font panel"
+            aria-label="Close"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
-      {/* Sub-tab Body */}
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-4">
-        {/* ────────── 1. TEMPLATES ────────── */}
-        {activeSubTab === "templates" && (
-          <div className="space-y-3">
-            {/* Category pills */}
-            <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                    activeCategory === cat.id
-                      ? "bg-[#6941F5] text-white shadow-2xs"
-                      : "bg-[#FFFFFF] text-[#536174] border border-[#E9E2FF] hover:border-[#6941F5]/30"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
+      {/* ── Scrollable Body with all 10 Features ── */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-5 scrollbar-thin text-[#0F172A]">
+        {/* ── 1. PAGE SPACING ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
+            Page Spacing
+          </label>
+          <div className="space-y-1">
+            <input
+              type="range"
+              min={0}
+              max={2}
+              step={1}
+              value={currentMarginIndex}
+              onChange={(e) => handleMarginChange(Number(e.target.value))}
+              className="w-full h-1.5 bg-[#E2E8F0] rounded-lg appearance-none cursor-pointer accent-[#2563EB]"
+            />
+            <div className="flex justify-between text-[10px] font-medium text-[#64748B]">
+              <span>narrow</span>
+              <span>wide</span>
             </div>
+          </div>
+        </div>
 
-            {/* Template Grid - 2 columns */}
-            <div className="grid grid-cols-2 gap-2.5">
-              {filteredTemplates.map((tpl) => {
-                const isSelected = templateId === tpl.id;
+        {/* ── 2. SECTION SPACING ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
+            Section Spacing
+          </label>
+          <div className="space-y-1">
+            <input
+              type="range"
+              min={0}
+              max={2}
+              step={1}
+              value={currentSpacingIndex}
+              onChange={(e) => handleSpacingChange(Number(e.target.value))}
+              className="w-full h-1.5 bg-[#E2E8F0] rounded-lg appearance-none cursor-pointer accent-[#2563EB]"
+            />
+            <div className="flex justify-between text-[10px] font-medium text-[#64748B]">
+              <span>compact</span>
+              <span>more space</span>
+            </div>
+          </div>
+        </div>
+
+        {/* ── 3. COLORS ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2">
+            Colors
+          </label>
+          <div className="flex items-center gap-2 flex-wrap">
+            {COLOR_PRESETS.map((preset) => {
+              const isSelected = customColor === preset.color;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => {
+                    setCustomColor(preset.color);
+                    setThemeId(preset.id);
+                  }}
+                  className={`w-7 h-7 rounded-full transition-transform cursor-pointer relative shadow-xs flex items-center justify-center ${
+                    isSelected ? "ring-2 ring-offset-2 ring-[#2563EB] scale-110" : "hover:scale-105"
+                  }`}
+                  style={{ backgroundColor: preset.color }}
+                  title={preset.label}
+                >
+                  {isSelected && <Check className="w-3.5 h-3.5 text-white stroke-[3]" />}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* + ADD COLOR PICKER */}
+          <div className="mt-2.5 flex items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] cursor-pointer">
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add Color Picker</span>
+              <input
+                type="color"
+                value={currentColor}
+                onChange={(e) => setCustomColor(e.target.value)}
+                className="opacity-0 w-0 h-0 absolute"
+              />
+            </label>
+            {customColor && (
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F1F5F9] text-[#475569] uppercase">
+                {customColor}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* ── 4. FONT TITLE ── */}
+        <div className="relative">
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
+            Font Title
+          </label>
+          <button
+            type="button"
+            onClick={() => setIsFontDropdownOpen(!isFontDropdownOpen)}
+            className="w-full h-9 px-3 rounded-lg border border-[#CBD5E1] bg-white flex items-center justify-between text-xs font-medium text-[#0F172A] hover:border-[#2563EB] transition-colors cursor-pointer"
+          >
+            <span style={{ fontFamily: font }}>{font}</span>
+            <ChevronDown className="w-3.5 h-3.5 text-[#64748B]" />
+          </button>
+
+          {isFontDropdownOpen && (
+            <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#CBD5E1] rounded-lg shadow-lg z-30 max-h-56 overflow-y-auto p-1 space-y-0.5">
+              {TEMPLATE_FONTS.map((f) => {
+                const isSelected = font === f.id;
                 return (
-                  <div
-                    key={tpl.id}
-                    onClick={() => setTemplateId(tpl.id)}
-                    className={`group relative rounded-xl border p-2 cursor-pointer transition-all duration-200 flex flex-col justify-between ${
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => {
+                      setFont(f.id);
+                      setIsFontDropdownOpen(false);
+                    }}
+                    className={`w-full px-3 py-1.5 rounded-md text-left text-xs flex items-center justify-between transition-colors cursor-pointer ${
                       isSelected
-                        ? "border-[#6941F5] bg-[#F0ECFF]/50 shadow-sm ring-1 ring-[#6941F5]"
-                        : "border-[#E9E2FF] bg-white hover:border-[#6941F5]/30 hover:shadow-2xs"
+                        ? "bg-[#EFF6FF] text-[#2563EB] font-bold"
+                        : "hover:bg-[#F8FAFC] text-[#0F172A]"
                     }`}
                   >
-                    {/* Simulated A4 Mini-Thumbnail Preview */}
-                    <div className="w-full aspect-1/1.3 rounded-lg bg-[#FFFFFF] border border-[#E9E2FF] p-2 flex flex-col justify-between overflow-hidden relative shadow-2xs mb-2 group-hover:border-[#6941F5]/30">
-                      {/* Top Header skeleton */}
-                      <div className="space-y-1">
-                        <div
-                          className="h-1.5 rounded w-2/3"
-                          style={{
-                            backgroundColor: isSelected ? "#6941F5" : "#172B45",
-                          }}
-                        />
-                        <div className="h-1 bg-[#E9E2FF] rounded w-1/2" />
-                      </div>
-
-                      {/* Middle layout visual representation */}
-                      {tpl.categories?.includes("two-column") ? (
-                        <div className="grid grid-cols-5 gap-1 my-1 flex-1">
-                          <div className="col-span-3 space-y-1">
-                            <div className="h-1 bg-[#E9E2FF] rounded w-3/4" />
-                            <div className="h-1 bg-[#FAF8FF] rounded w-full" />
-                            <div className="h-1 bg-[#FAF8FF] rounded w-5/6" />
-                            <div className="h-1 bg-[#E9E2FF] rounded w-2/3 mt-1.5" />
-                            <div className="h-1 bg-[#FAF8FF] rounded w-full" />
-                          </div>
-                          <div className="col-span-2 bg-[#F0ECFF]/60 rounded p-1 space-y-1">
-                            <div className="h-1 bg-[#6941F5]/50 rounded w-full" />
-                            <div className="h-1 bg-[#6941F5]/25 rounded w-4/5" />
-                            <div className="h-1 bg-[#6941F5]/25 rounded w-full" />
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="space-y-1 my-1 flex-1">
-                          <div className="h-1 bg-[#E9E2FF] rounded w-3/3" />
-                          <div className="h-0.5 bg-[#FAF8FF] rounded w-full" />
-                          <div className="h-0.5 bg-[#FAF8FF] rounded w-11/12" />
-                          <div className="h-1 bg-[#E9E2FF] rounded w-2/5 mt-1.5" />
-                          <div className="h-0.5 bg-[#FAF8FF] rounded w-full" />
-                          <div className="h-0.5 bg-[#FAF8FF] rounded w-4/5" />
-                        </div>
-                      )}
-
-                      {/* Bottom mini skeleton */}
-                      <div className="flex gap-1 pt-1 border-t border-[#E9E2FF]">
-                        <div className="h-1 bg-[#E9E2FF] rounded w-1/3" />
-                        <div className="h-1 bg-[#E9E2FF] rounded w-1/3" />
-                      </div>
-
-                      {/* Selected Badge */}
-                      {isSelected && (
-                        <div className="absolute top-1.5 right-1.5 bg-[#6941F5] text-white p-0.5 rounded-full shadow-sm">
-                          <Check className="w-3 h-3 stroke-[3]" />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Template Info */}
-                    <div>
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-bold text-[#172B45] truncate">
-                          {tpl.name}
-                        </span>
-                        {tpl.atsScore >= 98 && (
-                          <span className="inline-flex items-center gap-0.5 px-1 py-0.2 rounded text-[9px] font-bold bg-[#F0FDF4] text-[#18794E] shrink-0">
-                            <ShieldCheck className="w-2.5 h-2.5" />
-                            ATS
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[10px] text-[#536174] truncate mt-0.5">
-                        {tpl.layoutType}
-                      </p>
-                    </div>
-                  </div>
+                    <span style={{ fontFamily: f.id }}>{f.name}</span>
+                    {isSelected && <Check className="w-3.5 h-3.5 text-[#2563EB]" />}
+                  </button>
                 );
               })}
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
-        {/* ────────── 2. TYPOGRAPHY ────────── */}
-        {activeSubTab === "typography" && (
-          <div className="space-y-4">
-            <div>
-              <label className="block text-[11px] font-bold text-[#536174] uppercase tracking-wider mb-2">
-                Font Family
-              </label>
-              <div className="space-y-1.5">
-                {TEMPLATE_FONTS.map((f) => {
-                  const isSelected = font === f.id;
-                  return (
-                    <div
-                      key={f.id}
-                      onClick={() => setFont(f.id)}
-                      className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
-                        isSelected
-                          ? "border-[#6941F5] bg-[#F0ECFF]/50 font-semibold ring-1 ring-[#6941F5]"
-                          : "border-[#E9E2FF] bg-white hover:border-[#6941F5]/30"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="text-xs text-[#172B45]"
-                          style={{ fontFamily: f.id }}
-                        >
-                          {f.name}
-                        </span>
-                        <span className="text-[10px] text-[#536174] px-1.5 py-0.5 bg-[#FFFFFF] rounded border border-[#E9E2FF]">
-                          {f.category}
-                        </span>
-                      </div>
-                      {isSelected && (
-                        <Check className="w-4 h-4 text-[#6941F5]" />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+        {/* ── 5. FONT SIZE MEDIUM ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
+            Font Size Medium
+          </label>
+          <div className="space-y-1">
+            <input
+              type="range"
+              min={0}
+              max={3}
+              step={1}
+              value={currentFontSizeIndex}
+              onChange={(e) => handleFontSizeChange(Number(e.target.value))}
+              className="w-full h-1.5 bg-[#E2E8F0] rounded-lg appearance-none cursor-pointer accent-[#2563EB]"
+            />
+            <div className="flex justify-between text-[11px] font-bold text-[#64748B]">
+              <span>A-</span>
+              <span>A+</span>
             </div>
           </div>
-        )}
+        </div>
 
-        {/* ────────── 3. COLORS ────────── */}
-        {activeSubTab === "colors" && (
-          <div className="space-y-4">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-[11px] font-bold text-[#536174] uppercase tracking-wider">
-                  Brand & Accent Colors
-                </label>
-                <span className="text-[11px] text-[#536174]">
-                  15 curated palettes
-                </span>
-              </div>
+        {/* ── 6. LINE HEIGHT ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
+            Line Height
+          </label>
+          <div className="space-y-1">
+            <input
+              type="range"
+              min={0}
+              max={2}
+              step={1}
+              value={currentLineHeightIndex}
+              onChange={(e) => handleLineHeightChange(Number(e.target.value))}
+              className="w-full h-1.5 bg-[#E2E8F0] rounded-lg appearance-none cursor-pointer accent-[#2563EB]"
+            />
+            <div className="flex justify-between text-[10px] font-medium text-[#64748B]">
+              <span>condensed</span>
+              <span>more space</span>
+            </div>
+          </div>
+        </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                {RESUME_BUILDER_THEMES.map((thm) => {
-                  const isSelected = themeId === thm.id;
-                  return (
-                    <button
-                      key={thm.id}
-                      type="button"
-                      onClick={() => setThemeId(thm.id)}
-                      className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-[#6941F5] bg-[#F0ECFF]/50 ring-1 ring-[#6941F5]"
-                          : "border-[#E9E2FF] bg-white hover:border-[#6941F5]/30"
-                      }`}
-                    >
-                      <span
-                        className="w-5 h-5 rounded-full border border-black/10 shrink-0 shadow-2xs"
-                        style={{ backgroundColor: thm.primary }}
+        {/* ── 7. COLUMN LAYOUT ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2">
+            Column Layout
+          </label>
+          <div className="grid grid-cols-4 gap-2">
+            {[
+              { id: "single", label: "Single", bars: ["w-full"] },
+              { id: "two-col-left", label: "Left Rail", bars: ["w-2/5", "w-3/5"] },
+              { id: "two-col-right", label: "Right Rail", bars: ["w-3/5", "w-2/5"] },
+              { id: "two-col-balanced", label: "Balanced", bars: ["w-1/2", "w-1/2"] },
+            ].map((col) => {
+              const isSelected = columnLayout === col.id;
+              return (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() => setColumnLayout(col.id as ColumnLayoutVariant)}
+                  className={`h-11 rounded-lg border p-1.5 flex flex-col justify-between transition-all cursor-pointer ${
+                    isSelected
+                      ? "border-[#2563EB] bg-[#EFF6FF] ring-2 ring-[#2563EB]/20"
+                      : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
+                  }`}
+                  title={col.label}
+                >
+                  <div className="flex gap-1 h-5 w-full items-stretch">
+                    {col.bars.map((w, idx) => (
+                      <div
+                        key={idx}
+                        className={`${w} rounded-xs ${
+                          isSelected ? "bg-[#2563EB]" : "bg-[#CBD5E1]"
+                        }`}
                       />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-[#172B45] truncate">
-                          {thm.name}
-                        </p>
-                      </div>
-                      {isSelected && (
-                        <Check className="w-3.5 h-3.5 text-[#6941F5] shrink-0" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E9E2FF] text-[11px] text-[#536174] space-y-1">
-              <p className="font-semibold text-[#172B45] flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
-                Professional Contrast Standard
-              </p>
-              <p>
-                Accent colors are applied with restraint to titles, lines, and metrics to retain maximum ATS machine readability and clean printing.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* ────────── 4. LAYOUT & SPACING ────────── */}
-        {activeSubTab === "layout" && (
-          <div className="space-y-4">
-            <div>
-              <label className="block text-[11px] font-bold text-[#536174] uppercase tracking-wider mb-2">
-                Document Spacing
-              </label>
-              <div className="grid grid-cols-3 gap-2">
-                {(
-                  [
-                    { id: "compact", label: "Compact", desc: "Best for 1-page fit" },
-                    { id: "normal", label: "Normal", desc: "Balanced standard" },
-                    { id: "comfortable", label: "Relaxed", desc: "Generous margins" },
-                  ] as const
-                ).map((sp) => {
-                  const isSelected = spacing === sp.id;
-                  return (
-                    <button
-                      key={sp.id}
-                      type="button"
-                      onClick={() => setSpacing(sp.id as TemplateSpacing)}
-                      className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-[#6941F5] bg-[#F0ECFF]/50 ring-1 ring-[#6941F5]"
-                          : "border-[#E9E2FF] bg-white hover:border-[#6941F5]/30"
-                      }`}
-                    >
-                      <p className="text-xs font-bold text-[#172B45]">{sp.label}</p>
-                      <p className="text-[10px] text-[#536174] mt-0.5">{sp.desc}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-bold text-[#536174] uppercase tracking-wider mb-2">
-                Page Margins & Density
-              </label>
-              <div className="p-3 rounded-xl border border-[#E9E2FF] bg-white space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#536174]">Standard A4 Margins</span>
-                  <span className="font-semibold text-[#172B45]">18mm - 22mm</span>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#536174]">Column Architecture</span>
-                  <span className="font-semibold text-[#172B45]">
-                    {templateId.includes("column") || templateId === "elegant"
-                      ? "Two Columns (65/35)"
-                      : "Single Column Full-Width"}
+                    ))}
+                  </div>
+                  <span className="text-[9px] font-medium text-center truncate block text-[#64748B]">
+                    {col.label}
                   </span>
-                </div>
-              </div>
-            </div>
+                </button>
+              );
+            })}
           </div>
-        )}
+        </div>
+
+        {/* ── 8. BACKGROUNDS ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2">
+            Backgrounds
+          </label>
+          <div className="grid grid-cols-4 gap-1.5">
+            {BACKGROUND_SWATCHES.map((pat) => {
+              const isSelected = backgroundPattern === pat.id;
+              return (
+                <button
+                  key={pat.id}
+                  type="button"
+                  onClick={() => setBackgroundPattern(pat.id)}
+                  className={`aspect-square rounded-md border p-1 flex flex-col items-center justify-between text-center transition-all cursor-pointer relative overflow-hidden ${
+                    isSelected
+                      ? "border-[#2563EB] ring-2 ring-[#2563EB]/25 bg-[#EFF6FF]"
+                      : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
+                  }`}
+                  title={pat.label}
+                >
+                  <div
+                    className="w-full flex-1 rounded-xs"
+                    style={{
+                      background:
+                        pat.id === "plain"
+                          ? "#FFFFFF"
+                          : pat.id === "subtle-dots"
+                          ? "radial-gradient(#94A3B8 1px, transparent 1px) 0 0/4px 4px"
+                          : pat.id === "grid"
+                          ? "linear-gradient(#E2E8F0 1px, transparent 1px) 0 0/4px 4px, linear-gradient(90deg, #E2E8F0 1px, transparent 1px) 0 0/4px 4px"
+                          : pat.id === "diagonal"
+                          ? "repeating-linear-gradient(45deg, #F1F5F9, #F1F5F9 2px, #FFFFFF 2px, #FFFFFF 4px)"
+                          : pat.id === "header-tint"
+                          ? "linear-gradient(180deg, #EFF6FF 40%, #FFFFFF 40%)"
+                          : pat.id === "sidebar-tint"
+                          ? "linear-gradient(90deg, #EFF6FF 35%, #FFFFFF 35%)"
+                          : "#F8FAFC",
+                    }}
+                  />
+                  <span className="text-[8px] font-medium text-[#64748B] truncate w-full mt-0.5">
+                    {pat.label}
+                  </span>
+                  {isSelected && (
+                    <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-[#2563EB]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ── 9. SIGNATURE ── */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
+            Signature
+          </label>
+          {signatureUrl ? (
+            <div className="flex items-center justify-between p-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
+              <span className="text-xs font-semibold text-[#0F172A] truncate">
+                Signature Active
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSignatureUrl(undefined);
+                  setSignatureType("none");
+                }}
+                className="text-xs text-rose-600 hover:underline cursor-pointer border-none bg-transparent"
+              >
+                Remove
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setSignatureType("typed");
+                setSignatureUrl(`signature-${Date.now()}`);
+              }}
+              className="w-full h-9 rounded-lg border border-dashed border-[#CBD5E1] hover:border-[#2563EB] bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#2563EB] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add New</span>
+            </button>
+          )}
+        </div>
+
+        {/* ── 10. BRANDING ── */}
+        <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between">
+          <div>
+            <span className="text-xs font-bold text-[#0F172A] block">
+              Branding
+            </span>
+            <span className="text-[10px] text-[#64748B]">
+              Show &quot;Created with Hirevix&quot; watermark
+            </span>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={showWatermark}
+            onClick={() => setShowWatermark(!showWatermark)}
+            className={`w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer border-none ${
+              showWatermark ? "bg-[#2563EB]" : "bg-[#CBD5E1]"
+            }`}
+          >
+            <div
+              className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                showWatermark ? "translate-x-4" : "translate-x-0"
+              }`}
+            />
+          </button>
+        </div>
       </div>
-    </div>
+    </aside>
   );
 }

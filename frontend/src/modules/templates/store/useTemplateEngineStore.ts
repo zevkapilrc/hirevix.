@@ -71,13 +71,13 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
   persist(
     (set) => ({
       resumeData: DEFAULT_RESUME_DATA,
-      templateId: "classic-ats",
+      templateId: "elegant",
       themeId: "navy",
       font: "Inter",
       spacing: "normal",
       sectionOrder: ["summary", "experience", "projects", "skills", "education", "certifications"],
-      favoriteTemplateIds: ["classic-ats", "modern-pro"],
-      recentlyUsedTemplateIds: ["classic-ats"],
+      favoriteTemplateIds: ["elegant", "double-column", "classic-ats"],
+      recentlyUsedTemplateIds: ["elegant"],
       isCustomizerOpen: false,
 
       // Initial Design System defaults

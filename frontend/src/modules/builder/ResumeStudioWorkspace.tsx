@@ -8,6 +8,8 @@ import { StudioHeader } from "./components/StudioHeader";
 import { SectionNavRail, CANONICAL_SECTION_METAS } from "./components/SectionNavRail";
 import { FocusedSectionEditor } from "./components/FocusedSectionEditor";
 import { LiveDocumentPreview } from "./components/LiveDocumentPreview";
+import { DesignPanel } from "./components/DesignPanel";
+import { TemplatesPanel } from "./components/TemplatesPanel";
 import { QualityAssistantDrawer } from "./components/QualityAssistantDrawer";
 import { TemplateCustomizerDrawer, CustomizerInitialTab } from "./components/TemplateCustomizerDrawer";
 import { FixMistakesDrawer } from "./components/FixMistakesDrawer";
@@ -127,6 +129,7 @@ export function ResumeStudioWorkspace() {
   }, [resumeData]);
 
   // ── Drawers & Modals State ──
+  const [activeWorkspaceView, setActiveWorkspaceView] = useState<"content" | "design" | "templates">("design");
   const [isQualityDrawerOpen, setIsQualityDrawerOpen] = useState(false);
   const [isCustomizerDrawerOpen, setIsCustomizerDrawerOpen] = useState(false);
   const [customizerTab, setCustomizerTab] = useState<CustomizerInitialTab>("templates");
@@ -354,14 +357,8 @@ export function ResumeStudioWorkspace() {
           mistakesCount={mistakesCount}
           onOpenCheckAndTailor={() => setIsCheckAndTailorOpen(true)}
           onOpenRearrange={() => setIsRearrangeOpen(true)}
-          onOpenTemplates={() => {
-            setCustomizerTab("templates");
-            setIsCustomizerDrawerOpen(true);
-          }}
-          onOpenDesign={() => {
-            setCustomizerTab("layout");
-            setIsCustomizerDrawerOpen(true);
-          }}
+          onOpenTemplates={() => setActiveWorkspaceView(activeWorkspaceView === "templates" ? "content" : "templates")}
+          onOpenDesign={() => setActiveWorkspaceView(activeWorkspaceView === "design" ? "content" : "design")}
           onOpenQualityAssistant={() => setIsQualityDrawerOpen(true)}
           onOpenAIAssistant={handleGlobalAITrigger}
           onOpenVersionManager={() => setIsVersionModalOpen(true)}
@@ -371,50 +368,111 @@ export function ResumeStudioWorkspace() {
           isPreviewVisible={isPreviewVisible}
           onTogglePreview={() => setIsPreviewVisible(!isPreviewVisible)}
           activeVersionTitle={activeVersion?.title}
+          activeWorkspaceView={activeWorkspaceView}
+          onSelectWorkspaceView={setActiveWorkspaceView}
         />
       </div>
 
-      {/* ── 2. DESKTOP WORKSPACE (3-COLUMN ARCHITECTURE) ── */}
+      {/* ── 2. DESKTOP WORKSPACE (ADAPTIVE ENHANCV-INSPIRED ARCHITECTURE) ── */}
       <div className="hidden md:flex flex-1 min-h-0 overflow-hidden print:hidden">
-        {/* Left Rail: Section Navigation Rail (260px) */}
-        <SectionNavRail
-          activeSection={activeSection}
-          onSelectSection={setActiveSection}
-          sectionOrder={activeSectionOrder}
-          onReorderSections={handleReorderSections}
-          hiddenSections={hiddenSections}
-          onToggleSectionVisibility={handleToggleSectionVisibility}
-          resumeData={resumeData}
-          onAddCustomSection={handleAddCustomSection}
-        />
+        {/* VIEW 1: DESIGN & FONT STUDIO VIEW */}
+        {activeWorkspaceView === "design" && (
+          <>
+            <DesignPanel onClose={() => setActiveWorkspaceView("content")} />
+            <div className="flex-1 h-full overflow-hidden flex flex-col">
+              <LiveDocumentPreview
+                resumeData={resumeData}
+                hiddenSections={hiddenSections}
+                templateId={templateId}
+                themeId={themeId}
+                font={font}
+                spacing={spacing}
+                isExpanded={false}
+                onOpenCustomizer={() => setActiveWorkspaceView("design")}
+                onDownloadPDF={handleDownloadPDF}
+                isExportingPDF={isExportingPDF}
+                onAddSection={handleAddCustomSection}
+                onRearrange={() => setIsRearrangeOpen(true)}
+                onOpenAI={handleGlobalAITrigger}
+                qualityScore={qualityReport.score}
+              />
+            </div>
+          </>
+        )}
 
-        {/* Center-Left Canvas: Focused Section Editor */}
-        <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden border-r border-[#E2E8F0]">
-          <FocusedSectionEditor
-            activeSection={activeSection}
-            resumeData={resumeData}
-            onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-            onOpenAIAssistant={handleOpenAIAssistant}
-          />
-        </main>
+        {/* VIEW 2: TEMPLATES GALLERY VIEW */}
+        {activeWorkspaceView === "templates" && (
+          <>
+            <TemplatesPanel onClose={() => setActiveWorkspaceView("content")} />
+            <div className="flex-1 h-full overflow-hidden flex flex-col">
+              <LiveDocumentPreview
+                resumeData={resumeData}
+                hiddenSections={hiddenSections}
+                templateId={templateId}
+                themeId={themeId}
+                font={font}
+                spacing={spacing}
+                isExpanded={false}
+                onOpenCustomizer={() => setActiveWorkspaceView("design")}
+                onDownloadPDF={handleDownloadPDF}
+                isExportingPDF={isExportingPDF}
+                onAddSection={handleAddCustomSection}
+                onRearrange={() => setIsRearrangeOpen(true)}
+                onOpenAI={handleGlobalAITrigger}
+                qualityScore={qualityReport.score}
+              />
+            </div>
+          </>
+        )}
 
-        {/* Right Panel: Live Document Preview */}
-        {isPreviewVisible && (
-          <aside className="w-[500px] lg:w-[580px] xl:w-[640px] shrink-0 h-full flex flex-col overflow-hidden">
-            <LiveDocumentPreview
-              resumeData={resumeData}
+        {/* VIEW 3: CONTENT / SECTIONS WORKSPACE VIEW */}
+        {activeWorkspaceView === "content" && (
+          <>
+            {/* Left Rail: Section Navigation Rail (260px) */}
+            <SectionNavRail
+              activeSection={activeSection}
+              onSelectSection={setActiveSection}
+              sectionOrder={activeSectionOrder}
+              onReorderSections={handleReorderSections}
               hiddenSections={hiddenSections}
-              templateId={templateId}
-              themeId={themeId}
-              font={font}
-              spacing={spacing}
-              isExpanded={false}
-              onToggleExpand={() => setIsPreviewVisible(!isPreviewVisible)}
-              onOpenCustomizer={() => setIsCustomizerDrawerOpen(true)}
-              onDownloadPDF={handleDownloadPDF}
-              isExportingPDF={isExportingPDF}
+              onToggleSectionVisibility={handleToggleSectionVisibility}
+              resumeData={resumeData}
+              onAddCustomSection={handleAddCustomSection}
             />
-          </aside>
+
+            {/* Center-Left Canvas: Focused Section Editor */}
+            <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden border-r border-[#E2E8F0]">
+              <FocusedSectionEditor
+                activeSection={activeSection}
+                resumeData={resumeData}
+                onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+                onOpenAIAssistant={handleOpenAIAssistant}
+              />
+            </main>
+
+            {/* Right Panel: Live Document Preview */}
+            {isPreviewVisible && (
+              <aside className="w-[500px] lg:w-[580px] xl:w-[640px] shrink-0 h-full flex flex-col overflow-hidden">
+                <LiveDocumentPreview
+                  resumeData={resumeData}
+                  hiddenSections={hiddenSections}
+                  templateId={templateId}
+                  themeId={themeId}
+                  font={font}
+                  spacing={spacing}
+                  isExpanded={false}
+                  onToggleExpand={() => setIsPreviewVisible(!isPreviewVisible)}
+                  onOpenCustomizer={() => setActiveWorkspaceView("design")}
+                  onDownloadPDF={handleDownloadPDF}
+                  isExportingPDF={isExportingPDF}
+                  onAddSection={handleAddCustomSection}
+                  onRearrange={() => setIsRearrangeOpen(true)}
+                  onOpenAI={handleGlobalAITrigger}
+                  qualityScore={qualityReport.score}
+                />
+              </aside>
+            )}
+          </>
         )}
       </div>
 

@@ -54,6 +54,8 @@ interface StudioHeaderProps {
   isPreviewVisible: boolean;
   onTogglePreview: () => void;
   activeVersionTitle?: string;
+  activeWorkspaceView?: "content" | "design" | "templates";
+  onSelectWorkspaceView?: (view: "content" | "design" | "templates") => void;
 }
 
 export function StudioHeader({
@@ -81,6 +83,8 @@ export function StudioHeader({
   isPreviewVisible,
   onTogglePreview,
   activeVersionTitle,
+  activeWorkspaceView = "content",
+  onSelectWorkspaceView,
 }: StudioHeaderProps) {
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [tempTitle, setTempTitle] = useState(docTitle);
@@ -247,35 +251,8 @@ export function StudioHeader({
         <div className="pl-1">{getSaveBadge()}</div>
       </div>
 
-      {/* ── Center: Undo/Redo Controls ── */}
-      <div className="hidden lg:flex items-center bg-[#F8FAFC] p-0.5 rounded-lg border border-[#E2E8F0] shadow-2xs">
-        <button
-          type="button"
-          onClick={onUndo}
-          disabled={!canUndo}
-          className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
-          title="Undo (Ctrl+Z)"
-          aria-label="Undo"
-        >
-          <Undo2 className="w-3.5 h-3.5" />
-        </button>
-
-        <span className="w-px h-3 bg-[#E2E8F0] mx-0.5" />
-
-        <button
-          type="button"
-          onClick={onRedo}
-          disabled={!canRedo}
-          className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
-          title="Redo (Ctrl+Y)"
-          aria-label="Redo"
-        >
-          <Redo2 className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
-      {/* ── Right: Studio Actions & PDF Export ── */}
-      <div className="flex items-center gap-1 sm:gap-1.5">
+      {/* ── Center: Primary Studio Navigation Tabs (Matching Enhancv Reference) ── */}
+      <div className="hidden md:flex items-center gap-1 sm:gap-1.5 justify-center">
         {/* 1. Fix Mistakes Button */}
         {onOpenFixMistakes && (
           <button
@@ -301,11 +278,11 @@ export function StudioHeader({
             type="button"
             data-testid="studio-header-tailor-btn"
             onClick={onOpenCheckAndTailor}
-            className="h-8 hidden md:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
+            className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
             title="Check ATS score & match job description keywords"
           >
-            <Target className="w-3.5 h-3.5 text-[#6941F5]" />
-            <span>Tailor</span>
+            <Target className="w-3.5 h-3.5 text-[#2563EB]" />
+            <span>Check &amp; Tailor</span>
           </button>
         )}
 
@@ -315,7 +292,7 @@ export function StudioHeader({
             type="button"
             data-testid="studio-header-rearrange-btn"
             onClick={onOpenRearrange}
-            className="h-8 hidden lg:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
+            className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
             title="Rearrange resume sections"
           >
             <Layers className="w-3.5 h-3.5 text-[#64748B]" />
@@ -327,11 +304,21 @@ export function StudioHeader({
         <button
           type="button"
           data-testid="studio-header-templates-btn"
-          onClick={onOpenTemplates}
-          className="h-8 hidden sm:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
+          onClick={() => {
+            if (onSelectWorkspaceView) {
+              onSelectWorkspaceView(activeWorkspaceView === "templates" ? "content" : "templates");
+            } else {
+              onOpenTemplates();
+            }
+          }}
+          className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-all cursor-pointer shadow-2xs border ${
+            activeWorkspaceView === "templates"
+              ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB] font-bold"
+              : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
+          }`}
           title="Browse & customize templates"
         >
-          <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
+          <LayoutTemplate className="w-3.5 h-3.5 text-[#2563EB]" />
           <span>Templates</span>
         </button>
 
@@ -340,14 +327,65 @@ export function StudioHeader({
           <button
             type="button"
             data-testid="studio-header-design-btn"
-            onClick={onOpenDesign}
-            className="h-8 hidden sm:inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
+            onClick={() => {
+              if (onSelectWorkspaceView) {
+                onSelectWorkspaceView(activeWorkspaceView === "design" ? "content" : "design");
+              } else {
+                onOpenDesign();
+              }
+            }}
+            className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-all cursor-pointer shadow-2xs border ${
+              activeWorkspaceView === "design"
+                ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB] font-bold"
+                : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
+            }`}
             title="Open Design & Font customization panel"
           >
-            <Sliders className="w-3.5 h-3.5 text-[#6941F5]" />
-            <span>Design</span>
+            <Sliders className="w-3.5 h-3.5 text-[#2563EB]" />
+            <span>Design &amp; Font</span>
           </button>
         )}
+
+        {/* 6. Content Editor Mode (return to sections) */}
+        {onSelectWorkspaceView && activeWorkspaceView !== "content" && (
+          <button
+            type="button"
+            onClick={() => onSelectWorkspaceView("content")}
+            className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
+            title="Edit resume content sections"
+          >
+            <Edit2 className="w-3.5 h-3.5 text-[#64748B]" />
+            <span>Edit Content</span>
+          </button>
+        )}
+      </div>
+
+      {/* ── Right: Undo/Redo, Quality Score & Download ── */}
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        {/* Undo/Redo */}
+        <div className="hidden xl:flex items-center bg-[#F8FAFC] p-0.5 rounded-lg border border-[#E2E8F0] shadow-2xs mr-1">
+          <button
+            type="button"
+            onClick={onUndo}
+            disabled={!canUndo}
+            className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
+            title="Undo (Ctrl+Z)"
+            aria-label="Undo"
+          >
+            <Undo2 className="w-3.5 h-3.5" />
+          </button>
+          <span className="w-px h-3 bg-[#E2E8F0] mx-0.5" />
+          <button
+            type="button"
+            onClick={onRedo}
+            disabled={!canRedo}
+            className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
+            title="Redo (Ctrl+Y)"
+            aria-label="Redo"
+          >
+            <Redo2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
 
         {/* Quality Score Pill */}
         <button
@@ -366,7 +404,7 @@ export function StudioHeader({
           type="button"
           data-testid="studio-header-preview-toggle"
           onClick={onTogglePreview}
-          className="h-8 hidden xl:inline-flex items-center justify-center p-2 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A] border border-[#E2E8F0] text-xs font-medium cursor-pointer shadow-2xs"
+          className="h-8 hidden 2xl:inline-flex items-center justify-center p-2 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A] border border-[#E2E8F0] text-xs font-medium cursor-pointer shadow-2xs"
           title={isPreviewVisible ? "Hide preview pane" : "Show preview pane"}
         >
           {isPreviewVisible ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -378,17 +416,20 @@ export function StudioHeader({
           data-testid="studio-download-pdf-btn"
           onClick={onDownloadPDF}
           disabled={isExportingPDF}
-          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-gradient-to-r from-[#6941F5] to-[#7C3AED] hover:from-[#5A32E6] hover:to-[#6D28D9] disabled:opacity-75 text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
+          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-75 text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
           title="Print & Download PDF (Ctrl+P)"
         >
           {isExportingPDF ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <>
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <span>Generating...</span>
+            </>
           ) : (
-            <Download className="w-3.5 h-3.5" />
+            <>
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Download</span>
+            </>
           )}
-          <span className="hidden xs:inline">
-            {isExportingPDF ? "Exporting..." : "Download PDF"}
-          </span>
         </button>
 
         {/* More Actions Dropdown */}

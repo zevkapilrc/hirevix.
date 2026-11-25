@@ -16,7 +16,10 @@ import {
   ChevronRight,
   Settings2,
   ShieldCheck,
-  RotateCcw
+  RotateCcw,
+  Plus,
+  Layers,
+  MessageSquare
 } from "lucide-react";
 import { ResumeData, TemplateFont, TemplateSpacing } from "@/src/modules/templates/types/template-types";
 import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
@@ -48,6 +51,10 @@ interface LiveDocumentPreviewProps {
   onOpenCustomizer?: () => void;
   onDownloadPDF?: () => void;
   isExportingPDF?: boolean;
+  onAddSection?: () => void;
+  onRearrange?: () => void;
+  onOpenAI?: () => void;
+  qualityScore?: number;
   className?: string;
 }
 
@@ -84,6 +91,10 @@ export function LiveDocumentPreview({
   onOpenCustomizer,
   onDownloadPDF,
   isExportingPDF = false,
+  onAddSection,
+  onRearrange,
+  onOpenAI,
+  qualityScore,
   className = "",
 }: LiveDocumentPreviewProps) {
   const [zoom, setZoom] = useState<number>(85); // Default comfortable 85% scale
@@ -227,7 +238,7 @@ export function LiveDocumentPreview({
   const totalPages = pagesData.length;
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 10, 150));
-  const handleZoomOut = () => setZoom((prev) => Math.max(prev - 10, 50));
+  const handleZoomOut = () => setZoom((prev) => Math.max(prev - 10, 30));
   const handleFitToWidth = () => setZoom(85);
   const handleFitToPage = () => setZoom(65);
   const handleResetZoom = () => setZoom(100);
@@ -326,7 +337,7 @@ export function LiveDocumentPreview({
           <button
             type="button"
             onClick={handleZoomOut}
-            disabled={zoom <= 50}
+            disabled={zoom <= 30}
             className="p-1 rounded text-[#64748B] hover:text-[#0F172A] disabled:opacity-30 hover:bg-white transition-colors border-none bg-transparent cursor-pointer"
             title="Zoom out (-10%)"
             aria-label="Zoom out"
@@ -334,14 +345,9 @@ export function LiveDocumentPreview({
             <ZoomOut className="w-3 h-3" />
           </button>
 
-          <button
-            type="button"
-            onClick={handleResetZoom}
-            className="text-[10px] font-bold text-[#0F172A] px-1 min-w-[34px] text-center hover:bg-white rounded cursor-pointer border-none bg-transparent"
-            title="Click to reset to 100%"
-          >
+          <span className="text-[10px] font-bold text-[#0F172A] px-1 min-w-[34px] text-center">
             {zoom}%
-          </button>
+          </span>
 
           <button
             type="button"
@@ -358,8 +364,25 @@ export function LiveDocumentPreview({
 
           <button
             type="button"
+            onClick={() => setZoom(33)}
+            className={`text-[10px] font-bold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
+              zoom === 33
+                ? "bg-[#2563EB] text-white shadow-2xs"
+                : "text-[#64748B] hover:text-[#0F172A] hover:bg-white"
+            }`}
+            title="33% Full Overview (Zoom Out)"
+          >
+            33%
+          </button>
+
+          <button
+            type="button"
             onClick={handleFitToWidth}
-            className="text-[10px] font-semibold text-[#6941F5] hover:underline px-1 cursor-pointer border-none bg-transparent"
+            className={`text-[10px] font-semibold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
+              zoom === 85
+                ? "bg-[#2563EB] text-white shadow-2xs"
+                : "text-[#6941F5] hover:text-[#0F172A] hover:bg-white"
+            }`}
             title="Fit to width (85%)"
           >
             Fit
@@ -410,92 +433,194 @@ export function LiveDocumentPreview({
       {/* ── Document Paper Display Area ── */}
       <div
         ref={containerRef}
-        className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start scrollbar-thin bg-[#E5E9F0]"
+        className="flex-1 overflow-auto p-4 sm:p-8 flex flex-col items-center justify-start scrollbar-thin bg-[#ECEEF2]"
       >
+        {/* Scaling Wrapper Box: sets exact bounding box dimensions for zoom level */}
         <div
-          id="resume-live-preview-paper"
-          data-testid="resume-live-preview-paper"
           style={{
-            transform: `scale(${zoom / 100})`,
-            transformOrigin: "top center",
-            width: `${paperDimensions.width}px`,
+            width: `${paperDimensions.width * (zoom / 100)}px`,
+            minHeight: `${(totalPages * paperDimensions.minHeight + (totalPages - 1) * 32) * (zoom / 100)}px`,
           }}
-          className="transition-transform duration-150 ease-out flex flex-col items-center print:shadow-none print:m-0 print:p-0 print:border-none print:w-full relative"
+          className="relative flex justify-center shrink-0 mb-4 transition-all duration-150"
         >
-          {pagesData.map((pageData, index) => {
-            const pageNum = index + 1;
-            const isLastPage = pageNum === totalPages;
-
-            return (
-              <React.Fragment key={pageNum}>
-                {/* Visual Page Break Seam divider between Page 1 and Page 2 */}
-                {index > 0 && (
-                  <div
-                    data-testid="resume-page-break-seam"
-                    data-html2pdf-ignore="true"
-                    className="my-6 flex items-center justify-center gap-3 select-none print:hidden w-full max-w-[794px]"
-                  >
-                    <div className="h-px bg-gradient-to-r from-transparent via-[#6941F5]/40 to-transparent flex-1" />
-                    <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#6941F5]/25 text-[#6941F5] text-xs font-bold shadow-xs">
-                      <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
-                      <span>Page {index} End • Page {pageNum} Continuation Below</span>
-                    </div>
-                    <div className="h-px bg-gradient-to-r from-transparent via-[#6941F5]/40 to-transparent flex-1" />
-                  </div>
-                )}
-
-                {/* Physical A4 / Letter Sheet */}
-                <div
-                  id={`resume-page-sheet-${pageNum}`}
-                  data-testid={`resume-page-sheet-${pageNum}`}
-                  style={{
-                    width: `${paperDimensions.width}px`,
-                    minHeight: `${paperDimensions.minHeight}px`,
-                  }}
-                  className="resume-sheet-container relative bg-white rounded-sm shadow-xl print:shadow-none print:m-0 print:p-0 print:border-none print:w-full mb-6 print:mb-0 transition-all duration-150"
+          <div
+            id="resume-live-preview-paper"
+            data-testid="resume-live-preview-paper"
+            style={{
+              transform: `scale(${zoom / 100})`,
+              transformOrigin: "top left",
+              width: `${paperDimensions.width}px`,
+            }}
+            className="transition-transform duration-150 ease-out flex flex-col items-center print:shadow-none print:m-0 print:p-0 print:border-none print:w-full relative shrink-0"
+          >
+            {/* Floating Vertical Document Action Strip (Matching Enhancv Reference) */}
+            <div
+              data-html2pdf-ignore="true"
+              className="hidden sm:flex flex-col gap-1.5 absolute -right-12 top-6 bg-white p-1 rounded-xl shadow-md border border-[#E2E8F0] z-20 print:hidden select-none"
+            >
+              {onAddSection && (
+                <button
+                  type="button"
+                  onClick={onAddSection}
+                  className="w-8 h-8 rounded-lg bg-[#FAF8FF] hover:bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer border-none"
+                  title="Add Section to Resume"
                 >
-                  {/* Page Number Floating Watermark Pill (Screen only) */}
-                  <div
-                    data-html2pdf-ignore="true"
-                    className="absolute -top-3.5 right-4 z-20 print:hidden select-none"
-                  >
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#17143F] text-white text-[10px] font-bold shadow-sm">
-                      <span>Page {pageNum} of {totalPages}</span>
-                    </span>
-                  </div>
-
-                  {/* Sheet Content with ResumeTemplateRenderer */}
-                  <div className="w-full h-full relative">
-                    <ResumeTemplateRenderer
-                      data={pageData}
-                      templateId={templateId}
-                      themeId={themeId}
-                      font={font}
-                      spacing={spacing}
-                      scale={1}
-                      pageNumber={pageNum}
-                      totalPages={totalPages}
-                      className="w-full h-full"
-                    />
-
-                    {/* Server-Authoritative Free Plan Watermark Footer on final page */}
-                    {!isWatermarkEligible && isLastPage && (
-                      <div
-                        data-testid="resume-preview-watermark"
-                        className="absolute bottom-2 left-0 right-0 flex items-center justify-center pointer-events-none select-none z-30 opacity-70 print:opacity-85"
-                      >
-                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/85 backdrop-blur-xs border border-[#E9E2FF] text-[#6B6585] text-[10px] font-bold tracking-wider uppercase shadow-2xs">
-                          <Sparkles className="w-3 h-3 text-[#6941F5]" />
-                          <span>{watermarkText}</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  <Plus className="w-4 h-4" />
+                </button>
+              )}
+              {onRearrange && (
+                <button
+                  type="button"
+                  onClick={onRearrange}
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer border-none"
+                  title="Rearrange Sections"
+                >
+                  <Layers className="w-4 h-4" />
+                </button>
+              )}
+              {onOpenAI && (
+                <button
+                  type="button"
+                  onClick={onOpenAI}
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer border-none"
+                  title="AI Resume Copilot"
+                >
+                  <Sparkles className="w-4 h-4" />
+                </button>
+              )}
+              <div className="w-6 h-px bg-[#E2E8F0] mx-auto my-0.5" />
+              <div
+                className="w-8 h-7 rounded-md bg-[#F1F5F9] text-[#475569] font-bold text-[10px] flex items-center justify-center"
+                title="Page Count"
+              >
+                1/{totalPages}
+              </div>
+              {qualityScore !== undefined && (
+                <div
+                  className="w-8 h-7 rounded-md bg-amber-500 text-white font-extrabold text-[10px] flex items-center justify-center shadow-xs"
+                  title={`ATS Quality Score: ${qualityScore}/100`}
+                >
+                  {qualityScore}
                 </div>
-              </React.Fragment>
-            );
-          })}
+              )}
+            </div>
+            {pagesData.map((pageData, index) => {
+              const pageNum = index + 1;
+              const isLastPage = pageNum === totalPages;
+
+              return (
+                <React.Fragment key={pageNum}>
+                  {/* Visual Page Break Seam divider between Page 1 and Page 2 */}
+                  {index > 0 && (
+                    <div
+                      data-testid="resume-page-break-seam"
+                      data-html2pdf-ignore="true"
+                      className="my-6 flex items-center justify-center gap-3 select-none print:hidden w-full max-w-[794px]"
+                    >
+                      <div className="h-px bg-gradient-to-r from-transparent via-[#6941F5]/40 to-transparent flex-1" />
+                      <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#6941F5]/25 text-[#6941F5] text-xs font-bold shadow-xs">
+                        <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
+                        <span>Page {index} End • Page {pageNum} Continuation Below</span>
+                      </div>
+                      <div className="h-px bg-gradient-to-r from-transparent via-[#6941F5]/40 to-transparent flex-1" />
+                    </div>
+                  )}
+
+                  {/* Physical A4 / Letter Sheet */}
+                  <div
+                    id={`resume-page-sheet-${pageNum}`}
+                    data-testid={`resume-page-sheet-${pageNum}`}
+                    style={{
+                      width: `${paperDimensions.width}px`,
+                      minHeight: `${paperDimensions.minHeight}px`,
+                    }}
+                    className="resume-sheet-container relative bg-white rounded-sm shadow-xl print:shadow-none print:m-0 print:p-0 print:border-none print:w-full mb-6 print:mb-0 transition-all duration-150"
+                  >
+                    {/* Page Number Floating Watermark Pill (Screen only) */}
+                    <div
+                      data-html2pdf-ignore="true"
+                      className="absolute -top-3.5 right-4 z-20 print:hidden select-none"
+                    >
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#17143F] text-white text-[10px] font-bold shadow-sm">
+                        <span>Page {pageNum} of {totalPages}</span>
+                      </span>
+                    </div>
+
+                    {/* Sheet Content with ResumeTemplateRenderer */}
+                    <div className="w-full h-full relative">
+                      <ResumeTemplateRenderer
+                        data={pageData}
+                        templateId={templateId}
+                        themeId={themeId}
+                        font={font}
+                        spacing={spacing}
+                        scale={1}
+                        pageNumber={pageNum}
+                        totalPages={totalPages}
+                        className="w-full h-full"
+                      />
+
+                      {/* Server-Authoritative Free Plan Watermark Footer on final page */}
+                      {!isWatermarkEligible && isLastPage && (
+                        <div
+                          data-testid="resume-preview-watermark"
+                          className="absolute bottom-2 left-0 right-0 flex items-center justify-center pointer-events-none select-none z-30 opacity-70 print:opacity-85"
+                        >
+                          <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/85 backdrop-blur-xs border border-[#E9E2FF] text-[#6B6585] text-[10px] font-bold tracking-wider uppercase shadow-2xs">
+                            <Sparkles className="w-3 h-3 text-[#6941F5]" />
+                            <span>{watermarkText}</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </React.Fragment>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Reorder sections/items Pill Button (Matching Reference Image) */}
+        {onRearrange && (
+          <div data-html2pdf-ignore="true" className="mt-2 mb-6 flex justify-center print:hidden">
+            <button
+              type="button"
+              onClick={onRearrange}
+              className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold shadow-md transition-all cursor-pointer border border-white/10 hover:scale-105 active:scale-95"
+              title="Reorder sections and items"
+            >
+              <Layers className="w-3.5 h-3.5 text-amber-400" />
+              <span>Reorder sections/items</span>
+            </button>
+          </div>
+        )}
+
+        {/* Bottom Studio Footer (Matching Reference Image) */}
+        <footer
+          data-html2pdf-ignore="true"
+          className="w-full max-w-2xl text-center pb-10 pt-2 text-[11px] text-[#64748B] space-y-1.5 select-none print:hidden"
+        >
+          <div className="flex items-center justify-center gap-2 text-xs text-[#334155]">
+            <span>© 2026</span>
+            <strong className="text-[#0F172A] font-extrabold tracking-tight">HIREVIX</strong>
+            <span>All Rights Reserved.</span>
+          </div>
+          <div className="flex items-center justify-center gap-3 text-[11px] text-[#475569]">
+            <a href="/templates" className="hover:text-[#2563EB] transition-colors">Resume Examples</a>
+            <span>•</span>
+            <a href="/terms" className="hover:text-[#2563EB] transition-colors">Terms</a>
+            <span>•</span>
+            <a href="/privacy" className="hover:text-[#2563EB] transition-colors">Privacy</a>
+            <span>•</span>
+            <a href="/blog" className="hover:text-[#2563EB] transition-colors">Blog</a>
+            <span>•</span>
+            <a href="mailto:support@hirevix.ai" className="hover:text-[#2563EB] transition-colors">help@hirevix.com</a>
+          </div>
+          <div className="text-[10px] text-[#94A3B8] flex items-center justify-center gap-2 pt-0.5">
+            <span>This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.</span>
+            <span className="font-semibold text-[#475569] cursor-pointer hover:text-[#0F172A]">Language 🌐</span>
+          </div>
+        </footer>
       </div>
     </section>
   );
