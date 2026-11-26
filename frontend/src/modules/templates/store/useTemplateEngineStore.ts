@@ -41,8 +41,11 @@ interface TemplateEngineStore {
 
   // Design System Customizations
   margins: PageMargins;
+  marginLevel: number;
+  spacingLevel: number;
   fontSize: FontSizeScale;
   lineHeight: LineHeightScale;
+  lineHeightLevel: number;
   columnLayout: ColumnLayoutVariant;
   columnRatio: ColumnRatioVariant;
   headingCase: HeadingCaseVariant;
@@ -81,8 +84,11 @@ interface TemplateEngineStore {
 
   // Design Actions
   setMargins: (margins: PageMargins) => void;
+  setMarginLevel: (level: number) => void;
+  setSpacingLevel: (level: number) => void;
   setFontSize: (fontSize: FontSizeScale) => void;
   setLineHeight: (lineHeight: LineHeightScale) => void;
+  setLineHeightLevel: (level: number) => void;
   setColumnLayout: (layout: ColumnLayoutVariant) => void;
   setColumnRatio: (ratio: ColumnRatioVariant) => void;
   setHeadingCase: (headingCase: HeadingCaseVariant) => void;
@@ -125,8 +131,11 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
 
       // Initial Design System defaults
       margins: "balanced",
+      marginLevel: 3,
+      spacingLevel: 3,
       fontSize: "standard",
       lineHeight: "normal",
+      lineHeightLevel: 2,
       columnLayout: "two-col-left",
       columnRatio: "60-40",
       headingCase: "uppercase",
@@ -140,9 +149,36 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       signatureUrl: undefined,
       signatureType: "none",
 
-      setMargins: (margins) => set({ margins }),
+      setMargins: (margins) =>
+        set({
+          margins,
+          marginLevel: margins === "narrow" ? 1 : margins === "wide" ? 5 : 3,
+        }),
+      setMarginLevel: (level) => {
+        const clamped = Math.max(1, Math.min(6, level));
+        const margins: PageMargins =
+          clamped <= 2 ? "narrow" : clamped >= 5 ? "wide" : "balanced";
+        set({ marginLevel: clamped, margins });
+      },
+      setSpacingLevel: (level) => {
+        const clamped = Math.max(1, Math.min(6, level));
+        const spacing: TemplateSpacing =
+          clamped <= 2 ? "compact" : clamped >= 5 ? "relaxed" : "normal";
+        set({ spacingLevel: clamped, spacing });
+      },
       setFontSize: (fontSize) => set({ fontSize }),
-      setLineHeight: (lineHeight) => set({ lineHeight }),
+      setLineHeight: (lineHeight) =>
+        set({
+          lineHeight,
+          lineHeightLevel:
+            lineHeight === "condensed" ? 1 : lineHeight === "spacious" ? 5 : 3,
+        }),
+      setLineHeightLevel: (level) => {
+        const clamped = Math.max(1, Math.min(5, level));
+        const lineHeight: LineHeightScale =
+          clamped <= 2 ? "condensed" : clamped >= 4 ? "spacious" : "normal";
+        set({ lineHeightLevel: clamped, lineHeight });
+      },
       setColumnLayout: (columnLayout) => set({ columnLayout }),
       setColumnRatio: (columnRatio) => set({ columnRatio }),
       setHeadingCase: (headingCase) => set({ headingCase }),
@@ -193,10 +229,13 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       resetDesignSettings: () =>
         set({
           margins: "balanced",
+          marginLevel: 3,
           spacing: "normal",
+          spacingLevel: 3,
           font: "Inter",
           fontSize: "standard",
           lineHeight: "normal",
+          lineHeightLevel: 2,
           columnLayout: "two-col-left",
           columnRatio: "60-40",
           headingCase: "uppercase",

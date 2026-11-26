@@ -112,8 +112,10 @@ export function ResumeTemplateRenderer({
 }: ResumeTemplateRendererProps) {
   const {
     margins = "balanced",
+    marginLevel = 3,
     fontSize = "standard",
     lineHeight = "normal",
+    lineHeightLevel,
     columnLayout = "two-col-left",
     columnRatio = "60-40",
     headingCase = "uppercase",
@@ -121,6 +123,7 @@ export function ResumeTemplateRenderer({
     skillsStyle = "underline",
     languageStyle = "bars",
     headerAlignment = "left",
+    backgroundPattern = "plain",
     leftSections,
     rightSections,
     customColor,
@@ -153,22 +156,133 @@ export function ResumeTemplateRenderer({
     return "1em";
   }, [fontSize]);
 
-  // Dynamic line height
+  // Dynamic line height (1..5 precision or enum fallback)
   const lineHeightVal = useMemo(() => {
+    if (typeof lineHeightLevel === "number") {
+      const map: Record<number, number> = { 1: 1.2, 2: 1.32, 3: 1.44, 4: 1.56, 5: 1.68 };
+      return map[lineHeightLevel] || 1.44;
+    }
     if (lineHeight === "condensed") return 1.25;
     if (lineHeight === "spacious") return 1.65;
     return 1.45;
-  }, [lineHeight]);
+  }, [lineHeight, lineHeightLevel]);
 
-  // Pure solid white A4 sheet (zero grid/pattern background behind resume)
-  const backgroundPatternStyle = useMemo(() => ({}), []);
+  // Clean white default when "plain" — subtle surface pattern only when user selects one
+  const backgroundPatternStyle = useMemo<React.CSSProperties>(() => {
+    switch (backgroundPattern) {
+      case "plain":
+        return {};
+      case "subtle-dots":
+        return {
+          backgroundImage: "radial-gradient(rgba(148,163,184,0.22) 1px, transparent 1px)",
+          backgroundSize: "14px 14px",
+        };
+      case "grid":
+        return {
+          backgroundImage:
+            "linear-gradient(to right, rgba(203,213,225,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(203,213,225,0.22) 1px, transparent 1px)",
+          backgroundSize: "20px 20px",
+        };
+      case "diagonal":
+        return {
+          backgroundImage:
+            "repeating-linear-gradient(-45deg, rgba(203,213,225,0.18), rgba(203,213,225,0.18) 1px, transparent 1px, transparent 10px)",
+        };
+      case "geometric":
+        return {
+          backgroundImage:
+            "linear-gradient(30deg, rgba(203,213,225,0.16) 1px, transparent 1px), linear-gradient(150deg, rgba(203,213,225,0.16) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+        };
+      case "header-tint":
+        return {
+          backgroundImage: "linear-gradient(180deg, rgba(241,245,249,0.75) 0px, rgba(241,245,249,0.75) 140px, #FFFFFF 140px)",
+        };
+      case "sidebar-tint":
+        return {
+          backgroundImage: "linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 63%, rgba(248,250,252,0.95) 63%)",
+        };
+      case "soft-gradient":
+        return {
+          backgroundImage: "linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 60%, #E0F2FE 100%)",
+        };
+      case "clean-border":
+        return {
+          boxShadow: "inset 0 0 0 10px #F8FAFC, inset 0 0 0 11px #E2E8F0",
+        };
+      case "architectural":
+        return {
+          backgroundImage:
+            "linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px)",
+          backgroundSize: "36px 24px",
+        };
+      case "tech-matrix":
+        return {
+          backgroundImage: "radial-gradient(rgba(100,116,139,0.2) 1.25px, transparent 1.25px)",
+          backgroundSize: "10px 10px",
+        };
+      case "executive-band":
+        return {
+          backgroundImage: `linear-gradient(180deg, ${theme.primary}10 0px, ${theme.primary}10 8px, #FFFFFF 8px)`,
+        };
+      case "linen":
+        return {
+          backgroundImage:
+            "repeating-linear-gradient(0deg, rgba(226,232,240,0.22), rgba(226,232,240,0.22) 1px, transparent 1px, transparent 6px)",
+        };
+      case "blueprint":
+        return {
+          backgroundColor: "#FCFEFF",
+          backgroundImage:
+            "radial-gradient(rgba(37,99,235,0.12) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+        };
+      case "corporate-waves":
+        return {
+          backgroundImage: "radial-gradient(circle at 100% 0%, rgba(226,232,240,0.45) 0%, transparent 45%)",
+        };
+      case "minimal-accent":
+        return {
+          backgroundImage: `linear-gradient(135deg, ${theme.primary}12 0%, transparent 22%)`,
+        };
+      case "blue-circuit":
+        return {
+          backgroundImage: "radial-gradient(circle at 12% 18%, rgba(56,189,248,0.14) 0%, transparent 28%)",
+        };
+      case "blue-brackets":
+        return {
+          backgroundImage: "radial-gradient(circle at 88% 12%, rgba(56,189,248,0.15) 0%, transparent 24%)",
+        };
+      case "blue-chevrons":
+        return {
+          backgroundImage: "linear-gradient(180deg, rgba(224,242,254,0.5) 0%, #FFFFFF 30%)",
+        };
+      case "rainbow-stripes":
+        return {
+          backgroundImage:
+            "linear-gradient(135deg, rgba(244,63,94,0.06) 0%, rgba(245,158,11,0.06) 25%, rgba(16,185,129,0.06) 50%, rgba(59,130,246,0.06) 75%, transparent 100%)",
+        };
+      case "cream-tint":
+        return {
+          backgroundColor: "#FDF8EC",
+        };
+      default:
+        return {};
+    }
+  }, [backgroundPattern, theme.primary]);
 
-  // Padding based on margins
-  const marginPaddingClass = useMemo(() => {
-    if (margins === "narrow") return "p-5 sm:p-6";
-    if (margins === "wide") return "p-10 sm:p-12";
-    return "p-8 sm:p-9";
-  }, [margins]);
+  // Numeric margin level padding (1..6)
+  const marginPaddingPx = useMemo(() => {
+    const map: Record<number, string> = {
+      1: "18px",
+      2: "22px",
+      3: "28px",
+      4: "34px",
+      5: "40px",
+      6: "46px",
+    };
+    return map[marginLevel] || (margins === "narrow" ? "20px" : margins === "wide" ? "42px" : "30px");
+  }, [marginLevel, margins]);
 
   // Render Component Mapping for all 15 Templates
   const renderTemplateComponent = () => {
@@ -314,11 +428,12 @@ export function ResumeTemplateRenderer({
       id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
       className={`resume-print-page bg-white mx-auto transition-all relative flex flex-col justify-between ${
         isContinuationPage ? "resume-page-continuation" : ""
-      } ${marginPaddingClass} ${className}`}
+      } ${className}`}
       style={{
         width: "794px",
         maxWidth: "794px",
         minHeight: "1123px",
+        padding: marginPaddingPx,
         fontFamily: fontFamilyStyle,
         fontSize: fontSizeStyle,
         lineHeight: lineHeightVal,

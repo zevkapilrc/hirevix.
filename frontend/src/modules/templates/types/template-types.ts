@@ -220,7 +220,12 @@ export type BackgroundPatternId =
   | "linen"
   | "blueprint"
   | "corporate-waves"
-  | "minimal-accent";
+  | "minimal-accent"
+  | "blue-circuit"
+  | "blue-brackets"
+  | "blue-chevrons"
+  | "rainbow-stripes"
+  | "cream-tint";
 
 export interface DesignSystemSettings {
   margins: PageMargins;
