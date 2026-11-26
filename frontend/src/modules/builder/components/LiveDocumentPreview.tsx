@@ -568,7 +568,7 @@ export function LiveDocumentPreview({
                         width: `${paperDimensions.width}px`,
                         minHeight: `${paperDimensions.minHeight}px`,
                       }}
-                      className="resume-sheet-container relative bg-white border border-[#E2E8F0] shadow-[0_6px_28px_rgba(15,23,42,0.06)] print:shadow-none print:m-0 print:p-0 print:border-none print:w-full transition-all duration-150"
+                      className="resume-sheet-container relative bg-white border border-[#E2E8F0] shadow-[0_2px_12px_rgba(15,23,42,0.04)] print:shadow-none print:m-0 print:p-0 print:border-none print:w-full transition-all duration-150"
                     >
                       <div className="w-full h-full relative">
                         <ResumeTemplateRenderer

@@ -169,109 +169,220 @@ export function ResumeTemplateRenderer({
     return 1.45;
   }, [lineHeight, lineHeightLevel]);
 
-  // Surface pattern definitions (rendered inside dedicated z-0 layer at exact 50% opacity)
-  const backgroundPatternStyle = useMemo<React.CSSProperties>(() => {
+  // Crisp full-sheet inline SVG pattern overlays strictly inside the A4 sheet at 50% opacity
+  const renderBackgroundOverlay = () => {
+    if (backgroundPattern === "plain") return null;
+
+    const svgWrap = (content: React.ReactNode) => (
+      <div
+        aria-hidden="true"
+        data-testid="resume-background-layer"
+        className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
+        style={{ opacity: 0.5 }}
+      >
+        {content}
+      </div>
+    );
+
     switch (backgroundPattern) {
-      case "plain":
-        return {};
-      case "subtle-dots":
-        return {
-          backgroundImage: "radial-gradient(rgba(100,116,139,0.5) 1.2px, transparent 1.2px)",
-          backgroundSize: "14px 14px",
-        };
-      case "grid":
-        return {
-          backgroundImage:
-            "linear-gradient(to right, rgba(148,163,184,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.45) 1px, transparent 1px)",
-          backgroundSize: "20px 20px",
-        };
-      case "diagonal":
-        return {
-          backgroundImage:
-            "repeating-linear-gradient(-45deg, rgba(148,163,184,0.42), rgba(148,163,184,0.42) 1px, transparent 1px, transparent 10px)",
-        };
       case "geometric":
-        return {
-          backgroundImage:
-            "linear-gradient(30deg, rgba(148,163,184,0.38) 1px, transparent 1px), linear-gradient(150deg, rgba(148,163,184,0.38) 1px, transparent 1px)",
-          backgroundSize: "22px 22px",
-        };
-      case "header-tint":
-        return {
-          backgroundImage: "linear-gradient(180deg, rgba(203,213,225,0.85) 0px, rgba(203,213,225,0.85) 160px, transparent 160px)",
-        };
-      case "sidebar-tint":
-        return {
-          backgroundImage: "linear-gradient(90deg, transparent 0%, transparent 62%, rgba(203,213,225,0.75) 62%)",
-        };
-      case "soft-gradient":
-        return {
-          backgroundImage: "linear-gradient(135deg, rgba(209,250,229,0.85) 0%, rgba(224,242,254,0.85) 55%, rgba(253,230,138,0.85) 100%)",
-        };
-      case "clean-border":
-        return {
-          boxShadow: "inset 0 0 0 14px rgba(226,232,240,0.9), inset 0 0 0 16px rgba(148,163,184,0.65)",
-        };
-      case "architectural":
-        return {
-          backgroundImage:
-            "linear-gradient(to right, rgba(148,163,184,0.36) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.36) 1px, transparent 1px)",
-          backgroundSize: "36px 24px",
-        };
-      case "tech-matrix":
-        return {
-          backgroundImage: "radial-gradient(rgba(71,85,105,0.45) 1.5px, transparent 1.5px)",
-          backgroundSize: "12px 12px",
-        };
-      case "executive-band":
-        return {
-          backgroundImage: `linear-gradient(180deg, ${theme.primary}55 0px, ${theme.primary}55 12px, transparent 12px)`,
-        };
-      case "linen":
-        return {
-          backgroundImage:
-            "repeating-linear-gradient(0deg, rgba(148,163,184,0.38), rgba(148,163,184,0.38) 1px, transparent 1px, transparent 6px)",
-        };
-      case "blueprint":
-        return {
-          backgroundColor: "#E0F2FE",
-          backgroundImage:
-            "radial-gradient(rgba(37,99,235,0.38) 1.2px, transparent 1.2px)",
-          backgroundSize: "18px 18px",
-        };
+        return svgWrap(
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hyv-hex" width="44" height="38" patternUnits="userSpaceOnUse">
+                <path d="M11 0 L22 6.5 L22 19 L11 25.5 L0 19 L0 6.5 Z M33 19 L44 25.5 L44 38 L33 44.5 L22 38 L22 25.5 Z" fill="none" stroke="#94A3B8" strokeWidth="1.1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hyv-hex)" />
+          </svg>
+        );
       case "corporate-waves":
-        return {
-          backgroundImage: "radial-gradient(circle at 100% 0%, rgba(148,163,184,0.55) 0%, transparent 50%)",
-        };
+        return svgWrap(
+          <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <path
+                key={i}
+                d={`M0 ${140 + i * 145} Q 260 ${70 + i * 145}, 520 ${170 + i * 145} T 794 ${130 + i * 145}`}
+                fill="none"
+                stroke="#94A3B8"
+                strokeWidth="1.4"
+              />
+            ))}
+          </svg>
+        );
+      case "architectural":
+        return svgWrap(
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hyv-iso" width="48" height="48" patternUnits="userSpaceOnUse">
+                <path d="M0 24 L24 0 L48 24 M0 48 L24 24 L48 48 M24 0 L24 48" fill="none" stroke="#94A3B8" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hyv-iso)" />
+          </svg>
+        );
+      case "diagonal":
+        return svgWrap(
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hyv-diag" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="16" stroke="#94A3B8" strokeWidth="1.2" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hyv-diag)" />
+          </svg>
+        );
+      case "grid":
+        return svgWrap(
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hyv-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hyv-grid)" />
+          </svg>
+        );
+      case "subtle-dots":
+        return svgWrap(
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hyv-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="1.4" fill="#64748B" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hyv-dots)" />
+          </svg>
+        );
+      case "tech-matrix":
+        return svgWrap(
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hyv-ticks" width="26" height="26" patternUnits="userSpaceOnUse">
+                <path d="M6 12 L12 6 M18 22 L24 16" stroke="#64748B" strokeWidth="1.3" strokeLinecap="round" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hyv-ticks)" />
+          </svg>
+        );
+      case "linen":
+        return svgWrap(
+          <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <path
+                key={i}
+                d={`M0 ${860 + i * 24} Q 340 ${720 + i * 24}, 794 ${820 + i * 24}`}
+                fill="none"
+                stroke="#94A3B8"
+                strokeWidth="1.2"
+              />
+            ))}
+          </svg>
+        );
+      case "blueprint":
+        return svgWrap(
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hyv-bp" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="11" cy="11" r="1.5" fill="#2563EB" opacity="0.55" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="#EFF6FF" />
+            <rect width="100%" height="100%" fill="url(#hyv-bp)" />
+          </svg>
+        );
       case "minimal-accent":
-        return {
-          backgroundImage: `linear-gradient(135deg, ${theme.primary}45 0%, transparent 30%)`,
-        };
+        return svgWrap(
+          <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+            <polygon points="0,0 280,0 0,280" fill={theme.primary} opacity="0.18" />
+            <polygon points="794,1123 520,1123 794,850" fill={theme.primary} opacity="0.14" />
+          </svg>
+        );
+      case "clean-border":
+        return svgWrap(
+          <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+            <circle cx="0" cy="1123" r="320" fill="none" stroke="#94A3B8" strokeWidth="1.5" />
+            <circle cx="0" cy="1123" r="460" fill="none" stroke="#CBD5E1" strokeWidth="1.4" />
+            <circle cx="794" cy="0" r="260" fill="none" stroke="#CBD5E1" strokeWidth="1.4" />
+          </svg>
+        );
       case "blue-circuit":
-        return {
-          backgroundImage: "radial-gradient(circle at 12% 18%, rgba(56,189,248,0.45) 0%, transparent 32%)",
-        };
+        return svgWrap(
+          <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+            <path d="M540 0 Q640 160 794 210" fill="none" stroke="#0284C7" strokeWidth="3" />
+            <circle cx="645" cy="128" r="8" fill="#38BDF8" />
+            <path d="M0 900 Q170 960 250 1123" fill="none" stroke="#0284C7" strokeWidth="2.5" />
+            <circle cx="145" cy="990" r="7" fill="#38BDF8" />
+          </svg>
+        );
       case "blue-brackets":
-        return {
-          backgroundImage: "radial-gradient(circle at 88% 12%, rgba(56,189,248,0.45) 0%, transparent 28%)",
-        };
+        return svgWrap(
+          <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+            <path d="M36 36 V110 H110 M62 62 V136 H136" fill="none" stroke="#38BDF8" strokeWidth="5" />
+            <path d="M758 1087 V1013 H684 M732 1061 V987 H658" fill="none" stroke="#7DD3FC" strokeWidth="5" />
+          </svg>
+        );
       case "blue-chevrons":
-        return {
-          backgroundImage: "linear-gradient(180deg, rgba(186,230,253,0.9) 0%, transparent 35%)",
-        };
+        return svgWrap(
+          <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+            <path d="M620 40 l18 18 l18 -18 M675 78 l18 18 l18 -18 M80 980 l18 18 l18 -18" fill="none" stroke="#38BDF8" strokeWidth="4.5" strokeLinecap="round" />
+          </svg>
+        );
       case "rainbow-stripes":
-        return {
-          backgroundImage:
-            "linear-gradient(135deg, rgba(244,63,94,0.32) 0%, rgba(245,158,11,0.32) 25%, rgba(16,185,129,0.32) 50%, rgba(59,130,246,0.32) 75%, transparent 100%)",
-        };
+        return svgWrap(
+          <div
+            className="w-full h-full"
+            style={{
+              backgroundImage:
+                "linear-gradient(135deg, rgba(244,63,94,0.34) 0%, rgba(245,158,11,0.34) 28%, rgba(16,185,129,0.34) 55%, rgba(59,130,246,0.34) 82%, transparent 100%)",
+            }}
+          />
+        );
+      case "executive-band":
+        return svgWrap(
+          <div
+            className="w-full h-full"
+            style={{
+              backgroundImage: `linear-gradient(180deg, ${theme.primary}45 0px, ${theme.primary}45 14px, transparent 14px), linear-gradient(0deg, ${theme.primary}30 0px, ${theme.primary}30 8px, transparent 8px)`,
+            }}
+          />
+        );
+      case "header-tint":
+        return svgWrap(
+          <div
+            className="w-full h-full"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(203,213,225,0.75) 0px, rgba(203,213,225,0.75) 170px, transparent 170px)",
+            }}
+          />
+        );
+      case "sidebar-tint":
+        return svgWrap(
+          <div
+            className="w-full h-full"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, transparent 0%, transparent 62%, rgba(203,213,225,0.65) 62%)",
+            }}
+          />
+        );
+      case "soft-gradient":
+        return svgWrap(
+          <div
+            className="w-full h-full"
+            style={{
+              backgroundImage:
+                "linear-gradient(135deg, rgba(209,250,229,0.85) 0%, rgba(224,242,254,0.85) 55%, rgba(253,230,138,0.85) 100%)",
+            }}
+          />
+        );
       case "cream-tint":
-        return {
-          backgroundColor: "#FDE68A",
-        };
+        return svgWrap(<div className="w-full h-full bg-[#FDE68A]" />);
       default:
-        return {};
+        return null;
     }
-  }, [backgroundPattern, theme.primary]);
+  };
 
   // Numeric margin level padding (1..6)
   const marginPaddingPx = useMemo(() => {
@@ -436,6 +547,7 @@ export function ResumeTemplateRenderer({
     <div
       id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
       data-col-layout={columnLayout}
+      data-has-bg={backgroundPattern !== "plain" ? "true" : "false"}
       className={`resume-print-page bg-white mx-auto transition-all relative overflow-hidden flex flex-col justify-between ${
         isContinuationPage ? "resume-page-continuation" : ""
       } ${className}`}
@@ -449,15 +561,8 @@ export function ResumeTemplateRenderer({
         lineHeight: lineHeightVal,
       }}
     >
-      {/* Dedicated 50% opacity background pattern layer behind all text & boxes */}
-      {backgroundPattern !== "plain" && (
-        <div
-          aria-hidden="true"
-          data-testid="resume-background-layer"
-          className="absolute inset-0 pointer-events-none z-0"
-          style={{ ...backgroundPatternStyle, opacity: 0.5 }}
-        />
-      )}
+      {/* Dedicated 50% opacity background SVG/pattern strictly inside the A4 sheet */}
+      {renderBackgroundOverlay()}
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=PT+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&display=swap');
@@ -472,6 +577,10 @@ export function ResumeTemplateRenderer({
         }
         .resume-print-page h2:not(.text-white):not(.text-amber-300) {
           color: ${theme.primary} !important;
+        }
+        .resume-print-page[data-has-bg="true"] .bg-\[\#FAF9F7\],
+        .resume-print-page[data-has-bg="true"] .bg-\[\#F8FAFC\] {
+          background-color: rgba(255, 255, 255, 0.65) !important;
         }
         .resume-print-page .text-xs { font-size: calc(11.5px * ${rfScale}) !important; }
         .resume-print-page .text-sm { font-size: calc(13.5px * ${rfScale}) !important; }

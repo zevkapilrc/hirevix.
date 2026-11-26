@@ -33,16 +33,16 @@ interface DesignPanelProps {
 }
 
 const ENHANCV_COLORS = [
-  { id: "sky", color: "#0088FF", ring: "#0F172A", label: "Bright Azure" },
-  { id: "slate", color: "#6B7280", ring: "#0F172A", label: "Graphite Slate" },
-  { id: "emerald", color: "#15803D", ring: "#064E3B", label: "Forest Green" },
-  { id: "crimson", color: "#DC2626", ring: "#450A0A", label: "Vermilion Red" },
-  { id: "ocean", color: "#2563EB", ring: "#1E3A8A", label: "Ocean Blue" },
-  { id: "royal", color: "#3B82F6", ring: "#172554", label: "Cobalt Blue" },
-  { id: "orange", color: "#EA580C", ring: "#1E3A8A", label: "Burnt Orange" },
-  { id: "purple", color: "#7E22CE", ring: "#2E1065", label: "Royal Purple" },
-  { id: "teal", color: "#0891B2", ring: "#1E293B", label: "Cyan Teal" },
-  { id: "ochre", color: "#A16207", ring: "#1E293B", label: "Warm Ochre" },
+  { id: "indigo", color: "#4F46E5", ring: "#C7D2FE", label: "Electric Indigo" },
+  { id: "violet", color: "#7C3AED", ring: "#DDD6FE", label: "Hyrevix Violet" },
+  { id: "emerald", color: "#059669", ring: "#A7F3D0", label: "Emerald Green" },
+  { id: "crimson", color: "#E11D48", ring: "#FECDD3", label: "Crimson Rose" },
+  { id: "obsidian", color: "#1E293B", ring: "#CBD5E1", label: "Obsidian Slate" },
+  { id: "cerulean", color: "#0284C7", ring: "#BAE6FD", label: "Ocean Cerulean" },
+  { id: "tangerine", color: "#EA580C", ring: "#FED7AA", label: "Sunset Amber" },
+  { id: "magenta", color: "#C026D3", ring: "#F5D0FE", label: "Orchid Magenta" },
+  { id: "teal", color: "#0D9488", ring: "#99F6E4", label: "Deep Teal" },
+  { id: "gold", color: "#D97706", ring: "#FDE68A", label: "Warm Gold" },
 ];
 
 const BACKGROUND_TILES: { id: BackgroundPatternId; label: string }[] = [
