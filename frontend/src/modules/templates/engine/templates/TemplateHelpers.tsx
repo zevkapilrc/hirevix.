@@ -5,7 +5,9 @@ import {
   ResumeData, TemplateTheme, TemplateFont, TemplateSpacing,
   WorkExperience, Education, SkillCategoryMap, ProjectItem,
   CertificationItem, AchievementItem, TrainingItem,
-  PublicationItem, AwardItem, VolunteerItem, ReferenceItem, CustomSectionItem
+  PublicationItem, AwardItem, VolunteerItem, ReferenceItem, CustomSectionItem,
+  HeadingCaseVariant, DividerStyleVariant, SkillsStyleVariant,
+  LanguageStyleVariant, HeaderAlignVariant, ColumnRatioVariant
 } from "../../types/template-types";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
@@ -16,6 +18,14 @@ export interface TemplateProps {
   spacing: TemplateSpacing;
   pageNumber?: number;
   columnLayout?: "single" | "two-col-left" | "two-col-balanced" | "two-col-right";
+  columnRatio?: ColumnRatioVariant;
+  headingCase?: HeadingCaseVariant;
+  dividerStyle?: DividerStyleVariant;
+  skillsStyle?: SkillsStyleVariant;
+  languageStyle?: LanguageStyleVariant;
+  headerAlignment?: HeaderAlignVariant;
+  leftSections?: string[];
+  rightSections?: string[];
 }
 
 // ── UTILITY: Check non-empty data safely ──────────────────────────

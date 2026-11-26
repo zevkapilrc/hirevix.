@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 import { ResumeData, SectionId, TemplateFont, TemplateSpacing } from "@/src/modules/templates/types/template-types";
 import { StudioHeader } from "./components/StudioHeader";
@@ -142,6 +143,7 @@ export function ResumeStudioWorkspace() {
   const [isFixMistakesOpen, setIsFixMistakesOpen] = useState(false);
   const [isCheckAndTailorOpen, setIsCheckAndTailorOpen] = useState(false);
   const [isRearrangeOpen, setIsRearrangeOpen] = useState(false);
+  const [isRearrangeMode, setIsRearrangeMode] = useState(false);
   const [isVersionModalOpen, setIsVersionModalOpen] = useState(false);
   const [isPreviewVisible, setIsPreviewVisible] = useState(true);
 
@@ -377,7 +379,8 @@ export function ResumeStudioWorkspace() {
           onOpenFixMistakes={() => setIsFixMistakesOpen(true)}
           mistakesCount={mistakesCount}
           onOpenCheckAndTailor={() => setIsCheckAndTailorOpen(true)}
-          onOpenRearrange={() => setIsRearrangeOpen(true)}
+          onOpenRearrange={() => setIsRearrangeMode((prev) => !prev)}
+          isRearrangeMode={isRearrangeMode}
           onOpenTemplates={() => {
             setActiveRightTab("templates");
             setIsRightPanelOpen(true);
@@ -416,21 +419,40 @@ export function ResumeStudioWorkspace() {
 
       {/* ── 2. DESKTOP WORKSPACE: LEFT CONTENT + CENTER LIVE RESUME + RIGHT DESIGN & TEMPLATES ── */}
       <div className="hidden md:flex flex-1 min-h-0 overflow-hidden print:hidden bg-[#FFFFFF]">
-        {/* LEFT SIDE: Content Editor Panel */}
-        {isContentPanelOpen && (
-          <ContentSidePanel
-            activeSection={activeSection}
-            onSelectSection={setActiveSection}
-            sectionOrder={activeSectionOrder}
-            hiddenSections={hiddenSections}
-            onToggleSectionVisibility={handleToggleSectionVisibility}
-            resumeData={resumeData}
-            onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-            onAddCustomSection={handleAddCustomSection}
-            onOpenAIAssistant={handleOpenAIAssistant}
-            onClose={() => setIsContentPanelOpen(false)}
-          />
-        )}
+        {/* LEFT SIDE: Animated Left-In Content Editor Panel */}
+        <AnimatePresence initial={false}>
+          {isContentPanelOpen && (
+            <motion.div
+              key="left-content-sidebar"
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: "auto", opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full shrink-0 overflow-hidden flex"
+            >
+              <motion.div
+                initial={{ x: -28 }}
+                animate={{ x: 0 }}
+                exit={{ x: -28 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full flex"
+              >
+                <ContentSidePanel
+                  activeSection={activeSection}
+                  onSelectSection={setActiveSection}
+                  sectionOrder={activeSectionOrder}
+                  hiddenSections={hiddenSections}
+                  onToggleSectionVisibility={handleToggleSectionVisibility}
+                  resumeData={resumeData}
+                  onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+                  onAddCustomSection={handleAddCustomSection}
+                  onOpenAIAssistant={handleOpenAIAssistant}
+                  onClose={() => setIsContentPanelOpen(false)}
+                />
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* CENTER: Strictly Centered Live A4 Resume (Pure White Canvas, Zero Box BG) */}
         <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#FFFFFF]">
@@ -455,6 +477,9 @@ export function ResumeStudioWorkspace() {
             isExportingPDF={isExportingPDF}
             onAddSection={handleAddCustomSection}
             onRearrange={() => setIsRearrangeOpen(true)}
+            isRearrangeMode={isRearrangeMode}
+            onToggleRearrangeMode={() => setIsRearrangeMode((prev) => !prev)}
+            onToggleSectionVisibility={handleToggleSectionVisibility}
             onOpenAI={handleGlobalAITrigger}
             qualityScore={qualityReport.score}
             onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
@@ -468,14 +493,33 @@ export function ResumeStudioWorkspace() {
           />
         </main>
 
-        {/* RIGHT SIDE: Design & Font + Templates Panel */}
-        {isRightPanelOpen && (
-          <RightStudioPanel
-            activeTab={activeRightTab}
-            onSelectTab={setActiveRightTab}
-            onClose={() => setIsRightPanelOpen(false)}
-          />
-        )}
+        {/* RIGHT SIDE: Animated Right-In Design & Font + Templates Panel */}
+        <AnimatePresence initial={false}>
+          {isRightPanelOpen && (
+            <motion.div
+              key="right-studio-sidebar"
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: "auto", opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full shrink-0 overflow-hidden flex"
+            >
+              <motion.div
+                initial={{ x: 28 }}
+                animate={{ x: 0 }}
+                exit={{ x: 28 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full flex"
+              >
+                <RightStudioPanel
+                  activeTab={activeRightTab}
+                  onSelectTab={setActiveRightTab}
+                  onClose={() => setIsRightPanelOpen(false)}
+                />
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* ── 3. MOBILE WORKSPACE (PURPOSE-BUILT 3-MODE ARCHITECTURE) ── */}
@@ -647,6 +691,7 @@ export function ResumeStudioWorkspace() {
         onReorder={handleReorderSections}
         hiddenSections={hiddenSections}
         onToggleVisibility={handleToggleSectionVisibility}
+        onEnableOnSheetRearrange={() => setIsRearrangeMode(true)}
       />
 
       <VersionManagerModal

@@ -48,6 +48,7 @@ interface StudioHeaderProps {
   mistakesCount?: number;
   onOpenCheckAndTailor?: () => void;
   onOpenRearrange?: () => void;
+  isRearrangeMode?: boolean;
   onOpenDesign?: () => void;
   onOpenTemplates: () => void;
   onOpenQualityAssistant: () => void;
@@ -84,6 +85,7 @@ export function StudioHeader({
   mistakesCount = 0,
   onOpenCheckAndTailor,
   onOpenRearrange,
+  isRearrangeMode = false,
   onOpenDesign,
   onOpenTemplates,
   onOpenQualityAssistant,
@@ -424,10 +426,14 @@ export function StudioHeader({
               type="button"
               data-testid="studio-header-rearrange-btn"
               onClick={onOpenRearrange}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer"
-              title="Rearrange resume sections"
+              className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
+                isRearrangeMode
+                  ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] font-bold"
+                  : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] font-medium"
+              }`}
+              title="Rearrange sections directly on A4 sheet"
             >
-              <Layers className="w-3.5 h-3.5 text-[#64748B]" />
+              <Layers className={`w-3.5 h-3.5 ${isRearrangeMode ? "text-[#2563EB]" : "text-[#64748B]"}`} />
               <span>Rearrange</span>
             </button>
           )}
@@ -471,30 +477,14 @@ export function StudioHeader({
           </button>
         </div>
 
-        {/* Right: Undo, Redo, History, Zoom & A4/Letter */}
+        {/* Right: Permanent A4 Badge, Zoom, Undo, Redo, History */}
         <div className="flex items-center gap-2 shrink-0">
-          {onChangePaperSize && (
-            <div className="hidden xl:flex items-center bg-[#F1F5F9] p-0.5 rounded-lg border border-[#E2E8F0]">
-              <button
-                type="button"
-                onClick={() => onChangePaperSize("a4")}
-                className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer border-none transition-all ${
-                  paperSize === "a4" ? "bg-white text-[#2563EB] shadow-2xs" : "bg-transparent text-[#64748B]"
-                }`}
-              >
-                A4
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangePaperSize("letter")}
-                className={`px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer border-none transition-all ${
-                  paperSize === "letter" ? "bg-white text-[#2563EB] shadow-2xs" : "bg-transparent text-[#64748B]"
-                }`}
-              >
-                Letter
-              </button>
-            </div>
-          )}
+          <div
+            className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] text-[10px] font-bold text-[#2563EB]"
+            title="Permanent A4 Standard (210 × 297 mm)"
+          >
+            A4 • 210×297mm
+          </div>
 
           {onChangeZoom && (
             <div className="flex items-center gap-0.5 bg-[#F8FAFC] px-1.5 py-0.5 rounded-lg border border-[#E2E8F0]">

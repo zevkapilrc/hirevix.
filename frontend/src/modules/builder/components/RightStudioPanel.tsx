@@ -22,7 +22,7 @@ export function RightStudioPanel({
     <aside
       aria-label="Design and Templates Studio Panel"
       data-lenis-prevent="true"
-      className="w-[276px] xl:w-[305px] shrink-0 border-l border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10"
+      className="w-[290px] xl:w-[320px] shrink-0 border-l border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10"
     >
       {/* ── Segmented Top Tabs: Design & Font | Templates ── */}
       <div className="h-11 px-2.5 border-b border-[#E2E8F0] flex items-center justify-between gap-1.5 shrink-0 bg-white">

@@ -156,13 +156,16 @@ export interface TemplateTheme {
 
 export type TemplateFont =
   | "Inter"
+  | "Rubik"
+  | "Lato"
   | "Roboto"
   | "Open Sans"
-  | "Lato"
+  | "Plus Jakarta Sans"
+  | "Bitter"
+  | "PT Serif"
   | "Merriweather"
   | "Georgia"
   | "Times New Roman"
-  | "Plus Jakarta Sans"
   | "Source Serif"
   | "Geist"
   | "Outfit"
@@ -171,20 +174,23 @@ export type TemplateFont =
   | "Sora";
 
 export const TEMPLATE_FONTS: { id: TemplateFont; name: string; category: "Sans-Serif" | "Serif" | "Monospace" }[] = [
-  { id: "Sora", name: "Sora (Display Sans)", category: "Sans-Serif" },
-  { id: "DM Sans", name: "DM Sans (Clean Interface)", category: "Sans-Serif" },
-  { id: "Space Grotesk", name: "Space Grotesk (Technical)", category: "Monospace" },
   { id: "Inter", name: "Inter (Modern Sans)", category: "Sans-Serif" },
+  { id: "Rubik", name: "Rubik (Geometric Sans)", category: "Sans-Serif" },
+  { id: "Lato", name: "Lato (Warm Sans)", category: "Sans-Serif" },
   { id: "Roboto", name: "Roboto (Clean Sans)", category: "Sans-Serif" },
   { id: "Open Sans", name: "Open Sans (Neutral)", category: "Sans-Serif" },
-  { id: "Lato", name: "Lato (Warm Sans)", category: "Sans-Serif" },
+  { id: "Plus Jakarta Sans", name: "Plus Jakarta Sans", category: "Sans-Serif" },
+  { id: "DM Sans", name: "DM Sans (Clean Interface)", category: "Sans-Serif" },
+  { id: "Sora", name: "Sora (Display Sans)", category: "Sans-Serif" },
+  { id: "Outfit", name: "Outfit (Brand Sans)", category: "Sans-Serif" },
+  { id: "Geist", name: "Geist (Technical)", category: "Sans-Serif" },
+  { id: "Bitter", name: "Bitter (Slab Serif)", category: "Serif" },
+  { id: "PT Serif", name: "PT Serif (Editorial)", category: "Serif" },
   { id: "Merriweather", name: "Merriweather (Editorial Serif)", category: "Serif" },
   { id: "Georgia", name: "Georgia (Classic Serif)", category: "Serif" },
-  { id: "Times New Roman", name: "Times New Roman (Academic)", category: "Serif" },
-  { id: "Plus Jakarta Sans", name: "Plus Jakarta Sans", category: "Sans-Serif" },
   { id: "Source Serif", name: "Source Serif", category: "Serif" },
-  { id: "Geist", name: "Geist (Technical)", category: "Sans-Serif" },
-  { id: "Outfit", name: "Outfit (Brand Sans)", category: "Sans-Serif" },
+  { id: "Times New Roman", name: "Times New Roman (Academic)", category: "Serif" },
+  { id: "Space Grotesk", name: "Space Grotesk (Technical)", category: "Monospace" },
 ];
 
 export type TemplateSpacing = "compact" | "normal" | "relaxed";
@@ -192,6 +198,12 @@ export type PageMargins = "narrow" | "balanced" | "wide";
 export type FontSizeScale = "small" | "medium" | "standard" | "large";
 export type LineHeightScale = "condensed" | "normal" | "spacious";
 export type ColumnLayoutVariant = "single" | "two-col-left" | "two-col-balanced" | "two-col-right";
+export type HeadingCaseVariant = "uppercase" | "titlecase";
+export type DividerStyleVariant = "solid" | "accent" | "subtle" | "none";
+export type SkillsStyleVariant = "underline" | "pills" | "compact";
+export type LanguageStyleVariant = "bars" | "dots" | "text";
+export type HeaderAlignVariant = "left" | "center";
+export type ColumnRatioVariant = "60-40" | "65-35" | "70-30";
 export type BackgroundPatternId =
   | "plain"
   | "subtle-dots"

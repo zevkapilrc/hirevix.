@@ -30,6 +30,7 @@ import {
 } from "@/src/modules/templates/utils/resumePaginator";
 import { InlineEditProvider } from "./InlineEditContext";
 import { AIStudioMode } from "./AIStudioAssistantModal";
+import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 
 export type PaperSize = "a4" | "letter";
 
@@ -55,6 +56,9 @@ interface LiveDocumentPreviewProps {
   isExportingPDF?: boolean;
   onAddSection?: () => void;
   onRearrange?: () => void;
+  isRearrangeMode?: boolean;
+  onToggleRearrangeMode?: () => void;
+  onToggleSectionVisibility?: (sectionKey: string) => void;
   onOpenAI?: () => void;
   qualityScore?: number;
   onUpdateResumeData?: (updater: (prev: ResumeData) => ResumeData) => void;
@@ -108,6 +112,9 @@ export function LiveDocumentPreview({
   isExportingPDF = false,
   onAddSection,
   onRearrange,
+  isRearrangeMode = false,
+  onToggleRearrangeMode,
+  onToggleSectionVisibility,
   onOpenAI,
   qualityScore,
   onUpdateResumeData,
@@ -115,24 +122,18 @@ export function LiveDocumentPreview({
   onOpenAIAssistant,
   zoom: controlledZoom,
   onChangeZoom,
-  paperSize: controlledPaperSize,
-  onChangePaperSize,
   hideToolbar = false,
   className = "",
 }: LiveDocumentPreviewProps) {
+  const { moveSectionBetweenColumns, reorderSectionInColumn } = useTemplateEngineStore();
   const [internalZoom, setInternalZoom] = useState<number>(80);
-  const [internalPaperSize, setInternalPaperSize] = useState<PaperSize>("a4");
   const zoom = controlledZoom !== undefined ? controlledZoom : internalZoom;
   const setZoom = (val: number | ((prev: number) => number)) => {
     const next = typeof val === "function" ? val(zoom) : val;
     if (onChangeZoom) onChangeZoom(next);
     else setInternalZoom(next);
   };
-  const paperSize = controlledPaperSize !== undefined ? controlledPaperSize : internalPaperSize;
-  const setPaperSize = (s: PaperSize) => {
-    if (onChangePaperSize) onChangePaperSize(s);
-    else setInternalPaperSize(s);
-  };
+  const paperSize: PaperSize = "a4";
   const [entitlement, setEntitlement] = useState<WatermarkEntitlement | null>(null);
   const [isEntitlementLoading, setIsEntitlementLoading] = useState<boolean>(true);
   const [documentContentHeight, setDocumentContentHeight] = useState<number>(1123);
@@ -244,25 +245,15 @@ export function LiveDocumentPreview({
     return copy;
   }, [resumeData, hiddenSections]);
 
-  // Paper Dimensions:
-  // A4: 210mm x 297mm (Ratio: ~1.414). At 96 DPI: 794px x 1123px.
-  // Letter: 8.5in x 11in (Ratio: ~1.294). At 96 DPI: 816px x 1056px.
+  // Permanent A4 Paper Dimensions: 210mm x 297mm (794px x 1123px at 96 DPI)
   const paperDimensions = useMemo(() => {
-    if (paperSize === "letter") {
-      return {
-        width: 816,
-        minHeight: 1056,
-        pageHeightPx: 1056,
-        name: "Letter",
-      };
-    }
     return {
       width: 794,
       minHeight: 1123,
       pageHeightPx: 1123,
       name: "A4",
     };
-  }, [paperSize]);
+  }, []);
 
   // Intelligent Multi-Page Auto-Splitting & Continuation Flow
   const pagesData: ResumeData[] = useMemo(() => {
@@ -289,27 +280,10 @@ export function LiveDocumentPreview({
       {/* ── Optional Slim Canvas Control Strip (Hidden on desktop when StudioHeader Row 2 handles Zoom & A4) ── */}
       {!hideToolbar && (
       <div className="h-10 px-4 bg-[#FAFAFC] border-b border-[#E2E8F0] flex items-center justify-between shrink-0 z-10">
-        {/* Left: A4 Page Size & Page Navigation */}
+        {/* Left: Permanent A4 Indicator & Page Navigation */}
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex items-center bg-[#F8FAFC] p-0.5 rounded-lg border border-[#E2E8F0] shrink-0">
-            <button
-              type="button"
-              onClick={() => setPaperSize("a4")}
-              className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer border-none ${
-                paperSize === "a4" ? "bg-white text-[#2563EB] shadow-2xs" : "bg-transparent text-[#64748B]"
-              }`}
-            >
-              A4
-            </button>
-            <button
-              type="button"
-              onClick={() => setPaperSize("letter")}
-              className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer border-none ${
-                paperSize === "letter" ? "bg-white text-[#2563EB] shadow-2xs" : "bg-transparent text-[#64748B]"
-              }`}
-            >
-              Letter
-            </button>
+          <div className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#2563EB] shrink-0">
+            A4 • 210×297mm
           </div>
 
           <span
@@ -443,12 +417,46 @@ export function LiveDocumentPreview({
         data-lenis-prevent="true"
         className="flex-1 min-h-0 overflow-auto overscroll-contain px-4 py-6 sm:px-8 sm:py-8 flex flex-col items-center justify-start bg-[#FFFFFF]"
       >
+        {isRearrangeMode && (
+          <div
+            data-testid="on-sheet-rearrange-banner"
+            className="mb-4 px-3.5 py-2 rounded-xl bg-[#0F172A] text-white shadow-lg flex items-center gap-3 text-xs z-30 shrink-0 print:hidden"
+          >
+            <Layers className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            <span className="font-semibold">
+              Rearrange Mode: Drag any heading anywhere on the A4 sheet or use ↑ ↓ ⇄
+            </span>
+            {onRearrange && (
+              <button
+                type="button"
+                onClick={onRearrange}
+                className="px-2 py-0.5 rounded-md bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border-none cursor-pointer"
+              >
+                Column Board
+              </button>
+            )}
+            {onToggleRearrangeMode && (
+              <button
+                type="button"
+                onClick={onToggleRearrangeMode}
+                className="px-2.5 py-0.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] font-bold border-none cursor-pointer"
+              >
+                Done
+              </button>
+            )}
+          </div>
+        )}
+
         <InlineEditProvider
           isInteractive={Boolean(onUpdateResumeData)}
+          isRearrangeMode={isRearrangeMode}
           resumeData={resumeData}
           onUpdateResumeData={onUpdateResumeData || (() => {})}
           onFocusSection={onFocusSection}
           onOpenAIAssistant={onOpenAIAssistant}
+          onMoveSectionBetweenColumns={moveSectionBetweenColumns}
+          onReorderSectionInColumn={reorderSectionInColumn}
+          onToggleSectionVisibility={onToggleSectionVisibility}
         >
           {/* Scaling Wrapper Box: sets exact bounding box dimensions for zoom level */}
           <div
@@ -504,12 +512,16 @@ export function LiveDocumentPreview({
                     <Plus className="w-4 h-4" />
                   </button>
                 )}
-                {onRearrange && (
+                {(onToggleRearrangeMode || onRearrange) && (
                   <button
                     type="button"
-                    onClick={onRearrange}
-                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer border-none"
-                    title="Rearrange Sections"
+                    onClick={onToggleRearrangeMode || onRearrange}
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer border-none ${
+                      isRearrangeMode
+                        ? "bg-[#2563EB] text-white"
+                        : "bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A]"
+                    }`}
+                    title={isRearrangeMode ? "Exit Rearrange Mode" : "Rearrange Sections on A4 Sheet"}
                   >
                     <Layers className="w-4 h-4" />
                   </button>

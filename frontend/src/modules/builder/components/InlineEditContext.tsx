@@ -1,11 +1,13 @@
 "use client";
 
 import React, { createContext, useContext, useState, useRef, useEffect } from "react";
+import { GripVertical, ArrowUp, ArrowDown, ArrowLeftRight, EyeOff } from "lucide-react";
 import { ResumeData } from "@/src/modules/templates/types/template-types";
 import { AIStudioMode } from "./AIStudioAssistantModal";
 
 export interface InlineEditContextValue {
   isInteractive: boolean;
+  isRearrangeMode?: boolean;
   resumeData?: ResumeData;
   updateResumeData: (updater: (prev: ResumeData) => ResumeData) => void;
   onFocusSection?: (sectionKey: string) => void;
@@ -15,23 +17,32 @@ export interface InlineEditContextValue {
     mode: AIStudioMode,
     onApply: (improved: string) => void
   ) => void;
+  onMoveSectionBetweenColumns?: (sectionKey: string, targetCol: "left" | "right", targetIndex?: number) => void;
+  onReorderSectionInColumn?: (col: "left" | "right", fromIndex: number, toIndex: number) => void;
+  onToggleSectionVisibility?: (sectionKey: string) => void;
 }
 
 const InlineEditContext = createContext<InlineEditContextValue>({
   isInteractive: false,
+  isRearrangeMode: false,
   updateResumeData: () => {},
 });
 
 export function InlineEditProvider({
   children,
   isInteractive = true,
+  isRearrangeMode = false,
   resumeData,
   onUpdateResumeData,
   onFocusSection,
   onOpenAIAssistant,
+  onMoveSectionBetweenColumns,
+  onReorderSectionInColumn,
+  onToggleSectionVisibility,
 }: {
   children: React.ReactNode;
   isInteractive?: boolean;
+  isRearrangeMode?: boolean;
   resumeData?: ResumeData;
   onUpdateResumeData: (updater: (prev: ResumeData) => ResumeData) => void;
   onFocusSection?: (sectionKey: string) => void;
@@ -41,15 +52,22 @@ export function InlineEditProvider({
     mode: AIStudioMode,
     onApply: (improved: string) => void
   ) => void;
+  onMoveSectionBetweenColumns?: (sectionKey: string, targetCol: "left" | "right", targetIndex?: number) => void;
+  onReorderSectionInColumn?: (col: "left" | "right", fromIndex: number, toIndex: number) => void;
+  onToggleSectionVisibility?: (sectionKey: string) => void;
 }) {
   return (
     <InlineEditContext.Provider
       value={{
         isInteractive,
+        isRearrangeMode,
         resumeData,
         updateResumeData: onUpdateResumeData,
         onFocusSection,
         onOpenAIAssistant,
+        onMoveSectionBetweenColumns,
+        onReorderSectionInColumn,
+        onToggleSectionVisibility,
       }}
     >
       {children}
@@ -59,6 +77,155 @@ export function InlineEditProvider({
 
 export function useInlineEdit() {
   return useContext(InlineEditContext);
+}
+
+interface RearrangeableSectionProps {
+  sectionKey: string;
+  column: "left" | "right";
+  index: number;
+  totalInColumn: number;
+  isSingleColumn?: boolean;
+  label: string;
+  children: React.ReactNode;
+}
+
+export function RearrangeableSection({
+  sectionKey,
+  column,
+  index,
+  totalInColumn,
+  isSingleColumn = false,
+  label,
+  children,
+}: RearrangeableSectionProps) {
+  const {
+    isInteractive,
+    isRearrangeMode,
+    onMoveSectionBetweenColumns,
+    onReorderSectionInColumn,
+    onToggleSectionVisibility,
+  } = useInlineEdit();
+  const [isDragOver, setIsDragOver] = useState(false);
+
+  if (!isInteractive || !isRearrangeMode) {
+    return <>{children}</>;
+  }
+
+  const handleDragStart = (e: React.DragEvent) => {
+    e.stopPropagation();
+    e.dataTransfer.setData("application/x-hirevix-section", JSON.stringify({ sectionKey, column, index }));
+    e.dataTransfer.effectAllowed = "move";
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragOver(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+    const raw = e.dataTransfer.getData("application/x-hirevix-section");
+    if (!raw) return;
+    try {
+      const source = JSON.parse(raw) as { sectionKey: string; column: "left" | "right"; index: number };
+      if (source.sectionKey === sectionKey) return;
+      if (source.column === column && onReorderSectionInColumn) {
+        onReorderSectionInColumn(column, source.index, index);
+      } else if (onMoveSectionBetweenColumns) {
+        onMoveSectionBetweenColumns(source.sectionKey, column, index);
+      }
+    } catch {
+      // ignore invalid drag payload
+    }
+  };
+
+  return (
+    <div
+      draggable
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+      data-rearrange-section={sectionKey}
+      className={`relative group/rearrange rounded-md transition-all cursor-grab active:cursor-grabbing p-1.5 -m-1.5 ${
+        isDragOver
+          ? "ring-2 ring-[#2563EB] bg-blue-50/70"
+          : "ring-1 ring-dashed ring-[#2563EB]/45 hover:ring-[#2563EB] hover:bg-blue-50/25"
+      }`}
+    >
+      {/* Floating Section Rearrange Bar */}
+      <div
+        data-html2pdf-ignore="true"
+        className="flex items-center gap-0.5 absolute -top-2.5 right-1 z-30 bg-[#0F172A] text-white px-1.5 py-0.5 rounded-full shadow-md text-[9.5px] font-semibold select-none print:hidden"
+      >
+        <GripVertical className="w-3 h-3 text-slate-300" />
+        <span className="px-1 text-slate-200 max-w-[90px] truncate">{label}</span>
+
+        <button
+          type="button"
+          disabled={index === 0}
+          onClick={(e) => {
+            e.stopPropagation();
+            onReorderSectionInColumn?.(column, index, index - 1);
+          }}
+          className="p-0.5 hover:text-sky-300 disabled:opacity-30 bg-transparent border-none text-white cursor-pointer"
+          title="Move up"
+        >
+          <ArrowUp className="w-2.5 h-2.5" />
+        </button>
+
+        <button
+          type="button"
+          disabled={index >= totalInColumn - 1}
+          onClick={(e) => {
+            e.stopPropagation();
+            onReorderSectionInColumn?.(column, index, index + 1);
+          }}
+          className="p-0.5 hover:text-sky-300 disabled:opacity-30 bg-transparent border-none text-white cursor-pointer"
+          title="Move down"
+        >
+          <ArrowDown className="w-2.5 h-2.5" />
+        </button>
+
+        {!isSingleColumn && onMoveSectionBetweenColumns && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onMoveSectionBetweenColumns(sectionKey, column === "left" ? "right" : "left");
+            }}
+            className="p-0.5 hover:text-amber-300 bg-transparent border-none text-white cursor-pointer"
+            title={column === "left" ? "Move section to Right column" : "Move section to Left column"}
+          >
+            <ArrowLeftRight className="w-2.5 h-2.5" />
+          </button>
+        )}
+
+        {onToggleSectionVisibility && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleSectionVisibility(sectionKey);
+            }}
+            className="p-0.5 hover:text-rose-300 bg-transparent border-none text-white cursor-pointer"
+            title="Hide section"
+          >
+            <EyeOff className="w-2.5 h-2.5" />
+          </button>
+        )}
+      </div>
+
+      {children}
+    </div>
+  );
 }
 
 interface InlineEditableTextProps {

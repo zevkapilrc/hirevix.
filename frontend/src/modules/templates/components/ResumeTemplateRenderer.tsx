@@ -39,6 +39,12 @@ export interface ResumeTemplateRendererProps {
 
 export function getFontFamilyCSS(font?: TemplateFont): string {
   switch (font) {
+    case "Rubik":
+      return "'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    case "Bitter":
+      return "'Bitter', Georgia, Cambria, serif";
+    case "PT Serif":
+      return "'PT Serif', Georgia, Cambria, serif";
     case "Times New Roman":
       return "'Times New Roman', Times, 'Liberation Serif', Georgia, serif";
     case "Georgia":
@@ -109,8 +115,15 @@ export function ResumeTemplateRenderer({
     fontSize = "standard",
     lineHeight = "normal",
     columnLayout = "two-col-left",
+    columnRatio = "60-40",
+    headingCase = "uppercase",
+    dividerStyle = "solid",
+    skillsStyle = "underline",
+    languageStyle = "bars",
+    headerAlignment = "left",
+    leftSections,
+    rightSections,
     customColor,
-    backgroundPattern = "plain",
     showWatermark = false,
     signatureUrl,
     signatureType = "none",
@@ -147,44 +160,8 @@ export function ResumeTemplateRenderer({
     return 1.45;
   }, [lineHeight]);
 
-  // Background pattern inline style
-  const backgroundPatternStyle = useMemo(() => {
-    switch (backgroundPattern) {
-      case "subtle-dots":
-        return {
-          backgroundImage: "radial-gradient(#d1d5db 0.8px, transparent 0.8px)",
-          backgroundSize: "16px 16px",
-        };
-      case "grid":
-      case "blueprint":
-      case "architectural":
-        return {
-          backgroundImage:
-            "linear-gradient(to right, #f3f4f6 1px, transparent 1px), linear-gradient(to bottom, #f3f4f6 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        };
-      case "diagonal":
-        return {
-          backgroundImage:
-            "repeating-linear-gradient(45deg, transparent, transparent 10px, #f9fafb 10px, #f9fafb 20px)",
-        };
-      case "soft-gradient":
-        return {
-          backgroundImage: "linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 100%)",
-        };
-      case "header-tint":
-        return {
-          backgroundImage: "linear-gradient(180deg, #F0ECFF 0%, #FFFFFF 160px)",
-        };
-      case "clean-border":
-        return {
-          boxShadow: "inset 0 0 0 1px #E5E7EB",
-        };
-      case "plain":
-      default:
-        return {};
-    }
-  }, [backgroundPattern]);
+  // Pure solid white A4 sheet (zero grid/pattern background behind resume)
+  const backgroundPatternStyle = useMemo(() => ({}), []);
 
   // Padding based on margins
   const marginPaddingClass = useMemo(() => {
@@ -195,7 +172,22 @@ export function ResumeTemplateRenderer({
 
   // Render Component Mapping for all 15 Templates
   const renderTemplateComponent = () => {
-    const props = { data, theme, font, spacing, pageNumber, columnLayout };
+    const props = {
+      data,
+      theme,
+      font,
+      spacing,
+      pageNumber,
+      columnLayout,
+      columnRatio,
+      headingCase,
+      dividerStyle,
+      skillsStyle,
+      languageStyle,
+      headerAlignment,
+      leftSections,
+      rightSections,
+    };
 
     switch (templateId) {
       // 01. Double Column / Professional / Two-Column
@@ -320,11 +312,11 @@ export function ResumeTemplateRenderer({
   return (
     <div
       id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
-      className={`resume-print-page bg-white mx-auto transition-all relative ${
+      className={`resume-print-page bg-white mx-auto transition-all relative flex flex-col justify-between ${
         isContinuationPage ? "resume-page-continuation" : ""
       } ${marginPaddingClass} ${className}`}
       style={{
-        width: "100%",
+        width: "794px",
         maxWidth: "794px",
         minHeight: "1123px",
         fontFamily: fontFamilyStyle,
@@ -334,6 +326,12 @@ export function ResumeTemplateRenderer({
       }}
     >
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=PT+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&display=swap');
+        .resume-print-page h1,
+        .resume-print-page h2,
+        .resume-print-page h3 {
+          font-family: ${fontFamilyStyle} !important;
+        }
         .resume-page-continuation header:not(.resume-continuation-header) {
           display: none !important;
         }

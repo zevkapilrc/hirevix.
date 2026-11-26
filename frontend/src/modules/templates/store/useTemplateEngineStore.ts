@@ -4,8 +4,27 @@ import {
   ResumeData, TemplateFont, TemplateSpacing,
   DEFAULT_RESUME_DATA, SectionId,
   PageMargins, FontSizeScale, LineHeightScale, ColumnLayoutVariant,
-  BackgroundPatternId, DesignSystemSettings
+  BackgroundPatternId, HeadingCaseVariant, DividerStyleVariant,
+  SkillsStyleVariant, LanguageStyleVariant, HeaderAlignVariant, ColumnRatioVariant
 } from "../types/template-types";
+
+export const DEFAULT_LEFT_SECTIONS: string[] = [
+  "summary",
+  "experience",
+  "projects",
+  "publications",
+  "volunteer",
+  "customSections",
+];
+
+export const DEFAULT_RIGHT_SECTIONS: string[] = [
+  "achievements",
+  "skills",
+  "education",
+  "training",
+  "certifications",
+  "languages",
+];
 
 interface TemplateEngineStore {
   resumeData: ResumeData;
@@ -14,6 +33,8 @@ interface TemplateEngineStore {
   font: TemplateFont;
   spacing: TemplateSpacing;
   sectionOrder: SectionId[];
+  leftSections: string[];
+  rightSections: string[];
   favoriteTemplateIds: string[];
   recentlyUsedTemplateIds: string[];
   isCustomizerOpen: boolean;
@@ -23,6 +44,12 @@ interface TemplateEngineStore {
   fontSize: FontSizeScale;
   lineHeight: LineHeightScale;
   columnLayout: ColumnLayoutVariant;
+  columnRatio: ColumnRatioVariant;
+  headingCase: HeadingCaseVariant;
+  dividerStyle: DividerStyleVariant;
+  skillsStyle: SkillsStyleVariant;
+  languageStyle: LanguageStyleVariant;
+  headerAlignment: HeaderAlignVariant;
   customColor?: string;
   backgroundPattern: BackgroundPatternId;
   showWatermark: boolean;
@@ -57,11 +84,25 @@ interface TemplateEngineStore {
   setFontSize: (fontSize: FontSizeScale) => void;
   setLineHeight: (lineHeight: LineHeightScale) => void;
   setColumnLayout: (layout: ColumnLayoutVariant) => void;
+  setColumnRatio: (ratio: ColumnRatioVariant) => void;
+  setHeadingCase: (headingCase: HeadingCaseVariant) => void;
+  setDividerStyle: (style: DividerStyleVariant) => void;
+  setSkillsStyle: (style: SkillsStyleVariant) => void;
+  setLanguageStyle: (style: LanguageStyleVariant) => void;
+  setHeaderAlignment: (align: HeaderAlignVariant) => void;
   setCustomColor: (color?: string) => void;
   setBackgroundPattern: (pattern: BackgroundPatternId) => void;
   setShowWatermark: (show: boolean) => void;
   setSignatureUrl: (url?: string) => void;
   setSignatureType: (type: "none" | "drawn" | "typed" | "uploaded") => void;
+
+  // Flexible On-Sheet Section Placement Actions
+  setLeftSections: (sections: string[]) => void;
+  setRightSections: (sections: string[]) => void;
+  moveSectionBetweenColumns: (sectionKey: string, targetCol: "left" | "right", targetIndex?: number) => void;
+  reorderSectionInColumn: (col: "left" | "right", fromIndex: number, toIndex: number) => void;
+  resetSectionPlacement: () => void;
+  resetDesignSettings: () => void;
 
   resetToDefault: () => void;
   resetForNewResume: () => void;
@@ -76,6 +117,8 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       font: "Inter",
       spacing: "normal",
       sectionOrder: ["summary", "experience", "projects", "skills", "education", "certifications"],
+      leftSections: DEFAULT_LEFT_SECTIONS,
+      rightSections: DEFAULT_RIGHT_SECTIONS,
       favoriteTemplateIds: ["double-column", "elegant", "classic-ats"],
       recentlyUsedTemplateIds: ["double-column"],
       isCustomizerOpen: false,
@@ -85,6 +128,12 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       fontSize: "standard",
       lineHeight: "normal",
       columnLayout: "two-col-left",
+      columnRatio: "60-40",
+      headingCase: "uppercase",
+      dividerStyle: "solid",
+      skillsStyle: "underline",
+      languageStyle: "bars",
+      headerAlignment: "left",
       customColor: undefined,
       backgroundPattern: "plain",
       showWatermark: false,
@@ -95,11 +144,73 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       setFontSize: (fontSize) => set({ fontSize }),
       setLineHeight: (lineHeight) => set({ lineHeight }),
       setColumnLayout: (columnLayout) => set({ columnLayout }),
+      setColumnRatio: (columnRatio) => set({ columnRatio }),
+      setHeadingCase: (headingCase) => set({ headingCase }),
+      setDividerStyle: (dividerStyle) => set({ dividerStyle }),
+      setSkillsStyle: (skillsStyle) => set({ skillsStyle }),
+      setLanguageStyle: (languageStyle) => set({ languageStyle }),
+      setHeaderAlignment: (headerAlignment) => set({ headerAlignment }),
       setCustomColor: (customColor) => set({ customColor }),
       setBackgroundPattern: (backgroundPattern) => set({ backgroundPattern }),
       setShowWatermark: (showWatermark) => set({ showWatermark }),
       setSignatureUrl: (signatureUrl) => set({ signatureUrl }),
       setSignatureType: (signatureType) => set({ signatureType }),
+
+      setLeftSections: (leftSections) => set({ leftSections }),
+      setRightSections: (rightSections) => set({ rightSections }),
+
+      moveSectionBetweenColumns: (sectionKey, targetCol, targetIndex) =>
+        set((state) => {
+          const cleanLeft = (state.leftSections || DEFAULT_LEFT_SECTIONS).filter((s) => s !== sectionKey);
+          const cleanRight = (state.rightSections || DEFAULT_RIGHT_SECTIONS).filter((s) => s !== sectionKey);
+          if (targetCol === "left") {
+            const idx = targetIndex !== undefined ? Math.max(0, Math.min(targetIndex, cleanLeft.length)) : cleanLeft.length;
+            cleanLeft.splice(idx, 0, sectionKey);
+          } else {
+            const idx = targetIndex !== undefined ? Math.max(0, Math.min(targetIndex, cleanRight.length)) : cleanRight.length;
+            cleanRight.splice(idx, 0, sectionKey);
+          }
+          return { leftSections: cleanLeft, rightSections: cleanRight };
+        }),
+
+      reorderSectionInColumn: (col, fromIndex, toIndex) =>
+        set((state) => {
+          const list = [...(col === "left" ? (state.leftSections || DEFAULT_LEFT_SECTIONS) : (state.rightSections || DEFAULT_RIGHT_SECTIONS))];
+          if (fromIndex < 0 || fromIndex >= list.length || toIndex < 0 || toIndex >= list.length) {
+            return {};
+          }
+          const [moved] = list.splice(fromIndex, 1);
+          list.splice(toIndex, 0, moved);
+          return col === "left" ? { leftSections: list } : { rightSections: list };
+        }),
+
+      resetSectionPlacement: () =>
+        set({
+          leftSections: [...DEFAULT_LEFT_SECTIONS],
+          rightSections: [...DEFAULT_RIGHT_SECTIONS],
+        }),
+
+      resetDesignSettings: () =>
+        set({
+          margins: "balanced",
+          spacing: "normal",
+          font: "Inter",
+          fontSize: "standard",
+          lineHeight: "normal",
+          columnLayout: "two-col-left",
+          columnRatio: "60-40",
+          headingCase: "uppercase",
+          dividerStyle: "solid",
+          skillsStyle: "underline",
+          languageStyle: "bars",
+          headerAlignment: "left",
+          customColor: undefined,
+          themeId: "royal-blue",
+          backgroundPattern: "plain",
+          showWatermark: false,
+          signatureUrl: undefined,
+          signatureType: "none",
+        }),
 
       setResumeData: (data) => set({ resumeData: data }),
 
