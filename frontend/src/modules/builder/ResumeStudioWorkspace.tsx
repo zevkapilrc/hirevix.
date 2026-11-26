@@ -7,10 +7,11 @@ import { ResumeData, SectionId, TemplateFont, TemplateSpacing } from "@/src/modu
 import { StudioHeader } from "./components/StudioHeader";
 import { SectionNavRail, CANONICAL_SECTION_METAS } from "./components/SectionNavRail";
 import { FocusedSectionEditor } from "./components/FocusedSectionEditor";
-import { LiveDocumentPreview } from "./components/LiveDocumentPreview";
+import { LiveDocumentPreview, PaperSize } from "./components/LiveDocumentPreview";
 import { DesignPanel } from "./components/DesignPanel";
 import { TemplatesPanel } from "./components/TemplatesPanel";
 import { ContentSidePanel } from "./components/ContentSidePanel";
+import { RightStudioPanel, RightStudioTab } from "./components/RightStudioPanel";
 import { QualityAssistantDrawer } from "./components/QualityAssistantDrawer";
 import { TemplateCustomizerDrawer, CustomizerInitialTab } from "./components/TemplateCustomizerDrawer";
 import { FixMistakesDrawer } from "./components/FixMistakesDrawer";
@@ -129,8 +130,12 @@ export function ResumeStudioWorkspace() {
     return evaluateResumeQuality(resumeData);
   }, [resumeData]);
 
-  // ── Drawers & Modals State ──
-  const [activeWorkspaceView, setActiveWorkspaceView] = useState<"content" | "design" | "templates">("design");
+  // ── Drawers, Panels & Canvas State ──
+  const [isContentPanelOpen, setIsContentPanelOpen] = useState(true);
+  const [isRightPanelOpen, setIsRightPanelOpen] = useState(true);
+  const [activeRightTab, setActiveRightTab] = useState<RightStudioTab>("design");
+  const [previewZoom, setPreviewZoom] = useState<number>(80);
+  const [paperSize, setPaperSize] = useState<PaperSize>("a4");
   const [isQualityDrawerOpen, setIsQualityDrawerOpen] = useState(false);
   const [isCustomizerDrawerOpen, setIsCustomizerDrawerOpen] = useState(false);
   const [customizerTab, setCustomizerTab] = useState<CustomizerInitialTab>("templates");
@@ -340,9 +345,24 @@ export function ResumeStudioWorkspace() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [canUndo, canRedo, undo, redo]);
 
+  // JSON Export Event Listener from StudioHeader menu
+  useEffect(() => {
+    const handleExportJson = () => {
+      const blob = new Blob([JSON.stringify(resumeData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(docTitle || "Hirevix_Resume").replace(/\s+/g, "_")}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    window.addEventListener("hirevix-export-json", handleExportJson);
+    return () => window.removeEventListener("hirevix-export-json", handleExportJson);
+  }, [resumeData, docTitle]);
+
   return (
     <div className="flex flex-col h-full w-full bg-[#FFFFFF] text-navy-900 overflow-hidden relative select-none">
-      {/* ── 1. STUDIO HEADER ── */}
+      {/* ── 1. STUDIO HEADER (2-ROW SPACIOUS ENHANCV-GRADE TOP BAR) ── */}
       <div className="print:hidden shrink-0">
         <StudioHeader
           docTitle={docTitle}
@@ -358,8 +378,14 @@ export function ResumeStudioWorkspace() {
           mistakesCount={mistakesCount}
           onOpenCheckAndTailor={() => setIsCheckAndTailorOpen(true)}
           onOpenRearrange={() => setIsRearrangeOpen(true)}
-          onOpenTemplates={() => setActiveWorkspaceView(activeWorkspaceView === "templates" ? "content" : "templates")}
-          onOpenDesign={() => setActiveWorkspaceView(activeWorkspaceView === "design" ? "content" : "design")}
+          onOpenTemplates={() => {
+            setActiveRightTab("templates");
+            setIsRightPanelOpen(true);
+          }}
+          onOpenDesign={() => {
+            setActiveRightTab("design");
+            setIsRightPanelOpen(true);
+          }}
           onOpenQualityAssistant={() => setIsQualityDrawerOpen(true)}
           onOpenAIAssistant={handleGlobalAITrigger}
           onOpenVersionManager={() => setIsVersionModalOpen(true)}
@@ -369,23 +395,29 @@ export function ResumeStudioWorkspace() {
           isPreviewVisible={isPreviewVisible}
           onTogglePreview={() => setIsPreviewVisible(!isPreviewVisible)}
           activeVersionTitle={activeVersion?.title}
-          activeWorkspaceView={activeWorkspaceView}
-          onSelectWorkspaceView={setActiveWorkspaceView}
+          isContentPanelOpen={isContentPanelOpen}
+          onToggleContentPanel={() => setIsContentPanelOpen((prev) => !prev)}
+          isRightPanelOpen={isRightPanelOpen}
+          activeRightTab={activeRightTab}
+          onSelectRightTab={(tab) => {
+            if (isRightPanelOpen && activeRightTab === tab) {
+              setIsRightPanelOpen(false);
+            } else {
+              setActiveRightTab(tab);
+              setIsRightPanelOpen(true);
+            }
+          }}
+          zoom={previewZoom}
+          onChangeZoom={setPreviewZoom}
+          paperSize={paperSize}
+          onChangePaperSize={setPaperSize}
         />
       </div>
 
-      {/* ── 2. DESKTOP WORKSPACE (UNIFIED 2-PANE STUDIO: LEFT SIDE PANEL + CENTERED A4 RESUME) ── */}
-      <div className="hidden md:flex flex-1 min-h-0 overflow-hidden print:hidden">
-        {/* Docked Left Side Panel */}
-        {activeWorkspaceView === "design" && (
-          <DesignPanel onClose={() => setActiveWorkspaceView("content")} />
-        )}
-
-        {activeWorkspaceView === "templates" && (
-          <TemplatesPanel onClose={() => setActiveWorkspaceView("design")} />
-        )}
-
-        {activeWorkspaceView === "content" && (
+      {/* ── 2. DESKTOP WORKSPACE: LEFT CONTENT + CENTER LIVE RESUME + RIGHT DESIGN & TEMPLATES ── */}
+      <div className="hidden md:flex flex-1 min-h-0 overflow-hidden print:hidden bg-[#FFFFFF]">
+        {/* LEFT SIDE: Content Editor Panel */}
+        {isContentPanelOpen && (
           <ContentSidePanel
             activeSection={activeSection}
             onSelectSection={setActiveSection}
@@ -396,33 +428,53 @@ export function ResumeStudioWorkspace() {
             onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
             onAddCustomSection={handleAddCustomSection}
             onOpenAIAssistant={handleOpenAIAssistant}
-            onClose={() => setActiveWorkspaceView("design")}
+            onClose={() => setIsContentPanelOpen(false)}
           />
         )}
 
-        {/* Right Main Canvas: Pure White Workspace with Centered A4 Resume (Click Anywhere to Edit) */}
-        {isPreviewVisible && (
-          <div className="flex-1 h-full overflow-hidden flex flex-col">
-            <LiveDocumentPreview
-              resumeData={resumeData}
-              hiddenSections={hiddenSections}
-              templateId={templateId}
-              themeId={themeId}
-              font={font}
-              spacing={spacing}
-              isExpanded={false}
-              onOpenCustomizer={() => setActiveWorkspaceView("design")}
-              onDownloadPDF={handleDownloadPDF}
-              isExportingPDF={isExportingPDF}
-              onAddSection={handleAddCustomSection}
-              onRearrange={() => setIsRearrangeOpen(true)}
-              onOpenAI={handleGlobalAITrigger}
-              qualityScore={qualityReport.score}
-              onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-              onFocusSection={(secKey) => setActiveSection(secKey)}
-              onOpenAIAssistant={handleOpenAIAssistant}
-            />
-          </div>
+        {/* CENTER: Strictly Centered Live A4 Resume (Pure White Canvas, Zero Box BG) */}
+        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#FFFFFF]">
+          <LiveDocumentPreview
+            resumeData={resumeData}
+            hiddenSections={hiddenSections}
+            templateId={templateId}
+            themeId={themeId}
+            font={font}
+            spacing={spacing}
+            isExpanded={!isContentPanelOpen && !isRightPanelOpen}
+            onToggleExpand={() => {
+              const anyOpen = isContentPanelOpen || isRightPanelOpen;
+              setIsContentPanelOpen(!anyOpen);
+              setIsRightPanelOpen(!anyOpen);
+            }}
+            onOpenCustomizer={() => {
+              setActiveRightTab("design");
+              setIsRightPanelOpen(true);
+            }}
+            onDownloadPDF={handleDownloadPDF}
+            isExportingPDF={isExportingPDF}
+            onAddSection={handleAddCustomSection}
+            onRearrange={() => setIsRearrangeOpen(true)}
+            onOpenAI={handleGlobalAITrigger}
+            qualityScore={qualityReport.score}
+            onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+            onFocusSection={(secKey) => setActiveSection(secKey)}
+            onOpenAIAssistant={handleOpenAIAssistant}
+            zoom={previewZoom}
+            onChangeZoom={setPreviewZoom}
+            paperSize={paperSize}
+            onChangePaperSize={setPaperSize}
+            hideToolbar={true}
+          />
+        </main>
+
+        {/* RIGHT SIDE: Design & Font + Templates Panel */}
+        {isRightPanelOpen && (
+          <RightStudioPanel
+            activeTab={activeRightTab}
+            onSelectTab={setActiveRightTab}
+            onClose={() => setIsRightPanelOpen(false)}
+          />
         )}
       </div>
 

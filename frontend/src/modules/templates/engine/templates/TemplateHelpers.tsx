@@ -15,6 +15,7 @@ export interface TemplateProps {
   font: TemplateFont;
   spacing: TemplateSpacing;
   pageNumber?: number;
+  columnLayout?: "single" | "two-col-left" | "two-col-balanced" | "two-col-right";
 }
 
 // ── UTILITY: Check non-empty data safely ──────────────────────────

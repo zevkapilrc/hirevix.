@@ -65,6 +65,11 @@ interface LiveDocumentPreviewProps {
     mode: AIStudioMode,
     onApply: (improved: string) => void
   ) => void;
+  zoom?: number;
+  onChangeZoom?: (z: number) => void;
+  paperSize?: PaperSize;
+  onChangePaperSize?: (s: PaperSize) => void;
+  hideToolbar?: boolean;
   className?: string;
 }
 
@@ -108,10 +113,26 @@ export function LiveDocumentPreview({
   onUpdateResumeData,
   onFocusSection,
   onOpenAIAssistant,
+  zoom: controlledZoom,
+  onChangeZoom,
+  paperSize: controlledPaperSize,
+  onChangePaperSize,
+  hideToolbar = false,
   className = "",
 }: LiveDocumentPreviewProps) {
-  const [zoom, setZoom] = useState<number>(85); // Default comfortable 85% scale
-  const [paperSize, setPaperSize] = useState<PaperSize>("a4");
+  const [internalZoom, setInternalZoom] = useState<number>(80);
+  const [internalPaperSize, setInternalPaperSize] = useState<PaperSize>("a4");
+  const zoom = controlledZoom !== undefined ? controlledZoom : internalZoom;
+  const setZoom = (val: number | ((prev: number) => number)) => {
+    const next = typeof val === "function" ? val(zoom) : val;
+    if (onChangeZoom) onChangeZoom(next);
+    else setInternalZoom(next);
+  };
+  const paperSize = controlledPaperSize !== undefined ? controlledPaperSize : internalPaperSize;
+  const setPaperSize = (s: PaperSize) => {
+    if (onChangePaperSize) onChangePaperSize(s);
+    else setInternalPaperSize(s);
+  };
   const [entitlement, setEntitlement] = useState<WatermarkEntitlement | null>(null);
   const [isEntitlementLoading, setIsEntitlementLoading] = useState<boolean>(true);
   const [documentContentHeight, setDocumentContentHeight] = useState<number>(1123);
@@ -265,7 +286,8 @@ export function LiveDocumentPreview({
       aria-label="Live Resume Document Preview"
       className={`relative flex flex-col h-full min-h-0 bg-[#FFFFFF] select-none overflow-hidden ${className}`}
     >
-      {/* ── Slim Canvas Control Strip (h-10 / 40px) ── */}
+      {/* ── Optional Slim Canvas Control Strip (Hidden on desktop when StudioHeader Row 2 handles Zoom & A4) ── */}
+      {!hideToolbar && (
       <div className="h-10 px-4 bg-[#FAFAFC] border-b border-[#E2E8F0] flex items-center justify-between shrink-0 z-10">
         {/* Left: A4 Page Size & Page Navigation */}
         <div className="flex items-center gap-2.5 min-w-0">
@@ -413,6 +435,7 @@ export function LiveDocumentPreview({
           )}
         </div>
       </div>
+      )}
 
       {/* ── Pure Clean White Document Canvas (Zero Background Clutter, Pure A4 Sheets) ── */}
       <div
@@ -433,7 +456,7 @@ export function LiveDocumentPreview({
               width: `${paperDimensions.width * (zoom / 100)}px`,
               minHeight: `${(totalPages * paperDimensions.minHeight + (totalPages - 1) * 24) * (zoom / 100)}px`,
             }}
-            className="relative flex justify-center shrink-0 mb-8 transition-all duration-150"
+            className="relative block shrink-0 mb-8 transition-all duration-150"
           >
             <div
               id="resume-live-preview-paper"
@@ -448,8 +471,29 @@ export function LiveDocumentPreview({
               {/* Floating Vertical Document Action Strip */}
               <div
                 data-html2pdf-ignore="true"
-                className="hidden sm:flex flex-col gap-1.5 absolute -right-12 top-4 bg-white p-1 rounded-xl shadow-sm border border-[#E2E8F0] z-20 print:hidden select-none"
+                className="hidden sm:flex flex-col gap-1.5 absolute -right-12 top-2 bg-white p-1 rounded-xl shadow-sm border border-[#E2E8F0] z-20 print:hidden select-none"
               >
+                {onToggleExpand && (
+                  <button
+                    type="button"
+                    onClick={onToggleExpand}
+                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer border-none"
+                    title={isExpanded ? "Show side panels" : "Focus mode (hide side panels)"}
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+                )}
+                {onDownloadPDF && (
+                  <button
+                    type="button"
+                    onClick={onDownloadPDF}
+                    disabled={isExportingPDF}
+                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer border-none"
+                    title="Download PDF"
+                  >
+                    <Download className="w-4 h-4" />
+                  </button>
+                )}
                 {onAddSection && (
                   <button
                     type="button"

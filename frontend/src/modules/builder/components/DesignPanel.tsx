@@ -28,6 +28,7 @@ import {
 
 interface DesignPanelProps {
   onClose?: () => void;
+  embedded?: boolean;
 }
 
 const COLOR_PRESETS = [
@@ -58,7 +59,7 @@ const BACKGROUND_SWATCHES: { id: BackgroundPatternId; label: string }[] = [
   { id: "minimal-accent", label: "Notch" },
 ];
 
-export function DesignPanel({ onClose }: DesignPanelProps) {
+export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
   const {
     margins,
     setMargins,
@@ -125,35 +126,11 @@ export function DesignPanel({ onClose }: DesignPanelProps) {
 
   const currentColor = customColor || "#2563EB";
 
-  return (
-    <aside
-      aria-label="Design and Font Studio"
+  const body = (
+    <div
       data-lenis-prevent="true"
-      className="w-[280px] sm:w-[310px] xl:w-[330px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none shadow-xs z-10"
+      className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-8 space-y-5 text-[#0F172A]"
     >
-      {/* ── Header ── */}
-      <div className="h-11 px-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
-        <h2 className="text-[13px] font-bold text-[#0F172A] tracking-tight">
-          Design &amp; Font
-        </h2>
-        {onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors cursor-pointer border-none bg-transparent"
-            title="Close Design & Font panel"
-            aria-label="Close"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
-
-      {/* ── Scrollable Body with Design Controls ── */}
-      <div
-        data-lenis-prevent="true"
-        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-8 space-y-5 text-[#0F172A]"
-      >
         {/* ── 1. PAGE SPACING ── */}
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
@@ -381,27 +358,34 @@ export function DesignPanel({ onClose }: DesignPanelProps) {
             Signature
           </label>
           {signatureUrl ? (
-            <div className="flex items-center justify-between p-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
-              <span className="text-xs font-semibold text-[#0F172A] truncate">
-                Signature Active
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setSignatureUrl(undefined);
-                  setSignatureType("none");
-                }}
-                className="text-xs text-rose-600 hover:underline cursor-pointer border-none bg-transparent"
-              >
-                Remove
-              </button>
+            <div className="space-y-1.5 p-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
+              <input
+                type="text"
+                value={signatureUrl}
+                onChange={(e) => setSignatureUrl(e.target.value)}
+                placeholder="Type your signature..."
+                className="w-full px-2 py-1 text-xs font-medium text-[#0F172A] bg-white border border-[#CBD5E1] rounded-md focus:outline-none focus:border-[#2563EB]"
+              />
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-[#64748B]">Shown at bottom of final page</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSignatureUrl(undefined);
+                    setSignatureType("none");
+                  }}
+                  className="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer border-none bg-transparent"
+                >
+                  Remove
+                </button>
+              </div>
             </div>
           ) : (
             <button
               type="button"
               onClick={() => {
                 setSignatureType("typed");
-                setSignatureUrl(`signature-${Date.now()}`);
+                setSignatureUrl(resumeData?.personalInfo?.fullName || "Alex Morgan");
               }}
               className="w-full h-9 rounded-lg border border-dashed border-[#CBD5E1] hover:border-[#2563EB] bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#2563EB] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
@@ -438,6 +422,33 @@ export function DesignPanel({ onClose }: DesignPanelProps) {
           </button>
         </div>
       </div>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <aside
+      aria-label="Design and Font Studio"
+      data-lenis-prevent="true"
+      className="w-[276px] xl:w-[305px] shrink-0 border-l border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10"
+    >
+      <div className="h-11 px-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
+        <h2 className="text-[13px] font-bold text-[#0F172A] tracking-tight">
+          Design &amp; Font
+        </h2>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors cursor-pointer border-none bg-transparent"
+            title="Close Design & Font panel"
+            aria-label="Close"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+      {body}
     </aside>
   );
 }

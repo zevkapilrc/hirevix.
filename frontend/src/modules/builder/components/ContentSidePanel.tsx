@@ -60,7 +60,7 @@ export function ContentSidePanel({
     <aside
       aria-label="Resume Content Editor"
       data-lenis-prevent="true"
-      className="w-[300px] sm:w-[350px] xl:w-[375px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden shadow-xs z-10"
+      className="w-[276px] xl:w-[305px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden z-10"
     >
       {/* ── Header (Exact h-11 matching DesignPanel & TemplatesPanel) ── */}
       <div className="h-11 px-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">

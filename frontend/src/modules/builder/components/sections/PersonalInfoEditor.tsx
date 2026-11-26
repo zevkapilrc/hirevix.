@@ -112,7 +112,7 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
       </div>
 
       {/* Email & Phone Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3">
         <div>
           <label className="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">
             Email Address <span className="text-[#6941F5] font-bold">*</span>
@@ -147,7 +147,7 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
       </div>
 
       {/* Location & LinkedIn */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3">
         <div>
           <label className="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">
             Location (City, Country / Remote)
@@ -194,7 +194,7 @@ export function PersonalInfoEditor({ personalInfo, onChange }: PersonalInfoEdito
         </button>
 
         {showAdvancedLinks && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5 pt-2.5 border-t border-[#E2E8F0] animate-in fade-in duration-150">
+          <div className="grid grid-cols-1 gap-3 mt-2.5 pt-2.5 border-t border-[#E2E8F0] animate-in fade-in duration-150">
             <div>
               <label className="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">
                 Portfolio / Website

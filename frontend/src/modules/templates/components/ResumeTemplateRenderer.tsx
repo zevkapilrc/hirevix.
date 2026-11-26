@@ -108,6 +108,7 @@ export function ResumeTemplateRenderer({
     margins = "balanced",
     fontSize = "standard",
     lineHeight = "normal",
+    columnLayout = "two-col-left",
     customColor,
     backgroundPattern = "plain",
     showWatermark = false,
@@ -194,7 +195,7 @@ export function ResumeTemplateRenderer({
 
   // Render Component Mapping for all 15 Templates
   const renderTemplateComponent = () => {
-    const props = { data, theme, font, spacing, pageNumber };
+    const props = { data, theme, font, spacing, pageNumber, columnLayout };
 
     switch (templateId) {
       // 01. Double Column / Professional / Two-Column
