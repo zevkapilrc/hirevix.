@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   Variants,
   Transition,
@@ -166,9 +167,14 @@ export const buttonTapMotion = {
 
 /* ── 5. SMOOTH SCROLL PROVIDER (Lenis) ───────────────────────── */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     // Respect prefers-reduced-motion
     if (typeof window === "undefined") return;
+    // Disable global Lenis hijacking inside multi-pane studio routes like Resume Builder
+    if (pathname?.startsWith("/resume/builder")) return;
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
@@ -184,6 +190,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       duration: 1.2,
       smoothWheel: true,
       wheelMultiplier: 1,
+      prevent: (node) =>
+        Boolean(node?.closest?.("[data-lenis-prevent], [role='dialog']")),
     });
 
     function raf(time: number) {
@@ -197,7 +205,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       cancelAnimationFrame(reqId);
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return React.createElement(React.Fragment, null, children);
 }

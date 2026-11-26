@@ -30,7 +30,8 @@ export function TemplatesPanel({ onClose }: TemplatesPanelProps) {
   return (
     <aside
       aria-label="Resume Templates Gallery"
-      className="w-[280px] sm:w-[320px] xl:w-[340px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full select-none shadow-xs z-10"
+      data-lenis-prevent="true"
+      className="w-[280px] sm:w-[320px] xl:w-[340px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none shadow-xs z-10"
     >
       {/* ── Header ── */}
       <div className="h-11 px-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
@@ -72,7 +73,7 @@ export function TemplatesPanel({ onClose }: TemplatesPanelProps) {
       </div>
 
       {/* ── Scrollable Template Cards Grid ── */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3 scrollbar-thin">
+      <div data-lenis-prevent="true" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 space-y-3">
         <div className="grid grid-cols-2 gap-2.5">
           {filteredTemplates.map((tpl) => {
             const isSelected = templateId === tpl.id;

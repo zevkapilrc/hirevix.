@@ -343,7 +343,7 @@ export function ResumeStudioWorkspace() {
   return (
     <div className="flex flex-col h-full w-full bg-[#FFFFFF] text-navy-900 overflow-hidden relative select-none">
       {/* ── 1. STUDIO HEADER ── */}
-      <div className="print:hidden">
+      <div className="print:hidden shrink-0">
         <StudioHeader
           docTitle={docTitle}
           onUpdateDocTitle={setDocTitle}

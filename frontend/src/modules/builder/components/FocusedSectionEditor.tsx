@@ -229,7 +229,10 @@ export function FocusedSectionEditor({
       </div>
 
       {/* ── Section Editor Form Container ── */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 max-w-2xl scrollbar-thin">
+      <div
+        data-lenis-prevent="true"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 max-w-2xl"
+      >
         {activeSection === "personalInfo" && (
           <PersonalInfoEditor
             personalInfo={resumeData.personalInfo}

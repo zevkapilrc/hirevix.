@@ -263,10 +263,10 @@ export function LiveDocumentPreview({
   return (
     <section
       aria-label="Live Resume Document Preview"
-      className={`relative flex flex-col h-full bg-[#FFFFFF] select-none overflow-hidden ${className}`}
+      className={`relative flex flex-col h-full min-h-0 bg-[#FFFFFF] select-none overflow-hidden ${className}`}
     >
-      {/* ── Top Preview Control Bar (Exact h-11 / 44px matching Side Panels) ── */}
-      <div className="h-11 px-4 bg-white border-b border-[#E2E8F0] flex items-center justify-between shrink-0 z-10">
+      {/* ── Slim Canvas Control Strip (h-10 / 40px) ── */}
+      <div className="h-10 px-4 bg-[#FAFAFC] border-b border-[#E2E8F0] flex items-center justify-between shrink-0 z-10">
         {/* Left: A4 Page Size & Page Navigation */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex items-center bg-[#F8FAFC] p-0.5 rounded-lg border border-[#E2E8F0] shrink-0">
@@ -417,7 +417,8 @@ export function LiveDocumentPreview({
       {/* ── Pure Clean White Document Canvas (Zero Background Clutter, Pure A4 Sheets) ── */}
       <div
         ref={containerRef}
-        className="flex-1 overflow-auto px-4 py-6 sm:px-8 sm:py-8 flex flex-col items-center justify-start scrollbar-thin bg-[#FFFFFF]"
+        data-lenis-prevent="true"
+        className="flex-1 min-h-0 overflow-auto overscroll-contain px-4 py-6 sm:px-8 sm:py-8 flex flex-col items-center justify-start bg-[#FFFFFF]"
       >
         <InlineEditProvider
           isInteractive={Boolean(onUpdateResumeData)}

@@ -128,7 +128,8 @@ export function DesignPanel({ onClose }: DesignPanelProps) {
   return (
     <aside
       aria-label="Design and Font Studio"
-      className="w-[280px] sm:w-[310px] xl:w-[330px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full select-none shadow-xs z-10"
+      data-lenis-prevent="true"
+      className="w-[280px] sm:w-[310px] xl:w-[330px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none shadow-xs z-10"
     >
       {/* ── Header ── */}
       <div className="h-11 px-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
@@ -148,8 +149,11 @@ export function DesignPanel({ onClose }: DesignPanelProps) {
         )}
       </div>
 
-      {/* ── Scrollable Body with all 10 Features ── */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-5 scrollbar-thin text-[#0F172A]">
+      {/* ── Scrollable Body with Design Controls ── */}
+      <div
+        data-lenis-prevent="true"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-8 space-y-5 text-[#0F172A]"
+      >
         {/* ── 1. PAGE SPACING ── */}
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
