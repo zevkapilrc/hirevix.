@@ -94,10 +94,10 @@ export function MasterProblemStrip() {
               <div className="w-2 h-2 rounded-full bg-violet-600 dark:bg-violet-400 shrink-0 mt-2 animate-pulse" />
               <div className="space-y-1">
                 <div className="font-sans text-xs font-bold text-ink-950 dark:text-white">
-                  The Unified Hirevix Paradigm
+                  The Unified Hyrevix Paradigm
                 </div>
                 <p className="font-sans text-xs text-ink-600 dark:text-ink-400 m-0 leading-relaxed">
-                  Hirevix collapses 4 disconnected workflows into one continuous career data model. Every edit immediately syncs across ATS audit, market matching, and interview simulation.
+                  Hyrevix collapses 4 disconnected workflows into one continuous career data model. Every edit immediately syncs across ATS audit, market matching, and interview simulation.
                 </p>
               </div>
             </div>
@@ -147,7 +147,7 @@ export function MasterProblemStrip() {
               })}
             </div>
 
-            {/* The Unified Hirevix Solution Card (Dark Luxury Cockpit Panel) */}
+            {/* The Unified Hyrevix Solution Card (Dark Luxury Cockpit Panel) */}
             <div className="relative p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-ink-950 via-ink-900 to-ink-950 text-white border border-violet-500/30 shadow-2xl overflow-hidden">
               {/* Internal subtle glow */}
               <div
@@ -164,7 +164,7 @@ export function MasterProblemStrip() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-violet-300 bg-violet-500/20 px-2.5 py-1 rounded-md border border-violet-400/30">
-                      The Hirevix Unified Engine
+                      The Hyrevix Unified Engine
                     </span>
                     <span className="font-mono text-[11px] text-ink-300">
                       • Continuous Data Fabric

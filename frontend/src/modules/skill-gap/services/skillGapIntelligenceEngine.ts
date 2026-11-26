@@ -344,7 +344,7 @@ export function analyzeSkillGaps(
     if (hasLearning) {
       evidence.push({
         sourceType: "learning",
-        sourceName: "Hirevix Learning",
+        sourceName: "Hyrevix Learning",
         detail: `Completed verified learning path milestone`,
         verified: true,
       });

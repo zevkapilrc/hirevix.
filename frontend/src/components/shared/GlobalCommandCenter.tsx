@@ -417,7 +417,7 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
                 </span>
               </div>
               <span className="font-semibold text-[#17143F] flex items-center gap-1">
-                <Command size={11} /> HIREVIX Command Center
+                <Command size={11} /> HYREVIX Command Center
               </span>
             </div>
           </motion.div>

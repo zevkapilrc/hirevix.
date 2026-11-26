@@ -1,5 +1,5 @@
 /**
- * Hirevix Resume Paginator Engine
+ * Hyrevix Resume Paginator Engine
  * Intelligent multi-page splitting, section flow, and continuation balancing.
  * Automatically partitions canonical ResumeData across physical A4 sheets.
  */

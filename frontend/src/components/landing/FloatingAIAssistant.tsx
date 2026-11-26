@@ -8,7 +8,7 @@ export default function FloatingAIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <aside aria-label="Hirevix AI Assistant" className="fixed bottom-6 right-6 z-40">
+    <aside aria-label="Hyrevix AI Assistant" className="fixed bottom-6 right-6 z-40">
       {/* Popover Card */}
       {isOpen && (
         <div className="absolute bottom-16 right-0 w-[310px] sm:w-[340px] bg-white rounded-2xl border border-slate-200 shadow-2xl p-5 animate-in fade-in slide-in-from-bottom-3 duration-200 text-left">
@@ -18,7 +18,7 @@ export default function FloatingAIAssistant() {
                 <Sparkles size={15} />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-slate-900 m-0">Hirevix Career Copilot</h4>
+                <h4 className="text-xs font-bold text-slate-900 m-0">Hyrevix Career Copilot</h4>
                 <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Online & Ready

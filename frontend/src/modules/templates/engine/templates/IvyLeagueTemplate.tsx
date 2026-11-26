@@ -18,7 +18,7 @@ export function IvyLeagueTemplate({ data, theme, font, spacing }: TemplateProps)
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#120D2B] ${spc.containerPadding} ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#120D2B] ${spc.containerPadding} ${spc.fontSizeClass}`}
     >
       {/* ── HEADER: Prestigious Centered Format ── */}
       <header className="text-center pb-3 border-b-2 border-[#120D2B] mb-5">

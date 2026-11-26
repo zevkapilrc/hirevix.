@@ -348,8 +348,8 @@ export function CareerOnboardingFlow() {
             <div className="space-y-2">
               <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
                 {userFirstName
-                  ? `Welcome to Hirevix, ${userFirstName}`
-                  : "Welcome to Hirevix"}
+                  ? `Welcome to Hyrevix, ${userFirstName}`
+                  : "Welcome to Hyrevix"}
               </h1>
               <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
                 Set up your career profile in a few quick steps. Your choices calibrate resume diagnostics, job matching filters, and personalized preparation tracks. Every section is optional and editable anytime.

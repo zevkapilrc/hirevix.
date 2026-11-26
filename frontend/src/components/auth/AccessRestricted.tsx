@@ -69,7 +69,7 @@ export const AccessRestricted: React.FC<AccessRestrictedProps> = ({
             className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-sm font-semibold transition shadow-sm"
           >
             <ArrowLeft className="w-4 h-4" />
-            Return to HIREVIX
+            Return to HYREVIX
           </Link>
 
           <Link
@@ -83,7 +83,7 @@ export const AccessRestricted: React.FC<AccessRestrictedProps> = ({
         </div>
 
         <p className="mt-6 text-[11px] text-slate-500 font-mono">
-          Protected by HIREVIX Autonomous Security &middot; Logged to Audit Trail
+          Protected by HYREVIX Autonomous Security &middot; Logged to Audit Trail
         </p>
       </div>
     </div>

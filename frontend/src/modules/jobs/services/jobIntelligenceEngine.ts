@@ -1,5 +1,5 @@
 /**
- * Hirevix Job Intelligence Engine V5.0
+ * Hyrevix Job Intelligence Engine V5.0
  * Pure career-to-job execution engine connecting Resume, Profile, Career Path,
  * Free Learning, Interview Prep, and Application Tracking.
  * Strictly explainable matching with zero fabricated data.
@@ -574,7 +574,7 @@ export function generateApplicationPack(
   profile: CareerProfile
 ): ApplicationPack {
   const candidateName = profile.personalInfo?.name || "Applicant";
-  const candidateEmail = profile.personalInfo?.email || "candidate@hirevix.com";
+  const candidateEmail = profile.personalInfo?.email || "candidate@hyrevix.com";
   const candidatePhone = profile.personalInfo?.phone || "+91 98765 43210";
   const targetSkills = (job.requiredSkills || []).slice(0, 3).join(", ");
 

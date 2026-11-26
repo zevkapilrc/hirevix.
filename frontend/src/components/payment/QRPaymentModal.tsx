@@ -159,7 +159,7 @@ export default function QRPaymentModal({
       DEFAULT_UPI_ID,
       DEFAULT_BUSINESS_NAME,
       amount,
-      `HIREVIX ${selectedPlanId}`
+      `HYREVIX ${selectedPlanId}`
     );
 
     // 1. Instant generation: set order state and generate QR data URL immediately (0ms wait!)

@@ -48,7 +48,7 @@ export default function HomepageApplicationPackage() {
             One application. One consistent story.
           </h2>
           <p className="text-base sm:text-lg text-[var(--hx-text-2)] leading-relaxed">
-            Inconsistent messaging confuses recruiters. Hirevix binds your resume, cover letter, and target job description into a cohesive application package.
+            Inconsistent messaging confuses recruiters. Hyrevix binds your resume, cover letter, and target job description into a cohesive application package.
           </p>
         </div>
 

@@ -18,7 +18,7 @@ const COMPARISONS = [
       "Generic chatbots fabricate company revenues, certifications, and responsibilities you never held - causing disaster during recruiter screens.",
     solutionTitle: "Evidence-First Grounding",
     solutionText:
-      "Every bullet optimization is strictly bounded by facts in your document. Hirevix highlights gaps instead of inventing imaginary credentials.",
+      "Every bullet optimization is strictly bounded by facts in your document. Hyrevix highlights gaps instead of inventing imaginary credentials.",
   },
   {
     problemTitle: "Fragmented Point Solutions",
@@ -43,7 +43,7 @@ export default function ProblemSolutionSection() {
             Built to fix what generic career platforms broke.
           </h2>
           <p className="text-base text-[#6B7280] leading-relaxed">
-            Most resume tools are superficial wrappers around generative chatbots. Hirevix was engineered for transparency, technical accuracy, and verifiable candidate outcomes.
+            Most resume tools are superficial wrappers around generative chatbots. Hyrevix was engineered for transparency, technical accuracy, and verifiable candidate outcomes.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export default function ProblemSolutionSection() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#166534]">
                     <CheckCircle2 size={15} />
-                    <span>The Hirevix Answer</span>
+                    <span>The Hyrevix Answer</span>
                   </div>
                   <h4 className="text-base font-bold text-[#111827]">
                     {item.solutionTitle}

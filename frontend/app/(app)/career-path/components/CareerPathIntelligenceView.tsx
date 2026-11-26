@@ -602,7 +602,7 @@ export function CareerPathIntelligenceView() {
               Make your career plan actionable
             </h3>
             <p className="text-xs text-[#4A5578] max-w-2xl m-0 leading-relaxed">
-              Turn your selected career path into practical milestones, verified evidence, and real-time readiness scoring with Hirevix Career Intelligence.
+              Turn your selected career path into practical milestones, verified evidence, and real-time readiness scoring with Hyrevix Career Intelligence.
             </p>
           </div>
 
@@ -1101,7 +1101,7 @@ export function CareerPathIntelligenceView() {
               <ShieldCheck size={13} className="text-[#120D2B]" />
               Ethical Grounding:
             </span>
-            Hirevix measures demonstrable progress and verified qualifications. It does not fabricate guarantees or promise job placement.
+            Hyrevix measures demonstrable progress and verified qualifications. It does not fabricate guarantees or promise job placement.
           </div>
         </div>
       </div>
@@ -1375,12 +1375,12 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 8: VERIFIED FREE LEARNING ENGINE (HIREVIX LEARN INTEGRATION) ── */}
+      {/* ── SECTION 8: VERIFIED FREE LEARNING ENGINE (HYREVIX LEARN INTEGRATION) ── */}
       <section id="learning-path" className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E9E2FF]">
           <div>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#120D2B] block">
-              Hirevix Learn Ecosystem
+              Hyrevix Learn Ecosystem
             </span>
             <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
               <BookOpen size={16} className="text-[#120D2B]" />

@@ -73,7 +73,7 @@ export default function PrinciplesSection() {
               </div>
 
               <div className="pt-3 border-t border-slate-100 text-[10px] font-mono text-slate-400">
-                Hirevix Standard #{idx + 1}
+                Hyrevix Standard #{idx + 1}
               </div>
             </motion.div>
           ))}

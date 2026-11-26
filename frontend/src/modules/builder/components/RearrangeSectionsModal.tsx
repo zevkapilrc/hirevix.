@@ -1,25 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  X,
-  ArrowUp,
-  ArrowDown,
-  ArrowLeftRight,
-  Eye,
-  EyeOff,
-  GripVertical,
-  RotateCcw,
-  Check,
-  Layers,
-  MousePointerClick,
-} from "lucide-react";
-import { CANONICAL_SECTION_METAS } from "./SectionNavRail";
+import { X, Lock, GripVertical, RotateCcw } from "lucide-react";
 import {
   useTemplateEngineStore,
   DEFAULT_LEFT_SECTIONS,
   DEFAULT_RIGHT_SECTIONS,
 } from "@/src/modules/templates/store/useTemplateEngineStore";
+import { CANONICAL_SECTION_METAS } from "./SectionNavRail";
 
 interface RearrangeSectionsModalProps {
   isOpen: boolean;
@@ -31,12 +19,12 @@ interface RearrangeSectionsModalProps {
   onEnableOnSheetRearrange?: () => void;
 }
 
-const FRIENDLY_NAMES: Record<string, string> = {
+const SECTION_NAMES: Record<string, string> = {
   summary: "Summary",
   experience: "Experience",
   projects: "Key Projects",
   publications: "Publications",
-  volunteer: "Volunteer Experience",
+  volunteer: "Volunteering",
   customSections: "Custom Sections",
   achievements: "Key Achievements",
   skills: "Skills",
@@ -48,30 +36,39 @@ const FRIENDLY_NAMES: Record<string, string> = {
   references: "References",
 };
 
+const TALL_SECTIONS = new Set(["experience", "achievements"]);
+
 export function RearrangeSectionsModal({
   isOpen,
   onClose,
   hiddenSections,
   onToggleVisibility,
   onReorder,
-  onEnableOnSheetRearrange,
 }: RearrangeSectionsModalProps) {
   const {
     leftSections,
     rightSections,
+    columnLayout,
     moveSectionBetweenColumns,
     reorderSectionInColumn,
     resetSectionPlacement,
   } = useTemplateEngineStore();
 
-  const [dragPayload, setDragPayload] = useState<{
+  const [selectedKey, setSelectedKey] = useState<string>("experience");
+  const [dragState, setDragState] = useState<{
     sectionKey: string;
     column: "left" | "right";
     index: number;
   } | null>(null);
-  const [dragOverCol, setDragOverCol] = useState<"left" | "right" | null>(null);
+  const [dragOverKey, setDragOverKey] = useState<string | null>(null);
 
   if (!isOpen) return null;
+
+  const isSingle = columnLayout === "single";
+  const isRightPrimary = columnLayout === "two-col-right";
+
+  const getVisibilityKey = (secKey: string) =>
+    secKey === "skills" ? "technicalSkills" : secKey;
 
   const syncSectionOrder = (nextLeft: string[], nextRight: string[]) => {
     onReorder([
@@ -81,38 +78,28 @@ export function RearrangeSectionsModal({
     ]);
   };
 
-  const handleMoveInColumn = (col: "left" | "right", index: number, dir: "up" | "down") => {
-    const list = col === "left" ? leftSections : rightSections;
-    const to = dir === "up" ? index - 1 : index + 1;
-    if (to < 0 || to >= list.length) return;
-    reorderSectionInColumn(col, index, to);
-    const nextList = [...list];
-    const [m] = nextList.splice(index, 1);
-    nextList.splice(to, 0, m);
-    syncSectionOrder(
-      col === "left" ? nextList : leftSections,
-      col === "right" ? nextList : rightSections
-    );
+  const handleDropOnCard = (
+    targetCol: "left" | "right",
+    targetIndex: number,
+    targetKey: string
+  ) => {
+    setDragOverKey(null);
+    if (!dragState || dragState.sectionKey === targetKey) return;
+    if (dragState.column === targetCol) {
+      reorderSectionInColumn(targetCol, dragState.index, targetIndex);
+    } else {
+      moveSectionBetweenColumns(dragState.sectionKey, targetCol, targetIndex);
+    }
+    setSelectedKey(dragState.sectionKey);
+    setDragState(null);
   };
 
-  const handleMoveCrossColumn = (secKey: string, targetCol: "left" | "right", targetIndex?: number) => {
-    moveSectionBetweenColumns(secKey, targetCol, targetIndex);
-    const nextLeft =
-      targetCol === "left"
-        ? [...leftSections.filter((k) => k !== secKey)]
-        : leftSections.filter((k) => k !== secKey);
-    const nextRight =
-      targetCol === "right"
-        ? [...rightSections.filter((k) => k !== secKey)]
-        : rightSections.filter((k) => k !== secKey);
-    if (targetCol === "left") {
-      if (typeof targetIndex === "number") nextLeft.splice(targetIndex, 0, secKey);
-      else nextLeft.push(secKey);
-    } else {
-      if (typeof targetIndex === "number") nextRight.splice(targetIndex, 0, secKey);
-      else nextRight.push(secKey);
-    }
-    syncSectionOrder(nextLeft, nextRight);
+  const handleDropOnColumnEnd = (targetCol: "left" | "right") => {
+    setDragOverKey(null);
+    if (!dragState) return;
+    moveSectionBetweenColumns(dragState.sectionKey, targetCol);
+    setSelectedKey(dragState.sectionKey);
+    setDragState(null);
   };
 
   const handleReset = () => {
@@ -120,132 +107,85 @@ export function RearrangeSectionsModal({
     syncSectionOrder([...DEFAULT_LEFT_SECTIONS], [...DEFAULT_RIGHT_SECTIONS]);
   };
 
-  const getVisibilityKey = (secKey: string) =>
-    secKey === "skills" ? "technicalSkills" : secKey;
+  const visibleLeft = leftSections.filter(
+    (k) => !hiddenSections.includes(k) && !hiddenSections.includes(getVisibilityKey(k))
+  );
+  const visibleRight = rightSections.filter(
+    (k) => !hiddenSections.includes(k) && !hiddenSections.includes(getVisibilityKey(k))
+  );
 
-  const renderColumnList = (col: "left" | "right", items: string[]) => {
-    const title = col === "left" ? "Left Column (Main)" : "Right Column (Sidebar)";
+  const renderSectionCard = (secKey: string, col: "left" | "right", idx: number) => {
+    const label = SECTION_NAMES[secKey] || secKey;
+    const isActive = selectedKey === secKey;
+    const isHovered = dragOverKey === secKey;
+    const isTall = TALL_SECTIONS.has(secKey);
+    const visKey = getVisibilityKey(secKey);
+
     return (
       <div
+        key={secKey}
+        draggable
+        data-testid={`rearrange-box-${secKey}`}
+        onClick={() => setSelectedKey(secKey)}
+        onDragStart={(e) => {
+          setDragState({ sectionKey: secKey, column: col, index: idx });
+          setSelectedKey(secKey);
+          e.dataTransfer.setData("text/plain", secKey);
+          e.dataTransfer.effectAllowed = "move";
+        }}
         onDragOver={(e) => {
           e.preventDefault();
-          setDragOverCol(col);
+          setDragOverKey(secKey);
         }}
-        onDragLeave={() => setDragOverCol(null)}
+        onDragLeave={() => setDragOverKey(null)}
         onDrop={(e) => {
           e.preventDefault();
-          setDragOverCol(null);
-          if (!dragPayload) return;
-          if (dragPayload.column !== col) {
-            handleMoveCrossColumn(dragPayload.sectionKey, col);
-          }
-          setDragPayload(null);
+          e.stopPropagation();
+          const fullCol = col === "left" ? leftSections : rightSections;
+          const actualIdx = fullCol.indexOf(secKey);
+          handleDropOnCard(col, actualIdx >= 0 ? actualIdx : idx, secKey);
         }}
-        className={`flex flex-col rounded-xl border p-3 transition-colors min-h-[260px] ${
-          dragOverCol === col
-            ? "border-[#2563EB] bg-[#EFF6FF]/60"
-            : "border-[#E2E8F0] bg-[#F8FAFC]"
-        }`}
+        className={`relative rounded-[4px] px-3 flex items-center justify-center text-center cursor-grab active:cursor-grabbing transition-all select-none ${
+          isTall ? "min-h-[76px]" : "min-h-[34px]"
+        } ${
+          isActive
+            ? "bg-[#6941F5] text-white shadow-sm ring-2 ring-[#6941F5]/30"
+            : "bg-[#EEF2FA] hover:bg-[#E2E8F0] text-[#0F172A]"
+        } ${isHovered ? "ring-2 ring-[#2563EB] scale-[1.01]" : ""}`}
       >
-        <div className="flex items-center justify-between mb-2.5 px-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#334155]">
-            {title}
-          </span>
-          <span className="text-[10px] font-semibold text-[#64748B] tabular-nums">
-            {items.length} sections
-          </span>
-        </div>
+        {/* Top-left 4-dot drag handle */}
+        <GripVertical
+          className={`w-3 h-3 absolute top-1.5 left-1.5 ${
+            isActive ? "text-white/90" : "text-[#475569]"
+          }`}
+        />
 
-        <div className="space-y-1.5 flex-1">
-          {items.map((secKey, idx) => {
-            const visKey = getVisibilityKey(secKey);
-            const meta = CANONICAL_SECTION_METAS.find((m) => m.key === visKey || m.key === secKey);
-            const label = FRIENDLY_NAMES[secKey] || meta?.label || secKey;
-            const isHidden = hiddenSections.includes(visKey) || hiddenSections.includes(secKey);
+        {/* Top-right hide button when active */}
+        {isActive && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleVisibility(visKey);
+            }}
+            className="absolute top-1 right-1.5 p-0.5 text-white/90 hover:text-white bg-transparent border-none cursor-pointer leading-none"
+            title={`Hide ${label}`}
+            aria-label={`Hide ${label}`}
+          >
+            <X className="w-3 h-3 stroke-[2.5]" />
+          </button>
+        )}
 
-            return (
-              <div
-                key={secKey}
-                draggable
-                onDragStart={() => setDragPayload({ sectionKey: secKey, column: col, index: idx })}
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setDragOverCol(null);
-                  if (!dragPayload || dragPayload.sectionKey === secKey) return;
-                  if (dragPayload.column === col) {
-                    reorderSectionInColumn(col, dragPayload.index, idx);
-                  } else {
-                    handleMoveCrossColumn(dragPayload.sectionKey, col, idx);
-                  }
-                  setDragPayload(null);
-                }}
-                className={`p-2 rounded-lg border flex items-center justify-between gap-1.5 cursor-grab active:cursor-grabbing transition-all ${
-                  isHidden
-                    ? "bg-white/60 border-dashed border-[#CBD5E1] opacity-60"
-                    : "bg-white border-[#E2E8F0] hover:border-[#93C5FD] shadow-2xs"
-                }`}
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <GripVertical className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
-                  <span className="text-xs font-semibold text-[#0F172A] truncate">
-                    {label}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-0.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => onToggleVisibility(visKey)}
-                    className={`p-1 rounded border-none cursor-pointer transition-colors ${
-                      isHidden
-                        ? "bg-amber-50 text-amber-600"
-                        : "bg-transparent text-[#64748B] hover:text-[#2563EB] hover:bg-[#EFF6FF]"
-                    }`}
-                    title={isHidden ? "Show section" : "Hide section"}
-                  >
-                    {isHidden ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled={idx === 0}
-                    onClick={() => handleMoveInColumn(col, idx, "up")}
-                    className="p-1 rounded bg-transparent hover:bg-[#F1F5F9] text-[#475569] disabled:opacity-30 border-none cursor-pointer"
-                    title="Move up"
-                  >
-                    <ArrowUp className="w-3 h-3" />
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled={idx === items.length - 1}
-                    onClick={() => handleMoveInColumn(col, idx, "down")}
-                    className="p-1 rounded bg-transparent hover:bg-[#F1F5F9] text-[#475569] disabled:opacity-30 border-none cursor-pointer"
-                    title="Move down"
-                  >
-                    <ArrowDown className="w-3 h-3" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleMoveCrossColumn(secKey, col === "left" ? "right" : "left")
-                    }
-                    className="p-1 rounded bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2563EB] border-none cursor-pointer"
-                    title={col === "left" ? "Move to Right Column" : "Move to Left Column"}
-                  >
-                    <ArrowLeftRight className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <span className="text-[11px] font-medium leading-snug px-3 break-words">
+          {label}
+        </span>
       </div>
     );
   };
+
+  const hiddenList = Array.from(new Set([...leftSections, ...rightSections])).filter(
+    (k) => hiddenSections.includes(k) || hiddenSections.includes(getVisibilityKey(k))
+  );
 
   return (
     <div
@@ -254,85 +194,117 @@ export function RearrangeSectionsModal({
       aria-labelledby="rearrange-sections-title"
       className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[70] flex items-center justify-center p-4"
     >
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-[#E2E8F0] flex flex-col max-h-[88vh] overflow-hidden select-none">
-        {/* ── Header ── */}
-        <div className="px-5 py-4 border-b border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shadow-xs">
-              <Layers className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 id="rearrange-sections-title" className="text-sm font-bold text-[#0F172A]">
-                Rearrange A4 Layout &amp; Columns
-              </h2>
-              <p className="text-xs text-[#64748B]">
-                Drag headings anywhere across Left or Right A4 columns without losing content
-              </p>
-            </div>
-          </div>
+      <div className="bg-white w-full max-w-[600px] rounded-xl shadow-2xl border border-[#E2E8F0] flex flex-col max-h-[90vh] overflow-hidden select-none relative">
+        {/* Top-right Close */}
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors border-none bg-transparent cursor-pointer z-10"
+          aria-label="Close"
+        >
+          <X className="w-5 h-5" />
+        </button>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60 transition-colors border-none bg-transparent cursor-pointer"
-            aria-label="Close"
+        {/* Centered Title */}
+        <div className="pt-8 pb-3 px-6 text-center">
+          <h2
+            id="rearrange-sections-title"
+            className="text-[20px] sm:text-[22px] font-semibold text-[#0F172A] tracking-tight"
           >
-            <X className="w-4 h-4" />
-          </button>
+            Hold &amp; Drag the boxes to rearrange the sections
+          </h2>
         </div>
 
-        {/* ── Top Actions Bar ── */}
-        <div className="px-5 py-2.5 bg-white border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[11px] text-[#475569]">
-            <span className="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-bold">
-              Header Anchor
-            </span>
-            <span>Full Name &amp; Contact bar stays pinned at top of Page 1</span>
+        {/* Centered Miniature A4 Page Map */}
+        <div className="flex-1 overflow-y-auto px-6 pb-4 flex flex-col items-center">
+          <div className="text-[11px] font-medium text-[#475569] mb-2">
+            Page 1 of 1
           </div>
 
-          <div className="flex items-center gap-3">
-            {onEnableOnSheetRearrange && (
-              <button
-                type="button"
-                onClick={() => {
-                  onEnableOnSheetRearrange();
-                  onClose();
+          <div className="w-full max-w-[330px] bg-white border border-[#E2E8F0] rounded-lg shadow-[0_2px_12px_rgba(15,23,42,0.06)] p-2.5 space-y-2">
+            {/* Locked Header Bar */}
+            <div className="relative rounded-[4px] bg-[#D8DCE4] text-[#0F172A] py-2 px-3 flex items-center justify-center">
+              <Lock className="w-3 h-3 text-[#475569] absolute left-2 top-1.5" />
+              <span className="text-[11.5px] font-medium">Header</span>
+            </div>
+
+            {/* 1-Column or 2-Column Draggable Grid */}
+            {isSingle ? (
+              <div className="space-y-1.5">
+                {[...visibleLeft, ...visibleRight].map((secKey, idx) =>
+                  renderSectionCard(secKey, visibleLeft.includes(secKey) ? "left" : "right", idx)
+                )}
+              </div>
+            ) : (
+              <div
+                className="gap-2 items-start"
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: isRightPrimary ? "1fr 1.35fr" : "1.35fr 1fr",
                 }}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2563EB] hover:underline cursor-pointer border-none bg-transparent"
               >
-                <MousePointerClick className="w-3.5 h-3.5" />
-                <span>Drag Directly on A4 Sheet</span>
-              </button>
+                {/* Left Section Column */}
+                <div
+                  data-testid="rearrange-modal-left-col"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => handleDropOnColumnEnd("left")}
+                  style={{ order: isRightPrimary ? 2 : 1 }}
+                  className="space-y-1.5 min-h-[100px]"
+                >
+                  {visibleLeft.map((secKey, idx) => renderSectionCard(secKey, "left", idx))}
+                </div>
+
+                {/* Right Section Column */}
+                <div
+                  data-testid="rearrange-modal-right-col"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => handleDropOnColumnEnd("right")}
+                  style={{ order: isRightPrimary ? 1 : 2 }}
+                  className="space-y-1.5 min-h-[100px]"
+                >
+                  {visibleRight.map((secKey, idx) => renderSectionCard(secKey, "right", idx))}
+                </div>
+              </div>
             )}
+          </div>
+
+          {/* Optional Hidden Sections Restore Row + Reset */}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            {hiddenList.map((hk) => {
+              const label =
+                SECTION_NAMES[hk] ||
+                CANONICAL_SECTION_METAS.find((m) => m.key === hk)?.label ||
+                hk;
+              return (
+                <button
+                  key={hk}
+                  type="button"
+                  onClick={() => onToggleVisibility(getVisibilityKey(hk))}
+                  className="px-2 py-0.5 rounded-full bg-[#F5F3FF] text-[#6941F5] border border-[#DDD6FE] text-[10px] font-semibold cursor-pointer hover:bg-[#EDE9FE]"
+                >
+                  + Show {label}
+                </button>
+              );
+            })}
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64748B] hover:text-[#0F172A] cursor-pointer border-none bg-transparent"
+              className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#64748B] hover:text-[#6941F5] bg-transparent border-none cursor-pointer px-1"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>Reset Default</span>
+              <span>Reset Layout</span>
             </button>
           </div>
         </div>
 
-        {/* ── Two-Column A4 Visual Board ── */}
-        <div className="flex-1 overflow-y-auto p-5 grid grid-cols-1 md:grid-cols-2 gap-4 bg-white">
-          {renderColumnList("left", leftSections)}
-          {renderColumnList("right", rightSections)}
-        </div>
-
-        {/* ── Footer ── */}
-        <div className="px-5 py-3.5 border-t border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between">
-          <span className="text-[11px] text-[#64748B]">
-            Changes apply immediately to your live A4 sheet &amp; PDF export
-          </span>
+        {/* Centered Hyrevix Purple Continue Editing CTA */}
+        <div className="pb-6 pt-2 px-6 flex justify-center">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-all cursor-pointer border-none shadow-xs"
+            className="px-7 py-2.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-sm transition-all cursor-pointer border-none"
           >
-            <Check className="w-4 h-4" />
-            <span>Done</span>
+            Continue Editing
           </button>
         </div>
       </div>

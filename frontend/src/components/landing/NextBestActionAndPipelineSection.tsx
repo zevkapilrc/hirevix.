@@ -128,7 +128,7 @@ export default function NextBestActionAndPipelineSection() {
               &ldquo;What should I do next?&rdquo;
             </h2>
             <p className="font-ui text-base text-[#51607A] mt-2">
-              Hirevix calculates your single highest-leverage career move at every step of your trajectory.
+              Hyrevix calculates your single highest-leverage career move at every step of your trajectory.
             </p>
           </div>
 

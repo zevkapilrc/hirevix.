@@ -1,5 +1,5 @@
 /**
- * Centralized Resume Template Registry - HIREVIX V4.0
+ * Centralized Resume Template Registry - HYREVIX V4.0
  * 15 Real Data-Driven Templates with High ATS Compliance and Diverse Layouts.
  */
 

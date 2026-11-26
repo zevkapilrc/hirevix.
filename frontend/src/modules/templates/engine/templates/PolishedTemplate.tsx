@@ -17,7 +17,7 @@ export function PolishedTemplate({ data, theme, font, spacing }: TemplateProps) 
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#171717] min-h-[1050px] grid grid-cols-1 md:grid-cols-12 shadow-sm border border-[#E4E2DE] ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#171717] min-h-[1050px] grid grid-cols-1 md:grid-cols-12 shadow-sm border border-[#E4E2DE] ${spc.fontSizeClass}`}
     >
       {/* ── LEFT SIDEBAR: Sophisticated Dark/Colored Column (4 of 12 cols, ~33%) ── */}
       <aside

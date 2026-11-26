@@ -48,7 +48,7 @@ export default function TrustPrivacySection() {
           </h2>
 
           <p className="font-ui text-base sm:text-lg text-[#6B6585] leading-relaxed">
-            Hirevix is built with strict privacy boundaries: isolated candidate environments, zero public AI training, and full account controls.
+            Hyrevix is built with strict privacy boundaries: isolated candidate environments, zero public AI training, and full account controls.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function TrustPrivacySection() {
               Your resume data is never used to train public language models
             </h3>
             <p className="font-ui text-xs sm:text-sm text-[#62545A] leading-relaxed m-0">
-              Unlike generic web tools, Hirevix processes your resume strictly to generate your diagnostic audit and tailored suggestions. Your work history and intellectual property remain confidential.
+              Unlike generic web tools, Hyrevix processes your resume strictly to generate your diagnostic audit and tailored suggestions. Your work history and intellectual property remain confidential.
             </p>
           </div>
 

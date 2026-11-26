@@ -133,7 +133,7 @@ export function MasterCareerThreadStory() {
             From <span className="text-[#17143F]">upload</span> to offer.
           </h2>
           <p className="font-sans text-sm sm:text-base text-[#6B6585] mt-2.5 leading-relaxed m-0">
-            Never re-upload documents or lose context between tools. Hirevix maintains one connected candidate intelligence model across every step.
+            Never re-upload documents or lose context between tools. Hyrevix maintains one connected candidate intelligence model across every step.
           </p>
         </div>
 

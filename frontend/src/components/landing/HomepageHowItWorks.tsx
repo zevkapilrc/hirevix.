@@ -60,7 +60,7 @@ export default function HomepageHowItWorks() {
             Clear 4-stage workflow
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[var(--text-1)] tracking-tight leading-[1.12] mb-4">
-            How Hirevix strengthens your job applications.
+            How Hyrevix strengthens your job applications.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed">
             A transparent, deterministic workflow to take your profile from an unformatted draft to an interview-ready application.

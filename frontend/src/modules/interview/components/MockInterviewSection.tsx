@@ -505,7 +505,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
 
             <div>
               <h3 className="text-base font-bold text-[#0B1535] m-0">Rachel (Senior AI Interviewer)</h3>
-              <p className="text-xs text-[#4A5578] mt-0.5 m-0">Hirevix Principal Technical Assessment Persona</p>
+              <p className="text-xs text-[#4A5578] mt-0.5 m-0">Hyrevix Principal Technical Assessment Persona</p>
             </div>
 
             <div className="p-3 rounded-xl bg-white border border-[#E9E2FF] text-xs text-left space-y-1.5">

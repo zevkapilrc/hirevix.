@@ -151,7 +151,7 @@ export function JobMarketDemandSection({
 
               <div className="p-3 rounded-xl bg-[#FFFCF7] border border-[#E7E3F5] text-[11px] text-[#6B6585] leading-snug">
                 <strong className="text-[#1B1535] block mb-0.5">Disclosure Standard: </strong>
-                Hirevix clearly differentiates employer-disclosed salaries from market estimates. We never fabricate compensation figures.
+                Hyrevix clearly differentiates employer-disclosed salaries from market estimates. We never fabricate compensation figures.
               </div>
             </div>
           </div>

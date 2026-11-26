@@ -37,11 +37,11 @@ export function FeaturedMenuCard({
       {/* ── Left Deep Plum Accent Bar ── */}
       <div className="absolute left-0 top-0 bottom-0 w-[3.5px] bg-[#6941F5] rounded-l" />
 
-      {/* Top Template Selector Tabs (interactive preview of Hirevix resume templates) */}
+      {/* Top Template Selector Tabs (interactive preview of Hyrevix resume templates) */}
       {templates.length > 1 && (
         <div className="flex items-center gap-1.5 mb-3 pl-1 overflow-x-auto no-scrollbar">
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B6585] mr-1 shrink-0">
-            Hirevix Templates:
+            Hyrevix Templates:
           </span>
           {templates.map((tpl, idx) => (
             <button

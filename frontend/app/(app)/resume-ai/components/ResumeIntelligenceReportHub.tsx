@@ -1021,7 +1021,7 @@ export function ResumeIntelligenceReportHub({
           </div>
         </section>
 
-        {/* ── LIVE ORIGINAL VS HIREVIX COMPARISON WORKSPACE (KEY DIFFERENTIATOR) ── */}
+        {/* ── LIVE ORIGINAL VS HYREVIX COMPARISON WORKSPACE (KEY DIFFERENTIATOR) ── */}
         <section className="mt-8">
           <LiveOriginalVsHirevixWorkspace
             candidateName={candidateName}
@@ -1615,7 +1615,7 @@ export function ResumeIntelligenceReportHub({
               Ready to strengthen your resume?
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              &ldquo;Improve the highest-impact areas, tailor your profile to your target role, and continue your career journey with Hirevix.&rdquo;
+              &ldquo;Improve the highest-impact areas, tailor your profile to your target role, and continue your career journey with Hyrevix.&rdquo;
             </p>
           </div>
 

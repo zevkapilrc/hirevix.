@@ -38,7 +38,7 @@ const TIERS = [
   },
   {
     id: "pro",
-    name: "Hirevix Pro",
+    name: "Hyrevix Pro",
     badge: "Most Popular",
     price: "₹99",
     period: "/ month",

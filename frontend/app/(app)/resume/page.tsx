@@ -212,7 +212,7 @@ export default function ResumeHubPage() {
                 {/* Authority Eyebrow Pill */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E3F5] text-[#5B3FD9] text-xs font-bold uppercase tracking-wider shadow-2xs">
                   <Sparkles className="w-3.5 h-3.5 text-[#5B3FD9]" />
-                  <span>Hirevix Resume Intelligence Hub</span>
+                  <span>Hyrevix Resume Intelligence Hub</span>
                 </div>
 
                 {/* Primary Headline */}
@@ -517,7 +517,7 @@ export default function ResumeHubPage() {
                 Understand Your Resume. Improve Your Potential.
               </h2>
               <p className="mt-4 text-base sm:text-lg text-[#6B6585] leading-relaxed m-0">
-                Hirevix's proprietary intelligence engine audits your document across every vector recruiters and modern ATS platforms evaluate.
+                Hyrevix's proprietary intelligence engine audits your document across every vector recruiters and modern ATS platforms evaluate.
               </p>
             </div>
 
@@ -1232,7 +1232,7 @@ export default function ResumeHubPage() {
             </h2>
 
             <p className="mt-4 text-base sm:text-lg text-[#6B6585] max-w-2xl mx-auto leading-relaxed m-0 font-normal">
-              Join thousands of candidates who land interviews at top companies with Hirevix's Career Operating System.
+              Join thousands of candidates who land interviews at top companies with Hyrevix's Career Operating System.
             </p>
 
             {/* Dual CTAs */}
@@ -1429,7 +1429,7 @@ export default function ResumeHubPage() {
         </div>
       )}
 
-      {/* ── PRESERVED HIREVIX FOOTER ── */}
+      {/* ── PRESERVED HYREVIX FOOTER ── */}
       <HirevixFooter />
     </div>
   );

@@ -38,7 +38,7 @@ export function ResumeHealthPassportModal({
   if (!isOpen) return null;
 
   const verificationHash = "hx_live_8f2a91c4d08e7b16";
-  const shareUrl = `https://hirevix.com/passport/${verificationHash}`;
+  const shareUrl = `https://hyrevix.com/passport/${verificationHash}`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(shareUrl);
@@ -98,7 +98,7 @@ export function ResumeHealthPassportModal({
               )}
               <div>
                 <div className="font-sans text-xs font-bold text-[#17143F]">
-                  {isPublic ? "Public on Hirevix Verified Network" : "Private by Default (Secret Link Only)"}
+                  {isPublic ? "Public on Hyrevix Verified Network" : "Private by Default (Secret Link Only)"}
                 </div>
                 <div className="font-sans text-[11px] text-[#51607A]">
                   {isPublic
@@ -185,7 +185,7 @@ export function ResumeHealthPassportModal({
 
             {/* Footer Watermark */}
             <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-[#51607A]">
-              <span>Issued by Hirevix Career Operating System</span>
+              <span>Issued by Hyrevix Career Operating System</span>
               <span>Zero Hallucination Guaranteed</span>
             </div>
 

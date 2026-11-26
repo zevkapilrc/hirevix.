@@ -26,7 +26,7 @@ export default function OnboardingPage() {
 
       {/* Footer */}
       <footer className="w-full py-5 text-center text-[11px] text-[#51607A]">
-        <span>© {new Date().getFullYear()} Hirevix · Private career workspace</span>
+        <span>© {new Date().getFullYear()} Hyrevix · Private career workspace</span>
       </footer>
     </div>
   );

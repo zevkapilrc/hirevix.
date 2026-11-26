@@ -98,7 +98,7 @@ export const TemplatePreviewModalNew: React.FC<TemplatePreviewModalNewProps> = (
           {/* Left: Large Resume Document Preview */}
           <div className="flex-1 bg-[#FFFFFF] p-4 sm:p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200 overflow-hidden">
             <div className="relative w-full max-w-[480px] aspect-[1/1.414] bg-white rounded-md shadow-[0_12px_36px_rgba(0,0,0,0.12)] border border-slate-200 overflow-hidden transition-all duration-300">
-              {/* Scaled Render of Actual Hirevix Resume Engine */}
+              {/* Scaled Render of Actual Hyrevix Resume Engine */}
               <div 
                 className="w-[794px] h-[1123px] origin-top-left pointer-events-none select-none bg-white"
                 style={{
@@ -116,7 +116,7 @@ export const TemplatePreviewModalNew: React.FC<TemplatePreviewModalNewProps> = (
 
               {/* Watermark / Badge */}
               <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded text-[10px] font-mono text-[#6B6585] border border-slate-200 shadow-xs flex items-center gap-1">
-                {isPersonalized ? `✨ Personalized for ${candidateName}` : "Hirevix Verified Document"}
+                {isPersonalized ? `✨ Personalized for ${candidateName}` : "Hyrevix Verified Document"}
               </div>
             </div>
           </div>

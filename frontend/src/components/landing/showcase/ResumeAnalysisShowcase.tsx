@@ -311,7 +311,7 @@ export function ResumeAnalysisShowcase() {
               </div>
 
               <div className="pt-2 text-[10px] text-[#51607A] leading-relaxed">
-                * Illustrative sample diagnostic preview rendered from actual Hirevix 28-point deterministic screening engine rules.
+                * Illustrative sample diagnostic preview rendered from actual Hyrevix 28-point deterministic screening engine rules.
               </div>
             </div>
 

@@ -196,14 +196,14 @@ export function CareerDetailDrawer({
               </div>
             </div>
 
-            {/* Connected Hirevix Cross-Page Action Hub */}
+            {/* Connected Hyrevix Cross-Page Action Hub */}
             <div className="p-5 rounded-2xl bg-gradient-to-br from-[#FAF5F7] to-white border-2 border-[#6941F5]/20 space-y-3">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#17143F]">
                 <Sparkles size={14} />
-                <span>Connected Hirevix Ecosystem Actions</span>
+                <span>Connected Hyrevix Ecosystem Actions</span>
               </div>
               <p className="text-xs text-slate-600 m-0">
-                Take direct action for <strong>{career.title}</strong> across specialized Hirevix modules:
+                Take direct action for <strong>{career.title}</strong> across specialized Hyrevix modules:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">

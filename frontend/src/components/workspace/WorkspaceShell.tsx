@@ -320,7 +320,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                 <span>ESC Close</span>
                 <div className="ml-auto flex items-center gap-1 text-navy-900 font-semibold">
                   <Sparkles size={11} />
-                  <span>Hirevix OS</span>
+                  <span>Hyrevix OS</span>
                 </div>
               </div>
             </motion.div>

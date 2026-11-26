@@ -74,7 +74,7 @@ export function GhostCursor({ className = "", isPaused = false }: GhostCursorPro
         {/* Named Cursor Chip: Azure #1F6FEB, white text */}
         <div className="px-2 py-0.5 rounded-full bg-[#1F6FEB] text-white text-[11px] font-mono font-bold tracking-tight shadow-subtle flex items-center gap-1">
           <Sparkles size={11} className="text-[#FFC857]" />
-          <span>HIREVIX AI</span>
+          <span>HYREVIX AI</span>
         </div>
 
         {/* Click ripple effect when in 'click' stage */}

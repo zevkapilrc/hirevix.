@@ -15,7 +15,7 @@ interface PrimaryButtonProps {
 }
 
 /**
- * Hirevix PrimaryButton — Canonical Deep Navy Primary Brand CTA
+ * Hyrevix PrimaryButton — Canonical Deep Navy Primary Brand CTA
  * Features Primary Brand (#102844), Hover (#1B1535), Active/Pressed (#0B1D33), text #FFFFFF
  */
 export function PrimaryButton({

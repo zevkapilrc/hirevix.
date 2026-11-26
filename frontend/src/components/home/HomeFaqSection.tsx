@@ -8,19 +8,19 @@ import { Accordion, AccordionItem } from "@/src/components/ui/Accordion";
 const FAQ_ITEMS: AccordionItem[] = [
   {
     id: "faq-1",
-    title: "What is Hirevix?",
+    title: "What is Hyrevix?",
     content: (
       <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 leading-relaxed m-0 font-medium">
-        Hirevix is a unified AI Career Operating System designed to connect every stage of your professional journey. Rather than functioning as a standalone resume generator, Hirevix integrates deterministic 28-point ATS screening, career trajectory mapping, mock interview simulation, job application tracking, and targeted skill development into a single platform.
+        Hyrevix is a unified AI Career Operating System designed to connect every stage of your professional journey. Rather than functioning as a standalone resume generator, Hyrevix integrates deterministic 28-point ATS screening, career trajectory mapping, mock interview simulation, job application tracking, and targeted skill development into a single platform.
       </p>
     ),
   },
   {
     id: "faq-2",
-    title: "Who can use Hirevix?",
+    title: "Who can use Hyrevix?",
     content: (
       <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 leading-relaxed m-0 font-medium">
-        Hirevix is built for students, early-career software engineers, senior individual contributors, and engineering leaders who prioritize precision. Whether you are creating your first production-grade resume, benchmarking your skills against staff-level requisitions, or managing multiple interview pipelines, Hirevix provides structured tools for every stage.
+        Hyrevix is built for students, early-career software engineers, senior individual contributors, and engineering leaders who prioritize precision. Whether you are creating your first production-grade resume, benchmarking your skills against staff-level requisitions, or managing multiple interview pipelines, Hyrevix provides structured tools for every stage.
       </p>
     ),
   },
@@ -53,7 +53,7 @@ const FAQ_ITEMS: AccordionItem[] = [
   },
   {
     id: "faq-6",
-    title: "Does Hirevix provide interview preparation?",
+    title: "Does Hyrevix provide interview preparation?",
     content: (
       <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 leading-relaxed m-0 font-medium">
         Yes. Our Interview Preparation module includes role-calibrated question banks covering system design, coding architecture, and leadership behavioral scenarios. You can draft structured STAR responses and receive instant feedback on concept coverage, technical depth, and delivery clarity.
@@ -65,7 +65,7 @@ const FAQ_ITEMS: AccordionItem[] = [
     title: "Can I track job applications?",
     content: (
       <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 leading-relaxed m-0 font-medium">
-        Yes. Hirevix features a built-in Application Pipeline Kanban where you can bookmark discovered opportunities, track statuses across Saved, Applied, Screening, Interviewing, and Offer stages, and set automated follow-up reminders.
+        Yes. Hyrevix features a built-in Application Pipeline Kanban where you can bookmark discovered opportunities, track statuses across Saved, Applied, Screening, Interviewing, and Offer stages, and set automated follow-up reminders.
       </p>
     ),
   },
@@ -74,7 +74,7 @@ const FAQ_ITEMS: AccordionItem[] = [
     title: "What is included in Pro?",
     content: (
       <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 leading-relaxed m-0 font-medium">
-        Hirevix Pro includes unlimited 28-point ATS diagnostic scans with full version history, 1-click evidence-grounded STAR bullet rewrites, unlimited interview simulator sessions, Career Twin deep gap analysis, complete learning path tracks, and priority technical support.
+        Hyrevix Pro includes unlimited 28-point ATS diagnostic scans with full version history, 1-click evidence-grounded STAR bullet rewrites, unlimited interview simulator sessions, Career Twin deep gap analysis, complete learning path tracks, and priority technical support.
       </p>
     ),
   },

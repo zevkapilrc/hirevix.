@@ -63,7 +63,7 @@ export default function DifferentiatorSection() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-navy-900 font-display leading-[1.12] m-0">
-            Why serious applicants choose Hirevix over generic AI tools.
+            Why serious applicants choose Hyrevix over generic AI tools.
           </h2>
 
           <p className="font-ui text-base sm:text-lg text-[#6B6585] leading-relaxed">
@@ -85,7 +85,7 @@ export default function DifferentiatorSection() {
               Generic ChatGPT
             </div>
             <div className="hidden md:block md:col-span-3 text-left text-[#17143F] font-mono font-bold">
-              Hirevix Engine
+              Hyrevix Engine
             </div>
           </div>
 
@@ -113,7 +113,7 @@ export default function DifferentiatorSection() {
                   <span>{row.chatgpt}</span>
                 </div>
 
-                {/* Hirevix OS */}
+                {/* Hyrevix OS */}
                 <div className="col-span-12 md:col-span-3 font-medium text-navy-900 bg-navy-50/40 md:bg-transparent p-2.5 md:p-0 rounded-lg flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#3F6B50] shrink-0 mt-0.5" />
                   <span>{row.hirevix}</span>

@@ -53,7 +53,7 @@ export function CareerCopilotDrawer({
     {
       id: "init",
       sender: "copilot",
-      text: `Hello! I'm your Hirevix Career Copilot. I have analyzed your verified resume facts and target trajectory toward **${targetRole}**. How can I help guide your next move today?`,
+      text: `Hello! I'm your Hyrevix Career Copilot. I have analyzed your verified resume facts and target trajectory toward **${targetRole}**. How can I help guide your next move today?`,
       timestamp: "Just now",
     },
   ]);
@@ -91,7 +91,7 @@ export function CareerCopilotDrawer({
       } else if (lower.includes("resume") || lower.includes("ats")) {
         reply = `Your resume ATS score is **${profile.atsScore}/100**. To maximize interview callbacks, convert passive bullet points into quantifiable STAR impact metrics (e.g. "Optimized data processing pipeline by 35% using vectorized Pandas operations").`;
       } else {
-        reply = `Understood. Grounded in your profile as **${profile.currentRole || "Candidate"}** aiming for **${targetRole}**, every recommendation in your Hirevix OS is backed by verified resume evidence and live employer hiring patterns. Feel free to explore your personalized roadmap stages or attempt the verification quiz!`;
+        reply = `Understood. Grounded in your profile as **${profile.currentRole || "Candidate"}** aiming for **${targetRole}**, every recommendation in your Hyrevix OS is backed by verified resume evidence and live employer hiring patterns. Feel free to explore your personalized roadmap stages or attempt the verification quiz!`;
       }
 
       setMessages((prev) => [
@@ -125,7 +125,7 @@ export function CareerCopilotDrawer({
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                  Hirevix AI Copilot
+                  Hyrevix AI Copilot
                   <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                 </h3>
                 <span className="text-[10px] text-slate-400 font-medium">

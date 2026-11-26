@@ -17,7 +17,7 @@ export default function BillionDollarHero() {
   // Floating ambient widgets data
   const FLOATING_WIDGETS = [
     { label: "ATS Score: 96%", top: "8%", left: "-6%", delay: 0 },
-    { label: "Hirevix Neural Engine", top: "22%", right: "-8%", delay: 0.5 },
+    { label: "Hyrevix Neural Engine", top: "22%", right: "-8%", delay: 0.5 },
     { label: "Interview: 92%", top: "68%", left: "-8%", delay: 1 },
     { label: "Salary: $140K/yr", top: "78%", right: "-6%", delay: 1.5 },
     { label: "Offer Ready ★", top: "45%", right: "-12%", delay: 2 },
@@ -48,7 +48,7 @@ export default function BillionDollarHero() {
           {/* Eyebrow Badge */}
           <div className="px-4 py-1.5 rounded-full bg-[#FFF3F7] border border-[#D89AAA]/40 text-[#17143F] text-xs font-bold font-sans tracking-wide inline-flex items-center gap-2 shadow-sm">
             <Sparkles size={14} className="text-[#3D66A8]" />
-            <span>Hirevix AI Career Intelligence</span>
+            <span>Hyrevix AI Career Intelligence</span>
           </div>
 
           {/* 72px Large Hero Title */}

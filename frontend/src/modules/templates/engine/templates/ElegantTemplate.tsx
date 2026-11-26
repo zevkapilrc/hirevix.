@@ -135,7 +135,7 @@ export function ElegantTemplate({ data, theme, font, spacing, pageNumber = 1 }: 
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#171717] min-h-[1050px] grid grid-cols-1 md:grid-cols-12 ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#171717] min-h-[1050px] grid grid-cols-1 md:grid-cols-12 ${spc.fontSizeClass}`}
     >
       {/* ── LEFT COLUMN: Main Career Story (~62% width, or full width on continuation page if sidebar is complete) ── */}
       <main className={`${hasSidebarContent ? "md:col-span-8" : "md:col-span-12"} p-6 sm:p-7 space-y-4`}>

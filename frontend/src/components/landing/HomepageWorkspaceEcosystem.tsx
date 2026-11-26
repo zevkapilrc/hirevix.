@@ -95,7 +95,7 @@ export default function HomepageWorkspaceEcosystem() {
             Everything you need for your next career move.
           </h2>
           <p className="text-base sm:text-lg text-[var(--hx-text-2)] leading-relaxed">
-            From your first resume to your next interview, Hirevix brings your career workflow into one intelligent workspace.
+            From your first resume to your next interview, Hyrevix brings your career workflow into one intelligent workspace.
           </p>
         </div>
 

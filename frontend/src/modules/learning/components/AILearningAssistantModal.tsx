@@ -129,7 +129,7 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
             <div className="p-4 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-1.5 animate-fadeIn">
               <div className="flex items-center gap-1.5 font-bold text-xs text-[#0B1535]">
                 <Bot size={14} className="text-[#120D2B]" />
-                <span>Hirevix Career Guidance</span>
+                <span>Hyrevix Career Guidance</span>
               </div>
               <p className="text-xs text-[#4A5578] leading-relaxed m-0">{aiAdvice}</p>
             </div>

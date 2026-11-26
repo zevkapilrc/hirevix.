@@ -54,7 +54,7 @@ export function HomeHero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
               <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-violet-700 dark:text-violet-300">
-                HIREVIX AI · CAREER OPERATING SYSTEM
+                HYREVIX AI · CAREER OPERATING SYSTEM
               </span>
               <span className="text-ink-300 dark:text-ink-600">|</span>
               <span className="text-[11px] font-semibold text-ink-600 dark:text-ink-300 hidden sm:inline">
@@ -90,7 +90,7 @@ export function HomeHero() {
                 href="#capabilities"
                 className="glass-cockpit inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-ink-950 dark:text-white font-bold text-sm transition-all hover:bg-lavender-100/60 dark:hover:bg-ink-800 active:scale-[0.98] no-underline text-center cursor-pointer border border-border-light dark:border-border-dark"
               >
-                <span>Explore Hirevix</span>
+                <span>Explore Hyrevix</span>
                 <ChevronDown className="w-4 h-4 text-ink-400" />
               </a>
             </div>

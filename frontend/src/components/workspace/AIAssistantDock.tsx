@@ -25,7 +25,7 @@ export function AIAssistantDock() {
   const [messages, setMessages] = useState<HelixChatMessage[]>([
     {
       role: "assistant",
-      text: "Hirevix AI Copilot active. I am synced with your resume and target career trajectory. Ask me to tailor your bullets, calculate ATS score impacts, or prepare mock interview answers.",
+      text: "Hyrevix AI Copilot active. I am synced with your resume and target career trajectory. Ask me to tailor your bullets, calculate ATS score impacts, or prepare mock interview answers.",
     },
   ]);
 
@@ -125,7 +125,7 @@ export function AIAssistantDock() {
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
                 <span className="text-[11px] font-ui font-bold uppercase tracking-wider text-[#6B6585]">
-                  Hirevix AI Copilot &bull; Synced with {user?.displayName || "Candidate"}
+                  Hyrevix AI Copilot &bull; Synced with {user?.displayName || "Candidate"}
                 </span>
               </div>
               <button
@@ -149,7 +149,7 @@ export function AIAssistantDock() {
                     }`}
                   >
                     <span className="text-[10px] font-ui font-bold uppercase tracking-wider text-[#51607A]">
-                      {isUser ? "You" : "Hirevix AI"}
+                      {isUser ? "You" : "Hyrevix AI"}
                     </span>
                     <div
                       className={`p-3.5 rounded-xl text-[13px] leading-relaxed whitespace-pre-wrap ${
@@ -198,7 +198,7 @@ export function AIAssistantDock() {
               })}
               {loading && (
                 <div className="flex flex-col gap-1 max-w-[80%] mr-auto items-start animate-pulse">
-                  <span className="text-[10px] font-ui font-bold uppercase tracking-wider text-[#51607A]">Hirevix AI</span>
+                  <span className="text-[10px] font-ui font-bold uppercase tracking-wider text-[#51607A]">Hyrevix AI</span>
                   <div className="p-3.5 rounded-xl text-[13px] bg-white border border-[#E7E3F5] text-[#51607A] rounded-tl-none">
                     Analyzing profile & computing recommendations...
                   </div>

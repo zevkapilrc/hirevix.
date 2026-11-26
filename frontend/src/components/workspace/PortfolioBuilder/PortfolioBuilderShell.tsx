@@ -157,7 +157,7 @@ export function PortfolioBuilderShell() {
     </section>
 
     <footer>
-      Generated via Hirevix Career Intelligence Platform • Professional Portfolio
+      Generated via Hyrevix Career Intelligence Platform • Professional Portfolio
     </footer>
   </div>
 </body>

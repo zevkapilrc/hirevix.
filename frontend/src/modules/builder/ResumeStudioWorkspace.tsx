@@ -25,6 +25,8 @@ import { useResumeVersions, ResumeVersion } from "./useResumeVersions";
 import { useResumeHistory } from "./useResumeHistory";
 import { useAutosave } from "./useAutosave";
 import { evaluateResumeQuality } from "./qualityAssistant";
+import { extractAndAdaptResumeFile } from "./utils/uploadResumeToStudio";
+import toast from "react-hot-toast";
 
 const ALL_SECTION_KEYS = CANONICAL_SECTION_METAS.map((m) => m.key);
 
@@ -146,6 +148,32 @@ export function ResumeStudioWorkspace() {
   const [isRearrangeMode, setIsRearrangeMode] = useState(false);
   const [isVersionModalOpen, setIsVersionModalOpen] = useState(false);
   const [isPreviewVisible, setIsPreviewVisible] = useState(true);
+  const [isUploadingResume, setIsUploadingResume] = useState(false);
+
+  const handleUploadResumeFile = useCallback(
+    async (file: File) => {
+      setIsUploadingResume(true);
+      const loadingId = toast.loading(`Extracting content from ${file.name}...`);
+      try {
+        const { resumeData: extracted } = await extractAndAdaptResumeFile(file);
+        setResumeData(extracted);
+        if (extracted.personalInfo?.fullName) {
+          setDocTitle(`${extracted.personalInfo.fullName} - Resume`);
+        }
+        setActiveSection("personalInfo");
+        toast.success("Resume extracted and auto-filled into Hyrevix Studio!", {
+          id: loadingId,
+        });
+      } catch (err: any) {
+        toast.error(err?.message || "Failed to extract resume content.", {
+          id: loadingId,
+        });
+      } finally {
+        setIsUploadingResume(false);
+      }
+    },
+    [setResumeData]
+  );
 
   // Compute detected mistakes count for badge
   const mistakesCount = useMemo(() => {
@@ -379,8 +407,10 @@ export function ResumeStudioWorkspace() {
           onOpenFixMistakes={() => setIsFixMistakesOpen(true)}
           mistakesCount={mistakesCount}
           onOpenCheckAndTailor={() => setIsCheckAndTailorOpen(true)}
-          onOpenRearrange={() => setIsRearrangeMode((prev) => !prev)}
-          isRearrangeMode={isRearrangeMode}
+          onOpenRearrange={() => setIsRearrangeOpen(true)}
+          isRearrangeMode={isRearrangeOpen || isRearrangeMode}
+          onUploadResumeFile={handleUploadResumeFile}
+          isUploadingResume={isUploadingResume}
           onOpenTemplates={() => {
             setActiveRightTab("templates");
             setIsRightPanelOpen(true);

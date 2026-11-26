@@ -15,7 +15,7 @@ import {
 interface TrackData {
   name: string;
   baseSalaries: number[]; // [0-2 yrs, 3-5 yrs, 6-9 yrs, 10+ yrs]
-  optimizedBonus: number[]; // salary increase when using Hirevix
+  optimizedBonus: number[]; // salary increase when using Hyrevix
 }
 
 const ROLES: TrackData[] = [
@@ -176,7 +176,7 @@ export default function SalaryRoiCalculator() {
                   <span className="font-semibold text-[#0B1220]">{formatLPA(currentBase)}</span>
                 </div>
                 <div className="flex justify-between text-[#15803D] font-semibold">
-                  <span>Hirevix Verified Lift:</span>
+                  <span>Hyrevix Verified Lift:</span>
                   <span>+{formatLPA(currentBonus)}</span>
                 </div>
                 <div className="pt-2 border-t border-[#E7E3F5] flex justify-between font-bold text-xs text-[#0B1220]">

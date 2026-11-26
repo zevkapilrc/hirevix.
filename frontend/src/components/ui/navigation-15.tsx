@@ -61,7 +61,7 @@ export interface Navigation15Props {
 }
 
 export function Navigation15({
-  brandName = "Hirevix",
+  brandName = "Hyrevix",
   items = DEFAULT_NAV_ITEMS,
   className = "",
   showNotifications = true,
@@ -143,7 +143,7 @@ export function Navigation15({
     router.push("/");
   }, [authCtx, clearAuthStore, router]);
 
-  const userEmail = user?.email || "candidate@hirevix.ai";
+  const userEmail = user?.email || "candidate@hyrevix.ai";
   const displayName = (user as any)?.displayName || userEmail.split("@")[0] || "Candidate";
   const avatarUrl =
     (user as any)?.photoURL ||
@@ -466,7 +466,7 @@ export function Navigation15({
                       className="w-full py-2.5 rounded-md bg-[#6941F5] text-white text-xs font-medium flex items-center justify-center gap-2 no-underline shadow-xs"
                     >
                       <LogIn size={14} />
-                      <span>Sign In to Hirevix</span>
+                      <span>Sign In to Hyrevix</span>
                     </Link>
                   </div>
                 )}

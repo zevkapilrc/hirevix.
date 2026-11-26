@@ -30,7 +30,7 @@ export function AICoachSubtlePrompt({
           </div>
           <div>
             <div className="text-[12px] font-medium text-[#17143F] dark:text-[#F39EB0]">
-              HIREVIX AI
+              HYREVIX AI
             </div>
             <p className="text-[14px] text-[#111827] dark:text-neutral-200 mt-0.5 m-0 font-normal">
               &ldquo;{insightText}&rdquo;
@@ -43,7 +43,7 @@ export function AICoachSubtlePrompt({
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white dark:bg-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-750 text-[#111827] dark:text-white text-[13px] font-medium border border-[#E5E7EB] dark:border-neutral-700 transition-colors shadow-2xs shrink-0 cursor-pointer"
         >
           <MessageSquare size={14} className="text-[#17143F] dark:text-[#F39EB0]" />
-          <span>Ask HIREVIX AI</span>
+          <span>Ask HYREVIX AI</span>
         </button>
       </div>
 

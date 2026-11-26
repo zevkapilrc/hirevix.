@@ -111,7 +111,7 @@ export function SkillDrawerModal({
           <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2 font-mono text-xs">
             <div className="flex items-center gap-2 text-[#17143F] font-bold uppercase text-[11px]">
               <Sparkles size={14} className="text-[#17143F]" />
-              <span>Why Hirevix Recommends This</span>
+              <span>Why Hyrevix Recommends This</span>
             </div>
             <p className="text-slate-700 leading-relaxed font-sans text-xs">
               {skill.whyMatters}

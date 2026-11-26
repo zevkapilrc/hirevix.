@@ -119,7 +119,7 @@ export function UnifiedSignUpForm() {
       if (code === "auth/popup-closed-by-user") {
         setLocalError("Google sign-in popup was closed before completing.");
       } else if (code === "auth/popup-blocked") {
-        setLocalError("Popup was blocked by your browser. Please allow popups for Hirevix.");
+        setLocalError("Popup was blocked by your browser. Please allow popups for Hyrevix.");
       } else {
         setLocalError(err?.message || "Google sign-up could not be completed. Please retry.");
       }
@@ -152,7 +152,7 @@ export function UnifiedSignUpForm() {
       {/* ── HEADER ── */}
       <div className="space-y-1.5 text-center sm:text-left">
         <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#17143F] m-0 font-satoshi">
-          Create Your Future with Hirevix.
+          Create Your Future with Hyrevix.
         </h2>
         <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed font-sans">
           Start building your career with a connected set of intelligent tools.

@@ -36,10 +36,10 @@ const PIPELINE_11_STAGES = [
   { id: 4, title: "OCR Engine Scan", desc: "Running optical character recognition on embedded images", icon: Eye },
   { id: 5, title: "Layout Understanding", desc: "Segmenting headers, experience blocks & project grids", icon: Layers },
   { id: 6, title: "Structured Resume JSON", desc: "Mapping bullet points into high-dimensional schema", icon: FileCode },
-  { id: 7, title: "Hirevix ATS Intelligence", desc: "Simulating Workday, Taleo & Greenhouse 28-point audit", icon: Cpu },
-  { id: 8, title: "Hirevix Recruiter Review", desc: "Simulating 6-second recruiter visual eye-tracking scan", icon: Bot },
-  { id: 9, title: "Hirevix Trajectory Engine", desc: "Evaluating 3-year & 5-year promotion trajectory", icon: TrendingUp },
-  { id: 10, title: "Hirevix Job Match Engine", desc: "Matching profile against global FAANG & Unicorn job feeds", icon: Target },
+  { id: 7, title: "Hyrevix ATS Intelligence", desc: "Simulating Workday, Taleo & Greenhouse 28-point audit", icon: Cpu },
+  { id: 8, title: "Hyrevix Recruiter Review", desc: "Simulating 6-second recruiter visual eye-tracking scan", icon: Bot },
+  { id: 9, title: "Hyrevix Trajectory Engine", desc: "Evaluating 3-year & 5-year promotion trajectory", icon: TrendingUp },
+  { id: 10, title: "Hyrevix Job Match Engine", desc: "Matching profile against global FAANG & Unicorn job feeds", icon: Target },
   { id: 11, title: "Executive Report Generation", desc: "Compiling multi-agent JSON metrics into executive dashboard", icon: BarChart },
 ];
 
@@ -187,7 +187,7 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
           <div className="flex items-center justify-center gap-2">
             <Sparkles size={15} className="text-amber-300 animate-pulse" />
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose-300">
-              Hirevix Gemini Multi-Agent Workflow
+              Hyrevix Gemini Multi-Agent Workflow
             </span>
           </div>
 

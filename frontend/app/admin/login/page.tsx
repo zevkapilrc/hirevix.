@@ -217,7 +217,7 @@ export default function AdminLoginPage() {
             </h1>
             <p className="text-xs sm:text-sm text-[#51607A] m-0 mt-1.5 leading-relaxed">
               {step === 1
-                ? "Enter your verified operator credentials to access the Hirevix management console."
+                ? "Enter your verified operator credentials to access the Hyrevix management console."
                 : `Enter the 6-digit security code issued to ${email}`}
             </p>
           </div>
@@ -253,7 +253,7 @@ export default function AdminLoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@hirevix.com"
+                  placeholder="admin@hyrevix.com"
                   autoComplete="username"
                   required
                   disabled={loading}
@@ -399,7 +399,7 @@ export default function AdminLoginPage() {
           {/* Security Notice Footer */}
           <div className="mt-6 pt-5 border-t border-[#E9E2FF] text-center">
             <p className="text-[11px] text-[#51607A] m-0 leading-relaxed">
-              Protected by Hirevix Enterprise RBAC. Every administrative action, IP address, and
+              Protected by Hyrevix Enterprise RBAC. Every administrative action, IP address, and
               resource inspection is recorded in immutable audit logs.
             </p>
           </div>
@@ -408,7 +408,7 @@ export default function AdminLoginPage() {
 
       {/* ── FOOTER ── */}
       <footer className="w-full max-w-6xl mx-auto px-6 py-6 text-center text-xs text-[#51607A]">
-        Hirevix Platform Operations · High-Assurance Administrative Console · Confidential
+        Hyrevix Platform Operations · High-Assurance Administrative Console · Confidential
       </footer>
     </div>
   );

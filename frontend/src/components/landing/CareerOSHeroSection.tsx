@@ -139,7 +139,7 @@ export default function CareerOSHeroSection() {
                 <div className="w-3 h-3 rounded-full bg-emerald-400" />
               </div>
               <div className="flex-1 text-center">
-                <span className="text-xs text-[#858585] font-medium">Resume Analysis - Hirevix AI</span>
+                <span className="text-xs text-[#858585] font-medium">Resume Analysis - Hyrevix AI</span>
               </div>
             </div>
 

@@ -608,7 +608,7 @@ export function AISummaryTemplateSection() {
                   rows={7}
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
-                  placeholder="Paste job requirements here... Hirevix runs: JD Analysis ➔ Required Skills ➔ Candidate Match ➔ High-Impact AI Summary"
+                  placeholder="Paste job requirements here... Hyrevix runs: JD Analysis ➔ Required Skills ➔ Candidate Match ➔ High-Impact AI Summary"
                   className="w-full p-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#F8FAFC] focus:bg-white outline-none focus:border-[#6941F5] leading-relaxed"
                 />
 

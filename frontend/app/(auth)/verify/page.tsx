@@ -63,7 +63,7 @@ export default function VerifyPage() {
         setIsVerified(true);
         setStatusMessage({
           type: "success",
-          text: "Email address verified successfully. Welcome to Hirevix!",
+          text: "Email address verified successfully. Welcome to Hyrevix!",
         });
       } else {
         setStatusMessage({
@@ -171,7 +171,7 @@ export default function VerifyPage() {
                   Identity Verified
                 </div>
                 <p className="text-[11px] text-[#51607A] m-0">
-                  Your profile is authorized to access all Hirevix intelligence tools.
+                  Your profile is authorized to access all Hyrevix intelligence tools.
                 </p>
               </div>
             </div>

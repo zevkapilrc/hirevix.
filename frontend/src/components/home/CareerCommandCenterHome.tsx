@@ -339,7 +339,7 @@ export default function CareerCommandCenterHome() {
                 What should happen next?
               </h2>
               <p className="font-body text-xs text-[#6B6585] m-0 mt-0.5">
-                Highest leverage action recommended by the Hirevix Career Intelligence engine.
+                Highest leverage action recommended by the Hyrevix Career Intelligence engine.
               </p>
             </div>
             <span className="text-xs font-ui font-semibold text-[#17143F] bg-navy-50 px-2.5 py-0.5 rounded-[4px] border border-[#6941F5]/20">
@@ -896,7 +896,7 @@ export default function CareerCommandCenterHome() {
         </section>
 
         {/* ══════════════════════════════════════════════════════════
-            9. INLINE ASK HIREVIX AI ENTRY
+            9. INLINE ASK HYREVIX AI ENTRY
            ══════════════════════════════════════════════════════════ */}
         <section className="p-6 sm:p-7 rounded-[14px] bg-white border border-slate-200 shadow-2xs space-y-4 text-left">
           <div className="space-y-1">

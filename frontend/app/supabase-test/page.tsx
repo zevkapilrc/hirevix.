@@ -93,7 +93,7 @@ export default function SupabaseTestPage() {
             href="/"
             className="block w-full text-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold tracking-wide transition shadow-lg shadow-emerald-900/30"
           >
-            ← Return to Hirevix Dashboard
+            ← Return to Hyrevix Dashboard
           </a>
         </div>
       </div>

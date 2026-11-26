@@ -219,7 +219,7 @@ export async function POST(req: NextRequest) {
     const skillsStr = Array.isArray(skills) ? skills.join(", ") : String(skills || "");
     const projectsStr = Array.isArray(projects) ? projects.join(", ") : String(projects || "");
 
-    const systemPrompt = `You are Hirevix's World-Class AI Career & Resume Intelligence Engine.
+    const systemPrompt = `You are Hyrevix's World-Class AI Career & Resume Intelligence Engine.
 You specialize in writing Fortune 500-grade, ATS-optimized Professional Summaries and Targeted Career Objectives.
 Rules:
 1. Output ONLY a clean, valid JSON object with the requested fields.

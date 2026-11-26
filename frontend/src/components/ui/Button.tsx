@@ -15,7 +15,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 /**
  * ═══════════════════════════════════════════════════════════════
- * HIREVIX CANONICAL BUTTON PRIMITIVE — Master Spec
+ * HYREVIX CANONICAL BUTTON PRIMITIVE — Master Spec
  * Primary: #5B3FD9, hover #4A31B8, active #3A2692, with sheen sweep
  * Secondary: Surface White, hairline #E7E3F5, hover #FAF8FF
  * Ghost: Transparent, hover #F3EFFF

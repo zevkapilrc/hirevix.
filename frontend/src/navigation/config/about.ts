@@ -12,7 +12,7 @@ export const ABOUT_DROPDOWN_CONFIG: NavDropdownSection = {
   label: "About",
   href: "/about",
   categoryKey: "about",
-  headerTitle: "ABOUT HIREVIX",
+  headerTitle: "ABOUT HYREVIX",
   headerDescription: "Engineered for high-agency candidates and modern careers.",
   width: "md",
   preferredWidthPx: 440,
@@ -31,7 +31,7 @@ export const ABOUT_DROPDOWN_CONFIG: NavDropdownSection = {
         },
         {
           id: "abt-how",
-          label: "How Hirevix Works",
+          label: "How Hyrevix Works",
           description: "From 28-point resume audit to offers.",
           href: "/about#how-it-works",
           icon: Lightbulb,

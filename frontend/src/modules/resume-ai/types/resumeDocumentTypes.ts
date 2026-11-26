@@ -1,5 +1,5 @@
 /**
- * HIREVIX RESUME INTELLIGENCE DATA ARCHITECTURE V5.0
+ * HYREVIX RESUME INTELLIGENCE DATA ARCHITECTURE V5.0
  * Strict Separation: Raw Document -> Immutable Original -> Validation -> Derived Optimized -> Traceable Diff
  */
 

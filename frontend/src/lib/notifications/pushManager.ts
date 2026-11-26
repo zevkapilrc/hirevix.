@@ -93,7 +93,7 @@ export async function registerServiceWorker(): Promise<ServiceWorkerRegistration
     await navigator.serviceWorker.ready;
     return registration;
   } catch (error) {
-    console.error("[Hirevix Push] Service Worker registration failed:", error);
+    console.error("[Hyrevix Push] Service Worker registration failed:", error);
     return null;
   }
 }
@@ -162,7 +162,7 @@ export async function subscribeUserToPush(userId: string): Promise<{
 
     const deviceInfo = detectDeviceInfo();
 
-    // 5. Send subscription to Hirevix backend
+    // 5. Send subscription to Hyrevix backend
     const subRes = await fetch("/api/notifications/subscriptions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -177,7 +177,7 @@ export async function subscribeUserToPush(userId: string): Promise<{
     });
 
     if (!subRes.ok) {
-      throw new Error("Failed to register push device with Hirevix server.");
+      throw new Error("Failed to register push device with Hyrevix server.");
     }
 
     const savedData = await subRes.json();
@@ -187,7 +187,7 @@ export async function subscribeUserToPush(userId: string): Promise<{
       subscription: savedData.subscription,
     };
   } catch (error: any) {
-    console.error("[Hirevix Push] Push subscription error:", error);
+    console.error("[Hyrevix Push] Push subscription error:", error);
     return {
       success: false,
       error: error?.message || "An unexpected error occurred during push registration.",
@@ -219,7 +219,7 @@ export async function unsubscribeUserFromPush(userId: string): Promise<boolean> 
 
     return true;
   } catch (err) {
-    console.error("[Hirevix Push] Unsubscribe failed:", err);
+    console.error("[Hyrevix Push] Unsubscribe failed:", err);
     return false;
   }
 }

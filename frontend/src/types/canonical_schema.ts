@@ -1,5 +1,5 @@
 /**
- * Hirevix Career Platform - Unified Canonical Data Model V2.0
+ * Hyrevix Career Platform - Unified Canonical Data Model V2.0
  * Single Source of Truth for Resume, Career Intelligence, Jobs, Interviews, and Multi-Tenant RBAC.
  */
 

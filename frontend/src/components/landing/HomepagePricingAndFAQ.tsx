@@ -58,16 +58,16 @@ export default function HomepagePricingAndFAQ() {
 
   const faqs = [
     {
-      q: "Is Hirevix free?",
-      a: "Yes. Hirevix provides a comprehensive Free tier that includes building and exporting resumes with our full library of 15+ ATS-compliant templates, basic diagnostic scoring, and document editing with zero credit card required.",
+      q: "Is Hyrevix free?",
+      a: "Yes. Hyrevix provides a comprehensive Free tier that includes building and exporting resumes with our full library of 15+ ATS-compliant templates, basic diagnostic scoring, and document editing with zero credit card required.",
     },
     {
       q: "Can I import my existing resume?",
       a: "Yes. You can upload any existing PDF or DOCX resume. Our parser extracts your experience, education, skills, and contact details and maps them into your shared normalized profile so you can instantly switch into any template.",
     },
     {
-      q: "Are Hirevix resumes ATS-friendly?",
-      a: "Yes. Every Hirevix template is strictly designed to remain 100% ATS-readable. We do not flatten text into images or canvas. All text remains selectable vector elements verified against 28 parsing rules used by Workday, Taleo, Greenhouse, and Lever.",
+      q: "Are Hyrevix resumes ATS-friendly?",
+      a: "Yes. Every Hyrevix template is strictly designed to remain 100% ATS-readable. We do not flatten text into images or canvas. All text remains selectable vector elements verified against 28 parsing rules used by Workday, Taleo, Greenhouse, and Lever.",
     },
     {
       q: "Can I switch templates without losing my data?",
@@ -75,27 +75,27 @@ export default function HomepagePricingAndFAQ() {
     },
     {
       q: "Can AI write my resume?",
-      a: "Hirevix uses AI as a precision co-pilot rather than a hallucination engine. It assists you by turning passive task statements into quantified, high-impact achievements, suggesting relevant industry keywords, and ensuring your accomplishments are clearly communicated.",
+      a: "Hyrevix uses AI as a precision co-pilot rather than a hallucination engine. It assists you by turning passive task statements into quantified, high-impact achievements, suggesting relevant industry keywords, and ensuring your accomplishments are clearly communicated.",
     },
     {
       q: "Can I tailor my resume to a specific job?",
-      a: "Yes. In the Job Tailoring module, you can paste any target job description. Hirevix highlights matching keywords, identifies critical skill gaps, and recommends targeted resume bullet tweaks tailored directly to that role.",
+      a: "Yes. In the Job Tailoring module, you can paste any target job description. Hyrevix highlights matching keywords, identifies critical skill gaps, and recommends targeted resume bullet tweaks tailored directly to that role.",
     },
     {
       q: "Can I download my resume as a PDF?",
       a: "Yes. You can export pixel-perfect, industry-standard A4 and US Letter PDFs with selectable text, correct margins, and intelligent page breaks that prevent awkward section splits.",
     },
     {
-      q: "Does Hirevix support students and new graduates?",
+      q: "Does Hyrevix support students and new graduates?",
       a: "Yes. We offer specialized layouts for campus placement, templates that emphasize academic coursework and hackathons, and mock interview tools tailored for first-round campus hiring loops.",
     },
     {
-      q: "Does Hirevix support experienced professionals?",
+      q: "Does Hyrevix support experienced professionals?",
       a: "Yes. Senior leaders, product managers, and software architects can leverage executive templates (like Crest, Elegant, and Modern), strategic compensation benchmarks, and advanced leadership interview preparation.",
     },
     {
-      q: "Can organizations use Hirevix?",
-      a: "Yes. Universities, placement cells, and corporate recruitment teams use Hirevix Enterprise to manage cohort resume analytics, standardize applicant evaluations, and streamline career readiness outcomes.",
+      q: "Can organizations use Hyrevix?",
+      a: "Yes. Universities, placement cells, and corporate recruitment teams use Hyrevix Enterprise to manage cohort resume analytics, standardize applicant evaluations, and streamline career readiness outcomes.",
     },
   ];
 

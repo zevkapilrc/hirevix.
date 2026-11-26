@@ -94,7 +94,7 @@ export function TailoringJobMatchSection({ onTailorClick }: TailoringJobMatchSec
           <div className="space-y-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#6941F5] flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
-              Hirevix Precision Tailoring Directives
+              Hyrevix Precision Tailoring Directives
             </span>
             <ul className="space-y-2 text-xs text-navy-900">
               {TAILORING_DATA.recommendations.map((rec, idx) => (
@@ -108,7 +108,7 @@ export function TailoringJobMatchSection({ onTailorClick }: TailoringJobMatchSec
 
           <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200">
             <p className="text-[11px] text-[#6B6585] font-medium">
-              Never inject false claims. Hirevix reframes your verified engineering impact to mirror company terminology.
+              Never inject false claims. Hyrevix reframes your verified engineering impact to mirror company terminology.
             </p>
 
             <button

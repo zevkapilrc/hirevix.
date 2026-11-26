@@ -80,7 +80,7 @@ export function Profile1({
     customEmail ||
     user?.email ||
     profile?.personalInfo?.email ||
-    "candidate@hirevix.ai";
+    "candidate@hyrevix.ai";
 
   const displayName =
     customName ||

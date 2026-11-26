@@ -282,7 +282,7 @@ export const OUTCOMES_DATA: TestimonialItem[] = [
     role: "Financial Analyst (B.Com)",
     company: "Landed @ Deloitte Advisory",
     atsScoreJump: "58% → 94%",
-    quote: "Hirevix recognized my financial modeling, Excel VBA, and auditing competencies instead of treating my resume like an engineering applicant. Shortlisted in 2 weeks.",
+    quote: "Hyrevix recognized my financial modeling, Excel VBA, and auditing competencies instead of treating my resume like an engineering applicant. Shortlisted in 2 weeks.",
     verified: true
   },
   {
@@ -308,28 +308,28 @@ export const OUTCOMES_DATA: TestimonialItem[] = [
 /* ── 7. FAQ DATA (10 CONCISE, FACTUAL QUESTIONS) ── */
 export const FAQ_DATA: FAQItem[] = [
   {
-    question: "Is Hirevix only a resume builder?",
-    answer: "No. Hirevix is a full AI Career Operating System. In addition to building ATS-friendly resumes, it analyzes section quality with Hirevix AI, simulates Taleo/Workday parsers, runs mock interview practice, maps 5-year career roadmaps, and ranks live job matches."
+    question: "Is Hyrevix only a resume builder?",
+    answer: "No. Hyrevix is a full AI Career Operating System. In addition to building ATS-friendly resumes, it analyzes section quality with Hyrevix AI, simulates Taleo/Workday parsers, runs mock interview practice, maps 5-year career roadmaps, and ranks live job matches."
   },
   {
     question: "Can I upload my existing resume?",
-    answer: "Yes. You can upload any PDF or DOCX resume. Hirevix's multi-stage parser extracts your contact details, work experience, projects, education, and technical skills automatically."
+    answer: "Yes. You can upload any PDF or DOCX resume. Hyrevix's multi-stage parser extracts your contact details, work experience, projects, education, and technical skills automatically."
   },
   {
-    question: "Does Hirevix guarantee ATS approval or job interviews?",
-    answer: "No. Hirevix cannot guarantee interviews or ATS approval. It helps identify formatting risks, missing keywords, unquantified bullets, and structure issues to improve application clarity and relevance."
+    question: "Does Hyrevix guarantee ATS approval or job interviews?",
+    answer: "No. Hyrevix cannot guarantee interviews or ATS approval. It helps identify formatting risks, missing keywords, unquantified bullets, and structure issues to improve application clarity and relevance."
   },
   {
-    question: "Will Hirevix invent fake experience or skills on my resume?",
-    answer: "No. Hirevix enforces a strict evidence-backed AI policy. It only optimizes and reframes information present in your uploaded content or explicitly provided by you."
+    question: "Will Hyrevix invent fake experience or skills on my resume?",
+    answer: "No. Hyrevix enforces a strict evidence-backed AI policy. It only optimizes and reframes information present in your uploaded content or explicitly provided by you."
   },
   {
     question: "Can I tailor my resume to a specific job description?",
-    answer: "Yes. You can paste any target job description. Hirevix compares required skills, preferred qualifications, and keyword density against your resume to generate a tailored match report."
+    answer: "Yes. You can paste any target job description. Hyrevix compares required skills, preferred qualifications, and keyword density against your resume to generate a tailored match report."
   },
   {
-    question: "Is Hirevix suitable for students and fresh graduates?",
-    answer: "Yes. Hirevix includes student-focused templates and guidance tailored for capstone projects, academic coursework, hackathons, and entry-level internship applications."
+    question: "Is Hyrevix suitable for students and fresh graduates?",
+    answer: "Yes. Hyrevix includes student-focused templates and guidance tailored for capstone projects, academic coursework, hackathons, and entry-level internship applications."
   },
   {
     question: "Which file formats are supported for download?",
@@ -340,8 +340,8 @@ export const FAQ_DATA: FAQItem[] = [
     answer: "Your resumes are stored securely using encrypted storage and account privacy controls. You can delete your uploaded files and generated reports at any time."
   },
   {
-    question: "Is Hirevix free to use?",
-    answer: "Yes. Hirevix offers a free tier that includes 10-category ATS resume audits, section scoring, template previews, and basic recommendations."
+    question: "Is Hyrevix free to use?",
+    answer: "Yes. Hyrevix offers a free tier that includes 10-category ATS resume audits, section scoring, template previews, and basic recommendations."
   },
   {
     question: "What is included in the Pro plan?",

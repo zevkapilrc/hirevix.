@@ -19,11 +19,11 @@ export interface Hero19Props {
 }
 
 export default function Hero19({
-  badgeText = "Hirevix AI v3.2 · Enterprise Candidate Intelligence",
+  badgeText = "Hyrevix AI v3.2 · Enterprise Candidate Intelligence",
   headlinePrefix = "The AI Operating System for",
   headlineEmphasis = "Your Career Velocity",
   headlineSuffix = "and Interview Success",
-  subheadline = "Hirevix AI powered 10-category ATS parser audit, STAR bullet rewrites, and 1-click tailored executive resume templates.",
+  subheadline = "Hyrevix AI powered 10-category ATS parser audit, STAR bullet rewrites, and 1-click tailored executive resume templates.",
   primaryCtaText = "Analyze Resume Free →",
   primaryCtaHref = "/resume-ai",
   secondaryCtaText = "Explore Templates",

@@ -111,7 +111,7 @@ export default function JobMatchSection() {
                     Automated Tailoring
                   </span>
                   <p className="font-ui text-xs text-[#E5DED3] leading-relaxed">
-                    Hirevix generates customized resume versions tailored to the exact keyword vocabulary and responsibility matrix of each target role.
+                    Hyrevix generates customized resume versions tailored to the exact keyword vocabulary and responsibility matrix of each target role.
                   </p>
                 </div>
 

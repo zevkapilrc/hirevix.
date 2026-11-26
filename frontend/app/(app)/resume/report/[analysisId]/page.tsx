@@ -455,7 +455,7 @@ export default function ResumeReportPage() {
         }
       } catch (err: any) {
         console.error("[ResumeReport] Fetch error:", err);
-        setError("Unable to connect to the Hirevix analysis service. Please check your connection or retry.");
+        setError("Unable to connect to the Hyrevix analysis service. Please check your connection or retry.");
       }
 
       setLoading(false);
@@ -2146,7 +2146,7 @@ export default function ResumeReportPage() {
                 Full Report Always Free. Pro Unlocks Volume &amp; Voice.
               </h4>
               <p className="text-xs text-[#51607A] mt-2.5 leading-relaxed m-0">
-                No blurred bait cards or paywall surprises. Free users get full deterministic reports and 1-click fixes. Hirevix Pro unlocks live speech-to-text mock interviews, unlimited JD tailoring, and multi-version tracking.
+                No blurred bait cards or paywall surprises. Free users get full deterministic reports and 1-click fixes. Hyrevix Pro unlocks live speech-to-text mock interviews, unlimited JD tailoring, and multi-version tracking.
               </p>
 
               <div className="mt-4 space-y-2 text-xs text-[#51607A]">

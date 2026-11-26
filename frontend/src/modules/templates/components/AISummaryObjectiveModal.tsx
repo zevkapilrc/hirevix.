@@ -653,7 +653,7 @@ export function AISummaryObjectiveModal({
                           {uploadedFileName ? `Loaded: ${uploadedFileName}` : "Upload Resume (PDF / DOCX / TXT)"}
                         </h4>
                         <p className="text-[11px] text-[#51607A] m-0 mb-3">
-                          Hirevix AI extracts your skills, work achievements, and education to craft an authentic summary.
+                          Hyrevix AI extracts your skills, work achievements, and education to craft an authentic summary.
                         </p>
                         <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#0B1D33] text-white text-xs font-bold cursor-pointer transition-colors shadow-2xs">
                           <span>{uploadedFileName ? "Replace File" : "Select Resume File"}</span>
@@ -721,14 +721,14 @@ export function AISummaryObjectiveModal({
                         rows={6}
                         value={jobDescription}
                         onChange={(e) => setJobDescription(e.target.value)}
-                        placeholder="Paste the target job description here... (Hirevix will analyze required qualifications, core technologies, and match them with your profile)"
+                        placeholder="Paste the target job description here... (Hyrevix will analyze required qualifications, core technologies, and match them with your profile)"
                         className="w-full p-3 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#F8FAFC] focus:bg-white outline-none focus:border-[#6941F5] focus:ring-1 focus:ring-[#6941F5]/20 leading-relaxed"
                       />
 
                       <div className="p-3 rounded-xl bg-[#EEE9E0]/50 border border-[#6941F5]/20 flex items-start gap-2.5">
                         <Zap size={16} className="text-[#17143F] shrink-0 mt-0.5" />
                         <div className="text-[11px] text-[#17143F] leading-normal">
-                          <strong>JD Alignment Engine:</strong> Hirevix will extract key requirements from this JD, map them against your skills ({skills.slice(0, 4).join(", ")}), and construct a summary that scores 95%+ on the employer&apos;s ATS parser.
+                          <strong>JD Alignment Engine:</strong> Hyrevix will extract key requirements from this JD, map them against your skills ({skills.slice(0, 4).join(", ")}), and construct a summary that scores 95%+ on the employer&apos;s ATS parser.
                         </div>
                       </div>
                     </div>

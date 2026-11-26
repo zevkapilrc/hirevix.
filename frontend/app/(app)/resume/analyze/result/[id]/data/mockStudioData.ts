@@ -1,5 +1,5 @@
 // =======================================================================
-// HIREVIX RESUME INTELLIGENCE STUDIO DATA MODEL
+// HYREVIX RESUME INTELLIGENCE STUDIO DATA MODEL
 // Comprehensive intelligence data for Kapil Sharma (AI Engineer)
 // Zero em-dashes anywhere in text, diffs, or code comments
 // =======================================================================
@@ -196,7 +196,7 @@ export const RESUME_STORY = {
 
 export const ATS_INTERPRETATION_DATA = {
   confidence: 96,
-  summary: "Hirevix can correctly identify all primary sections, chronology, and technical skills in this resume.",
+  summary: "Hyrevix can correctly identify all primary sections, chronology, and technical skills in this resume.",
   blocks: [
     { label: "NAME", parsedText: "KAPIL SHARMA", status: "success" as const, note: "Correctly parsed from top typographic header" },
     { label: "ROLE", parsedText: "AI & Data Science Student", status: "success" as const, note: "Extracted from subtitle" },

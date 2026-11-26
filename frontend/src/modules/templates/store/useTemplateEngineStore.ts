@@ -145,7 +145,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       headerAlignment: "left",
       customColor: undefined,
       backgroundPattern: "plain",
-      showWatermark: false,
+      showWatermark: true,
       signatureUrl: undefined,
       signatureType: "none",
 
@@ -246,7 +246,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
           customColor: undefined,
           themeId: "royal-blue",
           backgroundPattern: "plain",
-          showWatermark: false,
+          showWatermark: true,
           signatureUrl: undefined,
           signatureType: "none",
         }),

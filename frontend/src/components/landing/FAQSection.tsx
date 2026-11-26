@@ -11,9 +11,9 @@ interface FAQItem {
 
 const FAQ_DATA: FAQItem[] = [
   {
-    question: "Is Hirevix only a resume builder, or a full career platform?",
+    question: "Is Hyrevix only a resume builder, or a full career platform?",
     answer:
-      "Hirevix is an end-to-end AI Career Platform. Beyond creating ATS-compliant resumes, it audits 28 layout vectors, runs adaptive multi-turn AI interview simulations, constructs 5-phase career trajectories, and calculates semantic job match percentages.",
+      "Hyrevix is an end-to-end AI Career Platform. Beyond creating ATS-compliant resumes, it audits 28 layout vectors, runs adaptive multi-turn AI interview simulations, constructs 5-phase career trajectories, and calculates semantic job match percentages.",
   },
   {
     question: "Can I upload my existing PDF or Word resume?",
@@ -21,22 +21,22 @@ const FAQ_DATA: FAQItem[] = [
       "Yes. Upload any PDF or DOCX file. Our parser extracts work experience, projects, education, and technical stacks within 10 seconds without corrupting formatting.",
   },
   {
-    question: "Will Hirevix invent fake achievements or hallucinate?",
+    question: "Will Hyrevix invent fake achievements or hallucinate?",
     answer:
-      "No. Hirevix enforces a strict anti-hallucination policy. It only enhances, quantifies, and structures evidence already present in your background. Every suggestion cites exact sentence-level reasoning.",
+      "No. Hyrevix enforces a strict anti-hallucination policy. It only enhances, quantifies, and structures evidence already present in your background. Every suggestion cites exact sentence-level reasoning.",
   },
   {
-    question: "Is Hirevix suitable for non-tech backgrounds?",
+    question: "Is Hyrevix suitable for non-tech backgrounds?",
     answer:
-      "Absolutely. Hirevix has dedicated navigators for Commerce (B.Com/BBA), Core Engineering (Mech/Civil/ECE), Life Sciences, Humanities & Arts, and Self-Taught career switchers.",
+      "Absolutely. Hyrevix has dedicated navigators for Commerce (B.Com/BBA), Core Engineering (Mech/Civil/ECE), Life Sciences, Humanities & Arts, and Self-Taught career switchers.",
   },
   {
     question: "How do AI Interview Arenas differ from question banks?",
     answer:
-      "Unlike static question banks, Hirevix's 15 arenas are multi-turn conversational simulations. The AI challenges weak assumptions, asks probing follow-ups, and scores answers with explainable Rubric Evidence Maps.",
+      "Unlike static question banks, Hyrevix's 15 arenas are multi-turn conversational simulations. The AI challenges weak assumptions, asks probing follow-ups, and scores answers with explainable Rubric Evidence Maps.",
   },
   {
-    question: "How does Hirevix protect my data?",
+    question: "How does Hyrevix protect my data?",
     answer:
       "Your documents are protected with 256-bit TLS 1.3 encryption and processed in memory-only sandboxes. We never sell your resume to recruiters, never index your data, and never use it to train public AI models. You can permanently wipe everything with 1 click.",
   },
@@ -48,7 +48,7 @@ const FAQ_DATA: FAQItem[] = [
   {
     question: "Can I tailor my resume to a specific job posting?",
     answer:
-      "Yes - paste any job description. Hirevix calculates your Match Score, highlights missing keywords, and automatically rewrites relevant bullet points to align with the role.",
+      "Yes - paste any job description. Hyrevix calculates your Match Score, highlights missing keywords, and automatically rewrites relevant bullet points to align with the role.",
   },
 ];
 
@@ -75,7 +75,7 @@ export default function FAQSection() {
             <span className="italic text-[#17143F]">questions</span>
           </h2>
           <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed">
-            Everything you need to know about Hirevix.
+            Everything you need to know about Hyrevix.
           </p>
         </motion.div>
 

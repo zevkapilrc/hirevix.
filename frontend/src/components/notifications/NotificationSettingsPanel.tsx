@@ -253,7 +253,7 @@ export function NotificationSettingsPanel() {
             <span>Quiet Hours & Smart Timing</span>
           </h3>
           <p className="text-xs text-slate-500 m-0">
-            Hirevix pauses non-critical notifications during your rest hours:
+            Hyrevix pauses non-critical notifications during your rest hours:
           </p>
         </div>
 

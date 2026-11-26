@@ -19,7 +19,7 @@ const SIZES = {
 };
 
 /**
- * Hirevix Signature Logo:
+ * Hyrevix Signature Logo:
  * Wordmark "hirevix" in Fraunces, lowercase, with the "v" as a small wine check/arrow notch (path-forward mark).
  * Favicon = wine rounded square with white "v".
  */

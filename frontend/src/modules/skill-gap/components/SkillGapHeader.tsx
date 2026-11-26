@@ -47,7 +47,7 @@ export const SkillGapHeader: React.FC<SkillGapHeaderProps> = ({
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold font-mono uppercase tracking-wider text-[#120D2B] bg-navy-50 px-3 py-1 rounded-full border border-slate-200 flex items-center gap-1.5 shadow-xs">
               <Sparkles size={11} className="text-[#120D2B]" />
-              <span>Hirevix Career Intelligence</span>
+              <span>Hyrevix Career Intelligence</span>
             </span>
             <span className="text-xs text-slate-300">•</span>
             <span className="text-xs text-[#6B6585] font-medium">Competency Benchmarking</span>

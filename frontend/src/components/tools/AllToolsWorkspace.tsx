@@ -596,7 +596,7 @@ export function AllToolsWorkspace() {
               Deterministic Rubrics over Generative Guesswork
             </h3>
             <p className="text-xs text-[#51607A] leading-relaxed m-0">
-              Every Hirevix tool operates with deterministic rules and clear criteria citations. We never hallucinate credentials, never sell candidate data, and build all tools to export clean, standard formats.
+              Every Hyrevix tool operates with deterministic rules and clear criteria citations. We never hallucinate credentials, never sell candidate data, and build all tools to export clean, standard formats.
             </p>
           </div>
 

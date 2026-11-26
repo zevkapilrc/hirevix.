@@ -138,7 +138,7 @@ export function InterviewOverview({
         />
       </div>
 
-      {/* ── 6. SUBTLE HIREVIX AI COACH ENTRY ──────────────────────── */}
+      {/* ── 6. SUBTLE HYREVIX AI COACH ENTRY ──────────────────────── */}
       <AICoachSubtlePrompt
         targetRole={targetRole}
         insightText="Based on your recent practice, system design is your biggest opportunity."

@@ -372,7 +372,7 @@ export function InterviewSessionRoom({
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#172B45]">Hirevix AI Interviewer</span>
+                  <span className="text-xs font-bold text-[#172B45]">Hyrevix AI Interviewer</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EFEBFA] text-[#6352B8] border border-[#DCD6F7] font-semibold">
                     AI Lead
                   </span>

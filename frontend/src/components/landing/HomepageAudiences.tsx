@@ -77,7 +77,7 @@ export default function HomepageAudiences() {
                   From classroom to career.
                 </h3>
                 <p className="text-sm text-[var(--hx-text-2)] leading-relaxed mb-6">
-                  Turn coursework, hackathons, and student projects into recruiter-grade proof of competency. Hirevix helps you bridge the gap between academic theory and high-demand hiring requirements.
+                  Turn coursework, hackathons, and student projects into recruiter-grade proof of competency. Hyrevix helps you bridge the gap between academic theory and high-demand hiring requirements.
                 </p>
 
                 <ul className="space-y-3 mb-8">

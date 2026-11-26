@@ -3,7 +3,7 @@ import { Caveat } from "next/font/google";
 
 /**
  * ═══════════════════════════════════════════════════════════════
- * HIREVIX CANONICAL TYPOGRAPHY SYSTEM
+ * HYREVIX CANONICAL TYPOGRAPHY SYSTEM
  * - Satoshi: Primary brand & display typeface (Fontshare / ITF)
  * - General Sans: Primary product interface & body (Fontshare / ITF)
  * - Geist Mono: Monospaced technical typography (Vercel)

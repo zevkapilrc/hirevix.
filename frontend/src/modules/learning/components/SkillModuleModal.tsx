@@ -213,7 +213,7 @@ export const SkillModuleModal: React.FC<SkillModuleModalProps> = ({
                 ))
               ) : (
                 <div className="p-8 text-center bg-[#F5F7FC] rounded-xl border border-dashed border-[#E9E2FF] text-xs text-[#4A5578]">
-                  Ready to test your {skill} knowledge? Use the Hirevix Interview Arena to simulate technical interview questions.
+                  Ready to test your {skill} knowledge? Use the Hyrevix Interview Arena to simulate technical interview questions.
                 </div>
               )}
             </div>

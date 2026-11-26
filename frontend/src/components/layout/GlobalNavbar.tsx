@@ -34,7 +34,7 @@ export function isRouteActive(pathname: string, href: string): boolean {
 export const BrandMark = ExecutiveCartTieLogo;
 
 /* ═══════════════════════════════════════════════════════════════
-   HIREVIX CONTEXT-AWARE INTELLIGENT NAVIGATION SYSTEM
+   HYREVIX CONTEXT-AWARE INTELLIGENT NAVIGATION SYSTEM
    Mode A: Marketing / Public Navbar (Home, Pricing, About, etc.)
    Mode B: Product / Career Navbar (Resume, Career, Learning, Jobs, Interview, Tools)
    + Page-level Contextual Secondary Navigation

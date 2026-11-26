@@ -525,7 +525,7 @@ export default function HirevixTemplateGallery() {
               Need a tailored resume for a specific job posting?
             </h4>
             <p className="text-xs text-[#6B7280]">
-              Hirevix AI matches your experience directly against job descriptions to suggest custom keywords.
+              Hyrevix AI matches your experience directly against job descriptions to suggest custom keywords.
             </p>
           </div>
 

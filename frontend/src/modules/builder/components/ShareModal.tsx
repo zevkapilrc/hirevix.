@@ -29,7 +29,7 @@ export function ShareModal({
 
   const shareUrl = typeof window !== "undefined"
     ? `${window.location.origin}/resume/view/preview-token-7x9q`
-    : "https://hirevix.ai/resume/view/preview-token-7x9q";
+    : "https://hyrevix.ai/resume/view/preview-token-7x9q";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(shareUrl);

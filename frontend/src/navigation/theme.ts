@@ -1,4 +1,4 @@
-// HIREVIX NAVIGATION DESIGN SYSTEM & COLOR SPECIFICATIONS
+// HYREVIX NAVIGATION DESIGN SYSTEM & COLOR SPECIFICATIONS
 // Aligned with tokens.css, tokens.ts & tailwind.config.ts
 
 import {

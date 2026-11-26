@@ -18,7 +18,7 @@ export interface DrawerProps {
 }
 
 /**
- * Hirevix Drawer Primitive — Locked System v3.0
+ * Hyrevix Drawer Primitive — Locked System v3.0
  * Pure white surface, 1px #E5EAF1 border, wine-tinted shadow.
  * Motion: 200ms backdrop fade, spring slide-in with focus containment.
  */

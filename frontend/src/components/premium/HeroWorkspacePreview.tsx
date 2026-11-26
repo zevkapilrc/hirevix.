@@ -301,7 +301,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
               </div>
               <div>
                 <div className="text-[11px] font-bold text-text-primary">Resume Analysis</div>
-                <div className="text-[9px] text-text-muted">Powered by Hirevix AI</div>
+                <div className="text-[9px] text-text-muted">Powered by Hyrevix AI</div>
               </div>
             </div>
             <div

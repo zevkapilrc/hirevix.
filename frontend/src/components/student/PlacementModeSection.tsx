@@ -41,7 +41,7 @@ const DEFAULT_PHASES: CampusPhase[] = [
     timeline: "September – October",
     tasks: [
       "Complete 50 LeetCode Medium problems in dynamic programming and trees.",
-      "Clear Hirevix 30-min Speed Aptitude Assessment benchmark.",
+      "Clear Hyrevix 30-min Speed Aptitude Assessment benchmark.",
       "Calibrate speed for HackerRank / CodeChef platform assessments.",
     ],
     completed: true,

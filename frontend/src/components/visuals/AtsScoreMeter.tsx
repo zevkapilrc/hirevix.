@@ -91,7 +91,7 @@ export function AtsScoreMeter({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F7FF] border border-[#DDD6FE] text-[#6D4AFF] text-xs font-bold uppercase tracking-wider mb-2 shadow-xs">
             <span className="text-[#6D4AFF]">✦</span>
-            <span>HIREVIX INTELLIGENCE ATS ENGINE</span>
+            <span>HYREVIX INTELLIGENCE ATS ENGINE</span>
           </div>
           <h2 className="font-heading text-2xl font-bold text-[#0B1220] tracking-tight">
             ATS Compatibility Score Matrix

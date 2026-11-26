@@ -27,7 +27,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Karan Patel",
     role: "Infrastructure Engineer",
     company: "Stripe",
-    quote: "I was tired of generic AI resume generators that hallucinated fake achievements. Hirevix forced me to document the actual Kafka replication lag we solved. Recruiters noticed the difference immediately.",
+    quote: "I was tired of generic AI resume generators that hallucinated fake achievements. Hyrevix forced me to document the actual Kafka replication lag we solved. Recruiters noticed the difference immediately.",
     verifiedPlacement: "Verified Placement 2024",
     avatarVariant: "indigo",
   },

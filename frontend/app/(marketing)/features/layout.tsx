@@ -438,7 +438,7 @@ export default function FeaturesLayout({ children }: { children: React.ReactNode
             {!sidebarCollapsed && (
               <div className="flex items-center gap-2">
                 <Brain size={14} className="text-[#17143F]" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#172B45]">Hirevix Suite</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#172B45]">Hyrevix Suite</span>
               </div>
             )}
             <button

@@ -94,7 +94,7 @@ export default function HomepageDashboardPreview() {
 
             <div className="px-3.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 font-mono text-[11px] shadow-2xs flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>hirevix.com/app/command-center</span>
+              <span>hyrevix.com/app/command-center</span>
             </div>
 
             <div className="flex items-center gap-2.5 text-slate-500">

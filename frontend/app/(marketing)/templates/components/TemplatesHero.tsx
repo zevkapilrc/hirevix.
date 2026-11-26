@@ -40,7 +40,7 @@ export const TemplatesHero: React.FC<TemplatesHeroProps> = ({
         <div className="inline-flex items-center gap-2 mb-3.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-slate-200 shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />
           <span className="font-ui text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#17143F]">
-            Hirevix Professional Design Library
+            Hyrevix Professional Design Library
           </span>
         </div>
 

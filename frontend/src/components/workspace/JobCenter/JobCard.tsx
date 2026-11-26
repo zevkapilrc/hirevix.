@@ -315,7 +315,7 @@ export function JobCard({ job }: { job: Job }) {
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-sm text-[#A91F42]">✦</span>
-                      <span className="text-[11px] font-mono font-bold text-[#F5F1F2] uppercase tracking-wider">Hirevix AI Resume Suggestions</span>
+                      <span className="text-[11px] font-mono font-bold text-[#F5F1F2] uppercase tracking-wider">Hyrevix AI Resume Suggestions</span>
                     </div>
                     {job.resumeTips.map((tip, i) => (
                       <div key={i} className="rounded-[10px] bg-[#141114] border border-[#261A20] p-3 flex items-start gap-3">

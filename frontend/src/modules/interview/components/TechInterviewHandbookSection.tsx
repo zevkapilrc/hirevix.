@@ -34,7 +34,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
             Curated Free Interview Resources
           </h2>
           <p className="text-xs text-[#6B6585] mt-0.5">
-            Battle-tested open-source guides curated from the industry-standard Tech Interview Handbook by Yangshun Tay, enhanced with Hirevix personalizations.
+            Battle-tested open-source guides curated from the industry-standard Tech Interview Handbook by Yangshun Tay, enhanced with Hyrevix personalizations.
           </p>
         </div>
       </div>
@@ -46,7 +46,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
             Open-Source Attribution Notice:
           </span>
           <p className="text-[#6B6585] text-[11px] leading-relaxed">
-            Resources below reference public educational materials created by <strong>Yangshun Tay</strong> and the open-source contributors of <strong>Tech Interview Handbook</strong>. Hirevix personalizes and maps these study guides to your active Skill Gap profile.
+            Resources below reference public educational materials created by <strong>Yangshun Tay</strong> and the open-source contributors of <strong>Tech Interview Handbook</strong>. Hyrevix personalizes and maps these study guides to your active Skill Gap profile.
           </p>
         </div>
 
@@ -104,10 +104,10 @@ export const TechInterviewHandbookSection: React.FC = () => {
                 </p>
               </div>
 
-              {/* Hirevix Recommendation Layer */}
+              {/* Hyrevix Recommendation Layer */}
               <div className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1 text-xs">
                 <span className="font-bold text-[#120D2B] text-[11px] block">
-                  Why Hirevix Recommends This:
+                  Why Hyrevix Recommends This:
                 </span>
                 <p className="text-[#6B6585] text-[11px] leading-snug">
                   {res.whyHirevixRecommends}
@@ -150,7 +150,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
               <div className="space-y-0.5">
                 <div className="flex items-center gap-1.5 text-[#120D2B] text-xs font-bold">
                   <Sparkles size={13} />
-                  <span>Hirevix AI Study Assistant</span>
+                  <span>Hyrevix AI Study Assistant</span>
                 </div>
                 <h3 className="text-base font-extrabold text-[#1B1535]">
                   Concept Breakdown: {activeExplainModal.title}
@@ -166,7 +166,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
 
             <div className="space-y-3 text-xs text-[#6B6585] leading-relaxed">
               <p>
-                Here is how Hirevix AI synthesizes this topic for high-retention interview prep:
+                Here is how Hyrevix AI synthesizes this topic for high-retention interview prep:
               </p>
 
               <div className="bg-[#EEE9E0]/40 p-3.5 rounded-xl border border-[#E7E3F5] space-y-2">

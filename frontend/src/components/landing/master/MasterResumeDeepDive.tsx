@@ -64,7 +64,7 @@ export function MasterResumeDeepDive() {
             </h2>
 
             <p className="font-sans text-base text-[#475569] leading-relaxed max-w-lg m-0">
-              Most resume checkers show a vague score, forty generic complaints, and a paywall. Hirevix evaluates your document across 28 deterministic parser checks, ranks your highest-leverage fixes, and shows you exactly what line to change.
+              Most resume checkers show a vague score, forty generic complaints, and a paywall. Hyrevix evaluates your document across 28 deterministic parser checks, ranks your highest-leverage fixes, and shows you exactly what line to change.
             </p>
 
             <ul className="space-y-3.5 pt-2 list-none p-0 m-0">

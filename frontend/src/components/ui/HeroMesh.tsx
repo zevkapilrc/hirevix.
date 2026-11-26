@@ -14,7 +14,7 @@ export interface HeroMeshProps {
 }
 
 /**
- * Hirevix HeroMesh — Official Deep Wine & Warm Ivory Architecture
+ * Hyrevix HeroMesh — Official Deep Wine & Warm Ivory Architecture
  * Features Pure White Canvas (#FFFFFF), Soft Plum Tints (#F4F6F9), fine borders (#E7E3F5),
  * and architectural hairline curves in restrained rose (#E5457B) & muted gold (#F59E0B).
  */

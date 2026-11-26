@@ -110,7 +110,7 @@ export function HirevixResumeWorkspace({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-[#3D66A8] dark:text-rose-400 text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles size={14} />
-            <span>Hirevix Live Intelligence Suite v4.5</span>
+            <span>Hyrevix Live Intelligence Suite v4.5</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             Interactive AI Resume Workspace

@@ -18,7 +18,7 @@ const TECHNICAL_PILLARS = [
     title: "Anti-Hallucination Guarantee",
     subtitle: "Zero Fabricated Facts",
     description:
-      "If a competency, company, or metric is not present in your uploaded resume, Hirevix strictly reports 'Not mentioned'. We never infer phantom knowledge or fabricate unverified statistics.",
+      "If a competency, company, or metric is not present in your uploaded resume, Hyrevix strictly reports 'Not mentioned'. We never infer phantom knowledge or fabricate unverified statistics.",
     badge: "Strict Evidence-First",
   },
   {
@@ -72,7 +72,7 @@ export default function DarkBurgundyShowcaseSection() {
           </h2>
           <p className="text-base sm:text-lg text-[#FFFCF7]/80 mt-4 leading-relaxed">
             Most career tools rely on generic LLM prompts that hallucinate skills and invent fake metrics.
-            Hirevix is engineered with deterministic parsing, multi-column geometry, and verifiable evidence.
+            Hyrevix is engineered with deterministic parsing, multi-column geometry, and verifiable evidence.
           </p>
         </div>
 

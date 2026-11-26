@@ -152,7 +152,7 @@ export const TOOLS_MEGA_MENU: MegaMenuConfig = {
   label: "Tools",
   featured: {
     tag: "CAREER OPERATING SYSTEM",
-    title: "Hirevix Intelligence Hub",
+    title: "Hyrevix Intelligence Hub",
     description: "One unified career intelligence layer powering resume scoring, tailored job matching, interview rehearsal, and verified skill blueprints.",
     href: "/resume-ai",
     actionLabel: "Open Hub",
@@ -256,7 +256,7 @@ export const ORGANIZATIONS_MEGA_MENU: MegaMenuConfig = {
   label: "Organizations",
   featured: {
     tag: "INSTITUTIONAL PARTNERSHIP",
-    title: "Hirevix for Enterprise",
+    title: "Hyrevix for Enterprise",
     description: "Empower your students or workforce with career intelligence, verified skills analytics, and automated screening.",
     href: "/enterprise",
     actionLabel: "Explore Enterprise",

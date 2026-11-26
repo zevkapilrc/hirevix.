@@ -31,7 +31,7 @@ export default function RefundPolicyPage() {
             Refund &amp; Cancellation Policy
           </h1>
           <p className="text-base sm:text-lg text-[#51607A] leading-relaxed m-0">
-            We believe in honest, friction-free billing. If you are not satisfied with Hirevix Pro, cancellation and refunds are straightforward.
+            We believe in honest, friction-free billing. If you are not satisfied with Hyrevix Pro, cancellation and refunds are straightforward.
           </p>
           <div className="text-xs font-mono text-[#51607A]">
             Last updated: October 2026 · Effective across all active subscriptions
@@ -44,12 +44,12 @@ export default function RefundPolicyPage() {
               1. 7-Day Money-Back Guarantee
             </h2>
             <p className="m-0">
-              If you purchase a Hirevix Pro monthly or annual plan and find that our ATS analysis, interview preparation, or career intelligence tools did not deliver clear value, you are eligible for a 100% full refund within 7 days of your initial purchase date.
+              If you purchase a Hyrevix Pro monthly or annual plan and find that our ATS analysis, interview preparation, or career intelligence tools did not deliver clear value, you are eligible for a 100% full refund within 7 days of your initial purchase date.
             </p>
             <p className="m-0">
               No lengthy interrogation forms or phone calls required. Simply write to our support team at{" "}
-              <a href="mailto:support@hirevix.com" className="text-[#6941F5] font-semibold underline">
-                support@hirevix.com
+              <a href="mailto:support@hyrevix.com" className="text-[#6941F5] font-semibold underline">
+                support@hyrevix.com
               </a>{" "}
               from the email address associated with your account with your invoice or transaction ID.
             </p>
@@ -99,7 +99,7 @@ export default function RefundPolicyPage() {
               For any questions regarding billing disputes, invoice copies, GST receipts, or refund status:
             </p>
             <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] text-xs space-y-1">
-              <div><strong className="text-[#17143F]">Email:</strong> support@hirevix.com</div>
+              <div><strong className="text-[#17143F]">Email:</strong> support@hyrevix.com</div>
               <div><strong className="text-[#17143F]">Operating Hours:</strong> Monday – Saturday, 9:00 AM – 7:00 PM IST</div>
               <div><strong className="text-[#17143F]">Typical Response Time:</strong> Under 4 business hours</div>
             </div>

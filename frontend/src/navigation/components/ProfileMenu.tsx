@@ -184,7 +184,7 @@ export function ProfileMenu({
         }}
       >
         <div className="hx-profile-card select-none">
-          {/* 1. Geometric Faceted Cover Header with Hirevix Luxury Editorial Palette */}
+          {/* 1. Geometric Faceted Cover Header with Hyrevix Luxury Editorial Palette */}
           <div className="hx-profile-card__img">
             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">
               <defs>

@@ -271,10 +271,10 @@ function TickSlider({
             })}
           </div>
 
-          {/* Enhancv-style Emerald Pill Thumb */}
+          {/* Hyrevix Purple Pill Thumb */}
           <div
             style={{ left: `${pct}%` }}
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-[19px] rounded-full bg-[#10B981] border border-[#059669] shadow-xs flex items-center justify-center pointer-events-none transition-all duration-100"
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-[19px] rounded-full bg-[#6941F5] border border-[#5427D9] shadow-xs flex items-center justify-center pointer-events-none transition-all duration-100"
           >
             <span className="w-[2px] h-2 rounded-full bg-white/95" />
           </div>
@@ -295,7 +295,7 @@ function TickSlider({
           type="button"
           disabled={value >= max}
           onClick={() => onChange(Math.min(max, value + 1))}
-          className="text-[#475569] hover:text-[#0F172A] disabled:opacity-30 bg-transparent border-none cursor-pointer p-0.5 inline-flex items-center gap-0.5 shrink-0"
+          className="text-[#0F172A] hover:text-[#6941F5] disabled:opacity-30 bg-transparent border-none cursor-pointer p-0.5 inline-flex items-center gap-0.5 shrink-0"
           aria-label="Increase"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -425,7 +425,7 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
                   setThemeId(preset.id);
                 }}
                 className={`w-9 h-9 rounded-full p-[3.5px] transition-transform cursor-pointer flex items-center justify-center border-none mx-auto ${
-                  isSelected ? "scale-105 ring-2 ring-offset-1 ring-[#10B981]" : "hover:scale-105"
+                  isSelected ? "scale-105 ring-2 ring-offset-1 ring-[#6941F5]" : "hover:scale-105"
                 }`}
                 style={{ backgroundColor: preset.ring }}
                 title={preset.label}
@@ -496,12 +496,12 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
                     }}
                     className={`w-full px-3 py-1.5 rounded-md text-left text-xs flex items-center justify-between transition-colors cursor-pointer border-none ${
                       isSelected
-                        ? "bg-[#ECFDF5] text-[#059669] font-bold"
+                        ? "bg-[#FAF8FF] text-[#6941F5] font-bold"
                         : "bg-transparent hover:bg-[#F8FAFC] text-[#0F172A]"
                     }`}
                   >
                     <span style={{ fontFamily: f.id }}>{f.name}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#10B981]" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-[#6941F5]" />}
                   </button>
                 );
               })}
@@ -558,7 +558,7 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
                   onClick={() => setColumnLayout(col.id as ColumnLayoutVariant)}
                   className={`w-full h-11 rounded-md p-1 flex gap-1 items-stretch transition-all cursor-pointer bg-white ${
                     isSelected
-                      ? "border-2 border-[#10B981] ring-2 ring-[#10B981]/20"
+                      ? "border-2 border-[#6941F5] ring-2 ring-[#6941F5]/20"
                       : "border border-[#CBD5E1] hover:border-[#94A3B8]"
                   }`}
                   title={`Layout ${col.num}`}
@@ -566,7 +566,7 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
                   <div className={`${col.left} rounded-[2px]`} />
                   <div
                     className={`${col.right} rounded-[2px] ${
-                      isSelected ? "!bg-[#10B981]" : ""
+                      isSelected ? "!bg-[#6941F5]" : ""
                     }`}
                   />
                 </button>
@@ -775,7 +775,7 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
                 onClick={() => setBackgroundPattern(bg.id)}
                 className={`aspect-square rounded-[4px] overflow-hidden transition-all cursor-pointer p-0 bg-white ${
                   isSelected
-                    ? "ring-2 ring-[#10B981] border border-[#10B981]"
+                    ? "ring-2 ring-[#6941F5] border border-[#6941F5]"
                     : "border border-[#E2E8F0] hover:border-[#94A3B8]"
                 }`}
                 title={bg.label}
@@ -835,24 +835,29 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
         )}
       </div>
 
-      {/* ── BLOCK 7: BRANDING FOOTER ── */}
-      <div className="px-4 py-3.5 pb-16 flex items-center justify-center gap-2.5">
-        <Crown className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]/30 shrink-0" />
-        <span className="text-xs font-medium text-[#334155]">Branding</span>
+      {/* ── BLOCK 7: ALWAYS-ON HYREVIX STUDIO BRANDING FOOTER ── */}
+      <div className="px-4 py-3.5 pb-16 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <Crown className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]/30 shrink-0" />
+          <div className="min-w-0">
+            <span className="text-[11.5px] font-bold text-[#0F172A] block truncate">
+              Made in Hyrevix Studio
+            </span>
+            <span className="text-[9.5px] font-medium text-[#64748B] block">
+              Branding • Always On
+            </span>
+          </div>
+        </div>
         <button
           type="button"
           role="switch"
-          aria-checked={showWatermark}
-          onClick={() => setShowWatermark(!showWatermark)}
-          className={`w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer border-none ${
-            showWatermark ? "bg-[#10B981]" : "bg-[#CBD5E1]"
-          }`}
+          aria-checked={true}
+          disabled
+          onClick={() => setShowWatermark(true)}
+          className="w-9 h-5 rounded-full p-0.5 transition-colors cursor-default border-none bg-[#6941F5] shrink-0"
+          title="Made in Hyrevix Studio branding is always active"
         >
-          <div
-            className={`w-4 h-4 rounded-full bg-white shadow-2xs transition-transform ${
-              showWatermark ? "translate-x-4" : "translate-x-0"
-            }`}
-          />
+          <div className="w-4 h-4 rounded-full bg-white shadow-2xs translate-x-4" />
         </button>
       </div>
     </div>

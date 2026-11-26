@@ -78,7 +78,7 @@ const INITIAL_GREETING: HelixMessage = {
   ],
   evidence: {
     facts: [
-      "Hirevix Career Intelligence engine connected",
+      "Hyrevix Career Intelligence engine connected",
       "Real-time ATS parsing and scoring synchronized",
     ],
     inferences: [

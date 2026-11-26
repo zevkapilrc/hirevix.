@@ -120,12 +120,12 @@ export function AIInsightsActionPlan({
   return (
     <section className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-xs space-y-8">
       
-      {/* ── 1. HIREVIX AI STRATEGIC INTELLIGENCE ── */}
+      {/* ── 1. HYREVIX AI STRATEGIC INTELLIGENCE ── */}
       <div className="space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-purple-700">
             <Sparkles size={14} className="text-purple-600" />
-            <span>Hirevix Strategic Intelligence</span>
+            <span>Hyrevix Strategic Intelligence</span>
           </div>
 
           <span className="text-xs text-slate-400 font-mono">

@@ -28,7 +28,7 @@ export default function ProductWalkthroughSection() {
             A complete career toolkit. Zero guesswork.
           </h2>
           <p className="text-base text-[#6B7280] leading-relaxed">
-            Every feature in Hirevix is designed around verifiable evidence and actionable recruiter feedback - taking you from first draft to final offer.
+            Every feature in Hyrevix is designed around verifiable evidence and actionable recruiter feedback - taking you from first draft to final offer.
           </p>
         </div>
 

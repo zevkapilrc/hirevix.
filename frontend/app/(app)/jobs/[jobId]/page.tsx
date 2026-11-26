@@ -708,7 +708,7 @@ export default function JobDetailPage() {
                 <div className="p-3 bg-[#FAF9F7] rounded-xl border border-[#E5E2DC] text-[11px] text-slate-500 flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>
-                    Hirevix will automatically log this application under your <strong>Application Tracker</strong> as{" "}
+                    Hyrevix will automatically log this application under your <strong>Application Tracker</strong> as{" "}
                     <strong>&quot;Applied&quot;</strong>.
                   </span>
                 </div>

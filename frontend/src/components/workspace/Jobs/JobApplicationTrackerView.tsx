@@ -72,7 +72,7 @@ export function JobApplicationTrackerView() {
 
   const handleSendFeedback = (jobId: string) => {
     if (!feedbackText.trim()) return;
-    toast.success("Outcome feedback recorded! Hirevix will tune your preparation.");
+    toast.success("Outcome feedback recorded! Hyrevix will tune your preparation.");
     setFeedbackJobId(null);
     setFeedbackText("");
   };
@@ -312,7 +312,7 @@ export function JobApplicationTrackerView() {
                     {isFeedbackOpen ? (
                       <div className="space-y-2 pt-1">
                         <p className="text-[11px] text-[#D97706]">
-                          What technical questions or skill gaps were emphasized by the interviewer? Hirevix uses this to personalize future preparation.
+                          What technical questions or skill gaps were emphasized by the interviewer? Hyrevix uses this to personalize future preparation.
                         </p>
                         <input
                           type="text"

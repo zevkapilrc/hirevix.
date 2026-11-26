@@ -27,7 +27,7 @@ export default function HomepageOrganizationsTeaser() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-white tracking-tight leading-[1.15] m-0">
-              Hirevix for Universities and Enterprises
+              Hyrevix for Universities and Enterprises
             </h2>
 
             <p className="text-base text-zinc-300 leading-relaxed max-w-xl font-normal m-0">

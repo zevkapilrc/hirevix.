@@ -85,7 +85,7 @@ export function HvLoader({
 }
 
 /** Full-page overlay loader shown during route transitions */
-export function PageLoader({ text = "Loading Hirevix AI..." }: { text?: string }) {
+export function PageLoader({ text = "Loading Hyrevix AI..." }: { text?: string }) {
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white/90 dark:bg-ink-950/90 backdrop-blur-md transition-all">
       <div

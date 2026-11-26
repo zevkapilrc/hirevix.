@@ -321,7 +321,7 @@ export const CORE_PRINCIPLES: Principle[] = [
     number: "01",
     title: "Evidence over Invention",
     statement: "AI should highlight your real achievements - never fabricate experience.",
-    description: "We believe in honest, evidence-grounded career intelligence. Hirevix extracts and sharpens the value of what you have actually built, rather than hallucinating false qualifications.",
+    description: "We believe in honest, evidence-grounded career intelligence. Hyrevix extracts and sharpens the value of what you have actually built, rather than hallucinating false qualifications.",
   },
   {
     number: "02",
@@ -333,7 +333,7 @@ export const CORE_PRINCIPLES: Principle[] = [
     number: "03",
     title: "Action over Overload",
     statement: "Knowing what you lack is useless without a structured plan to fix it.",
-    description: "Instead of generic feedback, Hirevix provides step-by-step milestones, curated resources, and keystone projects to bridge every identified gap.",
+    description: "Instead of generic feedback, Hyrevix provides step-by-step milestones, curated resources, and keystone projects to bridge every identified gap.",
   },
   {
     number: "04",

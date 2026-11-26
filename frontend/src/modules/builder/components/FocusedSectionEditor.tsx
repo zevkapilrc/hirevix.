@@ -199,17 +199,17 @@ export function FocusedSectionEditor({
 
   return (
     <div className={`flex-1 flex flex-col h-full overflow-hidden bg-white ${className}`}>
-      {/* ── Section Header Bar (Exact h-11 / 44px) ── */}
+      {/* ── Section Header Bar (Exact h-11 / 44px — Crisp Dark Icons) ── */}
       <div className="h-11 px-4 border-b border-[#E2E8F0] bg-white flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-6 h-6 rounded-md bg-[#F0ECFF] flex items-center justify-center text-[#6941F5] shrink-0">
-            <Icon className="w-3.5 h-3.5" />
+          <div className="w-6 h-6 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] shrink-0">
+            <Icon className="w-3.5 h-3.5 text-[#0F172A] stroke-[2.2]" />
           </div>
           <div className="min-w-0 flex items-center gap-2 flex-1">
             <h1 data-testid="section-editor-heading" className="text-xs sm:text-[13px] font-bold text-[#0F172A] whitespace-nowrap shrink-0">
               {sectionMeta.title}
             </h1>
-            <span className="text-[11px] text-[#64748B] hidden xl:inline truncate">
+            <span className="text-[11px] text-[#475569] hidden xl:inline truncate">
               • {sectionMeta.description}
             </span>
           </div>
@@ -220,9 +220,9 @@ export function FocusedSectionEditor({
             type="button"
             data-testid="section-ai-polish-btn"
             onClick={handleGlobalSectionAI}
-            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#6941F5]/25 text-[11px] font-semibold transition-all shadow-2xs cursor-pointer group shrink-0"
+            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-[#0F172A] hover:bg-[#6941F5] text-white border border-[#0F172A] text-[11px] font-semibold transition-all shadow-2xs cursor-pointer group shrink-0"
           >
-            <Sparkles className="w-3 h-3 text-[#6941F5] group-hover:text-white transition-colors" />
+            <Sparkles className="w-3 h-3 text-white transition-colors" />
             <span>AI Polish</span>
           </button>
         )}

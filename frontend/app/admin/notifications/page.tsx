@@ -271,8 +271,8 @@ export default function AdminNotificationsPage() {
                 >
                   <option value="ALL">All Registered Users</option>
                   <option value="FREE">Free Tier Users</option>
-                  <option value="PRO">Hirevix Pro Members</option>
-                  <option value="PRO_PLUS">Hirevix Pro+ Members</option>
+                  <option value="PRO">Hyrevix Pro Members</option>
+                  <option value="PRO_PLUS">Hyrevix Pro+ Members</option>
                   <option value="INACTIVE_7D">Inactive 7+ Days</option>
                   <option value="INACTIVE_14D">Inactive 14+ Days</option>
                 </select>

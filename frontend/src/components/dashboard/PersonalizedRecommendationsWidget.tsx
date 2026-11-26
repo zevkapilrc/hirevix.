@@ -251,7 +251,7 @@ export function PersonalizedRecommendationsWidget({ className = "" }: Personaliz
 
       {/* Footer footer link */}
       <div className="mt-4 pt-3 border-t border-[#E9E2FF] flex items-center justify-between text-xs text-[#51607A]">
-        <span>Powered by Hirevix Multi-Signal Intelligence</span>
+        <span>Powered by Hyrevix Multi-Signal Intelligence</span>
         <Link
           href="/recommendations"
           className="text-[#6941F5] font-semibold hover:underline"

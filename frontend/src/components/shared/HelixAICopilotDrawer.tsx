@@ -401,7 +401,7 @@ export default function HelixAICopilotDrawer({
               </div>
               <div className="flex items-center justify-between mt-1.5 px-1 text-[10px] text-[#94A3B8] font-mono">
                 <span>Enter to send · Shift+Enter for new line</span>
-                <span>Hirevix Career Intelligence</span>
+                <span>Hyrevix Career Intelligence</span>
               </div>
             </div>
           </motion.div>

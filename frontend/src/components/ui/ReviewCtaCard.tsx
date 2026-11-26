@@ -31,7 +31,7 @@ export function ReviewCtaCard({ className }: ReviewCtaCardProps) {
           Share your outcome
         </h3>
         <p className="font-ui text-xs text-[#EAE4DB] max-w-[220px] leading-relaxed">
-          Tell us how Hirevix helped your ATS conversion and campus placements.
+          Tell us how Hyrevix helped your ATS conversion and campus placements.
         </p>
       </div>
 

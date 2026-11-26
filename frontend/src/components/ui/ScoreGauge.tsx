@@ -15,7 +15,7 @@ export interface ScoreGaugeProps {
 }
 
 /**
- * HIREVIX ScoreGauge Component
+ * HYREVIX ScoreGauge Component
  * - Semi-circle or full circular SVG gauge
  * - Fraunces serif display score number inside
  * - Geist Mono label

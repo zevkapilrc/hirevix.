@@ -17,7 +17,7 @@ export interface ProgressProps {
 }
 
 /**
- * Hirevix Progress Primitive — Locked System v3.0
+ * Hyrevix Progress Primitive — Locked System v3.0
  * Smooth spring/ease fill on track #F4F6F9.
  */
 export const Progress: React.FC<ProgressProps> = ({

@@ -249,7 +249,7 @@ export default function InteractiveBulletOptimizer() {
             </span>
           </div>
 
-          {/* Right Column: The Calibrated Hirevix Impact Bullet */}
+          {/* Right Column: The Calibrated Hyrevix Impact Bullet */}
           <motion.div
             key={`after-${activeExample.id}-${isOptimized}`}
             initial={{ opacity: 0, y: 15 }}
@@ -264,7 +264,7 @@ export default function InteractiveBulletOptimizer() {
               <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
                 <div className="flex items-center gap-2 text-xs font-bold font-mono text-emerald-700 uppercase tracking-wider">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span>After: Hirevix XYZ Impact Bullet</span>
+                  <span>After: Hyrevix XYZ Impact Bullet</span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-mono font-bold border border-emerald-300">
                   ATS Score: {activeExample.after.score}%
@@ -330,7 +330,7 @@ export default function InteractiveBulletOptimizer() {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFFCF7] hover:bg-[#EEE9E0] border border-[#E7E3F5] text-sm font-semibold text-[#1B1535] shadow-xs hover:border-[#E7E3F5] transition-all"
           >
             <FileCheck size={16} className="text-[#17143F]" />
-            <span>Optimize your own resume bullets with Hirevix AI for free →</span>
+            <span>Optimize your own resume bullets with Hyrevix AI for free →</span>
           </Link>
         </div>
       </div>

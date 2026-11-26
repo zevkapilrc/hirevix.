@@ -69,6 +69,8 @@ interface StudioHeaderProps {
   onChangeZoom?: (zoom: number) => void;
   paperSize?: PaperSize;
   onChangePaperSize?: (size: PaperSize) => void;
+  onUploadResumeFile?: (file: File) => void;
+  isUploadingResume?: boolean;
 }
 
 export function StudioHeader({
@@ -103,10 +105,13 @@ export function StudioHeader({
   onChangeZoom,
   paperSize = "a4",
   onChangePaperSize,
+  onUploadResumeFile,
+  isUploadingResume = false,
 }: StudioHeaderProps) {
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [tempTitle, setTempTitle] = useState(docTitle);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   const handleTitleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -196,13 +201,13 @@ export function StudioHeader({
           <Link
             href="/dashboard"
             className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90"
-            title="Hirevix Resume Studio"
+            title="Hyrevix Resume Studio"
           >
             <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#6941F5] flex items-center justify-center text-white shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 fill-white/20" />
             </div>
             <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#0F172A]">
-              HIREVIX
+              HYREVIX
             </span>
           </Link>
 
@@ -258,14 +263,53 @@ export function StudioHeader({
 
         {/* Right: Upload Resume, ATS Score, Download PDF & More */}
         <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href="/resume/analyze"
-            className="hidden lg:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-semibold transition-all whitespace-nowrap"
-            title="Upload an existing PDF or DOCX resume to parse and populate"
-          >
-            <Upload className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span>Upload Resume</span>
-          </Link>
+          {onUploadResumeFile ? (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                data-testid="studio-upload-resume-input"
+                accept=".pdf,.docx,.doc,.txt,.png,.jpg,.jpeg,.webp"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    onUploadResumeFile(file);
+                    e.target.value = "";
+                  }
+                }}
+              />
+              <button
+                type="button"
+                data-testid="studio-upload-resume-btn"
+                disabled={isUploadingResume}
+                onClick={() => fileInputRef.current?.click()}
+                className="hidden lg:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#0F172A] border border-[#E2E8F0] hover:border-[#6941F5]/40 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer disabled:opacity-60"
+                title="Upload PDF/DOCX resume to extract & auto-fill all sections"
+              >
+                {isUploadingResume ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 text-[#6941F5] animate-spin" />
+                    <span>Extracting...</span>
+                  </>
+                ) : (
+                  <>
+                    <Upload className="w-3.5 h-3.5 text-[#6941F5]" />
+                    <span>Upload Resume</span>
+                  </>
+                )}
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/resume/analyze"
+              className="hidden lg:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-semibold transition-all whitespace-nowrap"
+              title="Upload an existing PDF or DOCX resume to parse and populate"
+            >
+              <Upload className="w-3.5 h-3.5 text-[#6941F5]" />
+              <span>Upload Resume</span>
+            </Link>
+          )}
 
           <button
             type="button"
@@ -511,18 +555,9 @@ export function StudioHeader({
               </button>
               <button
                 type="button"
-                onClick={() => onChangeZoom(33)}
-                className={`px-1.5 py-0.5 rounded text-[10px] font-bold border-none cursor-pointer transition-all ${
-                  zoom === 33 ? "bg-[#2563EB] text-white" : "bg-transparent text-[#64748B] hover:text-[#0F172A]"
-                }`}
-              >
-                33%
-              </button>
-              <button
-                type="button"
                 onClick={() => onChangeZoom(80)}
                 className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border-none cursor-pointer transition-all ${
-                  zoom === 80 ? "bg-[#2563EB] text-white" : "bg-transparent text-[#64748B] hover:text-[#0F172A]"
+                  zoom === 80 ? "bg-[#6941F5] text-white" : "bg-transparent text-[#64748B] hover:text-[#0F172A]"
                 }`}
               >
                 Fit

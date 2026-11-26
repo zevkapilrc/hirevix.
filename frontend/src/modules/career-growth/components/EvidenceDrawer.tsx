@@ -117,7 +117,7 @@ export function EvidenceDrawer({ isOpen, onClose, evidence }: EvidenceDrawerProp
             <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 text-xs text-blue-900 leading-relaxed">
               <span className="font-bold flex items-center gap-1 mb-1">
                 <Sparkles size={13} className="text-blue-600" />
-                Why Hirevix Verified This:
+                Why Hyrevix Verified This:
               </span>
               This competency is confirmed through explicit semantic extraction from your verified uploaded document. It has been validated against industry skill taxonomy frameworks.
             </div>

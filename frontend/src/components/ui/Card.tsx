@@ -23,7 +23,7 @@ export function IconChip({ icon: Icon, className = "" }: { icon: any; className?
 }
 
 /**
- * Hirevix Canonical Card Primitive
+ * Hyrevix Canonical Card Primitive
  * Clean white surface, 1px line border, single soft purple shadow
  * Area tints strictly for product pillar coding (lavender, mint, peach, sky)
  */

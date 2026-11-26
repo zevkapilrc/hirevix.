@@ -126,7 +126,7 @@ export function OriginalVsHirevixModal({
           const nextStatus = item.status === "applied" ? "rejected" : "applied";
           toast.success(
             nextStatus === "applied"
-              ? "Hirevix enhancement accepted!"
+              ? "Hyrevix enhancement accepted!"
               : "Reverted to original snippet."
           );
           return { ...item, status: nextStatus };
@@ -138,11 +138,11 @@ export function OriginalVsHirevixModal({
 
   const handleApplyAll = () => {
     setDiffs((prev) => prev.map((item) => ({ ...item, status: "applied" })));
-    toast.success("All 5 Hirevix AI enhancements successfully applied!");
+    toast.success("All 5 Hyrevix AI enhancements successfully applied!");
   };
 
   const handleCopyEnhanced = () => {
-    const textToCopy = `=== HIREVIX AI OPTIMIZED RESUME ===
+    const textToCopy = `=== HYREVIX AI OPTIMIZED RESUME ===
 ${candidateName.toUpperCase()} | ${targetRole}
 
 SUMMARY:
@@ -175,7 +175,7 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-serif font-bold text-navy-900 tracking-tight">
-                  Original Document vs Hirevix AI Enhanced
+                  Original Document vs Hyrevix AI Enhanced
                 </h3>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FAF8FF] text-[#16A34A] border border-[#10B981]/30">
                   Interactive Live Diff
@@ -216,7 +216,7 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
             </div>
             <ArrowRight className="w-4 h-4 text-[#6B6585] hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="text-[#6B6585] font-medium">Hirevix Enhanced:</span>
+              <span className="text-[#6B6585] font-medium">Hyrevix Enhanced:</span>
               <span className="font-mono font-bold text-[#10B981] bg-[#FAF8FF]/15 px-2 py-0.5 rounded border border-[#10B981]/40">
                 96% ATS (+24 pts)
               </span>
@@ -374,14 +374,14 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                   </div>
                 </div>
 
-                {/* Right: Hirevix AI Enhanced Column */}
+                {/* Right: Hyrevix AI Enhanced Column */}
                 <div className="rounded-2xl border border-emerald-300 bg-white p-5 space-y-4 shadow-sm relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none" />
 
                   <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="text-sm font-black text-slate-900">Hirevix AI Enhanced Version</span>
+                      <span className="text-sm font-black text-slate-900">Hyrevix AI Enhanced Version</span>
                     </div>
                     <span className="font-mono text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded border border-emerald-300">
                       96% ATS · STAR Certified
@@ -472,17 +472,17 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                     onChange={(e) => setSliderPosition(Number(e.target.value))}
                     className="w-64 accent-[#6941F5] cursor-ew-resize"
                   />
-                  <span className="text-xs font-bold text-[#16A34A]">After: Hirevix (96%)</span>
+                  <span className="text-xs font-bold text-[#16A34A]">After: Hyrevix (96%)</span>
                 </div>
               </div>
 
               <div className="relative rounded-2xl border border-slate-200 bg-white shadow-md overflow-hidden min-h-[360px] p-6">
-                {/* Background Layer: Hirevix Enhanced */}
+                {/* Background Layer: Hyrevix Enhanced */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-black text-emerald-900 flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4 text-emerald-600" />
-                      Hirevix AI Enhanced Document
+                      Hyrevix AI Enhanced Document
                     </span>
                     <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                       96% Commercial Score
@@ -592,7 +592,7 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                       </div>
 
                       <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Hirevix AI Enhanced</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Hyrevix AI Enhanced</span>
                         <p className="text-slate-900 font-medium leading-relaxed">{diff.enhancedText}</p>
                       </div>
                     </div>

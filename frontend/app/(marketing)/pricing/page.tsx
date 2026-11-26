@@ -350,7 +350,7 @@ export default function PricingPage() {
     },
     {
       q: "Can I cancel my subscription?",
-      a: "Because Hirevix utilizes transparent payments rather than lock-in auto-debits, you have complete control. If you choose not to renew at the end of your 30-day period, your account simply returns to the Free plan with zero cancellation fees or penalties.",
+      a: "Because Hyrevix utilizes transparent payments rather than lock-in auto-debits, you have complete control. If you choose not to renew at the end of your 30-day period, your account simply returns to the Free plan with zero cancellation fees or penalties.",
     },
     {
       q: "What happens to my data if I change plans?",
@@ -358,7 +358,7 @@ export default function PricingPage() {
     },
     {
       q: "Is my payment secure?",
-      a: "Yes. All transactions are encrypted with bank-grade TLS protocols and processed through licensed, RBI-compliant payment infrastructure. Hirevix never stores sensitive bank passwords, UPI PINs, or card CVVs.",
+      a: "Yes. All transactions are encrypted with bank-grade TLS protocols and processed through licensed, RBI-compliant payment infrastructure. Hyrevix never stores sensitive bank passwords, UPI PINs, or card CVVs.",
     },
   ];
 
@@ -403,7 +403,7 @@ export default function PricingPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-[#51607A] leading-relaxed m-0 font-['General_Sans',sans-serif]">
-              Choose the right Hirevix experience for your career journey, from getting started to empowering an entire organization.
+              Choose the right Hyrevix experience for your career journey, from getting started to empowering an entire organization.
             </p>
 
             <p className="text-xs sm:text-sm text-[#6941F5] font-semibold m-0">
@@ -497,7 +497,7 @@ export default function PricingPage() {
             {/* Card CTA */}
             <div className="mt-8 pt-6 border-t border-[#E9E2FF] space-y-2">
               <p className="text-[11px] text-center font-medium text-[#51607A] m-0">
-                Ideal for students and individuals exploring Hirevix
+                Ideal for students and individuals exploring Hyrevix
               </p>
               <Link href="/register" className="block no-underline">
                 <button
@@ -717,7 +717,7 @@ export default function PricingPage() {
 
         </div>
 
-        {/* ── 04. WHY HIREVIX / VALUE SECTION ── */}
+        {/* ── 04. WHY HYREVIX / VALUE SECTION ── */}
         <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs text-left space-y-8">
           <div className="max-w-3xl space-y-2">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
@@ -727,7 +727,7 @@ export default function PricingPage() {
               One Connected Platform. Every Step of Your Career.
             </h2>
             <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-              Traditional job tools treat resume writing, learning, and job hunting as isolated events. Hirevix binds every capability into a single intelligence loop where progress in one domain accelerates every other.
+              Traditional job tools treat resume writing, learning, and job hunting as isolated events. Hyrevix binds every capability into a single intelligence loop where progress in one domain accelerates every other.
             </p>
           </div>
 
@@ -977,7 +977,7 @@ export default function PricingPage() {
               Your Next Career Move Starts Here.
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed m-0 font-['General_Sans',sans-serif]">
-              Build your skills, strengthen your profile and discover opportunities with Hirevix.
+              Build your skills, strengthen your profile and discover opportunities with Hyrevix.
             </p>
             <div className="pt-3">
               <Link href="/register" className="inline-block no-underline">

@@ -215,7 +215,7 @@ export function ReviewStepScreen({
             <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">
               <li>Export in PDF for job application portals.</li>
               <li>Use DOCX if recruiter explicitly asks for editable Word file.</li>
-              <li>Practice role-specific mock questions on Hirevix Interview Prep.</li>
+              <li>Practice role-specific mock questions on Hyrevix Interview Prep.</li>
             </ul>
           </div>
         </div>

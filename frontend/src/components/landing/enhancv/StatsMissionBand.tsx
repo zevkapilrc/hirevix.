@@ -56,13 +56,13 @@ export function StatsMissionBand() {
         {/* Mission Statement Paragraph */}
         <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
           <span className="text-xs font-mono font-medium tracking-wide text-[var(--wine-800)] bg-[var(--wine-50)] px-3.5 py-1 rounded-full border border-[var(--hairline)] inline-block mb-3.5">
-            The Hirevix Architecture
+            The Hyrevix Architecture
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--text-1)] tracking-tight leading-snug mb-5">
             Engineered for applicants who value factual rigor over AI hype.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed font-normal">
-            Career advancement should never depend on whether an uncalibrated optical parser scrambles your layout. Hirevix replaces guesswork with transparent mathematical auditing, verified single-column geometry, and evidence-grounded AI tools.
+            Career advancement should never depend on whether an uncalibrated optical parser scrambles your layout. Hyrevix replaces guesswork with transparent mathematical auditing, verified single-column geometry, and evidence-grounded AI tools.
           </p>
         </div>
 

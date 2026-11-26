@@ -92,7 +92,7 @@ export const TECH_INTERVIEW_HANDBOOK_RESOURCES: TechInterviewHandbookResource[] 
     url: "https://www.techinterviewhandbook.org/resume/",
     isFree: true,
     attribution: "Open-source reference curated from Tech Interview Handbook by Yangshun Tay.",
-    whyHirevixRecommends: "Connects directly with Hirevix Resume AI to ensure candidate bullets are quantifiable and defensible during technical deep-dives.",
+    whyHirevixRecommends: "Connects directly with Hyrevix Resume AI to ensure candidate bullets are quantifiable and defensible during technical deep-dives.",
     whatYouWillLearn: [
       "The XYZ bullet formula: 'Accomplished [X] as measured by [Y] by doing [Z]'",
       "Eliminating ATS parsing traps and visual noise",

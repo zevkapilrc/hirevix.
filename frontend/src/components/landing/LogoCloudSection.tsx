@@ -37,7 +37,7 @@ export default function LogoCloudSection() {
           className="text-center"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#6B7280]">
-            Hirevix-prepared candidates land offers at
+            Hyrevix-prepared candidates land offers at
           </p>
         </motion.div>
 

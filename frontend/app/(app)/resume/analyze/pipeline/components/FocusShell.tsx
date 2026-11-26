@@ -102,7 +102,7 @@ export function FocusShell({
               H
             </div>
             <span className="font-bold text-sm tracking-tight text-[#172B45] hidden sm:inline">
-              Hirevix
+              Hyrevix
             </span>
           </Link>
 

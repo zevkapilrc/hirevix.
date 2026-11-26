@@ -64,7 +64,7 @@ export function AtsLaserScanSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-[var(--wine-100)]/80 leading-relaxed font-normal m-0">
-              Enterprise applicant tracking systems don&apos;t read like recruiters. They strip complex geometry, evaluate glyph encoding, and fail on two-column layouts. Hirevix calibrates both readability vectors simultaneously.
+              Enterprise applicant tracking systems don&apos;t read like recruiters. They strip complex geometry, evaluate glyph encoding, and fail on two-column layouts. Hyrevix calibrates both readability vectors simultaneously.
             </p>
 
             {/* 3 Check Items with Animated Tick Draw */}

@@ -90,7 +90,7 @@ export default function PrivacyPolicyPage() {
           </h1>
 
           <p className="text-base text-slate-600 font-normal max-w-2xl leading-relaxed">
-            Your privacy matters. Learn how Hirevix collects, uses, stores and protects your information.
+            Your privacy matters. Learn how Hyrevix collects, uses, stores and protects your information.
           </p>
 
           <div className="pt-2 text-xs font-mono text-slate-400">
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
               1. Information We Collect
             </h2>
             <p>
-              Hirevix (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) collects information that you provide directly to us when using our platform, creating an account, uploading a resume, or communicating with our team.
+              Hyrevix (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) collects information that you provide directly to us when using our platform, creating an account, uploading a resume, or communicating with our team.
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
               <li><strong>Account Credentials:</strong> Name, email address, profile picture, and authentication tokens provided via Firebase / Google OAuth.</li>
@@ -168,7 +168,7 @@ export default function PrivacyPolicyPage() {
               3. Resume & File Uploads
             </h2>
             <p>
-              When you upload a resume or document to Hirevix, the file is parsed in memory to extract text node metadata.
+              When you upload a resume or document to Hyrevix, the file is parsed in memory to extract text node metadata.
             </p>
             <p>
               Your uploaded resumes are never made public, sold to third-party recruiters, or included in public search indexes without your explicit opt-in consent.
@@ -181,7 +181,7 @@ export default function PrivacyPolicyPage() {
               4. AI Processing & Neural Privacy
             </h2>
             <p>
-              Hirevix utilizes proprietary AI models and secure neural pipelines to analyze resume structures, score ATS compatibility, and synthesize interview scenarios.
+              Hyrevix utilizes proprietary AI models and secure neural pipelines to analyze resume structures, score ATS compatibility, and synthesize interview scenarios.
             </p>
             <p>
               Text payloads transmitted to AI processing endpoints are encrypted in transit via TLS 1.3 and processed according to enterprise privacy standards. Data passed to AI engines is never retained to train public foundational LLM models.
@@ -204,11 +204,11 @@ export default function PrivacyPolicyPage() {
               6. Third-Party Services
             </h2>
             <p>
-              We integrate with trusted third-party infrastructure providers to operate Hirevix efficiently:
+              We integrate with trusted third-party infrastructure providers to operate Hyrevix efficiently:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
               <li><strong>Firebase Authentication:</strong> Secure user identity verification.</li>
-              <li><strong>Hirevix Neural AI Engine:</strong> Secure AI text analysis and STAR rewriting.</li>
+              <li><strong>Hyrevix Neural AI Engine:</strong> Secure AI text analysis and STAR rewriting.</li>
               <li><strong>Adzuna & JSearch APIs:</strong> Live global job search listings.</li>
               <li><strong>Vercel Cloud Infrastructure:</strong> High-speed hosting and edge deployment.</li>
             </ul>
@@ -223,7 +223,7 @@ export default function PrivacyPolicyPage() {
               We implement industry-standard administrative, physical, and technical safeguards to protect your personal information against unauthorized access, destruction, or disclosure.
             </p>
             <p>
-              All traffic between your browser and Hirevix servers is encrypted using HTTPS and TLS 1.3 encryption protocols.
+              All traffic between your browser and Hyrevix servers is encrypted using HTTPS and TLS 1.3 encryption protocols.
             </p>
           </section>
 
@@ -258,7 +258,7 @@ export default function PrivacyPolicyPage() {
               10. Children&apos;s Privacy
             </h2>
             <p>
-              Hirevix is designed for working professionals and job seekers over the age of 16. We do not knowingly collect personal data from individuals under 16 years of age.
+              Hyrevix is designed for working professionals and job seekers over the age of 16. We do not knowingly collect personal data from individuals under 16 years of age.
             </p>
           </section>
 
@@ -268,7 +268,7 @@ export default function PrivacyPolicyPage() {
               11. International Data Transfers
             </h2>
             <p>
-              If you access Hirevix outside the United States, your information may be transferred to and processed in servers located in the US and global cloud regions in compliance with GDPR and CCPA frameworks.
+              If you access Hyrevix outside the United States, your information may be transferred to and processed in servers located in the US and global cloud regions in compliance with GDPR and CCPA frameworks.
             </p>
           </section>
 

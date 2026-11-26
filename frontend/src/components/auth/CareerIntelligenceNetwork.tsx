@@ -177,7 +177,7 @@ export function CareerIntelligenceNetwork() {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                 Active Core
               </span>
-              <div className="text-xs font-black text-slate-900 tracking-tight">Hirevix AI Engine</div>
+              <div className="text-xs font-black text-slate-900 tracking-tight">Hyrevix AI Engine</div>
             </div>
           </div>
         </div>

@@ -14,7 +14,7 @@ export default function HomepageTestimonialsAndTrust() {
     },
     {
       quote:
-        "What sets Hirevix apart from generic AI builders is that it doesn't invent false achievements. It pushed me to quantify the actual pipeline optimizations I delivered, giving me answers I was proud to defend in my technical rounds.",
+        "What sets Hyrevix apart from generic AI builders is that it doesn't invent false achievements. It pushed me to quantify the actual pipeline optimizations I delivered, giving me answers I was proud to defend in my technical rounds.",
       author: "Rahul N.",
       role: "Senior Backend Engineer",
       industry: "Enterprise SaaS · Hyderabad",

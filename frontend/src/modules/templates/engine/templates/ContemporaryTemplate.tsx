@@ -16,7 +16,7 @@ export function ContemporaryTemplate({ data, theme, font, spacing }: TemplatePro
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
     >
       {/* ── CONTEMPORARY IDENTITY BANNER ── */}
       <header

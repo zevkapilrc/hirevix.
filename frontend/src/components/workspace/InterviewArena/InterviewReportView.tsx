@@ -204,7 +204,7 @@ export function InterviewReportView({
 
       </div>
 
-      {/* ── 4. HIREVIX AI COACH PRESCRIPTION ── */}
+      {/* ── 4. HYREVIX AI COACH PRESCRIPTION ── */}
       <div className="p-8 rounded-3xl bg-gradient-to-r from-[#F8EBF0] via-[#F4F6F9] to-[#EFEBFA] border border-[#ECEAE6] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-left">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-2xl bg-[#6352B8] text-white flex items-center justify-center shrink-0 shadow-md">
@@ -212,7 +212,7 @@ export function InterviewReportView({
           </div>
           <div className="flex flex-col gap-1">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6352B8]">
-              HIREVIX AI COACH PRESCRIPTION
+              HYREVIX AI COACH PRESCRIPTION
             </span>
             <h3 className="text-lg font-extrabold text-[#172B45]">
               &ldquo;Your technical knowledge is strong. Focus on explicitly stating trade-offs.&rdquo;

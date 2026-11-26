@@ -38,7 +38,7 @@ export default function JobIntelligenceSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            Applying to 500 random jobs with one generic resume is an exhausting lottery. Hirevix performs deep semantic fit analysis on live openings to show exactly why you match, what you&apos;re missing, and how to tailor your profile.
+            Applying to 500 random jobs with one generic resume is an exhausting lottery. Hyrevix performs deep semantic fit analysis on live openings to show exactly why you match, what you&apos;re missing, and how to tailor your profile.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export default function JobIntelligenceSection() {
                 Stop applying blind.
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                Instead of submitting identical applications, Hirevix gives you the exact competitive intelligence recruiters look for before you hit submit.
+                Instead of submitting identical applications, Hyrevix gives you the exact competitive intelligence recruiters look for before you hit submit.
               </p>
             </div>
 

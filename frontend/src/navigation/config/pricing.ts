@@ -32,7 +32,7 @@ export const PRICING_DROPDOWN_CONFIG: NavDropdownSection = {
         },
         {
           id: "prc-pro",
-          label: "Hirevix Pro",
+          label: "Hyrevix Pro",
           description: "Unlimited AI rewrites, full ATS radar & mock interview loops.",
           href: "/pricing#pro",
           icon: Crown,

@@ -68,7 +68,7 @@ export default function TransformationSection() {
               <div className="flex items-center gap-2">
                 <AlertTriangle size={15} className="text-[#DC2626]" />
                 <span className="text-xs font-bold text-[#DC2626] uppercase tracking-wider">
-                  Before Hirevix
+                  Before Hyrevix
                 </span>
               </div>
               <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">
@@ -116,7 +116,7 @@ export default function TransformationSection() {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#3F6B4A]" />
                 <span className="text-xs font-bold text-[#17143F] uppercase tracking-wider">
-                  With Hirevix AI
+                  With Hyrevix AI
                 </span>
               </div>
               <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#F4F7FC] text-[#17143F] border border-[#6941F5]/20">

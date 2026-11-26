@@ -98,7 +98,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                 Real-Time Keyword &amp; Competency Gap Simulation
               </h2>
               <p className="text-xs sm:text-sm text-[#5F5F5F] max-w-xl">
-                See how Hirevix calculates semantic match density against real job requisitions without artificial keyword stuffing.
+                See how Hyrevix calculates semantic match density against real job requisitions without artificial keyword stuffing.
               </p>
             </div>
 

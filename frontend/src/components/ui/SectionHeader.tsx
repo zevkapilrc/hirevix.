@@ -13,7 +13,7 @@ export interface SectionHeaderProps {
 }
 
 /**
- * Hirevix Section Header
+ * Hyrevix Section Header
  * Editorial serif headline in Fraunces, descender clearance, max 64ch body.
  */
 export function SectionHeader({

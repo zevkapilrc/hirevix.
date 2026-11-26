@@ -82,7 +82,7 @@ export function NotificationPermissionModal() {
                 <span>Personal Career Radar</span>
               </span>
               <h2 className="text-lg sm:text-xl font-black text-slate-900 m-0">
-                Stay Ahead with Hirevix
+                Stay Ahead with Hyrevix
               </h2>
             </div>
           </div>

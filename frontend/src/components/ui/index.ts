@@ -21,7 +21,7 @@ export * from "./FeatureCard";
 export * from "./BackButton";
 export * from "./BookmarkButton";
 
-/* ── Signature Hirevix UI Primitives ── */
+/* ── Signature Hyrevix UI Primitives ── */
 export * from "./ReadinessRing";
 export * from "./CareerThread";
 export * from "./MarginNote";

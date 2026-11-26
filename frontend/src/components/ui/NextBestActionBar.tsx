@@ -27,7 +27,7 @@ const MODULE_BORDER_COLORS: Record<string, string> = {
 };
 
 /**
- * Hirevix Signature Next Best Action Bar
+ * Hyrevix Signature Next Best Action Bar
  * Persistent, slim card always answering "What should I do next?" with one focused CTA.
  */
 export function NextBestActionBar({

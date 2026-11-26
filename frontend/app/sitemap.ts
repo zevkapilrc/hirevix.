@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 /**
- * Hirevix Production Dynamic Sitemap Generator (BLK-06)
+ * Hyrevix Production Dynamic Sitemap Generator (BLK-06)
  *
  * Exposes canonical URLs for all public marketing, feature showcases,
  * career intelligence tools, role templates, and legal documentation.
@@ -77,7 +77,7 @@ const CANONICAL_PUBLIC_ROUTES: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com").replace(/\/$/, "");
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://hyrevix.com").replace(/\/$/, "");
   const lastModified = new Date();
 
   return CANONICAL_PUBLIC_ROUTES.map((route) => ({

@@ -16,7 +16,7 @@ export function CrestTemplate({ data, theme, font, spacing }: TemplateProps) {
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#1A1A1A] ${spc.containerPadding} ${spc.fontSizeClass} leading-relaxed`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#1A1A1A] ${spc.containerPadding} ${spc.fontSizeClass} leading-relaxed`}
     >
       {/* ── EXECUTIVE CREST HEADER: Large Name & Generous Spacing ── */}
       <header className="mb-7 pb-4 border-b border-[#D8D5D0]">

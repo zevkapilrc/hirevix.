@@ -43,7 +43,7 @@ const DEFAULT_NODES: EvidenceNode[] = [
       metrics: "38% p99 latency cut, JSONB indexes",
     },
     assessment: {
-      name: "Hirevix System DB Audit",
+      name: "Hyrevix System DB Audit",
       score: "94th percentile",
       date: "Oct 2026",
     },

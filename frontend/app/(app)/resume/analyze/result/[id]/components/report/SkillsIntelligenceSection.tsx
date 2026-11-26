@@ -122,7 +122,7 @@ export function SkillsIntelligenceSection({ onViewEvidenceModal }: SkillsIntelli
 
                   {item.level !== "Strong" && (
                     <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium">
-                      <strong>Hirevix Recommendation:</strong> If you have utilized {item.skill} in production, add a bullet in Experience or Projects detailing the scale and outcomes.
+                      <strong>Hyrevix Recommendation:</strong> If you have utilized {item.skill} in production, add a bullet in Experience or Projects detailing the scale and outcomes.
                     </div>
                   )}
                 </div>

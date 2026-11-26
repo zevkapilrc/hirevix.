@@ -20,7 +20,7 @@ export interface DropdownProps {
 }
 
 /**
- * Hirevix Dropdown Primitive — Locked System v3.0
+ * Hyrevix Dropdown Primitive — Locked System v3.0
  * 16px radius, pure white surface, 1px #E5EAF1 border, wine-tinted shadow.
  * Framer-motion 180ms ease-out-expo scale & fade transition.
  */

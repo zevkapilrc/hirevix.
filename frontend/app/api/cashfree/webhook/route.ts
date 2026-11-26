@@ -4,7 +4,7 @@ import * as crypto from "crypto";
 export const dynamic = "force-dynamic";
 
 /**
- * Hirevix Production Cashfree Signed Webhook Handler (SEC-02, BLK-02)
+ * Hyrevix Production Cashfree Signed Webhook Handler (SEC-02, BLK-02)
  *
  * Requirements:
  * 1. Cryptographic HMAC-SHA256 signature verification over `${timestamp}${rawBody}` using CASHFREE_SECRET_KEY.

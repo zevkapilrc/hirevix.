@@ -36,7 +36,7 @@ export function ResumeIntelligenceEditorialSections({
     <div className="space-y-16 sm:space-y-24 py-14 sm:py-20 bg-[#FAF8FF] text-[#171316]">
       
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 1: WHAT HIREVIX LOOKS AT (Section 25)
+          SECTION 1: WHAT HYREVIX LOOKS AT (Section 25)
           ───────────────────────────────────────────────────────────── */}
       <section className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <div className="text-center space-y-3 max-w-2xl mx-auto mb-10 sm:mb-12">
@@ -45,7 +45,7 @@ export function ResumeIntelligenceEditorialSections({
             <span>Comprehensive Audit</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#171316] tracking-tight font-sans">
-            What Hirevix Looks At
+            What Hyrevix Looks At
           </h2>
           <p className="text-xs sm:text-sm text-[#6E6367] leading-relaxed">
             Our intelligence engine evaluates your resume across three foundational dimensions, inspecting every section with deterministic rigor.
@@ -178,7 +178,7 @@ export function ResumeIntelligenceEditorialSections({
               Evidence-First Resume Intelligence
             </h2>
             <p className="text-xs sm:text-sm text-[#6E6367] leading-relaxed">
-              Hirevix doesn&apos;t just search for keywords. It identifies the concrete evidence behind your experience and shows where important accomplishments are missing or unclear.
+              Hyrevix doesn&apos;t just search for keywords. It identifies the concrete evidence behind your experience and shows where important accomplishments are missing or unclear.
             </p>
           </div>
 
@@ -305,7 +305,7 @@ export function ResumeIntelligenceEditorialSections({
               See What Changes
             </h2>
             <p className="text-xs sm:text-sm text-[#6E6367] max-w-2xl leading-relaxed">
-              After analysis, Hirevix will show you what can be improved &mdash; elevating clarity, metrics, and hiring resonance while keeping your authentic voice.
+              After analysis, Hyrevix will show you what can be improved &mdash; elevating clarity, metrics, and hiring resonance while keeping your authentic voice.
             </p>
           </div>
 
@@ -330,11 +330,11 @@ export function ResumeIntelligenceEditorialSections({
               </div>
             </div>
 
-            {/* After (Hirevix Optimized) */}
+            {/* After (Hyrevix Optimized) */}
             <div className="p-5 rounded-2xl border border-[#16A34A]/30 bg-[#16A34A]/5 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono font-bold text-[#16A34A] pb-2 border-b border-[#16A34A]/30">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> HIREVIX-OPTIMIZED BULLET
+                  <CheckCircle2 size={14} /> HYREVIX-OPTIMIZED BULLET
                 </span>
                 <span className="text-[10px] font-bold">Google XYZ Calibrated</span>
               </div>
@@ -362,7 +362,7 @@ export function ResumeIntelligenceEditorialSections({
               Calibrated Across Diverse Disciplines
             </h3>
             <p className="text-xs text-[#6E6367]">
-              Hirevix adapts its intelligence models to the exact vocabulary, credentials, and evidence expectations of your field.
+              Hyrevix adapts its intelligence models to the exact vocabulary, credentials, and evidence expectations of your field.
             </p>
           </div>
 
@@ -409,7 +409,7 @@ export function ResumeIntelligenceEditorialSections({
                 </span>
               </div>
               <p className="text-xs text-[#6E6367] max-w-2xl leading-relaxed">
-                Your uploaded document is processed through Hirevix&apos;s private analysis pipeline to extract skills and structure. Your original file remains untouched, is never made public, and is never used to train public third-party AI models without explicit consent.
+                Your uploaded document is processed through Hyrevix&apos;s private analysis pipeline to extract skills and structure. Your original file remains untouched, is never made public, and is never used to train public third-party AI models without explicit consent.
               </p>
             </div>
           </div>

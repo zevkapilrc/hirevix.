@@ -257,7 +257,7 @@ export function HirevixScoreHero({
         {/* Bottom Mode Switcher + Action Filter Tabs */}
         <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           
-          {/* Hirevix View Switcher (8-10px radius, neutral background) */}
+          {/* Hyrevix View Switcher (8-10px radius, neutral background) */}
           <div className="inline-flex p-1 rounded-lg bg-[#FAF8FF] border border-slate-200 text-xs self-start sm:self-auto">
             <button
               onClick={() => onChangeViewMode("studio")}
@@ -268,7 +268,7 @@ export function HirevixScoreHero({
               }`}
             >
               <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Hirevix Studio</span>
+              <span>Hyrevix Studio</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#FAF8FF] text-[#6941F5] font-bold">
                 Live Fixes
               </span>
@@ -316,7 +316,7 @@ export function HirevixScoreHero({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#0B1220] hover:bg-[#1E293B] shadow-2xs cursor-pointer transition-colors ml-1 border-none"
               >
                 <Columns className="w-3.5 h-3.5 text-[#6941F5]" />
-                <span>Original vs Hirevix</span>
+                <span>Original vs Hyrevix</span>
               </button>
             )}
           </div>

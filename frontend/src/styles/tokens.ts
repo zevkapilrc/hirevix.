@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- * HIREVIX DESIGN TOKENS — TypeScript (Canonical Single Source of Truth)
+ * HYREVIX DESIGN TOKENS — TypeScript (Canonical Single Source of Truth)
  * White Canvas · Soft Lavender · Royal Purple Accents
  * ═══════════════════════════════════════════════════════════════
  */

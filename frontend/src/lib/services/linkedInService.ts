@@ -1,5 +1,5 @@
 /**
- * Hirevix LinkedIn Optimizer Service
+ * Hyrevix LinkedIn Optimizer Service
  * Client-side API wrapper for LinkedIn section optimization.
  */
 

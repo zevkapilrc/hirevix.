@@ -44,7 +44,7 @@ export default function BeforeAfterSection() {
           </h2>
 
           <p className="text-sm sm:text-base text-[#B9B2B4] font-normal leading-relaxed">
-            See how Hirevix reframes weak bullet points, project descriptions, and summaries into clear, compelling professional statements.
+            See how Hyrevix reframes weak bullet points, project descriptions, and summaries into clear, compelling professional statements.
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export default function BeforeAfterSection() {
             <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-emerald-400 font-bold uppercase flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> After (Hirevix Optimized)
+                  <CheckCircle2 size={14} /> After (Hyrevix Optimized)
                 </span>
               </div>
               <p className="text-sm font-sans text-emerald-200 font-semibold leading-relaxed">

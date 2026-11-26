@@ -497,7 +497,7 @@ export const QuestionBankSection: React.FC<QuestionBankSectionProps> = ({
               <div className="flex justify-between py-1.5 border-b border-[#E7E3F5]">
                 <span className="text-[#4A5578]">Source Document:</span>
                 <span className="font-semibold text-[#0B1535] text-right">
-                  {inspectingProvenance.provenance?.source_title || "Hirevix Curated Technical Library"}
+                  {inspectingProvenance.provenance?.source_title || "Hyrevix Curated Technical Library"}
                 </span>
               </div>
 

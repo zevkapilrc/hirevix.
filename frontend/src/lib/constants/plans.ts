@@ -1,5 +1,5 @@
 /**
- * Hirevix Centralized Plan Configuration (Client-side)
+ * Hyrevix Centralized Plan Configuration (Client-side)
  * Synchronized with backend/app/core/plans.py
  */
 

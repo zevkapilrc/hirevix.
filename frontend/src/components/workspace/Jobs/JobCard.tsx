@@ -41,7 +41,7 @@ export const JobCard: React.FC<JobCardProps> = ({
         bg: "bg-[#F5F7FC]",
         text: "text-[#120D2B]",
         border: "border-[#E9E2FF]",
-        label: "Hirevix Match",
+        label: "Hyrevix Match",
       };
     }
     if (score >= 70) {
@@ -171,7 +171,7 @@ export const JobCard: React.FC<JobCardProps> = ({
 
       {/* Bottom Row: Match Score + Posted Date + Arrow */}
       <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between text-xs font-sans">
-        {/* Hirevix Match Badge */}
+        {/* Hyrevix Match Badge */}
         {match ? (
           <div className="flex items-center gap-2">
             <span

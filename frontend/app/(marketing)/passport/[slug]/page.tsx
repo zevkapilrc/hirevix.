@@ -128,7 +128,7 @@ export default function PublicPassportPage() {
                 href="/"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition no-underline shadow-xs"
               >
-                <span>Return to Hirevix Home</span>
+                <span>Return to Hyrevix Home</span>
               </Link>
             </div>
           </div>
@@ -266,11 +266,11 @@ export default function PublicPassportPage() {
               )}
             </div>
 
-            {/* ── Hirevix Authenticity Seal ── */}
+            {/* ── Hyrevix Authenticity Seal ── */}
             <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center text-xs text-[#51607A] space-y-1">
               <p className="font-bold text-[#17143F] m-0 flex items-center justify-center gap-1.5">
                 <ShieldCheck size={14} className="text-[#10B981]" />
-                <span>Verified Hirevix Proof-of-Skill Passport</span>
+                <span>Verified Hyrevix Proof-of-Skill Passport</span>
               </p>
               <p className="text-[11px] m-0 leading-relaxed text-[#51607A]">
                 Artifacts referenced on this profile represent authentic candidate repositories and deliverables. Zero simulated qualifications or unearned credentials.

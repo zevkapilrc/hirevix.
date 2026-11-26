@@ -22,7 +22,7 @@ interface CareerIntelligenceBarProps {
 
 /**
  * CareerIntelligenceBar (Spec §01)
- * The central connective tissue of the Hirevix Career Intelligence Platform.
+ * The central connective tissue of the Hyrevix Career Intelligence Platform.
  * Connects Resume → Profile → Skills → Direction → Jobs → Learning → Interview.
  * Features luxury active gradient pills, glowing status indicators, and live metrics.
  */

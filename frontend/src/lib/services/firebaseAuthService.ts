@@ -5,7 +5,7 @@
 
 export const ADMIN_ALLOWLIST = [
   "zevkapilrc@gmail.com",
-  "admin@hirevix.com",
+  "admin@hyrevix.com",
 ];
 
 export async function validateSessionToken(token: string): Promise<{ valid: boolean; uid?: string; email?: string }> {
@@ -25,7 +25,7 @@ export async function validateSessionToken(token: string): Promise<{ valid: bool
 
   // Client development fallback
   if (token) {
-    return { valid: true, uid: "dev_user_123", email: "user@hirevix.com" };
+    return { valid: true, uid: "dev_user_123", email: "user@hyrevix.com" };
   }
   return { valid: false };
 }

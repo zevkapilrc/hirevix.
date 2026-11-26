@@ -127,12 +127,12 @@ export default function HirevixLuxuryDashboard({
       {/* ════ TOP NAVIGATION / REPORT HEADER BAR ════ */}
       <header className="sticky top-0 z-40 w-full px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#27272A]" style={{ background: "rgba(11, 11, 11, 0.95)", backdropFilter: "blur(16px)" }}>
         <div className="flex items-center gap-4">
-          {/* Hirevix Logo Symbol */}
+          {/* Hyrevix Logo Symbol */}
           <HirevixLogo showBadge={false} isDark={true} />
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full font-bold" style={{ background: "rgba(109, 15, 42, 0.3)", color: "#3D66A8", border: "1px solid rgba(196, 72, 110, 0.3)" }}>
-                Hirevix AI Intelligence Report
+                Hyrevix AI Intelligence Report
               </span>
               <span className="text-xs text-zinc-400 font-mono">v3.2</span>
             </div>
@@ -218,7 +218,7 @@ export default function HirevixLuxuryDashboard({
                 {/* Simulated Document Header */}
                 <div className="border-b border-zinc-200 pb-3">
                   <div className="font-bold text-xs text-zinc-900 uppercase tracking-wider">{data.role_fit || "Candidate Profile"}</div>
-                  <div className="text-[8px] text-zinc-500 font-mono mt-0.5">Verified Hirevix AI Document</div>
+                  <div className="text-[8px] text-zinc-500 font-mono mt-0.5">Verified Hyrevix AI Document</div>
                 </div>
 
                 {/* Simulated Sections */}
@@ -322,9 +322,9 @@ export default function HirevixLuxuryDashboard({
 
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest font-bold px-2.5 py-1 rounded-full inline-block mb-2" style={{ background: "rgba(109,15,42,0.25)", color: "#3D66A8", border: "1px solid rgba(196,72,110,0.3)" }}>
-                  Verified Hirevix AI Evaluation
+                  Verified Hyrevix AI Evaluation
                 </span>
-                <h2 className="font-display font-black text-2xl text-white">Hirevix Quality Index</h2>
+                <h2 className="font-display font-black text-2xl text-white">Hyrevix Quality Index</h2>
                 <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
                   Calculated using multi-layer Recruiter, Technical, ATS, and HR parameter scans.
                 </p>
@@ -607,7 +607,7 @@ export default function HirevixLuxuryDashboard({
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
                   <div className="text-xs font-bold text-white">AI Resume Intelligence Engine</div>
-                  <div className="text-[11px] text-zinc-400 mt-1">Built automated PDF parser and scoring model using Hirevix AI & Python.</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">Built automated PDF parser and scoring model using Hyrevix AI & Python.</div>
                 </div>
                 <div className="p-4 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
                   <div className="text-xs font-bold text-white">Real-Time Analytics Dashboard</div>

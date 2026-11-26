@@ -59,7 +59,7 @@ export function CareerGrowthReportModal({
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
               <h3 className="text-sm font-bold text-slate-900">
-                Official Hirevix Career Growth Report
+                Official Hyrevix Career Growth Report
               </h3>
             </div>
             <div className="flex items-center gap-2">
@@ -84,7 +84,7 @@ export function CareerGrowthReportModal({
             <div className="border-b-2 border-slate-900 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 font-bold block mb-1">
-                  HIREVIX CAREER OPERATING SYSTEM
+                  HYREVIX CAREER OPERATING SYSTEM
                 </span>
                 <h1 className="text-2xl font-black text-slate-950 tracking-tight">
                   CAREER GROWTH & READINESS AUDIT
@@ -224,7 +224,7 @@ export function CareerGrowthReportModal({
             {/* Verification Watermark */}
             <div className="pt-4 border-t border-slate-200 text-center text-[10px] text-slate-400 font-mono flex items-center justify-center gap-2">
               <ShieldCheck size={12} className="text-emerald-500" />
-              HIREVIX VERIFIED CAREER AUDIT • GROUNDED IN VERIFIED RESUME DATA • NO PREDICTIVE PROMISES
+              HYREVIX VERIFIED CAREER AUDIT • GROUNDED IN VERIFIED RESUME DATA • NO PREDICTIVE PROMISES
             </div>
           </div>
         </motion.div>

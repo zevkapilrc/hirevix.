@@ -76,7 +76,7 @@ export function HirevixReviewPanel({
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-              <span>Hirevix Audit Checks</span>
+              <span>Hyrevix Audit Checks</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-[#6B6585] font-bold border border-slate-200 shadow-2xs">
                 {filteredIssues.length} {filteredIssues.length === 1 ? "check" : "checks"}
               </span>
@@ -190,7 +190,7 @@ export function HirevixReviewPanel({
                       <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center space-y-1.5">
                         <div className="flex items-center justify-center gap-1 text-xs font-semibold text-slate-900">
                           <Lock className="w-3.5 h-3.5 text-[#6941F5]" />
-                          <span>Hirevix Executive Check</span>
+                          <span>Hyrevix Executive Check</span>
                         </div>
                         <p className="text-[11px] text-slate-500">
                           Advanced containerization and cloud infrastructure tailoring.
@@ -269,7 +269,7 @@ export function HirevixReviewPanel({
           )}
         </div>
 
-        {/* "What's already good" (Hirevix passed checks drawer) */}
+        {/* "What's already good" (Hyrevix passed checks drawer) */}
         <div className="pt-2">
           <button
             onClick={() => setShowAlreadyGood(!showAlreadyGood)}
@@ -301,7 +301,7 @@ export function HirevixReviewPanel({
 
       {/* Footer Branding */}
       <div className="pt-3 border-t border-slate-200 text-[11px] text-[#6B6585] flex items-center justify-between">
-        <span className="font-semibold">Hirevix Neural Verification Suite</span>
+        <span className="font-semibold">Hyrevix Neural Verification Suite</span>
         <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
       </div>
     </aside>

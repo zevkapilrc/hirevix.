@@ -116,7 +116,7 @@ export function MasterWhoWeServe() {
           </h2>
 
           <p className="font-sans text-sm sm:text-base text-ink-600 dark:text-ink-300 leading-relaxed max-w-2xl mx-auto m-0 text-balance">
-            Whether preparing for campus placements, aiming for a tier-1 promotion, or defending distributed system architectures, Hirevix grounds every step in mathematical proof.
+            Whether preparing for campus placements, aiming for a tier-1 promotion, or defending distributed system architectures, Hyrevix grounds every step in mathematical proof.
           </p>
         </div>
 

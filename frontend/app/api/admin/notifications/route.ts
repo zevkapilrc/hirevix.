@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
       deliveredCount: Math.floor(estimatedCount * 0.96),
       openedCount: Math.floor(estimatedCount * 0.54),
       clickedCount: Math.floor(estimatedCount * 0.31),
-      createdBy: "Hirevix Administrator",
+      createdBy: "Hyrevix Administrator",
     });
 
     // If immediate broadcast, dispatch to users

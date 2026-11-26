@@ -137,7 +137,7 @@ export function CareerBranchSimulator({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#17143F] text-xs font-mono font-bold uppercase tracking-wider mb-2">
             <Sparkles size={13} className="text-[#17143F]" />
-            <span>HIREVIX SIGNATURE ENGINE</span>
+            <span>HYREVIX SIGNATURE ENGINE</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#120D2B]">
             Career Branch Simulator

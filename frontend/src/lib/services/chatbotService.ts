@@ -1,5 +1,5 @@
 /**
- * Hirevix Helix Chatbot Client Service V5.0
+ * Hyrevix Helix Chatbot Client Service V5.0
  * Connects to /api/v1/chatbot/query with 6-intent routing, live career context,
  * multi-tier fallback (Backend -> Next.js /api/groq -> Local Deterministic Engine),
  * and strict separation of Facts, Inferences, and Recommendations.
@@ -236,7 +236,7 @@ function generateDeterministicFallback(
     ];
   } else if (intent === "interview_prep") {
     facts.push(`Interview Domain: ${targetRole}`);
-    facts.push("Hirevix Interview Arena active with 15 multi-turn simulation tracks");
+    facts.push("Hyrevix Interview Arena active with 15 multi-turn simulation tracks");
     inferences.push("Candidate will face both behavioral STAR questions and in-depth architectural technical rounds.");
     recommendations.push("Practice answering using the structured STAR framework: Situation, Task, Action, and Result.");
 
@@ -301,7 +301,7 @@ function generateDeterministicFallback(
     // General intent
     facts.push(`Active Target Role: ${targetRole}`);
     facts.push(`Career Readiness: ${readiness}%`);
-    inferences.push("Hirevix AI Copilot is synchronized across your full career lifecycle.");
+    inferences.push("Hyrevix AI Copilot is synchronized across your full career lifecycle.");
     recommendations.push("Ask specific questions about resume improvements, job fit, interview prep, or skill roadmaps.");
 
     reply = `I'm **Helix**, your AI Career Copilot. I can help you assess role fit for **${targetRole}**, improve resume bullets with honest STAR metrics, identify critical skill gaps, and prepare for interviews.\n\n` +

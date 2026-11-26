@@ -98,7 +98,7 @@ export default function Comparison3() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 lg:grid-cols-3 gap-5"
           >
-            {/* ── HIREVIX AI (Hero Card) ────────────────────── */}
+            {/* ── HYREVIX AI (Hero Card) ────────────────────── */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export default function Comparison3() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-bold font-display text-lg text-white tracking-tight">Hirevix AI</h3>
+                  <h3 className="font-bold font-display text-lg text-white tracking-tight">Hyrevix AI</h3>
                   <div className="flex items-center gap-1.5">
                     <div className="flex items-center gap-0.5">
                       {[...Array(5)].map((_, i) => (
@@ -283,7 +283,7 @@ export default function Comparison3() {
               <thead>
                 <tr className="border-b border-white/10 bg-white/5 font-mono uppercase tracking-wider text-slate-400 text-[10px]">
                   <th className="py-4 px-6">Core Capabilities</th>
-                  <th className="py-4 px-4 text-center text-rose-400 font-bold bg-[#6941F5]/20">Hirevix AI</th>
+                  <th className="py-4 px-4 text-center text-rose-400 font-bold bg-[#6941F5]/20">Hyrevix AI</th>
                   <th className="py-4 px-4 text-center text-slate-400">Legacy Builders</th>
                   <th className="py-4 px-4 text-center text-slate-400">Raw ChatGPT</th>
                 </tr>

@@ -183,7 +183,7 @@ export interface ResumeAnalysisResult {
     recommendedCourses: string[];
   };
 
-  // Hirevix Unique Features
+  // Hyrevix Unique Features
   uniqueFeatures?: {
     eyeTrackingHeatmapZones: string[];
     atsRawTextPreview: string;

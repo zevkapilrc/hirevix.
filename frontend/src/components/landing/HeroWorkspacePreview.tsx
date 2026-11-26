@@ -19,7 +19,7 @@ export default function HeroWorkspacePreview() {
           <span className="w-3 h-3 rounded-full bg-rose-500/80" />
           <span className="w-3 h-3 rounded-full bg-amber-500/80" />
           <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-          <span className="text-xs font-mono text-slate-400 font-bold ml-2">Hirevix Workspace Preview</span>
+          <span className="text-xs font-mono text-slate-400 font-bold ml-2">Hyrevix Workspace Preview</span>
         </div>
 
         {/* State Switcher */}

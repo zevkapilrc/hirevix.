@@ -725,7 +725,7 @@ export function MorphSlider({
         {webglError && currentItem && (
           <img
             src={currentItem.image}
-            alt={currentItem.caption || currentItem.role || "Hirevix Resume Preview"}
+            alt={currentItem.caption || currentItem.role || "Hyrevix Resume Preview"}
             className="w-full h-full object-cover rounded-[20px] transition-opacity duration-700"
             onError={(e) => {
               if (currentItem.fallbackImage) {

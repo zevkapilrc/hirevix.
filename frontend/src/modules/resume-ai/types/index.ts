@@ -1,5 +1,5 @@
 /**
- * Hirevix Resume Intelligence Types - V4.0 Strict Isolation Schema.
+ * Hyrevix Resume Intelligence Types - V4.0 Strict Isolation Schema.
  * 100% typed matching backend outputs with immutable session identifiers & provenance tracking.
  */
 

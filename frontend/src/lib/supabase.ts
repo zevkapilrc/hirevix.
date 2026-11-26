@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// Hirevix Supabase Client Configuration
+// Hyrevix Supabase Client Configuration
 // ═══════════════════════════════════════════════════════════════
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";

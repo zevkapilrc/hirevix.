@@ -174,7 +174,7 @@ export function CareerPathView() {
               </span>
               <div>
                 <h3 className="text-2xl font-extrabold text-[#172B45]">{careerReadiness}%</h3>
-                <span className="text-xs text-[#536174] mt-0.5 block">Hirevix Career Readiness</span>
+                <span className="text-xs text-[#536174] mt-0.5 block">Hyrevix Career Readiness</span>
               </div>
               <div className="w-full h-1.5 bg-[#ECEAE6] rounded-full overflow-hidden">
                 <div
@@ -467,14 +467,14 @@ export function CareerPathView() {
             </div>
           </div>
 
-          {/* Hirevix Career Readiness Score Breakdown (Section 9) */}
+          {/* Hyrevix Career Readiness Score Breakdown (Section 9) */}
           <div className="p-8 rounded-3xl bg-[#FFFFFF] border border-[#ECEAE6] shadow-sm flex flex-col justify-between gap-6">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#356AE6] font-mono">
                 INDEX CALCULATION
               </span>
               <h2 className="text-2xl font-extrabold text-[#172B45] tracking-tight">
-                Hirevix Career Readiness Score
+                Hyrevix Career Readiness Score
               </h2>
               <p className="text-xs text-[#737373] mt-1">
                 Multi-dimensional composite evaluation across your technical, project, and experience track record.
@@ -522,7 +522,7 @@ export function CareerPathView() {
             </div>
 
             <div className="text-[11px] text-[#737373]">
-              * Note: The Hirevix Career Readiness Score is a comparative diagnostic index derived from target role skill standards and should not be represented as an objective universal measure.
+              * Note: The Hyrevix Career Readiness Score is a comparative diagnostic index derived from target role skill standards and should not be represented as an objective universal measure.
             </div>
           </div>
 

@@ -359,7 +359,7 @@ export default function DesignSystemPage() {
                   <p className="font-sans text-sm sm:text-base text-[#3B3558] leading-relaxed max-w-3xl">
                     Every year, engineering candidates upload their resumes into automated OCR parsers.
                     Arbitrary column formatting flaws discard qualified applicants before a human recruiter
-                    even opens the file. Hirevix translates diagnosis into executable Next Best Actions so
+                    even opens the file. Hyrevix translates diagnosis into executable Next Best Actions so
                     you know exactly what to fix and how to verify it.
                   </p>
                 </div>
@@ -728,7 +728,7 @@ export default function DesignSystemPage() {
                     items={[
                       {
                         id: "q1",
-                        title: "Why does Hirevix refuse to hallucinate resume metrics?",
+                        title: "Why does Hyrevix refuse to hallucinate resume metrics?",
                         content:
                           "Generic AI tools write fabricated lines like 'Led team improving latency by 300%' for twenty-year-old interns. In technical interviews, interviewers probe those claims and trust collapses. We help you clarify your real engineering scope instead.",
                       },
@@ -736,7 +736,7 @@ export default function DesignSystemPage() {
                         id: "q2",
                         title: "How does the manual UPI QR verification operate?",
                         content:
-                          "Indian students frequently face overseas credit card declines. Hirevix allows instant manual UPI QR scan with any Indian payment app (GPay/PhonePe/Paytm). The UTR transaction reference is audited and unlocked within minutes.",
+                          "Indian students frequently face overseas credit card declines. Hyrevix allows instant manual UPI QR scan with any Indian payment app (GPay/PhonePe/Paytm). The UTR transaction reference is audited and unlocked within minutes.",
                       },
                       {
                         id: "q3",
@@ -893,7 +893,7 @@ export default function DesignSystemPage() {
                   role="Placed as SDE-1"
                   institutionOrCompany="College of Engineering, Guindy"
                   verifiedResult="Placed at Cisco"
-                  quote="Other tools added fake buzzwords to my bullets that I couldn't explain. Hirevix asked me for my actual Redis numbers, anchored the citation, and my recruiter commended the clarity."
+                  quote="Other tools added fake buzzwords to my bullets that I couldn't explain. Hyrevix asked me for my actual Redis numbers, anchored the citation, and my recruiter commended the clarity."
                 />
               </div>
             </section>
@@ -903,7 +903,7 @@ export default function DesignSystemPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="font-display font-bold text-base text-[#1B1535]">
-                    Pricing Cards: Student Free vs Hirevix Pro
+                    Pricing Cards: Student Free vs Hyrevix Pro
                   </h3>
                   <p className="text-xs text-[#6B6585]">
                     Pro card features top-edge gradient hairline (#7355EA → #5B3FD9 → #FFB88A) and placement badge.
@@ -957,7 +957,7 @@ export default function DesignSystemPage() {
 
                 <PricingCard
                   planId="PRO"
-                  name="Hirevix Pro"
+                  name="Hyrevix Pro"
                   tagline="Full career operating system for active campus placement drives."
                   priceFormatted={billingCycle === "annual" ? "₹199" : "₹99"}
                   billingPeriod={billingCycle === "annual" ? "/ year (billed ₹199)" : "/ month (billed ₹99)"}
@@ -982,7 +982,7 @@ export default function DesignSystemPage() {
         {/* Footer info */}
         <footer className="pt-12 border-t border-[#E7E3F5] text-center text-xs text-[#6B6585] space-y-2">
           <p>
-            Hirevix Living Design System · Built for Next.js 14 App Router, TypeScript, and Tailwind CSS.
+            Hyrevix Living Design System · Built for Next.js 14 App Router, TypeScript, and Tailwind CSS.
           </p>
           <p className="font-mono text-[11px] text-[#B7B2CC]">
             All systems verified. Zero remote images. 100% in-code SVGs &amp; components.

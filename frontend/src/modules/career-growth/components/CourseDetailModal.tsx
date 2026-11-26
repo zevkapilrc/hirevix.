@@ -105,7 +105,7 @@ export function CourseDetailModal({
             <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
               <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 block mb-1 flex items-center gap-1">
                 <Sparkles size={13} className="text-blue-600" />
-                Why Hirevix Recommends This
+                Why Hyrevix Recommends This
               </span>
               <p className="text-xs text-blue-950 leading-relaxed font-medium">
                 This course directly addresses a verified skill gap in your profile for{" "}

@@ -27,7 +27,7 @@ export function HirevixActionPlanSection({
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#6941F5]">
             Section 09
           </span>
-          <h2 className="text-xl font-serif font-bold tracking-tight text-navy-900">Your Hirevix Action Roadmap</h2>
+          <h2 className="text-xl font-serif font-bold tracking-tight text-navy-900">Your Hyrevix Action Roadmap</h2>
           <p className="text-xs text-[#6B6585] font-medium">
             Prioritized sequentially by maximum marginal lift on recruiter perception and ATS ranking
           </p>
@@ -104,7 +104,7 @@ export function HirevixActionPlanSection({
                   <div className="space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#6941F5] flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      Hirevix High-Impact Bullet Proposal:
+                      Hyrevix High-Impact Bullet Proposal:
                     </span>
                     <div className="rounded-xl border border-slate-200 overflow-hidden font-mono text-xs shadow-xs">
                       <div className="bg-[#FAF8FF] text-[#DC2626] p-2.5 border-b border-[#DC2626]/20 line-through leading-relaxed">

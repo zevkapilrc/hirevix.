@@ -119,7 +119,7 @@ export function HomeHowItWorks() {
         <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
             <Target className="w-3.5 h-3.5" />
-            <span>Section 08 · How Hirevix Works</span>
+            <span>Section 08 · How Hyrevix Works</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">

@@ -37,7 +37,7 @@ const SIZE_CONFIG = {
 };
 
 /**
- * Hirevix Signature ReadinessRing
+ * Hyrevix Signature ReadinessRing
  * 270-degree arc ring with display font numeral and Deep Navy stroke.
  */
 export function ReadinessRing({

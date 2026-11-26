@@ -173,11 +173,13 @@ export function ContentSidePanel({
       {/* ── Header (Exact h-11 matching DesignPanel & TemplatesPanel) ── */}
       <div className="h-11 px-3.5 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
         <div className="flex items-center gap-2 min-w-0">
-          <FileEdit className="w-4 h-4 text-[#2563EB] shrink-0" />
+          <div className="w-6 h-6 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center shrink-0">
+            <FileEdit className="w-3.5 h-3.5 text-[#0F172A] stroke-[2.2]" />
+          </div>
           <h2 className="text-[13px] font-bold text-[#0F172A] tracking-tight truncate">
             Content
           </h2>
-          <span className="px-1.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] text-[10px] font-semibold tabular-nums">
+          <span className="px-1.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[9.5px] font-bold tabular-nums">
             {completedCount}/{orderedSections.length}
           </span>
         </div>
@@ -187,14 +189,18 @@ export function ContentSidePanel({
             <button
               type="button"
               onClick={() => onToggleSectionVisibility(activeSection)}
-              className={`px-2 py-1 rounded-md text-[10px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer border ${
+              className={`px-2 py-1 rounded-md text-[10px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer border ${
                 isCurrentHidden
-                  ? "bg-amber-50 text-amber-700 border-amber-200"
-                  : "bg-[#F8FAFC] text-[#64748B] border-[#E2E8F0] hover:text-[#0F172A]"
+                  ? "bg-amber-50 text-amber-800 border-amber-300"
+                  : "bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-[#F1F5F9]"
               }`}
               title={isCurrentHidden ? "Section hidden — click to show" : "Hide this section"}
             >
-              {isCurrentHidden ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+              {isCurrentHidden ? (
+                <EyeOff className="w-3 h-3 text-amber-800 stroke-[2.2]" />
+              ) : (
+                <Eye className="w-3 h-3 text-[#0F172A] stroke-[2.2]" />
+              )}
               <span>{isCurrentHidden ? "Hidden" : "Shown"}</span>
             </button>
           )}
@@ -202,21 +208,21 @@ export function ContentSidePanel({
           <button
             type="button"
             onClick={onAddCustomSection}
-            className="p-1.5 rounded-md text-[#2563EB] hover:bg-[#EFF6FF] transition-colors border-none bg-transparent cursor-pointer"
+            className="p-1.5 rounded-md text-[#0F172A] hover:bg-[#F1F5F9] transition-colors border-none bg-transparent cursor-pointer"
             title="Add Custom Section"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5 text-[#0F172A] stroke-[2.4]" />
           </button>
 
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors cursor-pointer border-none bg-transparent"
+              className="p-1 rounded-md text-[#0F172A] hover:bg-[#F1F5F9] transition-colors cursor-pointer border-none bg-transparent"
               title="Close Content panel"
               aria-label="Close"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4 text-[#0F172A] stroke-[2.2]" />
             </button>
           )}
         </div>
@@ -239,10 +245,10 @@ export function ContentSidePanel({
                   onClick={() => onSelectSection(secKey)}
                   className={`px-2 py-1 rounded-md text-[10.5px] font-semibold whitespace-nowrap transition-all cursor-pointer border shrink-0 ${
                     isSelected
-                      ? "bg-[#2563EB] text-white border-[#2563EB] shadow-2xs"
+                      ? "bg-[#0F172A] text-white border-[#0F172A] shadow-2xs"
                       : isHidden
-                      ? "bg-white/60 text-[#94A3B8] border-[#E2E8F0] line-through"
-                      : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                      ? "bg-white/60 text-[#64748B] border-[#E2E8F0] line-through"
+                      : "bg-white text-[#1E293B] border-[#CBD5E1] hover:border-[#94A3B8] hover:text-[#0F172A]"
                   }`}
                 >
                   {SHORT_LABELS[secKey] || secKey}
@@ -257,14 +263,14 @@ export function ContentSidePanel({
             onClick={() => setMenuOpen((o) => !o)}
             className={`px-2 py-1 rounded-md text-[10.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border transition-all ${
               menuOpen || isExtendedActive
-                ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]"
-                : "bg-white text-[#334155] border-[#E2E8F0] hover:bg-[#F1F5F9]"
+                ? "bg-[#0F172A] text-white border-[#0F172A]"
+                : "bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#F1F5F9]"
             }`}
             title="Browse all 14 resume sections"
           >
-            <LayoutGrid className="w-3 h-3" />
+            <LayoutGrid className={`w-3 h-3 stroke-[2.2] ${menuOpen || isExtendedActive ? "text-white" : "text-[#0F172A]"}`} />
             <span>Sections</span>
-            <ChevronDown className={`w-3 h-3 transition-transform ${menuOpen ? "rotate-180" : ""}`} />
+            <ChevronDown className={`w-3 h-3 stroke-[2.2] transition-transform ${menuOpen ? "rotate-180" : ""} ${menuOpen || isExtendedActive ? "text-white" : "text-[#0F172A]"}`} />
           </button>
         </div>
 

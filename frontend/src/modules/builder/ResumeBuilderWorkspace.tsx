@@ -311,7 +311,7 @@ ${skillsText}
   // JSON Export
   const handleExportJSON = () => {
     const exportPayload = {
-      version: "Hirevix-4.0",
+      version: "Hyrevix-4.0",
       exportedAt: new Date().toISOString(),
       metadata: {
         title: docTitle,
@@ -390,7 +390,7 @@ ${skillsText}
           />
         </div>
 
-        {/* RIGHT PANEL: Hirevix AI Copilot & ATS Evaluation */}
+        {/* RIGHT PANEL: Hyrevix AI Copilot & ATS Evaluation */}
         {/* Responsive containment: Cannot overflow right side of the screen */}
         <div
           className={`h-full ${

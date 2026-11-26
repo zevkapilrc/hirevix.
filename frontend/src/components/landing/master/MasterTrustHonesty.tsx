@@ -12,7 +12,7 @@ export function MasterTrustHonesty() {
     {
       icon: ShieldCheck,
       title: "Zero-Hallucination Policy",
-      description: "Generic AI tools invent metrics like 'boosted revenue by 300%' for freshers. Hirevix strictly prohibits fabricating data. If an outcome isn't in your genuine experience, we ask for it.",
+      description: "Generic AI tools invent metrics like 'boosted revenue by 300%' for freshers. Hyrevix strictly prohibits fabricating data. If an outcome isn't in your genuine experience, we ask for it.",
     },
     {
       icon: Quote,
@@ -45,10 +45,10 @@ export function MasterTrustHonesty() {
             className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0B1535] tracking-tight leading-[1.1] m-0 text-balance"
             style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
           >
-            How Hirevix stays <span className="text-[#2F5BFF] underline decoration-[#2F5BFF]/30 underline-offset-8">truthful.</span>
+            How Hyrevix stays <span className="text-[#2F5BFF] underline decoration-[#2F5BFF]/30 underline-offset-8">truthful.</span>
           </h2>
           <p className="font-sans text-sm sm:text-base text-[#4A5578] leading-relaxed max-w-2xl mx-auto m-0 text-balance">
-            In a market filled with synthetic claims and invented metrics, Hirevix grounds every single recommendation in real receipts.
+            In a market filled with synthetic claims and invented metrics, Hyrevix grounds every single recommendation in real receipts.
           </p>
         </div>
 

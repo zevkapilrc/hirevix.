@@ -110,7 +110,7 @@ export function CareerRadarHeader({
               className="px-3 py-1.5 rounded-xl bg-[#FAF8FF] hover:bg-[#E5DED3] border border-[#CFD7E2] text-[#17143F] text-xs font-medium transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
               <Sparkles size={12} className="text-[#B39A72]" />
-              <span>Ask HIREVIX AI</span>
+              <span>Ask HYREVIX AI</span>
             </button>
           )}
         </div>

@@ -15,7 +15,7 @@ export interface ErrorPanelProps {
 }
 
 /**
- * HIREVIX ErrorPanel Component (Spec §8.10)
+ * HYREVIX ErrorPanel Component (Spec §8.10)
  * Actionable recovery path, semantic danger styling, and collapsible technical details.
  */
 export const ErrorPanel: React.FC<ErrorPanelProps> = ({

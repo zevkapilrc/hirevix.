@@ -95,7 +95,7 @@ export default function HomepageResumeAnalyzer() {
               Know what your resume is really saying.
             </h2>
             <p className="text-base sm:text-lg text-[#6B6585] leading-relaxed mb-8">
-              Hirevix analyzes your resume against structure, skills, achievements, keywords, and job requirements to pinpoint exactly how recruiters and screening algorithms evaluate your profile.
+              Hyrevix analyzes your resume against structure, skills, achievements, keywords, and job requirements to pinpoint exactly how recruiters and screening algorithms evaluate your profile.
             </p>
 
             {/* Checklist */}

@@ -21,7 +21,7 @@ export interface HirevixSvgLoaderProps {
  */
 export function HirevixSvgLoader({
   size = 16,
-  text = "Loading Hirevix AI...",
+  text = "Loading Hyrevix AI...",
   fullScreen = false,
   className = "",
 }: HirevixSvgLoaderProps) {

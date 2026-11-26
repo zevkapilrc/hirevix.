@@ -33,7 +33,7 @@ export default function InteractiveAnalysisDemo() {
           </h2>
 
           <p className="text-sm sm:text-base text-[#6B6585] font-ui leading-relaxed">
-            Hirevix identifies parsing risks, missing metrics, and keyword gaps, then explains the reasoning and demonstrates the fix.
+            Hyrevix identifies parsing risks, missing metrics, and keyword gaps, then explains the reasoning and demonstrates the fix.
           </p>
         </div>
 

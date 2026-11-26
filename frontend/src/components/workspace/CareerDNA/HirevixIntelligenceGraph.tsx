@@ -98,7 +98,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
       metrics: [`Target: ${targetRole}`, `Mode: ${isTransition ? "Active Transition" : "Direct Alignment"}`],
     },
     intelligence_engine: {
-      title: "Hirevix Intelligence Engine",
+      title: "Hyrevix Intelligence Engine",
       subtitle: "Multi-vector calibration layer",
       desc: `Understands how your ${streamName} background maps directly to ${targetRole} requirements without generic ATS matching.`,
       metrics: ["Deterministic 28-Point Audit", "Branch Calibration", "9-Vector Health Scoring"],
@@ -164,10 +164,10 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] text-[#17143F] text-xs font-semibold mb-2">
               <BrainCircuit size={13} className="text-[#17143F]" />
-              <span>Hirevix Career Intelligence Architecture</span>
+              <span>Hyrevix Career Intelligence Architecture</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#111827] tracking-tight">
-              The Hirevix Intelligence Graph
+              The Hyrevix Intelligence Graph
             </h2>
           </div>
 
@@ -178,7 +178,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
         </div>
 
         <p className="text-sm text-[#4B5563] leading-relaxed max-w-4xl">
-          Hirevix doesn&apos;t simply offer isolated tools. Every module reads from your <strong>Universal Career Profile</strong>, processes your verified evidence through our branch-calibrated <strong>Intelligence Engine</strong>, dynamically adapts all 5 operational suites, and continuously calculates your single <strong>Next Best Action</strong>.
+          Hyrevix doesn&apos;t simply offer isolated tools. Every module reads from your <strong>Universal Career Profile</strong>, processes your verified evidence through our branch-calibrated <strong>Intelligence Engine</strong>, dynamically adapts all 5 operational suites, and continuously calculates your single <strong>Next Best Action</strong>.
         </p>
       </div>
 

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-// Hirevix Gemini Service - Client
+// Hyrevix Gemini Service - Client
 // Unified AI client with structured output, Groq fallback,
 // retries, and timeout protection.
 // ═══════════════════════════════════════════════════════════════

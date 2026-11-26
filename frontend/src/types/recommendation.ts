@@ -1,5 +1,5 @@
 /**
- * Hirevix Universal Recommendation Intelligence Engine Types
+ * Hyrevix Universal Recommendation Intelligence Engine Types
  */
 
 export type RecommendationCategory =

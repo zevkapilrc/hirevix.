@@ -162,7 +162,7 @@ export function LiveDocumentPreview({
               eligible_for_watermark_removal: false,
               plan_id: "FREE",
               subscription_state: "FREE",
-              watermark_text: "Created with Hirevix",
+              watermark_text: "Created with Hyrevix",
               export_auth_token: "",
             });
           }
@@ -174,7 +174,7 @@ export function LiveDocumentPreview({
             eligible_for_watermark_removal: false,
             plan_id: "FREE",
             subscription_state: "FREE",
-            watermark_text: "Created with Hirevix",
+            watermark_text: "Created with Hyrevix",
             export_auth_token: "",
           });
         }
@@ -270,7 +270,7 @@ export function LiveDocumentPreview({
 
   // Watermark removal eligibility flag
   const isWatermarkEligible = Boolean(entitlement?.eligible_for_watermark_removal);
-  const watermarkText = entitlement?.watermark_text || "Created with Hirevix";
+  const watermarkText = entitlement?.watermark_text || "Created with Hyrevix";
 
   return (
     <section
@@ -354,19 +354,6 @@ export function LiveDocumentPreview({
             </button>
 
             <span className="w-px h-3 bg-[#E2E8F0] mx-0.5" />
-
-            <button
-              type="button"
-              onClick={() => setZoom(33)}
-              className={`text-[10px] font-bold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
-                zoom === 33
-                  ? "bg-[#2563EB] text-white shadow-2xs"
-                  : "text-[#64748B] hover:text-[#0F172A] hover:bg-white"
-              }`}
-              title="33% Full Overview"
-            >
-              33%
-            </button>
 
             <button
               type="button"

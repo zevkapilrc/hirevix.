@@ -199,7 +199,7 @@ export default function TemplateDetailPage() {
 
               <div className="pt-3 text-center">
                 <span className="text-[11px] font-mono text-[#51607A]">
-                  Deterministic parsing layout · Hirevix Career Operating System
+                  Deterministic parsing layout · Hyrevix Career Operating System
                 </span>
               </div>
             </div>

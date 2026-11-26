@@ -136,7 +136,7 @@ export function UnifiedResetPasswordForm() {
             ? "Your account password has been successfully reset."
             : userEmail
             ? `Updating credentials for ${userEmail}`
-            : "Choose a strong password to secure your Hirevix account."}
+            : "Choose a strong password to secure your Hyrevix account."}
         </p>
       </div>
 

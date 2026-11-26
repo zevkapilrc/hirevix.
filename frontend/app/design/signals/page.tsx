@@ -54,7 +54,7 @@ export default function SignalsPreviewPage() {
 
   const coachSteps = [
     {
-      title: "Welcome to Hirevix OS",
+      title: "Welcome to Hyrevix OS",
       description: "Your personalized intelligence workspace designed to answer 'What should I do next in my career?'",
     },
     {
@@ -82,7 +82,7 @@ export default function SignalsPreviewPage() {
             Design System Specimen
           </span>
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#0E1B2C] mt-2 tracking-tight leading-tight">
-            Hirevix <MarkerHighlight>Signal System</MarkerHighlight>
+            Hyrevix <MarkerHighlight>Signal System</MarkerHighlight>
           </h1>
           <p className="text-base text-[#51607A] mt-3 leading-relaxed">
             Precise, engineered guidance visuals: SVG + CSS only, zero heavy animation libraries, lightweight (&lt; 15KB), 60fps, responsive collision-avoidance, and WCAG AA contrast calibrated.
@@ -344,7 +344,7 @@ export default function SignalsPreviewPage() {
           </div>
 
           <div className="p-6 bg-[#F4F7FB] rounded-card border border-[#DDE4EE]">
-            <span className="text-xs font-mono text-[#51607A] block mb-4">A6 · HOW HIREVIX THINKS PROGRESS RAIL</span>
+            <span className="text-xs font-mono text-[#51607A] block mb-4">A6 · HOW HYREVIX THINKS PROGRESS RAIL</span>
             <div className="max-w-md mx-auto py-4">
               <ScrollProgressRail
                 steps={railSteps}

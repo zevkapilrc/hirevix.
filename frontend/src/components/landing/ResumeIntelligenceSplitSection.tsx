@@ -250,7 +250,7 @@ export default function ResumeIntelligenceSplitSection() {
             </div>
             <h3 className="text-base font-bold text-slate-900 mb-1.5">Job Match Scanner</h3>
             <p className="text-xs text-slate-500 leading-relaxed mb-4">
-              Paste any job description. Hirevix highlights exact missing keywords and computes your instant match probability.
+              Paste any job description. Hyrevix highlights exact missing keywords and computes your instant match probability.
             </p>
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
               <div className="flex justify-between text-xs font-semibold">

@@ -80,7 +80,7 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               </div>
               <div className="hidden sm:block text-left">
                 <div className="text-xs font-bold leading-tight">Alex Mercer</div>
-                <div className="text-[10px] text-[#6B7280] font-mono">Hirevix Pro</div>
+                <div className="text-[10px] text-[#6B7280] font-mono">Hyrevix Pro</div>
               </div>
             </Link>
           </div>
@@ -181,12 +181,12 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
 
                 <div className="space-y-2 text-[10px] text-[#374151]">
                   <div className="font-bold text-[#17143F] border-b border-[#FFF3F7] pb-0.5">EXECUTIVE SUMMARY</div>
-                  <p className="leading-relaxed">Architected distributed Hirevix LLM evaluation engines reducing model latency by 42% across 50,000 requests/sec.</p>
+                  <p className="leading-relaxed">Architected distributed Hyrevix LLM evaluation engines reducing model latency by 42% across 50,000 requests/sec.</p>
 
                   <div className="font-bold text-[#17143F] border-b border-[#FFF3F7] pb-0.5 mt-2">TECHNICAL EXPERIENCE</div>
                   <div>
                     <div className="font-bold flex justify-between">
-                      <span>Lead AI Architect @ Hirevix</span>
+                      <span>Lead AI Architect @ Hyrevix</span>
                       <span className="font-mono text-[9px] text-[#6B7280]">2023 - Present</span>
                     </div>
                     <ul className="list-disc pl-3 text-[9.5px] space-y-0.5 mt-1">
@@ -242,7 +242,7 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               <div className="flex items-center justify-between border-b border-[#ECECEC] pb-4">
                 <div>
                   <h2 className="font-display font-bold text-lg text-[#111827]">AI Intelligence Verdict</h2>
-                  <p className="text-xs text-[#6B7280]">Deep learning breakdown powered by Hirevix Neural AI Engine.</p>
+                  <p className="text-xs text-[#6B7280]">Deep learning breakdown powered by Hyrevix Neural AI Engine.</p>
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/20">
                   TOP 5% CANDIDATE

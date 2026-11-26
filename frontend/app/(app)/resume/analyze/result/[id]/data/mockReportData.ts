@@ -1,5 +1,5 @@
 // =======================================================================
-// HIREVIX RESUME INTELLIGENCE REPORT DATA MODEL
+// HYREVIX RESUME INTELLIGENCE REPORT DATA MODEL
 // Complete single-page editorial report data for Kapil Sharma (AI Engineer)
 // Zero em-dashes anywhere in text, diffs, or code comments
 // =======================================================================
@@ -106,7 +106,7 @@ export const RESUME_HEALTH_DIMENSIONS: HealthDimension[] = [
 
 export const TOP_OPPORTUNITY_DATA = {
   title: "Make your experience more outcome-driven.",
-  foundSummary: "Hirevix found 3 bullets that explain responsibilities without demonstrating measurable results.",
+  foundSummary: "Hyrevix found 3 bullets that explain responsibilities without demonstrating measurable results.",
   potentialGain: 6,
   whyItMatters:
     "Recruiters scan experience bullets to evaluate your technical autonomy. Proving outcomes rather than daily duties increases interview invitation rates by up to 40%.",

@@ -293,7 +293,7 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl font-normal text-[#111827] tracking-tight">
-            Hirevix Career DNA
+            Hyrevix Career DNA
           </h1>
 
           <p className="text-sm sm:text-base text-[#6B7280] max-w-2xl font-sans">

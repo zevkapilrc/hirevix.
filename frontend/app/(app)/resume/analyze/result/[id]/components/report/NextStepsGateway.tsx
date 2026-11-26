@@ -21,7 +21,7 @@ export function NextStepsGateway({ currentScore }: NextStepsGatewayProps) {
     },
     {
       title: "Open Live Editor",
-      desc: "Fine-tune formatting, typography, and section order directly within the Hirevix professional document studio.",
+      desc: "Fine-tune formatting, typography, and section order directly within the Hyrevix professional document studio.",
       cta: "Launch Builder",
       href: "/resume/builder",
       icon: <FileEdit className="w-5 h-5 text-[#4F46E5]" />,
@@ -59,7 +59,7 @@ export function NextStepsGateway({ currentScore }: NextStepsGatewayProps) {
             Ready to Take Your Optimized Resume to Market?
           </h2>
           <p className="text-xs text-[#6B6585] font-medium">
-            Connect your analyzed credentials directly to the Hirevix career intelligence platform
+            Connect your analyzed credentials directly to the Hyrevix career intelligence platform
           </p>
         </div>
         <div className="text-xs font-semibold text-[#6B6585] bg-[#FAF8FF] px-3 py-1.5 rounded-xl border border-slate-200">

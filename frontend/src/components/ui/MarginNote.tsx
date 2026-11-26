@@ -61,7 +61,7 @@ const TYPE_CONFIG: Record<
 };
 
 /**
- * Hirevix Signature Margin Notes Component
+ * Hyrevix Signature Margin Notes Component
  * Manuscript-style annotated line with small wine callout tag, spring pop-in, and suggestion panel.
  * Can also be used as a standalone clickable margin callout badge.
  */

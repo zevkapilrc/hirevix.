@@ -239,14 +239,14 @@ export function ResumeUploadHero({
           {/* ════ LEFT COLUMN (~45%, 5 cols): VALUE PROPOSITION & TRUST SIGNALS ════ */}
           <div className="lg:col-span-5 space-y-6 sm:space-y-7 text-left">
             
-            {/* ── HIGH-CONTRAST EXECUTIVE INTELLIGENCE CAPSULE (HIREVIX • RESUME INTELLIGENCE • 28-POINT AUDIT) ── */}
+            {/* ── HIGH-CONTRAST EXECUTIVE INTELLIGENCE CAPSULE (HYREVIX • RESUME INTELLIGENCE • 28-POINT AUDIT) ── */}
             <div className="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 p-1.5 pr-3.5 rounded-full bg-[#120D2B] border border-[#1B1535] shadow-md hover:border-[#6941F5]/60 transition-all select-none">
               <Link
                 href="/"
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6941F5] hover:bg-[#B42318] text-white text-[10px] font-mono font-bold tracking-wider uppercase transition-colors no-underline shadow-xs"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span>Hirevix</span>
+                <span>Hyrevix</span>
               </Link>
 
               <Link
@@ -276,7 +276,7 @@ export function ResumeUploadHero({
 
               {/* Supporting Copy */}
               <p className="text-base sm:text-lg text-[#5F5F5F] leading-relaxed font-normal max-w-2xl">
-                Upload your current resume and let Hirevix analyze your experience, skills, achievements, structure, and committee calibration with high-precision intelligence.
+                Upload your current resume and let Hyrevix analyze your experience, skills, achievements, structure, and committee calibration with high-precision intelligence.
               </p>
             </div>
 

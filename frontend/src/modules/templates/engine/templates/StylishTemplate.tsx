@@ -16,7 +16,7 @@ export function StylishTemplate({ data, theme, font, spacing }: TemplateProps) {
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
     >
       {/* ── STYLISH HEADER: Recruiter-Focused ── */}
       <header className="border-b-2 pb-4 mb-5 flex justify-between items-end" style={{ borderColor: theme.primary }}>

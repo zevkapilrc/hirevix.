@@ -436,7 +436,7 @@ export function MobileBottomNav() {
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 border border-rose-200 dark:border-rose-900/40 cursor-pointer min-h-[44px] transition-colors"
               >
                 <LogOut size={16} />
-                <span>Sign Out of Hirevix</span>
+                <span>Sign Out of Hyrevix</span>
               </button>
             </div>
           </div>

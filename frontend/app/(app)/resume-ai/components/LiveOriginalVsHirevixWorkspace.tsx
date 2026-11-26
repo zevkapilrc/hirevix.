@@ -271,7 +271,7 @@ export function LiveOriginalVsHirevixWorkspace({
             <div className="flex items-center gap-2 mb-1.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100 flex items-center gap-1">
                 <ArrowLeftRight size={12} />
-                Live Original vs Hirevix Comparison
+                Live Original vs Hyrevix Comparison
               </span>
               <span className="text-xs text-slate-400">·</span>
               <span className="text-xs text-slate-500 font-mono">DOMAIN: {domainName.toUpperCase()}</span>
@@ -280,7 +280,7 @@ export function LiveOriginalVsHirevixWorkspace({
               Real-Time Document Diff & Provenance Engine
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
-              Compare your original document side-by-side with Hirevix&apos;s evidence-grounded optimization.
+              Compare your original document side-by-side with Hyrevix&apos;s evidence-grounded optimization.
               Inspect every token change, verify factual continuity, and accept or reject edits individually.
             </p>
           </div>
@@ -328,7 +328,7 @@ export function LiveOriginalVsHirevixWorkspace({
               </div>
               <ArrowRight size={16} className="text-slate-300 self-center" />
               <div>
-                <span className="text-[10.5px] font-bold uppercase text-blue-700 block">Hirevix Optimized</span>
+                <span className="text-[10.5px] font-bold uppercase text-blue-700 block">Hyrevix Optimized</span>
                 <span className="text-2xl font-black text-blue-700 font-mono">
                   {scoreComparison.hirevixScore} <span className="text-xs font-normal text-blue-400">/ 100</span>
                 </span>
@@ -424,7 +424,7 @@ export function LiveOriginalVsHirevixWorkspace({
               viewMode === "hirevix" ? "bg-white text-blue-700 shadow-xs font-bold" : "text-slate-600 bg-transparent"
             }`}
           >
-            Hirevix Only
+            Hyrevix Only
           </button>
         </div>
 
@@ -469,7 +469,7 @@ export function LiveOriginalVsHirevixWorkspace({
         </label>
       </div>
 
-      {/* ── SPLIT DOCUMENT WORKSPACE (LEFT ORIGINAL | RIGHT HIREVIX) ── */}
+      {/* ── SPLIT DOCUMENT WORKSPACE (LEFT ORIGINAL | RIGHT HYREVIX) ── */}
       <div className="p-6 bg-[#F8FAFC]">
         <div className={`grid gap-6 ${viewMode === "compare" ? "grid-cols-1 lg:grid-cols-12" : "grid-cols-1"}`}>
           
@@ -527,13 +527,13 @@ export function LiveOriginalVsHirevixWorkspace({
             </div>
           )}
 
-          {/* ── RIGHT: HIREVIX OPTIMIZED RESUME (6 Cols in Compare) ── */}
+          {/* ── RIGHT: HYREVIX OPTIMIZED RESUME (6 Cols in Compare) ── */}
           {(viewMode === "compare" || viewMode === "hirevix") && (
             <div className={`${viewMode === "compare" ? "lg:col-span-6" : "w-full"} space-y-4`}>
               <div className="flex items-center justify-between pb-2 border-b border-blue-200">
                 <span className="text-xs font-bold text-blue-900 flex items-center gap-2">
                   <Sparkles size={14} className="text-blue-600" />
-                  HIREVIX OPTIMIZED RESUME (EVIDENCE-GROUNDED)
+                  HYREVIX OPTIMIZED RESUME (EVIDENCE-GROUNDED)
                 </span>
                 <span className="text-[10px] font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
                   READY FOR VERIFICATION
@@ -673,7 +673,7 @@ export function LiveOriginalVsHirevixWorkspace({
                     </div>
 
                     <div className="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-100 text-emerald-950 font-mono text-[11px] leading-relaxed">
-                      <span className="text-[9px] font-bold uppercase text-emerald-700 block mb-1">Hirevix Optimized</span>
+                      <span className="text-[9px] font-bold uppercase text-emerald-700 block mb-1">Hyrevix Optimized</span>
                       {isEditing ? (
                         <div className="space-y-2">
                           <textarea
@@ -770,7 +770,7 @@ export function LiveOriginalVsHirevixWorkspace({
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Pre-Flight Fact Verification Check</h3>
-                  <p className="text-xs text-slate-500">Hirevix Zero-Hallucination Export Safety Protocol</p>
+                  <p className="text-xs text-slate-500">Hyrevix Zero-Hallucination Export Safety Protocol</p>
                 </div>
               </div>
 
@@ -778,7 +778,7 @@ export function LiveOriginalVsHirevixWorkspace({
                 <strong>Attention: Unapproved Factual Change Detected</strong>
                 <p className="leading-relaxed">
                   You have {unapprovedReviewCount} change flagged as &ldquo;Factual Change - Review Required&rdquo; (e.g. 34% velocity metric) that has not been approved.
-                  Hirevix will never fabricate unverified metrics without your explicit confirmation.
+                  Hyrevix will never fabricate unverified metrics without your explicit confirmation.
                 </p>
               </div>
 

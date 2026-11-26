@@ -32,7 +32,7 @@ const DEFAULT_CAREER_STAGES: ThreadStep[] = [
 ];
 
 /**
- * Hirevix Signature Career Thread
+ * Hyrevix Signature Career Thread
  * Visually connects sections/steps with wine stroke thread and stage nodes.
  */
 export function CareerThread({

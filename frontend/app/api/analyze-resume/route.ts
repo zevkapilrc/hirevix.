@@ -316,7 +316,7 @@ export async function POST(req: NextRequest) {
           "Direct-Employer Job Matches Resolved",
           "Recruiter 6-Second Audit Executed",
         ],
-        parserUsed: "Hirevix Universal Intelligence Engine V14.0",
+        parserUsed: "Hyrevix Universal Intelligence Engine V14.0",
         ocrTriggered: graph.visualAndLayout.isScannedImage,
         validationIterations: 1,
       },

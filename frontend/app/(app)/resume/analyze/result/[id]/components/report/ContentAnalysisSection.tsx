@@ -132,7 +132,7 @@ export function ContentAnalysisSection({
                     </blockquote>
                   </div>
 
-                  {/* Special buttons for Parse Rate and Original vs Hirevix */}
+                  {/* Special buttons for Parse Rate and Original vs Hyrevix */}
                   {chk.id === "chk-parse-rate" && (
                     <div className="pt-1 flex flex-wrap items-center gap-3">
                       <button
@@ -148,7 +148,7 @@ export function ContentAnalysisSection({
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-100 rounded-xl text-xs font-bold text-slate-800 border border-slate-200 shadow-2xs transition-colors cursor-pointer"
                       >
                         <Columns className="w-3.5 h-3.5 text-slate-500" />
-                        <span>Compare Original vs Hirevix Document</span>
+                        <span>Compare Original vs Hyrevix Document</span>
                       </button>
                     </div>
                   )}
@@ -159,7 +159,7 @@ export function ContentAnalysisSection({
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                          Hirevix Neural Bullet Optimization
+                          Hyrevix Neural Bullet Optimization
                         </span>
                         <span className="text-[11px] font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-300">
                           +{chk.potentialGain} points potential

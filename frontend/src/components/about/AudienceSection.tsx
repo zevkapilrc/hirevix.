@@ -25,7 +25,7 @@ export default function AudienceSection() {
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#120D2B] text-xs font-mono font-bold uppercase tracking-wider">
             <Users size={13} className="text-[#120D2B]" />
-            <span>WHO HIREVIX POWERS</span>
+            <span>WHO HYREVIX POWERS</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 font-display">

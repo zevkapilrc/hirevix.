@@ -305,7 +305,7 @@ export default function TemplatesHubPage() {
                 {/* Eyebrow Pill */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E3F5] text-[#5B3FD9] text-xs font-bold uppercase tracking-wider shadow-2xs">
                   <Sparkles className="w-3.5 h-3.5 text-[#5B3FD9]" />
-                  <span>Hirevix Career Document Marketplace</span>
+                  <span>Hyrevix Career Document Marketplace</span>
                 </div>
 
                 {/* Main Heading */}
@@ -1563,7 +1563,7 @@ export default function TemplatesHubPage() {
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B3FD9] mb-1">PERSONALIZE</div>
                 <h3 className="text-lg font-bold text-[#1B1535] m-0 mb-2">Build & Export</h3>
                 <p className="text-xs sm:text-sm text-[#6B6585] leading-relaxed m-0">
-                  Use the selected template in Hirevix and customize your document with instant live synchronization and vector PDF export.
+                  Use the selected template in Hyrevix and customize your document with instant live synchronization and vector PDF export.
                 </p>
               </div>
             </div>
@@ -1811,7 +1811,7 @@ export default function TemplatesHubPage() {
         </div>
       )}
 
-      {/* ── PRESERVED HIREVIX FOOTER ── */}
+      {/* ── PRESERVED HYREVIX FOOTER ── */}
       <HirevixFooter />
     </div>
   );

@@ -266,7 +266,7 @@ export function HirevixSettingsView() {
                       General Account Information
                     </h2>
                     <p className="text-xs text-[#51607A] m-0 mt-0.5">
-                      Primary contact identity associated with your Hirevix session.
+                      Primary contact identity associated with your Hyrevix session.
                     </p>
                   </div>
 

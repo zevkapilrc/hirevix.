@@ -800,7 +800,7 @@ export function analyzeCareerGaps(
     priority: "DO SOON",
     whyItMatters: "Recruiters spend an average of 7 seconds per resume; quantified metrics (e.g. '+35% throughput') anchor credibility.",
     evidence: "Several bullet points describe task responsibilities without stating the measurable result.",
-    recommendedAction: "Review your experience bullet points with the Hirevix Bullet Optimizer to add metrics.",
+    recommendedAction: "Review your experience bullet points with the Hyrevix Bullet Optimizer to add metrics.",
     actionCta: "Optimize Resume Bullets",
     effortHours: 1,
   });

@@ -437,7 +437,7 @@ export default function ResumeTemplatesGalleryPage() {
             Strict Linear Text Coordinates with Zero Nested Parsing Conflicts
           </h3>
           <p className="text-xs text-[#51607A] leading-relaxed max-w-4xl m-0">
-            Enterprise applicant tracking systems (Workday, Taleo, Greenhouse, and Lever) extract text linearly from top-to-bottom. Unstructured multi-column HTML canvases, floating graphical text boxes, and nested tables cause dates and responsibilities to interleave into corrupt data blobs. Every Hirevix resume template strictly preserves semantic hierarchy, clean Unicode character encoding, and selectable text streams to guarantee maximum ATS pass rates.
+            Enterprise applicant tracking systems (Workday, Taleo, Greenhouse, and Lever) extract text linearly from top-to-bottom. Unstructured multi-column HTML canvases, floating graphical text boxes, and nested tables cause dates and responsibilities to interleave into corrupt data blobs. Every Hyrevix resume template strictly preserves semantic hierarchy, clean Unicode character encoding, and selectable text streams to guarantee maximum ATS pass rates.
           </p>
         </div>
       </main>

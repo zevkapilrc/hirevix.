@@ -65,7 +65,7 @@ export interface Navigation1Props {
 
 export function Navigation1({
   brand = {
-    name: "Hirevix",
+    name: "Hyrevix",
     href: "/",
   },
   items,
@@ -250,7 +250,7 @@ export function Navigation1({
                 </div>
               )}
               <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white group-hover:opacity-90 transition-opacity">
-                {brand.name || "Hirevix"}
+                {brand.name || "Hyrevix"}
               </span>
             </Link>
 

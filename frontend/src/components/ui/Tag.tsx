@@ -25,7 +25,7 @@ const MODULE_TAG_STYLES: Record<string, string> = {
 };
 
 /**
- * Hirevix Module Tag
+ * Hyrevix Module Tag
  * Micro-dosed module-colored chip for metadata, tags, and category pills.
  */
 export function Tag({

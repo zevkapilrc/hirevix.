@@ -44,7 +44,7 @@ export function ChatBubble({
       {isUser ? (
         <AvatarTile name={senderName || "Candidate"} size="sm" />
       ) : (
-        <MonogramTile name={senderName || "Hirevix Copilot"} size="sm" variant="violet" />
+        <MonogramTile name={senderName || "Hyrevix Copilot"} size="sm" variant="violet" />
       )}
 
       {/* Bubble Container */}

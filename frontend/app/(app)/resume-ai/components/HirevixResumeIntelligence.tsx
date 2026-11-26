@@ -702,7 +702,7 @@ export function HirevixResumeIntelligence({
         <div className="hidden print:block mb-6 pb-4 border-b-2 border-[#E7E3F5]">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#17143F]">Hirevix Executive Intelligence Audit</div>
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#17143F]">Hyrevix Executive Intelligence Audit</div>
               <h1 className="text-2xl font-bold text-[#0B1220] mt-0.5">{candidateName}</h1>
               <p className="text-xs text-[#51607A] font-mono mt-1">{primaryDomain} · {careerLevel} · Audited {analysisDate}</p>
             </div>
@@ -728,7 +728,7 @@ export function HirevixResumeIntelligence({
                   </span>
                 </div>
                 <h2 className="font-heading text-lg sm:text-xl font-bold text-[#0B1220] tracking-tight mt-1.5">
-                  Original Resume vs Hirevix AI-Optimized Diff
+                  Original Resume vs Hyrevix AI-Optimized Diff
                 </h2>
                 <p className="text-xs text-[#51607A] mt-0.5">
                   Every enhancement is strictly grounded in candidate evidence. Hover over changes to view recruiter reasoning.
@@ -778,11 +778,11 @@ export function HirevixResumeIntelligence({
                       </p>
                     </div>
 
-                    {/* After (Hirevix Optimized) */}
+                    {/* After (Hyrevix Optimized) */}
                     <div className="p-3.5 rounded-[10px] bg-[#F0FDF4]/60 border border-[#DCFCE7] space-y-1.5">
                       <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#15803D] flex items-center gap-1">
                         <CheckCircle2 size={12} />
-                        <span>Hirevix Optimized (STAR Methodology)</span>
+                        <span>Hyrevix Optimized (STAR Methodology)</span>
                       </span>
                       <p className="text-xs font-semibold text-[#0B1220] leading-relaxed">
                         {change.optimizedText}
@@ -790,11 +790,11 @@ export function HirevixResumeIntelligence({
                     </div>
                   </div>
 
-                  {/* Why Hirevix Changed This */}
+                  {/* Why Hyrevix Changed This */}
                   <div className="p-3 rounded-[8px] bg-[#F8FAFC] border border-[#E7E3F5] text-xs text-[#475569] flex items-start gap-2">
                     <Info size={14} className="text-[#17143F] shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-[#0B1220] font-bold">Why Hirevix Changed This: </strong>
+                      <strong className="text-[#0B1220] font-bold">Why Hyrevix Changed This: </strong>
                       <span>{change.reason}</span>
                     </div>
                   </div>
@@ -1000,7 +1000,7 @@ export function HirevixResumeIntelligence({
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="text-[11px] font-sans font-medium text-[#111827] bg-[#EEE9E0] px-3 py-0.5 rounded-[4px] border border-[#E5E7EB]">
-                      ✦ HIREVIX ATS SCANNER V5.0
+                      ✦ HYREVIX ATS SCANNER V5.0
                     </span>
                     <span className="text-xs font-sans font-medium text-[#3F6B4A] bg-[#3F6B4A]/10 px-2.5 py-0.5 rounded-[4px] border border-[#3F6B4A]/20 flex items-center gap-1">
                       <ShieldCheck size={14} />
@@ -1308,7 +1308,7 @@ export function HirevixResumeIntelligence({
 
                 <div className="text-[11px] text-[#6B7280] flex items-center gap-1.5 pt-1 border-t border-[#E5E7EB]">
                   <Info size={12} className="text-[#17143F] shrink-0" />
-                  <span>Hirevix policy: We never advertise fake &quot;100% ATS guarantee&quot; claims. All scores reflect mathematical ATS compatibility.</span>
+                  <span>Hyrevix policy: We never advertise fake &quot;100% ATS guarantee&quot; claims. All scores reflect mathematical ATS compatibility.</span>
                 </div>
               </div>
 
@@ -1325,7 +1325,7 @@ export function HirevixResumeIntelligence({
                     Not Mentioned in Uploaded Resume
                   </h3>
                   <p className="text-xs text-[#6B7280] leading-relaxed">
-                    The following sections were absent from your uploaded file. Hirevix strictly preserves truth and never invents missing credentials.
+                    The following sections were absent from your uploaded file. Hyrevix strictly preserves truth and never invents missing credentials.
                   </p>
                 </div>
 
@@ -1512,10 +1512,10 @@ export function HirevixResumeIntelligence({
                                 </p>
                               </div>
 
-                              {/* 4. HIREVIX RECOMMENDATION (Actionable Checklist) */}
+                              {/* 4. HYREVIX RECOMMENDATION (Actionable Checklist) */}
                               <div className="space-y-2">
                                 <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#17143F] block">
-                                  Hirevix Recommendation
+                                  Hyrevix Recommendation
                                 </span>
                                 <div className="space-y-2">
                                   {finding.recommendations.map((rec, rIdx) => (
@@ -1891,7 +1891,7 @@ export function HirevixResumeIntelligence({
                     28-Point Auditable ATS Compliance Checklist
                   </h2>
                   <p className="text-xs sm:text-sm text-[#5F5F5F] max-w-2xl">
-                    Unlike legacy systems with arbitrary checks, HIREVIX scores 28 auditable categories using deterministic arithmetic rules. The exact same resume produces the exact same score every time.
+                    Unlike legacy systems with arbitrary checks, HYREVIX scores 28 auditable categories using deterministic arithmetic rules. The exact same resume produces the exact same score every time.
                   </p>
                 </div>
 
@@ -2046,10 +2046,10 @@ export function HirevixResumeIntelligence({
                     </span>
                   </div>
                   <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-[#171717] tracking-tight pt-1">
-                    Verify What HIREVIX Read From Your Resume
+                    Verify What HYREVIX Read From Your Resume
                   </h2>
                   <p className="text-xs sm:text-sm text-[#5F5F5F] max-w-2xl">
-                    Traditional black-box checkers never reveal what was parsed. HIREVIX surfaces your exact extracted text stream so you can confirm that columns, bullets, and section boundaries were captured cleanly.
+                    Traditional black-box checkers never reveal what was parsed. HYREVIX surfaces your exact extracted text stream so you can confirm that columns, bullets, and section boundaries were captured cleanly.
                   </p>
                 </div>
 

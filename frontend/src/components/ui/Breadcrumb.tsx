@@ -16,7 +16,7 @@ export interface BreadcrumbProps {
 }
 
 /**
- * Hirevix Breadcrumb
+ * Hyrevix Breadcrumb
  * Compact navigation trail with chevron dividers.
  */
 export function Breadcrumb({ items, className = "" }: BreadcrumbProps) {

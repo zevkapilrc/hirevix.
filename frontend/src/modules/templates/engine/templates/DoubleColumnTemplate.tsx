@@ -129,6 +129,8 @@ export function DoubleColumnTemplate({
       ? { borderColor: "#0F172A" }
       : undefined;
 
+  const headingStyle: React.CSSProperties = { color: accentColor };
+
   const flatSkills = Object.entries(data.skills || {})
     .flatMap(([cat, list]) =>
       Array.isArray(list) ? list.map((name, idx) => ({ cat, name, idx })) : []
@@ -1087,7 +1089,7 @@ export function DoubleColumnTemplate({
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#1E293B] ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#1E293B] ${spc.fontSizeClass}`}
     >
       {/* ── CLEAN WHITE EDITORIAL HEADER ── */}
       {isFirstPage && (
@@ -1176,7 +1178,7 @@ export function DoubleColumnTemplate({
           {renderColumnList(activeRight, "right")}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-none gap-6" style={{ gridTemplateColumns }}>
+        <div className="gap-6 items-start" style={{ display: "grid", gridTemplateColumns }}>
           {/* PRIMARY COLUMN */}
           <div
             data-column-drop="left"
@@ -1187,11 +1189,10 @@ export function DoubleColumnTemplate({
             }}
             onDragLeave={() => setDragOverCol(null)}
             onDrop={(e) => handleColumnDrop(e, "left")}
+            style={{ order: isRightPrimary ? 2 : 1 }}
             className={`space-y-4 min-h-[120px] transition-colors rounded-md ${
-              isRightPrimary ? "md:order-2" : "md:order-1"
-            } ${
               isRearrangeMode && dragOverCol === "left"
-                ? "bg-blue-50/40 ring-2 ring-dashed ring-[#2563EB]/60 p-1.5 -m-1.5"
+                ? "bg-blue-50/40 ring-2 ring-dashed ring-[#6941F5]/60 p-1.5 -m-1.5"
                 : ""
             }`}
           >
@@ -1199,7 +1200,7 @@ export function DoubleColumnTemplate({
             {isRearrangeMode && isInteractive && (
               <div
                 data-html2pdf-ignore="true"
-                className="border border-dashed border-[#BFDBFE] rounded-md py-1.5 px-2 text-center text-[9.5px] font-semibold text-[#2563EB] bg-blue-50/30 print:hidden"
+                className="border border-dashed border-[#DDD6FE] rounded-md py-1.5 px-2 text-center text-[9.5px] font-semibold text-[#6941F5] bg-[#F5F3FF]/60 print:hidden"
               >
                 Left Column • Drag headings here
               </div>
@@ -1216,11 +1217,10 @@ export function DoubleColumnTemplate({
             }}
             onDragLeave={() => setDragOverCol(null)}
             onDrop={(e) => handleColumnDrop(e, "right")}
+            style={{ order: isRightPrimary ? 1 : 2 }}
             className={`space-y-4 min-h-[120px] transition-colors rounded-md ${
-              isRightPrimary ? "md:order-1" : "md:order-2"
-            } ${
               isRearrangeMode && dragOverCol === "right"
-                ? "bg-blue-50/40 ring-2 ring-dashed ring-[#2563EB]/60 p-1.5 -m-1.5"
+                ? "bg-blue-50/40 ring-2 ring-dashed ring-[#6941F5]/60 p-1.5 -m-1.5"
                 : ""
             }`}
           >
@@ -1228,7 +1228,7 @@ export function DoubleColumnTemplate({
             {isRearrangeMode && isInteractive && (
               <div
                 data-html2pdf-ignore="true"
-                className="border border-dashed border-[#BFDBFE] rounded-md py-1.5 px-2 text-center text-[9.5px] font-semibold text-[#2563EB] bg-blue-50/30 print:hidden"
+                className="border border-dashed border-[#DDD6FE] rounded-md py-1.5 px-2 text-center text-[9.5px] font-semibold text-[#6941F5] bg-[#F5F3FF]/60 print:hidden"
               >
                 Right Column • Drag headings here
               </div>

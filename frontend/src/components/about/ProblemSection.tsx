@@ -129,10 +129,10 @@ export default function ProblemSection() {
           <div className="space-y-3 text-left max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-700 font-bold uppercase tracking-wider">
               <CheckCircle2 size={14} />
-              <span>THE HIREVIX DIFFERENCE</span>
+              <span>THE HYREVIX DIFFERENCE</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Hirevix connects the entire journey.
+              Hyrevix connects the entire journey.
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed font-normal">
               Instead of six disconnected databases, your verified resume evidence, target goals, learning roadmaps, and interview practice live in one unified Career Intelligence layer.

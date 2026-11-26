@@ -64,7 +64,7 @@ export default function AboutHero() {
               className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-navy-50 border border-slate-200 text-[#120D2B] text-xs font-ui font-bold tracking-wider uppercase shadow-xs"
             >
               <span className="w-2 h-2 rounded-full bg-[#6941F5] animate-pulse" />
-              <span>ABOUT HIREVIX</span>
+              <span>ABOUT HYREVIX</span>
               <span className="text-[#6B6585]">•</span>
               <span className="text-[#6B6585] font-ui normal-case tracking-normal">Career Intelligence System</span>
             </motion.div>
@@ -89,7 +89,7 @@ export default function AboutHero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-lg text-[#6B6585] font-body leading-relaxed max-w-xl"
             >
-              Hirevix connects your resume, verified skills, target market direction, and interview readiness into one coherent career intelligence system designed for lifelong progression.
+              Hyrevix connects your resume, verified skills, target market direction, and interview readiness into one coherent career intelligence system designed for lifelong progression.
             </motion.p>
 
             {/* CTAs */}
@@ -103,7 +103,7 @@ export default function AboutHero() {
                 href="/features"
                 className="no-underline px-7 py-3.5 rounded-lg text-sm font-ui font-semibold text-white bg-[#6941F5] hover:bg-[#1B1535] shadow-xs transition-colors flex items-center gap-2.5 cursor-pointer border-none"
               >
-                <span>Explore Hirevix</span>
+                <span>Explore Hyrevix</span>
                 <ArrowRight size={16} />
               </Link>
 
@@ -147,7 +147,7 @@ export default function AboutHero() {
                 <div className="flex items-center gap-3">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#6941F5] animate-pulse" />
                   <span className="text-xs font-ui font-bold tracking-wider text-navy-900 uppercase">
-                    Hirevix Career Graph Model
+                    Hyrevix Career Graph Model
                   </span>
                 </div>
                 <span className="text-[11px] font-ui px-2.5 py-1 rounded-full bg-[#E7E3F5] border border-[#16A34A]/20 text-[#16A34A] font-bold">

@@ -10,7 +10,7 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    q: "Is Hirevix really free to use?",
+    q: "Is Hyrevix really free to use?",
     a: "Yes. You can build, edit, and export resumes using our complete library of 15+ ATS templates and run 3 full diagnostic ATS audits every month completely free with no credit card required.",
   },
   {
@@ -30,7 +30,7 @@ const FAQS: FAQItem[] = [
     a: "Yes! All templates consume a unified, normalized profile data model. You can switch between Minimal, Modern, Campus Fresher, or Tech Specialist with a single click, and all your bullets, dates, and sections adapt instantly.",
   },
   {
-    q: "Can Hirevix help me prepare for technical interviews?",
+    q: "Can Hyrevix help me prepare for technical interviews?",
     a: "Yes. Our Interview Arena generates role-specific technical and behavioral interview questions derived directly from your resume and target job description, scoring your spoken or typed responses against actual hiring rubrics.",
   },
   {
@@ -38,12 +38,12 @@ const FAQS: FAQItem[] = [
     a: "Yes. Helix AI Copilot operates with strict human-in-the-loop controls. Every proposed bullet change is presented as a reviewable visual diff that you can edit, customize, or reject before applying to your document.",
   },
   {
-    q: "Does Hirevix guarantee an ATS pass or a job offer?",
-    a: "No software can guarantee a hiring decision or interview callback, and any service claiming so is misleading. What Hirevix guarantees is that your resume uses 100% compliant single-column OCR geometry readable by Workday, Taleo, and Greenhouse, and enforces verified Google XYZ impact standards.",
+    q: "Does Hyrevix guarantee an ATS pass or a job offer?",
+    a: "No software can guarantee a hiring decision or interview callback, and any service claiming so is misleading. What Hyrevix guarantees is that your resume uses 100% compliant single-column OCR geometry readable by Workday, Taleo, and Greenhouse, and enforces verified Google XYZ impact standards.",
   },
   {
     q: "What is your refund policy for Pro subscriptions?",
-    a: "We offer a 100% money-back guarantee within 7 days of upgrading. If you do not feel Hirevix gave you a clear advantage in your preparation, contact support for a prompt refund.",
+    a: "We offer a 100% money-back guarantee within 7 days of upgrading. If you do not feel Hyrevix gave you a clear advantage in your preparation, contact support for a prompt refund.",
   },
 ];
 

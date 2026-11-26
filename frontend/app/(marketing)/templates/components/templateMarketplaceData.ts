@@ -1,10 +1,10 @@
 import { TemplateMarketplaceItem, CuratedCollection } from "./types";
 
 export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
-  // 01. HIREVIX EXECUTIVE
+  // 01. HYREVIX EXECUTIVE
   {
     id: "elegant",
-    name: "Hirevix Executive",
+    name: "Hyrevix Executive",
     familyId: "hirevix-executive",
     category: "executive",
     categoryLabel: "Executive",
@@ -30,10 +30,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 02. HIREVIX CLASSIC
+  // 02. HYREVIX CLASSIC
   {
     id: "classic",
-    name: "Hirevix Classic",
+    name: "Hyrevix Classic",
     familyId: "hirevix-classic",
     category: "minimal",
     categoryLabel: "Minimal",
@@ -58,10 +58,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#262626",
   },
 
-  // 03. HIREVIX ATS PRO
+  // 03. HYREVIX ATS PRO
   {
     id: "single-column",
-    name: "Hirevix ATS Pro",
+    name: "Hyrevix ATS Pro",
     familyId: "hirevix-ats-pro",
     category: "ats-friendly",
     categoryLabel: "ATS-Friendly",
@@ -86,10 +86,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 04. HIREVIX MODERN
+  // 04. HYREVIX MODERN
   {
     id: "modern",
-    name: "Hirevix Modern",
+    name: "Hyrevix Modern",
     familyId: "hirevix-modern",
     category: "modern",
     categoryLabel: "Modern",
@@ -114,10 +114,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 05. HIREVIX LEADERSHIP
+  // 05. HYREVIX LEADERSHIP
   {
     id: "crest",
-    name: "Hirevix Leadership",
+    name: "Hyrevix Leadership",
     familyId: "hirevix-leadership",
     category: "executive",
     categoryLabel: "Executive",
@@ -142,10 +142,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 06. HIREVIX TECH SPECIALIST
+  // 06. HYREVIX TECH SPECIALIST
   {
     id: "high-performer",
-    name: "Hirevix Tech Specialist",
+    name: "Hyrevix Tech Specialist",
     familyId: "hirevix-tech",
     category: "tech",
     categoryLabel: "Tech",
@@ -170,10 +170,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 07. HIREVIX CREATIVE
+  // 07. HYREVIX CREATIVE
   {
     id: "creative",
-    name: "Hirevix Creative",
+    name: "Hyrevix Creative",
     familyId: "hirevix-creative",
     category: "creative",
     categoryLabel: "Creative",
@@ -197,10 +197,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 08. HIREVIX SIDEBAR
+  // 08. HYREVIX SIDEBAR
   {
     id: "polished",
-    name: "Hirevix Sidebar",
+    name: "Hyrevix Sidebar",
     familyId: "hirevix-sidebar",
     category: "modern",
     categoryLabel: "Modern",
@@ -224,10 +224,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 09. HIREVIX ACADEMIC
+  // 09. HYREVIX ACADEMIC
   {
     id: "ivy-league",
-    name: "Hirevix Academic",
+    name: "Hyrevix Academic",
     familyId: "hirevix-academic",
     category: "academic",
     categoryLabel: "Academic",
@@ -251,10 +251,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#262626",
   },
 
-  // 10. HIREVIX COMPACT
+  // 10. HYREVIX COMPACT
   {
     id: "imprint",
-    name: "Hirevix Compact",
+    name: "Hyrevix Compact",
     familyId: "hirevix-compact",
     category: "minimal",
     categoryLabel: "Minimal",
@@ -278,10 +278,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 11. HIREVIX TWO-COLUMN
+  // 11. HYREVIX TWO-COLUMN
   {
     id: "double-column",
-    name: "Hirevix Two-Column",
+    name: "Hyrevix Two-Column",
     familyId: "hirevix-two-column",
     category: "professional",
     categoryLabel: "Professional",
@@ -305,10 +305,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 12. HIREVIX TIMELINE
+  // 12. HYREVIX TIMELINE
   {
     id: "timeline",
-    name: "Hirevix Timeline",
+    name: "Hyrevix Timeline",
     familyId: "hirevix-timeline",
     category: "modern",
     categoryLabel: "Modern",
@@ -332,10 +332,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 13. HIREVIX GRADUATE
+  // 13. HYREVIX GRADUATE
   {
     id: "single-column",
-    name: "Hirevix Graduate",
+    name: "Hyrevix Graduate",
     familyId: "hirevix-graduate",
     category: "student",
     categoryLabel: "Student & Entry",
@@ -359,10 +359,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#0F172A",
   },
 
-  // 14. HIREVIX CONTEMPORARY
+  // 14. HYREVIX CONTEMPORARY
   {
     id: "contemporary",
-    name: "Hirevix Contemporary",
+    name: "Hyrevix Contemporary",
     familyId: "hirevix-contemporary",
     category: "creative",
     categoryLabel: "Creative",
@@ -386,10 +386,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 15. HIREVIX RECRUITER
+  // 15. HYREVIX RECRUITER
   {
     id: "stylish",
-    name: "Hirevix Recruiter",
+    name: "Hyrevix Recruiter",
     familyId: "hirevix-stylish",
     category: "professional",
     categoryLabel: "Professional",
@@ -413,10 +413,10 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     accentColor: "#102844",
   },
 
-  // 16. HIREVIX BRAND
+  // 16. HYREVIX BRAND
   {
     id: "timeline-logos",
-    name: "Hirevix Pedigree",
+    name: "Hyrevix Pedigree",
     familyId: "hirevix-logos",
     category: "executive",
     categoryLabel: "Executive",

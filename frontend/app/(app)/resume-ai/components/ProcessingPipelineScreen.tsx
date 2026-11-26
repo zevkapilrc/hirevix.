@@ -56,7 +56,7 @@ export const PIPELINE_STEPPER_STAGES: StepperStage[] = [
     number: "01",
     title: "DOCUMENT RECEIVED",
     activeDescription: "Receiving binary stream and verifying cryptographic fingerprint.",
-    completedDescription: "Resume received & securely registered in Hirevix workflow.",
+    completedDescription: "Resume received & securely registered in Hyrevix workflow.",
     pendingDescription: "Waiting to receive document.",
   },
   {
@@ -90,7 +90,7 @@ export const PIPELINE_STEPPER_STAGES: StepperStage[] = [
   {
     number: "06",
     title: "ANALYSIS READY",
-    activeDescription: "Personalizing your Hirevix profile.",
+    activeDescription: "Personalizing your Hyrevix profile.",
     completedDescription: "Profile ready to review.",
     pendingDescription: "Waiting for completion.",
   },
@@ -106,7 +106,7 @@ const STAGE_LABELS: Record<ProcessingState, string> = {
   STRUCTURING_PROFILE: "Building your career profile",
   ANALYZING_RESUME: "Understanding your experience",
   VERIFYING_EVIDENCE: "Verifying resume evidence",
-  BUILDING_CAREER_PROFILE: "Personalizing your Hirevix profile",
+  BUILDING_CAREER_PROFILE: "Personalizing your Hyrevix profile",
   COMPLETED: "Profile ready",
   FAILED: "Analysis interrupted",
 };
@@ -248,7 +248,7 @@ export function ProcessingPipelineScreen({
           if (isCancelled) return;
           console.error("Pipeline analysis failure:", err);
           setCurrentState("FAILED");
-          setErrorMessage(err?.message || "Hirevix couldn't complete the analysis of your resume.");
+          setErrorMessage(err?.message || "Hyrevix couldn't complete the analysis of your resume.");
         });
     } else {
       // Standalone / preview mode completion
@@ -334,7 +334,7 @@ export function ProcessingPipelineScreen({
                 We couldn&apos;t finish analyzing your resume
               </h2>
               <p className="text-xs sm:text-sm text-[#6E6367] leading-relaxed max-w-md mx-auto">
-                {errorMessage || "Your uploaded file is safe, but Hirevix couldn't complete the analysis."}
+                {errorMessage || "Your uploaded file is safe, but Hyrevix couldn't complete the analysis."}
               </p>
             </div>
 
@@ -388,7 +388,7 @@ export function ProcessingPipelineScreen({
             {/* ── TOP EYEBROW / BRAND PILL (SECTION 07 & 40) ── */}
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#E7E3F5] shadow-2xs text-xs font-medium text-[#171316]">
               <ExecutiveCartTieLogo className="w-4 h-4" color="#102844" />
-              <span className="font-bold tracking-tight text-[#171316]">HIREVIX</span>
+              <span className="font-bold tracking-tight text-[#171316]">HYREVIX</span>
               <span className="text-[#E7E3F5]">&bull;</span>
               <span className="font-mono text-[11px] font-bold text-[#17143F] uppercase tracking-wider">
                 Resume Intelligence
@@ -401,7 +401,7 @@ export function ProcessingPipelineScreen({
                 Understanding Your Resume
               </h1>
               <p className="text-sm sm:text-base text-[#6E6367] leading-relaxed font-normal">
-                Hirevix is reading, structuring and verifying the information in your resume to build your personalized career profile.
+                Hyrevix is reading, structuring and verifying the information in your resume to build your personalized career profile.
               </p>
             </div>
 

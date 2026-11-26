@@ -8,7 +8,7 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
 }
 
 /**
- * Hirevix Enterprise Data Table Primitive — Locked System v3.0
+ * Hyrevix Enterprise Data Table Primitive — Locked System v3.0
  * Pure white surface, 16px radius, 1px #E5EAF1 hairlines, wine-50 header tint & row hover.
  */
 export const Table: React.FC<TableProps> = ({

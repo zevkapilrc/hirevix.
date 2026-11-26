@@ -93,7 +93,7 @@ export default function VisionMissionSection() {
           </h3>
 
           <div className="pt-2 text-xs font-mono text-slate-500">
-            Hirevix • Engineered for Global Engineers & Innovators
+            Hyrevix • Engineered for Global Engineers & Innovators
           </div>
         </motion.div>
 

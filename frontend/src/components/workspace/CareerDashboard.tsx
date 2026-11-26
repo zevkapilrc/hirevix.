@@ -119,7 +119,7 @@ export function CareerDashboard() {
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="px-2.5 py-0.5 rounded-full bg-[#F4F7FC] text-[#17143F] border border-[#E6ECF7] text-[10px] font-bold tracking-wider uppercase font-mono">
-              Hirevix OS
+              Hyrevix OS
             </span>
             <span className="text-xs text-[#16A34A] font-medium flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

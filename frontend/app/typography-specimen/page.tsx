@@ -85,10 +85,10 @@ export default function TypographySpecimenPage() {
               className="inline-flex items-center gap-2 text-xs font-mono font-bold text-violet-600 hover:underline mb-3 uppercase tracking-wider no-underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Hirevix</span>
+              <span>Back to Hyrevix</span>
             </Link>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-ink-950 dark:text-white tracking-tight font-display m-0">
-              Hirevix Typography Verification Specimen
+              Hyrevix Typography Verification Specimen
             </h1>
             <p className="text-sm text-ink-500 dark:text-ink-400 mt-1 m-0">
               Live browser engine verification proving self-hosted rendering for Satoshi, General Sans, and Geist Mono.

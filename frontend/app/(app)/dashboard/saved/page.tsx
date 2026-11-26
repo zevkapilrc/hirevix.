@@ -38,7 +38,7 @@ export default function MySavedItemsPage() {
     {
       id: "crs-1",
       title: "Production System Design & Scalability",
-      provider: "Hirevix Engineering Labs",
+      provider: "Hyrevix Engineering Labs",
       duration: "6 Hours",
       category: "Architecture",
       href: "/learning",
@@ -46,7 +46,7 @@ export default function MySavedItemsPage() {
     {
       id: "crs-2",
       title: "Advanced TypeScript & Micro-Frontends",
-      provider: "Hirevix Academy",
+      provider: "Hyrevix Academy",
       duration: "4.5 Hours",
       category: "Frontend",
       href: "/learning",

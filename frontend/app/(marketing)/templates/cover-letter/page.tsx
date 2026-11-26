@@ -391,7 +391,7 @@ export default function CoverLetterTemplatesPage() {
             Metric-Anchored Introduction Without Text Parser Collisions
           </h3>
           <p className="text-xs text-[#51607A] leading-relaxed max-w-4xl m-0">
-            Cover letters submitted to applicant tracking portals undergo optical character reading and entity extraction alongside resumes. Many third-party templates use complex sidebars or multi-column greeting grids that cause applicant contact records to corrupt. Every Hirevix cover letter layout uses pure semantic text streams, verified typography margins, and standard contact anchoring.
+            Cover letters submitted to applicant tracking portals undergo optical character reading and entity extraction alongside resumes. Many third-party templates use complex sidebars or multi-column greeting grids that cause applicant contact records to corrupt. Every Hyrevix cover letter layout uses pure semantic text streams, verified typography margins, and standard contact anchoring.
           </p>
         </div>
       </main>

@@ -38,7 +38,7 @@ export const REVIEWS_DATA: ReviewItem[] = [
     role: "Software Engineer",
     college: "Anna University CEG · Razorpay",
     quote:
-      "My old Word resume had two columns and Workday was completely dropping my education and skills. Hirevix restructured everything into an ATS-passing layout. I got 4 interview calls in my very first week.",
+      "My old Word resume had two columns and Workday was completely dropping my education and skills. Hyrevix restructured everything into an ATS-passing layout. I got 4 interview calls in my very first week.",
     rating: 5,
     date: "2 weeks ago",
     outcome: {
@@ -55,7 +55,7 @@ export const REVIEWS_DATA: ReviewItem[] = [
     role: "Product Manager",
     college: "BITS Pilani · Atlassian",
     quote:
-      "Most AI tools just invent fake achievements. Hirevix pushed me to quantify the actual pipeline optimizations I delivered. Defending those metrics during my recruiter screening made all the difference.",
+      "Most AI tools just invent fake achievements. Hyrevix pushed me to quantify the actual pipeline optimizations I delivered. Defending those metrics during my recruiter screening made all the difference.",
     rating: 5,
     date: "3 weeks ago",
     outcome: {

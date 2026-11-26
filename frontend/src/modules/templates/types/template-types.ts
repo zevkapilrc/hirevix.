@@ -1,5 +1,5 @@
 /**
- * Unified Resume Data Model & Template Engine Types - HIREVIX V4.0
+ * Unified Resume Data Model & Template Engine Types - HYREVIX V4.0
  * Fully normalized, data-driven, ATS-compliant structure.
  */
 
@@ -295,7 +295,7 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
   personalInfo: {
     fullName: "Alex Morgan",
     professionalTitle: "Senior Product Engineer",
-    email: "alex.morgan@hirevix.ai",
+    email: "alex.morgan@hyrevix.ai",
     phone: "+1 (555) 234-8901",
     location: "Bengaluru, India",
     linkedin: "linkedin.com/in/alex-morgan",
@@ -404,10 +404,10 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
   projects: [
     {
       id: "proj-1",
-      name: "Hirevix Resume Intelligence Engine",
+      name: "Hyrevix Resume Intelligence Engine",
       description: "High-throughput resume parser and semantic ATS scoring pipeline built with Python and Next.js.",
       technologies: ["FastAPI", "Next.js", "TypeScript", "TailwindCSS", "PDF-Parse"],
-      url: "https://hirevix.ai",
+      url: "https://hyrevix.ai",
       github: "https://github.com/hirevix/intelligence-engine",
       achievements: [
         "Parsed 20,000+ resumes with 99.2% extraction accuracy across PDF/DOCX layouts.",
@@ -481,7 +481,7 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
 
 /** Predefined Curated Theme Palettes (14 Professional ATS Colors) */
 export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
-  // 01. Deep Plum (HIREVIX Signature)
+  // 01. Deep Plum (HYREVIX Signature)
   cobalt: {
     id: "cobalt",
     name: "Deep Plum",

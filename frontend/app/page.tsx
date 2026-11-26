@@ -45,7 +45,7 @@ export default function HomePage() {
         {/* SECTION 07 — LEARNING AND SKILL DEVELOPMENT */}
         <HomeLearningSkills />
 
-        {/* SECTION 08 — HOW HIREVIX WORKS */}
+        {/* SECTION 08 — HOW HYREVIX WORKS */}
         <HomeHowItWorks />
 
         {/* SECTION 09 — PRICING PREVIEW */}

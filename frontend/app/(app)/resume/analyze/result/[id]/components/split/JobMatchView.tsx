@@ -173,7 +173,7 @@ export function JobMatchView({
         <Info className="w-4 h-4 text-[#6941F5] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <strong>Honest AI Principle:</strong> Never add a skill you do not actually possess. 
-          Hirevix tailors your wording based strictly on verifiable hands-on evidence.
+          Hyrevix tailors your wording based strictly on verifiable hands-on evidence.
         </p>
       </div>
     </div>

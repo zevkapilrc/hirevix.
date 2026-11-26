@@ -96,7 +96,7 @@ export default function AtsScannerSimulator() {
           </h2>
 
           <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed">
-            Generic resume builders produce flashy multi-column cards that choke enterprise parsers. Hirevix runs 28 deterministic mathematical checks to ensure complete parsing fidelity.
+            Generic resume builders produce flashy multi-column cards that choke enterprise parsers. Hyrevix runs 28 deterministic mathematical checks to ensure complete parsing fidelity.
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export default function AtsScannerSimulator() {
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-lg font-black text-[#111827]">
-                    Hirevix ATS Composite Score
+                    Hyrevix ATS Composite Score
                   </h3>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold font-mono">
                     Top 2% Candidate

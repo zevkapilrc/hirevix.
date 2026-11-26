@@ -82,7 +82,7 @@ export default function PricingTeaserSection() {
             <div className="space-y-6">
               <div className="space-y-2">
                 <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#17143F]">
-                  Hirevix Pro
+                  Hyrevix Pro
                 </div>
                 <div className="flex items-baseline gap-1">
                   <span className="text-4xl font-bold text-[#111827]">$19</span>

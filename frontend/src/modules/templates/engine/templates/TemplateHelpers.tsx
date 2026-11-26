@@ -89,8 +89,8 @@ export function hasCustomSections(custom?: CustomSectionItem[]): boolean {
 export function WatermarkBadge({ isPro = false }: { isPro?: boolean }) {
   if (isPro) return null;
   return (
-    <footer className="w-full text-center pt-6 pb-2 text-[10px] text-[#A8A29E] font-sans tracking-wide uppercase select-none print:text-[9px]">
-      Created with Hirevix.com • Resume Intelligence
+    <footer className="w-full text-center pt-6 pb-2 text-[10px] text-[#64748B] font-sans tracking-wide uppercase select-none print:text-[9px]">
+      Made in Hyrevix Studio
     </footer>
   );
 }

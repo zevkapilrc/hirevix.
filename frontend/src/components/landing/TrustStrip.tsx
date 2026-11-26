@@ -28,7 +28,7 @@ export default function TrustStrip() {
         {/* Company Logos Header */}
         <div className="space-y-4 text-center">
           <p className="text-xs font-mono font-bold uppercase tracking-[0.15em] text-slate-400">
-            Candidates built with Hirevix have landed interviews at leading companies
+            Candidates built with Hyrevix have landed interviews at leading companies
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-2">

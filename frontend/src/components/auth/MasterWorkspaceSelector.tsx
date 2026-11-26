@@ -49,7 +49,7 @@ export const MasterWorkspaceSelector: React.FC<MasterWorkspaceSelectorProps> = (
         {/* Header */}
         <div className="text-center space-y-1.5">
           <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#17143F] m-0 leading-tight">
-            Sign in to Hirevix
+            Sign in to Hyrevix
           </h1>
           <p className="text-xs sm:text-sm text-[#51607A] m-0">
             Choose the workspace you want to access
@@ -112,7 +112,7 @@ export const MasterWorkspaceSelector: React.FC<MasterWorkspaceSelectorProps> = (
         {/* Footer Registration Link */}
         <div className="text-center pt-2 border-t border-[#F0ECFF]">
           <p className="text-xs text-[#51607A] m-0">
-            New to Hirevix?{" "}
+            New to Hyrevix?{" "}
             <Link
               href="/signup"
               className="text-[#6941F5] font-semibold hover:underline no-underline"

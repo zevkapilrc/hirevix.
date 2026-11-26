@@ -245,7 +245,7 @@ export function LandingNavbarEnhancv() {
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="font-semibold text-lg tracking-tight text-[var(--text-1)] group-hover:text-[var(--wine-700)] transition-colors">
-                HIREVIX
+                HYREVIX
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--wine-500)] inline-block" />
             </div>

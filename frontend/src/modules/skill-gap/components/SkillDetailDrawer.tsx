@@ -197,7 +197,7 @@ export const SkillDetailDrawer: React.FC<SkillDetailDrawerProps> = ({
                   <span>No supporting evidence found</span>
                 </div>
                 <p className="text-[#6B6585] text-[11px] leading-relaxed">
-                  Hirevix could not detect verifiable records of <strong>{skill.name}</strong> in your uploaded resume, active projects, or completed learning modules.
+                  Hyrevix could not detect verifiable records of <strong>{skill.name}</strong> in your uploaded resume, active projects, or completed learning modules.
                 </p>
 
                 <div className="pt-2 border-t border-[#E7E3F5] space-y-1.5 text-[11px]">
@@ -263,7 +263,7 @@ export const SkillDetailDrawer: React.FC<SkillDetailDrawerProps> = ({
                 {skill.relevantJobsCount && (
                   <div className="flex items-center gap-1.5 text-[#1B1535] font-extrabold text-sm">
                     <Briefcase size={14} className="text-[#120D2B]" />
-                    <span>~{skill.relevantJobsCount} matching openings in Hirevix database</span>
+                    <span>~{skill.relevantJobsCount} matching openings in Hyrevix database</span>
                   </div>
                 )}
               </div>
@@ -352,7 +352,7 @@ export const SkillDetailDrawer: React.FC<SkillDetailDrawerProps> = ({
           {/* Section: Signature Skill Journey (Section 26) */}
           <div className="p-4 rounded-2xl bg-[#EEE9E0]/40 border border-[#E7E3F5] space-y-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B6585] block">
-              Hirevix Competency Journey
+              Hyrevix Competency Journey
             </span>
             <div className="flex items-center justify-between text-[10px] font-bold text-[#6B6585] overflow-x-auto py-1 gap-1">
               <span className={`px-2 py-1 rounded ${skill.status === "missing" ? "bg-[#EEE9E0] text-[#1B1535]" : "bg-[#EEE9E0]/60"}`}>

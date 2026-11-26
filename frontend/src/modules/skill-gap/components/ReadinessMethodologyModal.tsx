@@ -35,7 +35,7 @@ export const ReadinessMethodologyModal: React.FC<ReadinessMethodologyModalProps>
               How Career Readiness is Calculated
             </h2>
             <p className="text-xs text-[#6B6585]">
-              Understanding the Hirevix competency benchmarking model for {targetRole}.
+              Understanding the Hyrevix competency benchmarking model for {targetRole}.
             </p>
           </div>
           <button
@@ -54,7 +54,7 @@ export const ReadinessMethodologyModal: React.FC<ReadinessMethodologyModalProps>
               Not a Guarantee of Employment
             </p>
             <p className="text-[#D97706]/90">
-              This score represents an internal competency benchmark based strictly on detectable evidence within your Hirevix profile, resume, and learning history. It does not calculate hiring probability or market guarantees, as real hiring decisions involve interview dynamics, portfolio evaluation, and company culture fit.
+              This score represents an internal competency benchmark based strictly on detectable evidence within your Hyrevix profile, resume, and learning history. It does not calculate hiring probability or market guarantees, as real hiring decisions involve interview dynamics, portfolio evaluation, and company culture fit.
             </p>
           </div>
         </div>
@@ -90,7 +90,7 @@ export const ReadinessMethodologyModal: React.FC<ReadinessMethodologyModalProps>
               <div>
                 <span className="font-bold text-[#1B1535] block">Learning History</span>
                 <span className="text-[#6B6585] text-[11px] leading-snug block">
-                  Completed Hirevix modules, quizzes, and external certified courses logged.
+                  Completed Hyrevix modules, quizzes, and external certified courses logged.
                 </span>
               </div>
             </div>

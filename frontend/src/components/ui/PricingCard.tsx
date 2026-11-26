@@ -24,7 +24,7 @@ export interface PricingCardProps {
 
 /**
  * ═══════════════════════════════════════════════════════════════
- * HIREVIX PRICING CARD — Master Section 6 & 10.13
+ * HYREVIX PRICING CARD — Master Section 6 & 10.13
  * Honest pricing presentation, server-enforced pro state,
  * Pro card with gradient hairline and "Most popular" chip.
  * ═══════════════════════════════════════════════════════════════

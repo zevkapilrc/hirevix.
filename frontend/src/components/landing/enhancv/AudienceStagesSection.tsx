@@ -35,7 +35,7 @@ const AUDIENCE_CARDS: AudienceCardData[] = [
     title: "Early Pros & Switchers",
     headline: "Translate your existing background into your new target discipline.",
     description:
-      "Pivoting disciplines or stepping into mid-level engineering? Hirevix translates transferable accomplishments and fills prerequisite keyword blindspots without hallucinations.",
+      "Pivoting disciplines or stepping into mid-level engineering? Hyrevix translates transferable accomplishments and fills prerequisite keyword blindspots without hallucinations.",
     chips: ["Career Switcher", "QA to Dev", "Mid SDE", "Data Engineer", "Cloud Associate"],
     ctaLabel: "Audit your trajectory",
     ctaHref: "/resume-ai",

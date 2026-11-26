@@ -17,7 +17,7 @@ export interface HirevixAppShellProps {
 }
 
 /**
- * Hirevix Authenticated App Shell
+ * Hyrevix Authenticated App Shell
  * Renders the universal, authoritative 72px sticky navbar across all workspace and dashboard pages,
  * with consistent authenticated navigation (Home, Resume, Templates, Career, Interview, Jobs, Learning, Profile Menu).
  */

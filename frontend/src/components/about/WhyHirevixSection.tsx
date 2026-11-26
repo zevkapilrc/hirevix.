@@ -51,7 +51,7 @@ export default function WhyHirevixSection() {
             transition={{ duration: 0.5 }}
             className="text-3xl sm:text-4xl text-slate-500 font-medium"
           >
-            We built Hirevix around one simple idea.
+            We built Hyrevix around one simple idea.
           </motion.h2>
 
           {/* Large Statement */}
@@ -77,7 +77,7 @@ export default function WhyHirevixSection() {
               A resume is simply one snapshot in time - a flat two-page PDF that rarely captures your true potential, your evolving technical depth, or where you want to be five years from now.
             </p>
             <p className="text-slate-500 text-base">
-              A real career is a living, continuous network of signals. Hirevix connects all eight vital career signals into a unified Career Intelligence layer so you always know where you stand, what you need to improve, and which doors to knock on next.
+              A real career is a living, continuous network of signals. Hyrevix connects all eight vital career signals into a unified Career Intelligence layer so you always know where you stand, what you need to improve, and which doors to knock on next.
             </p>
           </div>
 

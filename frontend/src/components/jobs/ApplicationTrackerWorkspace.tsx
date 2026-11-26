@@ -141,7 +141,7 @@ const DEFAULT_SAMPLE_APPLICATIONS: JobApplicationItem[] = [
     location: "San Francisco / Hybrid",
     salary: "$220,000 - $250,000",
     match_score: 96,
-    source: "Hirevix Find Jobs",
+    source: "Hyrevix Find Jobs",
     date_applied: "2026-11-08",
     next_action: "Recruiter screen pending confirmation",
     notes: "Targeting model inference latency optimization cluster.",

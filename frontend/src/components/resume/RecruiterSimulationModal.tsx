@@ -154,7 +154,7 @@ export function RecruiterSimulationModal({
                   </span>
                 </div>
                 <div className="font-sans text-xs text-[#6941F5] font-semibold">{targetRole}</div>
-                <div className="font-sans text-[11px] text-[#51607A]">Bengaluru, India • github.com/candidate • alex@hirevix.com</div>
+                <div className="font-sans text-[11px] text-[#51607A]">Bengaluru, India • github.com/candidate • alex@hyrevix.com</div>
               </div>
 
               {/* Zone 2: Most Recent Role & Company (1.5s - 3s) */}

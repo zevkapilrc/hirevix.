@@ -16,7 +16,7 @@ export interface ModalProps {
 }
 
 /**
- * Hirevix Modal Primitive — Locked System v3.0
+ * Hyrevix Modal Primitive — Locked System v3.0
  * 24px panel radius, pure white surface, 1px #E5EAF1 line border, wine-tinted shadow.
  * Motion: 200ms backdrop fade, panel spring from 12px offset (y: 12 -> 0).
  */

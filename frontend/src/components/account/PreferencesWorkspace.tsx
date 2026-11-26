@@ -182,7 +182,7 @@ export function PreferencesWorkspace() {
                 Career &amp; Job Search Preferences
               </h1>
               <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
-                Calibrate your target roles, preferred locations, work mode, and alert frequency across Hirevix matching engines.
+                Calibrate your target roles, preferred locations, work mode, and alert frequency across Hyrevix matching engines.
               </p>
             </div>
             <Link

@@ -241,7 +241,7 @@ export function ResumeAILandingHero({
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2F6B57] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2F6B57]" />
             </span>
-            <span className="font-mono font-bold text-[#17143F] tracking-wider">HIREVIX INTELLIGENCE LABS</span>
+            <span className="font-mono font-bold text-[#17143F] tracking-wider">HYREVIX INTELLIGENCE LABS</span>
             <span className="text-[#E7E3E3]">•</span>
             <span className="text-[#B7791F] font-medium flex items-center gap-1">
               <Sparkles size={12} className="text-[#B7791F]" />
@@ -657,7 +657,7 @@ export function ResumeAILandingHero({
                       : "text-[#5F5F5F] hover:text-[#171717]"
                   }`}
                 >
-                  Hirevix Calibrated
+                  Hyrevix Calibrated
                 </button>
                 <button
                   type="button"

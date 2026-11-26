@@ -39,7 +39,7 @@ export default function FinalCTAV3() {
               </h2>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Join thousands of software engineers, finance leaders, product managers, and clinical specialists who landed 3.4x more recruiter screens with Hirevix.
+                Join thousands of software engineers, finance leaders, product managers, and clinical specialists who landed 3.4x more recruiter screens with Hyrevix.
               </p>
             </div>
 

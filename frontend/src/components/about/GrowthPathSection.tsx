@@ -48,7 +48,7 @@ export default function GrowthPathSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            Telling a candidate what they lack without showing them how to fix it causes anxiety. Hirevix turns every identified deficiency into a step-by-step upskilling roadmap with keystone projects.
+            Telling a candidate what they lack without showing them how to fix it causes anxiety. Hyrevix turns every identified deficiency into a step-by-step upskilling roadmap with keystone projects.
           </p>
         </div>
 

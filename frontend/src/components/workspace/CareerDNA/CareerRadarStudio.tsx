@@ -443,7 +443,7 @@ export function CareerRadarStudio() {
             salaryBoosters={(activePath.skillsToDevelop || []).map((s) => s.name)}
           />
 
-          {/* ── 9. HIREVIX AI STRATEGIC INSIGHTS & NEXT BEST MOVES ── */}
+          {/* ── 9. HYREVIX AI STRATEGIC INSIGHTS & NEXT BEST MOVES ── */}
           <AIInsightsActionPlan
             candidateName={candidateName}
             targetRole={targetRole}

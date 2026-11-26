@@ -272,7 +272,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Technical Interview Mastery",
-          provider: "Hirevix Interview Arena",
+          provider: "Hyrevix Interview Arena",
           url: "/interview",
           duration: "15 Hours",
         },
@@ -453,7 +453,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         milestones: [
           { id: "be-m-6-1", text: "Complete 4 mock system design rounds on high-scale transactional topics." },
           { id: "be-m-6-2", text: "Prepare concrete STAR examples defending engineering trade-offs." },
-          { id: "be-m-6-3", text: "Audit resume using Hirevix 28-point engine to verify deterministic parser scoring." },
+          { id: "be-m-6-3", text: "Audit resume using Hyrevix 28-point engine to verify deterministic parser scoring." },
         ],
         skillsInFocus: ["System Architecture Defense", "STAR Method", "Leveling Calibration"],
         capstoneProject: {
@@ -463,7 +463,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Senior System Design Masterclass",
-          provider: "Hirevix Interview Arena",
+          provider: "Hyrevix Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -643,7 +643,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         milestones: [
           { id: "fe-m-6-1", text: "Author comprehensive RFC defending state management and bundle strategy." },
           { id: "fe-m-6-2", text: "Practice frontend system design rounds (News Feed, Collaborative Canvas)." },
-          { id: "fe-m-6-3", text: "Tailor resume using Hirevix ATS diagnostic to highlight cross-squad leverage." },
+          { id: "fe-m-6-3", text: "Tailor resume using Hyrevix ATS diagnostic to highlight cross-squad leverage." },
         ],
         skillsInFocus: ["Frontend System Design", "RFC Documentation", "Staff IC Leadership"],
         capstoneProject: {
@@ -653,7 +653,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Staff Frontend System Design",
-          provider: "Hirevix Interview Arena",
+          provider: "Hyrevix Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -832,7 +832,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         milestones: [
           { id: "de-m-6-1", text: "Practice live SQL coding on complex joins and windowing under time limits." },
           { id: "de-m-6-2", text: "Defend dimensional modeling and CDC architecture in system design rounds." },
-          { id: "de-m-6-3", text: "Audit resume using Hirevix ATS diagnostic to highlight verifiable business impact." },
+          { id: "de-m-6-3", text: "Audit resume using Hyrevix ATS diagnostic to highlight verifiable business impact." },
         ],
         skillsInFocus: ["Live SQL Drills", "Data Architecture Defense", "STAR Interviewing"],
         capstoneProject: {
@@ -842,7 +842,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Data Engineering Interview Mastery",
-          provider: "Hirevix Interview Arena",
+          provider: "Hyrevix Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -1032,7 +1032,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "SRE Interview Mastery",
-          provider: "Hirevix Interview Arena",
+          provider: "Hyrevix Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -1209,7 +1209,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         description: "Passing technical screening rounds, behavioral STAR discussions, and resume tailoring.",
         milestones: [
           { id: "ase-m-6-1", text: "Score 85%+ on technical coding assessment in Interview Arena." },
-          { id: "ase-m-6-2", text: "Align resume using Hirevix 28-point parser diagnostic (single-column format)." },
+          { id: "ase-m-6-2", text: "Align resume using Hyrevix 28-point parser diagnostic (single-column format)." },
           { id: "ase-m-6-3", text: "Submit 15 verified entry-level applications matching your verified project stack." },
         ],
         skillsInFocus: ["Campus Placements", "Technical Screening", "Resume Polish"],
@@ -1220,7 +1220,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Campus & Fresher Placement Masterclass",
-          provider: "Hirevix Interview Arena",
+          provider: "Hyrevix Interview Arena",
           url: "/interview",
           duration: "15 Hours",
         },

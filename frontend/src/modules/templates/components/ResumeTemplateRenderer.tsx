@@ -148,13 +148,15 @@ export function ResumeTemplateRenderer({
   const fontFamilyStyle = useMemo(() => getFontFamilyCSS(font), [font]);
   const spc = useMemo(() => getSpacingConfig(spacing), [spacing]);
 
-  // Dynamic font sizing multiplier
-  const fontSizeStyle = useMemo(() => {
-    if (fontSize === "small") return "0.92em";
-    if (fontSize === "medium") return "0.96em";
-    if (fontSize === "large") return "1.05em";
-    return "1em";
+  // Dynamic font sizing multiplier (applied cleanly across px & Tailwind classes via --rf)
+  const rfScale = useMemo(() => {
+    if (fontSize === "small") return 0.85;
+    if (fontSize === "medium") return 0.94;
+    if (fontSize === "large") return 1.18;
+    return 1.04;
   }, [fontSize]);
+
+  const fontSizeStyle = `${12 * rfScale}px`;
 
   // Dynamic line height (1..5 precision or enum fallback)
   const lineHeightVal = useMemo(() => {
@@ -167,104 +169,104 @@ export function ResumeTemplateRenderer({
     return 1.45;
   }, [lineHeight, lineHeightLevel]);
 
-  // Clean white default when "plain" — subtle surface pattern only when user selects one
+  // Surface pattern definitions (rendered inside dedicated z-0 layer at exact 50% opacity)
   const backgroundPatternStyle = useMemo<React.CSSProperties>(() => {
     switch (backgroundPattern) {
       case "plain":
         return {};
       case "subtle-dots":
         return {
-          backgroundImage: "radial-gradient(rgba(148,163,184,0.22) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgba(100,116,139,0.5) 1.2px, transparent 1.2px)",
           backgroundSize: "14px 14px",
         };
       case "grid":
         return {
           backgroundImage:
-            "linear-gradient(to right, rgba(203,213,225,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(203,213,225,0.22) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(148,163,184,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.45) 1px, transparent 1px)",
           backgroundSize: "20px 20px",
         };
       case "diagonal":
         return {
           backgroundImage:
-            "repeating-linear-gradient(-45deg, rgba(203,213,225,0.18), rgba(203,213,225,0.18) 1px, transparent 1px, transparent 10px)",
+            "repeating-linear-gradient(-45deg, rgba(148,163,184,0.42), rgba(148,163,184,0.42) 1px, transparent 1px, transparent 10px)",
         };
       case "geometric":
         return {
           backgroundImage:
-            "linear-gradient(30deg, rgba(203,213,225,0.16) 1px, transparent 1px), linear-gradient(150deg, rgba(203,213,225,0.16) 1px, transparent 1px)",
+            "linear-gradient(30deg, rgba(148,163,184,0.38) 1px, transparent 1px), linear-gradient(150deg, rgba(148,163,184,0.38) 1px, transparent 1px)",
           backgroundSize: "22px 22px",
         };
       case "header-tint":
         return {
-          backgroundImage: "linear-gradient(180deg, rgba(241,245,249,0.75) 0px, rgba(241,245,249,0.75) 140px, #FFFFFF 140px)",
+          backgroundImage: "linear-gradient(180deg, rgba(203,213,225,0.85) 0px, rgba(203,213,225,0.85) 160px, transparent 160px)",
         };
       case "sidebar-tint":
         return {
-          backgroundImage: "linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 63%, rgba(248,250,252,0.95) 63%)",
+          backgroundImage: "linear-gradient(90deg, transparent 0%, transparent 62%, rgba(203,213,225,0.75) 62%)",
         };
       case "soft-gradient":
         return {
-          backgroundImage: "linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 60%, #E0F2FE 100%)",
+          backgroundImage: "linear-gradient(135deg, rgba(209,250,229,0.85) 0%, rgba(224,242,254,0.85) 55%, rgba(253,230,138,0.85) 100%)",
         };
       case "clean-border":
         return {
-          boxShadow: "inset 0 0 0 10px #F8FAFC, inset 0 0 0 11px #E2E8F0",
+          boxShadow: "inset 0 0 0 14px rgba(226,232,240,0.9), inset 0 0 0 16px rgba(148,163,184,0.65)",
         };
       case "architectural":
         return {
           backgroundImage:
-            "linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(148,163,184,0.36) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.36) 1px, transparent 1px)",
           backgroundSize: "36px 24px",
         };
       case "tech-matrix":
         return {
-          backgroundImage: "radial-gradient(rgba(100,116,139,0.2) 1.25px, transparent 1.25px)",
-          backgroundSize: "10px 10px",
+          backgroundImage: "radial-gradient(rgba(71,85,105,0.45) 1.5px, transparent 1.5px)",
+          backgroundSize: "12px 12px",
         };
       case "executive-band":
         return {
-          backgroundImage: `linear-gradient(180deg, ${theme.primary}10 0px, ${theme.primary}10 8px, #FFFFFF 8px)`,
+          backgroundImage: `linear-gradient(180deg, ${theme.primary}55 0px, ${theme.primary}55 12px, transparent 12px)`,
         };
       case "linen":
         return {
           backgroundImage:
-            "repeating-linear-gradient(0deg, rgba(226,232,240,0.22), rgba(226,232,240,0.22) 1px, transparent 1px, transparent 6px)",
+            "repeating-linear-gradient(0deg, rgba(148,163,184,0.38), rgba(148,163,184,0.38) 1px, transparent 1px, transparent 6px)",
         };
       case "blueprint":
         return {
-          backgroundColor: "#FCFEFF",
+          backgroundColor: "#E0F2FE",
           backgroundImage:
-            "radial-gradient(rgba(37,99,235,0.12) 1px, transparent 1px)",
+            "radial-gradient(rgba(37,99,235,0.38) 1.2px, transparent 1.2px)",
           backgroundSize: "18px 18px",
         };
       case "corporate-waves":
         return {
-          backgroundImage: "radial-gradient(circle at 100% 0%, rgba(226,232,240,0.45) 0%, transparent 45%)",
+          backgroundImage: "radial-gradient(circle at 100% 0%, rgba(148,163,184,0.55) 0%, transparent 50%)",
         };
       case "minimal-accent":
         return {
-          backgroundImage: `linear-gradient(135deg, ${theme.primary}12 0%, transparent 22%)`,
+          backgroundImage: `linear-gradient(135deg, ${theme.primary}45 0%, transparent 30%)`,
         };
       case "blue-circuit":
         return {
-          backgroundImage: "radial-gradient(circle at 12% 18%, rgba(56,189,248,0.14) 0%, transparent 28%)",
+          backgroundImage: "radial-gradient(circle at 12% 18%, rgba(56,189,248,0.45) 0%, transparent 32%)",
         };
       case "blue-brackets":
         return {
-          backgroundImage: "radial-gradient(circle at 88% 12%, rgba(56,189,248,0.15) 0%, transparent 24%)",
+          backgroundImage: "radial-gradient(circle at 88% 12%, rgba(56,189,248,0.45) 0%, transparent 28%)",
         };
       case "blue-chevrons":
         return {
-          backgroundImage: "linear-gradient(180deg, rgba(224,242,254,0.5) 0%, #FFFFFF 30%)",
+          backgroundImage: "linear-gradient(180deg, rgba(186,230,253,0.9) 0%, transparent 35%)",
         };
       case "rainbow-stripes":
         return {
           backgroundImage:
-            "linear-gradient(135deg, rgba(244,63,94,0.06) 0%, rgba(245,158,11,0.06) 25%, rgba(16,185,129,0.06) 50%, rgba(59,130,246,0.06) 75%, transparent 100%)",
+            "linear-gradient(135deg, rgba(244,63,94,0.32) 0%, rgba(245,158,11,0.32) 25%, rgba(16,185,129,0.32) 50%, rgba(59,130,246,0.32) 75%, transparent 100%)",
         };
       case "cream-tint":
         return {
-          backgroundColor: "#FDF8EC",
+          backgroundColor: "#FDE68A",
         };
       default:
         return {};
@@ -403,11 +405,18 @@ export function ResumeTemplateRenderer({
 
   if (isThumbnail) {
     return (
-      <div className={`relative overflow-hidden pointer-events-none select-none bg-white rounded shadow-2xs border border-[#E4E2DE] ${className}`}>
+      <div
+        style={{
+          width: `${Math.round(794 * scale)}px`,
+          height: `${Math.round(1123 * scale)}px`,
+        }}
+        className={`relative overflow-hidden pointer-events-none select-none bg-white rounded shadow-2xs border border-[#E4E2DE] ${className}`}
+      >
         <div
           style={{
-            width: "794px", // Standard A4 width at 96 DPI
-            minHeight: "1123px", // Standard A4 height at 96 DPI
+            width: "794px",
+            minHeight: "1123px",
+            padding: "28px",
             transform: `scale(${scale})`,
             transformOrigin: "top left",
             fontFamily: fontFamilyStyle,
@@ -426,7 +435,8 @@ export function ResumeTemplateRenderer({
   return (
     <div
       id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
-      className={`resume-print-page bg-white mx-auto transition-all relative flex flex-col justify-between ${
+      data-col-layout={columnLayout}
+      className={`resume-print-page bg-white mx-auto transition-all relative overflow-hidden flex flex-col justify-between ${
         isContinuationPage ? "resume-page-continuation" : ""
       } ${className}`}
       style={{
@@ -437,15 +447,85 @@ export function ResumeTemplateRenderer({
         fontFamily: fontFamilyStyle,
         fontSize: fontSizeStyle,
         lineHeight: lineHeightVal,
-        ...backgroundPatternStyle,
       }}
     >
+      {/* Dedicated 50% opacity background pattern layer behind all text & boxes */}
+      {backgroundPattern !== "plain" && (
+        <div
+          aria-hidden="true"
+          data-testid="resume-background-layer"
+          className="absolute inset-0 pointer-events-none z-0"
+          style={{ ...backgroundPatternStyle, opacity: 0.5 }}
+        />
+      )}
+
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=PT+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&display=swap');
+        .resume-print-page {
+          --rf: ${rfScale};
+          --resume-accent: ${theme.primary};
+        }
         .resume-print-page h1,
         .resume-print-page h2,
         .resume-print-page h3 {
           font-family: ${fontFamilyStyle} !important;
+        }
+        .resume-print-page h2:not(.text-white):not(.text-amber-300) {
+          color: ${theme.primary} !important;
+        }
+        .resume-print-page .text-xs { font-size: calc(11.5px * ${rfScale}) !important; }
+        .resume-print-page .text-sm { font-size: calc(13.5px * ${rfScale}) !important; }
+        .resume-print-page .text-base { font-size: calc(15px * ${rfScale}) !important; }
+        .resume-print-page .text-lg { font-size: calc(17px * ${rfScale}) !important; }
+        .resume-print-page .text-xl { font-size: calc(19px * ${rfScale}) !important; }
+        .resume-print-page .text-2xl { font-size: calc(23px * ${rfScale}) !important; }
+        .resume-print-page .text-3xl { font-size: calc(27px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[26px\\] { font-size: calc(26px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[12\\.5px\\] { font-size: calc(12.5px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[12px\\] { font-size: calc(12px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[11\\.5px\\] { font-size: calc(11.5px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[11px\\] { font-size: calc(11px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[10\\.5px\\] { font-size: calc(10.5px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[10px\\] { font-size: calc(10px * ${rfScale}) !important; }
+        .resume-print-page .text-\\[9\\.5px\\] { font-size: calc(9.5px * ${rfScale}) !important; }
+        .resume-print-page[data-col-layout="single"] .md\\:grid-cols-12 {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+        }
+        .resume-print-page[data-col-layout="single"] .md\\:grid-cols-12 > * {
+          grid-column: 1 / -1 !important;
+          order: 0 !important;
+        }
+        .resume-print-page[data-col-layout="two-col-left"] .md\\:grid-cols-12 {
+          display: grid !important;
+          grid-template-columns: 6.2fr 3.8fr !important;
+        }
+        .resume-print-page[data-col-layout="two-col-left"] .md\\:grid-cols-12 > :first-child {
+          grid-column: auto !important;
+          order: 1 !important;
+        }
+        .resume-print-page[data-col-layout="two-col-left"] .md\\:grid-cols-12 > :last-child {
+          grid-column: auto !important;
+          order: 2 !important;
+        }
+        .resume-print-page[data-col-layout="two-col-balanced"] .md\\:grid-cols-12 {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+        }
+        .resume-print-page[data-col-layout="two-col-balanced"] .md\\:grid-cols-12 > * {
+          grid-column: auto !important;
+        }
+        .resume-print-page[data-col-layout="two-col-right"] .md\\:grid-cols-12 {
+          display: grid !important;
+          grid-template-columns: 3.8fr 6.2fr !important;
+        }
+        .resume-print-page[data-col-layout="two-col-right"] .md\\:grid-cols-12 > :first-child {
+          grid-column: auto !important;
+          order: 2 !important;
+        }
+        .resume-print-page[data-col-layout="two-col-right"] .md\\:grid-cols-12 > :last-child {
+          grid-column: auto !important;
+          order: 1 !important;
         }
         .resume-page-continuation header:not(.resume-continuation-header) {
           display: none !important;
@@ -485,7 +565,7 @@ export function ResumeTemplateRenderer({
           }
         }
       `}</style>
-      <div style={{ fontFamily: fontFamilyStyle }}>
+      <div className="relative z-10" style={{ fontFamily: fontFamilyStyle }}>
         {/* Page Continuation Header (Page 2+) */}
         {isContinuationPage && (
           <header
@@ -536,10 +616,13 @@ export function ResumeTemplateRenderer({
           </div>
         )}
 
-        {/* Hirevix Subtle Branding Watermark (Rendered on final page) */}
-        {isLastPage && showWatermark && (
-          <div className="mt-8 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-400 font-medium select-none">
-            <span>Created with Hirevix Resume Studio</span>
+        {/* Hyrevix Studio Always-ON Subtle Branding Footer */}
+        {isLastPage && (
+          <div
+            data-testid="resume-branding-footer"
+            className="mt-8 pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"
+          >
+            <span>Made in Hyrevix Studio</span>
             <span>Page {pageNumber} of {totalPages}</span>
           </div>
         )}

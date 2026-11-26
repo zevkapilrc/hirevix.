@@ -19,7 +19,7 @@ export interface DeckCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Hirevix DeckCard Component
+ * Hyrevix DeckCard Component
  * Implements the signature Uiverse tactile 3D card-deck stack interaction:
  * - Resting: 2 underlay card layers peek out (-4% and -8% from top)
  * - Hover: Primary card lifts up (translateY(-14px)), while underlay layers

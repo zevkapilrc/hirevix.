@@ -170,7 +170,7 @@ export default function ProfessionalBrandingWorkspacePage() {
 
     // 3. GitHub README (Markdown)
     setGithubReadme(
-      `## Hey, I'm ${profile.name} 👋\n\n${profile.role} based in ${profile.location}. Currently architecting high-throughput distributed systems and cloud infrastructure.\n\n### 🔭 What I Work On\n- **Core Focus:** Low-latency API gateways, relational database query optimization, and distributed consensus.\n- **Production Scale:** Engineered ${profile.topProject}—${profile.keyMetric}.\n- **Architecture Philosophy:** Strict semantic boundaries, zero single-points-of-failure, and blameless incident post-mortems.\n\n### 🛠 Technical Arsenal\n- **Languages & Frameworks:** ${profile.skills.slice(0, 4).join(", ")}\n- **Storage & Caching:** PostgreSQL, Redis, Apache Kafka\n- **Cloud & Orchestration:** Docker, Kubernetes (EKS), Terraform, AWS, Prometheus\n\n### 📌 Pinned Architectural Repositories\n- **distributed-lock-manager:** Atomic Redis lease locking with proactive TTL lease renewals.\n- **pg-query-analyzer:** Automated EXPLAIN ANALYZE regression detection tool for composite indexes.\n\n📫 **Reach Me:** [LinkedIn Profile](https://linkedin.com) • [Engineering Blog](https://hirevix.com)`
+      `## Hey, I'm ${profile.name} 👋\n\n${profile.role} based in ${profile.location}. Currently architecting high-throughput distributed systems and cloud infrastructure.\n\n### 🔭 What I Work On\n- **Core Focus:** Low-latency API gateways, relational database query optimization, and distributed consensus.\n- **Production Scale:** Engineered ${profile.topProject}—${profile.keyMetric}.\n- **Architecture Philosophy:** Strict semantic boundaries, zero single-points-of-failure, and blameless incident post-mortems.\n\n### 🛠 Technical Arsenal\n- **Languages & Frameworks:** ${profile.skills.slice(0, 4).join(", ")}\n- **Storage & Caching:** PostgreSQL, Redis, Apache Kafka\n- **Cloud & Orchestration:** Docker, Kubernetes (EKS), Terraform, AWS, Prometheus\n\n### 📌 Pinned Architectural Repositories\n- **distributed-lock-manager:** Atomic Redis lease locking with proactive TTL lease renewals.\n- **pg-query-analyzer:** Automated EXPLAIN ANALYZE regression detection tool for composite indexes.\n\n📫 **Reach Me:** [LinkedIn Profile](https://linkedin.com) • [Engineering Blog](https://hyrevix.com)`
     );
 
     // 4. Portfolio Bio
@@ -801,7 +801,7 @@ export default function ProfessionalBrandingWorkspacePage() {
                 </div>
               </div>
 
-              {/* Direct Bridges to Other Hirevix Products */}
+              {/* Direct Bridges to Other Hyrevix Products */}
               <div className="p-6 rounded-[20px] bg-[#F8F7FF] border border-[#E9E2FF] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h4 className="font-bold text-sm text-[#17143F] m-0">

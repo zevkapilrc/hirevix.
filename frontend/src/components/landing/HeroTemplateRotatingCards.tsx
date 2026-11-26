@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Sparkles, ShieldCheck, ArrowRight, Eye, CheckCircle2, Star, Layers } from "lucide-react";
 import styles from "./HeroTemplateRotatingCards.module.css";
 
-// ── 12 Curated Real Templates from Hirevix Template Registry ──
+// ── 12 Curated Real Templates from Hyrevix Template Registry ──
 interface TemplateShowcaseItem {
   id: string;
   name: string;

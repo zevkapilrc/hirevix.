@@ -101,7 +101,7 @@ export default function AllInOneSuiteSection() {
       title: "28-Point ATS Checker",
       headline: "Know your resume passes enterprise scanners before submitting applications",
       description:
-        "Enterprise applicant tracking systems discard resumes with complex tables, hidden headers, or missing keyword density. Hirevix runs a deterministic 28-point mathematical audit against parser heuristics.",
+        "Enterprise applicant tracking systems discard resumes with complex tables, hidden headers, or missing keyword density. Hyrevix runs a deterministic 28-point mathematical audit against parser heuristics.",
       href: "/resume-ai",
       ctaText: "Run 28-Point Audit",
       icon: ShieldCheck,
@@ -157,7 +157,7 @@ export default function AllInOneSuiteSection() {
       title: "Requisition Job Tailoring",
       headline: "Align your resume with specific job requirements in seconds",
       description:
-        "Paste target job requirements to identify critical competency gaps. Hirevix highlights required skills and generates reviewable bullet point improvements grounded solely in your actual experience.",
+        "Paste target job requirements to identify critical competency gaps. Hyrevix highlights required skills and generates reviewable bullet point improvements grounded solely in your actual experience.",
       href: "/resume-ai",
       ctaText: "Tailor to Target Role",
       icon: Target,
@@ -259,7 +259,7 @@ export default function AllInOneSuiteSection() {
             One platform to build, audit, tailor, and prepare.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed max-w-2xl mx-auto">
-            Instead of stitching together disconnected tools, Hirevix manages your entire application lifecycle in a single connected workflow.
+            Instead of stitching together disconnected tools, Hyrevix manages your entire application lifecycle in a single connected workflow.
           </p>
         </div>
 
@@ -369,7 +369,7 @@ export default function AllInOneSuiteSection() {
                     </span>
                   </div>
                   <span className="text-[10px] font-mono font-medium text-[var(--text-3)] uppercase">
-                    Hirevix Engine
+                    Hyrevix Engine
                   </span>
                 </div>
 

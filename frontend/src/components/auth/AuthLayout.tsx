@@ -178,7 +178,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
 
         {/* Minimal Footer */}
         <footer className="w-full px-6 sm:px-10 py-5 flex flex-wrap items-center justify-center gap-3 text-xs text-[#51607A]">
-          <span>© {new Date().getFullYear()} Hirevix</span>
+          <span>© {new Date().getFullYear()} Hyrevix</span>
           <span className="opacity-40">·</span>
           <Link href="/privacy" className="hover:text-[#6941F5] transition-colors no-underline text-[#51607A]">
             Privacy Policy

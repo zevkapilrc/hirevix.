@@ -1,11 +1,11 @@
 /**
- * 🎨 Hirevix Design System Master (Violet, Lavender & Deep Ink Editorial)
+ * 🎨 Hyrevix Design System Master (Violet, Lavender & Deep Ink Editorial)
  * Canonical Design Tokens & Helper Utilities
  * Primary Brand Action: #5B3FD9 | Canvas: #FFFFFF / #FAF8FF | Deep Ink: #1B1535
  */
 
 export const HirevixDesignSystem = {
-  name: "Hirevix Design System",
+  name: "Hyrevix Design System",
   version: "3.1",
 
   primaryColors: {

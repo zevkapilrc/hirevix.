@@ -57,7 +57,7 @@ export default function AdminPaymentsPage() {
     currency: "INR",
     instructions:
       "Scan using PhonePe, Google Pay, Paytm, or BHIM. Enter your UTR reference to verify.",
-    support_email: "support@hirevix.com",
+    support_email: "support@hyrevix.com",
     qr_image_url: "/images/phonepe_qr_card.png",
   });
   const [savingConfig, setSavingConfig] = useState<boolean>(false);

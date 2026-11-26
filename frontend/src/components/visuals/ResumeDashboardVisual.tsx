@@ -104,7 +104,7 @@ export default function ResumeDashboardVisual({ className = "", compact = false 
       <text x={w - 50} y="148" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">Grade</text>
 
       <line x1="20" y1={h - 30} x2={w - 20} y2={h - 30} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="20" y={h - 14} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">AI Career Intelligence • Hirevix Neural Engine</text>
+      <text x="20" y={h - 14} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">AI Career Intelligence • Hyrevix Neural Engine</text>
       <circle cx={w - 40} cy={h - 18} r="3" fill="#22C55E" />
       <text x={w - 34} y={h - 15} fill="#22C55E" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">Synced</text>
     </svg>

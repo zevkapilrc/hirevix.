@@ -54,7 +54,7 @@ export function DownloadShareModal({
   const shareUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/resume/view/candidate-${fileName.toLowerCase()}`
-      : `https://hirevix.ai/resume/view/candidate-${fileName.toLowerCase()}`;
+      : `https://hyrevix.ai/resume/view/candidate-${fileName.toLowerCase()}`;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(shareUrl);
@@ -214,7 +214,7 @@ export function DownloadShareModal({
                   <div className="text-xs font-semibold text-[#171717]">Include watermark</div>
                   <div className="text-[11px] text-[#626262]">
                     {includeWatermark
-                      ? "Free plan: Discreet 'Built with Hirevix' footer"
+                      ? "Free plan: Discreet 'Built with Hyrevix' footer"
                       : "Pro tier: 100% clean, no branding watermark"}
                   </div>
                 </div>

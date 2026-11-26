@@ -240,7 +240,7 @@ export function RecommendationCenterWorkspace() {
               <Sparkles className="w-5 h-5" />
             </span>
             <span className="text-xs font-bold uppercase tracking-wider text-[#6941F5] dark:text-[#A78BFA]">
-              Hirevix Intelligence Layer
+              Hyrevix Intelligence Layer
             </span>
           </div>
           <h1 className="mt-1 text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">

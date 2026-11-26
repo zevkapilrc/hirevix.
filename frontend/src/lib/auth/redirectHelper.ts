@@ -1,5 +1,5 @@
 /**
- * Hirevix Production Post-Login Redirect & Route Resolution Engine
+ * Hyrevix Production Post-Login Redirect & Route Resolution Engine
  * 
  * Enforces strict destination validation, prevents open redirects and loops,
  * and routes authenticated candidates to their intended landing page
@@ -71,7 +71,7 @@ export function validateRedirectUrl(dest: string | null | undefined): string | n
  * 2. If user is an Admin, return /admin.
  * 3. If user is an Enterprise/Institutional account, return /enterprise or /institution.
  * 4. If the candidate has not completed onboarding and has no profile setup, return /career-onboarding.
- * 5. Default authenticated candidate landing page is /resume/analyze (Hirevix's primary workspace).
+ * 5. Default authenticated candidate landing page is /resume/analyze (Hyrevix's primary workspace).
  */
 export function getPostLoginRedirect(options: PostLoginRedirectOptions = {}): string {
   const {

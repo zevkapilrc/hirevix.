@@ -53,7 +53,7 @@ export function FinalCtaBandSection() {
               href="/signup"
               className="inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-white hover:bg-[var(--wine-50)] text-[var(--wine-800)] text-sm font-semibold shadow-soft hover:shadow-hover transition-all duration-200 no-underline min-h-[48px] group"
             >
-              <span>Get started with Hirevix</span>
+              <span>Get started with Hyrevix</span>
               <ArrowRight size={15} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </MagneticButton>

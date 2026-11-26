@@ -1,5 +1,5 @@
 /**
- * HIREVIX Intelligent Progressive Identity & Account Type Detection
+ * HYREVIX Intelligent Progressive Identity & Account Type Detection
  * Determines whether an email belongs to a Normal User, Enterprise/Institutional, or Administrator.
  */
 
@@ -19,9 +19,9 @@ export interface AccountDetectionResult {
 
 const KNOWN_ADMIN_EMAILS = new Set([
   "zevkapilrc@gmail.com",
-  "admin@hirevix.com",
-  "admin@hirevix.ai",
-  "superadmin@hirevix.com",
+  "admin@hyrevix.com",
+  "admin@hyrevix.ai",
+  "superadmin@hyrevix.com",
 ]);
 
 const GENERIC_EMAIL_PROVIDERS = new Set([
@@ -46,12 +46,12 @@ export function detectAccountClientSide(rawEmail: string): AccountDetectionResul
   const domain = email.includes("@") ? email.split("@")[1] : "";
 
   // 1. Check Administrator whitelist / prefix
-  if (KNOWN_ADMIN_EMAILS.has(email) || (domain.endsWith("hirevix.com") && email.startsWith("admin"))) {
+  if (KNOWN_ADMIN_EMAILS.has(email) || (domain.endsWith("hyrevix.com") && email.startsWith("admin"))) {
     return {
       email,
       accountType: "ADMIN",
       domain,
-      organizationName: "HIREVIX Global Control Center",
+      organizationName: "HYREVIX Global Control Center",
       requiresSso: false,
       authMethods: ["password", "totp"],
       redirectTarget: "/admin",

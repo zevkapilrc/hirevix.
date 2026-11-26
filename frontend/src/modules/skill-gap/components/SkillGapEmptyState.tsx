@@ -22,7 +22,7 @@ export const SkillGapEmptyState: React.FC<SkillGapEmptyStateProps> = ({
           Select a Target Career to Begin
         </h2>
         <p className="text-xs sm:text-sm text-[#6B6585] max-w-md mx-auto leading-relaxed">
-          Hirevix compares your verified resume bullets, projects, and coursework against benchmark engineering competencies for your target role.
+          Hyrevix compares your verified resume bullets, projects, and coursework against benchmark engineering competencies for your target role.
         </p>
       </div>
 

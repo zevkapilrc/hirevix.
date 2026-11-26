@@ -63,7 +63,7 @@ export default function EnterpriseLayout({
     role: string;
   }>({
     name: "Workspace Admin",
-    email: "enterprise@hirevix.com",
+    email: "enterprise@hyrevix.com",
     role: "ORG_ADMIN",
   });
 
@@ -82,7 +82,7 @@ export default function EnterpriseLayout({
         const parsed = JSON.parse(rawUser);
         setUserSummary({
           name: parsed.full_name || parsed.name || "Workspace Admin",
-          email: parsed.email || "enterprise@hirevix.com",
+          email: parsed.email || "enterprise@hyrevix.com",
           role: parsed.role || "ORG_ADMIN",
         });
       }

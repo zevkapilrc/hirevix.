@@ -829,7 +829,7 @@ export default function GlobalJobsPage() {
                   Ready to accelerate your career?
                 </h3>
                 <p className="text-sm text-slate-300 max-w-xl leading-relaxed m-0">
-                  Join millions of verified professionals using Hirevix to find authentic opportunities, pass ATS screenings, and land higher-paying roles.
+                  Join millions of verified professionals using Hyrevix to find authentic opportunities, pass ATS screenings, and land higher-paying roles.
                 </p>
               </div>
 

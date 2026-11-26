@@ -26,7 +26,7 @@ const FAQS: FAQItem[] = [
     a: "We support text-based PDF, Microsoft Word (.docx, .doc), and plain text (.txt) documents up to 5 MB. Text-based PDFs preserve the cleanest layout geometry across enterprise applicant parsers.",
   },
   {
-    q: "How does Hirevix ensure it doesn't hallucinate fake achievements?",
+    q: "How does Hyrevix ensure it doesn't hallucinate fake achievements?",
     a: "We enforce an Evidence Verification Layer. Every bullet rewrite and suggested metric must cite the exact line in your resume that supports it. If a metric is missing, our system prompts you to supply real numbers rather than inventing fictional percentages.",
   },
   {

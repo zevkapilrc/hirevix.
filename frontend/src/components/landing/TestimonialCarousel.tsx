@@ -24,7 +24,7 @@ const TESTIMONIALS = [
     company: "Databricks",
     transition: "Data Scientist → Senior ML Engineer",
     quote:
-      "Hirevix's STAR rewriter turned my vague project descriptions into quantifiable model throughput metrics. Landed 3 callbacks in 7 days after months of silence.",
+      "Hyrevix's STAR rewriter turned my vague project descriptions into quantifiable model throughput metrics. Landed 3 callbacks in 7 days after months of silence.",
     tags: ["Resume AI", "28-Point ATS"],
     scoreJump: "62% → 98%",
     featured: false,
@@ -36,7 +36,7 @@ const TESTIMONIALS = [
     company: "Deloitte",
     transition: "B.Com Graduate → Deloitte Analyst",
     quote:
-      "Unlike other platforms that only cater to developers, Hirevix understood my accounting and financial modeling competencies. Cleared the corporate ATS in 48 hours.",
+      "Unlike other platforms that only cater to developers, Hyrevix understood my accounting and financial modeling competencies. Cleared the corporate ATS in 48 hours.",
     tags: ["B.Com / Finance", "Corporate ATS"],
     scoreJump: "48% → 94%",
     featured: false,

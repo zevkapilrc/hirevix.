@@ -76,7 +76,7 @@ export function AICoachDrawer({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-[18px] font-black text-[#172B45]">Hirevix AI Interview Coach</h2>
+              <h2 className="text-[18px] font-black text-[#172B45]">Hyrevix AI Interview Coach</h2>
               <span className="text-[10px] font-bold uppercase tracking-wider bg-[#6352B8]/10 text-[#6352B8] px-2 py-0.5 rounded-full border border-[#6352B8]/20">
                 Personalized
               </span>

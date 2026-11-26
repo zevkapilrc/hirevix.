@@ -230,7 +230,7 @@ export function UserAccountDropdown({
       group: "management",
       id: "help",
       label: "Help & Support",
-      href: "mailto:founders@hirevix.com",
+      href: "mailto:founders@hyrevix.com",
       icon: HelpCircle,
       isExternal: true,
       active: false,

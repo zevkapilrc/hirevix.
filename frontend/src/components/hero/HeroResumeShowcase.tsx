@@ -154,7 +154,7 @@ export function HeroResumeShowcase() {
                   ) : (
                     <img
                       src={RESUME_PREVIEW_POOL[0].image}
-                      alt="Hirevix Resume Preview"
+                      alt="Hyrevix Resume Preview"
                       className="w-full h-full object-cover rounded-[18px]"
                     />
                   )}
@@ -298,7 +298,7 @@ export function HeroResumeShowcase() {
                     <div className="flex items-center justify-between text-[11px] font-bold text-[#15803D]">
                       <span className="flex items-center gap-1.5">
                         <Sparkles size={12} className="text-[#16A34A]" />
-                        HIREVIX EVIDENCE REWRITE (STAR Quantified Impact)
+                        HYREVIX EVIDENCE REWRITE (STAR Quantified Impact)
                       </span>
                       <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-[#86EFAC] text-[#15803D]">
                         +42% QUANTIFIED

@@ -131,7 +131,7 @@ export function MasterJdInteractiveDemo() {
           </h2>
 
           <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 leading-relaxed max-w-2xl mx-auto m-0 font-medium">
-            Paste any job description or select a role profile. Hirevix maps semantic keyword coverage and validates STAR rewrites against your genuine resume evidence.
+            Paste any job description or select a role profile. Hyrevix maps semantic keyword coverage and validates STAR rewrites against your genuine resume evidence.
           </p>
         </div>
 
@@ -182,7 +182,7 @@ export function MasterJdInteractiveDemo() {
                 Negative Keyword Stuffing Penalty (-22 ATS Readiness Points)
               </strong>
               <p className="font-sans text-xs text-ink-600 dark:text-ink-300 mt-0.5 leading-relaxed m-0 font-medium">
-                This resume attempts to repeat target keywords 11 times in white font or artificial lists. Modern ATS parsers (Taleo, Greenhouse) and human reviewers identify unnatural density and flag the application for rejection. Hirevix rewards honest context.
+                This resume attempts to repeat target keywords 11 times in white font or artificial lists. Modern ATS parsers (Taleo, Greenhouse) and human reviewers identify unnatural density and flag the application for rejection. Hyrevix rewards honest context.
               </p>
             </div>
           </div>

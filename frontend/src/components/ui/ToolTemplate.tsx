@@ -53,7 +53,7 @@ export function ToolTemplate({
   relatedTools,
   ctaHeadline = "Ready to connect your complete career stack?",
   ctaSubcopy = "Experience evidence-backed ATS audits, career radar mapping, and interview simulations in one unified workspace.",
-  ctaButtonText = "Start Free with Hirevix",
+  ctaButtonText = "Start Free with Hyrevix",
   ctaHref = "/signup",
 }: ToolTemplateProps) {
   return (
@@ -157,7 +157,7 @@ export function ToolTemplate({
           <SectionHeader
             eyebrow="Connected Suite"
             title="Explore companion career tools"
-            description="Every tool feeds your unified Hirevix profile for holistic growth."
+            description="Every tool feeds your unified Hyrevix profile for holistic growth."
             className="mb-10"
           />
 

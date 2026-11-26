@@ -33,7 +33,7 @@ export interface EmptyStateIllustrationProps {
 /**
  * EmptyStateIllustration
  * Reusable empty, onboarding, and zero-data state visual component.
- * Uses lightweight, crafted vector illustration primitives matching Hirevix's Deep Navy palette.
+ * Uses lightweight, crafted vector illustration primitives matching Hyrevix's Deep Navy palette.
  */
 export function EmptyStateIllustration({
   type = "resume",

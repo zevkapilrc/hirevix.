@@ -58,7 +58,7 @@ export default function HomepageJobIntelligence() {
             Find opportunities that fit you.
           </h2>
           <p className="text-base sm:text-lg text-[#6B6585] leading-relaxed">
-            Hirevix parses the semantic distance between your verified resume skills and real hiring requisitions to deliver calibrated match scores.
+            Hyrevix parses the semantic distance between your verified resume skills and real hiring requisitions to deliver calibrated match scores.
           </p>
         </div>
 

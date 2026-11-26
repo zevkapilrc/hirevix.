@@ -171,7 +171,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <AccessRestricted
         currentRole="USER"
         requiredRole="ADMIN"
-        workspaceName="Hirevix Administrative Console"
+        workspaceName="Hyrevix Administrative Console"
         onLogout={() => {
           adminService.logout();
           router.push("/admin/login");
@@ -201,7 +201,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <AccessRestricted
           currentRole="FINANCE_ADMIN"
           requiredRole="SUPER_ADMIN"
-          workspaceName="Hirevix Super Admin Governance"
+          workspaceName="Hyrevix Super Admin Governance"
           onLogout={() => {
             adminService.logout();
             router.push("/admin/login");
@@ -364,7 +364,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 {adminUser?.name || "Platform Admin"}
               </div>
               <div className="text-[11px] text-[#51607A] font-mono leading-tight">
-                {adminUser?.email || "admin@hirevix.com"}
+                {adminUser?.email || "admin@hyrevix.com"}
               </div>
             </div>
 

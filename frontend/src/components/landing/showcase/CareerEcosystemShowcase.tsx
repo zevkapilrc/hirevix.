@@ -41,7 +41,7 @@ export function CareerEcosystemShowcase() {
           </h2>
 
           <p className="font-sans text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl mx-auto m-0">
-            Hirevix bridges document creation with real-world career progression: role exploration, verifiable skills, interview readiness, and application tracking in one unified platform.
+            Hyrevix bridges document creation with real-world career progression: role exploration, verifiable skills, interview readiness, and application tracking in one unified platform.
           </p>
         </div>
 

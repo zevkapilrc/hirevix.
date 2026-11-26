@@ -1,5 +1,5 @@
 /**
- * Hirevix Question Intelligence Client Service
+ * Hyrevix Question Intelligence Client Service
  * Interfacing the 35,000+ Curated Question Bank, Blueprint Generator, & Adaptive Follow-Up Engine.
  */
 

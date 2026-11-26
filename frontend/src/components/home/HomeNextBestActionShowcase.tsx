@@ -113,7 +113,7 @@ export function HomeNextBestActionShowcase() {
               </h2>
 
               <p className="text-sm sm:text-base text-ink-300 leading-relaxed m-0 font-medium">
-                Most career platforms give you a static document and wish you luck. Hirevix continuously analyzes your trajectory and computes the highest-leverage step to move your career forward.
+                Most career platforms give you a static document and wish you luck. Hyrevix continuously analyzes your trajectory and computes the highest-leverage step to move your career forward.
               </p>
 
               {/* Selector Pills */}

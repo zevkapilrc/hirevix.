@@ -181,7 +181,7 @@ export function UniversalResumeIntelligenceReport({
           impact: "High",
           whyMatters: rawFixes[1].why_it_matters || "A targeted summary anchors your career intent within the first 6 seconds of recruiter review.",
           whatToChange: `Refine your top 3-line statement to explicitly target ${careerIntent} roles with your primary tech stack.`,
-          howHirevixHelps: "Hirevix AI Copilot crafts grounded executive summaries tailored to your academic branch.",
+          howHirevixHelps: "Hyrevix AI Copilot crafts grounded executive summaries tailored to your academic branch.",
         },
         {
           num: "03",
@@ -189,7 +189,7 @@ export function UniversalResumeIntelligenceReport({
           impact: "Medium",
           whyMatters: rawFixes[2].why_it_matters || "Production containerization and cloud deployment separates junior applicants from interview-ready candidates.",
           whatToChange: "Include deployment links, cloud architecture notes, or Docker containerization steps in your project descriptions.",
-          howHirevixHelps: "Hirevix project intelligence provides branch-calibrated deployment checklists.",
+          howHirevixHelps: "Hyrevix project intelligence provides branch-calibrated deployment checklists.",
         },
       ];
     }
@@ -208,7 +208,7 @@ export function UniversalResumeIntelligenceReport({
         impact: "High",
         whyMatters: "A crisp executive summary establishes immediate context in the first 6 seconds of recruiter screening.",
         whatToChange: `Include your core specialization in ${careerIntent} and specify your strongest tools in your opening lines.`,
-        howHirevixHelps: "Hirevix AI Copilot writes tailored summaries grounded strictly in your verified background.",
+        howHirevixHelps: "Hyrevix AI Copilot writes tailored summaries grounded strictly in your verified background.",
       },
       {
         num: "03",
@@ -216,7 +216,7 @@ export function UniversalResumeIntelligenceReport({
         impact: "Medium",
         whyMatters: "Modern engineering teams seek evidence that you can build beyond localhost.",
         whatToChange: "Mention Docker containers, API endpoints, or live deployment URLs for your flagship project.",
-        howHirevixHelps: "Use Hirevix Resume Forge to format and integrate deployment evidence cleanly.",
+        howHirevixHelps: "Use Hyrevix Resume Forge to format and integrate deployment evidence cleanly.",
       },
     ];
   }, [data, careerIntent]);
@@ -717,9 +717,9 @@ export function UniversalResumeIntelligenceReport({
                   <p className="text-[#374151] leading-relaxed">{fix.whatToChange}</p>
                 </div>
 
-                {/* How Hirevix can help */}
+                {/* How Hyrevix can help */}
                 <div className="space-y-1">
-                  <span className="font-semibold text-[#17143F] block">How Hirevix can help</span>
+                  <span className="font-semibold text-[#17143F] block">How Hyrevix can help</span>
                   <p className="text-[#6B7280] leading-relaxed">{fix.howHirevixHelps}</p>
                 </div>
               </div>
@@ -731,7 +731,7 @@ export function UniversalResumeIntelligenceReport({
                   className="hirevix-btn-primary h-[38px] px-5 text-xs font-medium"
                 >
                   <Sparkles size={13} />
-                  <span>Improve with Hirevix</span>
+                  <span>Improve with Hyrevix</span>
                 </button>
               </div>
             </div>
@@ -830,7 +830,7 @@ export function UniversalResumeIntelligenceReport({
               {proj.recommendedText && (
                 <div className="p-4 rounded-xl bg-white border border-[#E5E7EB] space-y-1.5 text-xs">
                   <span className="font-semibold text-[#111827] block">
-                    Hirevix STAR Enhancement Sample:
+                    Hyrevix STAR Enhancement Sample:
                   </span>
                   <p className="text-[#3F6B4A] font-medium leading-relaxed">
                     &rarr; {proj.recommendedText}
@@ -1149,7 +1149,7 @@ export function UniversalResumeIntelligenceReport({
               Connected Career OS
             </span>
             <h4 className="font-serif text-lg sm:text-xl font-normal text-[#111827]">
-              Next Steps Across Hirevix
+              Next Steps Across Hyrevix
             </h4>
           </div>
           <span className="text-xs text-[#6B7280]">

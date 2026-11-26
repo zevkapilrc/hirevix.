@@ -13,7 +13,7 @@ export interface StatProps {
 }
 
 /**
- * Hirevix Stat Component
+ * Hyrevix Stat Component
  * Tabular numerals with serif or clean display figures and muted captions.
  */
 export function Stat({

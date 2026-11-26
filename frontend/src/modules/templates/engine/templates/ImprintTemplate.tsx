@@ -16,7 +16,7 @@ export function ImprintTemplate({ data, theme, font, spacing }: TemplateProps) {
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
     >
       {/* ── HEADER ── */}
       <header className="border-b-2 pb-3 mb-4" style={{ borderColor: theme.primary }}>

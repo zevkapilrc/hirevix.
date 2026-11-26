@@ -519,7 +519,7 @@ export default function AdminSecurityPage() {
                   onChange={(e) =>
                     setInviteForm({ ...inviteForm, email: e.target.value })
                   }
-                  placeholder="ops@hirevix.com"
+                  placeholder="ops@hyrevix.com"
                   className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 py-2 text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
                 />
               </div>

@@ -40,7 +40,7 @@ export default function AIAccountabilitySection() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            Generic chatbots often hallucinate facts and invent experiences you never had. Hirevix employs a dual-engine architecture that combines deterministic rule validation with bounded AI reasoning to guarantee truthful, explainable outputs.
+            Generic chatbots often hallucinate facts and invent experiences you never had. Hyrevix employs a dual-engine architecture that combines deterministic rule validation with bounded AI reasoning to guarantee truthful, explainable outputs.
           </p>
         </div>
 
@@ -111,7 +111,7 @@ export default function AIAccountabilitySection() {
               Evidence-Grounded Rewrites
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              When Hirevix suggests high-impact bullet improvements in the STAR format, it relies strictly on your project context rather than generating fictitious credentials or metrics.
+              When Hyrevix suggests high-impact bullet improvements in the STAR format, it relies strictly on your project context rather than generating fictitious credentials or metrics.
             </p>
           </div>
 

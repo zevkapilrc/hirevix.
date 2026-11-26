@@ -16,7 +16,7 @@ export interface EvidenceChipProps {
 }
 
 /**
- * Hirevix Signature EvidenceChip
+ * Hyrevix Signature EvidenceChip
  * Every score or recommendation links directly to the verified resume excerpt that supports it.
  */
 export function EvidenceChip({

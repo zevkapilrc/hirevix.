@@ -1,5 +1,5 @@
 /**
- * Hirevix Universal Recommendation Intelligence Engine Client API
+ * Hyrevix Universal Recommendation Intelligence Engine Client API
  */
 
 import {
@@ -273,7 +273,7 @@ export const recommendationApi = {
 };
 
 /**
- * Deterministic local fallback matching authentic Hirevix domain records.
+ * Deterministic local fallback matching authentic Hyrevix domain records.
  */
 function getFallbackRecommendations(): RecommendationResponseDTO {
   const nba: RecommendationItemDTO = {

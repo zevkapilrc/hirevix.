@@ -38,7 +38,7 @@ export function ProductOverviewShowcase() {
           </h2>
 
           <p className="font-sans text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl mx-auto m-0">
-            From building your resume to preparing for your next opportunity, manage every step of your career journey with Hirevix.
+            From building your resume to preparing for your next opportunity, manage every step of your career journey with Hyrevix.
           </p>
         </div>
 

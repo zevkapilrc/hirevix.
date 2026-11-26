@@ -829,7 +829,7 @@ function CareerHubContent() {
               <div className="lg:col-span-7 flex flex-col items-start text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#5B3FD9]/10 border border-[#5B3FD9]/20 text-[#5B3FD9] text-xs font-semibold uppercase tracking-wider mb-6">
                   <Sparkles className="w-3.5 h-3.5 text-[#5B3FD9]" />
-                  <span>Hirevix Career Intelligence Platform</span>
+                  <span>Hyrevix Career Intelligence Platform</span>
                 </div>
 
                 <h1 className="font-['Satoshi',sans-serif] font-bold text-4xl sm:text-5xl lg:text-6xl text-[#1B1535] tracking-tight leading-[1.08] mb-6">
@@ -1799,7 +1799,7 @@ function CareerHubContent() {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-[#E7E3F5] flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#6B6585]">Score: 94 / 100 • Hirevix Eval</span>
+                  <span className="font-mono text-[#6B6585]">Score: 94 / 100 • Hyrevix Eval</span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 </div>
               </div>

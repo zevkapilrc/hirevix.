@@ -242,7 +242,7 @@ export function ProfileSetupStepperModal({
       lastCompletedStep: 7,
       profileCompleteness: 100,
     });
-    toast.success("Unified Career Profile activated! Welcome to Hirevix.");
+    toast.success("Unified Career Profile activated! Welcome to Hyrevix.");
     onClose();
   };
 
@@ -316,7 +316,7 @@ export function ProfileSetupStepperModal({
               {step === 4 && "What can you do? (Skills & Domain)"}
               {step === 5 && "Tell us about your background"}
               {step === 6 && "What kind of opportunities are you looking for?"}
-              {step === 7 && "Your Hirevix Career Profile is Ready! 🚀"}
+              {step === 7 && "Your Hyrevix Career Profile is Ready! 🚀"}
             </h2>
             <p className="text-xs text-[#51607A] m-0 mt-1">
               {step === 1 && "Basic information to personalize your jobs, ATS benchmarks, and AI recommendations."}

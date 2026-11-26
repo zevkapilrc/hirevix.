@@ -195,7 +195,7 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
           className="px-4 py-3 rounded-2xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-semibold transition shadow-xs flex items-center justify-center gap-2 cursor-pointer shrink-0 border-none"
         >
           <Sparkles size={13} />
-          <span>Ask Hirevix / Study Plan</span>
+          <span>Ask Hyrevix / Study Plan</span>
         </button>
       </div>
 

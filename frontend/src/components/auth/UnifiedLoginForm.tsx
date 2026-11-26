@@ -22,8 +22,8 @@ import {
 } from "lucide-react";
 
 const KNOWN_ADMIN_EMAILS = [
-  "admin@hirevix.com",
-  "finance@hirevix.com",
+  "admin@hyrevix.com",
+  "finance@hyrevix.com",
   "zevkapilrc@gmail.com",
 ];
 
@@ -96,7 +96,7 @@ export function UnifiedLoginForm() {
       if (code === "auth/popup-closed-by-user") {
         setLocalError("Google sign-in popup was closed before completing.");
       } else if (code === "auth/popup-blocked") {
-        setLocalError("Popup was blocked by your browser. Please allow popups for Hirevix.");
+        setLocalError("Popup was blocked by your browser. Please allow popups for Hyrevix.");
       } else {
         setLocalError(err?.message || "Google sign-in could not be completed. Please retry.");
       }

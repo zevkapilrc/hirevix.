@@ -38,7 +38,7 @@ export default function BentoFeaturesSection() {
           </h2>
 
           <p className="text-[15px] text-[#5F5F5F] leading-relaxed">
-            Every module in Hirevix is grounded in real recruiter rubrics, deterministic parsers, and multi-pass evaluation models.
+            Every module in Hyrevix is grounded in real recruiter rubrics, deterministic parsers, and multi-pass evaluation models.
           </p>
         </div>
 

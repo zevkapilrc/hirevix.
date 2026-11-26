@@ -391,7 +391,7 @@ export default function HeroSectionV3() {
                     {/* After */}
                     <div className="p-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] space-y-2">
                       <div className="flex items-center justify-between text-xs font-semibold text-[#166534]">
-                        <span>Hirevix Grounded Rewrite</span>
+                        <span>Hyrevix Grounded Rewrite</span>
                         <span className="text-[11px] font-mono">Score: 98/100</span>
                       </div>
                       <p className="text-xs text-[#14532D] leading-relaxed font-medium">

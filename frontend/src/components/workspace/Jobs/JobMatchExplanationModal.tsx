@@ -326,7 +326,7 @@ export function JobMatchExplanationModal({
           {/* Footer */}
           <div className="px-6 py-4 border-t border-[#E7E3F5] bg-[#EEE9E0]/40 flex items-center justify-between">
             <span className="text-xs text-[#6B6585] font-medium">
-              Profile Alignment reflects verified data. Hirevix does not predict hiring probability.
+              Profile Alignment reflects verified data. Hyrevix does not predict hiring probability.
             </span>
             <button
               onClick={onClose}

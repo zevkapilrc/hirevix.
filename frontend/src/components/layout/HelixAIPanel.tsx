@@ -533,7 +533,7 @@ export default function HelixAIPanel() {
               </div>
               <div className="flex items-center justify-between mt-1 px-1 text-[9px] text-[#94A3B8] font-mono">
                 <span>Enter to send · Shift+Enter newline</span>
-                <span>Hirevix Intelligence</span>
+                <span>Hyrevix Intelligence</span>
               </div>
             </div>
           </motion.div>

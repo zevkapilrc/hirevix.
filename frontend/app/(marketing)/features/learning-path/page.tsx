@@ -22,7 +22,7 @@ const learningPath = [
   { id: 3, week: "Week 5-6", title: "Production MLOps & Model Serving", platform: "DeepLearning.AI", duration: "18h", status: "locked", type: "Advanced", topics: ["vLLM & Triton", "Quantization", "Docker & K8s Deploy"], url: "#" },
   { id: 4, week: "Week 7-8", title: "Microservices & Event Mesh Architecture", platform: "Coursera", duration: "14h", status: "locked", type: "Core", topics: ["Kafka Partitioning", "Idempotency Keys", "Saga Pattern"], url: "#" },
   { id: 5, week: "Week 9-10", title: "Distributed Cache & Edge Networking", platform: "Udemy", duration: "12h", status: "locked", type: "Advanced", topics: ["Redis Cluster", "Cache Stampede", "Cloudflare Workers"], url: "#" },
-  { id: 6, week: "Week 11-12", title: "Enterprise System Design Defense", platform: "Hirevix Arena", duration: "10h", status: "locked", type: "Milestone", topics: ["P99 Latency Scenarios", "CAP Theorem Tradeoffs", "Live Rubric Drills"], url: "#" },
+  { id: 6, week: "Week 11-12", title: "Enterprise System Design Defense", platform: "Hyrevix Arena", duration: "10h", status: "locked", type: "Milestone", topics: ["P99 Latency Scenarios", "CAP Theorem Tradeoffs", "Live Rubric Drills"], url: "#" },
 ];
 
 const typeColors: Record<string, { bg: string; text: string; border: string }> = {

@@ -84,7 +84,7 @@ export default function PricingPreview() {
                   <span className="text-4xl font-extrabold font-mono text-white">₹99</span>
                   <span className="text-xs text-slate-300 font-mono">/ month</span>
                 </div>
-                <p className="text-xs text-rose-200 font-sans">Full access to Hirevix Executive AI career tools.</p>
+                <p className="text-xs text-rose-200 font-sans">Full access to Hyrevix Executive AI career tools.</p>
               </div>
 
               <div className="space-y-3 pt-4 border-t border-white/[0.1] text-xs text-slate-200">

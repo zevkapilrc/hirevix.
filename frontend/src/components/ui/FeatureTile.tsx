@@ -28,7 +28,7 @@ const MODULE_ACCENT_MAP: Record<ModuleColor, { border: string; bg: string; iconT
 };
 
 /**
- * Hirevix Feature Tile
+ * Hyrevix Feature Tile
  * Bento tile with 20px radius, 1px line border, subtle hover lift, and module accent icon.
  */
 export function FeatureTile({

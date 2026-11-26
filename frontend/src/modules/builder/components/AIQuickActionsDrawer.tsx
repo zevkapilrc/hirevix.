@@ -100,7 +100,7 @@ export function AIQuickActionsDrawer({
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#171717]">Hirevix AI Copilot</h3>
+              <h3 className="text-sm font-bold text-[#171717]">Hyrevix AI Copilot</h3>
               <p className="text-[11px] text-[#626262]">Strict zero-hallucination assistant</p>
             </div>
           </div>

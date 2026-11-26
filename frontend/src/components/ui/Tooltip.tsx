@@ -11,7 +11,7 @@ export interface TooltipProps {
 }
 
 /**
- * HIREVIX Tooltip Component (Spec §8.12)
+ * HYREVIX Tooltip Component (Spec §8.12)
  * Restrained, keyboard accessible metadata popover with WCAG AA compliance.
  */
 export const Tooltip: React.FC<TooltipProps> = ({

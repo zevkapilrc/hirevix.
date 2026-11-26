@@ -181,7 +181,7 @@ const PRODUCT_PRINCIPLES = [
     title: "Intelligence with Purpose",
     tagline: "Clarity over complexity",
     description:
-      "We design AI that clarifies rather than obscures. Every algorithm, diagnostic score, and recommendation in Hirevix answers one fundamental question: 'What is the single most effective action I can take right now to advance?'",
+      "We design AI that clarifies rather than obscures. Every algorithm, diagnostic score, and recommendation in Hyrevix answers one fundamental question: 'What is the single most effective action I can take right now to advance?'",
   },
   {
     number: "02",
@@ -314,7 +314,7 @@ export default function AboutPage() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] shadow-xs text-xs font-semibold text-[#6941F5] mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#6941F5]" />
             <span className="tracking-wide uppercase font-mono text-[11px]">
-              ABOUT HIREVIX · PURPOSE & ARCHITECTURE
+              ABOUT HYREVIX · PURPOSE & ARCHITECTURE
             </span>
           </div>
 
@@ -326,7 +326,7 @@ export default function AboutPage() {
 
           {/* Supporting Text in General Sans */}
           <p className="font-['General_Sans',sans-serif] text-lg sm:text-xl text-[#51607A] leading-relaxed max-w-3xl mx-auto mb-10">
-            Hirevix is an AI-powered career operating system designed to connect career
+            Hyrevix is an AI-powered career operating system designed to connect career
             discovery, skill development, professional preparation, and real opportunities in one
             unified, intelligent platform.
           </p>
@@ -459,13 +459,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
             <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
-              THE HIREVIX ECOSYSTEM
+              THE HYREVIX ECOSYSTEM
             </span>
             <h2 className="font-['Satoshi',sans-serif] font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-tight mb-5">
               Six Connected Pillars of Career Intelligence.
             </h2>
             <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
-              Hirevix connects the entire journey from discovering your direction to securing your next
+              Hyrevix connects the entire journey from discovering your direction to securing your next
               role. Each module communicates seamlessly with the others, preserving your context.
             </p>
           </div>
@@ -537,7 +537,7 @@ export default function AboutPage() {
             </h2>
             <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
               We hold ourselves to rigorous product and ethical benchmarks. Here is how we make
-              architectural decisions and prioritize what gets built into Hirevix.
+              architectural decisions and prioritize what gets built into Hyrevix.
             </p>
           </div>
 
@@ -581,7 +581,7 @@ export default function AboutPage() {
             </h2>
             <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
               Whether you are crafting your very first internship resume or managing placement
-              readiness for an entire engineering college cohort, Hirevix adapts to your needs.
+              readiness for an entire engineering college cohort, Hyrevix adapts to your needs.
             </p>
           </div>
 
@@ -666,7 +666,7 @@ export default function AboutPage() {
             </div>
             <div className="shrink-0 flex flex-col items-start md:items-end">
               <span className="text-xs font-mono text-[#51607A]">Engineering & Product Team</span>
-              <span className="text-xs font-mono text-[#18794E] font-medium mt-1">Hirevix Career OS</span>
+              <span className="text-xs font-mono text-[#18794E] font-medium mt-1">Hyrevix Career OS</span>
             </div>
           </div>
         </div>
@@ -685,14 +685,14 @@ export default function AboutPage() {
               </h3>
               <p className="text-sm text-[#51607A] leading-relaxed">
                 Our product and engineering teams read and review every candidate report, parser
-                discrepancy, and student suggestion. We iterate weekly to ensure Hirevix remains the
+                discrepancy, and student suggestion. We iterate weekly to ensure Hyrevix remains the
                 most reliable career platform in India and globally.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full sm:w-auto">
               <a
-                href="mailto:founders@hirevix.com"
+                href="mailto:founders@hyrevix.com"
                 className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold transition-all inline-flex items-center justify-center gap-2.5 shadow-sm"
               >
                 <Mail className="w-4 h-4" />
@@ -727,7 +727,7 @@ export default function AboutPage() {
           </h2>
 
           <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl mx-auto mb-10">
-            Discover your direction, develop your capabilities, and move forward with Hirevix. Join
+            Discover your direction, develop your capabilities, and move forward with Hyrevix. Join
             thousands of candidates building verifiable careers today.
           </p>
 
@@ -736,7 +736,7 @@ export default function AboutPage() {
               href="/register"
               className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2.5 shadow-md shadow-[#6941F5]/20 hover:scale-[1.01]"
             >
-              <span>Explore Hirevix</span>
+              <span>Explore Hyrevix</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link

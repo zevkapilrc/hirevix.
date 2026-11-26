@@ -190,7 +190,7 @@ export function RightContextualReview({
                 <div className="p-3 bg-white rounded-lg border border-[#E7E3F5] space-y-2 text-center">
                   <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1C1917]">
                     <Lock className="w-3.5 h-3.5 text-[#6941F5]" />
-                    <span>Hirevix Pro Recommendation</span>
+                    <span>Hyrevix Pro Recommendation</span>
                   </div>
                   <p className="text-[11px] text-[#6B6585]">
                     Advanced cloud and container infrastructure rewrites are unlocked with Pro.
@@ -293,7 +293,7 @@ export function RightContextualReview({
 
       {/* Footer Branding */}
       <div className="pt-4 border-t border-[#E7E3F5] text-[11px] text-[#51607A] flex items-center justify-between">
-        <span>Hirevix Intelligent Editorial Engine</span>
+        <span>Hyrevix Intelligent Editorial Engine</span>
         <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
       </div>
     </aside>

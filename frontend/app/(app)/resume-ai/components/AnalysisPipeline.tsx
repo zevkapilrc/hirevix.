@@ -44,7 +44,7 @@ export const AnalysisPipeline: React.FC<AnalysisPipelineProps> = ({ onComplete }
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1B1535]/30 border border-[#1B1535]/50 text-rose-300 text-xs font-semibold tracking-wide">
           <Sparkles className="w-3.5 h-3.5 text-rose-400 animate-spin" />
-          HIREVIX INTELLIGENCE ENGINE V3.0
+          HYREVIX INTELLIGENCE ENGINE V3.0
         </div>
         <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
           Executing 15-Stage Evidence Audit

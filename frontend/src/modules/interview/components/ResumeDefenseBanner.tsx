@@ -33,7 +33,7 @@ export const ResumeDefenseBanner: React.FC<ResumeDefenseBannerProps> = ({
             Anticipate Questions on Your Actual Projects
           </h3>
           <p className="text-xs text-[#6B6585]">
-            Synthesized from projects and experience bullets in your Hirevix profile and uploaded resume.
+            Synthesized from projects and experience bullets in your Hyrevix profile and uploaded resume.
           </p>
         </div>
 

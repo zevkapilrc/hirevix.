@@ -30,7 +30,7 @@ export default function OfflinePage() {
           </h1>
 
           <p className="text-sm text-[#51607A] mb-8 leading-relaxed">
-            Hirevix requires an active network connection to synchronize resume scans, ATS checks, and job matching data. Please check your Wi-Fi or mobile data.
+            Hyrevix requires an active network connection to synchronize resume scans, ATS checks, and job matching data. Please check your Wi-Fi or mobile data.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -54,7 +54,7 @@ export default function OfflinePage() {
       </div>
 
       <footer className="max-w-5xl mx-auto w-full text-center text-xs text-[#51607A]">
-        Hirevix Career Operating System · Offline fallback
+        Hyrevix Career Operating System · Offline fallback
       </footer>
     </main>
   );

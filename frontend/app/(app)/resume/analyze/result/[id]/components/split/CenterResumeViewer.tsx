@@ -472,7 +472,7 @@ export function CenterResumeViewer({
           {/* Document Footer */}
           <div className="mt-8 pt-3 border-t border-[#E7E3F5] flex items-center justify-between text-[10px] text-[#51607A]">
             <span>1-Page Professional Document Standard</span>
-            <span>Hirevix Document Engine v3</span>
+            <span>Hyrevix Document Engine v3</span>
           </div>
         </div>
       </div>

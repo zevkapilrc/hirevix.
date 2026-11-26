@@ -141,7 +141,7 @@ export function WorldClassResumeDashboard({
   const [heatmapActive, setHeatmapActive] = useState(true);
   const [activeInsightDrawer, setActiveInsightDrawer] = useState(false);
   const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "ai"; text: string }>>([
-    { role: "ai", text: "Hello! I am your Hirevix AI Insight Assistant. Ask me how to push your ATS score from 95 to 100 or tailor your resume for FAANG." }
+    { role: "ai", text: "Hello! I am your Hyrevix AI Insight Assistant. Ask me how to push your ATS score from 95 to 100 or tailor your resume for FAANG." }
   ]);
   const [chatInput, setChatInput] = useState("");
 
@@ -174,7 +174,7 @@ export function WorldClassResumeDashboard({
     setChatMessages((p) => [...p, { role: "user", text: txt }]);
 
     setTimeout(() => {
-      let reply = "Based on Hirevix AI analysis, adding quantifiable metrics (e.g. throughput %, latency reduction) to your project bullet points will boost your hiring probability by +14%.";
+      let reply = "Based on Hyrevix AI analysis, adding quantifiable metrics (e.g. throughput %, latency reduction) to your project bullet points will boost your hiring probability by +14%.";
       if (txt.toLowerCase().includes("ats")) {
         reply = "Your ATS score is currently 95/100. To reach 100/100, add explicit tech stack tags for 'Cloud Architecture' and 'Docker' under your main project section.";
       } else if (txt.toLowerCase().includes("faang") || txt.toLowerCase().includes("rewrite")) {
@@ -202,7 +202,7 @@ export function WorldClassResumeDashboard({
             <BackButton text="Go Back" size="sm" />
             <HirevixLogo size="md" showBadge={false} />
             <span className="hidden sm:inline-block text-xs font-mono font-bold text-rose-400 bg-[#6941F5]/20 border border-[#3D66A8]/40 px-3 py-1 rounded-full">
-              Hirevix AI 4.0
+              Hyrevix AI 4.0
             </span>
           </div>
 
@@ -248,7 +248,7 @@ export function WorldClassResumeDashboard({
               className="py-2 px-3 rounded-full text-xs font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all no-underline flex items-center gap-1.5"
             >
               <FileText size={13} className="text-rose-400" />
-              <span>Generate Hirevix Resume</span>
+              <span>Generate Hyrevix Resume</span>
             </Link>
             <button
               onClick={onStartMockInterview}
@@ -275,7 +275,7 @@ export function WorldClassResumeDashboard({
               onClick={() => {
                 if (navigator.clipboard) {
                   navigator.clipboard.writeText(window.location.href);
-                  alert("Hirevix Executive Report link copied!");
+                  alert("Hyrevix Executive Report link copied!");
                 }
               }}
               className="py-2 px-3 rounded-full text-xs font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
@@ -454,7 +454,7 @@ export function WorldClassResumeDashboard({
               </div>
             </div>
 
-            {/* Senior Recruiter Review (Hirevix AI Simulated) */}
+            {/* Senior Recruiter Review (Hyrevix AI Simulated) */}
             <div className="rounded-3xl bg-[#121212] border border-white/[0.08] p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
               <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                 <div className="flex items-center gap-2.5">
@@ -1017,7 +1017,7 @@ export function WorldClassResumeDashboard({
                       type="button"
                       className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#5B3FD9] text-white text-xs font-bold transition-all border border-white/[0.1] hover:border-[#5B3FD9] cursor-pointer"
                     >
-                      Apply Now via Hirevix →
+                      Apply Now via Hyrevix →
                     </button>
                   </Link>
                 </motion.div>
@@ -1044,9 +1044,9 @@ export function WorldClassResumeDashboard({
                 </p>
               </div>
 
-              {/* Hirevix Optimized */}
+              {/* Hyrevix Optimized */}
               <div className="p-6 rounded-3xl bg-[#121212] border border-emerald-500/30 space-y-4 shadow-xl">
-                <div className="text-xs font-mono font-bold text-emerald-400 uppercase">Hirevix AI Optimized STAR Bullet</div>
+                <div className="text-xs font-mono font-bold text-emerald-400 uppercase">Hyrevix AI Optimized STAR Bullet</div>
                 <p className="text-xs text-slate-200 leading-relaxed font-mono bg-emerald-500/10 p-4 rounded-2xl border border-emerald-500/30">
                   &quot;Architected PostgreSQL data pipeline &amp; Streamlit sales dashboard processing 120,000 monthly transactions, slashing report generation latency by 45%.&quot;
                 </p>
@@ -1082,7 +1082,7 @@ export function WorldClassResumeDashboard({
             <div className="p-4 border-b border-white/[0.08] flex items-center justify-between bg-[#121212]">
               <div className="flex items-center gap-2">
                 <Bot size={18} className="text-rose-400" />
-                <span className="font-bold text-white text-xs font-mono">Hirevix AI Assistant</span>
+                <span className="font-bold text-white text-xs font-mono">Hyrevix AI Assistant</span>
               </div>
               <button onClick={() => setActiveInsightDrawer(false)} className="text-slate-400 hover:text-white p-1 cursor-pointer">
                 ✕

@@ -96,7 +96,7 @@ export default function TermsOfServicePage() {
           </h1>
 
           <p className="text-base text-slate-600 font-normal max-w-2xl leading-relaxed">
-            Please read these Terms of Service carefully before using Hirevix. By accessing or using our platform, you agree to these terms.
+            Please read these Terms of Service carefully before using Hyrevix. By accessing or using our platform, you agree to these terms.
           </p>
 
           <div className="pt-2 text-xs font-mono text-slate-400">
@@ -143,10 +143,10 @@ export default function TermsOfServicePage() {
               1. Acceptance of Terms
             </h2>
             <p>
-              By accessing, browsing, or creating an account on Hirevix (&quot;Platform&quot; or &quot;Services&quot;), you acknowledge that you have read, understood, and agree to be bound by these Terms of Service (&quot;Terms&quot;).
+              By accessing, browsing, or creating an account on Hyrevix (&quot;Platform&quot; or &quot;Services&quot;), you acknowledge that you have read, understood, and agree to be bound by these Terms of Service (&quot;Terms&quot;).
             </p>
             <p>
-              If you do not agree with any part of these Terms, you must discontinue using Hirevix immediately.
+              If you do not agree with any part of these Terms, you must discontinue using Hyrevix immediately.
             </p>
           </section>
 
@@ -156,7 +156,7 @@ export default function TermsOfServicePage() {
               2. Eligibility
             </h2>
             <p>
-              You must be at least 16 years of age to use Hirevix. By registering an account, you represent and warrant that you possess the legal authority to enter into these Terms and meet all eligibility requirements.
+              You must be at least 16 years of age to use Hyrevix. By registering an account, you represent and warrant that you possess the legal authority to enter into these Terms and meet all eligibility requirements.
             </p>
           </section>
 
@@ -179,10 +179,10 @@ export default function TermsOfServicePage() {
               4. Resume Builder & AI Services
             </h2>
             <p>
-              Hirevix provides automated ATS resume audits, STAR bullet point rewrites, 5-year promotion trajectory roadmaps, and mock interview simulations powered by artificial intelligence models.
+              Hyrevix provides automated ATS resume audits, STAR bullet point rewrites, 5-year promotion trajectory roadmaps, and mock interview simulations powered by artificial intelligence models.
             </p>
             <p>
-              While our AI models strive for high precision, Hirevix does not guarantee job placement, interview callbacks, or employment offers as hiring decisions rest entirely with external recruiters.
+              While our AI models strive for high precision, Hyrevix does not guarantee job placement, interview callbacks, or employment offers as hiring decisions rest entirely with external recruiters.
             </p>
           </section>
 
@@ -205,7 +205,7 @@ export default function TermsOfServicePage() {
               6. User Responsibilities
             </h2>
             <p>
-              You agree to provide true, accurate, and current information when creating resumes and using our platform. You retain full ownership of the text and documents you upload to Hirevix.
+              You agree to provide true, accurate, and current information when creating resumes and using our platform. You retain full ownership of the text and documents you upload to Hyrevix.
             </p>
           </section>
 
@@ -218,10 +218,10 @@ export default function TermsOfServicePage() {
               You agree not to engage in any of the following prohibited behaviors:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
-              <li>Reverse engineering, scraping, or automated mining of Hirevix proprietary code or AI outputs.</li>
+              <li>Reverse engineering, scraping, or automated mining of Hyrevix proprietary code or AI outputs.</li>
               <li>Uploading malicious files, viruses, or code designed to disrupt platform infrastructure.</li>
               <li>Falsifying identity, credentials, or submitting fraudulent resume documents.</li>
-              <li>Reselling or commercializing access to Hirevix AI services without written authorization.</li>
+              <li>Reselling or commercializing access to Hyrevix AI services without written authorization.</li>
             </ul>
           </section>
 
@@ -231,7 +231,7 @@ export default function TermsOfServicePage() {
               8. Subscriptions & Payment Terms
             </h2>
             <p>
-              Hirevix offers free tier access alongside premium tier subscriptions. Payments are billed in advance on a recurring monthly or annual basis via Stripe.
+              Hyrevix offers free tier access alongside premium tier subscriptions. Payments are billed in advance on a recurring monthly or annual basis via Stripe.
             </p>
           </section>
 
@@ -251,7 +251,7 @@ export default function TermsOfServicePage() {
               10. Intellectual Property Rights
             </h2>
             <p>
-              The Hirevix name, logo, software code, UI designs, ATS algorithms, and visual branding are the exclusive property of Hirevix AI.
+              The Hyrevix name, logo, software code, UI designs, ATS algorithms, and visual branding are the exclusive property of Hyrevix AI.
             </p>
           </section>
 
@@ -261,7 +261,7 @@ export default function TermsOfServicePage() {
               11. Third-Party Services
             </h2>
             <p>
-              Our platform links to external job search APIs (Adzuna, JSearch) and learning resources (YouTube, freeCodeCamp). Hirevix is not responsible for third-party site practices or content.
+              Our platform links to external job search APIs (Adzuna, JSearch) and learning resources (YouTube, freeCodeCamp). Hyrevix is not responsible for third-party site practices or content.
             </p>
           </section>
 
@@ -271,7 +271,7 @@ export default function TermsOfServicePage() {
               12. Privacy & Data Handling
             </h2>
             <p>
-              Your use of Hirevix is governed by our dedicated <Link href="/privacy" className="text-[#6941F5] font-bold hover:underline">Privacy Policy</Link>, which details how we collect, store, and process user data.
+              Your use of Hyrevix is governed by our dedicated <Link href="/privacy" className="text-[#6941F5] font-bold hover:underline">Privacy Policy</Link>, which details how we collect, store, and process user data.
             </p>
           </section>
 
@@ -281,7 +281,7 @@ export default function TermsOfServicePage() {
               13. Service Availability & Uptime
             </h2>
             <p>
-              We strive to maintain 99.9% platform availability. However, Hirevix is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of uninterrupted service.
+              We strive to maintain 99.9% platform availability. However, Hyrevix is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of uninterrupted service.
             </p>
           </section>
 
@@ -291,7 +291,7 @@ export default function TermsOfServicePage() {
               14. Limitation of Liability
             </h2>
             <p>
-              To the maximum extent permitted by law, Hirevix AI shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of the platform.
+              To the maximum extent permitted by law, Hyrevix AI shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of the platform.
             </p>
           </section>
 
@@ -301,7 +301,7 @@ export default function TermsOfServicePage() {
               15. Indemnification
             </h2>
             <p>
-              You agree to defend, indemnify, and hold harmless Hirevix AI from any claims, liabilities, or expenses arising from your violation of these Terms or misuse of the platform.
+              You agree to defend, indemnify, and hold harmless Hyrevix AI from any claims, liabilities, or expenses arising from your violation of these Terms or misuse of the platform.
             </p>
           </section>
 
@@ -321,7 +321,7 @@ export default function TermsOfServicePage() {
               17. Changes to These Terms
             </h2>
             <p>
-              We may update these Terms from time to time. Continued use of Hirevix following revisions constitutes acceptance of the updated Terms.
+              We may update these Terms from time to time. Continued use of Hyrevix following revisions constitutes acceptance of the updated Terms.
             </p>
           </section>
 
@@ -331,7 +331,7 @@ export default function TermsOfServicePage() {
               18. Governing Law & Dispute Resolution
             </h2>
             <p>
-              These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Hirevix AI operates, without regard to conflict of law principles.
+              These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Hyrevix AI operates, without regard to conflict of law principles.
             </p>
           </section>
 

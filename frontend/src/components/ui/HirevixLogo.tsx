@@ -112,7 +112,7 @@ export function HirevixLogo({
     return (
       <Link
         href={href}
-        aria-label="Hirevix Home"
+        aria-label="Hyrevix Home"
         className="no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] rounded-[8px]"
       >
         {content}

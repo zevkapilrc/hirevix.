@@ -32,7 +32,7 @@ export function HomeFinalCta() {
 
         {/* Description */}
         <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-          Build a stronger resume. Understand your potential. Take control of your career journey with Hirevix.
+          Build a stronger resume. Understand your potential. Take control of your career journey with Hyrevix.
         </p>
 
         {/* Actions */}
@@ -41,7 +41,7 @@ export function HomeFinalCta() {
             href="/signup"
             className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-white font-bold text-base tracking-wide no-underline cursor-pointer group shadow-lg"
           >
-            <span>Get Started with Hirevix</span>
+            <span>Get Started with Hyrevix</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
 

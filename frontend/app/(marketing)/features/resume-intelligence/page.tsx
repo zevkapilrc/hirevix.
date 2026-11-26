@@ -60,7 +60,7 @@ export default function ResumeIntelligenceFeaturePage() {
         </h1>
 
         <p className="font-sans text-sm sm:text-base text-[#536174] mt-3 max-w-2xl leading-relaxed m-0">
-          Most resume checkers provide opaque, arbitrary scores and generic complaints. Hirevix evaluates your document against 28 deterministic parser tests and pairs every diagnosis with an exact, cite-backed STAR rewrite.
+          Most resume checkers provide opaque, arbitrary scores and generic complaints. Hyrevix evaluates your document against 28 deterministic parser tests and pairs every diagnosis with an exact, cite-backed STAR rewrite.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">

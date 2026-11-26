@@ -24,7 +24,7 @@ export const PriorityGapsSection: React.FC<PriorityGapsSectionProps> = ({
               No Major Critical Gaps Detected
             </h3>
             <p className="text-xs text-[#6B6585] mt-0.5">
-              Hirevix found no unaddressed required skills based on your verified evidence. Explore advanced production specializations below.
+              Hyrevix found no unaddressed required skills based on your verified evidence. Explore advanced production specializations below.
             </p>
           </div>
         </div>

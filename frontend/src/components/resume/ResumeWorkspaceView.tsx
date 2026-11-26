@@ -89,7 +89,7 @@ export function ResumeWorkspaceView() {
           lastAnalyzed: "Analyzed just now",
           checksPassed: 25,
           wordCount: 465,
-          summary: "Current active analysis in Hirevix ATS Diagnostic Engine.",
+          summary: "Current active analysis in Hyrevix ATS Diagnostic Engine.",
         },
         ...DEFAULT_RESUMES,
       ];

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as crypto from "crypto";
 
 /**
- * Hirevix Production Cashfree Order Creation API (SEC-01, SEC-02, BLK-01, BLK-02)
+ * Hyrevix Production Cashfree Order Creation API (SEC-01, SEC-02, BLK-01, BLK-02)
  *
  * Strict Server-Side Payment Verification:
  * 1. NEVER trusts client-submitted order amounts; price is strictly resolved from canonical plan configuration.
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
     const uniqueSuffix = crypto.randomUUID().slice(0, 8).toUpperCase();
     const orderId = `HVX_CF_${Date.now()}_${uniqueSuffix}`;
 
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "hirevix.com";
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "hyrevix.com";
     const protocol = req.headers.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
     const baseUrl = `${protocol}://${host}`;
 
@@ -74,15 +74,15 @@ export async function POST(req: NextRequest) {
       order_currency: "INR",
       customer_details: {
         customer_id: `HVX_USR_${crypto.createHash("sha256").update(customerEmail || orderId).digest("hex").slice(0, 16)}`,
-        customer_name: (customerName || "Hirevix Candidate").trim(),
-        customer_email: (customerEmail || "candidate@hirevix.com").trim(),
+        customer_name: (customerName || "Hyrevix Candidate").trim(),
+        customer_email: (customerEmail || "candidate@hyrevix.com").trim(),
         customer_phone: (customerPhone || "9999999999").trim(),
       },
       order_meta: {
         return_url: `${baseUrl}/pricing?order_id={order_id}&status={order_status}`,
         notify_url: `${baseUrl}/api/cashfree/webhook`,
       },
-      order_note: `Hirevix AI Career OS — ${planConfig.name}`,
+      order_note: `Hyrevix AI Career OS — ${planConfig.name}`,
     };
 
     // ── 3. Select API Endpoint Based on Environment ──

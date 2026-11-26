@@ -721,7 +721,7 @@ export function ProfileConfirmationScreen({
               </h1>
 
               <p className="text-sm sm:text-base text-[#6E6367] leading-relaxed">
-                Here&apos;s what we found in your resume. Review the details below and make any corrections before we build your personalized Hirevix experience.
+                Here&apos;s what we found in your resume. Review the details below and make any corrections before we build your personalized Hyrevix experience.
               </p>
             </div>
 
@@ -1470,7 +1470,7 @@ export function ProfileConfirmationScreen({
               </div>
 
               <p className="text-xs text-[#6E6367] leading-relaxed">
-                After confirmation, Hirevix will synchronize this verified profile to power your end-to-end career suite:
+                After confirmation, Hyrevix will synchronize this verified profile to power your end-to-end career suite:
               </p>
 
               <ul className="space-y-2 text-xs text-[#171316] font-medium">

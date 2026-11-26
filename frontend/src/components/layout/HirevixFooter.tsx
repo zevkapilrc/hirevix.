@@ -6,9 +6,9 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Cpu, Lock } from "lucide-react";
 import { HirevixLogo } from "@/components/ui/HirevixLogo";
 
 /**
- * Hirevix Universal Master Footer (Phase 1 Specification)
+ * Hyrevix Universal Master Footer (Phase 1 Specification)
  * Dark ink-950 canvas (#120D2B) · Fixed noise grain overlay · 5-Column Hierarchy
- * Giant faint outlined "HIREVIX" wordmark clipped at bottom (6% white opacity)
+ * Giant faint outlined "HYREVIX" wordmark clipped at bottom (6% white opacity)
  */
 export function HirevixFooter() {
   const [email, setEmail] = useState("");
@@ -80,7 +80,7 @@ export function HirevixFooter() {
           <div className="col-span-2 md:col-span-1 space-y-4">
             <HirevixLogo size="md" href="/" isDark={true} />
             <p className="text-xs text-ink-300 leading-relaxed">
-              HIREVIX is the AI Career Operating System answering &ldquo;What should I do next in my career?&rdquo; through continuous next best actions.
+              HYREVIX is the AI Career Operating System answering &ldquo;What should I do next in my career?&rdquo; through continuous next best actions.
             </p>
             <div className="flex items-center gap-3 pt-2">
               {/* Monogram/SVG Social Icons */}
@@ -276,7 +276,7 @@ export function HirevixFooter() {
         {/* ── Bottom Bar: Copyright & Verified Status ── */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-400 font-sans">
           <div className="flex items-center gap-3 text-center md:text-left">
-            <span>&copy; {new Date().getFullYear()} Hirevix Technologies Inc. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} Hyrevix Technologies Inc. All rights reserved.</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-2 text-[11px]">
@@ -307,7 +307,7 @@ export function HirevixFooter() {
             fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif',
           }}
         >
-          HIREVIX
+          HYREVIX
         </span>
       </div>
     </footer>

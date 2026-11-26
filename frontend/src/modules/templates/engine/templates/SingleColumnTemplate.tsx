@@ -17,7 +17,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
   return (
     <div
       style={fontStyle}
-      className={`w-full max-w-[800px] mx-auto bg-white text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
+      className={`w-full max-w-[800px] mx-auto bg-transparent text-[#171717] ${spc.containerPadding} ${spc.fontSizeClass}`}
     >
       {/* ── 1. HEADER ── */}
       <header className="border-b-2 border-[#171717] pb-3 mb-4">

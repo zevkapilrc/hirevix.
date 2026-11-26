@@ -40,7 +40,7 @@ const CONTACT_CATEGORIES: CategoryMeta[] = [
     id: "GENERAL",
     name: "General Enquiries",
     tagline: "Platform & Roadmap",
-    description: "Questions about Hirevix capabilities, career intelligence features, and general feedback.",
+    description: "Questions about Hyrevix capabilities, career intelligence features, and general feedback.",
     icon: HelpCircle,
   },
   {
@@ -81,7 +81,7 @@ const VERIFIED_FAQS: FAQItem[] = [
       <span>
         You can access all your saved resumes, draft versions, and templates directly in the{" "}
         <Link href="/resume/builder" className="text-violet-600 font-medium hover:underline">
-          Hirevix Resume Studio
+          Hyrevix Resume Studio
         </Link>
         . All changes are automatically persisted to your account workspace in real-time.
       </span>
@@ -110,7 +110,7 @@ const VERIFIED_FAQS: FAQItem[] = [
         <Link href="/pricing" className="text-violet-600 font-medium hover:underline">
           Pricing Page
         </Link>
-        , scan the official Hirevix UPI QR code, complete the transaction in any UPI app, and submit your 12-digit UTR
+        , scan the official Hyrevix UPI QR code, complete the transaction in any UPI app, and submit your 12-digit UTR
         reference. Our Finance Admin verifies the submission in the ledger, and your Pro benefits activate
         immediately. You can monitor verification status anytime in{" "}
         <Link href="/billing" className="text-violet-600 font-medium hover:underline">
@@ -125,7 +125,7 @@ const VERIFIED_FAQS: FAQItem[] = [
     question: "Can universities, colleges, or training institutes get cohort access?",
     answer: (
       <span>
-        Yes! Hirevix offers institutional cohorts with student batch onboarding, placement officer analytics, and
+        Yes! Hyrevix offers institutional cohorts with student batch onboarding, placement officer analytics, and
         curriculum-aligned career roadmaps. Select the <strong>Business &amp; Enterprise</strong> category in the form
         above or email us directly at{" "}
         <a href="mailto:hirevix@proton.me" className="text-violet-600 font-medium hover:underline">
@@ -140,7 +140,7 @@ const VERIFIED_FAQS: FAQItem[] = [
     question: "What should I do if I didn't receive my login verification code or email?",
     answer: (
       <span>
-        First, check your email spam or promotions folder for messages from Hirevix. If it hasn't arrived within 2
+        First, check your email spam or promotions folder for messages from Hyrevix. If it hasn't arrived within 2
         minutes, return to the{" "}
         <Link href="/auth/login" className="text-violet-600 font-medium hover:underline">
           Authentication Portal
@@ -349,7 +349,7 @@ export default function ContactPage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] shadow-xs mb-6">
               <span className="w-2 h-2 rounded-full bg-[#6941F5] animate-pulse" />
               <span className="text-xs font-semibold text-[#6941F5] tracking-wide uppercase">
-                Hirevix Contact &amp; Support Desk
+                Hyrevix Contact &amp; Support Desk
               </span>
             </div>
 
@@ -444,7 +444,7 @@ export default function ContactPage() {
 
                     <h3 className="text-2xl font-bold text-[#120D2B]">Your Inquiry Has Been Received</h3>
                     <p className="text-sm text-[#4B5563] mt-2 max-w-md mx-auto leading-relaxed">
-                      Thank you for contacting Hirevix. Your message has been safely logged in our central database.
+                      Thank you for contacting Hyrevix. Your message has been safely logged in our central database.
                     </p>
 
                     {/* Reference ID Card */}
@@ -701,7 +701,7 @@ export default function ContactPage() {
                         className="mt-0.5 rounded border-[#E9E2FF] text-[#6941F5] focus:ring-[#6941F5] cursor-pointer"
                       />
                       <label htmlFor="consent" className="text-xs text-[#4B5563] leading-relaxed cursor-pointer">
-                        I agree to Hirevix&apos;s{" "}
+                        I agree to Hyrevix&apos;s{" "}
                         <Link href="/privacy" className="text-[#6941F5] hover:underline">
                           Privacy Policy
                         </Link>{" "}
@@ -770,7 +770,7 @@ export default function ContactPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-[11px] font-semibold text-[#6B7280]">Web Platform</div>
-                        <div className="text-sm font-bold text-[#120D2B]">hirevix.ai</div>
+                        <div className="text-sm font-bold text-[#120D2B]">hyrevix.ai</div>
                         <div className="text-[11px] text-[#6B7280] mt-0.5">24/7 AI-Powered Career Operating System</div>
                       </div>
                     </div>
@@ -834,7 +834,7 @@ export default function ContactPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#6941F5]">Common Questions</span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#120D2B] mt-1">Frequently Asked Questions</h2>
               <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5 max-w-xl mx-auto">
-                Verified answers to the most common inquiries regarding Hirevix features, tools, and subscriptions.
+                Verified answers to the most common inquiries regarding Hyrevix features, tools, and subscriptions.
               </p>
             </div>
 

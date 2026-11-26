@@ -43,7 +43,7 @@ export default function CareerSystemDiagramSection() {
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 font-display">
-            The Hirevix Career Ecosystem
+            The Hyrevix Career Ecosystem
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">

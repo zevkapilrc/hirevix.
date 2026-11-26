@@ -100,7 +100,7 @@ export default function HomepageLiveDemo() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            Generic builders generate flashy cards that choke enterprise software. Hirevix executes 28 deterministic checks to ensure complete parsing fidelity.
+            Generic builders generate flashy cards that choke enterprise software. Hyrevix executes 28 deterministic checks to ensure complete parsing fidelity.
           </p>
         </div>
 

@@ -137,13 +137,13 @@ export function StudioTopBar({
         </div>
       </div>
 
-      {/* RIGHT: Actions + Ask Hirevix (Cmd+K) + Profile */}
+      {/* RIGHT: Actions + Ask Hyrevix (Cmd+K) + Profile */}
       <div className="flex items-center gap-2 sm:gap-3">
         {/* Quick Command Key hint */}
         <button
           onClick={onOpenCommandBar}
           className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] text-[#6B6585] bg-[#FAF8FF] border border-[#E7E3F5] hover:text-[#1C1917] hover:bg-stone-200/60 transition-colors"
-          title="Open Hirevix Command Bar"
+          title="Open Hyrevix Command Bar"
         >
           <Command className="w-3 h-3 text-[#51607A]" />
           <span>Ask</span>

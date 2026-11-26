@@ -53,7 +53,7 @@ export default function LearningPathVisual({ className = "" }: LearningPathVisua
         { y: 164, label: "LLMs", platform: "Hugging Face", done: false },
         { y: 202, label: "MLOps", platform: "AWS", done: false },
         { y: 240, label: "Certification", platform: "AWS", done: false },
-        { y: 278, label: "Job Ready", platform: "Hirevix", done: false, milestone: true },
+        { y: 278, label: "Job Ready", platform: "Hyrevix", done: false, milestone: true },
       ].map((node, i) => (
         <g key={i}>
           <circle cx="28" cy={node.y} r="7" fill={node.done ? "#22C55E" : node.milestone ? "#C9A96E" : "rgba(255,255,255,0.03)"} stroke={node.done ? "#22C55E" : node.milestone ? "#C9A96E" : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />

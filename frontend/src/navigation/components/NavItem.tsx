@@ -19,7 +19,7 @@ interface NavItemProps {
 }
 
 /**
- * Hirevix NavItem — Executive Top-Level Navigation Item
+ * Hyrevix NavItem — Executive Top-Level Navigation Item
  * Supports luxury icon micro-containers, elevated active pill states, and smooth mega-dropdown toggles.
  */
 export function NavItem({

@@ -445,7 +445,7 @@ export function InterviewIntelligenceStudio() {
 
             <div className="p-3 rounded-xl bg-[#FFFCF7] border border-[#E7E3E3] text-[11px] text-[#536174] space-y-1">
               <strong className="text-[#172B45] block font-semibold">Zero Fabrication Guarantee</strong>
-              <span>Hirevix evaluates against real, verifiable experiences without inventing facts.</span>
+              <span>Hyrevix evaluates against real, verifiable experiences without inventing facts.</span>
             </div>
           </div>
 

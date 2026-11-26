@@ -45,7 +45,7 @@ export default function OrganizationsHubPage() {
                 Training & Placement Cell (T&P) Cohort Suite
               </h2>
               <p className="text-xs sm:text-sm text-[#536174] leading-relaxed mb-6">
-                Most students don&apos;t fail campus placements on technical ability; their resumes fail corporate ATS screeners (TCS iON, Superset, Workday) before a human recruiter reads them. Hirevix gives placement directors total cohort visibility.
+                Most students don&apos;t fail campus placements on technical ability; their resumes fail corporate ATS screeners (TCS iON, Superset, Workday) before a human recruiter reads them. Hyrevix gives placement directors total cohort visibility.
               </p>
 
               {/* Realistic Feature Matrix */}

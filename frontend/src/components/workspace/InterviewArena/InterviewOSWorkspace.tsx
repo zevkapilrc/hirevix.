@@ -472,7 +472,7 @@ LIMIT 3;`
   // AI Interview Copilot State
   const [isCopilotOpen, setIsCopilotOpen] = useState(false);
   const [copilotMessages, setCopilotMessages] = useState<Array<{ sender: "user" | "copilot"; text: string }>>([
-    { sender: "copilot", text: `Hello! I am your Hirevix Interview Intelligence Copilot for ${selectedJob.title} at ${selectedJob.company}. Ask me to quiz you on this job, explain complex trade-offs, or review your resume defense!` }
+    { sender: "copilot", text: `Hello! I am your Hyrevix Interview Intelligence Copilot for ${selectedJob.title} at ${selectedJob.company}. Ask me to quiz you on this job, explain complex trade-offs, or review your resume defense!` }
   ]);
   const [copilotInput, setCopilotInput] = useState("");
 
@@ -846,7 +846,7 @@ LIMIT 3;`
         feedback: fallbackEval.whatYouDidWell[0],
       },
     ]);
-    toast.success("Answer evaluated against Hirevix rubric!");
+    toast.success("Answer evaluated against Hyrevix rubric!");
   };
 
   // Add Real Interview Reflection
@@ -1082,7 +1082,7 @@ LIMIT 3;`
                 </h1>
 
                 <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                  Hirevix has reverse-engineered this exact {selectedJob.title} requisition at {selectedJob.company}. Follow the 10 stages below to build, practice, and verify your interview readiness.
+                  Hyrevix has reverse-engineered this exact {selectedJob.title} requisition at {selectedJob.company}. Follow the 10 stages below to build, practice, and verify your interview readiness.
                 </p>
 
                 {/* Accelerated Mode Quick Selector (Req 12, 13, 14) */}
@@ -1389,7 +1389,7 @@ LIMIT 3;`
                     </span>
                     <span className="text-xs text-[var(--text-muted)]">Job Interview Graph</span>
                   </div>
-                  <h3 className="text-lg font-bold text-[var(--text-primary)]">HOW HIREVIX PREPARES YOU</h3>
+                  <h3 className="text-lg font-bold text-[var(--text-primary)]">HOW HYREVIX PREPARES YOU</h3>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     Interactive path from job requisition to verified candidate readiness.
                   </p>
@@ -1781,7 +1781,7 @@ LIMIT 3;`
                 },
                 {
                   title: "Production Docker & Kubernetes Interview Cheat Sheet",
-                  provider: "Hirevix Curated Technical Library",
+                  provider: "Hyrevix Curated Technical Library",
                   type: "Cheat Sheet",
                   freeStatus: "FREE",
                   duration: "10 min",
@@ -2789,7 +2789,7 @@ LIMIT 3;`
             </div>
 
             <p className="text-xs text-[var(--text-secondary)]">
-              Hirevix will convert questions asked in real interviews into targeted future practice topics.
+              Hyrevix will convert questions asked in real interviews into targeted future practice topics.
             </p>
 
             <div className="space-y-2 text-xs">

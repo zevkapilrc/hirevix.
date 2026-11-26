@@ -149,7 +149,7 @@ export function UsageWorkspace() {
 
         <div className="flex items-center justify-between gap-2 text-[11px]">
           <span className="text-[#51607A]">
-            {quota?.message || "Enforced daily by Hirevix entitlements."}
+            {quota?.message || "Enforced daily by Hyrevix entitlements."}
           </span>
           <Link
             href={href}

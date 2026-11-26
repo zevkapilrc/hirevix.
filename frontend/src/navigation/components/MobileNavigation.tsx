@@ -206,7 +206,7 @@ export function MobileNavigation({
                       <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-white flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
                         <Building2 size={16} strokeWidth={2} />
                       </div>
-                      <span>About Hirevix</span>
+                      <span>About Hyrevix</span>
                     </Link>
                   )}
                 </div>
@@ -226,7 +226,7 @@ export function MobileNavigation({
                   <Zap size={14} className="text-[#E7E3F5]" />
                 </div>
                 <div>
-                  <span className="text-[13px] font-bold block leading-tight text-[#1B1535]">Hirevix AI Copilot</span>
+                  <span className="text-[13px] font-bold block leading-tight text-[#1B1535]">Hyrevix AI Copilot</span>
                   <span className="text-[11px] text-[#6B6585] font-medium">Real-time career intelligence</span>
                 </div>
               </div>

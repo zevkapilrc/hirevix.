@@ -44,7 +44,7 @@ export default function HowItWorksV2() {
             <span>The Workflow</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827]">
-            How Hirevix works.
+            How Hyrevix works.
           </h2>
           <p className="text-base text-[#6B7280] leading-relaxed">
             Four clear steps from initial document upload to recruiter interview readiness.

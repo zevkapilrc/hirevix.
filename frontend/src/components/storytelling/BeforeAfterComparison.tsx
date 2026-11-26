@@ -78,7 +78,7 @@ const DEFAULT_ITEMS: ComparisonBullet[] = [
 
 export function BeforeAfterComparison({
   title = "From Generic Claims to Verified Evidence",
-  subtitle = "See how Hirevix helps structure typical resume bullets into clear, verifiable accomplishments.",
+  subtitle = "See how Hyrevix helps structure typical resume bullets into clear, verifiable accomplishments.",
   roleContext = "Target Role Calibration",
   items = DEFAULT_ITEMS,
   className = "",

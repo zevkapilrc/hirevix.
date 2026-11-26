@@ -79,7 +79,7 @@ export default function SkillDNAVisual({ className = "" }: SkillDNAVisualProps) 
       <text x={w / 2} y="266" textAnchor="middle" fill="#3D66A8" fontSize="10" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Builder · 88%</text>
 
       <line x1="12" y1={h - 20} x2={w - 12} y2={h - 20} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">Multi-dimensional trait analysis • Hirevix AI</text>
+      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">Multi-dimensional trait analysis • Hyrevix AI</text>
     </svg>
   );
 }

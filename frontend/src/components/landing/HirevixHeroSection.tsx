@@ -298,7 +298,7 @@ export default function HirevixHeroSection() {
             {/* Recruiter Placement Endorsement */}
             <div className="pt-4 border-t border-[#E5E7EB]/80 max-w-lg mx-auto lg:mx-0">
               <p className="text-xs text-[#6B7280] mb-2 font-medium">
-                Hirevix candidates get hired by top recruiters at:
+                Hyrevix candidates get hired by top recruiters at:
               </p>
               <div className="flex items-center justify-center lg:justify-start gap-5 opacity-75 grayscale hover:grayscale-0 transition-all text-xs font-bold text-[#4B5563]">
                 <span>Google</span>
@@ -501,7 +501,7 @@ export default function HirevixHeroSection() {
 
                           <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-900">
                             <span className="font-bold uppercase tracking-wider text-[9px] text-emerald-700 block mb-0.5">
-                              ✅ Calibrated Hirevix XYZ Formula:
+                              ✅ Calibrated Hyrevix XYZ Formula:
                             </span>
                             &ldquo;{primaryExp.afterBullet}&rdquo;
                           </div>

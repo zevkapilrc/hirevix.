@@ -93,7 +93,7 @@ export function SalaryIntelligenceShell() {
         {[
           { label: "Your Current Market Value",    val: `$${baseSalary}K`,      sub: "Based on current resume profile",         color: "#6E6E78",   glow: false },
           { label: "Market Median (Your Role)",    val: `$${marketSalary}K`,    sub: "Senior Software Engineer, US",            color: "#F59E0B",   glow: false },
-          { label: "Optimized Potential",          val: `$${optimizedSalary}K`, sub: "With Hirevix skill upgrades",             color: "#B39A72",   glow: true  },
+          { label: "Optimized Potential",          val: `$${optimizedSalary}K`, sub: "With Hyrevix skill upgrades",             color: "#B39A72",   glow: true  },
         ].map((item, i) => (
           <motion.div
             key={i}

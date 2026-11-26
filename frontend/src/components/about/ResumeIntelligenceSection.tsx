@@ -38,7 +38,7 @@ export default function ResumeIntelligenceSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            Most tools treat a resume as a passive PDF export. Hirevix breaks your resume down into an immutable knowledge graph of verified achievements, technical skills, and quantifiable impact.
+            Most tools treat a resume as a passive PDF export. Hyrevix breaks your resume down into an immutable knowledge graph of verified achievements, technical skills, and quantifiable impact.
           </p>
         </div>
 

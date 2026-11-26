@@ -101,13 +101,13 @@ export async function POST(req: NextRequest) {
     // 5. Fire Resend Email Notification (Non-blocking background dispatch)
     try {
       resend.emails.send({
-        from: "Hirevix Support <onboarding@resend.dev>",
+        from: "Hyrevix Support <onboarding@resend.dev>",
         to: [supportEmail],
         subject: `[${normalizedCategory}] ${subject} (${referenceId})`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FAF8FF; padding: 24px;">
             <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E9E2FF; border-radius: 12px; padding: 28px;">
-              <div style="font-size: 20px; font-weight: 700; color: #120D2B; margin-bottom: 8px;">New Hirevix Contact Inquiry</div>
+              <div style="font-size: 20px; font-weight: 700; color: #120D2B; margin-bottom: 8px;">New Hyrevix Contact Inquiry</div>
               <div style="font-size: 13px; color: #6941F5; font-weight: 600; margin-bottom: 20px;">Reference ID: ${referenceId}</div>
               <p><strong>Name:</strong> ${fullName}</p>
               <p><strong>Email:</strong> ${email}</p>
@@ -121,14 +121,14 @@ export async function POST(req: NextRequest) {
       }).catch((e) => console.warn("[Resend Support Email Warn]:", e?.message));
 
       resend.emails.send({
-        from: "Hirevix Support <onboarding@resend.dev>",
+        from: "Hyrevix Support <onboarding@resend.dev>",
         to: [email],
         subject: `Inquiry Received: ${subject} [${referenceId}]`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FAF8FF; padding: 24px;">
             <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E9E2FF; border-radius: 12px; padding: 28px;">
               <h2 style="font-size: 20px; font-weight: 700; color: #120D2B;">We've received your inquiry</h2>
-              <p style="font-size: 14px; color: #4B5563;">Hello ${fullName}, thank you for contacting Hirevix. Our team has received your message regarding "${subject}".</p>
+              <p style="font-size: 14px; color: #4B5563;">Hello ${fullName}, thank you for contacting Hyrevix. Our team has received your message regarding "${subject}".</p>
               <div style="background: #FAF8FF; border: 1px solid #E9E2FF; border-radius: 8px; padding: 16px; margin: 16px 0;">
                 <div style="font-size: 12px; color: #6B7280;">Reference ID</div>
                 <div style="font-family: monospace; font-size: 16px; font-weight: 700; color: #6941F5;">${referenceId}</div>

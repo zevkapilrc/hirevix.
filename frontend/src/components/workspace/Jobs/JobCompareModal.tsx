@@ -46,7 +46,7 @@ export function JobCompareModal({
                 Comparing {jobs.length} Selected Roles
               </h2>
               <p className="text-xs text-[#6B6585]">
-                Objective evaluation against your verified competencies. Hirevix does not designate an arbitrary &quot;best&quot;.
+                Objective evaluation against your verified competencies. Hyrevix does not designate an arbitrary &quot;best&quot;.
               </p>
             </div>
             <button

@@ -44,7 +44,7 @@ export function AICareerCoachDrawer({
     {
       id: "msg-1",
       sender: "ai",
-      text: `Hello! I'm your Hirevix AI Career Coach. I've analyzed your verified resume and Career DNA profile. You currently have a **${careerReadiness}% readiness baseline** for **${targetRole}**. How can I assist your career roadmap today?`,
+      text: `Hello! I'm your Hyrevix AI Career Coach. I've analyzed your verified resume and Career DNA profile. You currently have a **${careerReadiness}% readiness baseline** for **${targetRole}**. How can I assist your career roadmap today?`,
       timestamp: "Just now",
       evidenceTags: ["Resume DNA", "2026 Tech Benchmarks", `${detectedSkills.length} Verified Skills`],
     },

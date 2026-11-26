@@ -58,7 +58,7 @@ export default function DashboardHeader({ onOpenCopilot }: DashboardHeaderProps)
   const profileRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
 
-  const userEmail = user?.email || "candidate@hirevix.ai";
+  const userEmail = user?.email || "candidate@hyrevix.ai";
   const displayName = profile?.personalInfo?.name || (user as any)?.displayName || userEmail.split("@")[0] || "Candidate";
   const avatarUrl = (user as any)?.photoURL || `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(userEmail)}`;
 

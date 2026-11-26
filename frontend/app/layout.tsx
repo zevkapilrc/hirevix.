@@ -12,8 +12,8 @@ import { GlobalCommandCenterUniversal } from "@/src/components/shared/GlobalComm
 import { SmoothScrollProvider, ScrollProgressBar } from "@/lib/motion";
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"),
-  title: "Hirevix — Your career, connected.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://hyrevix.com"),
+  title: "Hyrevix — Your career, connected.",
   description:
     "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
   keywords:
@@ -30,15 +30,15 @@ export const metadata = {
     shortcut: "/icon.svg",
   },
   openGraph: {
-    title: "Hirevix — Your career, connected.",
+    title: "Hyrevix — Your career, connected.",
     description:
       "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
     type: "website",
-    siteName: "Hirevix",
+    siteName: "Hyrevix",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hirevix — Your career, connected.",
+    title: "Hyrevix — Your career, connected.",
     description:
       "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
   },

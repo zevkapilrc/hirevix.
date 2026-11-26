@@ -27,7 +27,7 @@ const PERSONAS = [
     tag: "Off-campus drives",
     icon: Briefcase,
     headline: "Stand out in crowded applicant pools with verified proof of skills.",
-    description: "Off-campus openings receive high application volumes. Hirevix highlights exact hard skills, repository links, and production deployments that technical recruiters screen for.",
+    description: "Off-campus openings receive high application volumes. Hyrevix highlights exact hard skills, repository links, and production deployments that technical recruiters screen for.",
     features: [
       "28-point Workday and Greenhouse parser compliance check",
       "Keyword enrichment aligned to target fresher job descriptions",
@@ -42,7 +42,7 @@ const PERSONAS = [
     tag: "Domain pivot",
     icon: RefreshCw,
     headline: "Translate your existing background into your new target discipline.",
-    description: "Pivoting from QA to Backend, Operations to Product, or Non-tech to Analytics? Hirevix reframes your transferable accomplishments using your new target field's vocabulary.",
+    description: "Pivoting from QA to Backend, Operations to Product, or Non-tech to Analytics? Hyrevix reframes your transferable accomplishments using your new target field's vocabulary.",
     features: [
       "Cross-domain keyword translation and taxonomy alignment",
       "Targeted competency gap analysis to identify missing prerequisites",
@@ -86,7 +86,7 @@ export default function PersonaSection() {
             Engineered for every career transition.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed">
-            Whether preparing for your first campus placement or aiming for Staff Engineering, Hirevix calibrates to your level.
+            Whether preparing for your first campus placement or aiming for Staff Engineering, Hyrevix calibrates to your level.
           </p>
 
           {/* Persona Switcher Tabs */}

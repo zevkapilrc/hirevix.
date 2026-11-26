@@ -125,7 +125,7 @@ export function SkillQuizModal({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
-                    Hirevix Competency Benchmark
+                    Hyrevix Competency Benchmark
                   </span>
                   <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium text-slate-400">
                     <Clock size={11} /> ~2 min

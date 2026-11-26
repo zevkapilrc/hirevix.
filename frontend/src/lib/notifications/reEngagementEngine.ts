@@ -65,7 +65,7 @@ export const ReEngagementEngine = {
     // ── 3. DORMANT (30+ DAYS) ───────────────────────────────────────────────
     return {
       tier: "DORMANT",
-      title: `📈 Your Hirevix Career Radar Has Fresh Insights`,
+      title: `📈 Your Hyrevix Career Radar Has Fresh Insights`,
       message: `Explore recent shifts in employer requirements and interview prep modules tailored to your background.`,
       actionUrl: "/dashboard",
     };

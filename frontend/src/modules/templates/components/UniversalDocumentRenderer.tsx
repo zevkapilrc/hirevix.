@@ -116,7 +116,7 @@ export function UniversalDocumentRenderer({
             </div>
 
             <div className="text-[11px] text-[#73706D] font-mono">
-              Hirevix Smart Document
+              Hyrevix Smart Document
             </div>
           </div>
         )}

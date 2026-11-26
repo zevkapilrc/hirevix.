@@ -18,10 +18,10 @@ const FAQS: FaqItem[] = [
   {
     question: "What makes a resume truly ATS-compliant?",
     answer:
-      "Applicant tracking systems (like Workday, Greenhouse, and Taleo) use optical parsers that read top-to-bottom. Two-column templates cause parsers to read horizontally across columns, merging work history with education into scrambled text. Hirevix guarantees strict single-column OCR geometry, verified font glyph encoding, and headers in document flow.",
+      "Applicant tracking systems (like Workday, Greenhouse, and Taleo) use optical parsers that read top-to-bottom. Two-column templates cause parsers to read horizontally across columns, merging work history with education into scrambled text. Hyrevix guarantees strict single-column OCR geometry, verified font glyph encoding, and headers in document flow.",
   },
   {
-    question: "Does Hirevix invent qualifications or hallucinate achievements?",
+    question: "Does Hyrevix invent qualifications or hallucinate achievements?",
     answer:
       "Never. We enforce a strict zero-hallucination architecture. Helix Copilot operates strictly on evidence provided in your uploaded documents. Every proposed bullet point change is presented as a reviewable visual diff with source citations, requiring your manual approval before applying.",
   },
@@ -36,7 +36,7 @@ const FAQS: FaqItem[] = [
       "All documents are encrypted with AES-256 at rest and transmitted using TLS 1.3. We enforce multi-tenant data isolation. Your career history and personal contact details are never used to train public machine learning models or sold to third-party data aggregators.",
   },
   {
-    question: "Can universities or bootcamp placement cells use Hirevix?",
+    question: "Can universities or bootcamp placement cells use Hyrevix?",
     answer:
       "Yes. Our institutional portal enables training and placement officers (TPOs) to monitor cohort-wide ATS readiness, run bulk audits on student batches, and export recruiter-ready vector PDF packages before campus placement drives.",
   },

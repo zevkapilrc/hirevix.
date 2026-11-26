@@ -40,11 +40,11 @@ export default function Contact10() {
           </span>
 
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-            Accelerate Candidate Pipeline Velocity with <span className="text-gradient">Hirevix AI</span>
+            Accelerate Candidate Pipeline Velocity with <span className="text-gradient">Hyrevix AI</span>
           </h1>
 
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Whether you are a university career service, enterprise recruiter, or high-volume candidate agency, our team is ready to setup custom Hirevix AI integrations.
+            Whether you are a university career service, enterprise recruiter, or high-volume candidate agency, our team is ready to setup custom Hyrevix AI integrations.
           </p>
 
           <div className="space-y-4 pt-2">

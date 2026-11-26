@@ -69,7 +69,7 @@ export function NeedsYourNumberModal({
                 </span>
               </div>
               <p className="font-sans text-xs text-[#51607A] m-0 mt-0.5 line-clamp-1 sm:line-clamp-none">
-                Hirevix never invents statistics. Tell us your real scope, and we&apos;ll format it with precision.
+                Hyrevix never invents statistics. Tell us your real scope, and we&apos;ll format it with precision.
               </p>
             </div>
           </div>

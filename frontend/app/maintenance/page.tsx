@@ -4,8 +4,8 @@ import { Wrench, ShieldCheck, RefreshCw, Clock } from "lucide-react";
 import { HirevixLogo } from "@/src/components/shared/HirevixLogo";
 
 export const metadata = {
-  title: "Scheduled Maintenance — Hirevix",
-  description: "Hirevix is undergoing brief scheduled maintenance to enhance parser speed and platform reliability.",
+  title: "Scheduled Maintenance — Hyrevix",
+  description: "Hyrevix is undergoing brief scheduled maintenance to enhance parser speed and platform reliability.",
 };
 
 export default function MaintenancePage() {
@@ -33,7 +33,7 @@ export default function MaintenancePage() {
           </h1>
 
           <p className="text-sm text-[#51607A] mb-6 leading-relaxed">
-            Hirevix is applying a scheduled infrastructure upgrade to support faster resume parsing and ATS checks. Your resumes, diagnostic history, and account settings remain completely safe.
+            Hyrevix is applying a scheduled infrastructure upgrade to support faster resume parsing and ATS checks. Your resumes, diagnostic history, and account settings remain completely safe.
           </p>
 
           <div className="p-4 bg-[#FAF8FF] border border-[#E9E2FF] rounded-2xl mb-8 space-y-2.5">
@@ -69,7 +69,7 @@ export default function MaintenancePage() {
       </div>
 
       <footer className="max-w-5xl mx-auto w-full text-center text-xs text-[#51607A]">
-        Hirevix Career Operating System · Maintenance Notice
+        Hyrevix Career Operating System · Maintenance Notice
       </footer>
     </main>
   );

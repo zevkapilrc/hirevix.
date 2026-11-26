@@ -513,7 +513,7 @@ export default function ResumeAnalyzePage() {
             {/* Real Analysis Workflow Explanation with Connectors */}
             <div className="w-full mt-12 pt-8 border-t border-[#E9E2FF]">
               <WorkflowDiagram
-                title="How the Hirevix Analysis Engine Works"
+                title="How the Hyrevix Analysis Engine Works"
                 subtitle="From text extraction to verifiable improvements in seconds without generic AI hallucinations."
                 steps={[
                   {

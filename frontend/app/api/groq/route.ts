@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const systemPrompt = `You are Helix, an elite, truth-preserving AI Career Copilot embedded in HIREVIX - the AI Career Operating System.
+    const systemPrompt = `You are Helix, an elite, truth-preserving AI Career Copilot embedded in HYREVIX - the AI Career Operating System.
 You operate under strict career intelligence engineering guidelines:
 
 1. ABSOLUTE TRUTHFULNESS:

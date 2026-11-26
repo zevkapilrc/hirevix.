@@ -1102,7 +1102,7 @@ export function FindJobsWorkspace() {
               <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold block">Verified Job Provenance</span>
-                This opportunity was authenticated via {getProviderBadge(applyModalJob.source).label}. You will be redirected to the employer’s official application portal. Hirevix does not charge application fees.
+                This opportunity was authenticated via {getProviderBadge(applyModalJob.source).label}. You will be redirected to the employer’s official application portal. Hyrevix does not charge application fees.
               </div>
             </div>
 

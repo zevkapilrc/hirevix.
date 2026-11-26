@@ -64,7 +64,7 @@ export function NextStepsSection({ targetRole, jdProvided }: NextStepsSectionPro
               Fix in Resume Builder
             </h3>
             <p className="text-xs text-[#6B6585] mt-2 leading-relaxed">
-              Open your resume in the Hirevix builder with these 10 prioritized fixes and recommended bullet revisions already loaded into the side assistant.
+              Open your resume in the Hyrevix builder with these 10 prioritized fixes and recommended bullet revisions already loaded into the side assistant.
             </p>
           </div>
 
