@@ -125,8 +125,18 @@ export function LiveDocumentPreview({
   hideToolbar = false,
   className = "",
 }: LiveDocumentPreviewProps) {
-  const { moveSectionBetweenColumns, reorderSectionInColumn } = useTemplateEngineStore();
+  const {
+    moveSectionBetweenColumns,
+    reorderSectionInColumn,
+    margins,
+    marginLevel,
+    fontSize: storeFontSize,
+    lineHeightLevel,
+    leftSections,
+    rightSections,
+  } = useTemplateEngineStore();
   const [internalZoom, setInternalZoom] = useState<number>(80);
+  const [domOverflowDetected, setDomOverflowDetected] = useState<boolean>(false);
   const zoom = controlledZoom !== undefined ? controlledZoom : internalZoom;
   const setZoom = (val: number | ((prev: number) => number)) => {
     const next = typeof val === "function" ? val(zoom) : val;
@@ -255,10 +265,35 @@ export function LiveDocumentPreview({
     };
   }, []);
 
-  // Intelligent Multi-Page Auto-Splitting & Continuation Flow
+  // Intelligent Multi-Page Auto-Splitting & Continuation Flow (Reacts to Font Size, Margins & Layout)
   const pagesData: ResumeData[] = useMemo(() => {
-    return paginateResumeData(visibleResumeData, templateId, spacing);
-  }, [visibleResumeData, templateId, spacing]);
+    return paginateResumeData(visibleResumeData, templateId, spacing, margins, {
+      fontSize: storeFontSize,
+      marginLevel,
+      lineHeightLevel,
+      forceSplit: domOverflowDetected,
+    });
+  }, [visibleResumeData, templateId, spacing, margins, storeFontSize, marginLevel, lineHeightLevel, domOverflowDetected, leftSections, rightSections]);
+
+  // Automatic Real-Time Page 1 DOM Overflow Observer -> spawns Page 2 automatically
+  useEffect(() => {
+    const p1 = document.querySelector('#resume-page-sheet-1 .resume-print-page') as HTMLElement | null;
+    if (!p1) return;
+    const checkOverflow = () => {
+      if (pagesData.length === 1 && p1.scrollHeight > 1138) {
+        setDomOverflowDetected(true);
+      }
+    };
+    checkOverflow();
+    const ro = new ResizeObserver(checkOverflow);
+    ro.observe(p1);
+    return () => ro.disconnect();
+  }, [pagesData.length, visibleResumeData, templateId, spacing, marginLevel, lineHeightLevel, leftSections, rightSections]);
+
+  // Reset manual overflow flag cleanly when content shrinks significantly
+  useEffect(() => {
+    setDomOverflowDetected(false);
+  }, [visibleResumeData.experience?.length, visibleResumeData.projects?.length, templateId]);
 
   const totalPages = pagesData.length;
 
@@ -481,9 +516,10 @@ export function LiveDocumentPreview({
                 {onDownloadPDF && (
                   <button
                     type="button"
+                    data-testid="studio-download-pdf-btn"
                     onClick={onDownloadPDF}
                     disabled={isExportingPDF}
-                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer border-none"
+                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#6941F5] flex items-center justify-center transition-colors cursor-pointer border-none"
                     title="Download PDF"
                   >
                     <Download className="w-4 h-4" />
@@ -493,22 +529,23 @@ export function LiveDocumentPreview({
                   <button
                     type="button"
                     onClick={onAddSection}
-                    className="w-8 h-8 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer border-none"
+                    className="w-8 h-8 rounded-lg bg-[#F8FAFC] hover:bg-[#FAF8FF] text-[#6941F5] flex items-center justify-center transition-colors cursor-pointer border-none"
                     title="Add Section to Resume"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 )}
-                {(onToggleRearrangeMode || onRearrange) && (
+                {(onRearrange || onToggleRearrangeMode) && (
                   <button
                     type="button"
-                    onClick={onToggleRearrangeMode || onRearrange}
+                    data-testid="studio-side-rearrange-btn"
+                    onClick={onRearrange || onToggleRearrangeMode}
                     className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer border-none ${
                       isRearrangeMode
-                        ? "bg-[#2563EB] text-white"
-                        : "bg-white hover:bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A]"
+                        ? "bg-[#6941F5] text-white"
+                        : "bg-white hover:bg-[#FAF8FF] text-[#0F172A] hover:text-[#6941F5]"
                     }`}
-                    title={isRearrangeMode ? "Exit Rearrange Mode" : "Rearrange Sections on A4 Sheet"}
+                    title="Hold & Drag Sections to Rearrange"
                   >
                     <Layers className="w-4 h-4" />
                   </button>

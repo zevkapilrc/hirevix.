@@ -160,21 +160,42 @@ export function shouldPaginateResume(
   return estimated > 1020;
 }
 
+export interface PaginateOptions {
+  fontSize?: string;
+  marginLevel?: number;
+  lineHeightLevel?: number;
+  forceSplit?: boolean;
+}
+
 /**
  * Intelligently partitions ResumeData across physical A4 pages.
- * If content fits on 1 page, returns a single-item array `[data]`.
- * If content overflows, returns `[page1Data, page2Data]` with balanced section distribution.
+ * Automatically scales page budget by fontSize, marginLevel, lineHeightLevel & DOM overflow
+ * so Page 1 never stretches past A4 and overflows seamlessly to Page 2.
  */
 export function paginateResumeData(
   data: ResumeData,
   templateId: string = "elegant",
   spacing: string = "normal",
-  margins: string = "balanced"
+  margins: string = "balanced",
+  options: PaginateOptions = {}
 ): ResumeData[] {
-  const estimated = estimateResumeContentHeight(data, spacing, templateId);
+  const {
+    fontSize = "standard",
+    marginLevel = 3,
+    lineHeightLevel = 2,
+    forceSplit = false,
+  } = options;
 
-  // If content comfortably fits on 1 page, return single page
-  if (estimated <= 1040) {
+  const fontScale =
+    fontSize === "small" ? 0.85 : fontSize === "medium" ? 0.94 : fontSize === "large" ? 1.18 : 1.04;
+  const lineScale = 0.92 + (lineHeightLevel - 2) * 0.06;
+  const marginPenalty = Math.max(0, (marginLevel - 3) * 28);
+
+  const estimatedRaw = estimateResumeContentHeight(data, spacing, templateId);
+  const estimated = Math.round(estimatedRaw * fontScale * lineScale) + marginPenalty;
+
+  // If content comfortably fits on 1 page and DOM did not overflow, return single page
+  if (estimated <= 980 && !forceSplit) {
     return [data];
   }
 
@@ -190,7 +211,8 @@ export function paginateResumeData(
     runningHeight += Math.max(60, Math.ceil(data.summary.length / 78) * 20 + 34);
   }
 
-  const page1Budget = isTwoColumn ? 940 : 900;
+  const rawBudget = isTwoColumn ? 920 : 880;
+  const page1Budget = Math.max(580, Math.round((rawBudget - marginPenalty) / (fontScale * lineScale)));
 
   for (let i = 0; i < experiences.length; i++) {
     const exp = experiences[i];
@@ -207,13 +229,18 @@ export function paginateResumeData(
     page1ExpCount = 1;
   }
 
+  // If forceSplit triggered and all experiences fit in budget, move the last role to Page 2
+  if (forceSplit && page1ExpCount >= experiences.length && experiences.length > 1) {
+    page1ExpCount = experiences.length - 1;
+  }
+
   const page1Experience = experiences.slice(0, page1ExpCount);
   const page2Experience = experiences.slice(page1ExpCount);
 
   let page1Projects: ProjectItem[] = [];
   let page2Projects: ProjectItem[] = projects;
 
-  if (page2Experience.length === 0 && projects.length > 0 && runningHeight < 860) {
+  if (!forceSplit && page2Experience.length === 0 && projects.length > 0 && runningHeight < 820) {
     page1Projects = projects.slice(0, 1);
     page2Projects = projects.slice(1);
   }

@@ -8,12 +8,18 @@ import {
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 import { InlineEditableText, useInlineEdit } from "@/src/modules/builder/components/InlineEditContext";
+import { useTemplateEngineStore } from "../../store/useTemplateEngineStore";
 
 export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
   const { isInteractive, updateResumeData, onFocusSection } = useInlineEdit();
+  const sectionOrder = useTemplateEngineStore((s) => s.sectionOrder);
+  const getOrder = (key: string) => {
+    const idx = (sectionOrder as string[]).indexOf(key);
+    return idx === -1 ? 99 : idx;
+  };
 
   return (
     <div
@@ -101,10 +107,10 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
         </div>
       </header>
 
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         {/* Summary */}
         {(hasSummary(data.summary) || isInteractive) && (
-          <section>
+          <section style={{ order: getOrder("summary") }}>
             <h2
               onClick={() => isInteractive && onFocusSection?.("summary")}
               className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B] cursor-pointer"
@@ -125,7 +131,7 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
 
         {/* Experience */}
         {hasExperience(data.experience) && (
-          <section className="space-y-3">
+          <section style={{ order: getOrder("experience") }} className="space-y-3">
             <h2
               onClick={() => isInteractive && onFocusSection?.("experience")}
               className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-2 border-b border-[#120D2B] cursor-pointer"
@@ -221,7 +227,7 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
 
         {/* Education */}
         {hasEducation(data.education) && (
-          <section className="space-y-2">
+          <section style={{ order: getOrder("education") }} className="space-y-2">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
               Education
             </h2>
@@ -240,7 +246,7 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
 
         {/* Key Achievements */}
         {hasAchievements(data.achievements) && (
-          <section className="space-y-1">
+          <section style={{ order: getOrder("achievements") }} className="space-y-1">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
               Key Achievements
             </h2>
@@ -256,7 +262,7 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
 
         {/* Skills */}
         {hasSkills(data.skills) && (
-          <section className="space-y-1">
+          <section style={{ order: getOrder("skills") }} className="space-y-1">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
               Core Competencies & Technical Skills
             </h2>
@@ -276,7 +282,7 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
 
         {/* Certifications & Languages */}
         {(hasCertifications(data.certifications) || hasLanguages(data.languages)) && (
-          <section className="text-xs text-[#222222] space-y-0.5">
+          <section style={{ order: getOrder("certifications") }} className="text-xs text-[#222222] space-y-0.5">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
               Additional Credentials
             </h2>

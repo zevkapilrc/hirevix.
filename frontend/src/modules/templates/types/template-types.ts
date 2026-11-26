@@ -225,7 +225,14 @@ export type BackgroundPatternId =
   | "blue-brackets"
   | "blue-chevrons"
   | "rainbow-stripes"
-  | "cream-tint";
+  | "cream-tint"
+  | "aurora-ribbon"
+  | "terrazzo"
+  | "silk-mesh"
+  | "bauhaus-geo"
+  | "prism-arcs"
+  | "botanical-line"
+  | "glass-facets";
 
 export interface DesignSystemSettings {
   margins: PageMargins;

@@ -510,6 +510,13 @@ ${jd.atsKeywords.join(", ")}
                             <span>Tailor Resume</span>
                             <ExternalLink className="w-3 h-3" />
                           </button>
+                          <Link
+                            href={`/templates/studio?type=job-description&id=${encodeURIComponent(jd.id)}`}
+                            className="text-[#6941F5] hover:text-[#5427D9] font-bold inline-flex items-center gap-1 no-underline"
+                          >
+                            <span>Open in Studio</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -626,17 +633,25 @@ ${jd.atsKeywords.join(", ")}
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#E9E2FF] flex items-center justify-between">
+                    <div className="mt-6 pt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-2">
                       <span className="text-[11px] font-mono text-[#51607A]">
                         Recommended for: {script.recommendedFor}
                       </span>
-                      <Link
-                        href="/resume/analyze"
-                        className="text-xs font-semibold text-[#6941F5] hover:text-[#5427D9] inline-flex items-center gap-1 no-underline"
-                      >
-                        <span>Tailor Resume</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <Link
+                          href={`/templates/studio?type=job-application&id=${encodeURIComponent(script.id)}`}
+                          className="text-xs font-bold text-[#6941F5] hover:text-[#5427D9] inline-flex items-center gap-1 no-underline"
+                        >
+                          <span>Open in Studio</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                          href="/resume/analyze"
+                          className="text-xs font-semibold text-[#51607A] hover:text-[#17143F] inline-flex items-center gap-1 no-underline"
+                        >
+                          <span>Tailor Resume</span>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 );

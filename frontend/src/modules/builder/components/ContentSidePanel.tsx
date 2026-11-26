@@ -7,6 +7,8 @@ import {
   Eye,
   EyeOff,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Check,
   Sparkles,
   User,
@@ -97,7 +99,22 @@ const SECTION_VISUALS: Record<
   },
 };
 
-const QUICK_TABS = ["personalInfo", "summary", "experience", "technicalSkills", "education"];
+const SLIDING_TAB_ORDER = [
+  "personalInfo",
+  "summary",
+  "experience",
+  "technicalSkills",
+  "education",
+  "projects",
+  "achievements",
+  "certifications",
+  "internships",
+  "softSkills",
+  "publications",
+  "volunteer",
+  "languages",
+  "customSections",
+];
 
 function getSectionStats(secKey: string, data: ResumeData): { hasData: boolean; count?: number } {
   switch (secKey) {
@@ -153,6 +170,18 @@ export function ContentSidePanel({
 }: ContentSidePanelProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const tabStripRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = tabStripRef.current?.querySelector(`[data-tab-key="${activeSection}"]`) as HTMLElement | null;
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }, [activeSection]);
+
+  const scrollTabs = (dir: -1 | 1) => {
+    tabStripRef.current?.scrollBy({ left: dir * 160, behavior: "smooth" });
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -253,29 +282,56 @@ export function ContentSidePanel({
         </div>
       </div>
 
-      {/* ── 2. CLEAN UNDERLINE QUICK TABS ── */}
-      <div className="px-3 border-b border-[#E2E8F0] bg-[#FCFCFD] flex items-center justify-between gap-1 shrink-0">
-        {QUICK_TABS.map((secKey) => {
-          const v = SECTION_VISUALS[secKey];
-          const isSelected = activeSection === secKey;
-          const isHidden = hiddenSections.includes(secKey);
-          return (
-            <button
-              key={secKey}
-              type="button"
-              onClick={() => onSelectSection(secKey)}
-              className={`py-2 px-1.5 text-[11px] whitespace-nowrap transition-all cursor-pointer bg-transparent border-none border-b-2 -mb-[1px] ${
-                isSelected
-                  ? "border-[#0F172A] text-[#0F172A] font-bold"
-                  : isHidden
-                  ? "border-transparent text-[#94A3B8] line-through font-medium"
-                  : "border-transparent text-[#64748B] hover:text-[#0F172A] font-semibold"
-              }`}
-            >
-              {v?.short || secKey}
-            </button>
-          );
-        })}
+      {/* ── 2. LEFT-TO-RIGHT SLIDING TABS FOR ALL 14 SECTIONS (After Education & Beyond) ── */}
+      <div className="border-b border-[#E2E8F0] bg-[#FCFCFD] flex items-center shrink-0">
+        <button
+          type="button"
+          onClick={() => scrollTabs(-1)}
+          className="px-1.5 py-2 text-[#0F172A] hover:bg-[#F1F5F9] border-r border-[#E2E8F0] bg-transparent border-y-0 border-l-0 cursor-pointer shrink-0"
+          title="Slide left"
+          aria-label="Slide sections left"
+        >
+          <ChevronLeft className="w-3.5 h-3.5 stroke-[2.4]" />
+        </button>
+
+        <div
+          ref={tabStripRef}
+          data-testid="content-sliding-tabs"
+          className="flex-1 min-w-0 flex items-center gap-2 px-2 overflow-x-auto no-scrollbar scroll-smooth"
+        >
+          {SLIDING_TAB_ORDER.map((secKey) => {
+            const v = SECTION_VISUALS[secKey];
+            const isSelected = activeSection === secKey;
+            const isHidden = hiddenSections.includes(secKey);
+            return (
+              <button
+                key={secKey}
+                type="button"
+                data-tab-key={secKey}
+                onClick={() => onSelectSection(secKey)}
+                className={`py-2 px-1.5 text-[11px] whitespace-nowrap shrink-0 transition-all cursor-pointer bg-transparent border-none border-b-2 -mb-[1px] ${
+                  isSelected
+                    ? "border-[#0F172A] text-[#0F172A] font-bold"
+                    : isHidden
+                    ? "border-transparent text-[#94A3B8] line-through font-medium"
+                    : "border-transparent text-[#64748B] hover:text-[#0F172A] font-semibold"
+                }`}
+              >
+                {v?.short || secKey}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollTabs(1)}
+          className="px-1.5 py-2 text-[#0F172A] hover:bg-[#F1F5F9] border-l border-[#E2E8F0] bg-transparent border-y-0 border-r-0 cursor-pointer shrink-0"
+          title="Slide right"
+          aria-label="Slide sections right"
+        >
+          <ChevronRight className="w-3.5 h-3.5 stroke-[2.4]" />
+        </button>
       </div>
 
       {/* ── 3. UNIFIED SECTION SWITCHER CARD & ALL-SECTIONS POPOVER ── */}

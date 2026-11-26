@@ -222,6 +222,30 @@ export function StudioHeader({
 
           <span className="w-px h-4 bg-[#E2E8F0] hidden md:block" />
 
+          {/* Studio Mode Switcher */}
+          <div className="hidden xl:flex items-center gap-0.5 p-0.5 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0]">
+            <Link
+              href="/resume/builder"
+              className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#6941F5] shadow-2xs whitespace-nowrap"
+            >
+              Resume
+            </Link>
+            <Link
+              href="/cover-letter"
+              className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#475569] hover:text-[#0F172A] whitespace-nowrap transition-colors"
+            >
+              Cover Letter
+            </Link>
+            <Link
+              href="/templates/studio"
+              className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#475569] hover:text-[#0F172A] whitespace-nowrap transition-colors"
+            >
+              All Templates
+            </Link>
+          </div>
+
+          <span className="w-px h-4 bg-[#E2E8F0] hidden xl:block" />
+
           {isEditingTitle ? (
             <form onSubmit={handleTitleSubmit} className="flex items-center gap-1">
               <input
@@ -322,27 +346,6 @@ export function StudioHeader({
             <span>ATS {qualityScore}/100</span>
           </button>
 
-          <button
-            type="button"
-            data-testid="studio-download-pdf-btn"
-            onClick={onDownloadPDF}
-            disabled={isExportingPDF}
-            className="h-8 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] disabled:opacity-75 text-white text-xs font-semibold transition-all shadow-xs cursor-pointer border-none whitespace-nowrap"
-            title="Export clean A4 PDF (Ctrl+P)"
-          >
-            {isExportingPDF ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>Exporting...</span>
-              </>
-            ) : (
-              <>
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Download PDF</span>
-              </>
-            )}
-          </button>
-
           <div className="relative">
             <button
               type="button"
@@ -402,7 +405,7 @@ export function StudioHeader({
 
       {/* ── ROW 2: STUDIO ACTION RIBBON (h-11 / 44px — Tools Left, Center & Right + Zoom) ── */}
       <div className="hidden md:flex h-11 px-4 sm:px-5 items-center justify-between gap-3 bg-[#FCFCFD]">
-        {/* Left: Left Content Panel Toggle + AI Assistant */}
+        {/* Left: Left Content Panel Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           {onToggleContentPanel && (
             <button
@@ -420,19 +423,9 @@ export function StudioHeader({
               <span>Edit Content</span>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={onOpenAIAssistant}
-            className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-white hover:bg-[#F5F3FF] text-[#6941F5] border border-[#E2E8F0] hover:border-[#DDD6FE] text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
-            title="Open AI Resume Writing Assistant"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>AI Assistant</span>
-          </button>
         </div>
 
-        {/* Center: Primary Enhancv-style Tools (Fix Mistakes, Check & Tailor, Rearrange, Templates, Design & Font) */}
+        {/* Center: Primary Tools (Fix Mistakes, Check & Tailor, Templates, Design & Font) */}
         <div className="flex items-center gap-1.5 whitespace-nowrap">
           {onOpenFixMistakes && (
             <button
@@ -462,23 +455,6 @@ export function StudioHeader({
             >
               <Target className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Check &amp; Tailor</span>
-            </button>
-          )}
-
-          {onOpenRearrange && (
-            <button
-              type="button"
-              data-testid="studio-header-rearrange-btn"
-              onClick={onOpenRearrange}
-              className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
-                isRearrangeMode
-                  ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] font-bold"
-                  : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] font-medium"
-              }`}
-              title="Rearrange sections directly on A4 sheet"
-            >
-              <Layers className={`w-3.5 h-3.5 ${isRearrangeMode ? "text-[#2563EB]" : "text-[#64748B]"}`} />
-              <span>Rearrange</span>
             </button>
           )}
 

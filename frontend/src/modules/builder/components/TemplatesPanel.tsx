@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { X, LayoutTemplate, ShieldCheck, Check } from "lucide-react";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
-import { DEFAULT_RESUME_DATA } from "@/src/modules/templates/types/template-types";
+import { DEFAULT_RESUME_DATA, ResumeData } from "@/src/modules/templates/types/template-types";
 import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
 
 interface TemplatesPanelProps {
@@ -20,6 +20,43 @@ const CATEGORIES = [
   { id: "academic", label: "Tech" },
 ];
 
+const GALLERY_FILLED_SAMPLE: ResumeData = {
+  ...DEFAULT_RESUME_DATA,
+  personalInfo: {
+    ...DEFAULT_RESUME_DATA.personalInfo,
+    fullName: DEFAULT_RESUME_DATA.personalInfo?.fullName || "ALEXANDER MORGAN",
+    professionalTitle: DEFAULT_RESUME_DATA.personalInfo?.professionalTitle || "Senior Product Engineer",
+    email: DEFAULT_RESUME_DATA.personalInfo?.email || "alex.morgan@hyrevix.ai",
+    phone: DEFAULT_RESUME_DATA.personalInfo?.phone || "+1 (555) 234-8901",
+    location: DEFAULT_RESUME_DATA.personalInfo?.location || "Bengaluru, India",
+    linkedin: DEFAULT_RESUME_DATA.personalInfo?.linkedin || "linkedin.com/in/alex-morgan",
+  },
+  projects: DEFAULT_RESUME_DATA.projects?.length
+    ? DEFAULT_RESUME_DATA.projects
+    : [
+        {
+          id: "g_proj_1",
+          name: "Hyrevix ATS Engine",
+          description: "High-throughput semantic parser built with FastAPI & Next.js.",
+          technologies: ["Python", "Next.js"],
+          achievements: ["Sub-40ms p99 scoring latency"],
+        },
+      ],
+  certifications: DEFAULT_RESUME_DATA.certifications?.length
+    ? DEFAULT_RESUME_DATA.certifications
+    : [
+        {
+          id: "g_cert_1",
+          name: "AWS Solutions Architect",
+          issuer: "Amazon Web Services",
+          date: "2024",
+        },
+      ],
+  languages: DEFAULT_RESUME_DATA.languages?.length
+    ? DEFAULT_RESUME_DATA.languages
+    : ["English (Native)", "Spanish (Proficient)"],
+};
+
 export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProps) {
   const { templateId, setTemplateId, themeId, font, resumeData } = useTemplateEngineStore();
   const [activeCategory, setActiveCategory] = useState("all");
@@ -30,10 +67,19 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
     return t.category === activeCategory;
   });
 
-  const previewData =
-    resumeData?.personalInfo?.fullName && resumeData.experience?.length > 0
-      ? resumeData
-      : DEFAULT_RESUME_DATA;
+  // Always show a richly populated full-resume preview card in the gallery
+  const previewData: ResumeData =
+    resumeData?.personalInfo?.fullName && (resumeData.experience?.length || 0) >= 2
+      ? {
+          ...GALLERY_FILLED_SAMPLE,
+          ...resumeData,
+          projects: resumeData.projects?.length ? resumeData.projects : GALLERY_FILLED_SAMPLE.projects,
+          achievements: resumeData.achievements?.length
+            ? resumeData.achievements
+            : GALLERY_FILLED_SAMPLE.achievements,
+          languages: resumeData.languages?.length ? resumeData.languages : GALLERY_FILLED_SAMPLE.languages,
+        }
+      : GALLERY_FILLED_SAMPLE;
 
   const content = (
     <>
@@ -55,30 +101,35 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
         ))}
       </div>
 
-      {/* ── Scrollable Real Resume Preview Image Grid ── */}
-      <div data-lenis-prevent="true" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 pb-16 space-y-3">
-        <div className="grid grid-cols-2 gap-2.5">
+      {/* ── Scrollable Grid: 4 Full Sample Resume Templates Visible, Scroll Down for More ── */}
+      <div
+        data-lenis-prevent="true"
+        data-testid="templates-panel-scroll"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 pb-16"
+      >
+        <div className="grid grid-cols-2 gap-3">
           {filteredTemplates.map((tpl) => {
             const isSelected = templateId === tpl.id;
             return (
               <div
                 key={tpl.id}
+                data-testid={`template-gallery-card-${tpl.id}`}
                 onClick={() => setTemplateId(tpl.id)}
-                className={`group relative rounded-xl border p-1.5 cursor-pointer transition-all duration-150 flex flex-col justify-between ${
+                className={`group relative rounded-xl border p-2 cursor-pointer transition-all duration-150 flex flex-col justify-between ${
                   isSelected
-                    ? "border-[#6941F5] bg-[#FAF8FF] ring-2 ring-[#6941F5]/25 shadow-xs"
-                    : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1] hover:shadow-xs"
+                    ? "border-[#6941F5] bg-[#FAF8FF] ring-2 ring-[#6941F5]/25 shadow-sm"
+                    : "border-[#E2E8F0] bg-white hover:border-[#94A3B8] hover:shadow-xs"
                 }`}
               >
-                {/* Live Miniature A4 Resume Preview Image */}
-                <div className="w-full flex items-center justify-center rounded-lg bg-[#F8FAFC] p-1 overflow-hidden relative mb-1.5">
+                {/* Live Filled Sample A4 Preview Image */}
+                <div className="w-full flex items-center justify-center rounded-lg bg-[#F8FAFC] p-1 overflow-hidden relative mb-2">
                   <ResumeTemplateRenderer
                     data={previewData}
                     templateId={tpl.id}
                     themeId={tpl.defaultTheme || themeId}
                     font={font}
                     spacing="compact"
-                    scale={0.155}
+                    scale={0.16}
                     isThumbnail={true}
                     className="rounded border border-[#E2E8F0] shadow-2xs"
                   />

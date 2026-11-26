@@ -67,6 +67,13 @@ const BACKGROUND_TILES: { id: BackgroundPatternId; label: string }[] = [
   { id: "sidebar-tint", label: "Minimal Sweep" },
   { id: "soft-gradient", label: "Pastel Mist" },
   { id: "cream-tint", label: "Warm Cream" },
+  { id: "aurora-ribbon", label: "Aurora Silk" },
+  { id: "terrazzo", label: "Terrazzo Dots" },
+  { id: "silk-mesh", label: "Silk Mesh" },
+  { id: "bauhaus-geo", label: "Bauhaus Geo" },
+  { id: "prism-arcs", label: "Prism Arcs" },
+  { id: "botanical-line", label: "Botanical Flow" },
+  { id: "glass-facets", label: "Glass Facets" },
 ];
 
 function BackgroundTilePreview({ id }: { id: BackgroundPatternId }) {
@@ -212,6 +219,61 @@ function BackgroundTilePreview({ id }: { id: BackgroundPatternId }) {
       );
     case "cream-tint":
       return <div className="w-full h-full bg-[#FDF5E2]" />;
+    case "aurora-ribbon":
+      return (
+        <div
+          className="w-full h-full"
+          style={{
+            background: "radial-gradient(circle at 80% 20%, #DDD6FE 0%, transparent 55%), radial-gradient(circle at 20% 80%, #BAE6FD 0%, #FFFFFF 60%)",
+          }}
+        />
+      );
+    case "terrazzo":
+      return (
+        <svg viewBox="0 0 40 40" className="w-full h-full bg-white">
+          <polygon points="6,8 12,5 10,13" fill="#FCA5A5" />
+          <polygon points="24,6 30,10 25,14" fill="#93C5FD" />
+          <polygon points="15,22 22,19 20,27" fill="#A7F3D0" />
+          <polygon points="30,26 36,24 34,32" fill="#FDE68A" />
+          <circle cx="9" cy="30" r="2.5" fill="#C4B5FD" />
+        </svg>
+      );
+    case "silk-mesh":
+      return (
+        <svg viewBox="0 0 40 40" className="w-full h-full bg-white">
+          <path d="M0 10 C12 2, 24 22, 40 8 M0 20 C14 10, 26 30, 40 16 M0 30 C16 20, 28 38, 40 24" fill="none" stroke="#A5B4FC" strokeWidth="1.2" />
+        </svg>
+      );
+    case "bauhaus-geo":
+      return (
+        <svg viewBox="0 0 40 40" className="w-full h-full bg-white">
+          <circle cx="30" cy="10" r="7" fill="#FDE68A" opacity="0.85" />
+          <path d="M0 40 L20 20 L20 40 Z" fill="#BFDBFE" opacity="0.8" />
+          <rect x="4" y="6" width="10" height="10" rx="2" fill="none" stroke="#94A3B8" strokeWidth="1" />
+        </svg>
+      );
+    case "prism-arcs":
+      return (
+        <svg viewBox="0 0 40 40" className="w-full h-full bg-white">
+          <circle cx="40" cy="40" r="22" fill="none" stroke="#C4B5FD" strokeWidth="3" opacity="0.7" />
+          <circle cx="40" cy="40" r="15" fill="none" stroke="#7DD3FC" strokeWidth="3" opacity="0.7" />
+          <circle cx="40" cy="40" r="8" fill="none" stroke="#A7F3D0" strokeWidth="3" opacity="0.7" />
+        </svg>
+      );
+    case "botanical-line":
+      return (
+        <svg viewBox="0 0 40 40" className="w-full h-full bg-white">
+          <path d="M6 38 Q14 20 34 6 M14 28 Q22 24 26 16 M18 20 Q12 16 14 8" fill="none" stroke="#94A3B8" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      );
+    case "glass-facets":
+      return (
+        <svg viewBox="0 0 40 40" className="w-full h-full bg-white">
+          <polygon points="0,0 24,0 14,18 0,14" fill="#E0E7FF" opacity="0.7" />
+          <polygon points="24,0 40,0 40,22 14,18" fill="#FCE7F3" opacity="0.65" />
+          <polygon points="0,14 14,18 28,40 0,40" fill="#ECFDF5" opacity="0.7" />
+        </svg>
+      );
     default:
       return <div className="w-full h-full bg-white" />;
   }

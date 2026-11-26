@@ -1,8 +1,11 @@
 "use client";
 
-import { TEMPLATE_THEMES, TemplateFont, TemplateSpacing } from "../types/template-types";
-import { COVER_LETTER_TEMPLATES_REGISTRY, CoverLetterTemplateMetadata } from "../registry/cover-letter-registry";
+import React, { useMemo } from "react";
+import { TEMPLATE_THEMES, TemplateFont, TemplateSpacing, TemplateTheme } from "../types/template-types";
+import { COVER_LETTER_TEMPLATES_REGISTRY } from "../registry/cover-letter-registry";
 import { getFontFamilyCSS } from "./ResumeTemplateRenderer";
+import { BackgroundSvgLayer } from "./BackgroundSvgLayer";
+import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
 
 export interface CoverLetterData {
   senderName: string;
@@ -29,7 +32,7 @@ export interface CoverLetterData {
 export const DEFAULT_COVER_LETTER_DATA: CoverLetterData = {
   senderName: "Alex Mercer",
   senderTitle: "Staff Software Engineer & Distributed Systems Architect",
-  senderEmail: "alex.mercer@hirevix.io",
+  senderEmail: "alex.mercer@hyrevix.io",
   senderPhone: "+1 (555) 389-4412",
   senderLocation: "San Francisco, CA",
   senderLinkedIn: "linkedin.com/in/alex-mercer",
@@ -40,15 +43,19 @@ export const DEFAULT_COVER_LETTER_DATA: CoverLetterData = {
   companyName: "Stripe",
   companyAddress: "510 Townsend St, San Francisco, CA 94103",
   salutation: "Dear Hiring Team,",
-  opening: "I am writing to express my strong interest in the Staff Software Engineer position at Stripe. Having spent the last 8+ years architecting distributed transaction pipelines and cloud-native infrastructure, I have long admired Stripe's world-class engineering craftsmanship and developer-first API architecture.",
-  bodyParagraph1: "In my recent role at TechCorp, I spearheaded the overhaul of our distributed transaction layer across 14 microservices. This initiative reduced p99 API latency from 180ms to 24ms and improved core transaction availability to 99.99% uptime while handling over 3.2M daily active users.",
-  bodyParagraph2: "Beyond technical architecture, I take pride in mentoring high-velocity engineering teams. I have directly mentored 6 engineers, established automated CI/CD security workflows, and partnered cross-functionally with Product to deliver mission-critical payments infrastructure ahead of schedule.",
+  opening:
+    "I am writing to express my strong interest in the Staff Software Engineer position at Stripe. Having spent the last 8+ years architecting distributed transaction pipelines and cloud-native infrastructure, I have long admired Stripe's world-class engineering craftsmanship and developer-first API architecture.",
+  bodyParagraph1:
+    "In my recent role at TechCorp, I spearheaded the overhaul of our distributed transaction layer across 14 microservices. This initiative reduced p99 API latency from 180ms to 24ms and improved core transaction availability to 99.99% uptime while handling over 3.2M daily active users.",
+  bodyParagraph2:
+    "Beyond technical architecture, I take pride in mentoring high-velocity engineering teams. I have directly mentored 6 engineers, established automated CI/CD security workflows, and partnered cross-functionally with Product to deliver mission-critical payments infrastructure ahead of schedule.",
   bulletHighlights: [
     "Architected real-time event streaming pipeline processing 45k events/sec with zero data loss.",
-    "Championed engineering excellence and automated testing, reducing production rollback rates by 38%."
+    "Championed engineering excellence and automated testing, reducing production rollback rates by 38%.",
   ],
-  closing: "I would welcome the opportunity to discuss how my distributed systems expertise and engineering leadership can accelerate Stripe's infrastructure roadmap. Thank you for your time and consideration.",
-  signOff: "Sincerely,"
+  closing:
+    "I would welcome the opportunity to discuss how my distributed systems expertise and engineering leadership can accelerate Stripe's infrastructure roadmap. Thank you for your time and consideration.",
+  signOff: "Sincerely,",
 };
 
 interface CoverLetterTemplateRendererProps {
@@ -60,6 +67,7 @@ interface CoverLetterTemplateRendererProps {
   isThumbnail?: boolean;
   scale?: number;
   className?: string;
+  syncWithDesignStore?: boolean;
 }
 
 export function CoverLetterTemplateRenderer({
@@ -71,9 +79,38 @@ export function CoverLetterTemplateRenderer({
   isThumbnail = false,
   scale = 1,
   className = "",
+  syncWithDesignStore = false,
 }: CoverLetterTemplateRendererProps) {
-  const tmpl = COVER_LETTER_TEMPLATES_REGISTRY.find((t) => t.id === templateId) || COVER_LETTER_TEMPLATES_REGISTRY[0];
-  const theme = TEMPLATE_THEMES[themeId] || TEMPLATE_THEMES.burgundy;
+  const store = useTemplateEngineStore();
+  const tmpl =
+    COVER_LETTER_TEMPLATES_REGISTRY.find((t) => t.id === templateId) ||
+    COVER_LETTER_TEMPLATES_REGISTRY[0];
+
+  const activeFont = syncWithDesignStore ? store.font : font;
+  const activeSpacing = syncWithDesignStore ? store.spacing : spacing;
+  const activeBgPattern = syncWithDesignStore ? store.backgroundPattern : "plain";
+  const activeCustomColor = syncWithDesignStore ? store.customColor : undefined;
+  const activeFontSize = syncWithDesignStore ? store.fontSize : "standard";
+  const activeMarginLevel = syncWithDesignStore ? store.marginLevel : 3;
+  const activeLineHeightLevel = syncWithDesignStore ? store.lineHeightLevel : 2;
+  const activeSignature = syncWithDesignStore ? store.signatureUrl : undefined;
+
+  const theme: TemplateTheme = useMemo(() => {
+    const base = TEMPLATE_THEMES[themeId] || TEMPLATE_THEMES.burgundy;
+    if (activeCustomColor) {
+      return { ...base, primary: activeCustomColor, dark: activeCustomColor };
+    }
+    return base;
+  }, [themeId, activeCustomColor]);
+
+  const rfScale =
+    activeFontSize === "small" ? 0.85 : activeFontSize === "medium" ? 0.94 : activeFontSize === "large" ? 1.16 : 1.0;
+
+  const lineHeightVal =
+    ({ 1: 1.25, 2: 1.4, 3: 1.55, 4: 1.68, 5: 1.8 }[activeLineHeightLevel] || 1.55);
+
+  const paddingPx =
+    ({ 1: "26px", 2: "32px", 3: "40px", 4: "46px", 5: "52px", 6: "58px" }[activeMarginLevel] || "40px");
 
   const letter: CoverLetterData = {
     ...DEFAULT_COVER_LETTER_DATA,
@@ -88,28 +125,26 @@ export function CoverLetterTemplateRenderer({
   };
 
   const spacingClasses = {
-    compact: "space-y-3.5 text-[12px] leading-[1.5]",
-    normal: "space-y-4 text-[13px] leading-[1.65]",
-    relaxed: "space-y-5 text-[13.5px] leading-[1.75]",
-  }[spacing];
+    compact: "space-y-3 text-[12px]",
+    normal: "space-y-4 text-[13px]",
+    relaxed: "space-y-5 text-[14px]",
+  }[activeSpacing];
 
-  const fontFamily = getFontFamilyCSS(font);
+  const fontFamily = getFontFamilyCSS(activeFont);
 
-  // ── 1. MODERN EXECUTIVE LAYOUT ──
   const renderModernExecutive = () => (
-    <div className="p-8 sm:p-12 space-y-6">
-      {/* Header with Top Color Accent */}
+    <div className="space-y-6">
       <div className="pb-5 border-b-2" style={{ borderColor: theme.primary }}>
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: theme.primary }}>
               {letter.senderName}
             </h1>
-            <p className="text-xs font-semibold text-[#5F5F5F] tracking-wide uppercase mt-0.5">
+            <p className="text-xs font-semibold text-[#475569] tracking-wide uppercase mt-0.5">
               {letter.senderTitle}
             </p>
           </div>
-          <div className="text-[11px] text-[#5F5F5F] font-mono flex flex-wrap gap-x-3 gap-y-1 sm:text-right">
+          <div className="text-[11px] text-[#475569] font-mono flex flex-wrap gap-x-3 gap-y-1 sm:text-right">
             <span>{letter.senderEmail}</span>
             <span>{letter.senderPhone}</span>
             <span>{letter.senderLocation}</span>
@@ -117,17 +152,15 @@ export function CoverLetterTemplateRenderer({
         </div>
       </div>
 
-      {/* Date & Recipient Info */}
-      <div className="text-xs text-[#5F5F5F] space-y-1 pt-1 font-mono">
-        <div className="font-semibold text-[#171717]">{letter.date}</div>
-        <div className="font-bold text-[#171717] pt-2">{letter.recipientName}</div>
+      <div className="text-xs text-[#475569] space-y-1 pt-1 font-mono">
+        <div className="font-semibold text-[#0F172A]">{letter.date}</div>
+        <div className="font-bold text-[#0F172A] pt-2">{letter.recipientName}</div>
         <div>{letter.recipientTitle}</div>
-        <div>{letter.companyName}</div>
+        <div className="font-semibold" style={{ color: theme.primary }}>{letter.companyName}</div>
         <div>{letter.companyAddress}</div>
       </div>
 
-      {/* Body Content */}
-      <div className={`text-[#171717] ${spacingClasses}`}>
+      <div className={`text-[#1E293B] ${spacingClasses}`}>
         <p className="font-semibold">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
@@ -145,21 +178,21 @@ export function CoverLetterTemplateRenderer({
 
         <div className="pt-4 space-y-1">
           <p>{letter.signOff}</p>
-          <p className="font-bold text-base pt-2" style={{ color: theme.primary }}>{letter.senderName}</p>
+          <p className="font-bold text-base pt-2" style={{ color: theme.primary }}>
+            {letter.senderName}
+          </p>
         </div>
       </div>
     </div>
   );
 
-  // ── 2. CLASSICAL FORMAL / CORPORATE LAYOUT ──
   const renderCorporateFormal = () => (
-    <div className="p-8 sm:p-12 space-y-6">
-      {/* Centered Formal Header */}
-      <div className="text-center pb-4 border-b border-[#D5D2CD] space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-[#171717]">
+    <div className="space-y-6">
+      <div className="text-center pb-4 border-b-2 space-y-1" style={{ borderColor: theme.primary }}>
+        <h1 className="text-2xl font-bold tracking-tight" style={{ color: theme.primary }}>
           {letter.senderName}
         </h1>
-        <div className="text-xs text-[#5F5F5F] flex items-center justify-center gap-3 font-mono">
+        <div className="text-xs text-[#475569] flex items-center justify-center gap-3 font-mono">
           <span>{letter.senderEmail}</span>
           <span>•</span>
           <span>{letter.senderPhone}</span>
@@ -168,17 +201,15 @@ export function CoverLetterTemplateRenderer({
         </div>
       </div>
 
-      {/* Date & Recipient Block */}
-      <div className="text-xs text-[#171717] space-y-1 pt-2 font-mono">
+      <div className="text-xs text-[#0F172A] space-y-1 pt-2 font-mono">
         <div>{letter.date}</div>
         <div className="pt-3 font-bold">{letter.recipientName}</div>
         <div>{letter.recipientTitle}</div>
-        <div className="font-semibold">{letter.companyName}</div>
+        <div className="font-semibold" style={{ color: theme.primary }}>{letter.companyName}</div>
         <div>{letter.companyAddress}</div>
       </div>
 
-      {/* Body Content */}
-      <div className={`text-[#171717] ${spacingClasses}`}>
+      <div className={`text-[#1E293B] ${spacingClasses}`}>
         <p className="font-semibold">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
@@ -196,50 +227,46 @@ export function CoverLetterTemplateRenderer({
 
         <div className="pt-4 space-y-1">
           <p>{letter.signOff}</p>
-          <p className="font-bold text-sm pt-2">{letter.senderName}</p>
+          <p className="font-bold text-sm pt-2" style={{ color: theme.primary }}>{letter.senderName}</p>
         </div>
       </div>
     </div>
   );
 
-  // ── 3. TECH METRICS / STARTUP PITCH LAYOUT ──
   const renderTechStartup = () => (
-    <div className="p-8 sm:p-12 space-y-6 relative overflow-hidden">
-      {/* Left Vertical Theme Accent Bar */}
-      <div className="absolute top-0 left-0 bottom-0 w-2" style={{ backgroundColor: theme.primary }} />
-
-      <div className="flex justify-between items-start border-b border-[#E4E2DE] pb-4">
+    <div className="space-y-6 relative pl-4 border-l-4" style={{ borderColor: theme.primary }}>
+      <div className="flex justify-between items-start border-b border-[#E2E8F0] pb-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#171717]">
+          <h1 className="text-2xl font-bold tracking-tight" style={{ color: theme.primary }}>
             {letter.senderName}
           </h1>
-          <p className="text-xs font-mono font-semibold text-[#5F5F5F] mt-0.5">
+          <p className="text-xs font-mono font-semibold text-[#475569] mt-0.5">
             {letter.senderTitle}
           </p>
         </div>
-        <div className="text-[11px] text-[#73706D] font-mono text-right space-y-0.5">
+        <div className="text-[11px] text-[#64748B] font-mono text-right space-y-0.5">
           <div>{letter.senderEmail}</div>
           <div>{letter.senderPhone}</div>
           <div>{letter.senderLocation}</div>
         </div>
       </div>
 
-      {/* Recipient */}
-      <div className="text-xs space-y-0.5 font-mono text-[#5F5F5F]">
-        <span className="text-[#171717] font-semibold">{letter.date}</span>
-        <div className="pt-2 font-bold text-[#171717]">{letter.recipientName} · {letter.companyName}</div>
+      <div className="text-xs space-y-0.5 font-mono text-[#475569]">
+        <span className="text-[#0F172A] font-semibold">{letter.date}</span>
+        <div className="pt-2 font-bold text-[#0F172A]">
+          {letter.recipientName} · <span style={{ color: theme.primary }}>{letter.companyName}</span>
+        </div>
         <div>{letter.recipientTitle}</div>
       </div>
 
-      {/* Body Content */}
-      <div className={`text-[#171717] ${spacingClasses}`}>
-        <p className="font-semibold text-[#171717]">{letter.salutation}</p>
+      <div className={`text-[#1E293B] ${spacingClasses}`}>
+        <p className="font-semibold text-[#0F172A]">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
         <p>{letter.bodyParagraph2}</p>
 
         {letter.bulletHighlights && letter.bulletHighlights.length > 0 && (
-          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E7E3F5] my-3 space-y-2">
+          <div className="p-3.5 rounded-xl bg-white/75 border border-[#E2E8F0] my-3 space-y-2">
             <div className="text-[11px] font-mono font-bold uppercase" style={{ color: theme.primary }}>
               Key Quantifiable Highlights:
             </div>
@@ -261,17 +288,14 @@ export function CoverLetterTemplateRenderer({
     </div>
   );
 
-  // ── 4. HARVARD SERIF / ACADEMIC LAYOUT ──
   const renderHarvardSerif = () => (
-    <div className="p-10 sm:p-14 space-y-6">
-      <div className="text-center pb-6 border-b border-[#171717]/20 space-y-1.5">
-        <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-normal text-[#171717]">
+    <div className="space-y-6">
+      <div className="text-center pb-5 border-b border-[#171717]/25 space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-normal" style={{ color: theme.primary }}>
           {letter.senderName.toUpperCase()}
         </h1>
-        <p className="text-xs font-serif italic text-[#5F5F5F]">
-          {letter.senderTitle}
-        </p>
-        <div className="text-[11px] font-mono text-[#5F5F5F] flex items-center justify-center gap-3">
+        <p className="text-xs font-serif italic text-[#475569]">{letter.senderTitle}</p>
+        <div className="text-[11px] font-mono text-[#475569] flex items-center justify-center gap-3">
           <span>{letter.senderEmail}</span>
           <span>|</span>
           <span>{letter.senderPhone}</span>
@@ -280,15 +304,15 @@ export function CoverLetterTemplateRenderer({
         </div>
       </div>
 
-      <div className="text-xs space-y-1 font-serif text-[#171717]">
+      <div className="text-xs space-y-1 font-serif text-[#0F172A]">
         <div>{letter.date}</div>
         <div className="pt-3 font-bold">{letter.recipientName}</div>
         <div>{letter.recipientTitle}</div>
-        <div>{letter.companyName}</div>
+        <div className="font-semibold" style={{ color: theme.primary }}>{letter.companyName}</div>
         <div>{letter.companyAddress}</div>
       </div>
 
-      <div className={`text-[#171717] font-serif ${spacingClasses}`}>
+      <div className={`text-[#1E293B] font-serif ${spacingClasses}`}>
         <p className="font-semibold">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
@@ -306,7 +330,7 @@ export function CoverLetterTemplateRenderer({
 
         <div className="pt-6 space-y-1">
           <p>{letter.signOff}</p>
-          <p className="font-bold text-sm pt-4 font-serif">{letter.senderName}</p>
+          <p className="font-bold text-sm pt-4 font-serif" style={{ color: theme.primary }}>{letter.senderName}</p>
         </div>
       </div>
     </div>
@@ -331,18 +355,82 @@ export function CoverLetterTemplateRenderer({
     }
   };
 
+  if (isThumbnail) {
+    return (
+      <div
+        style={{
+          width: `${Math.round(794 * scale)}px`,
+          height: `${Math.round(1123 * scale)}px`,
+        }}
+        className={`relative overflow-hidden pointer-events-none select-none bg-white rounded border border-[#E2E8F0] shadow-2xs ${className}`}
+      >
+        <div
+          style={{
+            fontFamily,
+            width: "794px",
+            minHeight: "1123px",
+            padding: "36px",
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+          }}
+          className="bg-white text-[#171717]"
+        >
+          {renderContent()}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
+      id="hyrevix-cover-letter-canvas"
       style={{
         fontFamily,
         width: "794px",
         minHeight: "1123px",
-        transform: isThumbnail ? `scale(${scale})` : undefined,
-        transformOrigin: isThumbnail ? "top left" : undefined,
+        padding: paddingPx,
+        lineHeight: lineHeightVal,
       }}
-      className={`bg-white shadow-[0_4px_16px_rgba(23,23,23,0.06)] border border-[#E4E2DE] text-[#171717] transition-all relative ${className}`}
+      className={`resume-print-page bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#E2E8F0] text-[#171717] transition-all relative overflow-hidden flex flex-col justify-between ${className}`}
     >
-      {renderContent()}
+      <BackgroundSvgLayer pattern={activeBgPattern} primaryColor={theme.primary} />
+
+      <style>{`
+        #hyrevix-cover-letter-canvas h1 {
+          font-family: ${fontFamily} !important;
+          font-size: calc(25px * ${rfScale}) !important;
+        }
+        #hyrevix-cover-letter-canvas p,
+        #hyrevix-cover-letter-canvas li {
+          font-size: calc(13px * ${rfScale}) !important;
+        }
+      `}</style>
+
+      <div className="relative z-10">{renderContent()}</div>
+
+      <div className="relative z-10 mt-8 space-y-4">
+        {activeSignature && (
+          <div className="pt-4 border-t border-gray-200/70 flex flex-col items-end">
+            <span
+              className="text-2xl text-gray-800 italic"
+              style={{ fontFamily: "'Dancing Script', 'Caveat', cursive, serif" }}
+            >
+              {activeSignature}
+            </span>
+            <span className="text-[9px] uppercase tracking-wider text-gray-500 mt-0.5">
+              Signature
+            </span>
+          </div>
+        )}
+
+        <div
+          data-testid="cover-letter-branding-footer"
+          className="pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"
+        >
+          <span>Made in Hyrevix Studio</span>
+          <span>Page 1 of 1</span>
+        </div>
+      </div>
     </div>
   );
 }

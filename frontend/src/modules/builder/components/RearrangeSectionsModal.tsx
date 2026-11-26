@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Lock, GripVertical, RotateCcw } from "lucide-react";
+import { X, Lock, GripVertical, RotateCcw, ArrowUp, ArrowDown, ArrowLeftRight } from "lucide-react";
 import {
   useTemplateEngineStore,
   DEFAULT_LEFT_SECTIONS,
@@ -87,8 +87,20 @@ export function RearrangeSectionsModal({
     if (!dragState || dragState.sectionKey === targetKey) return;
     if (dragState.column === targetCol) {
       reorderSectionInColumn(targetCol, dragState.index, targetIndex);
+      const list = [...(targetCol === "left" ? leftSections : rightSections)];
+      const [m] = list.splice(dragState.index, 1);
+      list.splice(targetIndex, 0, m);
+      syncSectionOrder(
+        targetCol === "left" ? list : leftSections,
+        targetCol === "right" ? list : rightSections
+      );
     } else {
       moveSectionBetweenColumns(dragState.sectionKey, targetCol, targetIndex);
+      const nextLeft = leftSections.filter((k) => k !== dragState.sectionKey);
+      const nextRight = rightSections.filter((k) => k !== dragState.sectionKey);
+      if (targetCol === "left") nextLeft.splice(targetIndex, 0, dragState.sectionKey);
+      else nextRight.splice(targetIndex, 0, dragState.sectionKey);
+      syncSectionOrder(nextLeft, nextRight);
     }
     setSelectedKey(dragState.sectionKey);
     setDragState(null);
@@ -98,8 +110,35 @@ export function RearrangeSectionsModal({
     setDragOverKey(null);
     if (!dragState) return;
     moveSectionBetweenColumns(dragState.sectionKey, targetCol);
+    const nextLeft = leftSections.filter((k) => k !== dragState.sectionKey);
+    const nextRight = rightSections.filter((k) => k !== dragState.sectionKey);
+    if (targetCol === "left") nextLeft.push(dragState.sectionKey);
+    else nextRight.push(dragState.sectionKey);
+    syncSectionOrder(nextLeft, nextRight);
     setSelectedKey(dragState.sectionKey);
     setDragState(null);
+  };
+
+  const handleQuickReorder = (col: "left" | "right", secKey: string, delta: -1 | 1) => {
+    const list = col === "left" ? leftSections : rightSections;
+    const fromIdx = list.indexOf(secKey);
+    const toIdx = fromIdx + delta;
+    if (fromIdx < 0 || toIdx < 0 || toIdx >= list.length) return;
+    reorderSectionInColumn(col, fromIdx, toIdx);
+    const next = [...list];
+    const [m] = next.splice(fromIdx, 1);
+    next.splice(toIdx, 0, m);
+    syncSectionOrder(col === "left" ? next : leftSections, col === "right" ? next : rightSections);
+  };
+
+  const handleQuickSwapColumn = (secKey: string, currentCol: "left" | "right") => {
+    const targetCol = currentCol === "left" ? "right" : "left";
+    moveSectionBetweenColumns(secKey, targetCol);
+    const nextLeft = leftSections.filter((k) => k !== secKey);
+    const nextRight = rightSections.filter((k) => k !== secKey);
+    if (targetCol === "left") nextLeft.push(secKey);
+    else nextRight.push(secKey);
+    syncSectionOrder(nextLeft, nextRight);
   };
 
   const handleReset = () => {
@@ -120,6 +159,8 @@ export function RearrangeSectionsModal({
     const isHovered = dragOverKey === secKey;
     const isTall = TALL_SECTIONS.has(secKey);
     const visKey = getVisibilityKey(secKey);
+    const fullList = col === "left" ? leftSections : rightSections;
+    const actualIdx = fullList.indexOf(secKey);
 
     return (
       <div
@@ -128,7 +169,7 @@ export function RearrangeSectionsModal({
         data-testid={`rearrange-box-${secKey}`}
         onClick={() => setSelectedKey(secKey)}
         onDragStart={(e) => {
-          setDragState({ sectionKey: secKey, column: col, index: idx });
+          setDragState({ sectionKey: secKey, column: col, index: actualIdx >= 0 ? actualIdx : idx });
           setSelectedKey(secKey);
           e.dataTransfer.setData("text/plain", secKey);
           e.dataTransfer.effectAllowed = "move";
@@ -141,26 +182,22 @@ export function RearrangeSectionsModal({
         onDrop={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          const fullCol = col === "left" ? leftSections : rightSections;
-          const actualIdx = fullCol.indexOf(secKey);
           handleDropOnCard(col, actualIdx >= 0 ? actualIdx : idx, secKey);
         }}
-        className={`relative rounded-[4px] px-3 flex items-center justify-center text-center cursor-grab active:cursor-grabbing transition-all select-none ${
-          isTall ? "min-h-[76px]" : "min-h-[34px]"
+        className={`relative rounded-[4px] px-3 flex flex-col items-center justify-center text-center cursor-grab active:cursor-grabbing transition-all select-none ${
+          isTall ? "min-h-[76px]" : "min-h-[36px]"
         } ${
           isActive
             ? "bg-[#6941F5] text-white shadow-sm ring-2 ring-[#6941F5]/30"
             : "bg-[#EEF2FA] hover:bg-[#E2E8F0] text-[#0F172A]"
         } ${isHovered ? "ring-2 ring-[#2563EB] scale-[1.01]" : ""}`}
       >
-        {/* Top-left 4-dot drag handle */}
         <GripVertical
           className={`w-3 h-3 absolute top-1.5 left-1.5 ${
             isActive ? "text-white/90" : "text-[#475569]"
           }`}
         />
 
-        {/* Top-right hide button when active */}
         {isActive && (
           <button
             type="button"
@@ -179,6 +216,48 @@ export function RearrangeSectionsModal({
         <span className="text-[11px] font-medium leading-snug px-3 break-words">
           {label}
         </span>
+
+        {isActive && (
+          <div className="flex items-center gap-1 mt-1">
+            <button
+              type="button"
+              disabled={actualIdx <= 0}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleQuickReorder(col, secKey, -1);
+              }}
+              className="p-0.5 rounded bg-white/20 hover:bg-white/30 disabled:opacity-30 text-white border-none cursor-pointer"
+              title="Move up"
+            >
+              <ArrowUp className="w-2.5 h-2.5" />
+            </button>
+            <button
+              type="button"
+              disabled={actualIdx >= fullList.length - 1}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleQuickReorder(col, secKey, 1);
+              }}
+              className="p-0.5 rounded bg-white/20 hover:bg-white/30 disabled:opacity-30 text-white border-none cursor-pointer"
+              title="Move down"
+            >
+              <ArrowDown className="w-2.5 h-2.5" />
+            </button>
+            {!isSingle && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleQuickSwapColumn(secKey, col);
+                }}
+                className="p-0.5 rounded bg-white/20 hover:bg-white/30 text-white border-none cursor-pointer"
+                title={col === "left" ? "Move to Right Column" : "Move to Left Column"}
+              >
+                <ArrowLeftRight className="w-2.5 h-2.5" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     );
   };
@@ -195,7 +274,6 @@ export function RearrangeSectionsModal({
       className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[70] flex items-center justify-center p-4"
     >
       <div className="bg-white w-full max-w-[600px] rounded-xl shadow-2xl border border-[#E2E8F0] flex flex-col max-h-[90vh] overflow-hidden select-none relative">
-        {/* Top-right Close */}
         <button
           type="button"
           onClick={onClose}
@@ -205,7 +283,6 @@ export function RearrangeSectionsModal({
           <X className="w-5 h-5" />
         </button>
 
-        {/* Centered Title */}
         <div className="pt-8 pb-3 px-6 text-center">
           <h2
             id="rearrange-sections-title"
@@ -215,20 +292,17 @@ export function RearrangeSectionsModal({
           </h2>
         </div>
 
-        {/* Centered Miniature A4 Page Map */}
         <div className="flex-1 overflow-y-auto px-6 pb-4 flex flex-col items-center">
           <div className="text-[11px] font-medium text-[#475569] mb-2">
             Page 1 of 1
           </div>
 
-          <div className="w-full max-w-[330px] bg-white border border-[#E2E8F0] rounded-lg shadow-[0_2px_12px_rgba(15,23,42,0.06)] p-2.5 space-y-2">
-            {/* Locked Header Bar */}
+          <div className="w-full max-w-[340px] bg-white border border-[#E2E8F0] rounded-lg shadow-[0_2px_12px_rgba(15,23,42,0.06)] p-2.5 space-y-2">
             <div className="relative rounded-[4px] bg-[#D8DCE4] text-[#0F172A] py-2 px-3 flex items-center justify-center">
               <Lock className="w-3 h-3 text-[#475569] absolute left-2 top-1.5" />
               <span className="text-[11.5px] font-medium">Header</span>
             </div>
 
-            {/* 1-Column or 2-Column Draggable Grid */}
             {isSingle ? (
               <div className="space-y-1.5">
                 {[...visibleLeft, ...visibleRight].map((secKey, idx) =>
@@ -243,7 +317,6 @@ export function RearrangeSectionsModal({
                   gridTemplateColumns: isRightPrimary ? "1fr 1.35fr" : "1.35fr 1fr",
                 }}
               >
-                {/* Left Section Column */}
                 <div
                   data-testid="rearrange-modal-left-col"
                   onDragOver={(e) => e.preventDefault()}
@@ -254,7 +327,6 @@ export function RearrangeSectionsModal({
                   {visibleLeft.map((secKey, idx) => renderSectionCard(secKey, "left", idx))}
                 </div>
 
-                {/* Right Section Column */}
                 <div
                   data-testid="rearrange-modal-right-col"
                   onDragOver={(e) => e.preventDefault()}
@@ -268,7 +340,6 @@ export function RearrangeSectionsModal({
             )}
           </div>
 
-          {/* Optional Hidden Sections Restore Row + Reset */}
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
             {hiddenList.map((hk) => {
               const label =
@@ -297,7 +368,6 @@ export function RearrangeSectionsModal({
           </div>
         </div>
 
-        {/* Centered Hyrevix Purple Continue Editing CTA */}
         <div className="pb-6 pt-2 px-6 flex justify-center">
           <button
             type="button"

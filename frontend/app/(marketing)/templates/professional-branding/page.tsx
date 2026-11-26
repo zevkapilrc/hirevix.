@@ -566,6 +566,13 @@ export default function ProfessionalBrandingWorkspacePage() {
                     <span>Use in Resume Builder</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
+                  <Link
+                    href="/templates/studio?type=professional-branding"
+                    className="text-xs text-[#0F172A] hover:text-[#6941F5] font-bold inline-flex items-center gap-1 no-underline"
+                  >
+                    <span>Open in Studio</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>

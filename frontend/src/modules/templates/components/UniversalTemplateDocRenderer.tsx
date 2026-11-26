@@ -1,0 +1,302 @@
+"use client";
+
+import React, { useMemo } from "react";
+import { TEMPLATE_THEMES, TemplateFont, TemplateSpacing, TemplateTheme } from "../types/template-types";
+import { getFontFamilyCSS } from "./ResumeTemplateRenderer";
+import { BackgroundSvgLayer } from "./BackgroundSvgLayer";
+import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
+
+export type UniversalDocKind =
+  | "job-description"
+  | "job-application"
+  | "professional-branding"
+  | "professional-summary";
+
+export interface UniversalStudioDocument {
+  kind: UniversalDocKind;
+  title: string;
+  subtitle: string;
+  authorOrOrg: string;
+  metaLine1: string;
+  metaLine2: string;
+  summary: string;
+  bodyParagraphs: string[];
+  bullets: string[];
+  tags: string[];
+  closingNote: string;
+}
+
+interface UniversalTemplateDocRendererProps {
+  doc: UniversalStudioDocument;
+  themeId?: string;
+  font?: TemplateFont;
+  spacing?: TemplateSpacing;
+  isThumbnail?: boolean;
+  scale?: number;
+  className?: string;
+  syncWithDesignStore?: boolean;
+}
+
+export function UniversalTemplateDocRenderer({
+  doc,
+  themeId = "indigo",
+  font = "Inter",
+  spacing = "normal",
+  isThumbnail = false,
+  scale = 1,
+  className = "",
+  syncWithDesignStore = true,
+}: UniversalTemplateDocRendererProps) {
+  const store = useTemplateEngineStore();
+  const activeFont = syncWithDesignStore ? store.font : font;
+  const activeSpacing = syncWithDesignStore ? store.spacing : spacing;
+  const activeBgPattern = syncWithDesignStore ? store.backgroundPattern : "plain";
+  const activeCustomColor = syncWithDesignStore ? store.customColor : undefined;
+  const activeFontSize = syncWithDesignStore ? store.fontSize : "standard";
+  const activeMarginLevel = syncWithDesignStore ? store.marginLevel : 3;
+  const activeLineHeightLevel = syncWithDesignStore ? store.lineHeightLevel : 2;
+  const activeColumnLayout = syncWithDesignStore ? store.columnLayout : "single";
+  const activeSignature = syncWithDesignStore ? store.signatureUrl : undefined;
+
+  const theme: TemplateTheme = useMemo(() => {
+    const base = TEMPLATE_THEMES[themeId] || TEMPLATE_THEMES.indigo;
+    if (activeCustomColor) {
+      return { ...base, primary: activeCustomColor, dark: activeCustomColor };
+    }
+    return base;
+  }, [themeId, activeCustomColor]);
+
+  const rfScale =
+    activeFontSize === "small" ? 0.85 : activeFontSize === "medium" ? 0.94 : activeFontSize === "large" ? 1.16 : 1.0;
+
+  const lineHeightVal =
+    ({ 1: 1.25, 2: 1.4, 3: 1.55, 4: 1.68, 5: 1.8 }[activeLineHeightLevel] || 1.5);
+
+  const paddingPx =
+    ({ 1: "26px", 2: "32px", 3: "40px", 4: "46px", 5: "52px", 6: "58px" }[activeMarginLevel] || "40px");
+
+  const fontFamily = getFontFamilyCSS(activeFont);
+  const gapClass =
+    activeSpacing === "compact" ? "space-y-4" : activeSpacing === "relaxed" ? "space-y-7" : "space-y-5";
+
+  const isTwoCol = activeColumnLayout !== "single" && !isThumbnail;
+  const gridCols =
+    activeColumnLayout === "two-col-balanced"
+      ? "1fr 1fr"
+      : activeColumnLayout === "two-col-right"
+      ? "3.5fr 6.5fr"
+      : "6.5fr 3.5fr";
+
+  const kindLabel =
+    doc.kind === "job-description"
+      ? "ROLE SPECIFICATION & BENCHMARK"
+      : doc.kind === "job-application"
+      ? "OUTREACH & APPLICATION BRIEF"
+      : doc.kind === "professional-branding"
+      ? "EXECUTIVE BRANDING PROFILE"
+      : "CAREER SUMMARY FRAMEWORK";
+
+  const bodyContent = (
+    <div className={gapClass}>
+      <header className="pb-4 border-b-2" style={{ borderColor: theme.primary }}>
+        <span
+          className="text-[10px] font-bold uppercase tracking-widest block mb-1"
+          style={{ color: theme.primary }}
+        >
+          {kindLabel}
+        </span>
+        <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#0F172A] leading-tight">
+          {doc.title}
+        </h1>
+        {doc.subtitle && (
+          <p className="text-xs font-semibold mt-1" style={{ color: theme.primary }}>
+            {doc.subtitle}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono text-[#475569] pt-2">
+          {doc.authorOrOrg && <span>{doc.authorOrOrg}</span>}
+          {doc.metaLine1 && <span>• {doc.metaLine1}</span>}
+          {doc.metaLine2 && <span>• {doc.metaLine2}</span>}
+        </div>
+      </header>
+
+      <div
+        className={isTwoCol ? "gap-6 items-start" : gapClass}
+        style={isTwoCol ? { display: "grid", gridTemplateColumns: gridCols } : undefined}
+      >
+        <div
+          className={gapClass}
+          style={isTwoCol ? { order: activeColumnLayout === "two-col-right" ? 2 : 1 } : undefined}
+        >
+          {doc.summary && (
+            <section className="space-y-1.5">
+              <h2
+                className="text-[11.5px] font-bold uppercase tracking-wider pb-0.5 border-b-2"
+                style={{ color: theme.primary, borderColor: "#0F172A" }}
+              >
+                Overview
+              </h2>
+              <p className="text-[12.5px] text-[#1E293B] leading-relaxed whitespace-pre-line">
+                {doc.summary}
+              </p>
+            </section>
+          )}
+
+          {doc.bodyParagraphs.some((p) => p.trim()) && (
+            <section className="space-y-2.5">
+              <h2
+                className="text-[11.5px] font-bold uppercase tracking-wider pb-0.5 border-b-2"
+                style={{ color: theme.primary, borderColor: "#0F172A" }}
+              >
+                Core Content
+              </h2>
+              {doc.bodyParagraphs
+                .filter((p) => p.trim())
+                .map((p, i) => (
+                  <p key={i} className="text-[12.5px] text-[#1E293B] leading-relaxed whitespace-pre-line">
+                    {p}
+                  </p>
+                ))}
+            </section>
+          )}
+
+          {doc.bullets.length > 0 && (
+            <section className="space-y-2">
+              <h2
+                className="text-[11.5px] font-bold uppercase tracking-wider pb-0.5 border-b-2"
+                style={{ color: theme.primary, borderColor: "#0F172A" }}
+              >
+                Key Highlights &amp; Deliverables
+              </h2>
+              <ul className="list-disc list-outside ml-4 space-y-1.5 text-[12px] text-[#1E293B]">
+                {doc.bullets.filter(Boolean).map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <div
+          className={gapClass}
+          style={isTwoCol ? { order: activeColumnLayout === "two-col-right" ? 1 : 2 } : undefined}
+        >
+          {doc.tags.length > 0 && (
+            <section className="space-y-2">
+              <h2
+                className="text-[11.5px] font-bold uppercase tracking-wider pb-0.5 border-b-2"
+                style={{ color: theme.primary, borderColor: "#0F172A" }}
+              >
+                Keywords &amp; Competencies
+              </h2>
+              <div className="flex flex-wrap gap-1.5">
+                {doc.tags.filter(Boolean).map((tag, i) => (
+                  <span
+                    key={i}
+                    className="px-2 py-0.5 rounded border border-[#CBD5E1] bg-white/75 text-[10.5px] font-semibold text-[#0F172A]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {doc.closingNote && (
+            <section className="space-y-1.5">
+              <h2
+                className="text-[11.5px] font-bold uppercase tracking-wider pb-0.5 border-b-2"
+                style={{ color: theme.primary, borderColor: "#0F172A" }}
+              >
+                Notes &amp; Alignment
+              </h2>
+              <p className="text-[11.5px] text-[#475569] leading-relaxed whitespace-pre-line">
+                {doc.closingNote}
+              </p>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
+  if (isThumbnail) {
+    return (
+      <div
+        style={{
+          width: `${Math.round(794 * scale)}px`,
+          height: `${Math.round(1123 * scale)}px`,
+        }}
+        className={`relative overflow-hidden pointer-events-none select-none bg-white rounded border border-[#E2E8F0] shadow-2xs ${className}`}
+      >
+        <div
+          style={{
+            fontFamily,
+            width: "794px",
+            minHeight: "1123px",
+            padding: "36px",
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+          }}
+          className="bg-white text-[#0F172A]"
+        >
+          {bodyContent}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      id="hyrevix-universal-doc-canvas"
+      style={{
+        fontFamily,
+        width: "794px",
+        minHeight: "1123px",
+        padding: paddingPx,
+        lineHeight: lineHeightVal,
+      }}
+      className={`resume-print-page bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#E2E8F0] text-[#0F172A] transition-all relative overflow-hidden flex flex-col justify-between ${className}`}
+    >
+      <BackgroundSvgLayer pattern={activeBgPattern} primaryColor={theme.primary} />
+
+      <style>{`
+        #hyrevix-universal-doc-canvas h1 {
+          font-family: ${fontFamily} !important;
+          font-size: calc(25px * ${rfScale}) !important;
+        }
+        #hyrevix-universal-doc-canvas h2 {
+          font-family: ${fontFamily} !important;
+          color: ${theme.primary} !important;
+        }
+        #hyrevix-universal-doc-canvas p,
+        #hyrevix-universal-doc-canvas li {
+          font-size: calc(12.5px * ${rfScale}) !important;
+        }
+      `}</style>
+
+      <div className="relative z-10">{bodyContent}</div>
+
+      <div className="relative z-10 mt-8 space-y-4">
+        {activeSignature && (
+          <div className="pt-4 border-t border-gray-200/70 flex flex-col items-end">
+            <span
+              className="text-2xl text-gray-800 italic"
+              style={{ fontFamily: "'Dancing Script', 'Caveat', cursive, serif" }}
+            >
+              {activeSignature}
+            </span>
+          </div>
+        )}
+
+        <div
+          data-testid="universal-doc-branding-footer"
+          className="pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"
+        >
+          <span>Made in Hyrevix Studio</span>
+          <span>Page 1 of 1</span>
+        </div>
+      </div>
+    </div>
+  );
+}

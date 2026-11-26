@@ -8,11 +8,17 @@ import {
   hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
+import { useTemplateEngineStore } from "../../store/useTemplateEngineStore";
 
 export function SingleColumnTemplate({ data, theme, font, spacing }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
+  const sectionOrder = useTemplateEngineStore((s) => s.sectionOrder);
+  const getOrder = (key: string) => {
+    const idx = (sectionOrder as string[]).indexOf(key);
+    return idx === -1 ? 99 : idx;
+  };
 
   return (
     <div
@@ -39,10 +45,10 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
         </div>
       </header>
 
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         {/* 2. Summary */}
         {hasSummary(data.summary) && (
-          <section>
+          <section style={{ order: getOrder("summary") }}>
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Professional Summary
             </h2>
@@ -52,7 +58,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 3. Key Achievements */}
         {hasAchievements(data.achievements) && (
-          <section>
+          <section style={{ order: getOrder("achievements") }}>
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Key Achievements
             </h2>
@@ -68,7 +74,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 4. Experience */}
         {hasExperience(data.experience) && (
-          <section className="space-y-3">
+          <section style={{ order: getOrder("experience") }} className="space-y-3">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Professional Experience
             </h2>
@@ -99,7 +105,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 5. Education */}
         {hasEducation(data.education) && (
-          <section className="space-y-2">
+          <section style={{ order: getOrder("education") }} className="space-y-2">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Education
             </h2>
@@ -118,7 +124,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 6. Languages */}
         {hasLanguages(data.languages) && (
-          <section>
+          <section style={{ order: getOrder("languages") }}>
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Languages
             </h2>
@@ -130,7 +136,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 7. Core Competencies & Skills */}
         {hasSkills(data.skills) && (
-          <section className="space-y-1">
+          <section style={{ order: getOrder("skills") }} className="space-y-1">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Core Competencies & Technical Skills
             </h2>
@@ -150,7 +156,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 8. Certifications */}
         {hasCertifications(data.certifications) && (
-          <section className="space-y-1.5 break-inside-avoid">
+          <section style={{ order: getOrder("certifications") }} className="space-y-1.5 break-inside-avoid">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Licenses & Certifications
             </h2>
@@ -170,7 +176,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 9. Publications */}
         {hasPublications(data.publications) && (
-          <section className="space-y-1.5 break-inside-avoid">
+          <section style={{ order: getOrder("publications") }} className="space-y-1.5 break-inside-avoid">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Publications & Research
             </h2>
@@ -190,7 +196,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 10. Volunteer Experience */}
         {hasVolunteer(data.volunteer) && (
-          <section className="space-y-1.5 break-inside-avoid">
+          <section style={{ order: getOrder("volunteer") }} className="space-y-1.5 break-inside-avoid">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Volunteer & Community Leadership
             </h2>
@@ -211,7 +217,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 11. Custom Sections */}
         {hasCustomSections(data.customSections) && (
-          <section className="space-y-2 break-inside-avoid">
+          <section style={{ order: getOrder("customSections") }} className="space-y-2 break-inside-avoid">
             {data.customSections!.map((cs, idx) => (
               <div key={cs.id || idx} className="space-y-1">
                 <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
@@ -233,7 +239,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
 
         {/* 12. References */}
         {hasReferences(data.references) && (
-          <section className="space-y-1 break-inside-avoid">
+          <section style={{ order: getOrder("references") }} className="space-y-1 break-inside-avoid">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-[#171717]">
               Professional References
             </h2>
