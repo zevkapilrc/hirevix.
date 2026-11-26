@@ -110,7 +110,7 @@ export function ResumeTemplateRenderer({
     lineHeight = "normal",
     customColor,
     backgroundPattern = "plain",
-    showWatermark = true,
+    showWatermark = false,
     signatureUrl,
     signatureType = "none",
   } = useTemplateEngineStore();
@@ -194,7 +194,7 @@ export function ResumeTemplateRenderer({
 
   // Render Component Mapping for all 15 Templates
   const renderTemplateComponent = () => {
-    const props = { data, theme, font, spacing };
+    const props = { data, theme, font, spacing, pageNumber };
 
     switch (templateId) {
       // 01. Double Column / Professional / Two-Column
@@ -319,7 +319,7 @@ export function ResumeTemplateRenderer({
   return (
     <div
       id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
-      className={`resume-print-page bg-white shadow-[0_4px_16px_rgba(23,23,23,0.06)] border border-[#E4E2DE] mx-auto transition-all relative ${
+      className={`resume-print-page bg-white mx-auto transition-all relative ${
         isContinuationPage ? "resume-page-continuation" : ""
       } ${marginPaddingClass} ${className}`}
       style={{

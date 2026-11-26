@@ -371,58 +371,7 @@ export function DesignPanel({ onClose }: DesignPanelProps) {
           </div>
         </div>
 
-        {/* ── 8. BACKGROUNDS ── */}
-        <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2">
-            Backgrounds
-          </label>
-          <div className="grid grid-cols-4 gap-1.5">
-            {BACKGROUND_SWATCHES.map((pat) => {
-              const isSelected = backgroundPattern === pat.id;
-              return (
-                <button
-                  key={pat.id}
-                  type="button"
-                  onClick={() => setBackgroundPattern(pat.id)}
-                  className={`aspect-square rounded-md border p-1 flex flex-col items-center justify-between text-center transition-all cursor-pointer relative overflow-hidden ${
-                    isSelected
-                      ? "border-[#2563EB] ring-2 ring-[#2563EB]/25 bg-[#EFF6FF]"
-                      : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
-                  }`}
-                  title={pat.label}
-                >
-                  <div
-                    className="w-full flex-1 rounded-xs"
-                    style={{
-                      background:
-                        pat.id === "plain"
-                          ? "#FFFFFF"
-                          : pat.id === "subtle-dots"
-                          ? "radial-gradient(#94A3B8 1px, transparent 1px) 0 0/4px 4px"
-                          : pat.id === "grid"
-                          ? "linear-gradient(#E2E8F0 1px, transparent 1px) 0 0/4px 4px, linear-gradient(90deg, #E2E8F0 1px, transparent 1px) 0 0/4px 4px"
-                          : pat.id === "diagonal"
-                          ? "repeating-linear-gradient(45deg, #F1F5F9, #F1F5F9 2px, #FFFFFF 2px, #FFFFFF 4px)"
-                          : pat.id === "header-tint"
-                          ? "linear-gradient(180deg, #EFF6FF 40%, #FFFFFF 40%)"
-                          : pat.id === "sidebar-tint"
-                          ? "linear-gradient(90deg, #EFF6FF 35%, #FFFFFF 35%)"
-                          : "#F8FAFC",
-                    }}
-                  />
-                  <span className="text-[8px] font-medium text-[#64748B] truncate w-full mt-0.5">
-                    {pat.label}
-                  </span>
-                  {isSelected && (
-                    <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-[#2563EB]" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ── 9. SIGNATURE ── */}
+        {/* ── 8. SIGNATURE ── */}
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
             Signature

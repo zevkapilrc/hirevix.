@@ -8,11 +8,13 @@ import {
   hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge, PhotoAvatar
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
+import { InlineEditableText, useInlineEdit } from "@/src/modules/builder/components/InlineEditContext";
 
 export function DoubleColumnTemplate({ data, theme, font, spacing }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
+  const { isInteractive, updateResumeData, onFocusSection } = useInlineEdit();
 
   return (
     <div
@@ -25,22 +27,94 @@ export function DoubleColumnTemplate({ data, theme, font, spacing }: TemplatePro
           <div className="flex items-center gap-4">
             <PhotoAvatar imageUrl={info.profileImage} name={info.fullName} size={64} borderColor={theme.primary} />
             <div>
-              <h1 className="text-2xl font-bold tracking-tight uppercase" style={{ color: theme.dark }}>
-                {info.fullName || "Your Full Name"}
-              </h1>
-              {info.professionalTitle && (
-                <p className="text-xs font-semibold tracking-wider uppercase mt-0.5" style={{ color: theme.primary }}>
-                  {info.professionalTitle}
-                </p>
+              <InlineEditableText
+                as="h1"
+                value={info.fullName || ""}
+                placeholder="Your Full Name"
+                sectionKey="personalInfo"
+                onCommit={(val) =>
+                  updateResumeData((prev) => ({
+                    ...prev,
+                    personalInfo: { ...prev.personalInfo, fullName: val },
+                  }))
+                }
+                className="text-2xl font-bold tracking-tight uppercase block"
+                style={{ color: theme.dark }}
+              />
+              {(info.professionalTitle || isInteractive) && (
+                <InlineEditableText
+                  as="p"
+                  value={info.professionalTitle || ""}
+                  placeholder="Professional Title"
+                  sectionKey="personalInfo"
+                  onCommit={(val) =>
+                    updateResumeData((prev) => ({
+                      ...prev,
+                      personalInfo: { ...prev.personalInfo, professionalTitle: val },
+                    }))
+                  }
+                  className="text-xs font-semibold tracking-wider uppercase mt-0.5 block"
+                  style={{ color: theme.primary }}
+                />
               )}
             </div>
           </div>
           <div className="text-right text-[11px] text-[#5F5F5F] space-y-0.5 font-mono">
-            {info.email && <div>{info.email}</div>}
-            <div>
-              {info.phone} {info.phone && info.location && "•"} {info.location}
+            {(info.email || isInteractive) && (
+              <div>
+                <InlineEditableText
+                  value={info.email || ""}
+                  placeholder="email@example.com"
+                  sectionKey="personalInfo"
+                  onCommit={(val) =>
+                    updateResumeData((prev) => ({
+                      ...prev,
+                      personalInfo: { ...prev.personalInfo, email: val },
+                    }))
+                  }
+                />
+              </div>
+            )}
+            <div className="flex items-center justify-end gap-1">
+              <InlineEditableText
+                value={info.phone || ""}
+                placeholder="Phone"
+                sectionKey="personalInfo"
+                onCommit={(val) =>
+                  updateResumeData((prev) => ({
+                    ...prev,
+                    personalInfo: { ...prev.personalInfo, phone: val },
+                  }))
+                }
+              />
+              {info.phone && info.location && <span>•</span>}
+              <InlineEditableText
+                value={info.location || ""}
+                placeholder="Location"
+                sectionKey="personalInfo"
+                onCommit={(val) =>
+                  updateResumeData((prev) => ({
+                    ...prev,
+                    personalInfo: { ...prev.personalInfo, location: val },
+                  }))
+                }
+              />
             </div>
-            {info.linkedin && <div className="text-[#171717]">{info.linkedin}</div>}
+            {(info.linkedin || isInteractive) && (
+              <div className="text-[#171717]">
+                <InlineEditableText
+                  value={info.linkedin || ""}
+                  placeholder="LinkedIn"
+                  sectionKey="personalInfo"
+                  onCommit={(val) =>
+                    updateResumeData((prev) => ({
+                      ...prev,
+                      personalInfo: { ...prev.personalInfo, linkedin: val },
+                    }))
+                  }
+                />
+              </div>
+            )}
             {info.github && <div className="text-[#5F5F5F]">{info.github}</div>}
             {info.portfolio && <div className="font-semibold" style={{ color: theme.primary }}>{info.portfolio}</div>}
           </div>
@@ -53,38 +127,117 @@ export function DoubleColumnTemplate({ data, theme, font, spacing }: TemplatePro
         {/* LEFT COLUMN: Main Career Story (~65%) */}
         <div className="md:col-span-8 space-y-5">
           {/* Summary */}
-          {hasSummary(data.summary) && (
+          {(hasSummary(data.summary) || isInteractive) && (
             <section>
-              <h2 className="text-xs font-bold uppercase tracking-wider mb-1.5 pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+              <h2
+                onClick={() => isInteractive && onFocusSection?.("summary")}
+                className="text-xs font-bold uppercase tracking-wider mb-1.5 pb-1 border-b cursor-pointer"
+                style={{ borderColor: `${theme.primary}40`, color: theme.primary }}
+              >
                 Professional Summary
               </h2>
-              <p className="text-xs leading-relaxed text-[#2D2D2D]">{data.summary}</p>
+              <InlineEditableText
+                as="p"
+                multiline
+                value={data.summary || ""}
+                placeholder="Write a concise career summary..."
+                sectionKey="summary"
+                onCommit={(val) => updateResumeData((prev) => ({ ...prev, summary: val }))}
+                className="text-xs leading-relaxed text-[#2D2D2D] block"
+              />
             </section>
           )}
 
           {/* Experience */}
           {hasExperience(data.experience) && (
             <section className="space-y-3.5">
-              <h2 className="text-xs font-bold uppercase tracking-wider mb-2 pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+              <h2
+                onClick={() => isInteractive && onFocusSection?.("experience")}
+                className="text-xs font-bold uppercase tracking-wider mb-2 pb-1 border-b cursor-pointer"
+                style={{ borderColor: `${theme.primary}40`, color: theme.primary }}
+              >
                 Work Experience
               </h2>
               {data.experience.map((exp, idx) => (
                 <div key={exp.id || idx} className="space-y-1">
-                  <div className="flex items-start justify-between text-xs">
+                  <div className="flex items-start justify-between text-xs gap-2">
                     <div>
-                      <span className="font-bold text-[#171717]">{exp.position}</span>
-                      <span className="text-[#5F5F5F]"> - {exp.company}</span>
+                      <InlineEditableText
+                        value={exp.position || ""}
+                        placeholder="Position"
+                        sectionKey="experience"
+                        onCommit={(val) =>
+                          updateResumeData((prev) => ({
+                            ...prev,
+                            experience: (prev.experience || []).map((item, i) =>
+                              (exp.id ? item.id === exp.id : i === idx) ? { ...item, position: val } : item
+                            ),
+                          }))
+                        }
+                        className="font-bold text-[#171717]"
+                      />
+                      <span className="text-[#5F5F5F]"> - </span>
+                      <InlineEditableText
+                        value={exp.company || ""}
+                        placeholder="Company"
+                        sectionKey="experience"
+                        onCommit={(val) =>
+                          updateResumeData((prev) => ({
+                            ...prev,
+                            experience: (prev.experience || []).map((item, i) =>
+                              (exp.id ? item.id === exp.id : i === idx) ? { ...item, company: val } : item
+                            ),
+                          }))
+                        }
+                        className="text-[#5F5F5F]"
+                      />
                     </div>
                     <span className="text-[11px] font-mono text-[#5F5F5F] whitespace-nowrap ml-2">
                       {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                     </span>
                   </div>
                   {exp.location && <div className="text-[10.5px] text-[#73706D]">{exp.location}</div>}
-                  {exp.description && <p className="text-xs text-[#3A3A3A] leading-relaxed pt-0.5">{exp.description}</p>}
+                  {exp.description && (
+                    <InlineEditableText
+                      as="p"
+                      multiline
+                      value={exp.description}
+                      placeholder="Description..."
+                      sectionKey="experience"
+                      onCommit={(val) =>
+                        updateResumeData((prev) => ({
+                          ...prev,
+                          experience: (prev.experience || []).map((item, i) =>
+                            (exp.id ? item.id === exp.id : i === idx) ? { ...item, description: val } : item
+                          ),
+                        }))
+                      }
+                      className="text-xs text-[#3A3A3A] leading-relaxed pt-0.5 block"
+                    />
+                  )}
                   {exp.achievements && exp.achievements.length > 0 && (
                     <ul className="list-disc list-outside ml-4 space-y-1 text-xs text-[#2D2D2D] pt-0.5">
                       {exp.achievements.map((ach, i) => (
-                        <li key={i}>{ach}</li>
+                        <li key={i}>
+                          <InlineEditableText
+                            multiline
+                            value={ach}
+                            placeholder="Achievement..."
+                            sectionKey="experience"
+                            onCommit={(val) =>
+                              updateResumeData((prev) => ({
+                                ...prev,
+                                experience: (prev.experience || []).map((item, ei) => {
+                                  if (!(exp.id ? item.id === exp.id : ei === idx)) return item;
+                                  const next = [...(item.achievements || [])];
+                                  next[i] = val;
+                                  return { ...item, achievements: next };
+                                }),
+                              }))
+                            }
+                            className="inline-block w-full"
+                          />
+                        </li>
                       ))}
                     </ul>
                   )}

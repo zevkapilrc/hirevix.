@@ -87,7 +87,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       columnLayout: "two-col-left",
       customColor: undefined,
       backgroundPattern: "plain",
-      showWatermark: true,
+      showWatermark: false,
       signatureUrl: undefined,
       signatureType: "none",
 

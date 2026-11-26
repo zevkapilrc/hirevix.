@@ -14,6 +14,7 @@ export interface TemplateProps {
   theme: TemplateTheme;
   font: TemplateFont;
   spacing: TemplateSpacing;
+  pageNumber?: number;
 }
 
 // ── UTILITY: Check non-empty data safely ──────────────────────────

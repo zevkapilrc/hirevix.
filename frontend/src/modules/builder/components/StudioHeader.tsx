@@ -189,11 +189,11 @@ export function StudioHeader({
 
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] hover:text-[#0F172A] transition-colors p-1 rounded-md hover:bg-[#F8FAFC]"
+          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] hover:text-[#0F172A] transition-colors p-1 rounded-md hover:bg-[#F8FAFC] whitespace-nowrap shrink-0"
           title="Back to Dashboard"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span className="hidden md:inline">My Resumes</span>
+          <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+          <span className="hidden lg:inline">My Resumes</span>
         </Link>
 
         <span className="w-px h-4 bg-[#E2E8F0] hidden md:block" />
@@ -226,33 +226,33 @@ export function StudioHeader({
                 setTempTitle(docTitle);
                 setIsEditingTitle(true);
               }}
-              className="group flex items-center gap-1.5 cursor-pointer max-w-[140px] sm:max-w-[240px] py-0.5 px-1.5 -ml-1.5 rounded-md hover:bg-[#F8FAFC] transition-colors"
+              className="group flex items-center gap-1.5 cursor-pointer max-w-[130px] xl:max-w-[170px] py-0.5 px-1.5 -ml-1.5 rounded-md hover:bg-[#F8FAFC] transition-colors shrink-0"
               title="Click to rename document"
             >
-              <h1 className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">{docTitle}</h1>
+              <h1 className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate whitespace-nowrap">{docTitle}</h1>
               <Edit2 className="w-3 h-3 text-[#94A3B8] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
             </div>
           )}
 
-          {/* Version badge */}
-          {activeVersionTitle && (
+          {/* Version badge (only shown when room permits and differs from title) */}
+          {activeVersionTitle && activeVersionTitle !== docTitle && (
             <button
               type="button"
               onClick={onOpenVersionManager}
-              className="hidden lg:inline-flex text-[10px] text-[#6941F5] font-semibold hover:underline items-center gap-1 cursor-pointer border-none bg-transparent p-0"
+              className="hidden 2xl:inline-flex text-[10px] text-[#6941F5] font-semibold hover:underline items-center gap-1 cursor-pointer border-none bg-transparent p-0 whitespace-nowrap shrink-0"
               title="Manage resume versions"
             >
-              <span className="px-1.5 py-0.2 rounded bg-[#FAF8FF] border border-[#E9E2FF]">{activeVersionTitle}</span>
+              <span className="px-1.5 py-0.2 rounded bg-[#FAF8FF] border border-[#E9E2FF] max-w-[100px] truncate">{activeVersionTitle}</span>
             </button>
           )}
         </div>
 
         {/* Save indicator badge */}
-        <div className="pl-1">{getSaveBadge()}</div>
+        <div className="pl-1 whitespace-nowrap shrink-0">{getSaveBadge()}</div>
       </div>
 
       {/* ── Center: Primary Studio Navigation Tabs (Matching Enhancv Reference) ── */}
-      <div className="hidden md:flex items-center gap-1 sm:gap-1.5 justify-center">
+      <div className="hidden md:flex items-center gap-1 sm:gap-1.5 justify-center whitespace-nowrap">
         {/* 1. Fix Mistakes Button */}
         {onOpenFixMistakes && (
           <button
@@ -346,15 +346,20 @@ export function StudioHeader({
           </button>
         )}
 
-        {/* 6. Content Editor Mode (return to sections) */}
-        {onSelectWorkspaceView && activeWorkspaceView !== "content" && (
+        {/* 6. Content Editor Side Panel */}
+        {onSelectWorkspaceView && (
           <button
             type="button"
-            onClick={() => onSelectWorkspaceView("content")}
-            className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer shadow-2xs"
-            title="Edit resume content sections"
+            data-testid="studio-header-content-btn"
+            onClick={() => onSelectWorkspaceView(activeWorkspaceView === "content" ? "design" : "content")}
+            className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium transition-all cursor-pointer shadow-2xs border ${
+              activeWorkspaceView === "content"
+                ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB] font-bold"
+                : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
+            }`}
+            title="Open Content Editor side panel"
           >
-            <Edit2 className="w-3.5 h-3.5 text-[#64748B]" />
+            <Edit2 className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Edit Content</span>
           </button>
         )}
