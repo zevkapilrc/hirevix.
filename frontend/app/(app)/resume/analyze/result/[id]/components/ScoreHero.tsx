@@ -13,7 +13,7 @@ import {
   Info,
   Sparkles,
 } from "lucide-react";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 interface ScoreHeroProps {
   score: number;
@@ -110,9 +110,9 @@ export function ScoreHero({
   const strokeDashoffset = circumference - (animatedScore / 100) * circumference;
 
   return (
-    <section className="pt-8 pb-6 relative overflow-hidden" aria-label="Resume Score Overview">
-      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.18} />
+    <section className="pt-8 pb-6 relative isolate bg-white border-b border-[#E9E2FF] overflow-hidden" aria-label="Resume Score Overview">
+      {/* Home Page Hero Backdrop (Aurora + Grid + Vectors + Trellis Pattern Overlay) */}
+      <HomeHeroBackdrop />
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">

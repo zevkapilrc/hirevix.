@@ -30,6 +30,7 @@ import { CURATED_FREE_RESOURCES } from "@/src/modules/learning/data/curatedFreeR
 import { PROJECT_CATALOG } from "@/src/modules/learning/data/projectCatalog";
 import { LearningHubNav } from "./LearningHubNav";
 import { CoursePlayerModal } from "./CoursePlayerModal";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export function MyLearningWorkspace() {
   const {
@@ -100,34 +101,37 @@ export function MyLearningWorkspace() {
       <LearningHubNav activeTab="mylearning" />
 
       {/* ── 02. HEADER BANNER ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-3xl space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
-              Personal Learning Workspace
-            </span>
-            <span className="text-xs font-bold text-[#51607A]">
-              {enrolledPaths.length} Active Track{enrolledPaths.length !== 1 ? "s" : ""} •{" "}
-              {savedResources.length} Saved
-            </span>
+      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+        <HomeHeroBackdrop />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
+                Personal Learning Workspace
+              </span>
+              <span className="text-xs font-bold text-[#51607A]">
+                {enrolledPaths.length} Active Track{enrolledPaths.length !== 1 ? "s" : ""} •{" "}
+                {savedResources.length} Saved
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+              My Learning Library
+            </h1>
+            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+              Track your ongoing career path completions, review completed competency modules, and access your personal shortlist of bookmarked technical coursework.
+            </p>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
-            My Learning Library
-          </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-            Track your ongoing career path completions, review completed competency modules, and access your personal shortlist of bookmarked technical coursework.
-          </p>
+          <Link
+            href="/learning/courses"
+            className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs shrink-0 no-underline"
+          >
+            <Search size={14} />
+            <span>Browse Course Catalog</span>
+          </Link>
         </div>
-
-        <Link
-          href="/learning/courses"
-          className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs shrink-0 no-underline"
-        >
-          <Search size={14} />
-          <span>Browse Course Catalog</span>
-        </Link>
-      </div>
+      </section>
 
       {/* ── 03. LEARNING PROGRESS METRICS ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

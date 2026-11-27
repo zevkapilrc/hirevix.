@@ -12,6 +12,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { ToolsHubNav } from "./ToolsHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 const BEHAVIORAL_PROMPTS = [
   {
@@ -80,37 +81,40 @@ export function InterviewToolsWorkspace() {
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E9E2FF] mb-8 text-left">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-              <span>Interview Preparation Utilities</span>
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs mb-8 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+                <span>Interview Preparation Utilities</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                Behavioral &amp; Technical STAR Story Formulator
+              </h1>
+              <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
+                Structure crisp, 90-second engineering defense stories anchored in concrete metrics before entering live technical rounds.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
-              Behavioral & Technical STAR Story Formulator
-            </h1>
-            <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
-              Structure crisp, 90-second engineering defense stories anchored in concrete metrics before entering live technical rounds.
-            </p>
-          </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/interview/mock"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <Mic className="w-3.5 h-3.5" />
-              <span>Enter Mock Arena</span>
-            </Link>
-            <Link
-              href="/interview/questions"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Question Bank</span>
-            </Link>
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                href="/interview/mock"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
+              >
+                <Mic className="w-3.5 h-3.5" />
+                <span>Enter Mock Arena</span>
+              </Link>
+              <Link
+                href="/interview/questions"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Question Bank</span>
+              </Link>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Two Column Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">

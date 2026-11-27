@@ -17,6 +17,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { LearningHubNav } from "./LearningHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 interface CategoryMeta {
   id: string;
@@ -163,19 +164,22 @@ export function CategoriesWorkspace() {
       <LearningHubNav activeTab="categories" />
 
       {/* ── 02. HEADER BANNER ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-3xl space-y-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
-            Curriculum Taxonomy
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
-            8 Primary Engineering & Leadership Disciplines
-          </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-            Browse structured learning domains organized by industry competency frameworks, career outcomes, and verified course catalogs.
-          </p>
+      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+        <HomeHeroBackdrop />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+              Curriculum Taxonomy
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
+              8 Primary Engineering &amp; Leadership Disciplines
+            </h1>
+            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+              Browse structured learning domains organized by industry competency frameworks, career outcomes, and verified course catalogs.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* ── 03. CATEGORIES GRID ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

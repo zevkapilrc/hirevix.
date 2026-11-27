@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { HirevixPublicNavbar } from "@/src/components/layout/HirevixPublicNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export default function RefundPolicyPage() {
   return (
@@ -22,21 +23,24 @@ export default function RefundPolicyPage() {
           </Link>
         </div>
 
-        <div className="space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold">
-            <ShieldCheck size={14} />
-            <span>Billing &amp; Guarantees</span>
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-12 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold">
+              <ShieldCheck size={14} />
+              <span>Billing &amp; Guarantees</span>
+            </div>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#17143F] tracking-tight m-0">
+              Refund &amp; Cancellation Policy
+            </h1>
+            <p className="text-base sm:text-lg text-[#51607A] leading-relaxed m-0">
+              We believe in honest, friction-free billing. If you are not satisfied with Hyrevix Pro, cancellation and refunds are straightforward.
+            </p>
+            <div className="text-xs font-mono text-[#51607A]">
+              Last updated: October 2026 · Effective across all active subscriptions
+            </div>
           </div>
-          <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#17143F] tracking-tight m-0">
-            Refund &amp; Cancellation Policy
-          </h1>
-          <p className="text-base sm:text-lg text-[#51607A] leading-relaxed m-0">
-            We believe in honest, friction-free billing. If you are not satisfied with Hyrevix Pro, cancellation and refunds are straightforward.
-          </p>
-          <div className="text-xs font-mono text-[#51607A]">
-            Last updated: October 2026 · Effective across all active subscriptions
-          </div>
-        </div>
+        </section>
 
         <div className="space-y-8 bg-[#FAF8FF] p-8 sm:p-12 rounded-3xl border border-[#E9E2FF] shadow-xs text-sm text-[#51607A] leading-relaxed">
           <section className="space-y-3">

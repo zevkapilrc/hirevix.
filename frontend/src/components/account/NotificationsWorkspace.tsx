@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
 import { AccountHubNav } from "./AccountHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { NotificationSettingsPanel } from "@/src/components/notifications/NotificationSettingsPanel";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
@@ -221,44 +222,47 @@ export function NotificationsWorkspace() {
 
         <div className="space-y-8">
           {/* Header */}
-          <div className="pb-4 border-b border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
-                  Notification Center
-                </h1>
-                {unreadCount > 0 && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] text-xs font-bold">
-                    {unreadCount} unread
-                  </span>
-                )}
+          <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs">
+            <HomeHeroBackdrop />
+            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                    Notification Center
+                  </h1>
+                  {unreadCount > 0 && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] text-xs font-bold">
+                      {unreadCount} unread
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
+                  Unified career intelligence: resume audits, matched jobs, mock interview feedback, and milestone reminders.
+                </p>
               </div>
-              <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
-                Unified career intelligence: resume audits, matched jobs, mock interview feedback, and milestone reminders.
-              </p>
-            </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => fetchNotifications(userId)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] cursor-pointer"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#6941F5]" : "text-[#51607A]"}`} />
-                <span>Refresh</span>
-              </button>
-              {unreadCount > 0 && (
+              <div className="flex items-center gap-2.5 shrink-0">
                 <button
                   type="button"
-                  onClick={handleMarkAllRead}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold border-none cursor-pointer shadow-xs"
+                  onClick={() => fetchNotifications(userId)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] cursor-pointer"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Mark all read</span>
+                  <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#6941F5]" : "text-[#51607A]"}`} />
+                  <span>Refresh</span>
                 </button>
-              )}
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleMarkAllRead}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold border-none cursor-pointer shadow-xs"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Mark all read</span>
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          </section>
 
           {/* Master View Tabs: All, Unread, Important, Preferences & Devices */}
           <div className="flex items-center gap-2 border-b border-[#E9E2FF] pb-2 overflow-x-auto scrollbar-none">

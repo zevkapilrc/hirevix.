@@ -29,6 +29,7 @@ import {
 } from "@/src/components/ui";
 import { ResumeSheet } from "@/src/components/ui/ResumeSheet";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 interface ResumeVersion {
   id: string;
@@ -117,48 +118,51 @@ export function ResumeWorkspaceView() {
       <div className="space-y-8 pb-16 text-left">
         
         {/* ── Header Strip ── */}
-        <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5EAF1]">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#3D66A8] px-2 py-0.5 rounded-full bg-[#FAF8FF] border border-[#CFD7E2]">
-                Workspace
-              </span>
-              <span className="text-xs text-[#6B6585]">•</span>
-              <span className="text-xs text-[#6B6585] font-sans">
-                {resumes.length} {resumes.length === 1 ? "Resume" : "Resumes"} Managed
-              </span>
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#3D66A8] px-2 py-0.5 rounded-full bg-[#FAF8FF] border border-[#CFD7E2]">
+                  Workspace
+                </span>
+                <span className="text-xs text-[#6B6585]">•</span>
+                <span className="text-xs text-[#6B6585] font-sans">
+                  {resumes.length} {resumes.length === 1 ? "Resume" : "Resumes"} Managed
+                </span>
+              </div>
+              <h1 className="font-serif text-3xl sm:text-4xl text-[#120D2B] font-normal tracking-tight m-0">
+                Resume Workspace
+              </h1>
+              <p className="font-sans text-sm text-[#6B6585] m-0 max-w-2xl">
+                Track versions, inspect 28-point ATS diagnostics, and compare revisions before applying.
+              </p>
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#120D2B] font-normal tracking-tight m-0">
-              Resume Workspace
-            </h1>
-            <p className="font-sans text-sm text-[#6B6585] m-0 max-w-2xl">
-              Track versions, inspect 28-point ATS diagnostics, and compare revisions before applying.
-            </p>
-          </div>
 
-          <div className="flex items-center gap-2.5 self-start sm:self-auto">
-            <button
-              type="button"
-              onClick={() => setCompareModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#E5EAF1] text-[#120D2B] font-sans text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
-            >
-              <GitCompare className="w-3.5 h-3.5 text-[#17143F]" />
-              <span>Compare Versions</span>
-            </button>
-            <Link
-              href="/resume/analyze"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white font-sans text-xs font-semibold shadow-2xs transition-colors no-underline"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span>Upload & Analyze</span>
-            </Link>
-            <Link
-              href="/resume/create"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#E5EAF1] text-[#120D2B] font-sans text-xs font-semibold shadow-2xs transition-colors no-underline"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>New in Builder</span>
-            </Link>
+            <div className="flex items-center gap-2.5 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setCompareModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#E5EAF1] text-[#120D2B] font-sans text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+              >
+                <GitCompare className="w-3.5 h-3.5 text-[#17143F]" />
+                <span>Compare Versions</span>
+              </button>
+              <Link
+                href="/resume/analyze"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white font-sans text-xs font-semibold shadow-2xs transition-colors no-underline"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Upload &amp; Analyze</span>
+              </Link>
+              <Link
+                href="/resume/create"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#E5EAF1] text-[#120D2B] font-sans text-xs font-semibold shadow-2xs transition-colors no-underline"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>New in Builder</span>
+              </Link>
+            </div>
           </div>
         </section>
 

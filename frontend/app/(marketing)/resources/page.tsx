@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { Card } from "@/src/components/ui/Card";
 import { Badge } from "@/src/components/ui/Badge";
 import { Button } from "@/src/components/ui/Button";
@@ -30,20 +31,23 @@ export default function ResourcesPage() {
 
       <main id="main-content" className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-16">
         {/* Hero Section */}
-        <div className="text-center max-w-3xl mx-auto flex flex-col items-center gap-4 mb-16 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F]">
-            <BookOpen className="w-3.5 h-3.5 text-[#17143F]" />
-            <span>CAREER LEARNING HUB</span>
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] px-6 py-12 sm:p-14 shadow-xs mb-16">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4 animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F]">
+              <BookOpen className="w-3.5 h-3.5 text-[#17143F]" />
+              <span>CAREER LEARNING HUB</span>
+            </div>
+
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#172B45] tracking-tight leading-[1.1] m-0">
+              Expert growth paths & <span className="text-[#17143F] italic font-serif">knowledge.</span>
+            </h1>
+
+            <p className="font-sans text-base sm:text-lg text-[#536174] leading-relaxed max-w-xl mt-2 m-0">
+              Acquire targeted competencies required to pass technical screens and clear coding loops with systematic, curated syllabus timelines.
+            </p>
           </div>
-
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#172B45] tracking-tight leading-[1.1] m-0">
-            Expert growth paths & <span className="text-[#17143F] italic font-serif">knowledge.</span>
-          </h1>
-
-          <p className="font-sans text-base sm:text-lg text-[#536174] leading-relaxed max-w-xl mt-2 m-0">
-            Acquire targeted competencies required to pass technical screens and clear coding loops with systematic, curated syllabus timelines.
-          </p>
-        </div>
+        </section>
 
         {/* Learning Paths Grid */}
         <section className="mb-20">

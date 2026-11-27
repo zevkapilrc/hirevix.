@@ -17,6 +17,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { ToolsHubNav } from "./ToolsHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 interface StarPreset {
   domain: string;
@@ -130,38 +131,41 @@ export function ResumeToolsWorkspace() {
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* ── Page Header Strip ── */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E9E2FF] mb-8 text-left">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-              <span>Resume & ATS Document Intelligence</span>
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs mb-8 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+                <span>Resume &amp; ATS Document Intelligence</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                Deterministic Resume Tools &amp; ATS Diagnostics
+              </h1>
+              <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
+                Interactive STAR achievement bullet rewriter, 28-point deterministic ATS compliance checklist, and direct connections to our Live A4 Resume Studio.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
-              Deterministic Resume Tools & ATS Diagnostics
-            </h1>
-            <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
-              Interactive STAR achievement bullet rewriter, 28-point deterministic ATS compliance checklist, and direct connections to our Live A4 Resume Studio.
-            </p>
-          </div>
 
-          {/* Quick Action Navigation */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/resume/builder"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Open Resume Studio</span>
-            </Link>
-            <Link
-              href="/resume/analyzer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
-            >
-              <FileCheck2 className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Scan Full Resume</span>
-            </Link>
+            {/* Quick Action Navigation */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                href="/resume/builder"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Open Resume Studio</span>
+              </Link>
+              <Link
+                href="/resume/analyzer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
+              >
+                <FileCheck2 className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Scan Full Resume</span>
+              </Link>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* ── Secondary Workspace Tabs ── */}
         <div className="flex items-center gap-2 mb-8">

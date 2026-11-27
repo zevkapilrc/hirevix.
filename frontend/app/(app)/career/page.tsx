@@ -45,7 +45,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { CareerWorkspaceHub } from "@/src/components/career/CareerWorkspaceHub";
 
@@ -820,10 +820,10 @@ function CareerHubContent() {
         {/* ══════════════════════════════════════════════════════════════════════
             SECTION 01 — HERO
         ══════════════════════════════════════════════════════════════════════ */}
-        <section className="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32 border-b border-[#E7E3F5]/80">
-          <HeroPatternOverlay opacity={0.16} />
+        <section className="relative isolate overflow-hidden bg-white pt-32 pb-24 md:pt-40 md:pb-32 border-b border-[#E9E2FF]">
+          <HomeHeroBackdrop />
 
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
               {/* Left Column: Headline, Narrative & Dual CTAs */}
               <div className="lg:col-span-7 flex flex-col items-start text-left">

@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { InterviewHubNav } from "./InterviewHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export interface MockQuestionRound {
   number: number;
@@ -801,8 +802,9 @@ export function MockInterviewWorkspace() {
       {sessionState === "setup" && (
         <div className="space-y-8">
           {/* Hero Banner */}
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs relative overflow-hidden">
-            <div className="max-w-3xl space-y-3">
+          <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs relative isolate overflow-hidden">
+            <HomeHeroBackdrop />
+            <div className="relative z-10 max-w-3xl space-y-3">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
                 Realistic Hiring Loop Simulation
               </span>

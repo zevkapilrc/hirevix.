@@ -30,7 +30,7 @@ import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import QRPaymentModal from "@/src/components/payment/QRPaymentModal";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { cn } from "@/lib/utils";
 
 type PaymentState = "IDLE" | "PAYMENT_PENDING" | "PAYMENT_FAILED" | "PRO_ACTIVE";
@@ -389,9 +389,9 @@ export default function PricingPage() {
         )}
 
         {/* ── 02. COMPACT & ELEGANT HERO ── */}
-        <div className="mb-14 relative overflow-hidden p-6 sm:p-10 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs text-left">
-          {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
-          <HeroPatternOverlay opacity={0.18} />
+        <div className="mb-14 relative isolate overflow-hidden p-6 sm:p-10 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs text-left">
+          {/* Home Page Hero Backdrop (Aurora + Grid + Vectors + Trellis Pattern Overlay) */}
+          <HomeHeroBackdrop />
 
           <div className="relative z-10 max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">

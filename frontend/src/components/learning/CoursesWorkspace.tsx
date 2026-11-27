@@ -28,6 +28,7 @@ import { useLearningStore } from "@/src/modules/learning/store/useLearningStore"
 import { LearningResource } from "@/src/modules/learning/types";
 import { LearningHubNav } from "./LearningHubNav";
 import { CoursePlayerModal } from "./CoursePlayerModal";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 const CATEGORIES = [
   "All",
@@ -138,30 +139,33 @@ export function CoursesWorkspace() {
       <LearningHubNav activeTab="courses" />
 
       {/* ── 02. HEADER BANNER ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-3xl space-y-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
-            Verified Global Course Catalog
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
-            Structured Courses from World-Class Providers
-          </h1>
-          <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-            Explore 125+ verified curriculums across 8 engineering & business domains from Harvard, MIT, Google, Microsoft, DeepLearning.AI, and freeCodeCamp.
-          </p>
-        </div>
+      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+        <HomeHeroBackdrop />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+              Verified Global Course Catalog
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
+              Structured Courses from World-Class Providers
+            </h1>
+            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+              Explore 125+ verified curriculums across 8 engineering &amp; business domains from Harvard, MIT, Google, Microsoft, DeepLearning.AI, and freeCodeCamp.
+            </p>
+          </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="px-4 py-3 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center">
-            <span className="text-xl font-bold font-['Satoshi'] text-[#6941F5] block">
-              {totalCount}
-            </span>
-            <span className="text-[10px] font-semibold text-[#51607A] uppercase tracking-wider">
-              Verified Courses
-            </span>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="px-4 py-3 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center">
+              <span className="text-xl font-bold font-['Satoshi'] text-[#6941F5] block">
+                {totalCount}
+              </span>
+              <span className="text-[10px] font-semibold text-[#51607A] uppercase tracking-wider">
+                Verified Courses
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ── 03. FILTER & SEARCH TOOLBAR ── */}
       <div className="bg-white rounded-[24px] border border-[#E9E2FF] p-5 shadow-xs space-y-4">

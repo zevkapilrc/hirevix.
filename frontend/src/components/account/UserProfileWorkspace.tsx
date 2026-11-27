@@ -30,6 +30,7 @@ import {
 import { ProfileSetupStepperModal } from "@/src/components/profile/ProfileSetupStepperModal";
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
 import { AccountHubNav } from "./AccountHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
 import toast from "react-hot-toast";
@@ -387,7 +388,9 @@ export function UserProfileWorkspace() {
 
         <div className="space-y-6">
           {/* ── Profile Identity Banner ── */}
-          <section className="rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs">
+            <HomeHeroBackdrop />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
               {photoURL ? (
                 <img
@@ -465,6 +468,7 @@ export function UserProfileWorkspace() {
                 <FileText className="w-3.5 h-3.5" />
                 <span>Resume Studio</span>
               </Link>
+            </div>
             </div>
           </section>
 

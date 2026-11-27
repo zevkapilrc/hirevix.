@@ -26,6 +26,7 @@ import { useSavedJobsStore, SavedJobRecord } from "@/src/store/useSavedJobsStore
 import { applicationsService } from "@/src/lib/services/applicationsService";
 import { universalJobService } from "@/src/lib/services/universalJobService";
 import { JobsHubNav } from "./JobsHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export function SavedJobsWorkspace() {
   const { savedJobs, removeSavedJob, clearAllSavedJobs, updateJobStatus } =
@@ -125,50 +126,53 @@ export function SavedJobsWorkspace() {
       <JobsHubNav activeTab="saved" savedCount={savedJobsList.length} />
 
       {/* ── 02. HEADER BANNER ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-3xl space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
-              Saved Job Shortlist
-            </span>
-            <span className="text-xs font-bold font-['General_Sans',sans-serif] text-[#51607A]">
-              {savedJobsList.length} Position{savedJobsList.length !== 1 ? "s" : ""} Bookmarked
-            </span>
+      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+        <HomeHeroBackdrop />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
+                Saved Job Shortlist
+              </span>
+              <span className="text-xs font-bold font-['General_Sans',sans-serif] text-[#51607A]">
+                {savedJobsList.length} Position{savedJobsList.length !== 1 ? "s" : ""} Bookmarked
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+              Saved Jobs &amp; Shortlist
+            </h1>
+            <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+              Review, organize, and prioritize the career opportunities you have bookmarked. Track application deadlines and advance directly into structured interview preparation.
+            </p>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
-            Saved Jobs & Shortlist
-          </h1>
-          <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
-            Review, organize, and prioritize the career opportunities you have bookmarked. Track application deadlines and advance directly into structured interview preparation.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <Link
-            href="/jobs"
-            className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
-          >
-            <Search size={14} />
-            <span>Discover More Jobs</span>
-          </Link>
-
-          {savedJobsList.length > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                if (confirm("Are you sure you want to remove all saved jobs?")) {
-                  clearAllSavedJobs();
-                  toast.success("All saved jobs removed");
-                }
-              }}
-              className="px-3.5 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition cursor-pointer"
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/jobs"
+              className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
             >
-              Clear All
-            </button>
-          )}
+              <Search size={14} />
+              <span>Discover More Jobs</span>
+            </Link>
+
+            {savedJobsList.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (confirm("Are you sure you want to remove all saved jobs?")) {
+                    clearAllSavedJobs();
+                    toast.success("All saved jobs removed");
+                  }
+                }}
+                className="px-3.5 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition cursor-pointer"
+              >
+                Clear All
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* ── 03. TOOLBAR & FILTERS ── */}
       {savedJobsList.length > 0 && (

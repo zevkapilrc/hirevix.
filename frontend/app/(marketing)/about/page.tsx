@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop, HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 import { cn } from "@/lib/utils";
 
 // ── 6 Real Fragmentation Problems ──
@@ -306,8 +306,8 @@ export default function AboutPage() {
       <MarketingNavbar />
 
       {/* ── 1. HERO SECTION ── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF8FF] via-white to-white border-b border-[#E9E2FF]/80 pt-20 pb-20 sm:pt-28 sm:pb-28">
-        <HeroPatternOverlay opacity={0.16} />
+      <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF] pt-20 pb-20 sm:pt-28 sm:pb-28">
+        <HomeHeroBackdrop />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Eyebrow Pill */}

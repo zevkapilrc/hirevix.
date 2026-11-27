@@ -25,6 +25,7 @@ import {
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { WorkflowDiagram } from "@/src/components/storytelling/WorkflowDiagram";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   Button,
   Textarea,
@@ -258,14 +259,17 @@ export default function ResumeAnalyzePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-[#17143F] font-sans flex flex-col justify-between selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-white text-[#17143F] font-sans flex flex-col justify-between selection:bg-[#F0ECFF] selection:text-[#6941F5]">
       <MarketingNavbar />
 
-      <main id="main-content" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main id="main-content" className="flex-1 w-full">
         {/* ── STATE A: Two-Column Editorial Upload Workspace ── */}
         {scanState === "upload" && (
-          <div className="space-y-10 sm:space-y-12 animate-fade-in">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div className="animate-fade-in">
+            <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF]">
+              <HomeHeroBackdrop />
+              <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               {/* Top-Left on Desktop / First on Mobile: Headline & Value Prop */}
               <div className="lg:col-span-5 space-y-4 text-left pt-1">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#6941F5] border border-[#E9E2FF] text-[11px] font-mono font-bold shadow-2xs">
@@ -620,7 +624,10 @@ export default function ResumeAnalyzePage() {
                 </div>
               </div>
             </div>
+              </div>
+            </section>
 
+            <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10 sm:space-y-12">
             {/* Recent Resumes History Strip */}
             {previousAnalyses.length > 0 && (
               <section className="pt-6 border-t border-[#E9E2FF] text-left">
@@ -723,12 +730,13 @@ export default function ResumeAnalyzePage() {
                 ]}
               />
             </section>
+            </div>
           </div>
         )}
 
         {/* ── STATE B: Scanning Pipeline View ── */}
         {scanState === "scanning" && (
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in py-4">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in">
             <div className="md:col-span-5 flex flex-col items-center">
               <div className="relative w-full max-w-sm aspect-[1/1.414] bg-white rounded-[20px] border border-[#E9E2FF] shadow-soft-md p-5 overflow-hidden flex flex-col justify-between select-none text-left">
                 <div className="space-y-2.5 font-sans text-xs">

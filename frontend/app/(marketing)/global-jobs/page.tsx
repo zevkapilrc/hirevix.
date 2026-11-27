@@ -49,6 +49,7 @@ import {
 import { MarketingNavbar } from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import { JobDiscovery } from "@/src/components/workspace/JobCenter/JobDiscovery";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 type JobCategory = "all" | "tech" | "ai" | "product" | "data" | "finance" | "devops" | "security" | "marketing";
 type ApplicationStatus = "Saved" | "Applied" | "Interviewing" | "Offer Received" | "Rejected";
@@ -194,18 +195,10 @@ export default function GlobalJobsPage() {
 
       <main className="flex-1 w-full text-left">
         {/* ── 1. HERO SECTION (REFERENCE IMAGE 2 - HIREUP STYLE) ── */}
-        <section className="relative pt-12 pb-20 overflow-hidden bg-gradient-to-b from-[#FAF8FF] via-[#FAF8FF] to-white border-b border-[#E9E2FF]">
-          {/* Subtle radial lavender glows */}
-          <div
-            className="absolute top-0 right-1/4 w-[650px] h-[650px] bg-gradient-to-b from-[#F0ECFF] via-[#E9E2FF] to-transparent rounded-full blur-3xl pointer-events-none -z-10 opacity-70"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute top-20 left-10 w-[450px] h-[450px] bg-[#F0ECFF] rounded-full blur-3xl pointer-events-none -z-10 opacity-60"
-            aria-hidden="true"
-          />
+        <section className="relative isolate pt-12 pb-20 overflow-hidden bg-white border-b border-[#E9E2FF]">
+          <HomeHeroBackdrop />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             {/* Eyebrow Pill */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold uppercase tracking-wider mb-6 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5" />

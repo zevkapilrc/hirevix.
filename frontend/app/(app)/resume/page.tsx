@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop, HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
 import { ResumeSheet } from "@/src/components/ui/ResumeSheet";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { TemplateMetadata, DEFAULT_RESUME_DATA } from "@/src/modules/templates/types/template-types";
@@ -191,12 +191,9 @@ export default function ResumeHubPage() {
             - Visual Showcase: ResumeSheet with ATS score & 28-point chips
             - Pattern Overlay: HeroPatternOverlay with calibrated opacity
         ═══════════════════════════════════════════════════════════════ */}
-        <section className="relative pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-gradient-to-b from-[#FAF8FF] via-[#FFFFFF] to-[#FAF8FF] border-b border-[#E7E3F5]">
-          {/* Trellis Architectural Pattern Overlay */}
-          <HeroPatternOverlay opacity={0.16} />
-
-          {/* Subtle Ambient Radial Lighting */}
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[450px] bg-gradient-to-b from-[#5B3FD9]/10 via-[#FAF8FF]/40 to-transparent blur-3xl pointer-events-none -z-0" />
+        <section className="relative isolate pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-white border-b border-[#E9E2FF]">
+          {/* Home Page Hero Backdrop (Aurora + Grid + Vectors + Trellis Pattern Overlay) */}
+          <HomeHeroBackdrop />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Breadcrumb Navigation */}

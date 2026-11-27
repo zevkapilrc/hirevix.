@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 const PRIVACY_SECTIONS = [
   { id: "information-we-collect", title: "1. Information We Collect" },
@@ -78,8 +79,9 @@ export default function PrivacyPolicyPage() {
       <MarketingNavbar />
 
       {/* ── HERO SECTION ────────────────────────────────────────────────── */}
-      <header className="pt-16 pb-12 border-b border-slate-100 bg-white">
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 space-y-4">
+      <header className="relative isolate overflow-hidden pt-16 pb-12 border-b border-[#E9E2FF] bg-white">
+        <HomeHeroBackdrop />
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 space-y-4 relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-mono font-bold uppercase tracking-widest">
             <Lock size={12} />
             <span>LEGAL</span>

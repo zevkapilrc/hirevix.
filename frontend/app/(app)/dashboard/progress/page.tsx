@@ -27,6 +27,7 @@ import { useSavedJobsStore } from "@/src/store/useSavedJobsStore";
 import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { dashboardService, DashboardOverviewResponse } from "@/src/lib/services/dashboardService";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export default function MyProgressPage() {
   const { user } = useFirebaseAuth();
@@ -112,7 +113,9 @@ export default function MyProgressPage() {
         <AccountHubNav activeTab="progress" />
 
         {/* ── HEADER ── */}
-        <section className="mt-4 rounded-3xl bg-gradient-to-br from-[#FAF8FF] via-white to-[#F5F1FF] border border-[#E9E2FF] p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden">
+        <section className="relative isolate overflow-hidden mt-4 rounded-3xl bg-white border border-[#E9E2FF] p-6 sm:p-8 lg:p-10 shadow-sm">
+          <HomeHeroBackdrop />
+          <div className="relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
@@ -171,6 +174,7 @@ export default function MyProgressPage() {
                 {tab.label}
               </button>
             ))}
+          </div>
           </div>
         </section>
 

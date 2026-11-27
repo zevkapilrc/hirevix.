@@ -43,7 +43,7 @@ import {
 } from "@/src/modules/jobs/services/jobIntelligenceEngine";
 import { applicationsService } from "@/src/lib/services/applicationsService";
 import { JobsHubNav } from "./JobsHubNav";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 // ── 20 VERIFIED DISCOVERY CATEGORIES ─────────────────────────────────
 const CATEGORIES = [
@@ -348,8 +348,8 @@ export function FindJobsWorkspace() {
       <JobsHubNav activeTab="find" targetRole={targetRole} />
 
       {/* ── 02. GLOBAL HERO SEARCH & INTELLIGENCE HEADER ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative overflow-hidden">
-        <HeroPatternOverlay opacity={0.18} />
+      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative isolate overflow-hidden">
+        <HomeHeroBackdrop />
 
         <div className="relative z-10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

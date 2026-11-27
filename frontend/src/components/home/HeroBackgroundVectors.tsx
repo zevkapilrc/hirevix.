@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 
 /**
  * ═══════════════════════════════════════════════════════════════
@@ -10,10 +10,15 @@ import React from "react";
  * Hardware-accelerated, zero-lag pure SVG compositor layer.
  * ═══════════════════════════════════════════════════════════════
  */
-export function HeroBackgroundVectors() {
+export function HeroBackgroundVectors({ zClass = "-z-10" }: { zClass?: string }) {
+  const uid = useId().replace(/:/g, "");
+  const gradPrimaryId = `vector-grad-primary-${uid}`;
+  const gradSecondaryId = `vector-grad-secondary-${uid}`;
+  const beaconGlowId = `beacon-glow-${uid}`;
+
   return (
     <div
-      className="absolute inset-0 pointer-events-none overflow-hidden select-none -z-10"
+      className={`absolute inset-0 pointer-events-none overflow-hidden select-none ${zClass}`}
       style={{ willChange: "transform", transform: "translateZ(0)" }}
       aria-hidden="true"
     >
@@ -26,7 +31,7 @@ export function HeroBackgroundVectors() {
       >
         <defs>
           {/* Luminous Gradient 1: Brand Violet to Indigo */}
-          <linearGradient id="vector-grad-primary" x1="0%" y1="100%" x2="100%" y2="0%">
+          <linearGradient id={gradPrimaryId} x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#7355EA" stopOpacity="0.02" />
             <stop offset="35%" stopColor="#5B3FD9" stopOpacity="0.25" />
             <stop offset="70%" stopColor="#3A2692" stopOpacity="0.45" />
@@ -34,14 +39,14 @@ export function HeroBackgroundVectors() {
           </linearGradient>
 
           {/* Luminous Gradient 2: Cyan to Violet */}
-          <linearGradient id="vector-grad-secondary" x1="100%" y1="100%" x2="0%" y2="0%">
+          <linearGradient id={gradSecondaryId} x1="100%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.03" />
             <stop offset="50%" stopColor="#7355EA" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#5B3FD9" stopOpacity="0.0" />
           </linearGradient>
 
           {/* Radial Beacon Pulse Filter */}
-          <radialGradient id="beacon-glow" cx="50%" cy="50%" r="50%">
+          <radialGradient id={beaconGlowId} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#7355EA" stopOpacity="0.6" />
             <stop offset="100%" stopColor="#7355EA" stopOpacity="0" />
           </radialGradient>
@@ -51,7 +56,7 @@ export function HeroBackgroundVectors() {
         {/* Main Flight Path 1 */}
         <path
           d="M -100,750 C 250,720 500,550 780,320 C 1020,120 1280,80 1550,60"
-          stroke="url(#vector-grad-primary)"
+          stroke={`url(#${gradPrimaryId})`}
           strokeWidth="1.75"
           fill="none"
         />
@@ -59,7 +64,7 @@ export function HeroBackgroundVectors() {
         {/* Parallel Offset Flight Path 2 */}
         <path
           d="M -80,780 C 270,750 520,580 800,350 C 1040,150 1300,110 1570,90"
-          stroke="url(#vector-grad-primary)"
+          stroke={`url(#${gradPrimaryId})`}
           strokeWidth="1"
           strokeDasharray="6 6"
           fill="none"
@@ -69,7 +74,7 @@ export function HeroBackgroundVectors() {
         {/* Counter Ascent Curve 3 */}
         <path
           d="M 100,850 C 350,600 650,480 1050,380 C 1300,320 1480,240 1600,180"
-          stroke="url(#vector-grad-secondary)"
+          stroke={`url(#${gradSecondaryId})`}
           strokeWidth="1.25"
           fill="none"
         />

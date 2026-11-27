@@ -24,6 +24,7 @@ import {
   Compass,
 } from "lucide-react";
 import { ToolsHubNav } from "./ToolsHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export interface CareerTool {
   id: string;
@@ -349,7 +350,9 @@ export function AllToolsWorkspace() {
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* ── Editorial Header Banner ── */}
-        <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] p-6 sm:p-10 shadow-sm mb-10">
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-sm mb-10">
+          <HomeHeroBackdrop />
+          <div className="relative z-10">
           <div className="max-w-3xl space-y-4 text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
@@ -449,6 +452,7 @@ export function AllToolsWorkspace() {
                 );
               })}
             </div>
+          </div>
           </div>
         </section>
 

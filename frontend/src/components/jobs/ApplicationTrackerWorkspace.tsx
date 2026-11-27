@@ -34,6 +34,7 @@ import {
   ApplicationCreateParams,
 } from "@/src/lib/services/applicationsService";
 import { JobsHubNav } from "./JobsHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export type ApplicationStage =
   | "Saved"
@@ -395,57 +396,60 @@ export function ApplicationTrackerWorkspace() {
       />
 
       {/* ── 02. HEADER BANNER ── */}
-      <div className="bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E2FF] p-5 sm:p-8 lg:p-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6 overflow-hidden">
-        <div className="max-w-3xl space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
-              Visual Pipeline Tracker
-            </span>
-            <span className="text-xs font-bold text-[#51607A]">
-              {activePipelineTotal} Active Stage Opportunities
-            </span>
+      <section className="relative isolate overflow-hidden bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E2FF] p-5 sm:p-8 lg:p-10 shadow-xs">
+        <HomeHeroBackdrop />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-3xl space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
+                Visual Pipeline Tracker
+              </span>
+              <span className="text-xs font-bold text-[#51607A]">
+                {activePipelineTotal} Active Stage Opportunities
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+              Application Tracker Pipeline
+            </h1>
+            <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+              Monitor and manage your recruitment progression across all hiring stages. Drag or advance positions, record interview takeaways, and maintain strict follow-up discipline.
+            </p>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
-            Application Tracker Pipeline
-          </h1>
-          <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
-            Monitor and manage your recruitment progression across all hiring stages. Drag or advance positions, record interview takeaways, and maintain strict follow-up discipline.
-          </p>
-        </div>
+          <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto font-['General_Sans',sans-serif]">
+            <div className="relative flex-1 sm:w-64 min-w-[140px]">
+              <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search pipeline..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:bg-white focus:border-[#6941F5]"
+              />
+            </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto font-['General_Sans',sans-serif]">
-          <div className="relative flex-1 sm:w-64 min-w-[140px]">
-            <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search pipeline..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:bg-white focus:border-[#6941F5]"
-            />
+            <button
+              type="button"
+              onClick={loadData}
+              disabled={refreshing}
+              className="p-2 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+              title="Refresh application data"
+            >
+              <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsAddModalOpen(true)}
+              className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer shrink-0"
+            >
+              <Plus size={15} />
+              <span>Track Application</span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={loadData}
-            disabled={refreshing}
-            className="p-2 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
-            title="Refresh application data"
-          >
-            <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsAddModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer shrink-0"
-          >
-            <Plus size={15} />
-            <span>Track Application</span>
-          </button>
         </div>
-      </div>
+      </section>
 
       {/* ── 03. PIPELINE BOARD COLUMNS ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-start">

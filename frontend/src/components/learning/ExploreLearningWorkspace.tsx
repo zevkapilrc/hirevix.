@@ -38,7 +38,7 @@ import { PROJECT_CATALOG } from "@/src/modules/learning/data/projectCatalog";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { LearningResource, ProjectBrief } from "@/src/modules/learning/types";
 import { LearningHubNav } from "./LearningHubNav";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { CoursePlayerModal } from "./CoursePlayerModal";
 import { AssessmentQuizModal } from "./AssessmentQuizModal";
 import { ProjectSubmissionModal } from "./ProjectSubmissionModal";
@@ -207,8 +207,8 @@ export function ExploreLearningWorkspace() {
       <LearningHubNav activeTab="explore" targetRole={targetRole} />
 
       {/* ── 02. LEARNING DISCOVERY HERO ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative overflow-hidden">
-        <HeroPatternOverlay opacity={0.18} />
+      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative isolate overflow-hidden">
+        <HomeHeroBackdrop />
 
         <div className="relative z-10 space-y-6">
           <div className="max-w-3xl space-y-2">

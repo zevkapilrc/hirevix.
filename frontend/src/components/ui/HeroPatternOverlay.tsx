@@ -44,4 +44,48 @@ export function HeroPatternOverlay({
   );
 }
 
+export interface HomeHeroBackdropProps {
+  className?: string;
+  opacity?: number;
+  variant?: "auto" | "light" | "dark";
+}
+
+/**
+ * HomeHeroBackdrop
+ * Clean Home Page hero atmospheric background layer shared across every page hero section:
+ * aurora glow mesh, subtle cyber grid, soft violet & peach ambient glow orbs,
+ * and the calibrated 18% black trellis architectural pattern overlay (with zero noisy SVG curves/text).
+ * Always mount inside a `relative isolate overflow-hidden bg-white` hero container
+ * with foreground content inside `relative z-10`.
+ */
+export function HomeHeroBackdrop({
+  className = "",
+  opacity = 0.18,
+  variant = "auto",
+}: HomeHeroBackdropProps) {
+  return (
+    <div
+      className={`absolute inset-0 pointer-events-none overflow-hidden select-none z-0 ${className}`}
+      aria-hidden="true"
+    >
+      <div className="bg-aurora-glow" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-cyber-grid pointer-events-none opacity-20 z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[-100px] left-[-60px] w-[620px] h-[620px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none z-0"
+        style={{ willChange: "transform", transform: "translateZ(0)" }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[80px] right-[-80px] w-[680px] h-[680px] bg-peach/12 rounded-full blur-[150px] pointer-events-none z-0"
+        style={{ willChange: "transform", transform: "translateZ(0)" }}
+        aria-hidden="true"
+      />
+      <HeroPatternOverlay opacity={opacity} variant={variant} />
+    </div>
+  );
+}
+
 export default HeroPatternOverlay;

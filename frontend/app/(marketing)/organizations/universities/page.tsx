@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   Button,
   Card,
@@ -43,93 +44,96 @@ export default function UniversitiesPage() {
     <div className="min-h-screen bg-white text-[#120D2B] font-sans selection:bg-[#FAF8FF] selection:text-[#6941F5]">
       <MarketingNavbar />
 
-      <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-16 sm:py-24 text-left">
+      <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-12 sm:py-16 text-left">
         {/* Hero Section with Book a Demo Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
-          <div className="lg:col-span-7">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#3D66A8] font-semibold">
-              Higher Education & Placement Cells
-            </span>
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#120D2B] mt-2 tracking-tight leading-[1.15]">
-              Empower your campus placement cell with <span className="text-[#17143F] italic">cohort ATS readiness.</span>
-            </h1>
-            <p className="text-base text-[#6B6585] mt-4 max-w-xl leading-relaxed">
-              Scan thousands of student resumes in seconds. Identify department-level skill gaps, benchmark against corporate requisitions, and boost your university&apos;s verified placement rate.
-            </p>
-
-            <div className="mt-8 flex items-center gap-6 text-xs text-[#6B6585]">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#1F8A5B]" />
-                <span>Batch PDF upload</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#1F8A5B]" />
-                <span>FERPA & Indian DPDP compliant</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Book a Demo Form Card */}
-          <div className="lg:col-span-5">
-            <Card padding="lg" className="bg-white border-[#CFD7E2] shadow-md">
-              <h3 className="font-display font-bold text-xl text-[#120D2B] mb-1">
-                Book a Campus Demo
-              </h3>
-              <p className="text-xs text-[#6B6585] mb-6">
-                Speak directly with our academic partnerships lead.
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-20">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#3D66A8] font-semibold">
+                Higher Education &amp; Placement Cells
+              </span>
+              <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#120D2B] mt-2 tracking-tight leading-[1.15]">
+                Empower your campus placement cell with <span className="text-[#17143F] italic">cohort ATS readiness.</span>
+              </h1>
+              <p className="text-base text-[#6B6585] mt-4 max-w-xl leading-relaxed">
+                Scan thousands of student resumes in seconds. Identify department-level skill gaps, benchmark against corporate requisitions, and boost your university&apos;s verified placement rate.
               </p>
 
-              {submitted ? (
-                <div className="p-6 bg-[#F0FAF4] rounded-card border border-[#D0F0DE] text-center space-y-2">
-                  <CheckCircle2 className="w-8 h-8 text-[#1F8A5B] mx-auto" />
-                  <h4 className="font-bold text-sm text-[#120D2B]">Demo Request Received</h4>
-                  <p className="text-xs text-[#4A3F45]">
-                    We will contact you at {formData.email} within 24 hours to schedule a live cohort walkthrough.
-                  </p>
+              <div className="mt-8 flex items-center gap-6 text-xs text-[#6B6585]">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#1F8A5B]" />
+                  <span>Batch PDF upload</span>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <Input
-                    label="Full Name"
-                    placeholder="Prof. Ramesh Sundaram"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  />
-                  <Input
-                    label="Official Institutional Email"
-                    placeholder="placement@university.edu.in"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  />
-                  <Input
-                    label="Institution Name"
-                    placeholder="e.g. National Institute of Technology"
-                    required
-                    value={formData.institution}
-                    onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
-                  />
-                  <Select
-                    label="Annual Batch Size"
-                    options={[
-                      { value: "under-500", label: "Under 500 Students" },
-                      { value: "500-2000", label: "500 – 2,000 Students" },
-                      { value: "2000-5000", label: "2,000 – 5,000 Students" },
-                      { value: "5000+", label: "5,000+ Students" },
-                    ]}
-                    value={formData.studentCount}
-                    onChange={(e) => setFormData({ ...formData, studentCount: e.target.value })}
-                  />
-                  <Button variant="primary" size="lg" type="submit" className="w-full mt-2">
-                    Request campus demo
-                  </Button>
-                </form>
-              )}
-            </Card>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#1F8A5B]" />
+                  <span>FERPA &amp; Indian DPDP compliant</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Book a Demo Form Card */}
+            <div className="lg:col-span-5">
+              <Card padding="lg" className="bg-white border-[#CFD7E2] shadow-md">
+                <h3 className="font-display font-bold text-xl text-[#120D2B] mb-1">
+                  Book a Campus Demo
+                </h3>
+                <p className="text-xs text-[#6B6585] mb-6">
+                  Speak directly with our academic partnerships lead.
+                </p>
+
+                {submitted ? (
+                  <div className="p-6 bg-[#F0FAF4] rounded-card border border-[#D0F0DE] text-center space-y-2">
+                    <CheckCircle2 className="w-8 h-8 text-[#1F8A5B] mx-auto" />
+                    <h4 className="font-bold text-sm text-[#120D2B]">Demo Request Received</h4>
+                    <p className="text-xs text-[#4A3F45]">
+                      We will contact you at {formData.email} within 24 hours to schedule a live cohort walkthrough.
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <Input
+                      label="Full Name"
+                      placeholder="Prof. Ramesh Sundaram"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    />
+                    <Input
+                      label="Official Institutional Email"
+                      placeholder="placement@university.edu.in"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
+                    <Input
+                      label="Institution Name"
+                      placeholder="e.g. National Institute of Technology"
+                      required
+                      value={formData.institution}
+                      onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
+                    />
+                    <Select
+                      label="Annual Batch Size"
+                      options={[
+                        { value: "under-500", label: "Under 500 Students" },
+                        { value: "500-2000", label: "500 – 2,000 Students" },
+                        { value: "2000-5000", label: "2,000 – 5,000 Students" },
+                        { value: "5000+", label: "5,000+ Students" },
+                      ]}
+                      value={formData.studentCount}
+                      onChange={(e) => setFormData({ ...formData, studentCount: e.target.value })}
+                    />
+                    <Button variant="primary" size="lg" type="submit" className="w-full mt-2">
+                      Request campus demo
+                    </Button>
+                  </form>
+                )}
+              </Card>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Mock Placement-Cell Dashboard Preview */}
         <section className="my-20">

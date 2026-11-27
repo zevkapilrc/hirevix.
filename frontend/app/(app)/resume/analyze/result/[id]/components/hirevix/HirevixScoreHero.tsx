@@ -15,6 +15,7 @@ import {
   Sparkles,
   Columns,
 } from "lucide-react";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export type ViewMode = "studio" | "report" | "recruiter" | "ats";
 
@@ -122,8 +123,9 @@ export function HirevixScoreHero({
   ];
 
   return (
-    <section className="bg-white border-b border-slate-200 py-6 px-4 sm:px-6 lg:px-12 select-none">
-      <div className="max-w-[1400px] mx-auto space-y-5">
+    <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF] py-6 px-4 sm:px-6 lg:px-12 select-none">
+      <HomeHeroBackdrop />
+      <div className="max-w-[1400px] mx-auto space-y-5 relative z-10">
         {/* Main Hero Diagnostic Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           

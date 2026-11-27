@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   JOB_DESCRIPTIONS_REGISTRY,
   JobDescriptionTemplate,
@@ -218,23 +219,26 @@ ${jd.atsKeywords.join(", ")}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         
         {/* ── 01. HEADER SECTION ── */}
-        <div className="max-w-3xl mb-10 text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold tracking-wider uppercase mb-4">
-            <Briefcase className="w-3.5 h-3.5 text-[#6941F5]" />
-            <span>Job Description Frameworks & Requisition Intelligence</span>
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-10 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold tracking-wider uppercase mb-4">
+              <Briefcase className="w-3.5 h-3.5 text-[#6941F5]" />
+              <span>Job Description Frameworks &amp; Requisition Intelligence</span>
+            </div>
+
+            <h1
+              className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-[1.15] mb-4 text-balance"
+              style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+            >
+              Create clearer job descriptions.
+            </h1>
+
+            <p className="font-sans text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl text-balance m-0">
+              Explore structured job description formats that communicate responsibilities, expectations and required skills.
+            </p>
           </div>
-
-          <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-[1.15] mb-4 text-balance"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
-          >
-            Create clearer job descriptions.
-          </h1>
-
-          <p className="font-sans text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl text-balance">
-            Explore structured job description formats that communicate responsibilities, expectations and required skills.
-          </p>
-        </div>
+        </section>
 
         {/* ── 02. VIEW SWITCHER (Job Descriptions vs Application Scripts) ── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E9E2FF] mb-8">

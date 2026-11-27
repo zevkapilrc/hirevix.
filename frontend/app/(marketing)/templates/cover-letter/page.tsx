@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   COVER_LETTER_TEMPLATES_REGISTRY,
   CoverLetterTemplateMetadata,
@@ -129,34 +130,37 @@ export default function CoverLetterTemplatesPage() {
         </nav>
 
         {/* ── SECTION 3: TEMPLATE GALLERY HEADER ── */}
-        <div className="mb-10 text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold uppercase tracking-wider mb-3">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
-            <span>8 Enterprise Cover Letter Layouts</span>
-          </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E9E2FF]">
-            <div className="max-w-3xl">
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-tight m-0">
-                Make your introduction count.
-              </h1>
-              <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 leading-relaxed m-0">
-                Choose a professional cover letter design that helps communicate your experience, motivation and strengths. Structured for linear ATS parsing and human recruiter engagement, with zero generic filler.
-              </p>
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-10 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold uppercase tracking-wider mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
+              <span>8 Enterprise Cover Letter Layouts</span>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => handleUseTemplate("cl-modern-executive")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-soft-sm cursor-pointer"
-              >
-                <span>Open Cover Letter Builder</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="max-w-3xl">
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-tight m-0">
+                  Make your introduction count.
+                </h1>
+                <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 leading-relaxed m-0">
+                  Choose a professional cover letter design that helps communicate your experience, motivation and strengths. Structured for linear ATS parsing and human recruiter engagement, with zero generic filler.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleUseTemplate("cl-modern-executive")}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-soft-sm cursor-pointer"
+                >
+                  <span>Open Cover Letter Builder</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* ── SECTION 4: CATEGORY NAVIGATION & CONTROLS ── */}
         <div className="space-y-4 mb-8 text-left">

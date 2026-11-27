@@ -11,6 +11,7 @@ import {
   Layers,
 } from "lucide-react";
 import { ToolsHubNav } from "./ToolsHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 interface SprintPlan {
   track: string;
@@ -66,37 +67,40 @@ export function LearningToolsWorkspace() {
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E9E2FF] mb-8 text-left">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-              <span>Continuous Learning & Capstone Planning</span>
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs mb-8 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+                <span>Continuous Learning &amp; Capstone Planning</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                Focused Skill Sprint &amp; Capstone Planner
+              </h1>
+              <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
+                Turn theoretical coursework into concrete production deliverables mapped to your weekly time budget.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
-              Focused Skill Sprint & Capstone Planner
-            </h1>
-            <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
-              Turn theoretical coursework into concrete production deliverables mapped to your weekly time budget.
-            </p>
-          </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/learning/paths"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>Explore Learning Paths</span>
-            </Link>
-            <Link
-              href="/learning/courses"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Verified Courses</span>
-            </Link>
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                href="/learning/paths"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
+              >
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Explore Learning Paths</span>
+              </Link>
+              <Link
+                href="/learning/courses"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Verified Courses</span>
+              </Link>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Sprint Configuration & Blueprint */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">

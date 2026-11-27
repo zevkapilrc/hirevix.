@@ -44,6 +44,7 @@ import { useSavedJobsStore } from "@/src/store/useSavedJobsStore";
 import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { PersonalizedRecommendationsWidget } from "./PersonalizedRecommendationsWidget";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export function HirevixMasterDashboard() {
   const { user } = useFirebaseAuth();
@@ -183,8 +184,8 @@ export function HirevixMasterDashboard() {
         <AccountHubNav activeTab="dashboard" subscriptionState={userPlan === "Free" ? null : "active"} />
 
         {/* ── SECTION 1: HEADER / HERO & QUICK ACTIONS ── */}
-        <section className="mt-4 rounded-3xl bg-gradient-to-br from-[#FAF8FF] via-[#FFFFFF] to-[#F5F1FF] border border-[#E9E2FF] p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#6941F5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <section className="mt-4 rounded-3xl bg-white border border-[#E9E2FF] p-6 sm:p-8 lg:p-10 shadow-sm relative isolate overflow-hidden">
+          <HomeHeroBackdrop />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]/80">
             <div className="space-y-2">

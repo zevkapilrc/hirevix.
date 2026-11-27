@@ -26,6 +26,7 @@ import { CANONICAL_PLANS, resolvePlanConfig } from "@/src/lib/constants/plans";
 import QRPaymentModal from "@/src/components/payment/QRPaymentModal";
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
 import { AccountHubNav } from "./AccountHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 
 export function BillingWorkspace() {
@@ -184,40 +185,43 @@ export function BillingWorkspace() {
 
         <div className="space-y-8">
           {/* Header */}
-          <div className="pb-4 border-b border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
-                Subscription, Billing &amp; Payments
-              </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
-                Server-verified plan status, UPI payment submissions, transaction references (UTR), and renewal details.
-              </p>
-            </div>
+          <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs">
+            <HomeHeroBackdrop />
+            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                  Subscription, Billing &amp; Payments
+                </h1>
+                <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
+                  Server-verified plan status, UPI payment submissions, transaction references (UTR), and renewal details.
+                </p>
+              </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={fetchBillingData}
-                disabled={loading}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] cursor-pointer"
-              >
-                <RefreshCw
-                  className={`w-3.5 h-3.5 ${
-                    loading ? "animate-spin text-[#6941F5]" : "text-[#51607A]"
-                  }`}
-                />
-                <span>Refresh</span>
-              </button>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={fetchBillingData}
+                  disabled={loading}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] cursor-pointer"
+                >
+                  <RefreshCw
+                    className={`w-3.5 h-3.5 ${
+                      loading ? "animate-spin text-[#6941F5]" : "text-[#51607A]"
+                    }`}
+                  />
+                  <span>Refresh</span>
+                </button>
 
-              <Link
-                href="/usage"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] no-underline"
-              >
-                <Activity className="w-3.5 h-3.5" />
-                <span>Usage &amp; Quotas</span>
-              </Link>
+                <Link
+                  href="/usage"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] no-underline"
+                >
+                  <Activity className="w-3.5 h-3.5" />
+                  <span>Usage &amp; Quotas</span>
+                </Link>
+              </div>
             </div>
-          </div>
+          </section>
 
           {/* Action Required Alert Banner */}
           {actionRequiredPayment && (

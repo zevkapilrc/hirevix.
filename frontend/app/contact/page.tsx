@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { HirevixPublicNavbar } from "@/src/components/layout/HirevixPublicNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 // ── EXACT FOUR VERIFIED CONTACT CATEGORIES ──
 export type ContactCategory = "GENERAL" | "TECHNICAL" | "BILLING" | "ENTERPRISE";
@@ -337,12 +338,8 @@ export default function ContactPage() {
 
       <main className="flex-1" data-hydrated={isHydrated}>
         {/* ── 1. HERO SECTION ── */}
-        <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20 border-b border-[#E9E2FF]/80 bg-linear-to-b from-white via-[#FAF8FF] to-[#FAF8FF]">
-          {/* Subtle glow accents */}
-          <div
-            className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#6941F5]/5 blur-[120px] pointer-events-none rounded-full"
-            aria-hidden="true"
-          />
+        <section className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20 border-b border-[#E9E2FF] bg-white">
+          <HomeHeroBackdrop />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             {/* Pill Badge */}

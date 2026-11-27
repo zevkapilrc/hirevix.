@@ -43,6 +43,7 @@ function GithubIcon({ className }: { className?: string }) {
 }
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   PERSONAL_BRANDING_REGISTRY,
   PROFESSIONAL_SUMMARIES_REGISTRY,
@@ -310,43 +311,46 @@ export default function ProfessionalBrandingWorkspacePage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         
         {/* ── 01. HEADER SECTION ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#E9E2FF] text-left">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold tracking-wider uppercase mb-4">
-              <Share2 className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Professional Identity & Multi-Channel Career Branding</span>
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-10 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold tracking-wider uppercase mb-4">
+                <Share2 className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Professional Identity &amp; Multi-Channel Career Branding</span>
+              </div>
+
+              <h1
+                className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-[1.15] mb-4 text-balance"
+                style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+              >
+                Build a professional identity that speaks for you.
+              </h1>
+
+              <p className="font-sans text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl text-balance m-0">
+                Create consistent, recruiter-calibrated professional narratives across LinkedIn, GitHub, portfolios, and executive bios.
+              </p>
             </div>
 
-            <h1
-              className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-[1.15] mb-4 text-balance"
-              style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
-            >
-              Build a professional identity that speaks for you.
-            </h1>
-
-            <p className="font-sans text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl text-balance">
-              Create consistent, recruiter-calibrated professional narratives across LinkedIn, GitHub, portfolios, and executive bios.
-            </p>
+            {/* Quick Profile Synchronizer Button */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
+              {syncedFromStorage && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFDF5] border border-[#ECFDF5] text-[#10B981] text-xs font-medium">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Synced from Resume Data</span>
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsProfileDrawerOpen(true)}
+                className="px-4 py-2.5 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] hover:bg-white text-xs font-semibold text-[#17143F] hover:border-[#6941F5] flex items-center gap-2 transition-all cursor-pointer shadow-xs"
+              >
+                <User className="w-3.5 h-3.5 text-[#6941F5]" />
+                <span>Customize Profile Variables ({profile.name.split(" ")[0]})</span>
+              </button>
+            </div>
           </div>
-
-          {/* Quick Profile Synchronizer Button */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
-            {syncedFromStorage && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFDF5] border border-[#ECFDF5] text-[#10B981] text-xs font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Synced from Resume Data</span>
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => setIsProfileDrawerOpen(true)}
-              className="px-4 py-2.5 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] hover:bg-white text-xs font-semibold text-[#17143F] hover:border-[#6941F5] flex items-center gap-2 transition-all cursor-pointer shadow-xs"
-            >
-              <User className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Customize Profile Variables ({profile.name.split(" ")[0]})</span>
-            </button>
-          </div>
-        </div>
+        </section>
 
         {/* ── 02. PRIMARY WORKSPACE NAVIGATION TABS ── */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 border-b border-[#E9E2FF]">

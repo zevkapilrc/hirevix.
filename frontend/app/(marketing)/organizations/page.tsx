@@ -5,27 +5,33 @@ import Link from "next/link";
 import { School, Building2, ArrowRight, ShieldCheck, CheckCircle2, Users, FileCheck2, BarChart3 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export default function OrganizationsHubPage() {
   return (
     <div className="min-h-screen bg-white text-[#172B45] font-sans selection:bg-[#FAF8FF] selection:text-[#6941F5]">
       <MarketingNavbar />
 
-      <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-14 pb-24 text-left">
-        {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-[11px] font-mono font-medium text-[#17143F] mb-4">
-          <span>INSTITUTIONAL & CAMPUS SOLUTIONS</span>
-        </div>
+      <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-10 pb-24 text-left">
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-12">
+          <HomeHeroBackdrop />
+          <div className="relative z-10">
+            {/* Eyebrow */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-[11px] font-mono font-medium text-[#17143F] mb-4">
+              <span>INSTITUTIONAL &amp; CAMPUS SOLUTIONS</span>
+            </div>
 
-        {/* Header */}
-        <div className="pb-10 border-b border-[#E5EAF1] mb-12">
-          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#172B45] tracking-tight leading-[1.08] max-w-3xl">
-            Cohort intelligence for <span className="italic font-serif text-[#17143F]">campuses and recruiters.</span>
-          </h1>
-          <p className="text-base sm:text-lg text-[#536174] mt-4 max-w-2xl leading-relaxed">
-            Equip student batches with deterministic ATS pass rates before day-1 placement drives, and help talent acquisition teams verify candidate claims with zero resume fluff.
-          </p>
-        </div>
+            {/* Header */}
+            <div>
+              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#172B45] tracking-tight leading-[1.08] max-w-3xl">
+                Cohort intelligence for <span className="italic font-serif text-[#17143F]">campuses and recruiters.</span>
+              </h1>
+              <p className="text-base sm:text-lg text-[#536174] mt-4 max-w-2xl leading-relaxed">
+                Equip student batches with deterministic ATS pass rates before day-1 placement drives, and help talent acquisition teams verify candidate claims with zero resume fluff.
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* ── Asymmetric 7/5 Grid for Institutional Tracks ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">

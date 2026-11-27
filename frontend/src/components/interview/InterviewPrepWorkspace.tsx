@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { InterviewHubNav } from "./InterviewHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useResume } from "@/src/context/ResumeContext";
 import { generatePersonalizedPreparationPlan } from "@/src/modules/interview/services/interviewIntelligenceEngine";
@@ -282,7 +283,9 @@ export function InterviewPrepWorkspace() {
       <InterviewHubNav activeTab="prep" targetRole={targetRole} />
 
       {/* ── 01. EDITORIAL HEADER & PREPARATION STUDIO ── */}
-      <section className="p-6 sm:p-8 rounded-[28px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] shadow-xs">
+      <section className="relative isolate overflow-hidden p-6 sm:p-8 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs">
+        <HomeHeroBackdrop />
+        <div className="relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
@@ -339,6 +342,7 @@ export function InterviewPrepWorkspace() {
               {item.label}
             </button>
           ))}
+        </div>
         </div>
       </section>
 

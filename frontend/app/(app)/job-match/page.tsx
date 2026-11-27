@@ -24,6 +24,7 @@ import { useSavedJobsStore, SavedJobRecord } from "@/src/store/useSavedJobsStore
 import { CompanyLogo } from "@/src/components/jobs/CompanyLogo";
 import { MarketingNavbar } from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   INDIAN_STATES_AND_UTS,
   POPULAR_LOCATIONS,
@@ -530,10 +531,8 @@ export default function UniversalJobMatchPage() {
 
       <main className="flex-1 pb-24">
         {/* ── 1. ULTRA-PREMIUM HERO & COMMAND CENTER ── */}
-        <section className="relative pt-10 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FAF8FF] via-[#FAF9F7] to-[#F8FAFC] border-b border-[#FAF8FF] overflow-hidden">
-          {/* Ambient Glows */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#6941F5]/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute top-10 left-10 w-72 h-72 bg-sky-500/5 rounded-full blur-3xl pointer-events-none" />
+        <section className="relative isolate pt-10 pb-12 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#E9E2FF] overflow-hidden">
+          <HomeHeroBackdrop />
 
           <div className="max-w-[1680px] w-full mx-auto relative z-10 space-y-7">
             {/* Top Navigation Strip */}

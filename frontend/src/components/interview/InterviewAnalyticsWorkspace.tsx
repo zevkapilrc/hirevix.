@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { InterviewHubNav } from "./InterviewHubNav";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export function InterviewAnalyticsWorkspace() {
   const { profile } = useCareerProfileStore();
@@ -182,8 +182,8 @@ export function InterviewAnalyticsWorkspace() {
       <InterviewHubNav activeTab="analytics" targetRole={targetRole} readinessScore={overallScore} />
 
       {/* ── 01. EDITORIAL HEADER & HERO ── */}
-      <section className="p-6 sm:p-8 rounded-[28px] bg-gradient-to-r from-[#FAF8FF] via-[#F8F7FF] to-white border border-[#E9E2FF] shadow-xs relative overflow-hidden">
-        <HeroPatternOverlay opacity={0.18} />
+      <section className="p-6 sm:p-8 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs relative isolate overflow-hidden">
+        <HomeHeroBackdrop />
 
         <div className="relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">

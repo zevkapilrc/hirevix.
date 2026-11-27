@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { TemplateMetadata } from "@/src/modules/templates/types/template-types";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
@@ -163,40 +164,43 @@ export default function ResumeTemplatesGalleryPage() {
         </nav>
 
         {/* ── SECTION 3: TEMPLATE GALLERY HEADER ── */}
-        <div className="mb-10 text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold uppercase tracking-wider mb-3">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
-            <span>15 Production ATS-Calibrated Layouts</span>
-          </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E9E2FF]">
-            <div className="max-w-3xl">
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-tight m-0">
-                Find a resume design that feels like you.
-              </h1>
-              <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 leading-relaxed m-0">
-                Explore thoughtfully designed resume templates that help present your experience with clarity and confidence. Every layout satisfies enterprise Workday, Greenhouse, Taleo, and Lever parsing requirements without visual compromise.
-              </p>
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-10 text-left">
+          <HomeHeroBackdrop />
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold uppercase tracking-wider mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
+              <span>15 Production ATS-Calibrated Layouts</span>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                href="/resume/analyze"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] bg-white hover:bg-[#FAF8FF] text-[#17143F] text-xs font-semibold transition-all shadow-2xs"
-              >
-                <span>Audit existing resume first</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => handleUseTemplate("double-column")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-soft-sm cursor-pointer"
-              >
-                <span>Open Resume Builder</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="max-w-3xl">
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-tight m-0">
+                  Find a resume design that feels like you.
+                </h1>
+                <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 leading-relaxed m-0">
+                  Explore thoughtfully designed resume templates that help present your experience with clarity and confidence. Every layout satisfies enterprise Workday, Greenhouse, Taleo, and Lever parsing requirements without visual compromise.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <Link
+                  href="/resume/analyze"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] bg-white hover:bg-[#FAF8FF] text-[#17143F] text-xs font-semibold transition-all shadow-2xs"
+                >
+                  <span>Audit existing resume first</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => handleUseTemplate("double-column")}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-soft-sm cursor-pointer"
+                >
+                  <span>Open Resume Builder</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* ── SECTION 4: TEMPLATE CATEGORY NAVIGATION & CONTROLS ── */}
         <div className="space-y-4 mb-8 text-left">
