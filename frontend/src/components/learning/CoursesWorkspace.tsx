@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   BookOpen,
   Search,
@@ -52,6 +53,7 @@ const ACCESS_TYPES = [
 const DIFFICULTIES = ["All", "beginner", "intermediate", "advanced"];
 
 export function CoursesWorkspace() {
+  const searchParams = useSearchParams();
   const {
     toggleSaveResource,
     isResourceSaved,
@@ -60,13 +62,49 @@ export function CoursesWorkspace() {
     completedLessonIds,
   } = useLearningStore();
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("All");
-  const [selectedAccessType, setSelectedAccessType] = useState("all");
+  const initialCategory = searchParams?.get("category");
+  const initialAccessType = searchParams?.get("access_type");
+  const initialDifficulty = searchParams?.get("difficulty");
+  const initialSearch = searchParams?.get("search");
+
+  const [searchQuery, setSearchQuery] = useState(initialSearch || "");
+  const [selectedCategory, setSelectedCategory] = useState(
+    initialCategory && CATEGORIES.includes(initialCategory) ? initialCategory : "All"
+  );
+  const [selectedDifficulty, setSelectedDifficulty] = useState(
+    initialDifficulty && DIFFICULTIES.includes(initialDifficulty) ? initialDifficulty : "All"
+  );
+  const [selectedAccessType, setSelectedAccessType] = useState(
+    initialAccessType && ACCESS_TYPES.some((a) => a.value === initialAccessType)
+      ? initialAccessType
+      : "all"
+  );
   const [sortBy, setSortBy] = useState("popular");
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize] = useState(12);
+
+  useEffect(() => {
+    const cat = searchParams?.get("category");
+    const acc = searchParams?.get("access_type");
+    const diff = searchParams?.get("difficulty");
+    const q = searchParams?.get("search");
+    if (cat && CATEGORIES.includes(cat)) {
+      setSelectedCategory(cat);
+      setCurrentPage(1);
+    }
+    if (acc && ACCESS_TYPES.some((a) => a.value === acc)) {
+      setSelectedAccessType(acc);
+      setCurrentPage(1);
+    }
+    if (diff && DIFFICULTIES.includes(diff)) {
+      setSelectedDifficulty(diff);
+      setCurrentPage(1);
+    }
+    if (typeof q === "string" && q.length > 0) {
+      setSearchQuery(q);
+      setCurrentPage(1);
+    }
+  }, [searchParams]);
 
   // API State
   const [courses, setCourses] = useState<LearningResource[]>([]);

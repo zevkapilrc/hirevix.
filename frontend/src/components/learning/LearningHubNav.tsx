@@ -63,7 +63,7 @@ export function LearningHubNav({ activeTab, targetRole }: Props) {
       label: "Categories",
       href: "/learning/categories",
       icon: Layers,
-      count: 6,
+      count: 8,
       description: "Browsable engineering taxonomy across core technical domains",
     },
     {

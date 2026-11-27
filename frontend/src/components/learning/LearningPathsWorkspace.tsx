@@ -28,7 +28,7 @@ import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export function LearningPathsWorkspace() {
   const searchParams = useSearchParams();
-  const pathParam = searchParams?.get("id");
+  const pathParam = searchParams?.get("path") || searchParams?.get("id");
 
   const {
     activePathId,
