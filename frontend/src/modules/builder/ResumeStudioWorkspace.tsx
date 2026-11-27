@@ -406,7 +406,17 @@ export function ResumeStudioWorkspace() {
   // Keyboard Shortcuts (Ctrl+Z, Ctrl+Y, Ctrl+P)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditingText = Boolean(
+        target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
+            target.isContentEditable)
+      );
+
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        if (isEditingText) return;
         e.preventDefault();
         if (e.shiftKey) {
           if (canRedo) redo();
@@ -414,6 +424,7 @@ export function ResumeStudioWorkspace() {
           if (canUndo) undo();
         }
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        if (isEditingText) return;
         e.preventDefault();
         if (canRedo) redo();
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
@@ -528,7 +539,9 @@ export function ResumeStudioWorkspace() {
               setIsContentPanelOpen(false);
               setIsRightPanelOpen(false);
             }}
-            className="lg:hidden absolute inset-0 bg-[#0F172A]/25 backdrop-blur-[1px] z-30"
+            onWheel={(e) => e.stopPropagation()}
+            data-lenis-prevent="true"
+            className="lg:hidden absolute inset-0 bg-[#0F172A]/25 backdrop-blur-[1px] z-30 overscroll-none touch-none"
             aria-hidden="true"
           />
         )}

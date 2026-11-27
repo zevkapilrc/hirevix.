@@ -40,6 +40,7 @@ import {
 } from "@/src/modules/templates/components/CoverLetterTemplateRenderer";
 import { COVER_LETTER_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/cover-letter-registry";
 import { useResume } from "@/src/context/ResumeContext";
+import { useModalScrollLock } from "@/src/modules/builder/hooks/useModalScrollLock";
 
 type LetterSectionTab =
   | "target"
@@ -118,7 +119,10 @@ export function CoverLetterShell() {
   const [activeSuggestion, setActiveSuggestion] = useState<ContextualSuggestion | null>(null);
   const tabsScrollRef = useRef<HTMLDivElement>(null);
   const canvasBoxRef = useRef<HTMLDivElement>(null);
+  const suggestionOverlayRef = useRef<HTMLDivElement>(null);
   const [canvasHeight, setCanvasHeight] = useState<number>(1123);
+
+  useModalScrollLock(Boolean(activeSuggestion), () => setActiveSuggestion(null), suggestionOverlayRef);
 
   useEffect(() => {
     const el = canvasBoxRef.current;
@@ -1051,9 +1055,11 @@ export function CoverLetterShell() {
       {/* ── CONTEXTUAL REVISION SUGGESTION MODAL ── */}
       {activeSuggestion && (
         <div
+          ref={suggestionOverlayRef}
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+          data-lenis-prevent="true"
+          className="fixed inset-0 z-[70] bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overscroll-none"
           onClick={() => setActiveSuggestion(null)}
         >
           <div

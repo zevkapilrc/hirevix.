@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   X,
   Lock,
@@ -217,15 +218,9 @@ export function RearrangeSectionsModal({
   } | null>(null);
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
   const [dragOverCol, setDragOverCol] = useState<"left" | "right" | null>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, onClose]);
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   const totalPages = useMemo(() => {
     const pages = paginateResumeData(resumeData, templateId, spacing, margins, {
@@ -584,11 +579,13 @@ export function RearrangeSectionsModal({
 
   return (
     <div
+      ref={overlayRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="rearrange-sections-title"
+      data-lenis-prevent="true"
       onClick={onClose}
-      className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[70] flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[70] flex items-center justify-center p-3 sm:p-4 overscroll-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -674,7 +671,7 @@ export function RearrangeSectionsModal({
         {/* Scrollable Mini A4 Sheet Wireframe */}
         <div
           data-lenis-prevent="true"
-          className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4 flex flex-col items-center bg-[#F8FAFC]"
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 flex flex-col items-center bg-[#F8FAFC]"
           style={{
             backgroundImage: "radial-gradient(#CBD5E1 1.1px, transparent 1.1px)",
             backgroundSize: "16px 16px",

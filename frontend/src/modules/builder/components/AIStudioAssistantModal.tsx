@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   Sparkles,
   Check,
@@ -44,6 +45,9 @@ export function AIStudioAssistantModal({
   const [improvedText, setImprovedText] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   useEffect(() => {
     if (isOpen && originalText) {
@@ -52,15 +56,6 @@ export function AIStudioAssistantModal({
       generateSuggestion(originalText, initialMode);
     }
   }, [isOpen, originalText, initialMode]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [isOpen, onClose]);
 
   const generateSuggestion = (text: string, currentMode: AIStudioMode) => {
     setIsGenerating(true);
@@ -80,12 +75,18 @@ export function AIStudioAssistantModal({
 
   return (
     <div
+      ref={overlayRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="ai-assistant-title"
-      className="fixed inset-0 bg-[#0E0C22]/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-[#0E0C22]/50 backdrop-blur-xs z-[70] flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200 overscroll-none"
     >
-      <div className="bg-white rounded-2xl max-w-2xl w-full border border-[#E9E2FF] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-2xl max-w-2xl w-full border border-[#E9E2FF] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+      >
         {/* ── Top Header ── */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E9E2FF] bg-[#FAF8FF]">
           <div className="flex items-center gap-3">
@@ -178,7 +179,7 @@ export function AIStudioAssistantModal({
         </div>
 
         {/* ── Comparison Body ── */}
-        <div className="p-5 overflow-y-auto space-y-4 flex-1 bg-[#FAF8FF]/40">
+        <div data-lenis-prevent="true" className="p-5 overflow-y-auto overscroll-contain space-y-4 flex-1 bg-[#FAF8FF]/40">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Original Card */}
             <div className="p-4 rounded-xl border border-[#E9E2FF] bg-[#FFFFFF] space-y-2 flex flex-col justify-between">

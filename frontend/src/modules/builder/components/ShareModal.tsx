@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   Share2,
   Copy,
@@ -24,6 +25,9 @@ export function ShareModal({
 }: ShareModalProps) {
   const [privacy, setPrivacy] = useState<"private" | "link" | "public">("link");
   const [copied, setCopied] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   if (!isOpen) return null;
 
@@ -38,8 +42,18 @@ export function ShareModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-navy-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150 select-none">
-      <div className="bg-white rounded-2xl max-w-md w-full border border-[#E9E2FF] shadow-2xl overflow-hidden">
+    <div
+      ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-navy-950/40 backdrop-blur-xs z-[70] flex items-center justify-center p-4 animate-in fade-in duration-150 select-none overscroll-none"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-2xl max-w-md w-full border border-[#E9E2FF] shadow-2xl overflow-hidden"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#E9E2FF] bg-[#FFFFFF]">
           <div className="flex items-center gap-2.5">

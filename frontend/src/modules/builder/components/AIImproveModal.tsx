@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   FileEdit,
   Check,
@@ -24,6 +25,9 @@ export function AIImproveModal({
 }: AIImproveModalProps) {
   const [improvedText, setImprovedText] = useState("");
   const [isEditing, setIsEditing] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   useEffect(() => {
     if (originalText) {
@@ -35,8 +39,18 @@ export function AIImproveModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-navy-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150 select-none">
-      <div className="bg-white rounded-2xl max-w-2xl w-full border border-[#E9E2FF] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+    <div
+      ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-navy-950/40 backdrop-blur-xs z-[70] flex items-center justify-center p-4 animate-in fade-in duration-150 select-none overscroll-none"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-2xl max-w-2xl w-full border border-[#E9E2FF] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E9E2FF] bg-[#FFFFFF]">
           <div className="flex items-center gap-3">

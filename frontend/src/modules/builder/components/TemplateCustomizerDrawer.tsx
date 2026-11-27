@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   X,
   LayoutTemplate,
@@ -93,21 +94,15 @@ export function TemplateCustomizerDrawer({
   const [signatureText, setSignatureText] = useState(
     resumeData.personalInfo?.fullName || "Alex Morgan"
   );
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   useEffect(() => {
     if (initialTab) {
       setActiveTab(initialTab);
     }
   }, [initialTab]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -130,12 +125,18 @@ export function TemplateCustomizerDrawer({
 
   return (
     <div
+      ref={overlayRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="customizer-drawer-title"
-      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-[70] flex justify-end animate-in fade-in duration-200"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-[70] flex justify-end animate-in fade-in duration-200 overscroll-none"
     >
-      <div className="bg-white w-full max-w-xl h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white w-full max-w-xl h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none"
+      >
         {/* ── Drawer Header ── */}
         <div className="p-4 sm:p-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -245,7 +246,7 @@ export function TemplateCustomizerDrawer({
         </div>
 
         {/* ── Content Area ── */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-6">
+        <div data-lenis-prevent="true" className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
           {/* TAB 1: TEMPLATES */}
           {activeTab === "templates" && (
             <div className="space-y-4">

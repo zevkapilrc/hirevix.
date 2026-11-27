@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   X,
   ShieldCheck,
@@ -32,19 +33,13 @@ export function QualityAssistantDrawer({
   onOpenATSAnalyzer,
 }: QualityAssistantDrawerProps) {
   const [filter, setFilter] = useState<"all" | "issues" | "passed">("all");
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   const report: QualityReport = useMemo(() => {
     return evaluateResumeQuality(resumeData);
   }, [resumeData]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -64,12 +59,18 @@ export function QualityAssistantDrawer({
 
   return (
     <div
+      ref={overlayRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="quality-drawer-title"
-      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-50 flex justify-end animate-in fade-in duration-200"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-[70] flex justify-end animate-in fade-in duration-200 overscroll-none"
     >
-      <div className="bg-white w-full max-w-md h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white w-full max-w-md h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none"
+      >
         {/* ── Drawer Header ── */}
         <div className="p-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
           <div className="flex items-center gap-3">

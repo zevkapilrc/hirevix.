@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import Link from "next/link";
 import {
   Download,
@@ -48,6 +49,9 @@ export function DownloadShareModal({
   const [copied, setCopied] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   if (!isOpen) return null;
 
@@ -80,7 +84,14 @@ export function DownloadShareModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
+    <div
+      ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[70] flex items-center justify-center p-4 animate-in fade-in duration-150 overscroll-none"
+    >
       {/* ── CSS CONFETTI ANIMATION OVERLAY ── */}
       {showConfetti && (
         <div className="fixed inset-0 pointer-events-none z-60 overflow-hidden">
@@ -101,7 +112,10 @@ export function DownloadShareModal({
         </div>
       )}
 
-      <div className="bg-white rounded-2xl max-w-lg w-full border border-[#E7E3F5] shadow-2xl overflow-hidden flex flex-col">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-2xl max-w-lg w-full border border-[#E7E3F5] shadow-2xl overflow-hidden flex flex-col"
+      >
         {/* Header with Tabs */}
         <div className="border-b border-[#E7E3F5] bg-[#FFFCF7] p-4 px-6 flex items-center justify-between">
           <div className="flex items-center gap-2">

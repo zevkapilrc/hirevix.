@@ -22,6 +22,7 @@ import {
 import toast from "react-hot-toast";
 import { paymentService, PaymentOrderResponse } from "@/src/lib/services/paymentService";
 import { resolvePlanConfig } from "@/src/lib/constants/plans";
+import { useModalScrollLock } from "@/src/modules/builder/hooks/useModalScrollLock";
 
 interface QRPaymentModalProps {
   isOpen: boolean;
@@ -91,6 +92,9 @@ export default function QRPaymentModal({
   const [orderError, setOrderError] = useState<string>("");
   const [retryCount, setRetryCount] = useState<number>(0);
   const pendingOrderPromiseRef = useRef<Promise<PaymentOrderResponse> | null>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   // Auto-Fill QR Code data URL & animation trigger key
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
@@ -348,8 +352,18 @@ export default function QRPaymentModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150">
-      <div className="relative w-full max-w-xl bg-white rounded-3xl border border-[#E9E2FF] shadow-2xl overflow-hidden my-6">
+    <div
+      ref={overlayRef}
+      role="dialog"
+      aria-modal="true"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto overscroll-none animate-in fade-in duration-150"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-xl bg-white rounded-3xl border border-[#E9E2FF] shadow-2xl overflow-hidden my-6"
+      >
         
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E9E2FF] bg-[#FAF8FF]">

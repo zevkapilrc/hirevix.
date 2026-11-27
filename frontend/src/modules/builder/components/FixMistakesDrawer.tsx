@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   X,
   Sparkles,
@@ -61,6 +62,9 @@ export function FixMistakesDrawer({
   const [appliedFixIds, setAppliedFixIds] = useState<string[]>([]);
   const [dismissedFixIds, setDismissedFixIds] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<"all" | "metrics" | "verbs" | "repetition">("all");
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   // Dynamically analyze resumeData to detect actionable mistakes
   const detectedMistakes: FixItem[] = useMemo(() => {
@@ -241,12 +245,18 @@ export function FixMistakesDrawer({
 
   return (
     <div
+      ref={overlayRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="fix-mistakes-title"
-      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-[70] flex justify-end animate-in fade-in duration-200"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-[70] flex justify-end animate-in fade-in duration-200 overscroll-none"
     >
-      <div className="bg-white w-full max-w-lg h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white w-full max-w-lg h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none"
+      >
         {/* ── Header ── */}
         <div className="p-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -328,7 +338,7 @@ export function FixMistakesDrawer({
         </div>
 
         {/* ── Mistakes List ── */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
+        <div data-lenis-prevent="true" className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
           {filteredMistakes.length === 0 ? (
             <div className="text-center py-12">
               <CheckCircle2 className="w-12 h-12 text-[#10B981] mx-auto mb-3" />

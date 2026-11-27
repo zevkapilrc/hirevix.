@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
   X,
   Copy,
@@ -48,6 +49,9 @@ export function VersionManagerModal({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [editRole, setEditRole] = useState("");
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useModalScrollLock(isOpen, onClose, overlayRef);
 
   if (!isOpen) return null;
 
@@ -79,12 +83,18 @@ export function VersionManagerModal({
 
   return (
     <div
+      ref={overlayRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="version-manager-title"
-      className="fixed inset-0 bg-[#0E0C22]/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
+      data-lenis-prevent="true"
+      onClick={onClose}
+      className="fixed inset-0 bg-[#0E0C22]/50 backdrop-blur-xs z-[70] flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200 overscroll-none"
     >
-      <div className="bg-white rounded-2xl max-w-xl w-full border border-[#E9E2FF] shadow-2xl overflow-hidden flex flex-col max-h-[85vh] select-none">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-2xl max-w-xl w-full border border-[#E9E2FF] shadow-2xl overflow-hidden flex flex-col max-h-[85vh] select-none"
+      >
         {/* ── Modal Header ── */}
         <div className="p-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -201,7 +211,7 @@ export function VersionManagerModal({
         </div>
 
         {/* ── Version List ── */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+        <div data-lenis-prevent="true" className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-3">
           {versions.map((ver) => {
             const isActive = ver.id === activeVersionId;
             const isEditingThis = editingId === ver.id;

@@ -172,8 +172,14 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     // Respect prefers-reduced-motion
     if (typeof window === "undefined") return;
-    // Disable global Lenis hijacking inside multi-pane studio routes like Resume Builder
-    if (pathname?.startsWith("/resume/builder")) return;
+    // Disable global Lenis hijacking inside multi-pane studio routes
+    if (
+      pathname?.startsWith("/resume/builder") ||
+      pathname?.startsWith("/cover-letter") ||
+      pathname?.startsWith("/templates/studio")
+    ) {
+      return;
+    }
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
