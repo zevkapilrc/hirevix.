@@ -25,7 +25,7 @@ export function MobileBottomActionBar({
   return (
     <div
       aria-label="Mobile Studio Navigation"
-      className={`md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-t border-[#E9E2FF] px-4 flex items-center justify-around z-40 shadow-lg select-none ${className}`}
+      className={`md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-t border-[#E9E2FF] px-1.5 sm:px-4 flex items-center justify-around z-40 shadow-lg select-none ${className}`}
     >
       {/* ── Mode 1: Edit ── */}
       <button

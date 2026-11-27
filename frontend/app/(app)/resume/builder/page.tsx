@@ -63,7 +63,7 @@ function ResumeBuilderPageContent() {
   }, [analysisResult, setResumeData]);
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#FFFFFF] text-navy-900 overflow-hidden">
+    <div className="h-[100dvh] w-full flex flex-col bg-[#FFFFFF] text-navy-900 overflow-hidden">
       {/* ── LIVE RESUME BUILDER WORKSPACE (FULL VIEWPORT STUDIO) ── */}
       <main className="flex-1 flex flex-col min-h-0 h-full overflow-hidden relative">
         <ResumeStudioWorkspace />

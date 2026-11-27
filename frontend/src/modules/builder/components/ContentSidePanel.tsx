@@ -47,6 +47,7 @@ interface ContentSidePanelProps {
     onApply: (newText: string) => void
   ) => void;
   onClose?: () => void;
+  className?: string;
 }
 
 const SECTION_VISUALS: Record<
@@ -167,6 +168,7 @@ export function ContentSidePanel({
   onAddCustomSection,
   onOpenAIAssistant,
   onClose,
+  className = "",
 }: ContentSidePanelProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -241,7 +243,7 @@ export function ContentSidePanel({
     <aside
       aria-label="Resume Content Editor"
       data-lenis-prevent="true"
-      className="w-[310px] xl:w-[340px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden z-10"
+      className={`shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden z-10 ${className || "w-[265px] xl:w-[340px]"}`}
     >
       {/* ── 1. PREMIUM STUDIO INSPECTOR HEADER ── */}
       <div className="h-11 px-3.5 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
@@ -498,7 +500,18 @@ export function ContentSidePanel({
       </div>
 
       {/* ── 4. UNIFIED FOCUSED FORM BODY (No Duplicate Header) ── */}
-      <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
+      <div
+        className="flex-1 min-h-0 overflow-hidden flex flex-col"
+        onFocusCapture={(e) => {
+          const target = e.target as HTMLElement | null;
+          if (!target || !["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+          if (typeof window !== "undefined" && window.innerWidth < 1024) {
+            setTimeout(() => {
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 220);
+          }
+        }}
+      >
         <FocusedSectionEditor
           hideHeader
           activeSection={activeSection}

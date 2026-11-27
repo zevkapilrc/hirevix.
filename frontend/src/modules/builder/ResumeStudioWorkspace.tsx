@@ -192,6 +192,51 @@ export function ResumeStudioWorkspace() {
   // Mobile mode: "edit" | "preview" | "customize"
   const [mobileMode, setMobileMode] = useState<MobileStudioMode>("edit");
 
+  // Responsive viewport mode detection (Desktop >= 1024px, Tablet 768..1023px, Mobile < 768px)
+  const [viewportWidth, setViewportWidth] = useState<number>(1440);
+  const isTablet = viewportWidth >= 768 && viewportWidth < 1024;
+  const isMobile = viewportWidth < 768;
+
+  useEffect(() => {
+    const syncBreakpoint = () => {
+      const w = window.innerWidth;
+      setViewportWidth(w);
+      if (w < 1024) {
+        setIsContentPanelOpen(false);
+        setIsRightPanelOpen(false);
+        if (w < 640) {
+          setPreviewZoom(Math.max(38, Math.floor(((w - 24) / 794) * 100)));
+        } else {
+          setPreviewZoom(Math.min(82, Math.floor(((w - 88) / 794) * 100)));
+        }
+      } else if (w < 1280) {
+        setIsContentPanelOpen(true);
+        setIsRightPanelOpen(true);
+        setPreviewZoom(56);
+      } else {
+        setIsContentPanelOpen(true);
+        setIsRightPanelOpen(true);
+        setPreviewZoom(80);
+      }
+    };
+    syncBreakpoint();
+    window.addEventListener("resize", syncBreakpoint);
+    return () => window.removeEventListener("resize", syncBreakpoint);
+  }, []);
+
+  // Lock background scroll & enable Escape key for Tablet overlay drawers
+  useEffect(() => {
+    if (!isTablet || (!isContentPanelOpen && !isRightPanelOpen)) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsContentPanelOpen(false);
+        setIsRightPanelOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isTablet, isContentPanelOpen, isRightPanelOpen]);
+
   // AI Assistant Modal State
   const [aiModal, setAiModal] = useState<{
     isOpen: boolean;
@@ -413,11 +458,19 @@ export function ResumeStudioWorkspace() {
           isUploadingResume={isUploadingResume}
           onOpenTemplates={() => {
             setActiveRightTab("templates");
-            setIsRightPanelOpen(true);
+            if (isMobile) setMobileMode("customize");
+            else {
+              if (isTablet) setIsContentPanelOpen(false);
+              setIsRightPanelOpen(true);
+            }
           }}
           onOpenDesign={() => {
             setActiveRightTab("design");
-            setIsRightPanelOpen(true);
+            if (isMobile) setMobileMode("customize");
+            else {
+              if (isTablet) setIsContentPanelOpen(false);
+              setIsRightPanelOpen(true);
+            }
           }}
           onOpenQualityAssistant={() => setIsQualityDrawerOpen(true)}
           onOpenAIAssistant={handleGlobalAITrigger}
@@ -428,14 +481,27 @@ export function ResumeStudioWorkspace() {
           isPreviewVisible={isPreviewVisible}
           onTogglePreview={() => setIsPreviewVisible(!isPreviewVisible)}
           activeVersionTitle={activeVersion?.title}
-          isContentPanelOpen={isContentPanelOpen}
-          onToggleContentPanel={() => setIsContentPanelOpen((prev) => !prev)}
-          isRightPanelOpen={isRightPanelOpen}
+          isContentPanelOpen={isMobile ? mobileMode === "edit" : isContentPanelOpen}
+          onToggleContentPanel={() => {
+            if (isMobile) {
+              setMobileMode((prev) => (prev === "edit" ? "preview" : "edit"));
+            } else {
+              if (isTablet) setIsRightPanelOpen(false);
+              setIsContentPanelOpen((prev) => !prev);
+            }
+          }}
+          isRightPanelOpen={isMobile ? mobileMode === "customize" : isRightPanelOpen}
           activeRightTab={activeRightTab}
           onSelectRightTab={(tab) => {
+            if (isMobile) {
+              setActiveRightTab(tab);
+              setMobileMode("customize");
+              return;
+            }
             if (isRightPanelOpen && activeRightTab === tab) {
               setIsRightPanelOpen(false);
             } else {
+              if (isTablet) setIsContentPanelOpen(false);
               setActiveRightTab(tab);
               setIsRightPanelOpen(true);
             }
@@ -447,9 +513,21 @@ export function ResumeStudioWorkspace() {
         />
       </div>
 
-      {/* ── 2. DESKTOP WORKSPACE: LEFT CONTENT + CENTER LIVE RESUME + RIGHT DESIGN & TEMPLATES ── */}
-      <div className="hidden md:flex flex-1 min-h-0 overflow-hidden print:hidden bg-[#FFFFFF]">
-        {/* LEFT SIDE: Animated Left-In Content Editor Panel */}
+      {/* ── 2. DESKTOP (>= 1024px 3-PANEL) & TABLET (768px-1023px DRAWER OVERLAYS) WORKSPACE ── */}
+      <div className="hidden md:flex flex-1 min-h-0 overflow-hidden relative print:hidden bg-[#FFFFFF]">
+        {/* Tablet Backdrop for Overlay Drawers (prevents background interaction/scroll when open on < 1024px) */}
+        {(isContentPanelOpen || isRightPanelOpen) && (
+          <div
+            onClick={() => {
+              setIsContentPanelOpen(false);
+              setIsRightPanelOpen(false);
+            }}
+            className="lg:hidden absolute inset-0 bg-[#0F172A]/25 backdrop-blur-[1px] z-30"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* LEFT SIDE: Inline on >= 1024px Desktop, Slide-Over Drawer on 768px-1023px Tablet */}
         <AnimatePresence initial={false}>
           {isContentPanelOpen && (
             <motion.div
@@ -458,7 +536,7 @@ export function ResumeStudioWorkspace() {
               animate={{ width: "auto", opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full shrink-0 overflow-hidden flex"
+              className="h-full shrink-0 overflow-hidden flex md:absolute md:inset-y-0 md:left-0 md:z-40 lg:static lg:z-10"
             >
               <motion.div
                 initial={{ x: -28 }}
@@ -478,6 +556,7 @@ export function ResumeStudioWorkspace() {
                   onAddCustomSection={handleAddCustomSection}
                   onOpenAIAssistant={handleOpenAIAssistant}
                   onClose={() => setIsContentPanelOpen(false)}
+                  className={isTablet ? "w-[320px] max-w-[88vw] shadow-2xl" : ""}
                 />
               </motion.div>
             </motion.div>
@@ -501,6 +580,7 @@ export function ResumeStudioWorkspace() {
             }}
             onOpenCustomizer={() => {
               setActiveRightTab("design");
+              if (isTablet) setIsContentPanelOpen(false);
               setIsRightPanelOpen(true);
             }}
             onDownloadPDF={handleDownloadPDF}
@@ -523,7 +603,7 @@ export function ResumeStudioWorkspace() {
           />
         </main>
 
-        {/* RIGHT SIDE: Animated Right-In Design & Font + Templates Panel */}
+        {/* RIGHT SIDE: Inline on >= 1024px Desktop, Slide-Over Drawer on 768px-1023px Tablet */}
         <AnimatePresence initial={false}>
           {isRightPanelOpen && (
             <motion.div
@@ -532,7 +612,7 @@ export function ResumeStudioWorkspace() {
               animate={{ width: "auto", opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full shrink-0 overflow-hidden flex"
+              className="h-full shrink-0 overflow-hidden flex md:absolute md:inset-y-0 md:right-0 md:z-40 lg:static lg:z-10"
             >
               <motion.div
                 initial={{ x: 28 }}
@@ -545,6 +625,7 @@ export function ResumeStudioWorkspace() {
                   activeTab={activeRightTab}
                   onSelectTab={setActiveRightTab}
                   onClose={() => setIsRightPanelOpen(false)}
+                  className={isTablet ? "w-[310px] max-w-[88vw] shadow-2xl" : ""}
                 />
               </motion.div>
             </motion.div>
@@ -552,48 +633,30 @@ export function ResumeStudioWorkspace() {
         </AnimatePresence>
       </div>
 
-      {/* ── 3. MOBILE WORKSPACE (PURPOSE-BUILT 3-MODE ARCHITECTURE) ── */}
-      <div className="md:hidden flex-1 flex flex-col min-h-0 overflow-hidden pb-16 print:hidden">
-        {/* Mobile Mode 1: Edit Mode */}
+      {/* ── 3. MOBILE WORKSPACE (< 768px — REUSES FULL-FIDELITY LEFT, CENTER & RIGHT PANELS) ── */}
+      <div className="md:hidden flex-1 flex flex-col min-h-0 overflow-hidden pb-16 print:hidden bg-white">
+        {/* Mobile Mode 1: Complete Left ContentSidePanel (All 14 sections, Add, Visibility, AI) */}
         {mobileMode === "edit" && (
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-            {/* Horizontal Section Picker Tabs */}
-            <div className="px-3 py-2 bg-[#FAF8FF] border-b border-[#E9E2FF] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
-              {activeSectionOrder.map((secKey) => {
-                const meta = CANONICAL_SECTION_METAS.find((m) => m.key === secKey);
-                const isSelected = activeSection === secKey;
-                return (
-                  <button
-                    key={secKey}
-                    type="button"
-                    onClick={() => setActiveSection(secKey)}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                      isSelected
-                        ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                        : "bg-white text-[#51607A] border-[#E9E2FF]"
-                    }`}
-                  >
-                    {meta?.label || secKey}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Focused Section Editor */}
-            <div className="flex-1 overflow-y-auto">
-              <FocusedSectionEditor
-                activeSection={activeSection}
-                resumeData={resumeData}
-                onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-                onOpenAIAssistant={handleOpenAIAssistant}
-              />
-            </div>
+            <ContentSidePanel
+              activeSection={activeSection}
+              onSelectSection={setActiveSection}
+              sectionOrder={activeSectionOrder}
+              hiddenSections={hiddenSections}
+              onToggleSectionVisibility={handleToggleSectionVisibility}
+              resumeData={resumeData}
+              onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+              onAddCustomSection={handleAddCustomSection}
+              onOpenAIAssistant={handleOpenAIAssistant}
+              onClose={() => setMobileMode("preview")}
+              className="w-full flex-1 border-r-0"
+            />
           </div>
         )}
 
-        {/* Mobile Mode 2: Preview Mode */}
+        {/* Mobile Mode 2: Complete Center LiveDocumentPreview (Auto-Scaled A4, Multi-page, Zoom, Rearrange, PDF) */}
         {mobileMode === "preview" && (
-          <div className="flex-1 h-full overflow-hidden">
+          <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
             <LiveDocumentPreview
               resumeData={resumeData}
               hiddenSections={hiddenSections}
@@ -601,61 +664,42 @@ export function ResumeStudioWorkspace() {
               themeId={themeId}
               font={font}
               spacing={spacing}
-              onOpenCustomizer={() => setIsCustomizerDrawerOpen(true)}
+              onOpenCustomizer={() => {
+                setActiveRightTab("design");
+                setMobileMode("customize");
+              }}
               onDownloadPDF={handleDownloadPDF}
               isExportingPDF={isExportingPDF}
+              onAddSection={handleAddCustomSection}
+              onRearrange={() => setIsRearrangeOpen(true)}
+              isRearrangeMode={isRearrangeMode}
+              onToggleRearrangeMode={() => setIsRearrangeMode((prev) => !prev)}
+              onToggleSectionVisibility={handleToggleSectionVisibility}
+              onOpenAI={handleGlobalAITrigger}
+              qualityScore={qualityReport.score}
+              onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+              onFocusSection={(secKey) => {
+                setActiveSection(secKey);
+                setMobileMode("edit");
+              }}
+              onOpenAIAssistant={handleOpenAIAssistant}
+              zoom={previewZoom}
+              onChangeZoom={setPreviewZoom}
+              paperSize={paperSize}
+              onChangePaperSize={setPaperSize}
             />
           </div>
         )}
 
-        {/* Mobile Mode 3: Customize Mode */}
+        {/* Mobile Mode 3: Complete RightStudioPanel (Design & Font + All 15 Templates, Zero Simplified Subset) */}
         {mobileMode === "customize" && (
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            <div className="p-4 bg-white rounded-2xl border border-[#E9E2FF] shadow-xs">
-              <h3 className="text-sm font-bold text-[#17143F] mb-1">Mobile Design Studio</h3>
-              <p className="text-xs text-[#51607A] mb-3">
-                Customize templates, typography and colors on your mobile device.
-              </p>
-              <button
-                type="button"
-                onClick={() => setIsCustomizerDrawerOpen(true)}
-                className="w-full py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition-all cursor-pointer border-none shadow-xs"
-              >
-                Open Full Template Customizer
-              </button>
-            </div>
-
-            {/* Section Visibility Manager for Mobile */}
-            <div className="p-4 bg-white rounded-2xl border border-[#E9E2FF] shadow-xs">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#17143F] mb-2">
-                Section Visibility (Hiding preserves data)
-              </h4>
-              <div className="space-y-1.5">
-                {activeSectionOrder.map((secKey) => {
-                  const meta = CANONICAL_SECTION_METAS.find((m) => m.key === secKey);
-                  const isHidden = hiddenSections.includes(secKey);
-                  return (
-                    <div
-                      key={secKey}
-                      className="flex items-center justify-between p-2 rounded-lg border border-[#E9E2FF] bg-[#FAF8FF] text-xs"
-                    >
-                      <span className="font-semibold text-[#17143F]">{meta?.label || secKey}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleToggleSectionVisibility(secKey)}
-                        className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer border-none ${
-                          isHidden
-                            ? "bg-[#E5A000]/15 text-[#B88000]"
-                            : "bg-[#10B981]/15 text-[#10B981]"
-                        }`}
-                      >
-                        {isHidden ? "Hidden" : "Visible"}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+          <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+            <RightStudioPanel
+              activeTab={activeRightTab}
+              onSelectTab={setActiveRightTab}
+              onClose={() => setMobileMode("preview")}
+              className="w-full flex-1 border-l-0"
+            />
           </div>
         )}
       </div>

@@ -150,6 +150,27 @@ export function LiveDocumentPreview({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const contentWrapperRef = useRef<HTMLDivElement>(null);
+  const [fitZoom, setFitZoom] = useState<number>(80);
+
+  // Measure live container width to guarantee zero horizontal overflow on mobile/tablet
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const updateFit = () => {
+      const availW = el.clientWidth;
+      if (!availW) return;
+      const pad = availW < 640 ? 20 : availW < 1024 ? 48 : 88;
+      const computed = Math.max(30, Math.min(85, Math.floor(((availW - pad) / 794) * 100)));
+      setFitZoom(computed);
+      if (availW < 768) {
+        setInternalZoom(computed);
+      }
+    };
+    updateFit();
+    const ro = new ResizeObserver(updateFit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // ── Fetch Server-Authoritative Watermark Entitlement ──
   useEffect(() => {
@@ -299,8 +320,8 @@ export function LiveDocumentPreview({
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 10, 150));
   const handleZoomOut = () => setZoom((prev) => Math.max(prev - 10, 30));
-  const handleFitToWidth = () => setZoom(85);
-  const handleFitToPage = () => setZoom(65);
+  const handleFitToWidth = () => setZoom(fitZoom);
+  const handleFitToPage = () => setZoom(Math.min(fitZoom, 65));
   const handleResetZoom = () => setZoom(100);
 
   // Watermark removal eligibility flag
@@ -312,20 +333,19 @@ export function LiveDocumentPreview({
       aria-label="Live Resume Document Preview"
       className={`relative flex flex-col h-full min-h-0 bg-[#FFFFFF] select-none overflow-hidden ${className}`}
     >
-      {/* ── Optional Slim Canvas Control Strip (Hidden on desktop when StudioHeader Row 2 handles Zoom & A4) ── */}
-      {!hideToolbar && (
-      <div className="h-10 px-4 bg-[#FAFAFC] border-b border-[#E2E8F0] flex items-center justify-between shrink-0 z-10">
+      {/* ── Slim Canvas Control Strip (Visible on Mobile Preview or when hideToolbar is false) ── */}
+      <div className={`${hideToolbar ? "flex sm:hidden" : "flex"} min-h-10 px-2.5 sm:px-4 py-1 bg-[#FAFAFC] border-b border-[#E2E8F0] items-center justify-between gap-2 shrink-0 z-10 overflow-x-auto no-scrollbar`}>
         {/* Left: Permanent A4 Indicator & Page Navigation */}
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#2563EB] shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
+          <div className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#2563EB] shrink-0">
             A4 • 210×297mm
           </div>
 
           <span
             data-testid="preview-page-count-badge"
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[10px] font-bold text-[#475569]"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white sm:bg-[#F8FAFC] border border-[#E2E8F0] text-[10px] font-bold text-[#475569] whitespace-nowrap"
           >
-            <span>{totalPages === 1 ? "A4 • 1 Page" : `A4 • ${totalPages} Pages`}</span>
+            <span>{totalPages === 1 ? "A4 • 1P" : `A4 • ${totalPages}P`}</span>
           </span>
 
           {totalPages > 1 && (
@@ -359,8 +379,8 @@ export function LiveDocumentPreview({
           )}
         </div>
 
-        {/* Right: Clean Zoom controls */}
-        <div className="flex items-center gap-2">
+        {/* Right: Clean Zoom controls + Mobile quick actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div className="flex items-center gap-0.5 bg-[#F8FAFC] px-1.5 py-0.5 rounded-lg border border-[#E2E8F0]">
             <button
               type="button"
@@ -373,7 +393,7 @@ export function LiveDocumentPreview({
               <ZoomOut className="w-3 h-3" />
             </button>
 
-            <span className="text-[10px] font-bold text-[#0F172A] px-1 min-w-[34px] text-center">
+            <span className="text-[10px] font-bold text-[#0F172A] px-1 min-w-[32px] text-center">
               {zoom}%
             </span>
 
@@ -394,11 +414,11 @@ export function LiveDocumentPreview({
               type="button"
               onClick={handleFitToWidth}
               className={`text-[10px] font-semibold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
-                zoom === 85
+                zoom === fitZoom
                   ? "bg-[#2563EB] text-white shadow-2xs"
                   : "text-[#64748B] hover:text-[#0F172A] hover:bg-white"
               }`}
-              title="Fit cleanly (85%)"
+              title={`Fit width (${fitZoom}%)`}
             >
               Fit
             </button>
@@ -406,7 +426,7 @@ export function LiveDocumentPreview({
             <button
               type="button"
               onClick={handleResetZoom}
-              className={`text-[10px] font-semibold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
+              className={`hidden sm:inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
                 zoom === 100
                   ? "bg-[#2563EB] text-white shadow-2xs"
                   : "text-[#64748B] hover:text-[#0F172A] hover:bg-white"
@@ -417,12 +437,24 @@ export function LiveDocumentPreview({
             </button>
           </div>
 
+          {(onRearrange || onToggleRearrangeMode) && (
+            <button
+              type="button"
+              onClick={onRearrange || onToggleRearrangeMode}
+              className="sm:hidden h-7 px-2 rounded-md bg-white border border-[#E2E8F0] text-[#0F172A] text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
+              title="Rearrange Sections"
+            >
+              <Layers className="w-3 h-3 text-[#6941F5]" />
+              <span>Order</span>
+            </button>
+          )}
+
           {onDownloadPDF && (
             <button
               type="button"
               onClick={onDownloadPDF}
               disabled={isExportingPDF}
-              className="sm:hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-md bg-[#2563EB] text-white text-[11px] font-bold border-none cursor-pointer"
+              className="sm:hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-md bg-[#2563EB] text-white text-[10px] font-bold border-none cursor-pointer"
               title="Download PDF"
             >
               <Download className="w-3 h-3" />
@@ -431,13 +463,12 @@ export function LiveDocumentPreview({
           )}
         </div>
       </div>
-      )}
 
       {/* ── Pure Clean White Document Canvas (Zero Background Clutter, Pure A4 Sheets) ── */}
       <div
         ref={containerRef}
         data-lenis-prevent="true"
-        className="flex-1 min-h-0 overflow-auto overscroll-contain px-4 py-6 sm:px-8 sm:py-8 flex flex-col items-center justify-start bg-[#FFFFFF]"
+        className="flex-1 min-h-0 overflow-auto overscroll-contain px-2.5 py-4 sm:px-6 md:px-8 sm:py-8 flex flex-col items-center justify-start bg-[#FFFFFF]"
       >
         {isRearrangeMode && (
           <div

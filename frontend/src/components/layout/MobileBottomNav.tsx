@@ -90,6 +90,16 @@ export function MobileBottomNav() {
     return null;
   }
 
+  // 4b. Never show on full-screen Hyrevix Studio workspaces (which have dedicated studio navigation)
+  const isStudioWorkspace =
+    pathname.startsWith("/resume/builder") ||
+    pathname.startsWith("/cover-letter") ||
+    pathname.startsWith("/templates/studio");
+
+  if (isStudioWorkspace) {
+    return null;
+  }
+
   // 5. If unauthenticated and on marketing landing pages, hide bottom nav
   if (!isAuthenticated && mode !== "product") {
     return null;
