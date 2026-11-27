@@ -1,307 +1,361 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { BackgroundPatternId } from "../types/template-types";
+import { normalizeBackgroundPatternId } from "../registry/background-library";
 
 interface BackgroundSvgLayerProps {
-  pattern: BackgroundPatternId;
+  pattern: BackgroundPatternId | string;
   primaryColor?: string;
 }
 
 /**
- * Shared 50%-opacity SVG & surface pattern layer rendered strictly inside A4 sheets
- * behind all document text and boxes (never leaking onto the studio canvas).
+ * Shared vector/CSS background artwork rendered accurately at A4 (794x1123)
+ * for live preview, multi-page continuations, HTML2Canvas PDF download,
+ * print output, and proportional library thumbnails.
  */
-export function BackgroundSvgLayer({
+export function BackgroundArtwork({
   pattern,
-  primaryColor = "#4F46E5",
-}: BackgroundSvgLayerProps) {
-  if (!pattern || pattern === "plain") return null;
-
-  const wrap = (children: React.ReactNode) => (
-    <div
-      aria-hidden="true"
-      data-testid="resume-background-layer"
-      className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
-      style={{ opacity: 0.5 }}
-    >
-      {children}
-    </div>
-  );
-
+  primaryColor = "#6941F5",
+  uid,
+}: {
+  pattern: BackgroundPatternId;
+  primaryColor?: string;
+  uid: string;
+}) {
   switch (pattern) {
-    case "geometric":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    // ── MINIMAL (4 FREE) ──
+    case "plain":
+      return <div className="w-full h-full bg-[#FFFFFF]" />;
+
+    case "soft-ivory":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FAF7EE" />
+          <rect x="20" y="20" width="754" height="1083" fill="none" stroke="#E6DEC8" strokeWidth="1.2" />
+        </svg>
+      );
+
+    case "fine-grid":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
           <defs>
-            <pattern id="hyv-hex" width="44" height="38" patternUnits="userSpaceOnUse">
+            <pattern id={`grid-${uid}`} width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#CBD5E1" strokeWidth="0.9" />
+            </pattern>
+          </defs>
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect x="18" y="18" width="758" height="1087" fill={`url(#grid-${uid})`} opacity="0.65" />
+          <rect x="18" y="18" width="758" height="1087" fill="none" stroke="#E2E8F0" strokeWidth="1" />
+        </svg>
+      );
+
+    case "minimal-lines":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <defs>
+            <pattern id={`lines-${uid}`} width="794" height="32" patternUnits="userSpaceOnUse">
+              <line x1="28" y1="31" x2="766" y2="31" stroke="#CBD5E1" strokeWidth="0.8" />
+            </pattern>
+          </defs>
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect x="0" y="36" width="794" height="1050" fill={`url(#lines-${uid})`} opacity="0.6" />
+        </svg>
+      );
+
+    // ── GEOMETRIC (4 PRO) ──
+    case "hexagon-grid":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <defs>
+            <pattern id={`hex-${uid}`} width="56" height="48.5" patternUnits="userSpaceOnUse">
               <path
-                d="M11 0 L22 6.5 L22 19 L11 25.5 L0 19 L0 6.5 Z M33 19 L44 25.5 L44 38 L33 44.5 L22 38 L22 25.5 Z"
+                d="M14 0 L28 8.08 L28 24.25 L14 32.33 L0 24.25 L0 8.08 Z M42 24.25 L56 32.33 L56 48.5 L42 56.58 L28 48.5 L28 32.33 Z"
                 fill="none"
                 stroke="#94A3B8"
-                strokeWidth="1.1"
+                strokeWidth="0.95"
               />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#hyv-hex)" />
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect width="794" height="1123" fill={`url(#hex-${uid})`} opacity="0.42" />
         </svg>
       );
-    case "corporate-waves":
-      return wrap(
+
+    case "architectural-lines":
+      return (
         <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <defs>
+            <pattern id={`arch-${uid}`} width="56" height="56" patternUnits="userSpaceOnUse">
+              <path
+                d="M0 28 L28 0 L56 28 M0 56 L28 28 L56 56 M28 0 L28 56"
+                fill="none"
+                stroke="#94A3B8"
+                strokeWidth="0.85"
+              />
+              <circle cx="28" cy="28" r="1.4" fill="#64748B" />
+            </pattern>
+          </defs>
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect width="794" height="1123" fill={`url(#arch-${uid})`} opacity="0.38" />
+        </svg>
+      );
+
+    case "diagonal-geometry":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <defs>
+            <pattern
+              id={`diag-${uid}`}
+              width="20"
+              height="20"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <line x1="0" y1="0" x2="0" y2="20" stroke="#CBD5E1" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect width="794" height="1123" fill={`url(#diag-${uid})`} opacity="0.45" />
+          <polygon points="794,0 654,0 794,140" fill="#6941F5" opacity="0.14" />
+          <polygon points="0,1123 140,1123 0,983" fill="#17143F" opacity="0.1" />
+        </svg>
+      );
+
+    case "abstract-shapes":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <circle cx="754" cy="40" r="145" fill="#E0E7FF" opacity="0.7" />
+          <circle cx="670" cy="70" r="52" fill="none" stroke="#6941F5" strokeWidth="1.5" opacity="0.32" />
+          <polygon points="0,1123 0,920 205,1123" fill="#DBEAFE" opacity="0.75" />
+          <rect x="34" y="34" width="66" height="66" rx="12" fill="none" stroke="#94A3B8" strokeWidth="1.4" opacity="0.45" />
+          <circle cx="712" cy="1048" r="36" fill="#FEF3C7" opacity="0.75" />
+        </svg>
+      );
+
+    // ── CORPORATE (4 PRO) ──
+    case "executive-navy":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect x="0" y="0" width="794" height="16" fill="#17143F" />
+          <rect x="0" y="1113" width="794" height="10" fill="#17143F" />
+          <rect x="18" y="30" width="758" height="1069" fill="none" stroke="#17143F" strokeWidth="1" opacity="0.22" />
+        </svg>
+      );
+
+    case "corporate-blue":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect x="0" y="0" width="794" height="164" fill="#EFF6FF" opacity="0.85" />
+          <path d="M22 86 V22 H86" fill="none" stroke="#1D4ED8" strokeWidth="3.5" opacity="0.7" />
+          <path d="M772 1037 V1101 H708" fill="none" stroke="#1D4ED8" strokeWidth="3.5" opacity="0.7" />
+          <line x1="0" y1="164" x2="794" y2="164" stroke="#BFDBFE" strokeWidth="1.2" />
+        </svg>
+      );
+
+    case "slate-structure":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect x="0" y="0" width="14" height="1123" fill="#334155" opacity="0.85" />
+          <rect x="26" y="18" width="748" height="1087" fill="none" stroke="#CBD5E1" strokeWidth="1.2" />
+          <rect x="32" y="24" width="736" height="1075" fill="none" stroke="#E2E8F0" strokeWidth="0.9" />
+        </svg>
+      );
+
+    case "professional-grey":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#E2E8F0" opacity="0.7" />
+          <rect x="22" y="22" width="750" height="1079" rx="2" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1" opacity="0.95" />
+        </svg>
+      );
+
+    // ── ELEGANT (4 PRO) ──
+    case "lavender-elegance":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect x="14" y="14" width="766" height="1095" fill="#F0ECFF" opacity="0.38" stroke="#E9E2FF" strokeWidth="1.5" />
+          <rect x="24" y="24" width="746" height="1075" fill="#FFFFFF" />
+          <circle cx="794" cy="0" r="240" fill="none" stroke="#6941F5" strokeWidth="1.5" opacity="0.22" />
+          <circle cx="794" cy="0" r="180" fill="none" stroke="#6941F5" strokeWidth="1.2" opacity="0.18" />
+          <circle cx="0" cy="1123" r="220" fill="none" stroke="#6941F5" strokeWidth="1.5" opacity="0.22" />
+        </svg>
+      );
+
+    case "rose-mist":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <defs>
+            <radialGradient id={`rose1-${uid}`} cx="92%" cy="8%" r="42%">
+              <stop offset="0%" stopColor="#FFE4E6" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id={`rose2-${uid}`} cx="8%" cy="92%" r="42%">
+              <stop offset="0%" stopColor="#FCE7F3" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect width="794" height="1123" fill={`url(#rose1-${uid})`} />
+          <rect width="794" height="1123" fill={`url(#rose2-${uid})`} />
+          <path d="M620 0 Q690 95 794 130" fill="none" stroke="#F43F5E" strokeWidth="1.4" opacity="0.28" />
+          <path d="M0 980 Q110 1015 170 1123" fill="none" stroke="#F43F5E" strokeWidth="1.4" opacity="0.28" />
+        </svg>
+      );
+
+    case "champagne":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FDF8EE" />
+          <rect x="18" y="18" width="758" height="1087" fill="none" stroke="#D97706" strokeWidth="1.2" opacity="0.38" />
+          <rect x="25" y="25" width="744" height="1073" fill="none" stroke="#D97706" strokeWidth="0.7" opacity="0.28" />
+        </svg>
+      );
+
+    case "emerald-luxe":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect x="0" y="0" width="794" height="130" fill="#ECFDF5" opacity="0.7" />
+          <polygon points="0,0 110,0 0,110" fill="#059669" opacity="0.16" />
+          <polygon points="794,1123 684,1123 794,1013" fill="#059669" opacity="0.16" />
+          <rect x="20" y="20" width="754" height="1083" fill="none" stroke="#10B981" strokeWidth="1" opacity="0.3" />
+        </svg>
+      );
+
+    // ── CREATIVE (4 PRO) ──
+    case "ocean-flow":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <path d="M0 0 L794 0 L794 165 C580 215, 290 70, 0 135 Z" fill="#E0F2FE" opacity="0.78" />
+          <path d="M0 115 C280 55, 560 190, 794 140" fill="none" stroke="#0284C7" strokeWidth="1.8" opacity="0.35" />
+          <path d="M0 1123 L794 1123 L794 1005 C560 960, 260 1075, 0 1020 Z" fill="#E0F2FE" opacity="0.72" />
+          <path d="M0 1030 C260 1085, 560 970, 794 1015" fill="none" stroke="#0EA5E9" strokeWidth="1.6" opacity="0.35" />
+        </svg>
+      );
+
+    case "aurora":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <defs>
+            <radialGradient id={`aur1-${uid}`} cx="88%" cy="12%" r="48%">
+              <stop offset="0%" stopColor="#C4B5FD" stopOpacity="0.65" />
+              <stop offset="55%" stopColor="#DDD6FE" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id={`aur2-${uid}`} cx="12%" cy="88%" r="48%">
+              <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0.58" />
+              <stop offset="55%" stopColor="#BAE6FD" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect width="794" height="1123" fill={`url(#aur1-${uid})`} />
+          <rect width="794" height="1123" fill={`url(#aur2-${uid})`} />
+        </svg>
+      );
+
+    case "soft-waves":
+      return (
+        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          {[0, 1, 2, 3].map((i) => (
             <path
-              key={i}
-              d={`M0 ${140 + i * 145} Q 260 ${70 + i * 145}, 520 ${170 + i * 145} T 794 ${130 + i * 145}`}
+              key={`top-${i}`}
+              d={`M0 ${48 + i * 22} Q 260 ${10 + i * 22}, 520 ${76 + i * 22} T 794 ${38 + i * 22}`}
               fill="none"
-              stroke="#94A3B8"
-              strokeWidth="1.4"
+              stroke={primaryColor}
+              strokeWidth="1.3"
+              opacity={0.22 - i * 0.03}
+            />
+          ))}
+          {[0, 1, 2, 3].map((i) => (
+            <path
+              key={`bot-${i}`}
+              d={`M0 ${1010 + i * 22} Q 260 ${972 + i * 22}, 520 ${1038 + i * 22} T 794 ${1000 + i * 22}`}
+              fill="none"
+              stroke="#6366F1"
+              strokeWidth="1.3"
+              opacity={0.22 - i * 0.03}
             />
           ))}
         </svg>
       );
-    case "architectural":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hyv-iso" width="48" height="48" patternUnits="userSpaceOnUse">
-              <path d="M0 24 L24 0 L48 24 M0 48 L24 24 L48 48 M24 0 L24 48" fill="none" stroke="#94A3B8" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hyv-iso)" />
-        </svg>
-      );
-    case "diagonal":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hyv-diag" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="16" stroke="#94A3B8" strokeWidth="1.2" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hyv-diag)" />
-        </svg>
-      );
-    case "grid":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hyv-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hyv-grid)" />
-        </svg>
-      );
-    case "subtle-dots":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hyv-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-              <circle cx="4" cy="4" r="1.4" fill="#64748B" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hyv-dots)" />
-        </svg>
-      );
-    case "tech-matrix":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hyv-ticks" width="26" height="26" patternUnits="userSpaceOnUse">
-              <path d="M6 12 L12 6 M18 22 L24 16" stroke="#64748B" strokeWidth="1.3" strokeLinecap="round" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hyv-ticks)" />
-        </svg>
-      );
-    case "linen":
-      return wrap(
+
+    case "pastel-spectrum":
+      return (
         <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <path
-              key={i}
-              d={`M0 ${860 + i * 24} Q 340 ${720 + i * 24}, 794 ${820 + i * 24}`}
-              fill="none"
-              stroke="#94A3B8"
-              strokeWidth="1.2"
-            />
-          ))}
+          <rect width="794" height="1123" fill="#FFFFFF" />
+          <g opacity="0.45">
+            <polygon points="560,0 618,0 794,176 794,234" fill="#FDA4AF" />
+            <polygon points="618,0 676,0 794,118 794,176" fill="#FCD34D" />
+            <polygon points="676,0 734,0 794,60 794,118" fill="#6EE7B7" />
+            <polygon points="734,0 794,0 794,60" fill="#93C5FD" />
+          </g>
+          <g opacity="0.38">
+            <polygon points="0,920 0,978 145,1123 203,1123" fill="#C4B5FD" />
+            <polygon points="0,978 0,1036 87,1123 145,1123" fill="#93C5FD" />
+            <polygon points="0,1036 0,1123 87,1123" fill="#6EE7B7" />
+          </g>
         </svg>
       );
-    case "blueprint":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hyv-bp" width="22" height="22" patternUnits="userSpaceOnUse">
-              <circle cx="11" cy="11" r="1.5" fill="#2563EB" opacity="0.55" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="#EFF6FF" />
-          <rect width="100%" height="100%" fill="url(#hyv-bp)" />
-        </svg>
-      );
-    case "minimal-accent":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <polygon points="0,0 280,0 0,280" fill={primaryColor} opacity="0.18" />
-          <polygon points="794,1123 520,1123 794,850" fill={primaryColor} opacity="0.14" />
-        </svg>
-      );
-    case "clean-border":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <circle cx="0" cy="1123" r="320" fill="none" stroke="#94A3B8" strokeWidth="1.5" />
-          <circle cx="0" cy="1123" r="460" fill="none" stroke="#CBD5E1" strokeWidth="1.4" />
-          <circle cx="794" cy="0" r="260" fill="none" stroke="#CBD5E1" strokeWidth="1.4" />
-        </svg>
-      );
-    case "blue-circuit":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <path d="M540 0 Q640 160 794 210" fill="none" stroke="#0284C7" strokeWidth="3" />
-          <circle cx="645" cy="128" r="8" fill="#38BDF8" />
-          <path d="M0 900 Q170 960 250 1123" fill="none" stroke="#0284C7" strokeWidth="2.5" />
-          <circle cx="145" cy="990" r="7" fill="#38BDF8" />
-        </svg>
-      );
-    case "blue-brackets":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <path d="M36 36 V110 H110 M62 62 V136 H136" fill="none" stroke="#38BDF8" strokeWidth="5" />
-          <path d="M758 1087 V1013 H684 M732 1061 V987 H658" fill="none" stroke="#7DD3FC" strokeWidth="5" />
-        </svg>
-      );
-    case "blue-chevrons":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <path d="M620 40 l18 18 l18 -18 M675 78 l18 18 l18 -18 M80 980 l18 18 l18 -18" fill="none" stroke="#38BDF8" strokeWidth="4.5" strokeLinecap="round" />
-        </svg>
-      );
-    case "rainbow-stripes":
-      return wrap(
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage:
-              "linear-gradient(135deg, rgba(244,63,94,0.34) 0%, rgba(245,158,11,0.34) 28%, rgba(16,185,129,0.34) 55%, rgba(59,130,246,0.34) 82%, transparent 100%)",
-          }}
-        />
-      );
-    case "executive-band":
-      return wrap(
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage: `linear-gradient(180deg, ${primaryColor}45 0px, ${primaryColor}45 14px, transparent 14px), linear-gradient(0deg, ${primaryColor}30 0px, ${primaryColor}30 8px, transparent 8px)`,
-          }}
-        />
-      );
-    case "header-tint":
-      return wrap(
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage:
-              "linear-gradient(180deg, rgba(203,213,225,0.75) 0px, rgba(203,213,225,0.75) 170px, transparent 170px)",
-          }}
-        />
-      );
-    case "sidebar-tint":
-      return wrap(
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg, transparent 0%, transparent 62%, rgba(203,213,225,0.65) 62%)",
-          }}
-        />
-      );
-    case "soft-gradient":
-      return wrap(
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage:
-              "linear-gradient(135deg, rgba(209,250,229,0.85) 0%, rgba(224,242,254,0.85) 55%, rgba(253,230,138,0.85) 100%)",
-          }}
-        />
-      );
-    case "cream-tint":
-      return wrap(<div className="w-full h-full bg-[#FDE68A]" />);
-    case "aurora-ribbon":
-      return wrap(
-        <div
-          className="w-full h-full"
-          style={{
-            background:
-              "radial-gradient(circle at 85% 15%, rgba(167,139,250,0.45) 0%, transparent 45%), radial-gradient(circle at 12% 85%, rgba(56,189,248,0.4) 0%, transparent 48%), linear-gradient(135deg, rgba(245,243,255,0.6) 0%, transparent 100%)",
-          }}
-        />
-      );
-    case "terrazzo":
-      return wrap(
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hyv-terr" width="120" height="120" patternUnits="userSpaceOnUse">
-              <polygon points="18,22 30,14 26,32" fill="#FDA4AF" opacity="0.65" />
-              <polygon points="74,18 90,26 78,36" fill="#93C5FD" opacity="0.65" />
-              <polygon points="44,68 62,62 56,82" fill="#6EE7B7" opacity="0.6" />
-              <polygon points="92,84 108,78 102,98" fill="#FCD34D" opacity="0.65" />
-              <circle cx="24" cy="96" r="6" fill="#C4B5FD" opacity="0.65" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hyv-terr)" />
-        </svg>
-      );
-    case "silk-mesh":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <path
-              key={i}
-              d={`M0 ${80 + i * 120} C 220 ${10 + i * 120}, 520 ${210 + i * 120}, 794 ${60 + i * 120}`}
-              fill="none"
-              stroke="#818CF8"
-              strokeWidth="1.6"
-              opacity="0.55"
-            />
-          ))}
-        </svg>
-      );
-    case "bauhaus-geo":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <circle cx="710" cy="110" r="115" fill="#FDE68A" opacity="0.7" />
-          <polygon points="0,1123 0,840 280,1123" fill="#BFDBFE" opacity="0.65" />
-          <rect x="46" y="46" width="120" height="120" rx="18" fill="none" stroke="#94A3B8" strokeWidth="2.5" opacity="0.55" />
-        </svg>
-      );
-    case "prism-arcs":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <circle cx="794" cy="1123" r="380" fill="none" stroke="#C4B5FD" strokeWidth="28" opacity="0.5" />
-          <circle cx="794" cy="1123" r="290" fill="none" stroke="#7DD3FC" strokeWidth="24" opacity="0.5" />
-          <circle cx="794" cy="1123" r="205" fill="none" stroke="#A7F3D0" strokeWidth="20" opacity="0.5" />
-          <circle cx="0" cy="0" r="190" fill="none" stroke="#FBCFE8" strokeWidth="18" opacity="0.45" />
-        </svg>
-      );
-    case "botanical-line":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <path d="M40 1123 Q180 780 620 420 M160 880 Q290 830 340 700 M260 720 Q170 670 195 540" fill="none" stroke="#64748B" strokeWidth="2" strokeLinecap="round" opacity="0.45" />
-          <path d="M740 0 Q640 220 460 360 M630 180 Q540 160 510 80" fill="none" stroke="#64748B" strokeWidth="1.8" strokeLinecap="round" opacity="0.4" />
-        </svg>
-      );
-    case "glass-facets":
-      return wrap(
-        <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <polygon points="0,0 440,0 260,340 0,240" fill="#E0E7FF" opacity="0.55" />
-          <polygon points="440,0 794,0 794,410 260,340" fill="#FCE7F3" opacity="0.5" />
-          <polygon points="0,240 260,340 520,1123 0,1123" fill="#ECFDF5" opacity="0.5" />
-        </svg>
-      );
+
     default:
-      return null;
+      return <div className="w-full h-full bg-[#FFFFFF]" />;
   }
+}
+
+/**
+ * Full-sheet A4 background layer rendered strictly inside A4 sheets behind content.
+ */
+export function BackgroundSvgLayer({
+  pattern,
+  primaryColor = "#6941F5",
+}: BackgroundSvgLayerProps) {
+  const reactId = useId();
+  const uid = reactId.replace(/[^a-zA-Z0-9]/g, "");
+  const normalized = normalizeBackgroundPatternId(pattern);
+
+  if (normalized === "plain") return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      data-testid="resume-background-layer"
+      data-bg-id={normalized}
+      className="absolute inset-0 pointer-events-none z-0 overflow-hidden print:block"
+      style={{
+        opacity: 0.58,
+        WebkitPrintColorAdjust: "exact",
+        printColorAdjust: "exact",
+      }}
+    >
+      <BackgroundArtwork pattern={normalized} primaryColor={primaryColor} uid={uid} />
+    </div>
+  );
+}
+
+/**
+ * Exact 1:1 thumbnail artwork using the exact same A4 vector coordinates.
+ */
+export function BackgroundThumbnail({
+  pattern,
+  primaryColor = "#6941F5",
+}: {
+  pattern: BackgroundPatternId;
+  primaryColor?: string;
+}) {
+  const reactId = useId();
+  const uid = reactId.replace(/[^a-zA-Z0-9]/g, "");
+  return (
+    <div className="w-full h-full pointer-events-none select-none overflow-hidden bg-white">
+      <BackgroundArtwork pattern={pattern} primaryColor={primaryColor} uid={`th${uid}`} />
+    </div>
+  );
 }

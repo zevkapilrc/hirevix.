@@ -46,6 +46,8 @@ export function ResumeStudioWorkspace() {
     setSpacing,
     sectionOrder: storeSectionOrder,
     setSectionOrder: setStoreSectionOrder,
+    previewBackgroundPattern,
+    setPreviewBackgroundPattern,
   } = useTemplateEngineStore();
 
   // ── Document Title ──
@@ -333,6 +335,10 @@ export function ResumeStudioWorkspace() {
   // High-Fidelity Direct PDF Export with fallback to print dialog
   const handleDownloadPDF = async () => {
     if (isExportingPDF) return;
+    if (previewBackgroundPattern) {
+      setPreviewBackgroundPattern(undefined);
+      toast("Locked PRO background preview cleared for PDF export. Upgrade to export Pro backgrounds.");
+    }
     const element =
       document.getElementById("resume-live-preview-paper") ||
       document.getElementById("hirevix-resume-print-canvas");
@@ -798,6 +804,7 @@ export function ResumeStudioWorkspace() {
           themeId={themeId}
           font={font}
           spacing={spacing}
+          isPrintOnly
           className="bg-white border-none p-0 m-0"
         />
       </div>

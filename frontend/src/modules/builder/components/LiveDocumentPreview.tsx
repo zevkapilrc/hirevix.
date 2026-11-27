@@ -74,6 +74,7 @@ interface LiveDocumentPreviewProps {
   paperSize?: PaperSize;
   onChangePaperSize?: (s: PaperSize) => void;
   hideToolbar?: boolean;
+  isPrintOnly?: boolean;
   className?: string;
 }
 
@@ -123,6 +124,7 @@ export function LiveDocumentPreview({
   zoom: controlledZoom,
   onChangeZoom,
   hideToolbar = false,
+  isPrintOnly = false,
   className = "",
 }: LiveDocumentPreviewProps) {
   const {
@@ -648,6 +650,7 @@ export function LiveDocumentPreview({
                           scale={1}
                           pageNumber={pageNum}
                           totalPages={totalPages}
+                          ignoreTransientPreview={isPrintOnly}
                           className="w-full h-full"
                         />
                       </div>

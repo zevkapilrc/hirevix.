@@ -49,24 +49,7 @@ interface TemplateCustomizerDrawerProps {
   onSelectSpacing: (spacing: TemplateSpacing) => void;
 }
 
-const BACKGROUND_PATTERNS: { id: BackgroundPatternId; label: string; desc: string }[] = [
-  { id: "plain", label: "Classic Crisp", desc: "Pure white minimalist" },
-  { id: "subtle-dots", label: "Dot Matrix", desc: "Subtle micro-grid dots" },
-  { id: "grid", label: "Technical Grid", desc: "Engineered blueprint grid" },
-  { id: "diagonal", label: "Diagonal Hatch", desc: "Subtle 45° dynamic lines" },
-  { id: "geometric", label: "Geometric Poly", desc: "Modern architectural accents" },
-  { id: "header-tint", label: "Header Tint", desc: "Subtle brand accent wash" },
-  { id: "sidebar-tint", label: "Sidebar Soft", desc: "Divided visual contrast" },
-  { id: "soft-gradient", label: "Soft Gradient", desc: "Gentle vertical wash" },
-  { id: "clean-border", label: "Clean Border", desc: "Elegant 1px margin border" },
-  { id: "architectural", label: "Architectural", desc: "Drafting grid aesthetic" },
-  { id: "tech-matrix", label: "Tech Matrix", desc: "Digital pattern density" },
-  { id: "executive-band", label: "Executive Band", desc: "Distinguished top banding" },
-  { id: "linen", label: "Executive Linen", desc: "Textured paper feel" },
-  { id: "blueprint", label: "CAD Blueprint", desc: "Precision grid lines" },
-  { id: "corporate-waves", label: "Modern Waves", desc: "Smooth subtle curves" },
-  { id: "minimal-accent", label: "Corner Accent", desc: "Discreet brand notch" },
-];
+import { BackgroundLibraryPicker } from "./BackgroundLibraryPicker";
 
 export function TemplateCustomizerDrawer({
   isOpen,
@@ -665,43 +648,7 @@ export function TemplateCustomizerDrawer({
 
           {/* TAB 5: BACKGROUNDS */}
           {activeTab === "backgrounds" && (
-            <div className="space-y-4">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
-                16 Texture & Pattern Backgrounds
-              </label>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {BACKGROUND_PATTERNS.map((p) => {
-                  const isSelected = backgroundPattern === p.id;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setBackgroundPattern(p.id)}
-                      className={`p-3 rounded-xl border text-center transition-all cursor-pointer flex flex-col justify-between ${
-                        isSelected
-                          ? "bg-[#F0ECFF]/50 border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-xs"
-                          : "bg-white border-[#E9E2FF] hover:border-[#6941F5]/40"
-                      }`}
-                    >
-                      <div className="w-full h-12 rounded-lg bg-gray-50 border border-[#E9E2FF] mb-2 flex items-center justify-center overflow-hidden">
-                        {p.id === "plain" && <span className="text-[10px] text-gray-400">Pure White</span>}
-                        {p.id === "subtle-dots" && <span className="text-xs text-gray-400">••••</span>}
-                        {p.id === "grid" && <span className="text-xs text-gray-400">⊞⊞</span>}
-                        {p.id === "diagonal" && <span className="text-xs text-gray-400">///</span>}
-                        {p.id === "header-tint" && <div className="w-full h-3 bg-[#6941F5]/20 mb-auto" />}
-                        {p.id === "clean-border" && <div className="w-full h-full border border-gray-400 m-1 rounded-xs" />}
-                        {p.id !== "plain" && p.id !== "subtle-dots" && p.id !== "grid" && p.id !== "diagonal" && p.id !== "header-tint" && p.id !== "clean-border" && (
-                          <Sparkles className="w-4 h-4 text-[#6941F5]" />
-                        )}
-                      </div>
-                      <span className="text-xs font-bold text-[#17143F]">{p.label}</span>
-                      <span className="text-[10px] text-[#51607A] truncate mt-0.5">{p.desc}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <BackgroundLibraryPicker gridClassName="grid-cols-2 sm:grid-cols-4 gap-2.5" />
           )}
 
           {/* TAB 6: DIGITAL SIGNATURE */}

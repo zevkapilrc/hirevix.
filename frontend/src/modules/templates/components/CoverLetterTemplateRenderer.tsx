@@ -88,7 +88,9 @@ export function CoverLetterTemplateRenderer({
 
   const activeFont = syncWithDesignStore ? store.font : font;
   const activeSpacing = syncWithDesignStore ? store.spacing : spacing;
-  const activeBgPattern = syncWithDesignStore ? store.backgroundPattern : "plain";
+  const activeBgPattern = syncWithDesignStore
+    ? store.previewBackgroundPattern || store.backgroundPattern
+    : "plain";
   const activeCustomColor = syncWithDesignStore ? store.customColor : undefined;
   const activeFontSize = syncWithDesignStore ? store.fontSize : "standard";
   const activeMarginLevel = syncWithDesignStore ? store.marginLevel : 3;

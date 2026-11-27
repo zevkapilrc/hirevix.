@@ -36,6 +36,7 @@ export interface ResumeTemplateRendererProps {
   className?: string;
   pageNumber?: number;
   totalPages?: number;
+  ignoreTransientPreview?: boolean;
 }
 
 export function getFontFamilyCSS(font?: TemplateFont): string {
@@ -110,6 +111,7 @@ export function ResumeTemplateRenderer({
   className = "",
   pageNumber = 1,
   totalPages = 1,
+  ignoreTransientPreview = false,
 }: ResumeTemplateRendererProps) {
   const {
     margins = "balanced",
@@ -125,6 +127,7 @@ export function ResumeTemplateRenderer({
     languageStyle = "bars",
     headerAlignment = "left",
     backgroundPattern = "plain",
+    previewBackgroundPattern,
     leftSections,
     rightSections,
     customColor,
@@ -329,11 +332,16 @@ export function ResumeTemplateRenderer({
   const isContinuationPage = pageNumber > 1;
   const isLastPage = pageNumber === totalPages;
 
+  const effectiveBackground =
+    !ignoreTransientPreview && previewBackgroundPattern
+      ? previewBackgroundPattern
+      : backgroundPattern;
+
   return (
     <div
       id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
       data-col-layout={columnLayout}
-      data-has-bg={backgroundPattern !== "plain" ? "true" : "false"}
+      data-has-bg={effectiveBackground !== "plain" ? "true" : "false"}
       className={`resume-print-page bg-white mx-auto transition-all relative overflow-hidden flex flex-col justify-between ${
         isContinuationPage ? "resume-page-continuation" : ""
       } ${className}`}
@@ -348,7 +356,7 @@ export function ResumeTemplateRenderer({
       }}
     >
       {/* Dedicated 50% opacity background SVG/pattern strictly inside the A4 sheet */}
-      <BackgroundSvgLayer pattern={backgroundPattern} primaryColor={theme.primary} />
+      <BackgroundSvgLayer pattern={effectiveBackground} primaryColor={theme.primary} />
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=PT+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&display=swap');
@@ -449,6 +457,12 @@ export function ResumeTemplateRenderer({
             margin: 0 !important;
             page-break-after: always !important;
             break-after: page !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .resume-print-page [data-testid="resume-background-layer"] {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
           }
           .resume-print-page:last-child {
             page-break-after: avoid !important;

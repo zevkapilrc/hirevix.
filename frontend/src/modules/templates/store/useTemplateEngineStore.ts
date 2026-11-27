@@ -7,6 +7,7 @@ import {
   BackgroundPatternId, HeadingCaseVariant, DividerStyleVariant,
   SkillsStyleVariant, LanguageStyleVariant, HeaderAlignVariant, ColumnRatioVariant
 } from "../types/template-types";
+import { normalizeBackgroundPatternId } from "../registry/background-library";
 
 export const DEFAULT_LEFT_SECTIONS: string[] = [
   "summary",
@@ -55,6 +56,7 @@ interface TemplateEngineStore {
   headerAlignment: HeaderAlignVariant;
   customColor?: string;
   backgroundPattern: BackgroundPatternId;
+  previewBackgroundPattern?: BackgroundPatternId;
   showWatermark: boolean;
   signatureUrl?: string;
   signatureType: "none" | "drawn" | "typed" | "uploaded";
@@ -98,6 +100,7 @@ interface TemplateEngineStore {
   setHeaderAlignment: (align: HeaderAlignVariant) => void;
   setCustomColor: (color?: string) => void;
   setBackgroundPattern: (pattern: BackgroundPatternId) => void;
+  setPreviewBackgroundPattern: (pattern?: BackgroundPatternId) => void;
   setShowWatermark: (show: boolean) => void;
   setSignatureUrl: (url?: string) => void;
   setSignatureType: (type: "none" | "drawn" | "typed" | "uploaded") => void;
@@ -145,6 +148,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       headerAlignment: "left",
       customColor: undefined,
       backgroundPattern: "plain",
+      previewBackgroundPattern: undefined,
       showWatermark: true,
       signatureUrl: undefined,
       signatureType: "none",
@@ -187,7 +191,14 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       setLanguageStyle: (languageStyle) => set({ languageStyle }),
       setHeaderAlignment: (headerAlignment) => set({ headerAlignment }),
       setCustomColor: (customColor) => set({ customColor }),
-      setBackgroundPattern: (backgroundPattern) => set({ backgroundPattern }),
+      setBackgroundPattern: (backgroundPattern) =>
+        set({ backgroundPattern: normalizeBackgroundPatternId(backgroundPattern), previewBackgroundPattern: undefined }),
+      setPreviewBackgroundPattern: (previewBackgroundPattern) =>
+        set({
+          previewBackgroundPattern: previewBackgroundPattern
+            ? normalizeBackgroundPatternId(previewBackgroundPattern)
+            : undefined,
+        }),
       setShowWatermark: (showWatermark) => set({ showWatermark }),
       setSignatureUrl: (signatureUrl) => set({ signatureUrl }),
       setSignatureType: (signatureType) => set({ signatureType }),
@@ -246,6 +257,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
           customColor: undefined,
           themeId: "royal-blue",
           backgroundPattern: "plain",
+          previewBackgroundPattern: undefined,
           showWatermark: true,
           signatureUrl: undefined,
           signatureType: "none",
@@ -369,10 +381,17 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
     }),
     {
       name: "hirevix_template_engine_v4",
-      version: 2,
+      version: 3,
+      partialize: (state) => {
+        const { previewBackgroundPattern: _transient, ...persisted } = state;
+        return persisted;
+      },
       migrate: (persisted: any, version: number) => {
         if (version < 2 && persisted && persisted.dividerStyle === "solid") {
           persisted.dividerStyle = "left-bar";
+        }
+        if (version < 3 && persisted) {
+          persisted.backgroundPattern = normalizeBackgroundPatternId(persisted.backgroundPattern);
         }
         return persisted;
       },
