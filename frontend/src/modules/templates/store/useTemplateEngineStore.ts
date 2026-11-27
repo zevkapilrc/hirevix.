@@ -139,7 +139,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       columnLayout: "two-col-left",
       columnRatio: "60-40",
       headingCase: "uppercase",
-      dividerStyle: "solid",
+      dividerStyle: "left-bar",
       skillsStyle: "underline",
       languageStyle: "bars",
       headerAlignment: "left",
@@ -239,7 +239,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
           columnLayout: "two-col-left",
           columnRatio: "60-40",
           headingCase: "uppercase",
-          dividerStyle: "solid",
+          dividerStyle: "left-bar",
           skillsStyle: "underline",
           languageStyle: "bars",
           headerAlignment: "left",
@@ -369,6 +369,13 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
     }),
     {
       name: "hirevix_template_engine_v4",
+      version: 2,
+      migrate: (persisted: any, version: number) => {
+        if (version < 2 && persisted && persisted.dividerStyle === "solid") {
+          persisted.dividerStyle = "left-bar";
+        }
+        return persisted;
+      },
     }
   )
 );

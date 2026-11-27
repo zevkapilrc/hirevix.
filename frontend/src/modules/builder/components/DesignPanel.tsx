@@ -788,9 +788,10 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
               <div className="flex items-center justify-between pt-1">
                 <div className="flex items-center gap-1">
                   {[
-                    { id: "solid", label: "Solid" },
+                    { id: "left-bar", label: "Bar" },
                     { id: "accent", label: "Accent" },
                     { id: "subtle", label: "Thin" },
+                    { id: "solid", label: "Line" },
                     { id: "none", label: "None" },
                   ].map((div) => (
                     <button

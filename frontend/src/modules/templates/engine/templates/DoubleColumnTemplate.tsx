@@ -65,7 +65,7 @@ export function DoubleColumnTemplate({
   columnLayout = "two-col-left",
   columnRatio = "60-40",
   headingCase = "uppercase",
-  dividerStyle = "solid",
+  dividerStyle = "left-bar",
   skillsStyle = "underline",
   languageStyle = "bars",
   headerAlignment = "left",
@@ -116,14 +116,18 @@ export function DoubleColumnTemplate({
   const headingCaseClass = headingCase === "titlecase" ? "capitalize" : "uppercase";
 
   const dividerClass =
-    dividerStyle === "none"
+    dividerStyle === "left-bar"
+      ? "border-l-[3px] pl-2.5 py-0.5 rounded-r-sm mb-2"
+      : dividerStyle === "none"
       ? "pb-0.5 mb-2"
       : dividerStyle === "subtle"
       ? "border-b border-[#CBD5E1] pb-0.5 mb-2"
       : "border-b-2 pb-0.5 mb-2";
 
   const dividerColorStyle =
-    dividerStyle === "accent"
+    dividerStyle === "left-bar"
+      ? { borderColor: accentColor, backgroundColor: `${accentColor}0D` }
+      : dividerStyle === "accent"
       ? { borderColor: accentColor }
       : dividerStyle === "solid"
       ? { borderColor: "#0F172A" }

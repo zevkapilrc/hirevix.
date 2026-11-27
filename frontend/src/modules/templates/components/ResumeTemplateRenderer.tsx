@@ -120,7 +120,7 @@ export function ResumeTemplateRenderer({
     columnLayout = "two-col-left",
     columnRatio = "60-40",
     headingCase = "uppercase",
-    dividerStyle = "solid",
+    dividerStyle = "left-bar",
     skillsStyle = "underline",
     languageStyle = "bars",
     headerAlignment = "left",
