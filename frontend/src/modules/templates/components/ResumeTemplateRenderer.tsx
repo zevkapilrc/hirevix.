@@ -526,8 +526,8 @@ export function ResumeTemplateRenderer({
           </div>
         )}
 
-        {/* Hyrevix Studio Always-ON Subtle Branding Footer */}
-        {isLastPage && (
+        {/* Hyrevix Studio Subtle Branding Footer */}
+        {isLastPage && showWatermark && (
           <div
             data-testid="resume-branding-footer"
             className="mt-8 pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"

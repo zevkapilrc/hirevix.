@@ -311,13 +311,15 @@ export function UniversalTemplateDocRenderer({
           </div>
         )}
 
-        <div
-          data-testid="universal-doc-branding-footer"
-          className="pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"
-        >
-          <span>Made in Hyrevix Studio</span>
-          <span>Page 1 of 1</span>
-        </div>
+        {(syncWithDesignStore ? store.showWatermark : false) && (
+          <div
+            data-testid="universal-doc-branding-footer"
+            className="pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"
+          >
+            <span>Made in Hyrevix Studio</span>
+            <span>Page 1 of 1</span>
+          </div>
+        )}
       </div>
     </div>
   );

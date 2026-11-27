@@ -8,6 +8,7 @@ import {
   Minus,
   ChevronDown,
   RotateCcw,
+  Crown,
   AlignLeft,
   AlignCenter,
 } from "lucide-react";
@@ -172,6 +173,8 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
     setHeaderAlignment,
     backgroundPattern,
     setBackgroundPattern,
+    showWatermark,
+    setShowWatermark,
     signatureUrl,
     setSignatureUrl,
     setSignatureType,
@@ -592,7 +595,7 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
       </div>
 
       {/* ── BLOCK 6: SIGNATURE ── */}
-      <div className="px-4 py-3.5 pb-16">
+      <div className="px-4 py-3.5 border-b border-[#E2E8F0]">
         <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#64748B] mb-2">
           SIGNATURE
         </label>
@@ -636,6 +639,34 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
             </span>
           </button>
         )}
+      </div>
+
+      {/* ── BLOCK 7: MADE IN HYREVIX STUDIO TOGGLE ── */}
+      <div className="px-4 py-3.5 pb-16 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <Crown className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]/30 shrink-0" />
+          <span className="text-[11.5px] font-semibold text-[#0F172A] truncate">
+            Made in Hyrevix Studio
+          </span>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          data-testid="design-branding-toggle"
+          aria-checked={showWatermark}
+          onClick={() => setShowWatermark(!showWatermark)}
+          className={`w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer border-none shrink-0 ${
+            showWatermark ? "bg-[#6941F5]" : "bg-[#CBD5E1]"
+          }`}
+          title={showWatermark ? "Hide 'Made in Hyrevix Studio' branding" : "Show 'Made in Hyrevix Studio' branding"}
+          aria-label="Toggle Made in Hyrevix Studio branding"
+        >
+          <div
+            className={`w-4 h-4 rounded-full bg-white shadow-2xs transition-transform ${
+              showWatermark ? "translate-x-4" : "translate-x-0"
+            }`}
+          />
+        </button>
       </div>
     </div>
   );

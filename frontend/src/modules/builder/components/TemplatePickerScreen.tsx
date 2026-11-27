@@ -18,6 +18,7 @@ import {
   AlertCircle,
   FileCode,
   Info,
+  Crown,
 } from "lucide-react";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { TemplatePreview } from "@/src/modules/templates/components/TemplatePreview";
@@ -498,8 +499,12 @@ export function TemplatePickerScreen({
                     </span>
 
                     {template.isPremium ? (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#6941F5] text-white">
-                        Pro
+                      <span
+                        title="Pro Template"
+                        aria-label="Pro"
+                        className="w-6 h-6 rounded-full bg-white/95 border border-[#FDE68A] shadow-xs inline-flex items-center justify-center"
+                      >
+                        <Crown className="w-3.5 h-3.5 text-[#F59E0B] fill-[#F59E0B]/30" />
                       </span>
                     ) : (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#626262] border border-[#E7E3F5]">

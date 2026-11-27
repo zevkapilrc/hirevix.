@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Eye, ArrowRight, ShieldCheck, Star, Sparkles, Check } from "lucide-react";
+import { Eye, ArrowRight, ShieldCheck, Star, Crown, Check } from "lucide-react";
 import { TemplatePreview } from "./TemplatePreview";
 import { PreviewTemplateItem } from "./TemplatePreviewModal";
 
@@ -37,25 +37,20 @@ export function TemplateCard({
         {/* Top Badges */}
         <div className="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between pointer-events-none gap-2">
           {/* Plan Badge */}
-          <span
-            className={`text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-md border shadow-xs inline-flex items-center gap-1 ${
-              template.isPremium
-                ? "bg-[#6941F5] text-white border-[#6941F5]"
-                : "bg-white/95 text-[#2F6B57] border-[#2F6B57]/30"
-            }`}
-          >
-            {template.isPremium ? (
-              <>
-                <Sparkles size={10} className="text-[#EEE9E0]" />
-                <span>Pro</span>
-              </>
-            ) : (
-              <>
-                <Check size={10} className="text-[#2F6B57]" />
-                <span>Free</span>
-              </>
-            )}
-          </span>
+          {template.isPremium ? (
+            <span
+              title="Pro Template"
+              aria-label="Pro"
+              className="w-6 h-6 rounded-full bg-white/95 backdrop-blur-md border border-[#FDE68A] shadow-xs inline-flex items-center justify-center"
+            >
+              <Crown size={12} className="text-[#F59E0B] fill-[#F59E0B]/30" />
+            </span>
+          ) : (
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-md border shadow-xs inline-flex items-center gap-1 bg-white/95 text-[#2F6B57] border-[#2F6B57]/30">
+              <Check size={10} className="text-[#2F6B57]" />
+              <span>Free</span>
+            </span>
+          )}
 
           {/* ATS Score Pill */}
           {template.atsScore !== undefined && (

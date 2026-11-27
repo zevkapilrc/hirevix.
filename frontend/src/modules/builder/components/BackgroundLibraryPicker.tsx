@@ -4,7 +4,6 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
   Search,
-  Lock,
   Crown,
   Check,
   RotateCcw,
@@ -259,10 +258,11 @@ export function BackgroundLibraryPicker({
                   {!isApplied && !isPreviewing && isLocked && (
                     <span
                       data-testid={`bg-pro-badge-${bg.id}`}
-                      className="absolute top-1.5 right-1.5 px-1.5 py-0.2 rounded-full bg-[#17143F]/85 text-white text-[8px] font-bold uppercase tracking-wider inline-flex items-center gap-0.5"
+                      title="Pro Background"
+                      aria-label="Pro"
+                      className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-white/95 border border-[#FDE68A] shadow-2xs flex items-center justify-center"
                     >
-                      <Lock className="w-2 h-2 text-[#FBBF24]" />
-                      PRO
+                      <Crown className="w-3 h-3 text-[#F59E0B] fill-[#F59E0B]/30" />
                     </span>
                   )}
 
