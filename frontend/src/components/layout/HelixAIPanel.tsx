@@ -25,7 +25,144 @@ import {
   Plus,
   Trash2,
   Sparkles,
+  Copy,
 } from "lucide-react";
+
+function renderInlineMarkdown(text: string, isUser: boolean): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((chunk, idx) => {
+    if (chunk.startsWith("**") && chunk.endsWith("**") && chunk.length > 4) {
+      return (
+        <strong
+          key={idx}
+          className={isUser ? "text-white font-bold" : "text-[#0B1220] font-bold"}
+        >
+          {chunk.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (chunk.startsWith("`") && chunk.endsWith("`") && chunk.length > 2) {
+      return (
+        <code
+          key={idx}
+          className={`px-1.5 py-0.5 rounded font-mono text-[11px] ${
+            isUser
+              ? "bg-white/20 text-white"
+              : "bg-[#EFEAFF] text-[#4C24D9] border border-[#DDD4FF]"
+          }`}
+        >
+          {chunk.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={idx}>{chunk}</React.Fragment>;
+  });
+}
+
+function HelixMarkdownMessage({ content, isUser }: { content: string; isUser: boolean }) {
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const blocks = content.split(/(```[\s\S]*?```)/g);
+
+  return (
+    <div className="space-y-2 text-[12.5px] leading-relaxed">
+      {blocks.map((block, bIdx) => {
+        if (block.startsWith("```") && block.endsWith("```")) {
+          const inner = block.slice(3, -3);
+          const firstNewline = inner.indexOf("\n");
+          const lang = firstNewline !== -1 ? inner.slice(0, firstNewline).trim() : "code";
+          const codeBody = firstNewline !== -1 ? inner.slice(firstNewline + 1) : inner;
+
+          return (
+            <div
+              key={bIdx}
+              className="rounded-xl overflow-hidden border border-[#231D4F] bg-[#0D0A24] text-[#F4F2FF] my-1.5 text-left"
+            >
+              <div className="flex items-center justify-between px-3 py-1.5 bg-[#17123B] border-b border-white/10 text-[10px] font-mono text-[#BDB5EE]">
+                <span>{lang || "code"}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(codeBody);
+                    setCopiedIdx(bIdx);
+                    setTimeout(() => setCopiedIdx(null), 1500);
+                  }}
+                  className="inline-flex items-center gap-1 text-[10px] text-[#C9C1FA] hover:text-white cursor-pointer bg-transparent border-none p-0"
+                >
+                  {copiedIdx === bIdx ? <Check size={11} /> : <Copy size={11} />}
+                  <span>{copiedIdx === bIdx ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
+              <pre className="p-3 m-0 overflow-x-auto text-[11.5px] font-mono leading-relaxed">
+                <code>{codeBody}</code>
+              </pre>
+            </div>
+          );
+        }
+
+        const lines = block.split("\n");
+        return (
+          <div key={bIdx} className="space-y-1">
+            {lines.map((rawLine, lIdx) => {
+              const line = rawLine.trimEnd();
+              if (!line.trim()) return <div key={lIdx} className="h-1" />;
+
+              if (/^#{1,3}\s+/.test(line)) {
+                return (
+                  <div
+                    key={lIdx}
+                    className={`font-extrabold pt-1 ${
+                      isUser ? "text-white" : "text-[#17143F]"
+                    } text-[13px]`}
+                  >
+                    {renderInlineMarkdown(line.replace(/^#{1,3}\s+/, ""), isUser)}
+                  </div>
+                );
+              }
+              if (line.startsWith("> ")) {
+                return (
+                  <blockquote
+                    key={lIdx}
+                    className="my-1 pl-2.5 border-l-2 border-[#6941F5] italic text-[12px] text-[#334155] bg-white/70 py-1 rounded-r"
+                  >
+                    {renderInlineMarkdown(line.replace(/^>\s*/, ""), isUser)}
+                  </blockquote>
+                );
+              }
+              if (/^\s*(\•|-|\*)\s+/.test(line)) {
+                const isNested = /^\s{2,}/.test(line);
+                return (
+                  <div key={lIdx} className={`flex items-start gap-1.5 ${isNested ? "pl-3" : ""}`}>
+                    <span className={isUser ? "text-white/80 font-bold" : "text-[#6941F5] font-bold"}>
+                      •
+                    </span>
+                    <span className="flex-1">
+                      {renderInlineMarkdown(line.replace(/^\s*(\•|-|\*)\s+/, ""), isUser)}
+                    </span>
+                  </div>
+                );
+              }
+              if (/^\s*\d+\.\s+/.test(line)) {
+                const isNested = /^\s{2,}/.test(line);
+                const match = line.match(/^\s*(\d+\.)\s+(.*)$/);
+                return (
+                  <div key={lIdx} className={`flex items-start gap-1.5 ${isNested ? "pl-3" : ""}`}>
+                    <span className="font-mono font-bold text-[#6941F5] text-[11.5px]">
+                      {match?.[1]}
+                    </span>
+                    <span className="flex-1">
+                      {renderInlineMarkdown(match?.[2] || line, isUser)}
+                    </span>
+                  </div>
+                );
+              }
+              return <div key={lIdx}>{renderInlineMarkdown(line, isUser)}</div>;
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useHelixStore } from "@/src/store/useHelixStore";
@@ -193,7 +330,7 @@ export default function HelixAIPanel() {
   };
 
   return (
-    <div className="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3 pointer-events-none max-w-[calc(100vw-24px)]">
+    <div className="fixed bottom-20 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3 pointer-events-none max-w-[calc(100vw-24px)]">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -385,55 +522,23 @@ export default function HelixAIPanel() {
                     <div className={`space-y-2 max-w-[85%] ${isUser ? "text-right" : "text-left"}`}>
                       {/* Message Bubble (Hidden while waiting for first streamed token) */}
                       {msg.content && (
-                      <div
-                        className={`p-3.5 rounded-2xl text-[12.5px] leading-relaxed shadow-2xs ${
-                          isUser
-                            ? "bg-[#6941F5] text-white rounded-tr-xs"
-                            : "bg-[#F8FAFC] border border-[#E7E3F5] text-[#0B1220] rounded-tl-xs"
-                        }`}
-                      >
-                        {msg.content.split("\n").map((line, lIdx) => (
-                          <React.Fragment key={lIdx}>
-                            {line.startsWith("> ") ? (
-                              <blockquote className="my-1.5 pl-2.5 border-l-2 border-[#6941F5] italic text-[12px] text-[#334155] bg-white/70 py-1 rounded-r">
-                                {line.replace(/^>\s*/, "")}
-                              </blockquote>
-                            ) : line.startsWith("• ") || line.startsWith("- ") ? (
-                              <div className="flex items-start gap-1.5 my-0.5">
-                                <span className="text-[#120D2B] font-bold">•</span>
-                                <span>
-                                  {line.substring(2).split(/\*\*(.*?)\*\*/g).map((chunk, cIdx) =>
-                                    cIdx % 2 === 1 ? (
-                                      <strong key={cIdx} className={isUser ? "text-white font-bold" : "text-[#0B1220] font-bold"}>
-                                        {chunk}
-                                      </strong>
-                                    ) : (
-                                      chunk
-                                    )
-                                  )}
-                                </span>
-                              </div>
-                            ) : (
-                              <span>
-                                {line.split(/\*\*(.*?)\*\*/g).map((chunk, cIdx) =>
-                                  cIdx % 2 === 1 ? (
-                                    <strong key={cIdx} className={isUser ? "text-white font-bold" : "text-[#0B1220] font-bold"}>
-                                      {chunk}
-                                    </strong>
-                                  ) : (
-                                    chunk
-                                  )
-                                )}
-                              </span>
-                            )}
-                            {lIdx < msg.content.split("\n").length - 1 && <br />}
-                          </React.Fragment>
-                        ))}
-                      </div>
+                        <div
+                          className={`p-3.5 rounded-2xl shadow-2xs ${
+                            isUser
+                              ? "bg-[#6941F5] text-white rounded-tr-xs"
+                              : "bg-[#F8FAFC] border border-[#E7E3F5] text-[#0B1220] rounded-tl-xs"
+                          }`}
+                        >
+                          <HelixMarkdownMessage content={msg.content} isUser={isUser} />
+                        </div>
                       )}
 
                       {/* ── 3-TIER EVIDENCE CARDS (FACTS / INFERENCES / RECOMMENDATIONS) ── */}
-                      {!isUser && msg.evidence && (
+                      {!isUser &&
+                        msg.evidence &&
+                        (msg.evidence.facts?.length > 0 ||
+                          msg.evidence.inferences?.length > 0 ||
+                          msg.evidence.recommendations?.length > 0) && (
                         <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E7E3F5] text-left space-y-1.5">
                           <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#51607A] flex items-center justify-between">
                             <span>Evidence Breakdown</span>
@@ -672,7 +777,7 @@ export default function HelixAIPanel() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask Helix: 'How do I bridge my SQL gap?' or 'Strengthen this bullet'..."
+                  placeholder="Ask Helix anything — code, career, or Q&A..."
                   rows={1}
                   disabled={isLoading}
                   className="flex-1 bg-transparent text-[12px] text-[#0B1220] placeholder:text-[#94A3B8] resize-none focus:outline-none leading-relaxed max-h-20"
@@ -695,24 +800,54 @@ export default function HelixAIPanel() {
         )}
       </AnimatePresence>
 
-      {/* ── FLOATING TRIGGER PILL (WHEN CLOSED) ── */}
+      {/* ── FLOATING TRIGGER PILL (PREMIUM OBSIDIAN + VIOLET AI DOCK) ── */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.85, y: 8 }}
+            initial={{ opacity: 0, scale: 0.88, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 8 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            exit={{ opacity: 0, scale: 0.88, y: 10 }}
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => openHelix()}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#17143F] hover:bg-[#6941F5] text-white shadow-xl border border-[#E9E2FF]/30 text-xs font-semibold cursor-pointer transition-all duration-150 pointer-events-auto"
+            className="group relative overflow-hidden flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-[#0D0A24]/95 backdrop-blur-md text-white border border-[#A78BFA]/35 shadow-[0_14px_34px_-6px_rgba(23,20,63,0.58),0_0_0_1px_rgba(167,139,250,0.18)] hover:border-[#C4B5FD]/60 hover:shadow-[0_18px_40px_-6px_rgba(105,65,245,0.48)] cursor-pointer transition-all duration-200 pointer-events-auto"
             aria-label="Open Helix AI Copilot"
           >
-            <div className="w-5 h-5 rounded-md bg-[#6941F5] flex items-center justify-center text-white">
-              <Bot size={12} />
-            </div>
-            <span>Helix Copilot</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-emerald-400/30 animate-pulse" />
+            {/* Subtle hover specular sweep */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+            />
+
+            {/* Bespoke Sapphire-Violet AI Emblem */}
+            <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-[#7C5CFF] via-[#6941F5] to-[#4322C7] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(105,65,245,0.45)] shrink-0">
+              <svg
+                viewBox="0 0 24 24"
+                className="w-4 h-4 text-white"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2.5L14.3 9.7L21.5 12L14.3 14.3L12 21.5L9.7 14.3L2.5 12L9.7 9.7L12 2.5Z"
+                  fill="currentColor"
+                />
+                <circle cx="18.2" cy="5.8" r="1.35" fill="#DDD6FE" />
+              </svg>
+            </span>
+
+            <span className="flex flex-col items-start leading-none text-left">
+              <span className="text-[12.5px] font-extrabold tracking-tight text-white flex items-center gap-1.5">
+                <span>Ask Helix</span>
+                <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#6941F5]/30 border border-[#A78BFA]/35 text-[#DDD6FE]">
+                  AI
+                </span>
+              </span>
+              <span className="text-[10px] font-medium text-[#BDB6E8] mt-0.5 hidden sm:inline">
+                Ask anything · Instant answers
+              </span>
+            </span>
+
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] ml-0.5 shrink-0" />
           </motion.button>
         )}
       </AnimatePresence>

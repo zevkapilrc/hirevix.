@@ -133,11 +133,14 @@ INTENT_PATTERNS: Dict[str, List[str]] = {
     "action_needed": [
         r"\b(tracker|pending application|application status|stalled)\b",
     ],
+    "general_knowledge": [
+        r"\b(explain|what is|how does|how to|write a|write code|implement|algorithm|function|sql query|python|javascript|typescript|react|docker|kubernetes|system design|architecture|compare|difference between|debug|fix this code|math|calculate|solve|story|essay|idea|brainstorm|summarize|translate)\b",
+    ],
 }
 
 
 def classify_helix_intent(message: str, current_page: str = "") -> Tuple[str, float]:
-    """Classifies user inquiry into Hirevix domain intents using page context as tie-breaker."""
+    """Classifies user inquiry into Hirevix career domain intents OR open ChatGPT-style general knowledge."""
     msg_lower = message.lower()
     scores: Dict[str, int] = {k: 0 for k in INTENT_PATTERNS}
     for intent, patterns in INTENT_PATTERNS.items():
@@ -145,26 +148,20 @@ def classify_helix_intent(message: str, current_page: str = "") -> Tuple[str, fl
             if re.search(pat, msg_lower):
                 scores[intent] += 1
 
-    best_intent = max(scores, key=lambda k: scores[k])
-    max_score = scores[best_intent]
+    # Career-personal intents take priority only when user actually references resume/ATS/job/interview
+    career_priority_keys = [
+        "ats_analysis", "bullet_improve", "resume_summary", "resume_quality",
+        "tailor_resume", "job_match", "interview_prep", "professional_writing",
+        "skill_gap", "action_needed",
+    ]
+    top_career = max(career_priority_keys, key=lambda k: scores[k])
+    if scores[top_career] > 0:
+        return top_career, round(min(0.96, 0.65 + scores[top_career] * 0.14), 2)
 
-    if max_score == 0:
-        page = (current_page or "").lower()
-        if "/resume/analyze" in page:
-            return "ats_analysis", 0.58
-        if "/resume/builder" in page or "/resume-ai" in page:
-            return "resume_quality", 0.58
-        if "/job" in page:
-            return "job_match", 0.58
-        if "/interview" in page:
-            return "interview_prep", 0.58
-        if "/cover-letter" in page or "/linkedin" in page:
-            return "professional_writing", 0.58
-        if "/learning" in page or "/career" in page:
-            return "skill_gap", 0.58
-        return "general", 0.55
+    if scores["general_knowledge"] > 0 or len(msg_lower.split()) >= 2:
+        return "general_knowledge", 0.82
 
-    return best_intent, round(min(0.96, 0.65 + max_score * 0.14), 2)
+    return "general", 0.55
 
 
 # ── Grounded Context Loader (Strictly User-Isolated) ────────────────────────
@@ -354,6 +351,8 @@ def _build_domain_action_links(intent: str) -> List[Dict[str, str]]:
             {"label": "Job Matches", "href": "/job-matches", "icon": "search"},
         ],
     }
+    if intent == "general_knowledge":
+        return []
     return mapping.get(intent, [
         {"label": "Resume Builder", "href": "/resume/builder", "icon": "file-text"},
         {"label": "ATS Pipeline", "href": "/resume/analyze/pipeline", "icon": "target"},
@@ -376,7 +375,9 @@ def _verify_and_sanitize_ai_output(
 
     # Guardrail 1: If a real ATS score exists and intent is ATS analysis, never claim a fake score
     real_ats = auth_ctx.get("ats_score")
-    limitations: List[str] = list(auth_ctx.get("missing_context") or [])
+    final_intent = str(raw.get("intent") or intent)
+    is_open_qa = final_intent == "general_knowledge"
+    limitations: List[str] = [] if is_open_qa else list(auth_ctx.get("missing_context") or [])
     if real_ats is not None and intent == "ats_analysis":
         mentioned_scores = re.findall(r"(?:ats\s*score\s*(?:is|of|:)?\s*)(\d{1,3})\b", reply, re.IGNORECASE)
         for ms in mentioned_scores:
@@ -394,16 +395,17 @@ def _verify_and_sanitize_ai_output(
     inferences = [str(x) for x in (ev.get("inferences") or [])[:4] if x]
     recommendations = [str(x) for x in (ev.get("recommendations") or [])[:4] if x]
 
-    if not facts:
-        if real_ats is not None:
-            facts.append(f"Verified ATS Score: {real_ats}/100")
-        facts.append(f"Target Role: {auth_ctx['target_role']}")
-        if auth_ctx["verified_skills"]:
-            facts.append(f"Verified Skills: {', '.join(auth_ctx['verified_skills'][:6])}")
-    if not inferences:
-        inferences.append("Response synthesized strictly from current authorized session records.")
-    if not recommendations:
-        recommendations.append("Confirm any proposed resume or roadmap changes before saving.")
+    if not is_open_qa:
+        if not facts:
+            if real_ats is not None:
+                facts.append(f"Verified ATS Score: {real_ats}/100")
+            facts.append(f"Target Role: {auth_ctx['target_role']}")
+            if auth_ctx["verified_skills"]:
+                facts.append(f"Verified Skills: {', '.join(auth_ctx['verified_skills'][:6])}")
+        if not inferences:
+            inferences.append("Response synthesized strictly from current authorized session records.")
+        if not recommendations:
+            recommendations.append("Confirm any proposed resume or roadmap changes before saving.")
 
     proposed_change = raw.get("proposed_change")
     if isinstance(proposed_change, dict):
@@ -651,39 +653,59 @@ async def run_helix_query(
             for m in conversation_history[-6:]
         )
 
-    system_instruction = (
-        "You are Helix, Hirevix's truth-preserving AI Career Operating System.\n"
-        "STRICT VERIFICATION RULES:\n"
-        "1. Rely ONLY on verified facts inside VERIFIED CANDIDATE CONTEXT and supplied job text. "
-        "NEVER fabricate companies, degrees, dates, URLs, salaries, or percentage metrics.\n"
-        "2. For ATS scores, report the exact deterministic score verbatim if provided; NEVER invent or modify numeric ATS scores.\n"
-        "3. Separate KNOWN FACTS, INFERENCES, and RECOMMENDATIONS inside the JSON `evidence` object.\n"
-        "4. If proposing a resume rewrite, set `proposed_change` (`bullet_improve` | `summary_update` | `skill_add`) "
-        "using `[Add verified metric]` wherever real metrics are missing.\n"
-        "5. If user wants an action executed (cover letter, mock interview, roadmap save, job match), optionally set `tool_suggestion` from: "
-        f"{sorted(ALLOWED_TOOLS)}.\n"
-        "6. Return ONLY valid JSON matching schema: "
-        '{"reply":"markdown string <=220 words","intent":"' + intent + '","confidence":0.9,'
-        '"evidence":{"facts":[...],"inferences":[...],"recommendations":[...]},'
-        '"proposed_change":null,"tool_suggestion":null,"suggested_followups":[...]}'
-    )
+    is_open_qa = intent == "general_knowledge"
 
-    prompt = (
-        f"DETECTED INTENT: {intent} (base confidence {confidence})\n"
-        f"CURRENT PAGE: {auth_ctx['current_page']} | SECTION: {auth_ctx['selected_section'] or 'general'}\n"
-        f"VERIFIED CANDIDATE CONTEXT:\n"
-        f"- Target Role: {auth_ctx['target_role']}\n"
-        f"- Deterministic ATS Score: {auth_ctx['ats_score']}\n"
-        f"- Verified Skills: {', '.join(auth_ctx['verified_skills'][:20]) or 'None recorded'}\n"
-        f"- Missing Skills: {', '.join(auth_ctx['missing_skills'][:10]) or 'None recorded'}\n"
-        f"- Education: {auth_ctx['education'] or 'Not supplied'}\n"
-        f"- Experience Summary: {json.dumps(auth_ctx['experience'][:3])}\n"
-        f"- Pending Applications: {json.dumps(auth_ctx['pending_applications'][:3])}\n"
-        f"- Missing Context Notices: {json.dumps(auth_ctx['missing_context'])}\n\n"
-        f"JOB DESCRIPTION CONTEXT:\n{isolated_jd}\n\n"
-        f"RECENT CONVERSATION:\n{history_block or '(New session)'}\n\n"
-        f"USER REQUEST:\n{message.strip()[:2500]}"
-    )
+    if is_open_qa:
+        system_instruction = (
+            "You are Helix, Hirevix's flagship general & career AI assistant — capable of answering ANY question across programming, system design, algorithms, debugging, science, math, business strategy, creative writing, and everyday knowledge, like ChatGPT.\n"
+            "INSTRUCTIONS:\n"
+            "1. Give a thorough, accurate, well-structured Markdown answer (headings, bullet lists, and fenced code blocks ```lang when writing code).\n"
+            "2. Only reference user resume/ATS context if explicitly relevant or asked by the user; do NOT shoehorn ATS scores into unrelated coding/conceptual questions.\n"
+            "3. Never fabricate external URLs, fake citations, or user employment facts.\n"
+            "4. Return ONLY valid JSON matching:\n"
+            '{"reply":"complete Markdown answer (can be detailed multi-paragraph + code blocks)","intent":"general_knowledge","confidence":0.92,'
+            '"evidence":{"facts":[],"inferences":[],"recommendations":[]},'
+            '"proposed_change":null,"tool_suggestion":null,"suggested_followups":[...]}'
+        )
+        prompt = (
+            f"RECENT CONVERSATION:\n{history_block or '(New session)'}\n\n"
+            f"USER QUESTION:\n{message.strip()[:3500]}\n\n"
+            f"(Optional user context for relevance only if helpful: Target Role = {auth_ctx['target_role']})"
+        )
+    else:
+        system_instruction = (
+            "You are Helix, Hirevix's truth-preserving AI Career Operating System.\n"
+            "STRICT VERIFICATION RULES:\n"
+            "1. Rely ONLY on verified facts inside VERIFIED CANDIDATE CONTEXT and supplied job text. "
+            "NEVER fabricate companies, degrees, dates, URLs, salaries, or percentage metrics.\n"
+            "2. For ATS scores, report the exact deterministic score verbatim if provided; NEVER invent or modify numeric ATS scores.\n"
+            "3. Separate KNOWN FACTS, INFERENCES, and RECOMMENDATIONS inside the JSON `evidence` object.\n"
+            "4. If proposing a resume rewrite, set `proposed_change` (`bullet_improve` | `summary_update` | `skill_add`) "
+            "using `[Add verified metric]` wherever real metrics are missing.\n"
+            "5. If user wants an action executed (cover letter, mock interview, roadmap save, job match), optionally set `tool_suggestion` from: "
+            f"{sorted(ALLOWED_TOOLS)}.\n"
+            "6. Return ONLY valid JSON matching schema: "
+            '{"reply":"markdown string <=260 words","intent":"' + intent + '","confidence":0.9,'
+            '"evidence":{"facts":[...],"inferences":[...],"recommendations":[...]},'
+            '"proposed_change":null,"tool_suggestion":null,"suggested_followups":[...]}'
+        )
+
+        prompt = (
+            f"DETECTED INTENT: {intent} (base confidence {confidence})\n"
+            f"CURRENT PAGE: {auth_ctx['current_page']} | SECTION: {auth_ctx['selected_section'] or 'general'}\n"
+            f"VERIFIED CANDIDATE CONTEXT:\n"
+            f"- Target Role: {auth_ctx['target_role']}\n"
+            f"- Deterministic ATS Score: {auth_ctx['ats_score']}\n"
+            f"- Verified Skills: {', '.join(auth_ctx['verified_skills'][:20]) or 'None recorded'}\n"
+            f"- Missing Skills: {', '.join(auth_ctx['missing_skills'][:10]) or 'None recorded'}\n"
+            f"- Education: {auth_ctx['education'] or 'Not supplied'}\n"
+            f"- Experience Summary: {json.dumps(auth_ctx['experience'][:3])}\n"
+            f"- Pending Applications: {json.dumps(auth_ctx['pending_applications'][:3])}\n"
+            f"- Missing Context Notices: {json.dumps(auth_ctx['missing_context'])}\n\n"
+            f"JOB DESCRIPTION CONTEXT:\n{isolated_jd}\n\n"
+            f"RECENT CONVERSATION:\n{history_block or '(New session)'}\n\n"
+            f"USER REQUEST:\n{message.strip()[:2500]}"
+        )
 
     provider_used = "deterministic-fallback"
     model_used = "deterministic-rules"

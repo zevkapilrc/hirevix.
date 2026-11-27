@@ -382,3 +382,53 @@ def test_sse_streaming_endpoint_emits_verified_chunks():
     assert '"type": "chunk"' in text
     assert '"type": "done"' in text
     assert "Streaming verification passed" in text
+
+
+def test_general_chatgpt_style_open_qa_routing_and_clean_response():
+    from app.services.ai.helix_orchestrator import classify_helix_intent
+
+    assert classify_helix_intent("Write a Python binary search function", current_page="/interview")[0] == "general_knowledge"
+    assert classify_helix_intent("Explain how Docker containers differ from VMs", current_page="/dashboard")[0] == "general_knowledge"
+
+    _, _, token = _create_test_user("open_qa")
+    code_reply = (
+        "### Binary Search in Python\n\n"
+        "```python\n"
+        "def binary_search(nums: list[int], target: int) -> int:\n"
+        "    lo, hi = 0, len(nums) - 1\n"
+        "    while lo <= hi:\n"
+        "        mid = (lo + hi) // 2\n"
+        "        if nums[mid] == target:\n"
+        "            return mid\n"
+        "        if nums[mid] < target:\n"
+        "            lo = mid + 1\n"
+        "        else:\n"
+        "            hi = mid - 1\n"
+        "    return -1\n"
+        "```\n"
+        "- Time complexity: `O(log n)`"
+    )
+    mock_ai = {
+        "reply": code_reply,
+        "intent": "general_knowledge",
+        "confidence": 0.96,
+        "evidence": {"facts": [], "inferences": [], "recommendations": []},
+        "limitations": [],
+    }
+    with patch.object(ai_gateway, "generate", new=AsyncMock(return_value=mock_ai)):
+        res = client.post(
+            "/api/v1/chatbot/query",
+            headers={"Authorization": f"Bearer {token}"},
+            json={
+                "message": "Write a Python binary search function",
+                "current_page": "/interview",
+            },
+        )
+    assert res.status_code == 200
+    payload = res.json()
+    assert payload["intent"] == "general_knowledge"
+    assert "def binary_search" in payload["reply"]
+    assert "```python" in payload["reply"]
+    assert payload["action_links"] == []
+    assert payload["limitations"] == []
+    assert payload["evidence"] == {"facts": [], "inferences": [], "recommendations": []}

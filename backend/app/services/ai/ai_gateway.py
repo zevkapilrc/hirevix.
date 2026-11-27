@@ -117,6 +117,8 @@ FEATURE_COMPLEXITY: Dict[str, TaskComplexity] = {
     "job_matching": TaskComplexity.MEDIUM,
     "skill_gap_analysis": TaskComplexity.MEDIUM,
     "interview_question_gen": TaskComplexity.MEDIUM,
+    "helix_copilot": TaskComplexity.COMPLEX,
+    "helix_writing": TaskComplexity.MEDIUM,
     "career_intelligence": TaskComplexity.COMPLEX,
     "learning_roadmap": TaskComplexity.COMPLEX,
     "resume_optimization": TaskComplexity.CRITICAL,

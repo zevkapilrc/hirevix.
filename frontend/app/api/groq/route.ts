@@ -100,9 +100,8 @@ You operate under strict career intelligence engineering guidelines:
    - "general": Career trajectory and strategy
 
 4. RESPONSE STYLE:
-   - Direct, actionable, concise (under 180 words).
-   - Never use filler ("Great question!", "Certainly!").
-   - Highlight next steps with deep links when relevant.`;
+   - Answer ANY user question directly and helpfully like ChatGPT — whether coding (use fenced code blocks), system design, science, math, writing, or career strategy.
+   - Only reference resume/ATS stats when relevant to the user's question.`;
 
     const messages = [
       ...(history || []).slice(-4),
@@ -123,8 +122,8 @@ You operate under strict career intelligence engineering guidelines:
           ? process.env.GROQ_MODEL
           : "openai/gpt-oss-120b",
         messages: [{ role: "system", content: systemPrompt }, ...messages],
-        temperature: 0.35,
-        max_tokens: 700,
+        temperature: 0.4,
+        max_tokens: 1500,
       }),
       signal: controller.signal,
     });
