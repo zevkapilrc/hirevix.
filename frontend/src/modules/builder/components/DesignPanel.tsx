@@ -8,7 +8,6 @@ import {
   Minus,
   ChevronDown,
   RotateCcw,
-  Crown,
   AlignLeft,
   AlignCenter,
 } from "lucide-react";
@@ -173,8 +172,6 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
     setHeaderAlignment,
     backgroundPattern,
     setBackgroundPattern,
-    showWatermark,
-    setShowWatermark,
     signatureUrl,
     setSignatureUrl,
     setSignatureType,
@@ -595,7 +592,7 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
       </div>
 
       {/* ── BLOCK 6: SIGNATURE ── */}
-      <div className="px-4 py-3.5 border-b border-[#E2E8F0]">
+      <div className="px-4 py-3.5 pb-16">
         <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#64748B] mb-2">
           SIGNATURE
         </label>
@@ -639,32 +636,6 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
             </span>
           </button>
         )}
-      </div>
-
-      {/* ── BLOCK 7: ALWAYS-ON HYREVIX STUDIO BRANDING FOOTER ── */}
-      <div className="px-4 py-3.5 pb-16 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <Crown className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]/30 shrink-0" />
-          <div className="min-w-0">
-            <span className="text-[11.5px] font-bold text-[#0F172A] block truncate">
-              Made in Hyrevix Studio
-            </span>
-            <span className="text-[9.5px] font-medium text-[#64748B] block">
-              Branding • Always On
-            </span>
-          </div>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={true}
-          disabled
-          onClick={() => setShowWatermark(true)}
-          className="w-9 h-5 rounded-full p-0.5 transition-colors cursor-default border-none bg-[#6941F5] shrink-0"
-          title="Made in Hyrevix Studio branding is always active"
-        >
-          <div className="w-4 h-4 rounded-full bg-white shadow-2xs translate-x-4" />
-        </button>
       </div>
     </div>
   );

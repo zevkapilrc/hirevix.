@@ -17,7 +17,6 @@ import {
   CloudOff,
   RefreshCw,
   Edit2,
-  Layers,
   BarChart3,
   FileJson,
   FileText,
@@ -407,16 +406,6 @@ export function StudioHeader({
                     </Link>
                   </div>
                 </div>
-                {onOpenRearrange && (
-                  <button
-                    type="button"
-                    onClick={onOpenRearrange}
-                    className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 cursor-pointer border-none bg-transparent"
-                  >
-                    <Layers className="w-3.5 h-3.5 text-[#6941F5]" />
-                    <span>Rearrange Sections</span>
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={onDownloadPDF}

@@ -332,69 +332,114 @@ export function ResumeStudioWorkspace() {
 
   const [isExportingPDF, setIsExportingPDF] = useState(false);
 
-  // High-Fidelity Direct PDF Export with fallback to print dialog
+  // High-Fidelity Direct Multi-Page A4 PDF Export (Exact 210x297mm per sheet, zero extra UI/pages)
   const handleDownloadPDF = async () => {
     if (isExportingPDF) return;
     if (previewBackgroundPattern) {
       setPreviewBackgroundPattern(undefined);
       toast("Locked PRO background preview cleared for PDF export. Upgrade to export Pro backgrounds.");
     }
-    const element =
-      document.getElementById("resume-live-preview-paper") ||
-      document.getElementById("hirevix-resume-print-canvas");
 
-    if (!element) {
+    // Prefer active preview's unscaled A4 sheets (preserving DOM overflow pagination),
+    // falling back to print source if mobile Edit/Customize tab has preview unmounted.
+    const visibleSheets = Array.from(
+      document.querySelectorAll("#resume-live-preview-paper .resume-sheet-container")
+    ).filter((el) => (el as HTMLElement).offsetParent !== null) as HTMLElement[];
+
+    const printSource = document.getElementById("hyrevix-pdf-print-source");
+    const sourceSheets =
+      visibleSheets.length > 0
+        ? visibleSheets
+        : (Array.from(printSource?.querySelectorAll(".resume-sheet-container") || []) as HTMLElement[]);
+
+    if (sourceSheets.length === 0) {
       window.print();
       return;
     }
 
     try {
       setIsExportingPDF(true);
-      const html2pdfModule = await import("html2pdf.js");
-      const html2pdf = (html2pdfModule as any).default || html2pdfModule;
+      const [{ default: html2canvas }, jspdfMod] = await Promise.all([
+        import("html2canvas"),
+        import("jspdf"),
+      ]);
+      const JsPDFCtor = (jspdfMod as any).jsPDF || (jspdfMod as any).default;
 
-      const cleanDocTitle = (docTitle || "Hirevix_Resume")
+      const cleanDocTitle = (docTitle || "Hyrevix_Resume")
         .replace(/[^a-zA-Z0-9_\-\s]/g, "")
         .trim()
         .replace(/\s+/g, "_");
+      const filename = `${cleanDocTitle || "Hyrevix_Resume"}.pdf`;
 
-      // Clone canvas so preview scale/zoom does not alter standard A4 PDF dimensions
-      const clone = element.cloneNode(true) as HTMLElement;
-      // Remove any screen-only aids (e.g. page break seam, floating page number pills)
-      clone.querySelectorAll('[data-html2pdf-ignore="true"]').forEach((el) => el.remove());
-      clone.style.transform = "none";
-      clone.style.margin = "0";
-      clone.style.padding = "0";
-      clone.style.width = "794px";
-      clone.style.maxWidth = "794px";
-      clone.style.minHeight = "1123px";
-      clone.style.boxShadow = "none";
-      clone.style.border = "none";
-      clone.style.position = "fixed";
-      clone.style.left = "-99999px";
-      clone.style.top = "0";
-      clone.style.zIndex = "-9999";
-      clone.style.backgroundColor = "#ffffff";
-      document.body.appendChild(clone);
+      const A4_W_PX = 794;
+      const A4_H_PX = 1122;
+      const A4_W_MM = 210;
+      const A4_H_MM = 297;
 
-      const opt = {
-        margin: [0, 0, 0, 0],
-        filename: `${cleanDocTitle || "Hirevix_Resume"}.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          letterRendering: true,
-          logging: false,
-          backgroundColor: "#ffffff",
-          windowWidth: 794,
-        },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: ["avoid-all", "css", "legacy"], before: ".resume-page-continuation" },
+      const renderSheetClone = (sheetEl: HTMLElement): HTMLElement => {
+        const host = document.createElement("div");
+        host.style.position = "fixed";
+        host.style.left = "-99999px";
+        host.style.top = "0";
+        host.style.width = `${A4_W_PX}px`;
+        host.style.minHeight = `${A4_H_PX}px`;
+        host.style.backgroundColor = "#ffffff";
+        host.style.zIndex = "-9999";
+        host.style.pointerEvents = "none";
+
+        const clone = sheetEl.cloneNode(true) as HTMLElement;
+        clone.querySelectorAll('[data-html2pdf-ignore="true"], .print\\:hidden').forEach((el) => el.remove());
+        clone.style.transform = "none";
+        clone.style.margin = "0";
+        clone.style.width = `${A4_W_PX}px`;
+        clone.style.maxWidth = `${A4_W_PX}px`;
+        clone.style.minHeight = `${A4_H_PX}px`;
+        clone.style.boxShadow = "none";
+        clone.style.border = "none";
+        clone.style.backgroundColor = "#ffffff";
+
+        host.appendChild(clone);
+        document.body.appendChild(host);
+        return host;
       };
 
-      await html2pdf().set(opt).from(clone).save();
-      clone.remove();
+      const pdf = new JsPDFCtor({
+        unit: "mm",
+        format: "a4",
+        orientation: "portrait",
+        compress: true,
+      });
+
+      for (let i = 0; i < sourceSheets.length; i++) {
+        const host = renderSheetClone(sourceSheets[i]);
+        try {
+          const canvas = await html2canvas(host, {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            backgroundColor: "#ffffff",
+            width: A4_W_PX,
+            windowWidth: A4_W_PX,
+          });
+          const imgData = canvas.toDataURL("image/jpeg", 0.98);
+          const naturalMmH = (canvas.height / canvas.width) * A4_W_MM;
+          const fitScale = naturalMmH > A4_H_MM ? A4_H_MM / naturalMmH : 1;
+          const drawW = A4_W_MM * fitScale;
+          const drawH = naturalMmH * fitScale;
+          const offsetX = (A4_W_MM - drawW) / 2;
+
+          if (i > 0) {
+            pdf.addPage("a4", "portrait");
+          }
+          pdf.setFillColor(255, 255, 255);
+          pdf.rect(0, 0, A4_W_MM, A4_H_MM, "F");
+          pdf.addImage(imgData, "JPEG", offsetX, 0, drawW, drawH, undefined, "FAST");
+        } finally {
+          host.remove();
+        }
+      }
+
+      pdf.save(filename);
     } catch (err) {
       console.warn("Direct PDF generation fallback to print:", err);
       window.print();
@@ -808,8 +853,11 @@ export function ResumeStudioWorkspace() {
         onApply={aiModal.onApply}
       />
 
-      {/* ── 6. PRINT ONLY RENDERER (Clean High-Fidelity PDF) ── */}
-      <div className="hidden print:block fixed inset-0 bg-white z-[9999] p-0 m-0">
+      {/* ── 6. PRINT ONLY RENDERER (Clean High-Fidelity PDF Source) ── */}
+      <div
+        id="hyrevix-pdf-print-source"
+        className="hidden print:block fixed inset-0 bg-white z-[9999] p-0 m-0"
+      >
         <LiveDocumentPreview
           resumeData={resumeData}
           hiddenSections={hiddenSections}
