@@ -33,6 +33,10 @@ import {
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { InterviewHubNav } from "./InterviewHubNav";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import {
+  fetchOnlineInterviewQuestions,
+  evaluateSimulatedAnswer,
+} from "@/src/modules/interview/services/onlineQuestionService";
 
 export interface MockQuestionRound {
   number: number;
@@ -530,13 +534,64 @@ export function MockInterviewWorkspace() {
     }
   };
 
-  // Launch the simulation
-  const handleStartSimulation = () => {
+  // Launch the simulation using live online autofetched questions blended with calibrated tracks
+  const handleStartSimulation = async () => {
     if (sessionMode === "video" && !cameraStream) {
       startCamera();
     }
-    const rounds = generateRoundsForTrack(selectedTrack, targetRole);
-    setActiveRounds(rounds);
+    const fallbackRounds = generateRoundsForTrack(selectedTrack, targetRole);
+    const categoryQuery =
+      selectedTrack === "technical"
+        ? "Technical"
+        : selectedTrack === "behavioral"
+        ? "Behavioral"
+        : selectedTrack === "system-design"
+        ? "System Design"
+        : "All";
+
+    let resolvedRounds = fallbackRounds;
+    try {
+      const onlineRes = await fetchOnlineInterviewQuestions({
+        role: targetRole,
+        category: categoryQuery,
+        difficulty: selectedDifficulty.includes("Hard")
+          ? "Hard"
+          : selectedDifficulty.includes("Easy")
+          ? "Easy"
+          : "All",
+        count: fallbackRounds.length + 2,
+      });
+      const onlineOnly = (onlineRes.questions || []).filter((q) => q.sourceType !== "curated");
+      if (onlineOnly.length > 0) {
+        resolvedRounds = fallbackRounds.map((baseRound, idx) => {
+          if (idx === 0 && selectedTrack === "comprehensive") return baseRound;
+          const onlineQ = onlineOnly[(idx - (selectedTrack === "comprehensive" ? 1 : 0)) % onlineOnly.length];
+          if (!onlineQ) return baseRound;
+          return {
+            number: baseRound.number,
+            title: onlineQ.topic || baseRound.title,
+            type:
+              onlineQ.category === "System Design"
+                ? "system-design"
+                : onlineQ.category === "Behavioral"
+                ? "behavioral"
+                : "technical",
+            question: onlineQ.questionPrompt || onlineQ.title,
+            guidance:
+              onlineQ.whyAsked +
+              (onlineQ.sourceName ? ` [Online Source: ${onlineQ.sourceName}]` : ""),
+            expectedConcepts:
+              onlineQ.expectedSkills && onlineQ.expectedSkills.length > 0
+                ? onlineQ.expectedSkills
+                : baseRound.expectedConcepts,
+          };
+        });
+      }
+    } catch {
+      // Seamless fallback to local calibrated rounds
+    }
+
+    setActiveRounds(resolvedRounds);
     setCurrentRoundIdx(0);
     setUserAnswer("");
     setEvaluations([]);
@@ -579,95 +634,27 @@ export function MockInterviewWorkspace() {
     const text = userAnswer.trim();
 
     try {
-      // Attempt backend evaluation
-      const res = await fetch("http://localhost:8000/interview/evaluate-advanced", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: round.question,
-          user_answer: text,
-          category: round.type,
-          expected_concepts: round.expectedConcepts,
-        }),
+      const evalData = await evaluateSimulatedAnswer({
+        question: round.question,
+        userAnswer: text,
+        category: round.type,
+        role: targetRole,
+        expectedConcepts: round.expectedConcepts,
+        idealAnswer: round.guidance,
       });
-
-      let evalData: any = null;
-      if (res.ok) {
-        const json = await res.json();
-        evalData = json.evaluation;
-      }
-
-      // Analyze coverage
-      const lower = text.toLowerCase();
-      const covered = round.expectedConcepts.filter((c) =>
-        lower.includes(c.toLowerCase().split(" ")[0])
-      );
-      const missing = round.expectedConcepts.filter(
-        (c) => !lower.includes(c.toLowerCase().split(" ")[0])
-      );
-
-      // Compute deterministic score based on answer richness & concepts
-      const wordCount = text.split(/\s+/).length;
-      let depthScore = Math.min(95, Math.max(50, Math.round(wordCount * 0.8)));
-      let correctnessScore =
-        covered.length > 0
-          ? Math.round((covered.length / round.expectedConcepts.length) * 40) + 55
-          : 65;
-      let relevanceScore = wordCount > 30 ? 88 : 60;
-      let clarityScore = text.includes("[") || text.includes("\n") ? 90 : 75;
-
-      const overall = Math.round(
-        correctnessScore * 0.35 +
-          depthScore * 0.25 +
-          relevanceScore * 0.2 +
-          clarityScore * 0.2
-      );
-
-      const status: "Strong" | "Competent" | "Needs Depth" =
-        overall >= 80 ? "Strong" : overall >= 65 ? "Competent" : "Needs Depth";
 
       const formattedEval: RoundEvaluation = {
         roundNumber: round.number,
-        overallScore: evalData?.overallScore || overall,
-        status: (evalData?.status as any) || status,
-        scores: {
-          correctness: evalData?.scores?.correctness || correctnessScore,
-          relevance: evalData?.scores?.relevance || relevanceScore,
-          depth: evalData?.scores?.depth || depthScore,
-          clarity: evalData?.scores?.clarity || clarityScore,
-        },
-        coveredConcepts:
-          evalData?.coveredConcepts && evalData.coveredConcepts.length > 0
-            ? evalData.coveredConcepts
-            : covered.length > 0
-            ? covered
-            : [round.expectedConcepts[0]],
-        missingConcepts:
-          evalData?.missingConcepts && evalData.missingConcepts.length > 0
-            ? evalData.missingConcepts
-            : missing.length > 0
-            ? missing
-            : round.expectedConcepts.slice(1),
-        strengths: evalData?.strengths || [
-          "Directly addresses core technical requirements with concrete terminology.",
-          "Demonstrates structured reasoning and sound conceptual understanding.",
-        ],
-        improvements: evalData?.improvements || [
-          "Elaborate further on quantifiable production trade-offs and edge failure modes.",
-          "Structure the delivery with explicit sections covering root cause, implementation, and metrics.",
-        ],
-        modelStructure: [
-          "1. Frame the problem scope and primary architectural constraints.",
-          "2. Outline the core technical implementation and component interactions.",
-          "3. Detail edge cases, failure mitigation, and concrete measurable outcomes.",
-        ],
+        overallScore: evalData.overallScore,
+        status: evalData.status,
+        scores: evalData.scores,
+        coveredConcepts: evalData.coveredConcepts,
+        missingConcepts: evalData.missingConcepts,
+        strengths: evalData.strengths,
+        improvements: evalData.improvements,
+        modelStructure: evalData.modelStructure,
         userAnswer: text,
-        followUpQuestion:
-          round.type === "technical"
-            ? `Follow-up: How would your implementation prevent memory leaks or connection pool exhaustion under 5x sudden traffic spikes?`
-            : round.type === "system-design"
-            ? `Follow-up: If the primary Redis cache cluster suffers a split-brain network partition, how does your fallback mechanism avoid database thundering herds?`
-            : `Follow-up: If senior stakeholders questioned your incident recovery timeline, what specific metrics and telemetry did you present to justify the mitigation plan?`,
+        followUpQuestion: evalData.followUpQuestion,
       };
 
       setCurrentEval(formattedEval);

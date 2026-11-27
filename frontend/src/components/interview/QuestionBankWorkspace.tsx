@@ -19,12 +19,15 @@ import {
   ExternalLink,
   Tag,
   Building2,
+  RefreshCw,
+  Globe,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { InterviewHubNav } from "./InterviewHubNav";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { INTERVIEW_QUESTIONS_CATALOG } from "@/src/modules/interview/data/interviewQuestionsCatalog";
+import { fetchOnlineInterviewQuestions } from "@/src/modules/interview/services/onlineQuestionService";
 import { InterviewQuestion } from "@/src/modules/interview/types";
 
 // Extended Curated Questions Catalog for comprehensive domain coverage
@@ -180,6 +183,36 @@ export function QuestionBankWorkspace() {
   const [learnedIds, setLearnedIds] = useState<string[]>([]);
   const [revisionIds, setRevisionIds] = useState<string[]>([]);
   const [activeQuestion, setActiveQuestion] = useState<InterviewQuestion | null>(null);
+  const [onlineQuestions, setOnlineQuestions] = useState<InterviewQuestion[]>([]);
+  const [isSyncingOnline, setIsSyncingOnline] = useState(false);
+
+  const syncOnlineQuestions = async (forceRefresh = false) => {
+    setIsSyncingOnline(true);
+    try {
+      const res = await fetchOnlineInterviewQuestions({
+        role: selectedRole === "All" ? targetRole : selectedRole,
+        category: selectedCategory,
+        difficulty: selectedDifficulty,
+        count: 24,
+        refresh: forceRefresh,
+      });
+      if (Array.isArray(res.questions) && res.questions.length > 0) {
+        setOnlineQuestions(res.questions.filter((q) => q.sourceType !== "curated"));
+        if (forceRefresh) {
+          toast.success(`Synced ${res.questions.length} online questions!`);
+        }
+      }
+    } catch {
+      if (forceRefresh) toast.error("Could not refresh online feed.");
+    } finally {
+      setIsSyncingOnline(false);
+    }
+  };
+
+  useEffect(() => {
+    syncOnlineQuestions(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Load saved bookmarks, learned, and revision tracking
   useEffect(() => {
@@ -279,9 +312,21 @@ export function QuestionBankWorkspace() {
   const targetRole =
     profile.targetRoles?.[0] || profile.currentRole || "AI Systems Engineer";
 
-  // Filter questions
+  // Filter combined online + extended questions
+  const combinedQuestions = useMemo(() => {
+    const seen = new Set<string>();
+    const merged: InterviewQuestion[] = [];
+    for (const q of [...onlineQuestions, ...EXTENDED_QUESTIONS]) {
+      const key = q.title.toLowerCase().slice(0, 48);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push(q);
+    }
+    return merged;
+  }, [onlineQuestions]);
+
   const filteredQuestions = useMemo(() => {
-    return EXTENDED_QUESTIONS.filter((q) => {
+    return combinedQuestions.filter((q) => {
       // Category match
       if (selectedCategory !== "All" && q.category !== selectedCategory) {
         // loose match on sub-category
@@ -322,7 +367,7 @@ export function QuestionBankWorkspace() {
       }
       return true;
     });
-  }, [selectedCategory, selectedDifficulty, selectedRole, selectedStatus, savedIds, learnedIds, revisionIds, searchQuery]);
+  }, [combinedQuestions, selectedCategory, selectedDifficulty, selectedRole, selectedStatus, savedIds, learnedIds, revisionIds, searchQuery]);
 
   return (
     <div className="space-y-8 pb-16 text-left max-w-7xl mx-auto font-sans">
@@ -350,6 +395,15 @@ export function QuestionBankWorkspace() {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => syncOnlineQuestions(true)}
+              disabled={isSyncingOnline}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F0ECFF] border border-[#D8CEFF] text-[#6941F5] hover:bg-[#E4DCFF] transition cursor-pointer disabled:opacity-60"
+            >
+              <RefreshCw size={12} className={isSyncingOnline ? "animate-spin" : ""} />
+              <span>{isSyncingOnline ? "Syncing..." : `Online Sync (${onlineQuestions.length})`}</span>
+            </button>
             {(["All", "Saved", "Learned", "Needs Revision"] as const).map((st) => {
               const isSelected = selectedStatus === st;
               const count =

@@ -166,6 +166,11 @@ export interface InterviewQuestion {
   timeComplexity?: string;
   spaceComplexity?: string;
   codeSnippet?: string;
+  questionPrompt?: string;
+  sourceType?: "online-github" | "online-stackexchange" | "backend-ai" | "curated";
+  sourceName?: string;
+  sourceUrl?: string;
+  fetchedAt?: string;
   isSolved?: boolean;
   isBookmarked?: boolean;
 }

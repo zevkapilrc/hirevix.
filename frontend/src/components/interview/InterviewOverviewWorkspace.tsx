@@ -1,574 +1,987 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
 import {
-  Compass,
-  BookOpen,
-  CalendarCheck,
+  Sparkles,
+  RefreshCw,
+  Play,
+  Mic,
   Video,
-  Target,
-  ArrowRight,
-  ChevronRight,
-  ShieldCheck,
-  CheckCircle2,
+  FileText,
+  Bookmark,
+  ExternalLink,
+  Search,
   Clock,
+  Award,
+  CheckCircle2,
+  Compass,
+  CalendarCheck,
+  ShieldCheck,
+  Target,
   Layers,
   Code2,
   Server,
   UserCheck,
-  FileText,
-  AlertCircle,
-  ExternalLink,
-  Award,
-  Bookmark,
-  RefreshCw,
+  ChevronRight,
+  Globe,
+  Loader2,
+  ArrowRight,
+  Zap,
 } from "lucide-react";
+import toast from "react-hot-toast";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useResume } from "@/src/context/ResumeContext";
 import { InterviewHubNav } from "./InterviewHubNav";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   calculateInterviewReadiness,
   generateResumeDefenseQuestions,
 } from "@/src/modules/interview/services/interviewIntelligenceEngine";
+import {
+  fetchOnlineInterviewQuestions,
+  type QuestionSourceStatus,
+} from "@/src/modules/interview/services/onlineQuestionService";
 import { INTERVIEW_QUESTIONS_CATALOG } from "@/src/modules/interview/data/interviewQuestionsCatalog";
-import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import type { InterviewQuestion } from "@/src/modules/interview/types";
+import {
+  LiveInterviewSimulator,
+  type SimulatorChannel,
+} from "./LiveInterviewSimulator";
+
+const TRACK_OPTIONS = [
+  "All",
+  "System Design",
+  "Technical",
+  "Coding",
+  "Behavioral",
+  "AI & GenAI",
+];
+
+const DIFFICULTY_OPTIONS = ["All", "Easy", "Medium", "Hard"];
+
+const COMPANY_STYLES = [
+  "FAANG / Big Tech",
+  "AI Research Lab",
+  "High-Growth Startup",
+  "Enterprise Engineering",
+];
+
+const ROLE_PRESETS = [
+  "AI Systems Engineer",
+  "Software Engineer",
+  "Full Stack Engineer",
+  "Backend Engineer",
+  "Frontend Engineer",
+  "Data Scientist",
+  "DevOps / Cloud Engineer",
+];
 
 export function InterviewOverviewWorkspace() {
   const profile = useCareerProfileStore((s) => s.profile);
   const { resumeData } = useResume();
 
+  const rawDefaultRole =
+    profile.targetRoles?.[0] || profile.currentRole || "Software Engineer";
+  const defaultRole =
+    !rawDefaultRole || rawDefaultRole.trim().toLowerCase() === "candidate"
+      ? "Software Engineer"
+      : rawDefaultRole;
+
+  // Simulator Configuration State
+  const [targetRole, setTargetRole] = useState(defaultRole);
+  const [companyStyle, setCompanyStyle] = useState("FAANG / Big Tech");
+  const [selectedTrack, setSelectedTrack] = useState("All");
+  const [selectedDifficulty, setSelectedDifficulty] = useState("All");
+  const [selectedChannel, setSelectedChannel] = useState<SimulatorChannel>("voice");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Online Question Bank State
+  const [onlineQuestions, setOnlineQuestions] = useState<InterviewQuestion[]>(
+    INTERVIEW_QUESTIONS_CATALOG
+  );
+  const [sourcesStatus, setSourcesStatus] = useState<QuestionSourceStatus[]>([]);
+  const [fetchedAt, setFetchedAt] = useState<string | null>(null);
+  const [isSyncing, setIsSyncing] = useState(true);
+
+  // Active Simulator Session State
+  const [simulatorActive, setSimulatorActive] = useState(false);
+  const [simulatorQueue, setSimulatorQueue] = useState<InterviewQuestion[]>([]);
+  const [simulatorKey, setSimulatorKey] = useState(0);
+
+  // Local Persistence State
   const [savedQuestionIds, setSavedQuestionIds] = useState<string[]>([]);
   const [completedDrills, setCompletedDrills] = useState<string[]>([]);
   const [completedMocks, setCompletedMocks] = useState<any[]>([]);
 
   useEffect(() => {
+    setTargetRole(defaultRole);
+  }, [defaultRole]);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       try {
-        const stored = localStorage.getItem("hirevix_saved_interview_questions");
-        if (stored) setSavedQuestionIds(JSON.parse(stored));
+        const storedSaved = localStorage.getItem("hirevix_saved_interview_questions");
+        if (storedSaved) setSavedQuestionIds(JSON.parse(storedSaved));
 
-        const storedDrills = localStorage.getItem(
-          "hirevix_interview_prep_completed_days"
-        );
+        const storedDrills = localStorage.getItem("hirevix_interview_prep_completed_days");
         if (storedDrills) setCompletedDrills(JSON.parse(storedDrills));
 
-        const storedMocks = localStorage.getItem(
-          "hirevix_completed_mock_interviews"
-        );
+        const storedMocks = localStorage.getItem("hirevix_completed_mock_interviews");
         if (storedMocks) setCompletedMocks(JSON.parse(storedMocks));
       } catch {}
     }
   }, []);
 
-  const targetRole =
-    profile.targetRoles?.[0] || profile.currentRole || "AI Systems Engineer";
+  const syncQuestionsOnline = useCallback(
+    async (forceRefresh = false) => {
+      setIsSyncing(true);
+      try {
+        const res = await fetchOnlineInterviewQuestions({
+          role: targetRole,
+          category: selectedTrack,
+          difficulty: selectedDifficulty,
+          company: companyStyle,
+          count: 18,
+          refresh: forceRefresh,
+        });
+        if (Array.isArray(res.questions) && res.questions.length > 0) {
+          setOnlineQuestions(res.questions);
+          setSourcesStatus(res.sources || []);
+          setFetchedAt(res.fetchedAt || new Date().toISOString());
+          if (forceRefresh) {
+            toast.success(`Synced ${res.questions.length} fresh online interview questions!`);
+          }
+        }
+      } catch {
+        if (forceRefresh) {
+          toast.error("Live network sync unavailable — using offline calibrated bank.");
+        }
+      } finally {
+        setIsSyncing(false);
+      }
+    },
+    [targetRole, selectedTrack, selectedDifficulty, companyStyle]
+  );
 
-  // Calculate dynamic readiness score based on real candidate skills
+  useEffect(() => {
+    syncQuestionsOnline(false);
+  }, [syncQuestionsOnline]);
+
+  // Calculate dynamic readiness score based on candidate profile, resume & mock scores
   const readiness = useMemo(() => {
     const candidateSkills = [
       ...(profile.skills || []),
       ...(profile.technicalSkills?.map((s) => s.name) || []),
       ...(Array.isArray(resumeData?.skills) ? resumeData.skills : []),
     ];
-
-    return calculateInterviewReadiness(
-      candidateSkills,
-      resumeData,
-      completedDrills
-    );
+    return calculateInterviewReadiness(candidateSkills, resumeData, completedDrills);
   }, [profile, resumeData, completedDrills]);
 
-  // Generate real resume-defense questions from candidate's actual projects
-  const resumeDefenseQuestions = useMemo(() => {
-    return generateResumeDefenseQuestions(resumeData);
-  }, [resumeData]);
+  const resumeDefenseQuestions = useMemo(
+    () => generateResumeDefenseQuestions(resumeData),
+    [resumeData]
+  );
 
-  // Bookmarked questions
-  const savedQuestions = useMemo(() => {
-    return INTERVIEW_QUESTIONS_CATALOG.filter((q) =>
-      savedQuestionIds.includes(q.id)
+  const filteredQuestions = useMemo(() => {
+    return onlineQuestions.filter((q) => {
+      if (selectedTrack !== "All") {
+        const catMatch =
+          q.category.toLowerCase().includes(selectedTrack.toLowerCase()) ||
+          q.topic.toLowerCase().includes(selectedTrack.toLowerCase());
+        if (!catMatch) return false;
+      }
+      if (selectedDifficulty !== "All" && q.difficulty !== selectedDifficulty) {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const needle = searchQuery.toLowerCase();
+        const hit =
+          q.title.toLowerCase().includes(needle) ||
+          q.topic.toLowerCase().includes(needle) ||
+          q.expectedSkills.some((s) => s.toLowerCase().includes(needle)) ||
+          (q.sourceName || "").toLowerCase().includes(needle);
+        if (!hit) return false;
+      }
+      return true;
+    });
+  }, [onlineQuestions, selectedTrack, selectedDifficulty, searchQuery]);
+
+  const toggleSaveQuestion = (id: string) => {
+    const updated = savedQuestionIds.includes(id)
+      ? savedQuestionIds.filter((item) => item !== id)
+      : [...savedQuestionIds, id];
+    setSavedQuestionIds(updated);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("hirevix_saved_interview_questions", JSON.stringify(updated));
+    }
+    toast.success(
+      savedQuestionIds.includes(id) ? "Removed from bookmarks." : "Question saved to bookmarks!"
     );
-  }, [savedQuestionIds]);
+  };
+
+  const launchSimulator = (customQueue?: InterviewQuestion[]) => {
+    const pool =
+      customQueue && customQueue.length > 0
+        ? customQueue
+        : filteredQuestions.length > 0
+        ? filteredQuestions
+        : onlineQuestions;
+
+    if (pool.length === 0) {
+      toast.error("No questions loaded for this filter yet. Try resetting filters.");
+      return;
+    }
+
+    setSimulatorQueue(pool.slice(0, 5));
+    setSimulatorKey((k) => k + 1);
+    setSimulatorActive(true);
+    setTimeout(() => {
+      document
+        .getElementById("live-simulator-cockpit")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
+
+  const launchResumeDefenseQuestion = (defQ: (typeof resumeDefenseQuestions)[number]) => {
+    const converted: InterviewQuestion = {
+      id: defQ.id,
+      title: defQ.question,
+      questionPrompt: defQ.question,
+      category: "Behavioral",
+      topic: `Resume Defense · ${defQ.projectOrExperience}`,
+      difficulty: "Medium",
+      estimatedMinutes: 15,
+      companyTags: [companyStyle],
+      roleTags: [targetRole],
+      whyAsked: defQ.whyAsked,
+      expectedSkills: defQ.expectedConcepts,
+      hints: [
+        `Reference specific metrics, constraints, and architecture choices from "${defQ.projectOrExperience}".`,
+        "State what alternative designs you considered and why you rejected them.",
+      ],
+      approach:
+        "Anchor response using STAR framing, calling out concrete metrics and ownership decisions.",
+      sourceType: "curated",
+      sourceName: "Hirevix Resume Intelligence",
+      isSolved: false,
+    };
+    launchSimulator([converted, ...onlineQuestions.slice(0, 3)]);
+  };
+
+  const handleSimulationComplete = (summary: {
+    overallScore: number;
+    rounds: any[];
+    role: string;
+    companyStyle: string;
+  }) => {
+    const newSession = {
+      id: `sim-${Date.now()}`,
+      date: new Date().toISOString(),
+      targetRole: summary.role,
+      track: selectedTrack === "All" ? "Live Simulator Loop" : selectedTrack,
+      difficulty: selectedDifficulty === "All" ? "Adaptive" : selectedDifficulty,
+      overallScore: summary.overallScore,
+      roundsCount: summary.rounds.length,
+      evaluations: summary.rounds.map((r, i) => ({
+        roundNumber: i + 1,
+        overallScore: r.evaluation.overallScore,
+        status: r.evaluation.status,
+      })),
+    };
+    const nextMocks = [newSession, ...completedMocks].slice(0, 12);
+    setCompletedMocks(nextMocks);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("hirevix_completed_mock_interviews", JSON.stringify(nextMocks));
+      } catch {}
+    }
+    toast.success(`Simulation saved · Overall score: ${summary.overallScore}%`);
+  };
+
+  const liveOnlineCount = useMemo(
+    () => onlineQuestions.filter((q) => q.sourceType !== "curated").length,
+    [onlineQuestions]
+  );
+
+  const avgRecentScore = useMemo(() => {
+    if (completedMocks.length === 0) return readiness.overallScore;
+    const avg =
+      completedMocks.reduce((acc, s) => acc + (Number(s.overallScore) || 0), 0) /
+      completedMocks.length;
+    return Math.round(avg);
+  }, [completedMocks, readiness.overallScore]);
+
+  const fiveDimensions = [
+    {
+      label: "Technical Knowledge",
+      score: readiness.technicalKnowledge,
+      icon: Layers,
+      desc: "Frameworks & architecture mastery",
+    },
+    {
+      label: "Problem Solving & DSA",
+      score: readiness.problemSolving,
+      icon: Code2,
+      desc: "Algorithmic reasoning & edge cases",
+    },
+    {
+      label: "Communication",
+      score: readiness.communication,
+      icon: UserCheck,
+      desc: "Structured thinking under time limits",
+    },
+    {
+      label: "Behavioral (STAR)",
+      score: readiness.behavioralPreparation,
+      icon: ShieldCheck,
+      desc: "Conflict, leadership & ownership",
+    },
+    {
+      label: "System Design",
+      score: readiness.systemDesign,
+      icon: Server,
+      desc: "Scalability, bottlenecks & trade-offs",
+    },
+  ];
 
   return (
-    <div className="space-y-8 pb-16 text-left max-w-7xl mx-auto font-sans">
-      {/* ── Sub-Navigation ── */}
-      <InterviewHubNav
-        activeTab="overview"
-        targetRole={targetRole}
-        readinessScore={readiness.overallScore}
-      />
+    <div className="min-h-screen bg-[#FAF8FF] text-[#17143F]">
+      <InterviewHubNav activeTab="overview" />
 
-      {/* ── 01. EDITORIAL HEADER & WORKSPACE HERO ── */}
-      <section className="p-6 sm:p-8 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs relative isolate overflow-hidden">
+      {/* SIMULATOR STUDIO HERO (Unified HomeHeroBackdrop) */}
+      <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF] px-4 sm:px-6 pt-8 pb-10">
         <HomeHeroBackdrop />
 
-        <div className="relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
-              <Compass className="w-3.5 h-3.5" />
-              <span>Interview Arena &bull; Preparation Hub</span>
+        <div className="relative z-10 max-w-7xl mx-auto space-y-6">
+          {/* Top Headline & Live Sync Indicator */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#D8CEFF] text-[11px] font-mono font-bold text-[#6941F5]">
+                  <Sparkles size={12} />
+                  <span>LIVE INTERVIEW SIMULATOR STUDIO</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-emerald-700">
+                  {isSyncing ? (
+                    <>
+                      <Loader2 size={12} className="animate-spin" />
+                      <span>Syncing online banks...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Globe size={12} />
+                      <span>
+                        {liveOnlineCount > 0
+                          ? `${liveOnlineCount} Live Online Questions Active`
+                          : `${onlineQuestions.length} Calibrated Questions Ready`}
+                      </span>
+                    </>
+                  )}
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#17143F] m-0 leading-[1.12]">
+                Practice Real Interviews Like a{" "}
+                <span className="text-[#6941F5]">Live Engineering Loop</span>
+              </h1>
+              <p className="text-sm text-[#51607A] leading-relaxed m-0">
+                Autofetched technical, system-design, coding, and STAR behavioral questions pulled
+                live from open engineering repositories — paired with AI voice readout, speech
+                dictation, rubric scoring, and adaptive follow-up probes.
+              </p>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] tracking-tight leading-tight m-0">
-              Prepare Smarter. Interview Better.
-            </h1>
+            {/* Online Sync Refresh & Standalone Mock Shortcut */}
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => syncQuestionsOnline(true)}
+                disabled={isSyncing}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#17143F] hover:border-[#6941F5] hover:text-[#6941F5] shadow-2xs transition cursor-pointer disabled:opacity-60"
+              >
+                <RefreshCw size={14} className={isSyncing ? "animate-spin text-[#6941F5]" : ""} />
+                <span>Refresh Online Bank</span>
+              </button>
 
-            <p className="font-['General_Sans',sans-serif] text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
-              Build the skills, confidence and practical experience to perform better in every interview for{" "}
-              <strong className="text-[#1B1535] font-bold">{targetRole}</strong>.
-            </p>
-          </div>
-
-          {/* Quick Actions */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <Link
-              href="/interview/mock"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-xs no-underline"
-            >
-              <Video size={14} className="text-white" />
-              <span>Start Mock Interview</span>
-            </Link>
-
-            <Link
-              href="/interview/questions"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:bg-[#FAF8FF] transition shadow-2xs no-underline"
-            >
-              <BookOpen size={14} className="text-[#6941F5]" />
-              <span>Explore Question Bank</span>
-            </Link>
-
-            <Link
-              href="/interview/prep"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:bg-[#FAF8FF] transition shadow-2xs no-underline"
-            >
-              <CalendarCheck size={14} className="text-[#6941F5]" />
-              <span>21-Day Plan</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* ── Key Metrics Bar ── */}
-        <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs">
-            <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block">
-              Interview Readiness
-            </span>
-            <div className="flex items-baseline gap-1.5 mt-1">
-              <span className="text-3xl font-black text-[#6941F5] font-mono">
-                {readiness.overallScore}%
-              </span>
-              <span className="text-[11px] font-semibold text-[#10B981]">
-                +{readiness.monthlyDelta}% this month
-              </span>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs">
-            <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block">
-              Saved Questions
-            </span>
-            <div className="flex items-baseline gap-1.5 mt-1">
-              <span className="text-3xl font-black text-[#17143F] font-mono">
-                {savedQuestionIds.length}
-              </span>
-              <span className="text-[11px] font-semibold text-[#51607A]">
-                Bookmarked
-              </span>
+              <Link
+                href="/interview/mock"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#17143F] text-white text-xs font-bold hover:bg-[#2A2563] shadow-xs transition"
+              >
+                <Video size={14} />
+                <span>Full Mock Arena</span>
+                <ArrowRight size={13} />
+              </Link>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs">
-            <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block">
-              Completed Drills
-            </span>
-            <div className="flex items-baseline gap-1.5 mt-1">
-              <span className="text-3xl font-black text-[#10B981] font-mono">
-                {completedDrills.length}
-              </span>
-              <span className="text-[11px] font-semibold text-[#51607A]">
-                of 21 Milestones
-              </span>
+          {/* Interactive Simulator Configurator Console */}
+          <div className="rounded-[26px] bg-white/95 backdrop-blur-xs border border-[#E9E2FF] shadow-md p-5 sm:p-6 space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              {/* Target Role */}
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                  Target Role
+                </label>
+                <select
+                  value={ROLE_PRESETS.includes(targetRole) ? targetRole : "custom"}
+                  onChange={(e) => {
+                    if (e.target.value !== "custom") setTargetRole(e.target.value);
+                  }}
+                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                >
+                  {!ROLE_PRESETS.includes(targetRole) && (
+                    <option value="custom">{targetRole}</option>
+                  )}
+                  {ROLE_PRESETS.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Company Style */}
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                  Company Calibration
+                </label>
+                <select
+                  value={companyStyle}
+                  onChange={(e) => setCompanyStyle(e.target.value)}
+                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                >
+                  {COMPANY_STYLES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Track */}
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                  Interview Focus
+                </label>
+                <select
+                  value={selectedTrack}
+                  onChange={(e) => setSelectedTrack(e.target.value)}
+                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                >
+                  {TRACK_OPTIONS.map((t) => (
+                    <option key={t} value={t}>
+                      {t === "All" ? "Comprehensive Mix" : t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Difficulty */}
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                  Difficulty
+                </label>
+                <select
+                  value={selectedDifficulty}
+                  onChange={(e) => setSelectedDifficulty(e.target.value)}
+                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                >
+                  {DIFFICULTY_OPTIONS.map((d) => (
+                    <option key={d} value={d}>
+                      {d === "All" ? "Adaptive Mix" : d}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Channel Selector */}
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                  Simulation Channel
+                </label>
+                <div className="grid grid-cols-3 gap-1 h-10 p-1 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
+                  {[
+                    { id: "voice" as const, icon: Mic, label: "Voice" },
+                    { id: "video" as const, icon: Video, label: "Video" },
+                    { id: "text" as const, icon: FileText, label: "Text" },
+                  ].map((ch) => {
+                    const Icon = ch.icon;
+                    const active = selectedChannel === ch.id;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => setSelectedChannel(ch.id)}
+                        className={`inline-flex items-center justify-center gap-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                          active
+                            ? "bg-[#6941F5] text-white shadow-2xs"
+                            : "text-[#51607A] hover:text-[#17143F]"
+                        }`}
+                      >
+                        <Icon size={12} />
+                        <span>{ch.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Launch Row + Source Telemetry */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#E9E2FF]/80">
+              <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                {sourcesStatus.map((src, i) => (
+                  <span
+                    key={i}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono border ${
+                      src.status === "live"
+                        ? "bg-emerald-50/70 border-emerald-200 text-emerald-700"
+                        : "bg-[#FAF8FF] border-[#E9E2FF] text-[#51607A]"
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        src.status === "live" ? "bg-emerald-500" : "bg-amber-400"
+                      }`}
+                    />
+                    <span>{src.name}</span>
+                    <strong>({src.count})</strong>
+                  </span>
+                ))}
+                {fetchedAt && (
+                  <span className="text-[#51607A] font-mono">
+                    Synced {new Date(fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => launchSimulator()}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-sm font-extrabold shadow-md hover:opacity-95 transition cursor-pointer shrink-0"
+              >
+                <Play size={15} className="fill-white" />
+                <span>
+                  {simulatorActive ? "Restart Simulator With New Questions" : "Start Live Simulation"}
+                </span>
+              </button>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs flex flex-col justify-between">
-            <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block">
-              Target Standard
-            </span>
-            <span className="text-xs font-bold text-[#17143F] mt-1 block truncate">
-              Senior Tech Qualification
-            </span>
-            <Link
-              href="/interview/mock"
-              className="text-[11px] font-bold text-[#6941F5] hover:underline pt-1"
-            >
-              Start 5-Round Simulation &rarr;
-            </Link>
+          {/* 4 Quick Simulator KPIs */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+              <div>
+                <div className="text-[11px] font-mono uppercase text-[#51607A]">Readiness Index</div>
+                <div className="text-2xl font-black text-[#17143F]">{avgRecentScore}%</div>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+                <Target size={18} />
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+              <div>
+                <div className="text-[11px] font-mono uppercase text-[#51607A]">Online Feed</div>
+                <div className="text-2xl font-black text-[#17143F]">{onlineQuestions.length}</div>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <Globe size={18} />
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+              <div>
+                <div className="text-[11px] font-mono uppercase text-[#51607A]">Completed Runs</div>
+                <div className="text-2xl font-black text-[#17143F]">{completedMocks.length}</div>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <Award size={18} />
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+              <div>
+                <div className="text-[11px] font-mono uppercase text-[#51607A]">Bookmarked</div>
+                <div className="text-2xl font-black text-[#17143F]">{savedQuestionIds.length}</div>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+                <Bookmark size={18} />
+              </div>
+            </div>
           </div>
-        </div>
         </div>
       </section>
 
-      {/* ── 02. TRANSPARENT 5-DIMENSIONAL READINESS ASSESSMENT ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
-          <div>
-            <h3 className="text-xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] m-0">
-              Interview Readiness Assessment
-            </h3>
-            <p className="font-['General_Sans',sans-serif] text-xs text-[#51607A] mt-1 m-0">
-              Transparent 5-dimensional evaluation benchmarked against senior engineering interview bars. Zero manufactured scores.
-            </p>
-          </div>
-          <span className="text-[11px] font-mono text-[#51607A] bg-[#FAF8FF] px-2.5 py-1 rounded-md border border-[#E9E2FF]">
-            {readiness.hasSufficientData ? "Grounded in verified profile & practice evidence" : "Baseline diagnostic required"}
-          </span>
-        </div>
-
-        {!readiness.hasSufficientData && (
-          <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <AlertCircle size={16} className="text-amber-600 shrink-0" />
-              <span>
-                <strong>Awaiting Baseline Data:</strong> Complete a 5-minute practice drill or launch a mock interview round to calibrate your 5-dimensional readiness score.
-              </span>
-            </div>
-            <Link
-              href="/interview/prep"
-              className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] shrink-0 no-underline text-center"
-            >
-              Take 5-Min Diagnostic
-            </Link>
-          </div>
+      {/* MAIN SIMULATOR BODY */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+        {/* IN-PAGE LIVE SIMULATOR COCKPIT (Opens cleanly when user starts a drill or selects a question) */}
+        {simulatorActive && (
+          <section className="space-y-3">
+            <LiveInterviewSimulator
+              key={simulatorKey}
+              questions={simulatorQueue}
+              role={targetRole}
+              companyStyle={companyStyle}
+              difficulty={selectedDifficulty === "All" ? "Adaptive" : selectedDifficulty}
+              initialChannel={selectedChannel}
+              autoSpeak={selectedChannel !== "text"}
+              onClose={() => setSimulatorActive(false)}
+              onSessionComplete={handleSimulationComplete}
+            />
+          </section>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-          {[
-            {
-              title: "Technical Knowledge",
-              score: readiness.technicalKnowledge,
-              icon: Server,
-              detail: "Language internals, database models, backend frameworks & API principles",
-            },
-            {
-              title: "Problem Solving",
-              score: readiness.problemSolving,
-              icon: Code2,
-              detail: "Algorithmic thinking, data structures, edge cases & space-time trade-offs",
-            },
-            {
-              title: "Communication",
-              score: readiness.communication,
-              icon: FileText,
-              detail: "Technical articulation, clarity of trade-offs, structured answer flow",
-            },
-            {
-              title: "Behavioral Preparation",
-              score: readiness.behavioralPreparation,
-              icon: UserCheck,
-              detail: "STAR framework mastery, incident recovery, cross-functional collaboration",
-            },
-            {
-              title: "Practical Experience",
-              score: readiness.practicalExperience,
-              icon: Layers,
-              detail: "Resume project defense, production debugging, real architecture trade-offs",
-            },
-          ].map((dim, idx) => {
-            const Icon = dim.icon;
-            return (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="p-1.5 rounded-lg bg-white border border-[#E9E2FF] text-[#6941F5]">
-                      <Icon size={14} />
-                    </span>
-                    <span className="text-sm font-black font-mono text-[#1B1535]">
-                      {readiness.hasSufficientData ? `${dim.score}%` : "—"}
-                    </span>
-                  </div>
-
-                  <h4 className="text-xs font-bold text-[#1B1535] m-0">
-                    {dim.title}
-                  </h4>
-
-                  <div className="w-full bg-[#E9E2FF] h-1.5 rounded-full overflow-hidden">
-                    <div
-                      className="bg-[#6941F5] h-full rounded-full transition-all duration-500"
-                      style={{ width: readiness.hasSufficientData ? `${dim.score}%` : "0%" }}
-                    />
-                  </div>
-                </div>
-
-                <p className="text-[11px] text-[#51607A] leading-snug m-0 pt-1">
-                  {dim.detail}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ── 03. SECTION C: PREPARATION OVERVIEW & MILESTONES ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
-          <div>
-            <h3 className="text-xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] m-0">
-              Preparation Plan & Milestone Progress
-            </h3>
-            <p className="font-['General_Sans',sans-serif] text-xs text-[#51607A] mt-1 m-0">
-              Structured 21-day preparation roadmap tailored for {targetRole}.
-            </p>
-          </div>
-          <Link
-            href="/interview/prep"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6941F5] hover:text-[#5427D9] no-underline"
-          >
-            <span>Open 21-Day Plan</span>
-            <ArrowRight size={13} />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase text-[#51607A]">
-                Target Track
-              </span>
-              <span className="px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[11px] font-bold text-[#6941F5]">
-                Active
-              </span>
-            </div>
-            <div className="text-base font-bold text-[#1B1535]">{targetRole}</div>
-            <p className="text-xs text-[#51607A] m-0">
-              Benchmarked against senior engineering interview bars from top technology companies.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase text-[#51607A]">
-                Roadmap Completion
-              </span>
-              <span className="text-xs font-mono font-bold text-[#10B981]">
-                {completedDrills.length} / 21 Milestones
-              </span>
-            </div>
-            <div className="text-base font-bold text-[#1B1535]">
-              {Math.round((completedDrills.length / 21) * 100)}% Completed
-            </div>
-            <div className="w-full bg-[#E9E2FF] h-1.5 rounded-full overflow-hidden">
-              <div
-                className="bg-[#10B981] h-full rounded-full transition-all duration-500"
-                style={{ width: `${Math.round((completedDrills.length / 21) * 100)}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3 flex flex-col justify-between">
+        {/* LIVE ONLINE AUTOFETCHED QUESTIONS STREAM */}
+        <section className="space-y-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                <Zap size={13} />
+                <span>Online Autofetched Interview Feed</span>
+              </div>
+              <h2 className="text-2xl font-extrabold text-[#17143F] m-0">
+                Real Questions Ready for One-Click Simulation
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative">
+                <Search
+                  size={14}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#51607A]"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Filter topic, skill, source..."
+                  className="h-9 pl-8 pr-3 rounded-xl border border-[#E9E2FF] bg-white text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] w-56"
+                />
+              </div>
+
+              <Link
+                href="/interview/questions"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#6941F5] hover:bg-[#F0ECFF] transition"
+              >
+                <span>Open Full Bank</span>
+                <ChevronRight size={14} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Filter Pills */}
+          <div className="flex items-center gap-2 flex-wrap">
+            {TRACK_OPTIONS.map((track) => {
+              const active = selectedTrack === track;
+              return (
+                <button
+                  key={track}
+                  type="button"
+                  onClick={() => setSelectedTrack(track)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                    active
+                      ? "bg-[#6941F5] text-white shadow-2xs"
+                      : "bg-white border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F]"
+                  }`}
+                >
+                  {track}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Questions Grid */}
+          {filteredQuestions.length === 0 ? (
+            <div className="p-10 rounded-[24px] bg-white border border-[#E9E2FF] text-center space-y-2">
+              <p className="text-sm font-bold text-[#17143F] m-0">
+                No questions matched your current filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedTrack("All");
+                  setSelectedDifficulty("All");
+                  setSearchQuery("");
+                }}
+                className="text-xs font-bold text-[#6941F5] hover:underline cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredQuestions.slice(0, 9).map((q) => {
+                const saved = savedQuestionIds.includes(q.id);
+                const isLiveOnline = q.sourceType && q.sourceType !== "curated";
+                return (
+                  <div
+                    key={q.id}
+                    className="p-5 rounded-[22px] bg-white border border-[#E9E2FF] shadow-2xs hover:border-[#6941F5]/50 hover:shadow-md transition flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#F0ECFF] text-[#6941F5]">
+                            {q.category}
+                          </span>
+                          <span
+                            className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md ${
+                              q.difficulty === "Easy"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : q.difficulty === "Medium"
+                                ? "bg-amber-50 text-amber-700"
+                                : "bg-rose-50 text-rose-700"
+                            }`}
+                          >
+                            {q.difficulty}
+                          </span>
+                          {isLiveOnline && (
+                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              Online Synced
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => toggleSaveQuestion(q.id)}
+                          className="p-1.5 rounded-lg text-[#51607A] hover:text-[#6941F5] hover:bg-[#FAF8FF] transition cursor-pointer"
+                          title={saved ? "Remove bookmark" : "Save question"}
+                        >
+                          <Bookmark
+                            size={14}
+                            className={saved ? "fill-[#6941F5] text-[#6941F5]" : ""}
+                          />
+                        </button>
+                      </div>
+
+                      <h3 className="text-sm font-extrabold text-[#17143F] leading-snug m-0 line-clamp-3">
+                        {q.title}
+                      </h3>
+
+                      <div className="flex flex-wrap gap-1">
+                        {q.expectedSkills.slice(0, 3).map((sk, idx) => (
+                          <span
+                            key={idx}
+                            className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[#51607A]"
+                          >
+                            {sk}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#E9E2FF]/70 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#51607A] truncate">
+                        <Clock size={11} />
+                        <span>~{q.estimatedMinutes}m</span>
+                        {q.sourceUrl && (
+                          <a
+                            href={q.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 text-[#6941F5] hover:underline ml-1"
+                            title={q.sourceName}
+                          >
+                            <span>Source</span>
+                            <ExternalLink size={10} />
+                          </a>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          launchSimulator([
+                            q,
+                            ...filteredQuestions.filter((other) => other.id !== q.id).slice(0, 3),
+                          ])
+                        }
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#6941F5] text-white text-[11px] font-bold hover:bg-[#5427D9] transition cursor-pointer shrink-0"
+                      >
+                        <Play size={11} className="fill-white" />
+                        <span>Simulate Now</span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* RESUME DEFENSE + 5-DIMENSIONAL READINESS + SESSION HISTORY */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left: 5D Readiness + Roadmap Shortcuts */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                    Calibration Breakdown
+                  </span>
+                  <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+                    5-Dimensional Readiness Signal
+                  </h3>
+                </div>
+                <Link
+                  href="/interview/analytics"
+                  className="text-xs font-bold text-[#6941F5] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Full Analytics</span>
+                  <ChevronRight size={13} />
+                </Link>
+              </div>
+
+              <div className="space-y-3">
+                {fiveDimensions.map((dim) => {
+                  const Icon = dim.icon;
+                  return (
+                    <div key={dim.label} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2 font-bold text-[#17143F]">
+                          <Icon size={14} className="text-[#6941F5]" />
+                          <span>{dim.label}</span>
+                          <span className="text-[11px] font-normal text-[#51607A] hidden sm:inline">
+                            · {dim.desc}
+                          </span>
+                        </div>
+                        <span className="font-mono font-extrabold text-[#6941F5]">{dim.score}%</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#6941F5] to-[#8F6FFF]"
+                          style={{ width: `${Math.min(100, dim.score)}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quick Arena Navigation Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Link
+                href="/interview/prep"
+                className="p-5 rounded-[22px] bg-white border border-[#E9E2FF] hover:border-[#6941F5] transition flex items-start gap-3.5 group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center shrink-0">
+                  <CalendarCheck size={18} />
+                </div>
+                <div>
+                  <h4 className="text-sm font-extrabold text-[#17143F] group-hover:text-[#6941F5] m-0">
+                    21-Day Prep Roadmap
+                  </h4>
+                  <p className="text-xs text-[#51607A] mt-1 m-0">
+                    {completedDrills.length} of 21 daily drills completed. Follow your structured sprint.
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                href="/interview/mock"
+                className="p-5 rounded-[22px] bg-white border border-[#E9E2FF] hover:border-[#6941F5] transition flex items-start gap-3.5 group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center shrink-0">
+                  <Compass size={18} />
+                </div>
+                <div>
+                  <h4 className="text-sm font-extrabold text-[#17143F] group-hover:text-[#6941F5] m-0">
+                    Dedicated Video Arena
+                  </h4>
+                  <p className="text-xs text-[#51607A] mt-1 m-0">
+                    Full-screen timed webcam panel loop synced with your online role tracks.
+                  </p>
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Resume Defense & Session Log */}
+          <div className="lg:col-span-5 space-y-5">
+            {resumeDefenseQuestions.length > 0 && (
+              <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3.5">
+                <div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                    Personalized From Your Resume
+                  </span>
+                  <h3 className="text-base font-extrabold text-[#17143F] m-0">
+                    Resume Defense Drills
+                  </h3>
+                </div>
+                <div className="space-y-2.5">
+                  {resumeDefenseQuestions.slice(0, 2).map((rq) => (
+                    <div
+                      key={rq.id}
+                      className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2"
+                    >
+                      <div className="text-[10px] font-mono font-bold text-[#6941F5]">
+                        {rq.projectOrExperience}
+                      </div>
+                      <p className="text-xs font-bold text-[#17143F] m-0 leading-snug">
+                        {rq.question}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => launchResumeDefenseQuestion(rq)}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6941F5] hover:underline cursor-pointer"
+                      >
+                        <Play size={11} />
+                        <span>Simulate This Question</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase text-[#51607A]">
-                  Next Recommended Milestone
+                <h3 className="text-base font-extrabold text-[#17143F] m-0">
+                  Recent Simulated Sessions
+                </h3>
+                <span className="text-[11px] font-mono text-[#51607A]">
+                  {completedMocks.length} Logged
                 </span>
-                <span className="text-xs font-mono text-[#6941F5]">Day {completedDrills.length + 1}</span>
               </div>
-              <div className="text-xs font-bold text-[#1B1535] mt-1 line-clamp-1">
-                {completedDrills.length === 0
-                  ? "Arrays, Two Pointers & Space Complexity"
-                  : completedDrills.length === 1
-                  ? "Hash Maps & Frequency Accumulators"
-                  : "Sliding Window Substring Patterns"}
-              </div>
-            </div>
-            <Link
-              href="/interview/prep"
-              className="text-xs font-bold text-[#6941F5] hover:underline"
-            >
-              Start Milestone Drill &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
 
-      {/* ── 04. SECTION D: RECENT ACTIVITY & EVIDENCE ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
-          <div>
-            <h3 className="text-xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] m-0">
-              Recent Activity & Practice Evidence
-            </h3>
-            <p className="font-['General_Sans',sans-serif] text-xs text-[#51607A] mt-1 m-0">
-              Past mock sessions, saved library questions, and verified question drills.
-            </p>
-          </div>
-          <span className="text-[11px] font-mono text-[#51607A]">
-            {completedMocks.length} mock sessions &bull; {savedQuestions.length} bookmarks
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Recent Mock Simulations */}
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-4">
-            <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-[#1B1535] uppercase tracking-wider m-0">
-                Mock Interview Sessions ({completedMocks.length})
-              </h4>
-              <Link href="/interview/mock" className="text-[11px] font-bold text-[#6941F5] hover:underline">
-                New Session &rarr;
-              </Link>
-            </div>
-
-            {completedMocks.length > 0 ? (
-              <div className="divide-y divide-[#E9E2FF]">
-                {completedMocks.slice(0, 3).map((m: any, i: number) => (
-                  <div key={m.id || i} className="py-2.5 flex items-center justify-between gap-3 text-xs">
-                    <div>
-                      <div className="font-bold text-[#1B1535]">{m.targetRole || targetRole}</div>
-                      <div className="text-[11px] text-[#51607A]">{m.track || "Full Loop"} &bull; {m.date || "Recent"}</div>
+              {completedMocks.length === 0 ? (
+                <div className="p-5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-center text-xs text-[#51607A] space-y-2">
+                  <CheckCircle2 size={20} className="mx-auto text-[#6941F5]/50" />
+                  <p className="m-0">
+                    Complete your first simulated round above to unlock turn-by-turn score telemetry.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {completedMocks.slice(0, 4).map((sess, idx) => (
+                    <div
+                      key={sess.id || idx}
+                      className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold text-[#17143F] truncate">
+                          {sess.targetRole} · {sess.track}
+                        </div>
+                        <div className="text-[11px] font-mono text-[#51607A]">
+                          {sess.roundsCount || 1} rounds ·{" "}
+                          {sess.date ? new Date(sess.date).toLocaleDateString() : "Recent"}
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-xs font-mono font-black text-[#6941F5] shrink-0">
+                        {sess.overallScore}%
+                      </span>
                     </div>
-                    <span className="font-bold font-mono text-[#10B981]">{m.overallScore}%</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-6 text-xs text-[#51607A] space-y-2">
-                <Video size={24} className="mx-auto text-[#6941F5]/60" />
-                <p className="m-0">No mock sessions completed yet.</p>
-                <Link href="/interview/mock" className="inline-block text-xs font-bold text-[#6941F5] hover:underline">
-                  Launch First Mock Session &rarr;
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Bookmarked Questions */}
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-4">
-            <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-[#1B1535] uppercase tracking-wider m-0">
-                Saved Question Bookmarks ({savedQuestions.length})
-              </h4>
-              <Link href="/interview/questions" className="text-[11px] font-bold text-[#6941F5] hover:underline">
-                Explore Library &rarr;
-              </Link>
+                  ))}
+                </div>
+              )}
             </div>
-
-            {savedQuestions.length > 0 ? (
-              <div className="divide-y divide-[#E9E2FF]">
-                {savedQuestions.slice(0, 3).map((q) => (
-                  <div key={q.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
-                    <div className="min-w-0">
-                      <div className="font-bold text-[#1B1535] truncate">{q.title}</div>
-                      <div className="text-[11px] text-[#51607A]">{q.category} &bull; {q.difficulty}</div>
-                    </div>
-                    <Link href={`/interview/questions?search=${encodeURIComponent(q.title)}`} className="text-[11px] font-bold text-[#6941F5] shrink-0 hover:underline">
-                      Practice
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-6 text-xs text-[#51607A] space-y-2">
-                <Bookmark size={24} className="mx-auto text-[#6941F5]/60" />
-                <p className="m-0">No saved questions yet.</p>
-                <Link href="/interview/questions" className="inline-block text-xs font-bold text-[#6941F5] hover:underline">
-                  Browse Question Bank &rarr;
-                </Link>
-              </div>
-            )}
           </div>
-        </div>
-      </section>
-
-      {/* ── 05. SECTION E: PERSONALIZED RECOMMENDATIONS ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
-          <div>
-            <h3 className="text-xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] m-0">
-              Personalized Recommendations
-            </h3>
-            <p className="font-['General_Sans',sans-serif] text-xs text-[#51607A] mt-1 m-0">
-              Explainable action items generated from your target role, skill profile, and practice history.
-            </p>
-          </div>
-          <span className="text-[11px] font-mono text-[#6941F5] bg-[#FAF8FF] px-2.5 py-1 rounded-md border border-[#E9E2FF]">
-            AI Curated &bull; Updated Daily
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3 flex flex-col justify-between">
-            <div className="space-y-2">
-              <span className="px-2 py-0.5 rounded-md bg-[#6941F5]/10 text-[#6941F5] font-bold text-[10px] uppercase font-mono">
-                System Design Focus
-              </span>
-              <h4 className="text-sm font-bold text-[#1B1535] m-0">
-                Distributed Cache Invalidation & Event Sourcing
-              </h4>
-              <p className="text-xs text-[#51607A] m-0 leading-relaxed">
-                <strong>Why:</strong> {targetRole} interview loops frequently evaluate write-through vs cache-aside consistency trade-offs under high concurrency.
-              </p>
-            </div>
-            <Link
-              href="/interview/questions?search=cache"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline pt-2"
-            >
-              <span>Practice Architecture Questions</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3 flex flex-col justify-between">
-            <div className="space-y-2">
-              <span className="px-2 py-0.5 rounded-md bg-[#10B981]/10 text-[#10B981] font-bold text-[10px] uppercase font-mono">
-                Behavioral Defense
-              </span>
-              <h4 className="text-sm font-bold text-[#1B1535] m-0">
-                Production Incident Resolution (STAR)
-              </h4>
-              <p className="text-xs text-[#51607A] m-0 leading-relaxed">
-                <strong>Why:</strong> Senior hiring managers look for quantifiable MTTR metrics and blameless post-mortem ownership in behavioral rounds.
-              </p>
-            </div>
-            <Link
-              href="/interview/prep"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#10B981] hover:underline pt-2"
-            >
-              <span>Review STAR Incident Drill</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3 flex flex-col justify-between">
-            <div className="space-y-2">
-              <span className="px-2 py-0.5 rounded-md bg-[#6941F5]/10 text-[#6941F5] font-bold text-[10px] uppercase font-mono">
-                Simulation Drill
-              </span>
-              <h4 className="text-sm font-bold text-[#1B1535] m-0">
-                Full 5-Round Hiring Loop Simulation
-              </h4>
-              <p className="text-xs text-[#51607A] m-0 leading-relaxed">
-                <strong>Why:</strong> Calibrate your composite 5-dimensional readiness score under realistic timed pressure with AI rubric feedback.
-              </p>
-            </div>
-            <Link
-              href="/interview/mock"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline pt-2"
-            >
-              <span>Launch 5-Round Simulation</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   );
 }
-
-export default InterviewOverviewWorkspace;
