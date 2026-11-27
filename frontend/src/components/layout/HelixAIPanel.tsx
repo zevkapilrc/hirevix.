@@ -157,7 +157,10 @@ export default function HelixAIPanel() {
     pathname.startsWith("/admin") ||
     pathname.startsWith("/enterprise") ||
     pathname.startsWith("/maintenance") ||
-    pathname.startsWith("/offline");
+    pathname.startsWith("/offline") ||
+    pathname.startsWith("/resume/builder") ||
+    pathname.startsWith("/cover-letter") ||
+    pathname.startsWith("/templates/studio");
 
   useEffect(() => {
     if (isOpen) {

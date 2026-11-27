@@ -396,6 +396,7 @@ export function CoverLetterTemplateRenderer({
       <BackgroundSvgLayer pattern={activeBgPattern} primaryColor={theme.primary} />
 
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=PT+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&display=swap');
         #hyrevix-cover-letter-canvas h1 {
           font-family: ${fontFamily} !important;
           font-size: calc(25px * ${rfScale}) !important;
@@ -403,6 +404,24 @@ export function CoverLetterTemplateRenderer({
         #hyrevix-cover-letter-canvas p,
         #hyrevix-cover-letter-canvas li {
           font-size: calc(13px * ${rfScale}) !important;
+        }
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 10mm 8mm;
+          }
+          body {
+            background: white !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          #hyrevix-cover-letter-canvas {
+            box-shadow: none !important;
+            border: none !important;
+            width: 100% !important;
+            min-height: 297mm !important;
+            padding: 0 !important;
+          }
         }
       `}</style>
 

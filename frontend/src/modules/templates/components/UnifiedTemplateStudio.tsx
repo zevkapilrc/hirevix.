@@ -245,6 +245,18 @@ export function UnifiedTemplateStudio() {
   const [copied, setCopied] = useState(false);
   const [newTagInput, setNewTagInput] = useState("");
   const tabsScrollRef = useRef<HTMLDivElement>(null);
+  const canvasBoxRef = useRef<HTMLDivElement>(null);
+  const [canvasHeight, setCanvasHeight] = useState<number>(1123);
+
+  useEffect(() => {
+    const el = canvasBoxRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const measure = () => setCanvasHeight(Math.max(1123, el.scrollHeight || 1123));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [docState, docKind, selectedThemeId]);
 
   const { setColumnLayout } = useTemplateEngineStore();
 
@@ -309,9 +321,9 @@ export function UnifiedTemplateStudio() {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#F1F5F9] overflow-hidden font-sans text-[#0F172A]">
+    <div className="h-screen w-screen flex flex-col bg-[#F1F5F9] overflow-hidden print:h-auto print:w-auto print:overflow-visible print:block print:bg-white font-sans text-[#0F172A]">
       {/* ── STUDIO HEADER (2 ROWS, MATCHING RESUME STUDIO 1:1) ── */}
-      <header className="bg-white border-b border-[#E2E8F0] select-none z-30 shrink-0">
+      <header className="bg-white border-b border-[#E2E8F0] select-none z-30 shrink-0 print:hidden">
         {/* Row 1 */}
         <div className="h-12 px-4 sm:px-5 border-b border-[#F1F5F9] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -506,12 +518,13 @@ export function UnifiedTemplateStudio() {
       </header>
 
       {/* ── MAIN 3-ZONE STUDIO BODY ── */}
-      <div className="flex-1 flex min-h-0 overflow-hidden relative">
+      <div className="flex-1 flex min-h-0 overflow-hidden relative print:block print:overflow-visible">
         {/* 1. LEFT SIDEBAR (DARK ICON STUDIO INSPECTOR) */}
         {isLeftOpen && !isFocusExpanded && (
           <aside
             data-testid="unified-left-sidebar"
-            className="w-[310px] xl:w-[340px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10"
+            data-lenis-prevent="true"
+            className="w-[310px] xl:w-[340px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10 print:hidden"
           >
             {/* Header */}
             <div className="px-4 py-3 border-b border-[#F1F5F9] flex items-center justify-between bg-gradient-to-r from-[#FAF8FF] to-white shrink-0">
@@ -585,7 +598,7 @@ export function UnifiedTemplateStudio() {
             </div>
 
             {/* Active Section Inputs */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3.5 select-text">
+            <div data-lenis-prevent="true" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-3.5 select-text">
               {activeEditorTab === "header" && (
                 <div className="space-y-3">
                   <div>
@@ -798,9 +811,9 @@ export function UnifiedTemplateStudio() {
         )}
 
         {/* 2. CENTER PERMANENT A4 CANVAS (PURE WHITE SHEET ON CLEAN NEUTRAL BACKGROUND) */}
-        <main className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#F1F5F9] overflow-hidden relative">
+        <main className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#F1F5F9] overflow-hidden relative print:block print:overflow-visible print:bg-white">
           {/* Canvas Toolbar */}
-          <div className="h-10 px-4 border-b border-[#E2E8F0] bg-white/80 backdrop-blur-xs flex items-center justify-between gap-2 shrink-0 select-none">
+          <div className="h-10 px-4 border-b border-[#E2E8F0] bg-white/80 backdrop-blur-xs flex items-center justify-between gap-2 shrink-0 select-none print:hidden">
             <div className="flex items-center gap-2 text-[11px] font-semibold text-[#475569]">
               <span className="px-2 py-0.5 rounded bg-[#FAF8FF] text-[#6941F5] border border-[#DDD6FE] font-bold uppercase text-[10px]">
                 {docKind.replace("-", " ")}
@@ -836,26 +849,40 @@ export function UnifiedTemplateStudio() {
               >
                 Fit
               </button>
+              <button
+                type="button"
+                onClick={() => setZoom(100)}
+                className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border-none cursor-pointer ${
+                  zoom === 100 ? "bg-[#2563EB] text-white" : "text-[#64748B] bg-transparent hover:bg-white"
+                }`}
+              >
+                100%
+              </button>
             </div>
           </div>
 
           {/* Scrollable Center Viewport */}
-          <div className="flex-1 overflow-auto p-6 sm:p-10 flex justify-center items-start">
+          <div
+            data-testid="unified-center-scroll"
+            data-lenis-prevent="true"
+            className="flex-1 min-h-0 overflow-auto overscroll-contain p-6 sm:p-10 pb-16 print:p-0 print:overflow-visible"
+          >
             <div
-              className="relative shrink-0"
+              className="relative mx-auto shrink-0 mb-8 print:w-full print:min-h-0 print:mb-0"
               style={{
                 width: `${794 * (zoom / 100)}px`,
-                height: `${1123 * (zoom / 100)}px`,
+                minHeight: `${canvasHeight * (zoom / 100)}px`,
               }}
             >
               <div
+                ref={canvasBoxRef}
                 id="hirevix-resume-print-canvas"
                 style={{
                   transform: `scale(${zoom / 100})`,
                   transformOrigin: "top left",
                   width: "794px",
                 }}
-                className="relative"
+                className="relative print:transform-none print:w-full"
               >
                 {/* Floating Side Strip */}
                 <div
@@ -918,7 +945,8 @@ export function UnifiedTemplateStudio() {
         {isRightOpen && !isFocusExpanded && (
           <aside
             data-testid="unified-right-sidebar"
-            className="w-[290px] xl:w-[320px] shrink-0 border-l border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10"
+            data-lenis-prevent="true"
+            className="w-[290px] xl:w-[320px] shrink-0 border-l border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10 print:hidden"
           >
             <div className="h-11 px-2.5 border-b border-[#E2E8F0] flex items-center justify-between gap-1.5 shrink-0 bg-white">
               <div className="flex-1 inline-flex items-center bg-[#F1F5F9] p-0.5 rounded-lg border border-[#E2E8F0]">
@@ -962,7 +990,7 @@ export function UnifiedTemplateStudio() {
             {rightTab === "design" ? (
               <DesignPanel embedded />
             ) : (
-              <div className="flex-1 overflow-y-auto p-3">
+              <div data-lenis-prevent="true" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3">
                 <div className="grid grid-cols-2 gap-3 pb-4">
                   {activePresets.map((preset) => {
                     const isSel = selectedPresetId === preset.id;
