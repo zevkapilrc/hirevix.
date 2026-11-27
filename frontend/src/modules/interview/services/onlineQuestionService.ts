@@ -136,3 +136,66 @@ export function stopInterviewerSpeech(): void {
     } catch {}
   }
 }
+
+let elevenLabsChecked: boolean | null = null;
+
+/**
+ * Plays realistic voice audio (ElevenLabs API if enabled on server, otherwise Web Speech API cleanly with zero failed network calls).
+ */
+export async function playHrInterviewerAudio(
+  text: string,
+  audioElementRef: { current: HTMLAudioElement | null },
+  onEnd?: () => void
+): Promise<void> {
+  stopInterviewerSpeech();
+  if (audioElementRef.current) {
+    try {
+      audioElementRef.current.pause();
+      audioElementRef.current = null;
+    } catch {}
+  }
+
+  try {
+    if (elevenLabsChecked === null) {
+      const checkRes = await fetch("/api/interview/tts", { method: "GET" });
+      if (checkRes.ok) {
+        const checkJson = await checkRes.json();
+        elevenLabsChecked = Boolean(checkJson?.enabled);
+      } else {
+        elevenLabsChecked = false;
+      }
+    }
+
+    if (elevenLabsChecked) {
+      const res = await fetch("/api/interview/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      if (res.ok && res.headers.get("content-type")?.includes("audio")) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        audioElementRef.current = audio;
+        audio.onended = () => {
+          URL.revokeObjectURL(url);
+          onEnd?.();
+        };
+        audio.onerror = () => {
+          URL.revokeObjectURL(url);
+          speakInterviewerPrompt(text, onEnd);
+        };
+        await audio.play();
+        return;
+      }
+      elevenLabsChecked = false;
+    }
+  } catch {
+    elevenLabsChecked = false;
+  }
+
+  const started = speakInterviewerPrompt(text, onEnd);
+  if (!started) {
+    onEnd?.();
+  }
+}

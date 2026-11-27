@@ -28,8 +28,10 @@ import {
   Loader2,
   ArrowRight,
   Zap,
+  PhoneCall,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { notifyWarning } from "@/src/components/shared/UiverseStatusToast";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useResume } from "@/src/context/ResumeContext";
 import { InterviewHubNav } from "./InterviewHubNav";
@@ -48,6 +50,10 @@ import {
   LiveInterviewSimulator,
   type SimulatorChannel,
 } from "./LiveInterviewSimulator";
+import {
+  OneOnOneInterviewRoom,
+  type HrRoundPersona,
+} from "./OneOnOneInterviewRoom";
 
 const TRACK_OPTIONS = [
   "All",
@@ -89,6 +95,9 @@ export function InterviewOverviewWorkspace() {
       : rawDefaultRole;
 
   // Simulator Configuration State
+  const [studioMode, setStudioMode] = useState<"hr_1on1" | "online_drill">("hr_1on1");
+  const [hrPersona, setHrPersona] = useState<HrRoundPersona>("hr_partner");
+  const [experienceLevel, setExperienceLevel] = useState("Mid-Senior (2–5 yrs)");
   const [targetRole, setTargetRole] = useState(defaultRole);
   const [companyStyle, setCompanyStyle] = useState("FAANG / Big Tech");
   const [selectedTrack, setSelectedTrack] = useState("All");
@@ -104,7 +113,9 @@ export function InterviewOverviewWorkspace() {
   const [fetchedAt, setFetchedAt] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState(true);
 
-  // Active Simulator Session State
+  // Active Sessions State (either 1-on-1 HR Call OR Technical Practice Drill)
+  const [hrCallActive, setHrCallActive] = useState(false);
+  const [hrCallKey, setHrCallKey] = useState(0);
   const [simulatorActive, setSimulatorActive] = useState(false);
   const [simulatorQueue, setSimulatorQueue] = useState<InterviewQuestion[]>([]);
   const [simulatorKey, setSimulatorKey] = useState(0);
@@ -155,7 +166,7 @@ export function InterviewOverviewWorkspace() {
         }
       } catch {
         if (forceRefresh) {
-          toast.error("Live network sync unavailable — using offline calibrated bank.");
+          notifyWarning("Live network sync unavailable — using offline calibrated bank.", "Offline Fallback");
         }
       } finally {
         setIsSyncing(false);
@@ -220,7 +231,19 @@ export function InterviewOverviewWorkspace() {
     );
   };
 
+  const launchHrCall = () => {
+    setSimulatorActive(false);
+    setHrCallKey((k) => k + 1);
+    setHrCallActive(true);
+    setTimeout(() => {
+      document
+        .getElementById("one-on-one-interview-room")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
+
   const launchSimulator = (customQueue?: InterviewQuestion[]) => {
+    setHrCallActive(false);
     const pool =
       customQueue && customQueue.length > 0
         ? customQueue
@@ -417,6 +440,42 @@ export function InterviewOverviewWorkspace() {
 
           {/* Interactive Simulator Configurator Console */}
           <div className="rounded-[26px] bg-white/95 backdrop-blur-xs border border-[#E9E2FF] shadow-md p-5 sm:p-6 space-y-5">
+            {/* Primary Mode Tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9E2FF]/80 pb-4">
+              <div className="inline-flex p-1 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] gap-1">
+                <button
+                  type="button"
+                  onClick={() => setStudioMode("hr_1on1")}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                    studioMode === "hr_1on1"
+                      ? "bg-[#6941F5] text-white shadow-xs"
+                      : "text-[#51607A] hover:text-[#17143F]"
+                  }`}
+                >
+                  <PhoneCall size={13} />
+                  <span>1-on-1 Live HR Call</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStudioMode("online_drill")}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                    studioMode === "online_drill"
+                      ? "bg-[#6941F5] text-white shadow-xs"
+                      : "text-[#51607A] hover:text-[#17143F]"
+                  }`}
+                >
+                  <Zap size={13} />
+                  <span>Online Question Drill</span>
+                </button>
+              </div>
+
+              <span className="text-[11px] text-[#51607A]">
+                {studioMode === "hr_1on1"
+                  ? "Realistic 6-stage voice/video 1-on-1 conversation with an experienced HR Partner — zero mid-call interruptions."
+                  : "Rapid-fire practice against live autofetched technical, coding & system-design questions."}
+              </span>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               {/* Target Role */}
               <div className="space-y-1.5">
@@ -459,46 +518,84 @@ export function InterviewOverviewWorkspace() {
                 </select>
               </div>
 
-              {/* Track */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
-                  Interview Focus
-                </label>
-                <select
-                  value={selectedTrack}
-                  onChange={(e) => setSelectedTrack(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
-                >
-                  {TRACK_OPTIONS.map((t) => (
-                    <option key={t} value={t}>
-                      {t === "All" ? "Comprehensive Mix" : t}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {studioMode === "hr_1on1" ? (
+                <>
+                  {/* Interviewer Persona */}
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                      HR Interviewer
+                    </label>
+                    <select
+                      value={hrPersona}
+                      onChange={(e) => setHrPersona(e.target.value as HrRoundPersona)}
+                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    >
+                      <option value="hr_partner">Senior HR Partner (12+ yrs)</option>
+                      <option value="hiring_manager">VP Hiring Lead (15+ yrs)</option>
+                      <option value="executive_panel">Executive Talent Director</option>
+                    </select>
+                  </div>
 
-              {/* Difficulty */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
-                  Difficulty
-                </label>
-                <select
-                  value={selectedDifficulty}
-                  onChange={(e) => setSelectedDifficulty(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
-                >
-                  {DIFFICULTY_OPTIONS.map((d) => (
-                    <option key={d} value={d}>
-                      {d === "All" ? "Adaptive Mix" : d}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  {/* Experience Level */}
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                      Experience Level
+                    </label>
+                    <select
+                      value={experienceLevel}
+                      onChange={(e) => setExperienceLevel(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    >
+                      <option value="Fresher / Entry (0–1 yr)">Fresher / Entry (0–1 yr)</option>
+                      <option value="Mid-Senior (2–5 yrs)">Mid-Senior (2–5 yrs)</option>
+                      <option value="Senior / Staff (6+ yrs)">Senior / Staff (6+ yrs)</option>
+                    </select>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Track */}
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                      Interview Focus
+                    </label>
+                    <select
+                      value={selectedTrack}
+                      onChange={(e) => setSelectedTrack(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    >
+                      {TRACK_OPTIONS.map((t) => (
+                        <option key={t} value={t}>
+                          {t === "All" ? "Comprehensive Mix" : t}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Difficulty */}
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                      Difficulty
+                    </label>
+                    <select
+                      value={selectedDifficulty}
+                      onChange={(e) => setSelectedDifficulty(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    >
+                      {DIFFICULTY_OPTIONS.map((d) => (
+                        <option key={d} value={d}>
+                          {d === "All" ? "Adaptive Mix" : d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
+              )}
 
               {/* Channel Selector */}
               <div className="space-y-1.5">
                 <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
-                  Simulation Channel
+                  Call Mode
                 </label>
                 <div className="grid grid-cols-3 gap-1 h-10 p-1 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
                   {[
@@ -556,16 +653,29 @@ export function InterviewOverviewWorkspace() {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => launchSimulator()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-sm font-extrabold shadow-md hover:opacity-95 transition cursor-pointer shrink-0"
-              >
-                <Play size={15} className="fill-white" />
-                <span>
-                  {simulatorActive ? "Restart Simulator With New Questions" : "Start Live Simulation"}
-                </span>
-              </button>
+              {studioMode === "hr_1on1" ? (
+                <button
+                  type="button"
+                  onClick={launchHrCall}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-sm font-extrabold shadow-md hover:opacity-95 transition cursor-pointer shrink-0"
+                >
+                  <PhoneCall size={15} />
+                  <span>
+                    {hrCallActive ? "Restart 1-on-1 HR Interview" : "Join 1-on-1 Live HR Interview"}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => launchSimulator()}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-sm font-extrabold shadow-md hover:opacity-95 transition cursor-pointer shrink-0"
+                >
+                  <Play size={15} className="fill-white" />
+                  <span>
+                    {simulatorActive ? "Restart Practice Drill" : "Start Question Practice Drill"}
+                  </span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -616,6 +726,51 @@ export function InterviewOverviewWorkspace() {
 
       {/* MAIN SIMULATOR BODY */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+        {/* LIVE 1-ON-1 HR INTERVIEW ROOM (Primary True-to-Life 1-on-1 Session) */}
+        {hrCallActive && (
+          <section className="space-y-3">
+            <OneOnOneInterviewRoom
+              key={hrCallKey}
+              candidateName={profile.personalInfo?.name || "there"}
+              targetRole={targetRole}
+              companyStyle={companyStyle}
+              experienceLevel={experienceLevel}
+              persona={hrPersona}
+              resumeSkills={[
+                ...(profile.skills || []),
+                ...(Array.isArray(resumeData?.skills) ? resumeData.skills : []),
+              ]}
+              enableCameraOnStart={selectedChannel === "video"}
+              onExit={() => setHrCallActive(false)}
+              onSessionCompleted={(summary) => {
+                const newSession = {
+                  id: `hr1on1-${Date.now()}`,
+                  date: new Date().toISOString(),
+                  targetRole: summary.role,
+                  track: `1-on-1 ${summary.persona}`,
+                  difficulty: experienceLevel,
+                  overallScore: summary.overallScore,
+                  roundsCount: summary.turnsCount,
+                  evaluations: [],
+                };
+                const nextMocks = [newSession, ...completedMocks].slice(0, 12);
+                setCompletedMocks(nextMocks);
+                if (typeof window !== "undefined") {
+                  try {
+                    localStorage.setItem(
+                      "hirevix_completed_mock_interviews",
+                      JSON.stringify(nextMocks)
+                    );
+                  } catch {}
+                }
+                toast.success(
+                  `1-on-1 Interview Saved · ${summary.verdict} (${summary.overallScore}%)`
+                );
+              }}
+            />
+          </section>
+        )}
+
         {/* IN-PAGE LIVE SIMULATOR COCKPIT (Opens cleanly when user starts a drill or selects a question) */}
         {simulatorActive && (
           <section className="space-y-3">

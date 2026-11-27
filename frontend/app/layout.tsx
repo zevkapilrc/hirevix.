@@ -10,6 +10,7 @@ import { MobileBottomNav } from "@/src/components/layout/MobileBottomNav";
 import ScrollToTopOnNavigation from "@/src/components/shared/ScrollToTopOnNavigation";
 import { GlobalCommandCenterUniversal } from "@/src/components/shared/GlobalCommandCenter";
 import { SmoothScrollProvider, ScrollProgressBar } from "@/lib/motion";
+import { GlobalStatusToaster } from "@/src/components/shared/UiverseStatusToast";
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://hyrevix.com"),
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <ResumeProvider>
               <SmoothScrollProvider>
                 {children}
+                <GlobalStatusToaster />
                 <GlobalCommandCenterUniversal />
                 <HelixAIPanel />
                 <MobileBottomNav />
