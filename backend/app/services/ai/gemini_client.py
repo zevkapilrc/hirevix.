@@ -26,10 +26,17 @@ class GeminiClient:
     """Production Gemini AI client with multi-agent parallel execution and strict timeouts."""
 
     def __init__(self):
-        self.model_name = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
-        self.flash_model = os.getenv("GEMINI_FLASH_MODEL", "gemini-3.6-flash")
-        self.pro_model = os.getenv("GEMINI_PRO_MODEL", "gemini-3.6-flash")
-        self.fallback_model = "gemini-1.5-flash"
+        raw_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        dead_models = {"gemini-1.5-flash", "gemini-1.5-pro", "gemini-3.6-flash", "gemini-2.0-flash"}
+        safe_default = "gemini-2.5-flash" if raw_model in dead_models else raw_model
+        self.model_name = safe_default
+        self.flash_model = os.getenv("GEMINI_FLASH_MODEL") or safe_default
+        if self.flash_model in dead_models:
+            self.flash_model = "gemini-2.5-flash"
+        self.pro_model = os.getenv("GEMINI_PRO_MODEL") or "gemini-2.5-pro"
+        if self.pro_model in dead_models:
+            self.pro_model = "gemini-2.5-pro"
+        self.fallback_model = "gemini-2.5-flash-lite"
 
         self._configured = False
 

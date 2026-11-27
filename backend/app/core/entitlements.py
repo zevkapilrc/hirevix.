@@ -35,6 +35,7 @@ ENTITLEMENT_RULES: Dict[str, Dict[str, Any]] = {
     SubscriptionState.FREE.value: {
         "resume_scans_per_day": 3,
         "interview_attempts_per_day": 1,
+        "helix_messages_per_day": 25,
         "job_match_depth": 5,
         "pro_features_unlocked": False,
         "can_export_clean_pdf": False,
@@ -43,6 +44,7 @@ ENTITLEMENT_RULES: Dict[str, Dict[str, Any]] = {
     SubscriptionState.PAYMENT_PENDING.value: {
         "resume_scans_per_day": 3,
         "interview_attempts_per_day": 1,
+        "helix_messages_per_day": 25,
         "job_match_depth": 5,
         "pro_features_unlocked": False,
         "can_export_clean_pdf": False,
@@ -51,6 +53,7 @@ ENTITLEMENT_RULES: Dict[str, Dict[str, Any]] = {
     SubscriptionState.PRO_ACTIVE.value: {
         "resume_scans_per_day": 999999,  # Unlimited
         "interview_attempts_per_day": 999999,  # Unlimited
+        "helix_messages_per_day": 999999,  # Unlimited
         "job_match_depth": 50,  # Deep telemetry
         "pro_features_unlocked": True,
         "can_export_clean_pdf": True,
@@ -59,6 +62,7 @@ ENTITLEMENT_RULES: Dict[str, Dict[str, Any]] = {
     SubscriptionState.PAYMENT_FAILED.value: {
         "resume_scans_per_day": 3,
         "interview_attempts_per_day": 1,
+        "helix_messages_per_day": 25,
         "job_match_depth": 5,
         "pro_features_unlocked": False,
         "can_export_clean_pdf": False,
@@ -67,6 +71,7 @@ ENTITLEMENT_RULES: Dict[str, Dict[str, Any]] = {
     SubscriptionState.PRO_EXPIRED.value: {
         "resume_scans_per_day": 3,
         "interview_attempts_per_day": 1,
+        "helix_messages_per_day": 25,
         "job_match_depth": 5,
         "pro_features_unlocked": False,
         "can_export_clean_pdf": False,
@@ -233,6 +238,7 @@ def check_entitlement(
     feature_limit_keys = {
         "resume_scans": "resume_scans_per_day",
         "interview_attempts": "interview_attempts_per_day",
+        "helix_messages": "helix_messages_per_day",
         "job_match_depth": "job_match_depth",
     }
     limit_key = feature_limit_keys.get(feature, f"{feature}_per_day")
@@ -251,6 +257,7 @@ def check_entitlement(
     friendly_names = {
         "resume_scans": "resume analyses",
         "interview_attempts": "mock interview attempts",
+        "helix_messages": "Helix AI copilot messages",
         "job_match_depth": "job search match depth",
     }
     f_name = friendly_names.get(feature, feature)

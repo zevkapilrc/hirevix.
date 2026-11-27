@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Send,
@@ -21,6 +21,10 @@ import {
   Briefcase,
   Target,
   Cpu,
+  History,
+  Plus,
+  Trash2,
+  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -120,6 +124,9 @@ export default function HelixAIPanel() {
     isLoading,
     input,
     messages,
+    conversationId,
+    conversations,
+    usage,
     openHelix,
     closeHelix,
     setExpanded,
@@ -127,9 +134,15 @@ export default function HelixAIPanel() {
     sendMessage,
     applyProposedChange,
     dismissProposedChange,
+    executeToolAction,
+    switchConversation,
+    deleteConversationById,
+    newConversation,
     clearConversation,
     getCareerContextSummary,
   } = useHelixStore();
+
+  const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -175,15 +188,12 @@ export default function HelixAIPanel() {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      sendMessage();
+      sendMessage(undefined, pathname);
     }
   };
 
-  const panelWidth = isExpanded ? "540px" : "390px";
-  const panelHeight = isExpanded ? "720px" : "580px";
-
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 pointer-events-none">
+    <div className="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3 pointer-events-none max-w-[calc(100vw-24px)]">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -191,10 +201,12 @@ export default function HelixAIPanel() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 16 }}
             transition={{ type: "spring", stiffness: 350, damping: 28 }}
-            className="rounded-2xl border flex flex-col overflow-hidden bg-white border-[#E7E3F5] shadow-2xl pointer-events-auto"
+            className={`rounded-2xl border flex flex-col overflow-hidden bg-white border-[#E7E3F5] shadow-2xl pointer-events-auto max-h-[calc(100vh-32px)] ${
+              isExpanded
+                ? "w-[calc(100vw-24px)] sm:w-[540px] h-[680px]"
+                : "w-[calc(100vw-24px)] sm:w-[390px] h-[560px]"
+            }`}
             style={{
-              width: panelWidth,
-              height: panelHeight,
               boxShadow: "0 20px 48px -10px rgba(11, 18, 32, 0.22), 0 0 1px 1px rgba(11, 18, 32, 0.05)",
             }}
           >
@@ -213,7 +225,7 @@ export default function HelixAIPanel() {
                     </span>
                   </div>
                   <div className="text-[10px] text-slate-300">
-                    {pageHint.title} · Truth-Preserving Intelligence
+                    {pageHint.title} · Grounded Intelligence
                   </div>
                 </div>
               </div>
@@ -221,8 +233,31 @@ export default function HelixAIPanel() {
               <div className="flex items-center gap-1">
                 <button
                   type="button"
+                  onClick={() => {
+                    newConversation();
+                    setShowHistoryDrawer(false);
+                  }}
+                  title="New conversation"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer border-none bg-transparent"
+                >
+                  <Plus size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowHistoryDrawer((v) => !v)}
+                  title="Conversation history"
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer border-none ${
+                    showHistoryDrawer
+                      ? "bg-[#6941F5] text-white"
+                      : "text-slate-300 hover:text-white hover:bg-slate-800 bg-transparent"
+                  }`}
+                >
+                  <History size={12} />
+                </button>
+                <button
+                  type="button"
                   onClick={clearConversation}
-                  title="Clear conversation"
+                  title="Reset chat"
                   className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer border-none bg-transparent"
                 >
                   <RotateCcw size={12} />
@@ -231,7 +266,7 @@ export default function HelixAIPanel() {
                   type="button"
                   onClick={() => setExpanded(!isExpanded)}
                   title={isExpanded ? "Collapse panel" : "Expand panel"}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer border-none bg-transparent"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer border-none bg-transparent hidden sm:flex"
                 >
                   {isExpanded ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
                 </button>
@@ -246,15 +281,82 @@ export default function HelixAIPanel() {
               </div>
             </div>
 
+            {/* ── CONVERSATION HISTORY PANEL ── */}
+            {showHistoryDrawer && (
+              <div className="px-4 py-3 bg-[#FAF8FF] border-b border-[#E7E3F5] max-h-48 overflow-y-auto space-y-1.5 shrink-0">
+                <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase text-[#51607A]">
+                  <span>Saved Sessions ({conversations.length})</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      newConversation();
+                      setShowHistoryDrawer(false);
+                    }}
+                    className="text-[#6941F5] hover:underline cursor-pointer bg-transparent border-none text-[10px] font-bold"
+                  >
+                    + New Chat
+                  </button>
+                </div>
+                {conversations.length === 0 ? (
+                  <p className="text-[11px] text-[#51607A] m-0">
+                    Sign in to persist conversations across devices and sessions.
+                  </p>
+                ) : (
+                  conversations.map((conv) => (
+                    <div
+                      key={conv.id}
+                      className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] border ${
+                        conv.id === conversationId
+                          ? "bg-[#F0ECFF] border-[#6941F5]/40 text-[#17143F] font-semibold"
+                          : "bg-white border-[#E7E3F5] text-[#334155]"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          switchConversation(conv.id);
+                          setShowHistoryDrawer(false);
+                        }}
+                        className="truncate flex-1 text-left cursor-pointer bg-transparent border-none text-inherit p-0"
+                      >
+                        {conv.title || "Career Session"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteConversationById(conv.id)}
+                        title="Delete session"
+                        className="text-slate-400 hover:text-rose-600 cursor-pointer bg-transparent border-none p-0.5"
+                      >
+                        <Trash2 size={11} />
+                      </button>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+
             {/* ── CONTEXT STATUS RIBBON ── */}
-            <div className="px-4 py-2 bg-[#F8FAFC] border-b border-[#E7E3F5] flex items-center justify-between text-[11px] text-[#51607A]">
-              <div className="flex items-center gap-1.5 truncate max-w-[240px]">
+            <div className="px-4 py-2 bg-[#F8FAFC] border-b border-[#E7E3F5] flex items-center justify-between gap-2 text-[11px] text-[#51607A]">
+              <div className="flex items-center gap-1.5 truncate min-w-0">
                 <Target size={12} className="text-[#120D2B] shrink-0" />
                 <span className="truncate">
                   Role: <strong className="text-[#0B1220] font-semibold">{contextSummary.targetRole}</strong>
                 </span>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
+                {usage && (
+                  <span
+                    className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                      usage.is_pro
+                        ? "bg-[#F0ECFF] text-[#6941F5] border-[#D8CEFF]"
+                        : usage.remaining <= 3
+                        ? "bg-amber-50 text-amber-700 border-amber-200"
+                        : "bg-white text-[#51607A] border-[#E7E3F5]"
+                    }`}
+                  >
+                    {usage.is_pro ? "Pro" : `${usage.remaining}/${usage.limit} left`}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1 font-mono font-semibold text-[#10B981] bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                   <TrendingUp size={10} />
                   <span>{contextSummary.atsScore}% ATS</span>
@@ -281,7 +383,8 @@ export default function HelixAIPanel() {
                     )}
 
                     <div className={`space-y-2 max-w-[85%] ${isUser ? "text-right" : "text-left"}`}>
-                      {/* Message Bubble */}
+                      {/* Message Bubble (Hidden while waiting for first streamed token) */}
+                      {msg.content && (
                       <div
                         className={`p-3.5 rounded-2xl text-[12.5px] leading-relaxed shadow-2xs ${
                           isUser
@@ -327,6 +430,7 @@ export default function HelixAIPanel() {
                           </React.Fragment>
                         ))}
                       </div>
+                      )}
 
                       {/* ── 3-TIER EVIDENCE CARDS (FACTS / INFERENCES / RECOMMENDATIONS) ── */}
                       {!isUser && msg.evidence && (
@@ -422,6 +526,54 @@ export default function HelixAIPanel() {
                         </div>
                       )}
 
+                      {/* ── CONFIRMED TOOL EXECUTION CARD ── */}
+                      {!isUser && msg.tool_suggestion && !msg.tool_result && (
+                        <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#D8CEFF] text-left space-y-2">
+                          <div className="text-[10px] font-mono font-bold uppercase text-[#6941F5] flex items-center gap-1">
+                            <Sparkles size={11} />
+                            <span>Executable Action · {msg.tool_suggestion.label}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => executeToolAction(msg.id, msg.tool_suggestion!)}
+                            className="px-3 py-1.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer border-none shadow-xs transition-colors"
+                          >
+                            <Check size={12} />
+                            <span>Confirm & Execute Action</span>
+                          </button>
+                        </div>
+                      )}
+
+                      {!isUser && msg.tool_result && (
+                        <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-left space-y-1.5 text-[11px] text-emerald-950">
+                          <div className="font-bold flex items-center gap-1.5 text-emerald-800">
+                            <CheckCircle2 size={13} />
+                            <span>{msg.tool_result.message || "Action Executed"}</span>
+                          </div>
+                          {msg.tool_result.draft && (
+                            <div className="p-2 rounded bg-white border border-emerald-200 whitespace-pre-wrap text-[#17143F]">
+                              {msg.tool_result.draft}
+                            </div>
+                          )}
+                          {msg.tool_result.redirect_url && (
+                            <Link
+                              href={msg.tool_result.redirect_url}
+                              onClick={closeHelix}
+                              className="inline-flex items-center gap-1 font-bold text-[#6941F5] hover:underline"
+                            >
+                              <span>Open Now</span>
+                              <ExternalLink size={10} />
+                            </Link>
+                          )}
+                        </div>
+                      )}
+
+                      {!isUser && msg.limitations && msg.limitations.length > 0 && (
+                        <div className="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-left text-[10px] text-amber-900">
+                          <strong>Notice:</strong> {msg.limitations[0]}
+                        </div>
+                      )}
+
                       {/* ── ACTION LINKS ── */}
                       {!isUser && msg.action_links && msg.action_links.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-0.5 text-left">
@@ -446,7 +598,7 @@ export default function HelixAIPanel() {
                             <button
                               key={idx}
                               type="button"
-                              onClick={() => sendMessage(sug)}
+                              onClick={() => sendMessage(sug, pathname)}
                               className="px-2.5 py-1 rounded-md bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[10.5px] text-[#475569] hover:text-[#0B1220] transition-all cursor-pointer text-left shadow-2xs"
                             >
                               💡 {sug}
@@ -501,7 +653,7 @@ export default function HelixAIPanel() {
                     <button
                       key={sIdx}
                       type="button"
-                      onClick={() => sendMessage(starter)}
+                      onClick={() => sendMessage(starter, pathname)}
                       className="text-left text-[11px] text-[#334155] hover:text-[#0B1220] px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#EEE9E0] border border-[#E7E3F5] hover:border-[#E7E3F5] transition-colors flex items-center justify-between cursor-pointer"
                     >
                       <span>{starter}</span>
@@ -527,7 +679,7 @@ export default function HelixAIPanel() {
                 />
                 <button
                   type="button"
-                  onClick={() => sendMessage()}
+                  onClick={() => sendMessage(undefined, pathname)}
                   disabled={!input.trim() || isLoading}
                   className="w-7 h-7 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] disabled:opacity-40 text-white flex items-center justify-center shrink-0 border-none cursor-pointer transition-colors shadow-xs"
                 >

@@ -119,10 +119,12 @@ You operate under strict career intelligence engineering guidelines:
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: process.env.GROQ_MODEL && process.env.GROQ_MODEL !== "llama-3.3-70b-versatile"
+          ? process.env.GROQ_MODEL
+          : "openai/gpt-oss-120b",
         messages: [{ role: "system", content: systemPrompt }, ...messages],
-        temperature: 0.5,
-        max_tokens: 600,
+        temperature: 0.35,
+        max_tokens: 700,
       }),
       signal: controller.signal,
     });
@@ -132,7 +134,41 @@ You operate under strict career intelligence engineering guidelines:
     if (!res.ok) {
       const errText = await res.text();
       console.error("[groq] API error:", errText);
-      return NextResponse.json({ error: "Groq API error" }, { status: 502 });
+      // Fallback to Gemini 2.5 Flash if Groq fails
+      const geminiKey = process.env.GEMINI_API_KEY;
+      if (geminiKey) {
+        const gRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: "user", parts: [{ text: sanitizedMessage }] }],
+              generationConfig: { temperature: 0.35, maxOutputTokens: 700 },
+            }),
+            signal: AbortSignal.timeout(10000),
+          }
+        );
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          const gReply = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (gReply) {
+            return NextResponse.json({
+              reply: gReply,
+              intent: "general",
+              confidence: 0.9,
+              source: "gemini-2.5-flash",
+              evidence: {
+                facts: [`Target role: ${targetRole}`, `Verified ATS score: ${atsScore}%`],
+                inferences: ["Analysis grounded in verified profile records."],
+                recommendations: ["Review suggested next steps and confirm edits before applying."],
+              },
+            });
+          }
+        }
+      }
+      return NextResponse.json({ error: "AI provider gateway temporarily unavailable." }, { status: 502 });
     }
 
     const data = await res.json();

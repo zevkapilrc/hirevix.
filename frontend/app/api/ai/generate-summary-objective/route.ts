@@ -3,17 +3,15 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 const GEMINI_MODELS = [
-  process.env.GEMINI_MODEL || "gemini-3.6-flash",
-  "gemini-1.5-flash",
   "gemini-2.5-flash",
-  "gemini-1.5-pro",
+  "gemini-2.5-pro",
+  "gemini-2.5-flash-lite",
 ];
 
 const GROQ_MODELS = [
   "openai/gpt-oss-120b",
   "openai/gpt-oss-20b",
   "qwen/qwen3.8-27b",
-  "qwen/qwen3.6-27b",
 ];
 
 async function callGeminiRaw(prompt: string, systemInstruction?: string): Promise<string> {

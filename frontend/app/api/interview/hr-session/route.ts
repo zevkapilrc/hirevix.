@@ -370,7 +370,7 @@ Generate the next realistic 1-on-1 interviewer response JSON.`;
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "openai/gpt-oss-120b",
         temperature: 0.45,
         response_format: { type: "json_object" },
         messages: [

@@ -77,6 +77,9 @@ def init_db() -> None:
         from .models.recommendation import (
             RecommendationItem, RecommendationFeedback, RecommendationPreferences
         )
+        from .models.helix import (
+            HelixConversation, HelixMessageRecord, HelixToolAudit
+        )
     except Exception as import_err:
         print(f"[DB Init Notice] Model pre-import: {import_err}")
 

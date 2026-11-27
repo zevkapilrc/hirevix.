@@ -57,38 +57,54 @@ class TaskComplexity(str, Enum):
     CRITICAL = "critical"   # Resume rewriting, interview evaluation, career path planning
 
 
-# Model routing table
+DEPRECATED_GEMINI_MODELS = {"gemini-1.5-flash", "gemini-1.5-pro", "gemini-3.6-flash", "gemini-2.0-flash", "gemini-pro"}
+DEPRECATED_GROQ_MODELS = {"llama-3.3-70b-versatile", "llama-3.1-8b-instant", "llama3-70b-8192"}
+
+
+def normalize_gemini_model(model_name: Optional[str], fallback: str = "gemini-2.5-flash") -> str:
+    if not model_name or model_name.strip() in DEPRECATED_GEMINI_MODELS:
+        return fallback
+    return model_name.strip()
+
+
+def normalize_groq_model(model_name: Optional[str], fallback: str = "openai/gpt-oss-120b") -> str:
+    if not model_name or model_name.strip() in DEPRECATED_GROQ_MODELS:
+        return fallback
+    return model_name.strip()
+
+
+# Model routing table (verified live models)
 MODEL_ROUTING = {
     TaskComplexity.SIMPLE: {
-        "gemini": "gemini-1.5-flash",
-        "groq": "llama-3.1-8b-instant",
+        "gemini": "gemini-2.5-flash",
+        "groq": "openai/gpt-oss-20b",
         "mistral": "mistral-small-latest",
         "max_tokens": 2048,
         "temperature": 0.0,
         "timeout": 10.0,
     },
     TaskComplexity.MEDIUM: {
-        "gemini": "gemini-1.5-flash",
-        "groq": "llama-3.3-70b-versatile",
+        "gemini": "gemini-2.5-flash",
+        "groq": "openai/gpt-oss-120b",
         "mistral": "mistral-small-latest",
         "max_tokens": 4096,
-        "temperature": 0.0,
+        "temperature": 0.1,
         "timeout": 15.0,
     },
     TaskComplexity.COMPLEX: {
-        "gemini": "gemini-1.5-flash",
-        "groq": "llama-3.3-70b-versatile",
+        "gemini": "gemini-2.5-flash",
+        "groq": "openai/gpt-oss-120b",
         "mistral": "mistral-large-latest",
         "max_tokens": 8192,
-        "temperature": 0.0,
+        "temperature": 0.2,
         "timeout": 25.0,
     },
     TaskComplexity.CRITICAL: {
-        "gemini": "gemini-1.5-flash",
-        "groq": "llama-3.3-70b-versatile",
+        "gemini": "gemini-2.5-pro",
+        "groq": "openai/gpt-oss-120b",
         "mistral": "mistral-large-latest",
         "max_tokens": 8192,
-        "temperature": 0.0,
+        "temperature": 0.1,
         "timeout": 30.0,
     },
 }
@@ -126,8 +142,8 @@ class AIGateway:
     """Enterprise AI Gateway providing multi-provider routing, fallback, and validation."""
 
     def __init__(self):
-        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
-        self.groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+        self.gemini_model = normalize_gemini_model(os.getenv("GEMINI_MODEL"), "gemini-2.5-flash")
+        self.groq_model = normalize_groq_model(os.getenv("GROQ_MODEL"), "openai/gpt-oss-120b")
         self.mistral_model = os.getenv("MISTRAL_MODEL", "mistral-small-latest")
         self.hf_model = os.getenv("HF_MODEL", "meta-llama/Llama-3.2-3B-Instruct")
 
@@ -140,6 +156,29 @@ class AIGateway:
         }
         self._circuit_breaker_threshold = 4
         self._circuit_breaker_reset_seconds = 60
+
+    def get_provider_health(self) -> Dict[str, Any]:
+        """Returns live provider configuration & circuit breaker state."""
+        return {
+            "gemini": {
+                "configured": bool(self._get_gemini_key()),
+                "model": self.gemini_model,
+                "circuit_open": self._circuit_breaker["gemini"]["open"],
+                "failures": self._circuit_breaker["gemini"]["failures"],
+            },
+            "groq": {
+                "configured": bool(self._get_groq_key()),
+                "model": self.groq_model,
+                "circuit_open": self._circuit_breaker["groq"]["open"],
+                "failures": self._circuit_breaker["groq"]["failures"],
+            },
+            "mistral": {
+                "configured": bool(self._get_mistral_key()),
+                "model": self.mistral_model,
+                "circuit_open": self._circuit_breaker["mistral"]["open"],
+                "failures": self._circuit_breaker["mistral"]["failures"],
+            },
+        }
 
     def get_available_providers(self) -> List[str]:
         """Returns list of configured AI providers."""
@@ -225,6 +264,7 @@ class AIGateway:
         temperature: float = 0.2,
         max_tokens: int = 4096,
         timeout: float = 18.0,
+        response_mime_type: str = "application/json",
     ) -> Tuple[Optional[str], int, int]:
         if not self._check_circuit_breaker("gemini"):
             return None, 0, 0
@@ -233,49 +273,63 @@ class AIGateway:
         if not key:
             return None, 0, 0
 
-        # Primary REST strategy: High-throughput async HTTP
-        if HAS_HTTPX:
-            try:
-                ssl_ctx = _get_ssl_context()
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.gemini_model}:generateContent?key={key}"
-                payload: Dict[str, Any] = {
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {
-                        "responseMimeType": "application/json",
-                        "temperature": temperature,
-                        "maxOutputTokens": max_tokens,
-                    },
-                }
-                if system_instruction:
-                    payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+        target_model = normalize_gemini_model(self.gemini_model, "gemini-2.5-flash")
 
-                async with httpx.AsyncClient(verify=ssl_ctx, timeout=timeout) as client:
-                    resp = await client.post(url, json=payload)
-                    if resp.status_code == 200:
-                        data = resp.json()
-                        candidates = data.get("candidates", [])
-                        if candidates and "content" in candidates[0]:
-                            parts = candidates[0]["content"].get("parts", [])
-                            raw_text = "".join(p.get("text", "") for p in parts)
-                            usage = data.get("usageMetadata", {})
-                            p_toks = usage.get("promptTokenCount", len(prompt.split()) * 2)
-                            c_toks = usage.get("candidatesTokenCount", len(raw_text.split()) * 2)
-                            self._record_success("gemini")
-                            return raw_text, p_toks, c_toks
-                    else:
-                        print(f"[AIGateway Gemini REST Warning]: Status {resp.status_code} - {resp.text[:200]}")
-            except Exception as http_err:
-                print(f"[AIGateway Gemini REST Error]: {http_err}")
+        # Primary REST strategy with bounded exponential backoff retry on transient errors
+        if HAS_HTTPX:
+            ssl_ctx = _get_ssl_context()
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{target_model}:generateContent?key={key}"
+            gen_cfg: Dict[str, Any] = {
+                "temperature": temperature,
+                "maxOutputTokens": max_tokens,
+            }
+            if response_mime_type:
+                gen_cfg["responseMimeType"] = response_mime_type
+
+            payload: Dict[str, Any] = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": gen_cfg,
+            }
+            if system_instruction:
+                payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+
+            for attempt in range(2):
+                try:
+                    async with httpx.AsyncClient(verify=ssl_ctx, timeout=timeout) as client:
+                        resp = await client.post(url, json=payload)
+                        if resp.status_code == 200:
+                            data = resp.json()
+                            candidates = data.get("candidates", [])
+                            if candidates and "content" in candidates[0]:
+                                parts = candidates[0]["content"].get("parts", [])
+                                raw_text = "".join(p.get("text", "") for p in parts)
+                                usage = data.get("usageMetadata", {})
+                                p_toks = usage.get("promptTokenCount", len(prompt.split()) * 2)
+                                c_toks = usage.get("candidatesTokenCount", len(raw_text.split()) * 2)
+                                self._record_success("gemini")
+                                return raw_text, p_toks, c_toks
+                        elif resp.status_code in (429, 500, 502, 503) and attempt == 0:
+                            await asyncio.sleep(0.6)
+                            continue
+                        else:
+                            print(f"[AIGateway Gemini REST Warning]: Status {resp.status_code} - {resp.text[:200]}")
+                            break
+                except Exception as http_err:
+                    print(f"[AIGateway Gemini REST Error]: {http_err}")
+                    if attempt == 0:
+                        await asyncio.sleep(0.5)
+                        continue
+                    break
 
         # Secondary SDK strategy: Google Generative AI Python Client
         if HAS_GENAI:
             try:
                 self._ensure_gemini_configured()
                 model = genai.GenerativeModel(
-                    self.gemini_model,
+                    target_model,
                     system_instruction=system_instruction if system_instruction else None,
                     generation_config=genai.GenerationConfig(
-                        response_mime_type="application/json",
+                        response_mime_type=response_mime_type or "text/plain",
                         temperature=temperature,
                         max_output_tokens=max_tokens,
                     ),
@@ -309,6 +363,7 @@ class AIGateway:
         system_instruction: str = "",
         temperature: float = 0.2,
         timeout: float = 14.0,
+        json_mode: bool = True,
     ) -> Tuple[Optional[str], int, int]:
         if not HAS_HTTPX or not self._check_circuit_breaker("groq"):
             return None, 0, 0
@@ -317,37 +372,47 @@ class AIGateway:
         if not groq_key:
             return None, 0, 0
 
+        target_model = normalize_groq_model(self.groq_model, "openai/gpt-oss-120b")
         url = "https://api.groq.com/openai/v1/chat/completions"
         headers = {"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"}
-        payload = {
-            "model": self.groq_model,
+        payload: Dict[str, Any] = {
+            "model": target_model,
             "messages": [
-                {"role": "system", "content": system_instruction or "You are an AI career analyst. Respond in valid JSON."},
+                {"role": "system", "content": system_instruction or "You are an AI career analyst."},
                 {"role": "user", "content": prompt},
             ],
             "temperature": temperature,
-            "response_format": {"type": "json_object"},
         }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
 
-        try:
-            ssl_ctx = _get_ssl_context()
-            async with httpx.AsyncClient(verify=ssl_ctx, timeout=timeout) as client:
-                res = await client.post(url, json=payload, headers=headers)
-                if res.status_code == 200:
-                    data = res.json()
-                    content = data["choices"][0]["message"]["content"]
-                    usage = data.get("usage", {})
-                    p_toks = usage.get("prompt_tokens", len(prompt.split()) * 2)
-                    c_toks = usage.get("completion_tokens", len(content.split()) * 2)
-                    self._record_success("groq")
-                    return content, p_toks, c_toks
-                else:
-                    self._record_failure("groq")
-        except Exception as e:
-            print(f"[AIGateway Groq Call Error]: {e}")
-            self._record_failure("groq")
-
-        return None, 0, 0
+        for attempt in range(2):
+            try:
+                ssl_ctx = _get_ssl_context()
+                async with httpx.AsyncClient(verify=ssl_ctx, timeout=timeout) as client:
+                    res = await client.post(url, json=payload, headers=headers)
+                    if res.status_code == 200:
+                        data = res.json()
+                        content = data["choices"][0]["message"]["content"]
+                        usage = data.get("usage", {})
+                        p_toks = usage.get("prompt_tokens", len(prompt.split()) * 2)
+                        c_toks = usage.get("completion_tokens", len(content.split()) * 2)
+                        self._record_success("groq")
+                        return content, p_toks, c_toks
+                    elif res.status_code in (429, 500, 502, 503) and attempt == 0:
+                        await asyncio.sleep(0.5)
+                        continue
+                    else:
+                        print(f"[AIGateway Groq Warning]: Status {res.status_code} - {res.text[:200]}")
+                        self._record_failure("groq")
+                        break
+            except Exception as e:
+                print(f"[AIGateway Groq Call Error]: {e}")
+                if attempt == 0:
+                    await asyncio.sleep(0.4)
+                    continue
+                self._record_failure("groq")
+                break
 
         return None, 0, 0
 

@@ -29,6 +29,30 @@ export interface HelixEvidence {
   recommendations: string[];
 }
 
+export interface ToolSuggestion {
+  tool_name: string;
+  label: string;
+  requires_confirmation: boolean;
+  arguments: Record<string, any>;
+}
+
+export interface HelixUsageInfo {
+  state: string;
+  is_pro: boolean;
+  limit: number;
+  used: number;
+  remaining: number;
+}
+
+export interface HelixConversationSummary {
+  id: string;
+  title: string;
+  context_page?: string;
+  target_role?: string;
+  message_count?: number;
+  updated_at?: string;
+}
+
 export interface HelixQueryResponse {
   reply: string;
   intent: string;
@@ -37,6 +61,12 @@ export interface HelixQueryResponse {
   suggested_followups: string[];
   evidence?: HelixEvidence;
   proposed_change?: ProposedChange | null;
+  tool_suggestion?: ToolSuggestion | null;
+  limitations?: string[];
+  conversation_id?: string | null;
+  usage?: HelixUsageInfo;
+  provider_meta?: Record<string, any>;
+  quota_exceeded?: boolean;
 }
 
 const API_BASE =
@@ -335,12 +365,14 @@ function generateDeterministicFallback(
 export const chatbotService = {
   async sendMessage(
     message: string,
-    context?: Record<string, any>
+    context?: Record<string, any>,
+    conversationId?: string | null,
+    history?: Array<{ role: string; content: string }>
   ): Promise<HelixQueryResponse> {
     // Tier 1: Try backend FastAPI endpoint /api/v1/chatbot/query
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000); // 6s timeout
+      const timeoutId = setTimeout(() => controller.abort(), 14000);
 
       const res = await fetch(`${API_BASE}/api/v1/chatbot/query`, {
         method: "POST",
@@ -348,16 +380,39 @@ export const chatbotService = {
         body: JSON.stringify({
           message,
           context: context || {},
+          conversation_id: conversationId || undefined,
+          history: history || undefined,
         }),
         signal: controller.signal,
       });
 
       clearTimeout(timeoutId);
 
+      if (res.status === 403) {
+        const errBody = await res.json().catch(() => ({}));
+        const detail = errBody?.detail || {};
+        return {
+          reply:
+            detail.message ||
+            "Daily Helix AI limit reached for your current plan. Upgrade to Hirevix Pro for unlimited assistance.",
+          intent: "general",
+          confidence: 1.0,
+          action_links: [{ label: "View Pro Plans", href: "/pricing", icon: "sparkles" }],
+          suggested_followups: [],
+          quota_exceeded: true,
+          usage: {
+            state: detail.state || "FREE",
+            is_pro: false,
+            limit: detail.limit ?? 25,
+            used: detail.used ?? 25,
+            remaining: 0,
+          },
+        };
+      }
+
       if (res.ok) {
         const data = await res.json();
         if (data && data.reply) {
-          // Normalize action links and followups
           return {
             reply: data.reply,
             intent: data.intent || "general",
@@ -370,6 +425,11 @@ export const chatbotService = {
               recommendations: ["Review suggested next steps"],
             },
             proposed_change: data.proposed_change || null,
+            tool_suggestion: data.tool_suggestion || null,
+            limitations: data.limitations || [],
+            conversation_id: data.conversation_id || null,
+            usage: data.usage,
+            provider_meta: data.provider_meta,
           };
         }
       }
@@ -385,6 +445,7 @@ export const chatbotService = {
         body: JSON.stringify({
           message,
           context: JSON.stringify(context || {}),
+          history: history?.slice(-6),
         }),
       });
 
@@ -410,5 +471,145 @@ export const chatbotService = {
 
     // Tier 3: Zero-failure deterministic intelligence engine
     return generateDeterministicFallback(message, context);
+  },
+
+  async streamMessage(
+    message: string,
+    context: Record<string, any> | undefined,
+    conversationId: string | null | undefined,
+    history: Array<{ role: string; content: string }> | undefined,
+    onChunk: (partialText: string) => void
+  ): Promise<HelixQueryResponse> {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 18000);
+
+      const res = await fetch(`${API_BASE}/api/v1/chatbot/stream`, {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+          message,
+          context: context || {},
+          conversation_id: conversationId || undefined,
+          history: history || undefined,
+        }),
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      if (res.status === 403 || !res.ok || !res.body) {
+        return chatbotService.sendMessage(message, context, conversationId, history);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let accumulated = "";
+      let finalPayload: HelixQueryResponse | null = null;
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          if (!line.startsWith("data: ")) continue;
+          try {
+            const evt = JSON.parse(line.slice(6));
+            if (evt.type === "chunk" && evt.text) {
+              accumulated += evt.text;
+              onChunk(accumulated);
+            } else if (evt.type === "done" && evt.payload) {
+              finalPayload = evt.payload;
+            }
+          } catch {}
+        }
+      }
+
+      if (finalPayload) {
+        return finalPayload;
+      }
+    } catch {
+      // Seamless fallback to standard query / Next.js proxy
+    }
+
+    return chatbotService.sendMessage(message, context, conversationId, history);
+  },
+
+  async listConversations(): Promise<HelixConversationSummary[]> {
+    const headers = getAuthHeaders() as Record<string, string>;
+    if (!headers.Authorization) return [];
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/chatbot/conversations`, {
+        headers,
+      });
+      if (!res.ok) return [];
+      const data = await res.json();
+      return Array.isArray(data?.conversations) ? data.conversations : [];
+    } catch {
+      return [];
+    }
+  },
+
+  async loadConversation(conversationId: string): Promise<{
+    id: string;
+    title: string;
+    messages: any[];
+  } | null> {
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/chatbot/conversations/${conversationId}`, {
+        headers: getAuthHeaders(),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  },
+
+  async deleteConversation(conversationId: string): Promise<boolean> {
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/chatbot/conversations/${conversationId}`, {
+        method: "DELETE",
+        headers: getAuthHeaders(),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  },
+
+  async executeTool(payload: {
+    tool_name: string;
+    arguments: Record<string, any>;
+    confirmed: boolean;
+    conversation_id?: string | null;
+  }): Promise<any> {
+    const res = await fetch(`${API_BASE}/api/v1/chatbot/tools/execute`, {
+      method: "POST",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.detail || "Failed to execute Helix tool.");
+    }
+    return data;
+  },
+
+  async getUsage(): Promise<HelixUsageInfo | null> {
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/chatbot/usage`, {
+        headers: getAuthHeaders(),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data?.entitlement || null;
+    } catch {
+      return null;
+    }
   },
 };

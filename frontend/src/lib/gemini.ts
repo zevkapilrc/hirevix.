@@ -5,7 +5,7 @@
  */
 
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models";
-const MODEL = "gemini-2.0-flash";
+const MODEL = "gemini-2.5-flash";
 
 function getApiKey(): string {
   const key = process.env.GEMINI_API_KEY || "";

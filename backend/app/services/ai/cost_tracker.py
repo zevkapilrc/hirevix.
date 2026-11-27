@@ -11,10 +11,12 @@ from dataclasses import dataclass, field, asdict
 
 # Approximate provider pricing per 1M tokens (USD)
 PROVIDER_PRICING = {
-    "gemini-2.0-flash": {"input_per_m": 0.10, "output_per_m": 0.40},
-    "gemini-1.5-pro": {"input_per_m": 1.25, "output_per_m": 5.00},
-    "groq-llama-3.3-70b": {"input_per_m": 0.59, "output_per_m": 0.79},
-    "openrouter-default": {"input_per_m": 0.50, "output_per_m": 1.50},
+    "gemini-2.5-flash": {"input_per_m": 0.15, "output_per_m": 0.60},
+    "gemini-2.5-pro": {"input_per_m": 1.25, "output_per_m": 5.00},
+    "gemini-2.5-flash-lite": {"input_per_m": 0.075, "output_per_m": 0.30},
+    "openai/gpt-oss-120b": {"input_per_m": 0.59, "output_per_m": 0.79},
+    "openai/gpt-oss-20b": {"input_per_m": 0.10, "output_per_m": 0.10},
+    "qwen/qwen3.8-27b": {"input_per_m": 0.30, "output_per_m": 0.60},
     "local-deterministic": {"input_per_m": 0.00, "output_per_m": 0.00},
 }
 
@@ -84,6 +86,32 @@ class AICostTracker:
         self.records.append(record)
         if len(self.records) > self._max_in_memory_records:
             self.records.pop(0)
+
+        # Persist usage telemetry to UsageRecord DB table safely
+        try:
+            from ...database import SessionLocal
+            from ...models.organization import UsageRecord
+
+            uid = int(user_id) if user_id and str(user_id).isdigit() else None
+            db = SessionLocal()
+            try:
+                db.add(
+                    UsageRecord(
+                        user_id=uid,
+                        feature=feature,
+                        provider=provider,
+                        model=model,
+                        tokens_used=total_tokens,
+                        cost_usd=cost,
+                        latency_ms=round(latency_ms, 2),
+                    )
+                )
+                db.commit()
+            finally:
+                db.close()
+        except Exception:
+            pass
+
         return record
 
     def get_summary_metrics(self) -> Dict[str, Any]:
