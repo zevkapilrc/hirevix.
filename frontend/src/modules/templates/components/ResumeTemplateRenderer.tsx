@@ -372,6 +372,7 @@ export function ResumeTemplateRenderer({
         .resume-print-page h2:not(.text-white):not(.text-amber-300) {
           color: ${theme.primary} !important;
         }
+        .resume-print-page[data-has-bg="true"] .bg-white,
         .resume-print-page[data-has-bg="true"] .bg-\[\#FAF9F7\],
         .resume-print-page[data-has-bg="true"] .bg-\[\#F8FAFC\] {
           background-color: rgba(255, 255, 255, 0.65) !important;

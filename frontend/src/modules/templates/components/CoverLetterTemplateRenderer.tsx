@@ -386,6 +386,7 @@ export function CoverLetterTemplateRenderer({
   return (
     <div
       id="hyrevix-cover-letter-canvas"
+      data-has-bg={activeBgPattern !== "plain" ? "true" : "false"}
       style={{
         fontFamily,
         width: "794px",

@@ -821,8 +821,16 @@ export function CoverLetterShell() {
           </aside>
         )}
 
-        {/* 2. CENTER PERMANENT A4 CANVAS (PURE WHITE SHEET, CLEAN NEUTRAL BG) */}
-        <main className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#F1F5F9] overflow-hidden relative print:block print:overflow-visible print:bg-white">
+        {/* 2. CENTER PERMANENT A4 CANVAS (EMPTY DOTTED STUDIO BACKDROP) */}
+        <main
+          data-testid="coverletter-canvas-backdrop"
+          style={{
+            backgroundColor: "#F8FAFC",
+            backgroundImage: "radial-gradient(#CBD5E1 1.2px, transparent 1.2px)",
+            backgroundSize: "18px 18px",
+          }}
+          className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden relative print:block print:overflow-visible print:bg-white print:[background-image:none]"
+        >
           <div className="h-10 px-4 border-b border-[#E2E8F0] bg-white/80 backdrop-blur-xs flex items-center justify-between gap-2 shrink-0 select-none print:hidden">
             <div className="flex items-center gap-2 text-[11px] font-semibold text-[#475569]">
               <span className="px-2 py-0.5 rounded bg-[#FAF8FF] text-[#6941F5] border border-[#DDD6FE] font-bold uppercase text-[10px]">
@@ -1001,7 +1009,7 @@ export function CoverLetterShell() {
               <DesignPanel embedded />
             ) : (
               <div data-lenis-prevent="true" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3">
-                <div className="grid grid-cols-2 gap-3 pb-4">
+                <div className="grid grid-cols-2 gap-2.5 pb-4">
                   {COVER_LETTER_TEMPLATES_REGISTRY.map((tpl) => {
                     const isSel = templateId === tpl.id;
                     return (
@@ -1009,13 +1017,15 @@ export function CoverLetterShell() {
                         key={tpl.id}
                         type="button"
                         onClick={() => handleSelectTemplate(tpl.id)}
-                        className={`group text-left rounded-xl p-1.5 border transition-all cursor-pointer flex flex-col bg-white ${
-                          isSel
-                            ? "border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-xs"
-                            : "border-[#E2E8F0] hover:border-[#6941F5]/50"
-                        }`}
+                        className="group text-left cursor-pointer flex flex-col bg-transparent border-none p-0 focus:outline-none"
                       >
-                        <div className="w-full aspect-[794/1123] overflow-hidden rounded-lg border border-[#E2E8F0] bg-white flex items-start justify-center">
+                        <div
+                          className={`relative w-full aspect-[794/1123] overflow-hidden rounded-lg border bg-white flex items-start justify-center transition-all ${
+                            isSel
+                              ? "border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-xs"
+                              : "border-[#E2E8F0] group-hover:border-[#6941F5]/50"
+                          }`}
+                        >
                           <CoverLetterTemplateRenderer
                             data={tpl.sampleLetter || DEFAULT_COVER_LETTER_DATA}
                             templateId={tpl.id}
@@ -1025,14 +1035,9 @@ export function CoverLetterShell() {
                             syncWithDesignStore={false}
                           />
                         </div>
-                        <div className="pt-1.5 px-0.5">
-                          <p className="text-[10.5px] font-bold text-[#0F172A] truncate m-0">
-                            {tpl.name}
-                          </p>
-                          <p className="text-[9px] text-[#64748B] truncate m-0">
-                            {tpl.categoryLabel}
-                          </p>
-                        </div>
+                        <p className={`mt-1.5 text-[10.5px] truncate m-0 ${isSel ? "font-bold text-[#6941F5]" : "font-semibold text-[#1E293B]"}`}>
+                          {tpl.name}
+                        </p>
                       </button>
                     );
                   })}

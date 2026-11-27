@@ -82,17 +82,12 @@ export function BackgroundLibraryPicker({
   };
 
   return (
-    <div className="space-y-3" data-testid="background-library-picker">
-      {/* Header Row with Count & Reset */}
+    <div className="space-y-2.5" data-testid="background-library-picker">
+      {/* Simple Header Row */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#17143F]">
-            BACKGROUNDS
-          </span>
-          <span className="px-1.5 py-0.2 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-[9.5px] font-bold">
-            {BACKGROUND_LIBRARY.length}
-          </span>
-        </div>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#17143F]">
+          BACKGROUNDS
+        </span>
 
         {(backgroundPattern !== "plain" || previewBackgroundPattern) && (
           <button
@@ -107,16 +102,16 @@ export function BackgroundLibraryPicker({
         )}
       </div>
 
-      {/* Compact Search Bar */}
+      {/* Simple Compact Search */}
       <div className="relative">
-        <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="w-3 h-3 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search backgrounds..."
           data-testid="bg-search-input"
-          className="w-full h-8 pl-8 pr-7 text-[11px] font-medium text-[#17143F] bg-white border border-[#E9E2FF] rounded-lg focus:outline-none focus:border-[#6941F5] placeholder:text-[#94A3B8]"
+          className="w-full h-7 pl-7 pr-7 text-[11px] font-medium text-[#17143F] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg focus:outline-none focus:bg-white focus:border-[#6941F5] placeholder:text-[#94A3B8]"
         />
         {searchQuery && (
           <button
@@ -130,7 +125,7 @@ export function BackgroundLibraryPicker({
         )}
       </div>
 
-      {/* Category Filter Pills */}
+      {/* Clean Simple Category Filter Pills */}
       <div
         data-lenis-prevent="true"
         className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5"
@@ -143,10 +138,10 @@ export function BackgroundLibraryPicker({
               type="button"
               data-testid={`bg-cat-${cat.id}`}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-2 py-1 rounded-md text-[10px] font-bold whitespace-nowrap transition-all cursor-pointer border shrink-0 ${
+              className={`px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap transition-all cursor-pointer border shrink-0 ${
                 isAct
-                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                  : "bg-white text-[#475569] border-[#E9E2FF] hover:border-[#6941F5]/40 hover:text-[#17143F]"
+                  ? "bg-[#6941F5] text-white border-[#6941F5]"
+                  : "bg-[#F8FAFC] text-[#64748B] border-[#E2E8F0] hover:text-[#17143F]"
               }`}
             >
               {cat.label}
@@ -233,16 +228,18 @@ export function BackgroundLibraryPicker({
                     : `${bg.name} — ${bg.description}`
                 }
                 aria-label={bg.name}
-                className={`group relative rounded-xl p-1.5 text-left transition-all cursor-pointer flex flex-col bg-white border ${
-                  isApplied
-                    ? "border-[#6941F5] ring-2 ring-[#6941F5]/20 bg-[#F0ECFF]/35 shadow-2xs"
-                    : isPreviewing
-                    ? "border-amber-500 ring-2 ring-amber-400/25 bg-amber-50/40 shadow-2xs"
-                    : "border-[#E9E2FF] hover:border-[#6941F5]/55 hover:shadow-2xs"
-                }`}
+                className="group text-left transition-all cursor-pointer flex flex-col bg-transparent border-none p-0 focus:outline-none"
               >
-                {/* Miniature A4 Aspect Preview Canvas */}
-                <div className="relative w-full aspect-[794/540] rounded-lg overflow-hidden border border-[#E2E8F0] bg-white">
+                {/* Clean Edge-to-Edge Miniature Swatch */}
+                <div
+                  className={`relative w-full aspect-[794/580] rounded-lg overflow-hidden border bg-white transition-all ${
+                    isApplied
+                      ? "border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-xs"
+                      : isPreviewing
+                      ? "border-amber-500 ring-2 ring-amber-400/25 shadow-xs"
+                      : "border-[#E2E8F0] group-hover:border-[#6941F5]/55"
+                  }`}
+                >
                   <BackgroundThumbnail pattern={bg.id} />
 
                   {/* Selected / Previewing / Lock Overlay Badge */}
@@ -262,7 +259,7 @@ export function BackgroundLibraryPicker({
                   {!isApplied && !isPreviewing && isLocked && (
                     <span
                       data-testid={`bg-pro-badge-${bg.id}`}
-                      className="absolute top-1.5 right-1.5 px-1.5 py-0.2 rounded-full bg-[#17143F]/90 text-white text-[8px] font-extrabold uppercase tracking-wider inline-flex items-center gap-0.5 shadow-xs"
+                      className="absolute top-1.5 right-1.5 px-1.5 py-0.2 rounded-full bg-[#17143F]/85 text-white text-[8px] font-bold uppercase tracking-wider inline-flex items-center gap-0.5"
                     >
                       <Lock className="w-2 h-2 text-[#FBBF24]" />
                       PRO
@@ -272,22 +269,25 @@ export function BackgroundLibraryPicker({
                   {!isApplied && !bg.isPro && (
                     <span
                       data-testid={`bg-free-badge-${bg.id}`}
-                      className="absolute top-1.5 right-1.5 px-1.5 py-0.2 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF] text-[8px] font-extrabold uppercase tracking-wider"
+                      className="absolute top-1.5 right-1.5 px-1.5 py-0.2 rounded-full bg-[#F0ECFF]/90 text-[#6941F5] text-[8px] font-bold uppercase tracking-wider"
                     >
                       FREE
                     </span>
                   )}
                 </div>
 
-                {/* Metadata Footer */}
-                <div className="pt-1.5 px-0.5 min-w-0">
-                  <div className="text-[10.5px] font-bold text-[#17143F] truncate leading-tight">
-                    {bg.name}
-                  </div>
-                  <div className="text-[9px] font-medium text-[#64748B] truncate leading-tight mt-0.5">
-                    {bg.categoryLabel}
-                  </div>
-                </div>
+                {/* Simple 1-Line Title */}
+                <span
+                  className={`mt-1 text-[10.5px] truncate px-0.5 leading-tight ${
+                    isApplied
+                      ? "font-bold text-[#6941F5]"
+                      : isPreviewing
+                      ? "font-bold text-amber-700"
+                      : "font-medium text-[#334155]"
+                  }`}
+                >
+                  {bg.name}
+                </span>
               </button>
             );
           })}

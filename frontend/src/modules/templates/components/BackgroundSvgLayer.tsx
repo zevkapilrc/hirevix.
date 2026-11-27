@@ -138,39 +138,44 @@ export function BackgroundArtwork({
     case "executive-navy":
       return (
         <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <rect width="794" height="1123" fill="#FFFFFF" />
+          <rect width="794" height="1123" fill="#F8FAFC" />
           <rect x="0" y="0" width="794" height="16" fill="#17143F" />
+          <rect x="0" y="16" width="794" height="150" fill="#EFF6FF" opacity="0.55" />
           <rect x="0" y="1113" width="794" height="10" fill="#17143F" />
-          <rect x="18" y="30" width="758" height="1069" fill="none" stroke="#17143F" strokeWidth="1" opacity="0.22" />
+          <rect x="18" y="30" width="758" height="1069" fill="none" stroke="#17143F" strokeWidth="1" opacity="0.18" />
         </svg>
       );
 
     case "corporate-blue":
       return (
         <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <rect width="794" height="1123" fill="#FFFFFF" />
-          <rect x="0" y="0" width="794" height="164" fill="#EFF6FF" opacity="0.85" />
-          <path d="M22 86 V22 H86" fill="none" stroke="#1D4ED8" strokeWidth="3.5" opacity="0.7" />
-          <path d="M772 1037 V1101 H708" fill="none" stroke="#1D4ED8" strokeWidth="3.5" opacity="0.7" />
-          <line x1="0" y1="164" x2="794" y2="164" stroke="#BFDBFE" strokeWidth="1.2" />
+          <defs>
+            <linearGradient id={`cb-${uid}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#EFF6FF" stopOpacity="0.9" />
+              <stop offset="38%" stopColor="#F8FAFC" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <rect width="794" height="1123" fill={`url(#cb-${uid})`} />
+          <path d="M22 86 V22 H86" fill="none" stroke="#1D4ED8" strokeWidth="3.5" opacity="0.55" />
+          <path d="M772 1037 V1101 H708" fill="none" stroke="#1D4ED8" strokeWidth="3.5" opacity="0.55" />
         </svg>
       );
 
     case "slate-structure":
       return (
         <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <rect width="794" height="1123" fill="#FFFFFF" />
-          <rect x="0" y="0" width="14" height="1123" fill="#334155" opacity="0.85" />
-          <rect x="26" y="18" width="748" height="1087" fill="none" stroke="#CBD5E1" strokeWidth="1.2" />
-          <rect x="32" y="24" width="736" height="1075" fill="none" stroke="#E2E8F0" strokeWidth="0.9" />
+          <rect width="794" height="1123" fill="#F8FAFC" />
+          <rect x="0" y="0" width="12" height="1123" fill="#334155" opacity="0.85" />
+          <line x1="28" y1="0" x2="28" y2="1123" stroke="#CBD5E1" strokeWidth="1" opacity="0.7" />
         </svg>
       );
 
     case "professional-grey":
       return (
         <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <rect width="794" height="1123" fill="#E2E8F0" opacity="0.7" />
-          <rect x="22" y="22" width="750" height="1079" rx="2" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1" opacity="0.95" />
+          <rect width="794" height="1123" fill="#F1F5F9" />
+          <rect x="20" y="20" width="754" height="1083" fill="none" stroke="#CBD5E1" strokeWidth="1.2" />
         </svg>
       );
 
@@ -178,12 +183,18 @@ export function BackgroundArtwork({
     case "lavender-elegance":
       return (
         <svg viewBox="0 0 794 1123" preserveAspectRatio="none" className="w-full h-full">
-          <rect width="794" height="1123" fill="#FFFFFF" />
-          <rect x="14" y="14" width="766" height="1095" fill="#F0ECFF" opacity="0.38" stroke="#E9E2FF" strokeWidth="1.5" />
-          <rect x="24" y="24" width="746" height="1075" fill="#FFFFFF" />
-          <circle cx="794" cy="0" r="240" fill="none" stroke="#6941F5" strokeWidth="1.5" opacity="0.22" />
-          <circle cx="794" cy="0" r="180" fill="none" stroke="#6941F5" strokeWidth="1.2" opacity="0.18" />
-          <circle cx="0" cy="1123" r="220" fill="none" stroke="#6941F5" strokeWidth="1.5" opacity="0.22" />
+          <defs>
+            <linearGradient id={`lav-${uid}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F5F3FF" />
+              <stop offset="50%" stopColor="#FAF8FF" />
+              <stop offset="100%" stopColor="#F3EEFF" />
+            </linearGradient>
+          </defs>
+          <rect width="794" height="1123" fill={`url(#lav-${uid})`} />
+          <circle cx="794" cy="0" r="260" fill="#EDE9FE" opacity="0.65" />
+          <circle cx="794" cy="0" r="200" fill="none" stroke="#6941F5" strokeWidth="1.4" opacity="0.22" />
+          <circle cx="0" cy="1123" r="240" fill="#EDE9FE" opacity="0.6" />
+          <circle cx="0" cy="1123" r="180" fill="none" stroke="#6941F5" strokeWidth="1.4" opacity="0.2" />
         </svg>
       );
 
@@ -331,7 +342,7 @@ export function BackgroundSvgLayer({
       data-bg-id={normalized}
       className="absolute inset-0 pointer-events-none z-0 overflow-hidden print:block"
       style={{
-        opacity: 0.58,
+        opacity: 0.85,
         WebkitPrintColorAdjust: "exact",
         printColorAdjust: "exact",
       }}

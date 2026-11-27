@@ -466,11 +466,17 @@ export function LiveDocumentPreview({
         </div>
       </div>
 
-      {/* ── Pure Clean White Document Canvas (Zero Background Clutter, Pure A4 Sheets) ── */}
+      {/* ── Clean Empty Dotted Studio Canvas (Differentiates Canvas vs A4 Sheet) ── */}
       <div
         ref={containerRef}
         data-lenis-prevent="true"
-        className="flex-1 min-h-0 overflow-auto overscroll-contain px-2.5 py-4 sm:px-6 md:px-8 sm:py-8 flex flex-col items-center justify-start bg-[#FFFFFF]"
+        data-testid="live-preview-canvas-backdrop"
+        style={{
+          backgroundColor: "#F8FAFC",
+          backgroundImage: "radial-gradient(#CBD5E1 1.2px, transparent 1.2px)",
+          backgroundSize: "18px 18px",
+        }}
+        className="flex-1 min-h-0 overflow-auto overscroll-contain px-2.5 py-4 sm:px-6 md:px-8 sm:py-8 flex flex-col items-center justify-start print:bg-white print:p-0 print:[background-image:none]"
       >
         {isRearrangeMode && (
           <div
@@ -638,7 +644,7 @@ export function LiveDocumentPreview({
                         width: `${paperDimensions.width}px`,
                         minHeight: `${paperDimensions.minHeight}px`,
                       }}
-                      className="resume-sheet-container relative bg-white border border-[#E2E8F0] shadow-[0_2px_12px_rgba(15,23,42,0.04)] print:shadow-none print:m-0 print:p-0 print:border-none print:w-full transition-all duration-150"
+                      className="resume-sheet-container relative bg-white border border-[#CBD5E1]/80 shadow-[0_8px_28px_rgba(15,23,42,0.07)] print:shadow-none print:m-0 print:p-0 print:border-none print:w-full transition-all duration-150"
                     >
                       <div className="w-full h-full relative">
                         <ResumeTemplateRenderer

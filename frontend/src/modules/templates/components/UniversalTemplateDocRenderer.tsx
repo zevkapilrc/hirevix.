@@ -251,6 +251,7 @@ export function UniversalTemplateDocRenderer({
   return (
     <div
       id="hyrevix-universal-doc-canvas"
+      data-has-bg={activeBgPattern !== "plain" ? "true" : "false"}
       style={{
         fontFamily,
         width: "794px",

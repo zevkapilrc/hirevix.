@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, LayoutTemplate, ShieldCheck, Check } from "lucide-react";
+import { X, LayoutTemplate, Check } from "lucide-react";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 import { DEFAULT_RESUME_DATA, ResumeData } from "@/src/modules/templates/types/template-types";
@@ -83,17 +83,17 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
 
   const content = (
     <>
-      {/* ── Category Filters ── */}
-      <div className="px-3 py-2 border-b border-[#E2E8F0] flex gap-1.5 overflow-x-auto scrollbar-none shrink-0 bg-[#F8FAFC]">
+      {/* ── Simple Category Filter Pills ── */}
+      <div className="px-3 py-2 border-b border-[#F1F5F9] flex gap-1.5 overflow-x-auto scrollbar-none shrink-0 bg-white">
         {CATEGORIES.map((cat) => (
           <button
             key={cat.id}
             type="button"
             onClick={() => setActiveCategory(cat.id)}
-            className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+            className={`px-2.5 py-1 rounded-md text-[10.5px] font-semibold whitespace-nowrap transition-all cursor-pointer border ${
               activeCategory === cat.id
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                : "bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#CBD5E1]"
+                ? "bg-[#6941F5] text-white border-[#6941F5]"
+                : "bg-[#F8FAFC] text-[#64748B] border-[#E2E8F0] hover:text-[#17143F]"
             }`}
           >
             {cat.label}
@@ -101,7 +101,7 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
         ))}
       </div>
 
-      {/* ── Scrollable Grid: 4 Full Sample Resume Templates Visible, Scroll Down for More ── */}
+      {/* ── Clean Simple Templates Grid ── */}
       <div
         data-lenis-prevent="true"
         data-testid="templates-panel-scroll"
@@ -115,14 +115,15 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                 key={tpl.id}
                 data-testid={`template-gallery-card-${tpl.id}`}
                 onClick={() => setTemplateId(tpl.id)}
-                className={`group relative rounded-xl border p-2 cursor-pointer transition-all duration-150 flex flex-col justify-between ${
-                  isSelected
-                    ? "border-[#6941F5] bg-[#FAF8FF] ring-2 ring-[#6941F5]/25 shadow-sm"
-                    : "border-[#E2E8F0] bg-white hover:border-[#94A3B8] hover:shadow-xs"
-                }`}
+                className="group relative cursor-pointer flex flex-col"
               >
-                {/* Live Filled Sample A4 Preview Image */}
-                <div className="w-full flex items-center justify-center rounded-lg bg-[#F8FAFC] p-1 overflow-hidden relative mb-2">
+                <div
+                  className={`relative w-full aspect-[794/1123] flex items-start justify-center rounded-lg overflow-hidden bg-white border transition-all duration-150 ${
+                    isSelected
+                      ? "border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-xs"
+                      : "border-[#E2E8F0] group-hover:border-[#6941F5]/50"
+                  }`}
+                >
                   <ResumeTemplateRenderer
                     data={previewData}
                     templateId={tpl.id}
@@ -131,32 +132,23 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                     spacing="compact"
                     scale={0.16}
                     isThumbnail={true}
-                    className="rounded border border-[#E2E8F0] shadow-2xs"
+                    className="border-none shadow-none rounded-none"
                   />
 
                   {isSelected && (
-                    <div className="absolute top-2 right-2 bg-[#6941F5] text-white p-0.5 rounded-full shadow-sm z-10">
-                      <Check className="w-3 h-3 stroke-[3]" />
+                    <div className="absolute top-1.5 right-1.5 bg-[#6941F5] text-white p-0.5 rounded-full shadow-xs z-10">
+                      <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </div>
                   )}
                 </div>
 
-                <div className="px-0.5">
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold text-[#0F172A] truncate">
-                      {tpl.name}
-                    </span>
-                    {tpl.atsScore >= 98 && (
-                      <span className="inline-flex items-center gap-0.5 px-1 py-0.2 rounded text-[8.5px] font-bold bg-emerald-50 text-emerald-700 shrink-0">
-                        <ShieldCheck className="w-2.5 h-2.5" />
-                        ATS
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[9.5px] text-[#64748B] truncate mt-0.5">
-                    {tpl.categoryLabel || tpl.layoutType}
-                  </p>
-                </div>
+                <span
+                  className={`mt-1.5 text-[10.5px] truncate px-0.5 ${
+                    isSelected ? "font-bold text-[#6941F5]" : "font-semibold text-[#1E293B]"
+                  }`}
+                >
+                  {tpl.name}
+                </span>
               </div>
             );
           })}
