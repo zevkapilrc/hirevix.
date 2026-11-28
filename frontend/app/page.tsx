@@ -1,30 +1,34 @@
 "use client";
 
 import React from "react";
-import HirevixPublicNavbar from "@/src/components/layout/HirevixPublicNavbar";
-import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
+import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import {
   HomeHero,
-  HomeCapabilities,
-  HomeModuleTabs,
+  HomeTemplatesCarousel,
   HomeAtsDemo,
+  HomeCapabilities,
   HomeHowItWorks,
+  HomeRoleExamples,
+  HomeModuleTabs,
   HomePricingSection,
   HomeFaqSection,
   HomeFinalCta,
 } from "@/src/components/home";
 
-export default function HomePage() {
+export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-ink-950 text-ink-950 dark:text-white font-sans antialiased selection:bg-lavender-200 selection:text-violet-600 bg-noise-grain overflow-x-clip">
-      <HirevixPublicNavbar />
+    <div className="min-h-screen flex flex-col bg-white text-[#161B1D]">
+      <MarketingNavbar />
 
-      <main id="main-content" className="relative overflow-x-clip">
+      <main className="flex-1 overflow-x-hidden">
         <HomeHero />
-        <HomeModuleTabs />
-        <HomeCapabilities />
+        <HomeTemplatesCarousel />
         <HomeAtsDemo />
+        <HomeCapabilities />
         <HomeHowItWorks />
+        <HomeRoleExamples />
+        <HomeModuleTabs />
         <HomePricingSection />
         <HomeFaqSection />
         <HomeFinalCta />

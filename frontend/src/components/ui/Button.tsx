@@ -2,7 +2,7 @@
 
 import React, { forwardRef } from "react";
 import { Loader2 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/src/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "ghost" | "danger" | "outline" | "icon" | "tint";
@@ -14,13 +14,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 /**
- * ═══════════════════════════════════════════════════════════════
- * HIREVIX ATELIER BUTTON PRIMITIVE
- * Primary: Obsidian #09090B (hover #18181B) with crisp white ink
- * Tint / Accent: Electric Indigo #5B3FD9
- * Secondary: Surface White, crisp 1px #E4E4EA hairline
- * Radius: 10px unified precision control scale
- * ═══════════════════════════════════════════════════════════════
+ * Button — Mint Emerald & Warm Charcoal Design System
+ * Primary: WCAG AA Mint Emerald (#0D855C, hover #0A6E4B) with crisp white ink
+ * Secondary: Crisp white with Warm Charcoal (#161B1D) hairline
+ * Tint: Soft Royal Violet (#F4F2FF) with #5241AD ink
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -28,8 +25,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       variant = "primary",
       size = "md",
-      loading,
-      isLoading,
+      loading = false,
+      isLoading = false,
       leftIcon,
       rightIcon,
       children,
@@ -38,48 +35,54 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const isSpinning = loading ?? isLoading ?? false;
+    const isActuallyLoading = loading || isLoading;
+    const isDisabled = disabled || isActuallyLoading;
 
     const baseStyles =
-      "inline-flex items-center justify-center font-semibold font-sans select-none rounded-[10px] transition-[transform,background-color,border-color,box-shadow,opacity] duration-150 ease-out cursor-pointer disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:ring-offset-2 active:scale-[0.98] transform-gpu";
+      "relative overflow-hidden inline-flex items-center justify-center font-semibold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D855C]/35 active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none whitespace-nowrap shrink-0 rounded-[8px]";
 
     const sizeStyles = {
-      sm: "text-xs px-3.5 py-1.5 gap-1.5 min-h-[32px] h-8",
-      md: "text-xs sm:text-sm px-5 py-2.5 gap-2 min-h-[40px] h-10",
-      lg: "text-sm sm:text-base px-6 py-3 gap-2.5 min-h-[48px] h-12",
+      sm: "text-xs px-3.5 py-1.5 gap-1.5 min-h-[34px] h-[34px]",
+      md: "text-xs sm:text-sm px-5 py-2.5 gap-2 min-h-[42px] h-[42px]",
+      lg: "text-sm sm:text-[15px] px-6 py-3 gap-2.5 min-h-[48px] h-[48px]",
     }[size];
 
     const variantStyles = {
       primary:
-        "bg-[#09090B] hover:bg-[#1F1F26] active:bg-[#000000] text-white shadow-[0_1px_2px_rgba(9,9,11,0.16)] border border-transparent dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8]",
-      secondary:
-        "bg-white hover:bg-[#FAFAFB] text-[#09090B] border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] hover:border-[#D4D4DD] dark:bg-[#111115] dark:text-white dark:border-white/10",
-      ghost:
-        "bg-transparent hover:bg-[#F4F4F7] text-[#3F3F46] hover:text-[#09090B] border border-transparent dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white",
-      outline:
-        "bg-transparent hover:bg-[#F4F3FF] text-[#5B3FD9] border border-[#5B3FD9]/30 hover:border-[#5B3FD9]",
-      danger:
-        "bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white shadow-xs border border-transparent",
-      icon:
-        "p-2 bg-white hover:bg-[#F4F4F7] text-[#09090B] border border-[#E4E4EA] shadow-2xs hover:border-[#D4D4DD]",
+        "bg-[#0D855C] hover:bg-[#0A6E4B] text-white border border-[#0A6E4B]/20 shadow-[0_2px_10px_rgba(13,133,92,0.22)] hover:shadow-[0_6px_20px_rgba(13,133,92,0.32)]",
       tint:
-        "bg-[#5B3FD9] hover:bg-[#4A31B8] text-white border border-transparent shadow-xs",
+        "bg-[#F4F2FF] hover:bg-[#EAE6FF] text-[#5241AD] border border-[#DDD6FE]",
+      secondary:
+        "bg-white dark:bg-[#191E22] hover:bg-[#F3F5F7] dark:hover:bg-[#22282D] text-[#161B1D] dark:text-[#F8FAFC] border border-[#161B1D]/20 dark:border-white/15 shadow-[0_1px_2px_rgba(22,27,29,0.04)]",
+      outline:
+        "bg-white dark:bg-transparent hover:bg-[#F3F5F7] dark:hover:bg-white/5 text-[#161B1D] dark:text-[#F8FAFC] border border-[#161B1D]/25 dark:border-white/20",
+      ghost:
+        "bg-transparent hover:bg-[#F3F5F7] dark:hover:bg-white/8 text-[#47545B] hover:text-[#161B1D] dark:text-[#9AA5AE] dark:hover:text-white",
+      danger:
+        "bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-transparent shadow-xs",
+      icon:
+        "bg-white dark:bg-[#191E22] hover:bg-[#F3F5F7] dark:hover:bg-[#22282D] text-[#161B1D] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/10 shadow-2xs p-0 w-9 h-9 min-h-0",
     }[variant];
 
     return (
       <button
         ref={ref}
-        disabled={disabled || isSpinning}
+        disabled={isDisabled}
         className={cn(baseStyles, sizeStyles, variantStyles, className)}
         {...props}
       >
-        {isSpinning ? (
-          <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+        {isActuallyLoading ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+            {children && <span>{children}</span>}
+          </>
         ) : (
-          leftIcon && <span className="shrink-0">{leftIcon}</span>
+          <>
+            {leftIcon && <span className="shrink-0 flex items-center">{leftIcon}</span>}
+            {children}
+            {rightIcon && <span className="shrink-0 flex items-center">{rightIcon}</span>}
+          </>
         )}
-        {children && <span>{children}</span>}
-        {!isSpinning && rightIcon && <span className="shrink-0">{rightIcon}</span>}
       </button>
     );
   }

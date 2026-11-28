@@ -1,92 +1,99 @@
-/* ═══════════════════════════════════════════════════════════════
-   HIREVIX CANONICAL DESIGN SYSTEM TOKENS — ATELIER V4.0
-   Architectural Swiss Obsidian & Alabaster · Single Electric Indigo Signal
+/* ═══════════════════════════════════════════════════════════════════════
+   HYREVIX — ENHANCED COMPETITOR-GRADE DESIGN TOKENS
+   Inspired by Enhancv warmth & editorial clarity:
+   Pure White (#FFFFFF) · Charcoal Slate (#161B1D / #2B3338)
+   Mint Emerald (#0D855C / #2DC08D) · Royal Violet (#6554C0 / #5B3FD9)
    WCAG AA Compliant · Light & Dark Native
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── 1. SIGNATURE BRAND ACCENT (ELECTRIC INDIGO) ───────────── */
-  --violet-500:       #7355EA;
-  --violet-600:       #5B3FD9;  /* BRAND SIGNATURE ACCENT */
-  --violet-700:       #4A31B8;  /* HOVER */
-  --violet-800:       #3A2692;  /* DEEP */
-  --color-primary:    #5B3FD9;
-  --color-primary-hover: #4A31B8;
+  /* ── 1. Brand Signatures (Mint Emerald CTA + Royal Violet Accent) ── */
+  --mint-400:         #2DC08D;  /* Luminous highlight / badges / dark CTAs */
+  --mint-500:         #1BA97A;
+  --mint-600:         #0D855C;  /* WCAG AA solid Mint primary button */
+  --mint-700:         #0A6E4B;  /* Hover / pressed Mint */
+  --mint-soft:        #ECFDF7;
 
-  /* ── 2. INK (CRISP OBSIDIAN TEXT SCALE) ────────────────────── */
-  --ink-950:          #09090B;  /* OBSIDIAN PRIMARY CANVAS / HEADINGS */
-  --ink-900:          #111116;  /* PRIMARY HIGH-CONTRAST INK */
-  --ink-700:          #3F3F46;  /* SUBHEADINGS & BODY */
-  --ink-500:          #71717A;  /* SECONDARY / CAPTION TEXT */
-  --ink-300:          #A1A1AA;  /* MUTED / PLACEHOLDERS */
-  --color-ink:        var(--ink-900);
+  --violet-500:       #7B68EE;
+  --violet-600:       #6554C0;  /* Signature Editorial Violet Accent */
+  --violet-700:       #5241AD;  /* Hover */
+  --violet-800:       #3B2D8A;  /* Deep */
+  --color-primary:    #0D855C;
+  --color-primary-hover: #0A6E4B;
+
+  /* ── 2. Charcoal Slate Ink Ladder ───────────────────────────── */
+  --ink-950:          #161B1D;  /* Crisp Warm Charcoal Headings */
+  --ink-900:          #1E2427;  /* Primary Ink */
+  --ink-700:          #47545B;  /* Body / Editorial Copy */
+  --ink-500:          #68767E;  /* Secondary / Meta Labels */
+  --ink-300:          #98A4AB;  /* Muted / Placeholders */
+  --color-ink:        var(--ink-950);
   --color-muted:      var(--ink-500);
 
-  /* ── 3. ARCHITECTURAL NEUTRAL SURFACES ─────────────────────── */
-  --lav-50:           #FAFAFB;  /* ALABASTER BASE CANVAS */
-  --lav-100:          #F4F4F7;  /* SUBTLE MINERAL SURFACE */
-  --lav-200:          #E4E4EA;  /* CRISP 1PX HAIRLINE */
-  --lav-300:          #D4D4DD;  /* ACTIVE RING / FOCUS */
+  /* ── 3. Clean Editorial Surface Ladder ──────────────────────── */
+  --lav-50:           #FAFBFD;  /* Soft Editorial Canvas */
+  --lav-100:          #F3F5F7;  /* Warm Light Footer & Panels */
+  --lav-200:          #E2E8F0;  /* Crisp Hairline */
+  --lav-300:          #CBD5E1;  /* Focus / Active Ring */
+  --charcoal-band:    #2B3338;  /* Full-bleed Slate ATS Showcase Band */
   --color-bg:         #FFFFFF;
   --color-surface:    #FFFFFF;
-  --color-soft:       #F4F4F7;
+  --color-soft:       #F3F5F7;
 
-  /* ── 4. BORDERS (1PX ARCHITECTURAL HAIRLINE) ───────────────── */
-  --border-light:     #E4E4EA;  /* 1px crisp mineral hairline */
-  --border-dark:      rgba(255, 255, 255, 0.09); /* 1px hairline on dark */
+  /* ── 4. Hairline & Glow Borders ─────────────────────────────── */
+  --border-light:     #E2E8F0;
+  --border-dark:      rgba(255, 255, 255, 0.10);
   --color-line:       var(--border-light);
 
-  /* ── 5. STATUS COLORS (HIGH-DISCIPLINE SEMANTIC ONLY) ──────── */
-  --status-success:   #059669;
+  /* ── 5. Semantic Telemetry ──────────────────────────────────── */
+  --status-success:   #0D855C;
   --status-warning:   #D97706;
   --status-danger:    #DC2626;
-  --status-info:      #5B3FD9;
+  --status-info:      #6554C0;
   --color-success:    var(--status-success);
   --color-warning:    var(--status-warning);
   --color-danger:     var(--status-danger);
 
-  /* ── 6. FEATURE ACCENTS ────────────────────────────────────── */
-  --accent-resume:    #5B3FD9;
-  --accent-career:    #4F46E5;
-  --accent-interview: #09090B;
+  /* ── 6. Module Semantic Accents ─────────────────────────────── */
+  --accent-resume:    #0D855C;
+  --accent-career:    #6554C0;
+  --accent-interview: #161B1D;
   --accent-jobs:      #059669;
-  --accent-learning:  #5B3FD9;
-  --accent-tools:     #09090B;
-
-  /* ── 7. WARM HIGHLIGHT (DISCIPLINED) ──────────────────────── */
+  --accent-learning:  #6554C0;
+  --accent-tools:     #161B1D;
   --accent-peach:     #F59E0B;
 
-  /* ── 8. PRODUCT AREA TINTS ─────────────────────────────────── */
-  --tint-lavender:    #F4F3FF;
-  --tint-mint:        #ECFDF5;
-  --tint-peach:       #F8F8FA;
-  --tint-sky:         #F4F4F7;
+  /* ── 7. Soft Atmospheric Pastels ────────────────────────────── */
+  --tint-lavender:    #F4F2FF;
+  --tint-mint:        #ECFDF7;
+  --tint-peach:       #FFF8F1;
+  --tint-sky:         #F0F9FF;
 
-  /* ── 9. LEGACY COMPATIBILITY ALIASES ───────────────────────── */
+  /* ── 8. Legacy Variable Aliases (Zero Regression Bridge) ──── */
   --primary-purple:       var(--violet-600);
   --primary-purple-hover: var(--violet-700);
-  --primary-purple-tint:  #F4F3FF;
+  --primary-purple-tint:  #F4F2FF;
   --primary-purple-deep:  var(--ink-950);
   --primary-brand:        var(--violet-600);
-  --primary-action:       #09090B;
-  --primary-hover:        #18181B;
-  --brand-900:            #09090B;
-  --brand-800:            #18181B;
-  --brand-500:            var(--violet-600);
+  --primary-action:       var(--mint-600);
+  --primary-hover:        var(--mint-700);
+  --brand-900:            #161B1D;
+  --brand-800:            #2B3338;
+  --brand-500:            var(--mint-400);
   --brand-100:            var(--lav-100);
   --brand-50:             var(--lav-50);
 
   --page:                 #FFFFFF;
   --paper:                #FFFFFF;
   --surface:              #FFFFFF;
-  --subtle:               #F4F4F7;
-  --secondary:            #F4F4F7;
-  --tinted:               #FAFAFB;
-  --line:                 #E4E4EA;
-  --border-default:       #E4E4EA;
-  --border-subtle:        #ECECF0;
-  --border-strong:        #D4D4DD;
-  --border-lavender:      #E4E4EA;
+  --subtle:               #F3F5F7;
+  --secondary:            #F3F5F7;
+  --tinted:               #FAFBFD;
+  --line:                 #E2E8F0;
+  --border-default:       #E2E8F0;
+  --border-subtle:        #EDF1F5;
+  --border-strong:        #CBD5E1;
+  --border-lavender:      #E2E8F0;
 
   --ink-primary:          var(--ink-950);
   --ink-secondary:        var(--ink-700);
@@ -98,17 +105,16 @@
   --muted:                var(--ink-500);
 
   --accent-ats:           var(--status-success);
-
   --semantic-success:     var(--status-success);
-  --semantic-success-bg:  #ECFDF5;
+  --semantic-success-bg:  #ECFDF7;
   --semantic-warning:     var(--status-warning);
   --semantic-warning-bg:  #FFFBEB;
   --semantic-danger:      var(--status-danger);
   --semantic-danger-bg:   #FEF2F2;
   --semantic-info:        var(--status-info);
-  --semantic-info-bg:     #F4F3FF;
+  --semantic-info-bg:     #F4F2FF;
 
-  /* ── 10. GEOMETRY & RADIUS (UNIFIED PRECISION SCALE) ───────── */
+  /* ── 9. Geometry & Radius ───────────────────────────────────── */
   --radius-xs:        6px;
   --radius-sm:        8px;
   --radius-md:        10px;
@@ -116,21 +122,22 @@
   --radius-xl:        16px;
   --radius-2xl:       20px;
   --radius-3xl:       24px;
-  --radius-card:      16px;
+
+  --radius-card:      14px;
   --radius-modal:     20px;
-  --radius-button:    10px;
+  --radius-button:    8px;
   --radius-input:     8px;
   --radius-pill:      9999px;
 
-  /* ── 11. SHADOWS & DEPTH (CLEAN NEUTRAL ARCHITECTURAL) ─────── */
-  --shadow-xs:        0 1px 2px rgba(9, 9, 11, 0.04);
-  --shadow-card:      0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -10px rgba(9, 9, 11, 0.08);
-  --shadow-hover:     0 4px 12px -2px rgba(9, 9, 11, 0.06), 0 16px 36px -12px rgba(9, 9, 11, 0.12);
-  --shadow-popover:   0 12px 32px -6px rgba(9, 9, 11, 0.12), 0 2px 6px rgba(9, 9, 11, 0.05);
-  --shadow-a4:        0 1px 3px rgba(9, 9, 11, 0.06), 0 24px 48px -12px rgba(9, 9, 11, 0.14);
-  --shadow-spotlight: 0 0 60px -20px rgba(91, 63, 217, 0.18);
+  /* ── 10. Elevation & Luminous Mist Shadows ──────────────────── */
+  --shadow-xs:        0 1px 2px rgba(22, 27, 29, 0.04);
+  --shadow-card:      0 2px 6px rgba(22, 27, 29, 0.04), 0 12px 30px -10px rgba(22, 27, 29, 0.08);
+  --shadow-hover:     0 8px 24px -4px rgba(22, 27, 29, 0.08), 0 20px 44px -12px rgba(101, 84, 192, 0.14);
+  --shadow-popover:   0 14px 36px -6px rgba(22, 27, 29, 0.14), 0 4px 10px rgba(22, 27, 29, 0.05);
+  --shadow-a4:        0 20px 56px -14px rgba(22, 27, 29, 0.18), 0 6px 18px rgba(45, 192, 141, 0.08);
+  --shadow-spotlight: 0 0 70px -18px rgba(45, 192, 141, 0.25);
 
-  /* ── 12. ANIMATION TIMING TOKENS ───────────────────────────── */
+  /* ── 11. Motion & Typography ────────────────────────────────── */
   --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out:      cubic-bezier(0.65, 0, 0.35, 1);
   --duration-micro:   150ms;
@@ -138,7 +145,6 @@
   --duration-reveal:  600ms;
   --duration-ambient: 30s;
 
-  /* ── 13. CANONICAL TYPOGRAPHY TOKENS (SATOSHI + GENERAL SANS) ─ */
   --font-display: var(--font-satoshi), 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-satoshi), 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body:    var(--font-general-sans), 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -149,7 +155,6 @@
   --font-mono:    var(--font-geist-mono), 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
   --font-editorial: 'Instrument Serif', Georgia, serif;
 
-  /* Legacy Compatibility Aliases -> Satoshi & General Sans */
   --font-jakarta: var(--font-heading);
   --font-sora: var(--font-heading);
   --font-inter: var(--font-body);
@@ -157,7 +162,6 @@
   --font-spacegrotesk: var(--font-body);
   --font-jetbrains-mono: var(--font-mono);
 
-  /* ── 14. CANONICAL FONT WEIGHT TOKENS ──────────────────────── */
   --weight-light:     300;
   --weight-normal:    400;
   --weight-medium:    500;
@@ -167,20 +171,20 @@
   --weight-black:     700;
 }
 
-/* ── 14. FULL DARK THEME (OBSIDIAN NATIVE DARK MODE) ───────────── */
+/* ── 12. DARK THEME OVERRIDES ──────────────────────────────────── */
 .dark {
-  --color-bg:         #09090B;
-  --color-surface:    #111115;
-  --color-deep:       #050507;
-  --color-soft:       #18181D;
-  --color-ink:        #FAFAFA;
-  --color-muted:      #A1A1AA;
-  --color-line:       rgba(255, 255, 255, 0.09);
+  --color-bg:         #111417;
+  --color-surface:    #191E22;
+  --color-deep:       #0C0F11;
+  --color-soft:       #22282D;
+  --color-ink:        #F8FAFC;
+  --color-muted:      #9AA5AE;
+  --color-line:       rgba(255, 255, 255, 0.10);
 
-  --tint-lavender:    #19172E;
-  --tint-mint:        #0B251C;
-  --tint-peach:       #18181D;
-  --tint-sky:         #14161F;
+  --tint-lavender:    #1E1B3A;
+  --tint-mint:        #0D2920;
+  --tint-peach:       #221D1A;
+  --tint-sky:         #14202C;
 
   --page:             var(--color-bg);
   --paper:            var(--color-surface);
@@ -191,7 +195,7 @@
   --line:             var(--color-line);
   --border-default:   var(--color-line);
   --border-subtle:    var(--color-line);
-  --border-strong:    rgba(255, 255, 255, 0.16);
+  --border-strong:    rgba(255, 255, 255, 0.18);
   --border-lavender:  var(--color-line);
 
   --ink-primary:      var(--color-ink);

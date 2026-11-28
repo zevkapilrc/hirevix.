@@ -374,7 +374,7 @@ export function InterviewOverviewWorkspace() {
 
       {/* SIMULATOR STUDIO HERO (Quiet Atelier Backdrop) */}
       <section className="relative isolate overflow-hidden bg-white border-b border-[#E4E4EA] px-4 sm:px-6 pt-8 pb-10">
-        <HomeHeroBackdrop />
+        <HomeHeroBackdrop mode="mesh" />
 
         <div className="relative z-10 max-w-7xl mx-auto space-y-6">
           {/* Top Headline & Live Sync Indicator */}
@@ -428,7 +428,7 @@ export function InterviewOverviewWorkspace() {
 
               <Link
                 href="/interview/mock"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#09090B] text-white text-xs font-semibold hover:bg-[#1F1F26] shadow-xs transition no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#0D855C] text-white text-xs font-bold hover:bg-[#0A6E4B] shadow-xs transition no-underline"
               >
                 <Video size={14} />
                 <span>Full Mock Arena</span>
@@ -953,7 +953,7 @@ export function InterviewOverviewWorkspace() {
                             ...filteredQuestions.filter((other) => other.id !== q.id).slice(0, 3),
                           ])
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#6941F5] text-white text-[11px] font-bold hover:bg-[#5427D9] transition cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D855C] text-white text-[11px] font-bold hover:bg-[#0A6E4B] transition cursor-pointer shrink-0"
                       >
                         <Play size={11} className="fill-white" />
                         <span>Simulate Now</span>

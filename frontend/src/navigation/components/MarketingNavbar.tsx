@@ -74,7 +74,7 @@ export const AUTH_NAV_PILLARS: NavPillar[] = [
 ];
 
 function getCategoryColor(_categoryKey: string) {
-  return "bg-[#F4F4F7] text-[#09090B] border-[#E4E4EA] group-hover:bg-[#09090B] group-hover:text-white group-hover:border-[#09090B]";
+  return "bg-[#ECFDF7] text-[#0D855C] border-[#BDF0DC] group-hover:bg-[#0D855C] group-hover:text-white group-hover:border-[#0D855C]";
 }
 
 export function MarketingNavbar({
@@ -233,8 +233,8 @@ export function MarketingNavbar({
       className={cn(
         "sticky top-0 z-50 w-full h-16 transition-all duration-200 select-none",
         isScrolled
-          ? "bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-xl border-b border-[#E4E4EA] dark:border-white/10 shadow-[0_1px_2px_rgba(9,9,11,0.04)]"
-          : "bg-white/85 dark:bg-[#09090B]/85 backdrop-blur-xl border-b border-[#E4E4EA]/80 dark:border-white/10"
+          ? "bg-white/95 dark:bg-[#111417]/95 backdrop-blur-xl border-b border-[#E2E8F0] dark:border-white/10 shadow-[0_2px_10px_rgba(22,27,29,0.05)]"
+          : "bg-white/92 dark:bg-[#111417]/92 backdrop-blur-xl border-b border-[#E2E8F0]/90 dark:border-white/10"
       )}
     >
       <div className="w-full max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
@@ -286,7 +286,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2px] bg-[#5B3FD9] rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#0D855C] rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -355,7 +355,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2px] bg-[#5B3FD9] rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#0D855C] rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -487,13 +487,13 @@ export function MarketingNavbar({
             <div className="hidden sm:flex items-center gap-2">
               <Link
                 href="/login"
-                className="inline-block text-[13.5px] font-medium text-[#52525B] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white px-3 py-2 rounded-[10px] transition-colors no-underline"
+                className="inline-flex items-center justify-center text-[13.5px] font-bold text-[#161B1D] bg-white hover:bg-[#F3F5F7] border border-[#161B1D]/25 dark:text-white dark:bg-transparent dark:border-white/20 px-4 py-2 rounded-[8px] transition-colors no-underline whitespace-nowrap"
               >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8] active:scale-[0.98] text-white font-semibold text-[13.5px] transition-all shadow-[0_1px_2px_rgba(9,9,11,0.16)] no-underline whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4.5 py-2 rounded-[8px] bg-[#0D855C] hover:bg-[#0A6E4B] active:scale-[0.98] text-white font-bold text-[13.5px] transition-all shadow-[0_2px_10px_rgba(13,133,92,0.22)] no-underline whitespace-nowrap"
               >
                 <span>Get Started</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { forwardRef } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/src/lib/utils";
 
 export type CardAreaTint = "lavender" | "mint" | "peach" | "sky" | "none";
 
@@ -18,19 +18,16 @@ export function IconChip({ icon: Icon, className = "" }: { icon: any; className?
   return (
     <div
       className={cn(
-        "w-8 h-8 rounded-[9px] bg-[#F4F4F7] dark:bg-white/10 text-[#09090B] dark:text-white border border-[#E4E4EA] dark:border-white/10 flex items-center justify-center shrink-0",
+        "w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 transition-colors duration-200",
+        "bg-[#ECFDF7] dark:bg-[#0D2920] border border-[#C6F0DF] dark:border-emerald-900/50 text-[#0D855C] dark:text-[#34D399]",
         className
       )}
     >
-      <Icon className="w-4 h-4" />
+      {Icon ? <Icon className="w-5 h-5" strokeWidth={1.9} /> : null}
     </div>
   );
 }
 
-/**
- * Hirevix Atelier Card Primitive
- * Neutral porcelain surface, 1px hairline border (#E4E4EA), crisp elevation
- */
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   (
     {
@@ -40,6 +37,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       radius = "16",
       padding = "md",
       hoverLift = false,
+      hoverEffect = false,
       children,
       ...props
     },
@@ -61,30 +59,30 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     }[padding];
 
     const areaStyles = {
-      none: "bg-white dark:bg-[#111115]",
-      lavender: "bg-[#F4F3FF] dark:bg-[#19172E] border-[#E4E0F8] dark:border-white/10",
-      mint: "bg-[#ECFDF5] dark:bg-[#0B251C] border-[#C3EEDD] dark:border-emerald-900/40",
-      peach: "bg-[#FAFAFB] dark:bg-[#18181D] border-[#E4E4EA] dark:border-white/10",
-      sky: "bg-[#F4F4F7] dark:bg-[#14161F] border-[#E4E4EA] dark:border-white/10",
+      none: "bg-white dark:bg-[#191E22]",
+      lavender: "bg-[#F4F2FF] dark:bg-[#1E1B3A] border-[#DDD6FE] dark:border-white/10",
+      mint: "bg-[#ECFDF7] dark:bg-[#0D2920] border-[#BDF0DC] dark:border-emerald-900/40",
+      peach: "bg-[#FFF8F1] dark:bg-[#221D1A] border-[#FDE2C8] dark:border-white/10",
+      sky: "bg-[#F0F9FF] dark:bg-[#14202C] border-[#CCE8FA] dark:border-white/10",
     }[area];
 
     const variantStyles = {
       default:
-        "border border-[#E4E4EA] dark:border-white/10 shadow-[0_1px_2px_rgba(9,9,11,0.04)]",
+        "border border-[#E2E8F0] dark:border-white/10 shadow-[0_2px_6px_rgba(22,27,29,0.03),0_10px_28px_-12px_rgba(22,27,29,0.08)]",
       elevated:
-        "border border-[#E4E4EA] dark:border-white/10 shadow-[0_10px_28px_-8px_rgba(9,9,11,0.09)]",
+        "border border-[#E2E8F0] dark:border-white/10 shadow-[0_14px_38px_-12px_rgba(22,27,29,0.12)]",
       tinted: "border",
       interactive:
-        "border border-[#E4E4EA] dark:border-white/10 shadow-[0_1px_2px_rgba(9,9,11,0.04)] hover:border-[#09090B]/25 hover:shadow-[0_12px_28px_-8px_rgba(9,9,11,0.08)] cursor-pointer transition-all duration-200",
+        "border border-[#E2E8F0] dark:border-white/10 hover:border-[#0D855C]/45 shadow-[0_2px_6px_rgba(22,27,29,0.03)] hover:shadow-[0_14px_36px_-10px_rgba(13,133,92,0.14)] cursor-pointer transition-all duration-200",
     }[variant];
 
-    const liftStyles = hoverLift ? "hover:-translate-y-0.5 transition-transform duration-200" : "";
+    const liftStyles = hoverLift || hoverEffect ? "hover:-translate-y-0.5 transition-transform duration-200" : "";
 
     return (
       <div
         ref={ref}
         className={cn(
-          "relative overflow-hidden text-[#09090B] dark:text-[#FAFAFA]",
+          "relative overflow-hidden transition-colors",
           radiusStyles,
           paddingStyles,
           areaStyles,

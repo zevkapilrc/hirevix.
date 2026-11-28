@@ -810,10 +810,10 @@ export default function HelixAIPanel() {
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => openHelix()}
-            className="group relative overflow-hidden flex items-center gap-2 px-3 py-2 rounded-full bg-[#09090B]/95 backdrop-blur-md text-white border border-white/15 shadow-[0_12px_30px_-6px_rgba(9,9,11,0.45)] hover:border-[#7C5CFF]/60 hover:shadow-[0_16px_36px_-6px_rgba(91,63,217,0.38)] cursor-pointer transition-all duration-200 pointer-events-auto"
+            className="group relative overflow-hidden flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#161B1D]/95 backdrop-blur-md text-white border border-[#2DC08D]/35 shadow-[0_12px_30px_-6px_rgba(22,27,29,0.45)] hover:border-[#2DC08D]/75 hover:shadow-[0_16px_38px_-6px_rgba(13,133,92,0.38)] cursor-pointer transition-all duration-200 pointer-events-auto"
             aria-label="Open Helix AI Copilot"
           >
-            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#5B3FD9] text-white shrink-0">
+            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-[#0D855C] to-[#6554C0] text-white shrink-0">
               <Sparkles className="w-3.5 h-3.5" />
             </span>
 
@@ -821,7 +821,7 @@ export default function HelixAIPanel() {
               Ask Helix
             </span>
 
-            <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-[#D4C8FF]">
+            <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-[#6EE7B7]">
               AI
             </span>
           </motion.button>

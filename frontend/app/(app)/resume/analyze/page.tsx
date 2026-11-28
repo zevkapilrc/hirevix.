@@ -266,27 +266,27 @@ export default function ResumeAnalyzePage() {
         {/* ── STATE A: Two-Column Editorial Upload Workspace ── */}
         {scanState === "upload" && (
           <div>
-            <section className="relative isolate overflow-hidden bg-white border-b border-[#E4E4EA]">
-              <HomeHeroBackdrop />
+            <section className="relative isolate overflow-hidden bg-white border-b border-[#E2E8F0]">
+              <HomeHeroBackdrop mode="checker" />
               <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               {/* Top-Left on Desktop / First on Mobile: Headline & Value Prop */}
               <div className="lg:col-span-5 space-y-4 text-left pt-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F7] text-[#52525B] border border-[#E4E4EA] text-[11px] font-mono font-semibold">
-                  <ScanLine className="w-3.5 h-3.5 text-[#5B3FD9]" />
-                  <span>28-Point Deterministic ATS Engine</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF7] text-[#0A6E4B] border border-[#B8EED8] text-[11px] font-mono font-bold">
+                  <ScanLine className="w-3.5 h-3.5 text-[#0D855C]" />
+                  <span>RESUME CHECKER · 28 ATS CHECKS</span>
                 </div>
 
                 <div className="space-y-3">
                   <h1
-                    className="font-display text-3xl sm:text-[38px] font-bold text-[#09090B] tracking-tight leading-[1.12] m-0"
+                    className="font-display text-3xl sm:text-[40px] font-bold text-[#161B1D] tracking-tight leading-[1.1] m-0"
                     style={{ fontWeight: 700, fontFamily: "var(--font-satoshi), var(--font-heading), sans-serif" }}
                   >
-                    Upload your resume.{" "}
-                    <span className="text-[#5B3FD9]">Get an honest audit.</span>
+                    Is your resume{" "}
+                    <span className="text-[#6554C0]">good enough?</span>
                   </h1>
-                  <p className="text-sm sm:text-[15px] text-[#52525B] leading-relaxed m-0 max-w-md">
-                    Receive a verifiable ATS readiness score, passive verb diagnostics, and a 6-second recruiter skim audit with zero hallucinated claims.
+                  <p className="text-sm sm:text-[15.5px] text-[#47545B] leading-relaxed m-0 max-w-md">
+                    A fast AI and deterministic resume checker performing 28 crucial parsing, keyword, and impact checks so your application gets interview callbacks.
                   </p>
                 </div>
               </div>
@@ -416,7 +416,7 @@ export default function ResumeAnalyzePage() {
                         type="button"
                         data-testid="upload-start-scan-btn"
                         onClick={() => handleStartScan()}
-                        className="w-full py-3 px-6 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white font-bold text-sm shadow-sm transition-all inline-flex items-center justify-center gap-2 cursor-pointer border-none"
+                        className="w-full py-3 px-6 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white font-bold text-sm shadow-sm transition-all inline-flex items-center justify-center gap-2 cursor-pointer border-none"
                       >
                         <span>Analyze Resume Now</span>
                         <ArrowRight className="w-4 h-4" />
@@ -449,13 +449,13 @@ export default function ResumeAnalyzePage() {
                         if (dropped) handleSelectedFile(dropped);
                       }}
                       className={cn(
-                        "group relative rounded-xl border-2 border-dashed transition-all px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9]",
+                        "group relative rounded-xl border-2 border-dashed transition-all px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D855C]",
                         isDragOver
-                          ? "border-[#5B3FD9] bg-[#F4F3FF] scale-[1.005]"
-                          : "border-[#D4D4DD] bg-[#FAFAFB] hover:border-[#09090B]/40 hover:bg-[#F4F4F7]"
+                          ? "border-[#0D855C] bg-[#ECFDF7] scale-[1.005]"
+                          : "border-[#0D855C]/50 bg-[#F2FBF7]/90 hover:border-[#0D855C] hover:bg-[#ECFDF7]/75"
                       )}
                     >
-                      <div className="w-12 h-12 rounded-xl bg-white border border-[#E4E4EA] text-[#09090B] flex items-center justify-center mb-4 shadow-2xs transition-transform group-hover:-translate-y-0.5">
+                      <div className="w-12 h-12 rounded-xl bg-white border border-[#B8EED8] text-[#0D855C] flex items-center justify-center mb-4 shadow-2xs transition-transform group-hover:-translate-y-0.5">
                         <UploadCloud className="w-6 h-6 stroke-[1.8]" />
                       </div>
 
@@ -561,7 +561,7 @@ export default function ResumeAnalyzePage() {
                       type="button"
                       data-testid="upload-toggle-jd-btn"
                       onClick={() => setShowJdInput(true)}
-                      className="w-full py-2.5 px-4 rounded-xl border border-dashed border-[#E9E2FF] hover:border-[#6941F5]/50 bg-[#FAF8FF]/50 hover:bg-[#FAF8FF] text-xs font-semibold text-[#6941F5] flex items-center justify-between cursor-pointer transition-colors"
+                      className="w-full py-2.5 px-4 rounded-xl border border-dashed border-[#0D855C]/35 hover:border-[#0D855C]/70 bg-[#F2FBF7]/75 hover:bg-[#ECFDF7] text-xs font-semibold text-[#0A6E4B] flex items-center justify-between cursor-pointer transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Plus className="w-3.5 h-3.5" />

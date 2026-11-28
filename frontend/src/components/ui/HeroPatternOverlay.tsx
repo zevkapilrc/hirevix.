@@ -1,46 +1,51 @@
 "use client";
 
 import React from "react";
+import { cn } from "@/src/lib/utils";
 
 export interface HeroPatternOverlayProps {
   className?: string;
   opacity?: number;
   mask?: boolean;
   variant?: "auto" | "light" | "dark";
+  pattern?: "dots" | "blueprint" | "mesh";
 }
 
 /**
- * HeroPatternOverlay — Atelier Architectural Surface Layer
- * Whisper-subtle Swiss dot grid matrix with radial fade mask.
- * Replaces repetitive heavy wallpaper tiles across all route heroes.
+ * HeroPatternOverlay — Atmospheric drafting dots or subtle coordinate matrix
  */
 export function HeroPatternOverlay({
-  className = "",
-  opacity = 0.45,
+  className,
+  opacity = 0.7,
   mask = true,
   variant = "auto",
+  pattern = "dots",
 }: HeroPatternOverlayProps) {
   const isDark = variant === "dark";
 
   return (
     <div
-      className={`absolute inset-0 pointer-events-none z-[1] transition-opacity duration-300 ${
-        isDark ? "opacity-30" : ""
-      } ${className}`}
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none select-none absolute inset-0",
+        isDark ? "opacity-35" : "",
+        className
+      )}
       style={{
+        opacity,
         backgroundImage: isDark
           ? "radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)"
-          : "radial-gradient(rgba(9,9,11,0.08) 1px, transparent 1px)",
+          : pattern === "blueprint"
+          ? "radial-gradient(rgba(100,116,139,0.22) 1.2px, transparent 1.2px)"
+          : "radial-gradient(rgba(22,27,29,0.10) 1px, transparent 1px)",
         backgroundSize: "24px 24px",
-        opacity,
         WebkitMaskImage: mask
-          ? "radial-gradient(ellipse 85% 70% at 50% 25%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)"
+          ? "radial-gradient(ellipse 82% 78% at 50% 42%, #000 58%, transparent 100%)"
           : undefined,
         maskImage: mask
-          ? "radial-gradient(ellipse 85% 70% at 50% 25%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)"
+          ? "radial-gradient(ellipse 82% 78% at 50% 42%, #000 58%, transparent 100%)"
           : undefined,
       }}
-      aria-hidden="true"
     />
   );
 }
@@ -49,41 +54,60 @@ export interface HomeHeroBackdropProps {
   className?: string;
   opacity?: number;
   variant?: "auto" | "light" | "dark";
+  mode?: "mesh" | "checker" | "blueprint" | "subtle";
 }
 
 /**
- * HomeHeroBackdrop — Quiet Architectural Hero Wash
- * Subtle neutral mineral gradient + micro-dot matrix + whisper-soft indigo light lift.
+ * HomeHeroBackdrop — Warm luminous Mint-Cyan-Violet mist inspired by modern
+ * SaaS craftsmanship while avoiding sterile grey wireframe cages.
  */
 export function HomeHeroBackdrop({
-  className = "",
-  opacity = 0.4,
+  className,
+  opacity = 0.75,
   variant = "auto",
+  mode = "mesh",
 }: HomeHeroBackdropProps) {
   const isDark = variant === "dark";
 
+  if (isDark) {
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none select-none absolute inset-0 overflow-hidden bg-[#161B1D]",
+          className
+        )}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 50% at 72% 40%, rgba(45,192,141,0.14), transparent 72%), radial-gradient(ellipse 45% 45% at 24% 70%, rgba(101,84,192,0.14), transparent 72%)",
+          }}
+        />
+        <HeroPatternOverlay opacity={0.28} variant="dark" />
+      </div>
+    );
+  }
+
   return (
     <div
-      className={`absolute inset-0 pointer-events-none overflow-hidden select-none z-0 ${className}`}
       aria-hidden="true"
+      className={cn(
+        "pointer-events-none select-none absolute inset-0 overflow-hidden",
+        mode === "checker"
+          ? "bg-enhancv-checker-mesh"
+          : mode === "blueprint"
+          ? "bg-enhancv-blueprint"
+          : mode === "subtle"
+          ? "bg-gradient-to-b from-[#FAFBFD] via-white to-white"
+          : "bg-enhancv-hero-mesh",
+        className
+      )}
     >
-      <div
-        className={`absolute inset-0 ${
-          isDark
-            ? "bg-gradient-to-b from-[#09090B] via-[#0F0F14] to-[#09090B]"
-            : "bg-gradient-to-b from-[#FAFAFC] via-white to-white dark:from-[#09090B] dark:via-[#0D0D12] dark:to-[#09090B]"
-        }`}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full blur-[120px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(91, 63, 217, 0.06) 0%, rgba(9, 9, 11, 0) 70%)",
-        }}
-        aria-hidden="true"
-      />
-      <HeroPatternOverlay opacity={opacity} variant={variant} />
+      {mode !== "blueprint" && (
+        <HeroPatternOverlay opacity={Math.min(0.45, opacity * 0.55)} variant="light" />
+      )}
     </div>
   );
 }

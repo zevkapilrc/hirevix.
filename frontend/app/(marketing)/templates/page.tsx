@@ -250,24 +250,33 @@ export default function TemplatesHubPage() {
       <MarketingNavbar />
 
       <main className="flex-1">
-        {/* ── 01. COMPACT DOCUMENT GALLERY HERO ── */}
-        <section className="relative isolate py-8 sm:py-11 overflow-hidden bg-white border-b border-[#E4E4EA]">
-          <HomeHeroBackdrop />
+        {/* ── 01. ARCHITECTURAL BLUEPRINT DOCUMENT GALLERY HERO ── */}
+        <section className="relative isolate py-10 sm:py-14 overflow-hidden bg-white border-b border-[#E2E8F0]">
+          <HomeHeroBackdrop mode="blueprint" />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4 text-left">
-                <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[#52525B] font-mono text-[11px] font-semibold uppercase tracking-wider">
-                  <span>Document Library</span>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF7] border border-[#B8EED8] text-[#0A6E4B] font-mono text-[11px] font-bold uppercase tracking-wider">
+                  <span>Recruiter-Approved Formats</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#09090B] leading-[1.08] m-0 font-display">
-                  The Right Template{" "}
-                  <span className="text-[#5B3FD9]">Changes Everything.</span>
+                <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#161B1D] leading-[1.12] m-0 font-display flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span>RESUME</span>
+                  <span className="relative inline-block px-3 py-0.5 border-[1.5px] border-[#6554C0] bg-white/75 backdrop-blur-2xs">
+                    {/* Designer Corner Selection Handles */}
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#6554C0] absolute -top-1 -left-1" />
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#6554C0] absolute -top-1 -right-1" />
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#6554C0] absolute -bottom-1 -left-1" />
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#6554C0] absolute -bottom-1 -right-1" />
+                    <span className="bg-gradient-to-r from-[#161B1D] via-[#0D855C] to-[#6554C0] bg-clip-text text-transparent">
+                      TEMPLATES
+                    </span>
+                  </span>
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#52525B] leading-relaxed max-w-2xl m-0">
-                  Explore {unifiedCatalog.length} ATS-verified resumes, executive cover letters, role briefs, and LinkedIn branding packs built on exact A4 vector grids.
+                <p className="text-sm sm:text-base text-[#47545B] leading-relaxed max-w-2xl m-0">
+                  Start with an ATS-verified layout and customize fonts, section hierarchy, and accents inside the live A4 studio across {unifiedCatalog.length} recruiter-ready formats.
                 </p>
 
                 {/* Mobile-Safe Search Input */}
@@ -358,7 +367,7 @@ export default function TemplatesHubPage() {
                   </div>
                   <Link
                     href="/resume/builder"
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#17143F] hover:bg-[#2A2563] text-white text-xs font-bold flex items-center justify-center gap-1.5 no-underline transition-colors"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs font-bold flex items-center justify-center gap-1.5 no-underline transition-colors shadow-xs"
                   >
                     <span>Open Blank Studio</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -370,13 +379,13 @@ export default function TemplatesHubPage() {
         </section>
 
         {/* ── 02. IMMEDIATE FILTERABLE & PAGINATED TEMPLATE GALLERY ── */}
-        <section id="template-explorer" className="py-7 sm:py-10 bg-[#FAF8FF]">
+        <section id="template-explorer" className="py-7 sm:py-10 bg-[#FAFBFD]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             {/* Compact Toolbar: Style Pills, Theme Swatches & Sort */}
-            <div className="p-3.5 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               {/* Style Filter */}
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#51607A] shrink-0 mr-1" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#68767E] shrink-0 mr-1" />
                 {[
                   { id: "all", label: "All Styles" },
                   { id: "minimal", label: "Minimal" },
@@ -392,8 +401,8 @@ export default function TemplatesHubPage() {
                     className={cn(
                       "px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all",
                       selectedStyle === s.id
-                        ? "bg-[#17143F] text-white"
-                        : "bg-[#FAF8FF] text-[#51607A] hover:text-[#17143F]"
+                        ? "bg-[#0D855C] text-white"
+                        : "bg-[#F3F5F7] text-[#47545B] hover:text-[#161B1D]"
                     )}
                   >
                     {s.label}
@@ -559,7 +568,7 @@ export default function TemplatesHubPage() {
                           </button>
                           <Link
                             href={item.targetRoute}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold no-underline transition-colors"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs font-bold no-underline transition-colors"
                           >
                             <span>Use</span>
                             <ArrowRight className="w-3 h-3" />
@@ -576,7 +585,7 @@ export default function TemplatesHubPage() {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((prev) => prev + 8)}
-                      className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-xs cursor-pointer transition-all"
+                      className="px-5 py-2.5 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs font-bold shadow-xs cursor-pointer transition-all"
                     >
                       Load More ({filteredCatalog.length - visibleCount} remaining)
                     </button>
@@ -751,7 +760,7 @@ export default function TemplatesHubPage() {
                 <div className="pt-2 flex items-center gap-3">
                   <Link
                     href={previewItem.targetRoute}
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold text-center no-underline"
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs font-bold text-center no-underline"
                   >
                     Use This Template →
                   </Link>

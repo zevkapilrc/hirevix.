@@ -390,7 +390,7 @@ export default function PricingPage() {
 
         {/* ── 02. COMPACT & ELEGANT HERO ── */}
         <div className="mb-14 relative isolate overflow-hidden p-6 sm:p-10 rounded-2xl bg-white border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] text-left">
-          <HomeHeroBackdrop />
+          <HomeHeroBackdrop mode="mesh" />
 
           <div className="relative z-10 max-w-3xl space-y-3">
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[11px] font-mono font-semibold uppercase tracking-wider text-[#52525B]">
@@ -505,14 +505,14 @@ export default function PricingPage() {
             </div>
           </div>
 
-          {/* ── CARD 02: PRO — ₹99 / MONTH (OBSIDIAN CENTERPIECE) ── */}
-          <div className="relative p-7 sm:p-8 rounded-2xl bg-[#09090B] text-white border border-[#09090B] flex flex-col justify-between shadow-[0_24px_48px_-14px_rgba(9,9,11,0.28)] z-10 transition-all text-left">
+          {/* ── CARD 02: PRO — ₹99 / MONTH (ENHANCED MINT-EMERALD CENTERPIECE) ── */}
+          <div className="relative p-7 sm:p-8 rounded-2xl bg-[#161B1D] text-white border-2 border-[#2DC08D] flex flex-col justify-between shadow-[0_24px_56px_-14px_rgba(13,133,92,0.28)] z-10 transition-all text-left">
             <div>
               <div className="flex items-center justify-between mb-3 mt-1">
-                <span className="text-xs font-mono font-bold text-[#A78BFA] uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-[#6EE7B7] uppercase tracking-wider">
                   Pro Candidate
                 </span>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-[#5B3FD9] text-white font-semibold">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-[#0D855C] text-white font-semibold">
                   Most Popular
                 </span>
               </div>
@@ -598,7 +598,7 @@ export default function PricingPage() {
               <button
                 type="button"
                 onClick={() => handleUpgrade("PRO_99")}
-                className="w-full py-3.5 px-4 rounded-[10px] bg-white hover:bg-[#F4F4F7] text-[#09090B] font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-[10px] bg-[#0D855C] hover:bg-[#0A6E4B] text-white font-bold text-xs shadow-[0_8px_22px_rgba(13,133,92,0.34)] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>Choose Pro (₹99 / month)</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -899,7 +899,7 @@ export default function PricingPage() {
             <Link href="/organizations" className="block no-underline">
               <button
                 type="button"
-                className="w-full py-3 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
               >
                 <span>Explore Enterprise</span>
                 <ArrowRight size={13} />
@@ -970,7 +970,7 @@ export default function PricingPage() {
               <Link href="/register" className="inline-block no-underline">
                 <button
                   type="button"
-                  className="px-8 py-3.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-8 py-3.5 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <span>Get Started</span>
                   <ArrowRight size={14} />

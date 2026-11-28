@@ -10,64 +10,68 @@ interface LogoProps {
   href?: string;
   showMarkOnly?: boolean;
   isDark?: boolean;
+  showText?: boolean;
+  showBadge?: boolean;
+  withContainerBadge?: boolean;
+  iconColor?: string;
+  forceWhiteText?: boolean;
 }
 
 export function HirevixMark({
   size = "md",
   className,
+  color,
+  isDark = false,
   ...props
 }: {
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
   color?: string;
-  [key: string]: any;
+  isDark?: boolean;
+  [key: string]: unknown;
 }) {
-  const sizeMap = {
-    sm: "w-6 h-6 rounded-[7px]",
-    md: "w-8 h-8 rounded-[9px]",
-    lg: "w-10 h-10 rounded-[11px]",
-    xl: "w-12 h-12 rounded-[13px]",
-  };
-
-  const svgSize = {
-    sm: 13,
-    md: 17,
-    lg: 21,
-    xl: 25,
+  const sizes = {
+    sm: "w-7 h-7",
+    md: "w-8 h-8",
+    lg: "w-10 h-10",
+    xl: "w-12 h-12",
   };
 
   return (
-    <div
-      className={cn(
-        "bg-[#09090B] dark:bg-[#5B3FD9] flex items-center justify-center shadow-[0_1px_2px_rgba(9,9,11,0.18)] text-white shrink-0 select-none transition-transform duration-150 hover:scale-[1.03] border border-white/10",
-        sizeMap[size],
-        className
-      )}
-      aria-hidden="true"
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn(sizes[size], "shrink-0", className)}
       {...props}
     >
-      <svg
-        width={svgSize[size]}
-        height={svgSize[size]}
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M4.5 7.5L10.5 17.5C11.1 18.5 12.9 18.5 13.5 17.5L19.5 7.5"
-          stroke="white"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M12 15L16.5 7.5"
-          stroke="#A78BFA"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
+      <defs>
+        <linearGradient id="hirevixMintViolet" x1="2" y1="4" x2="34" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={color || "#2DC08D"} />
+          <stop offset="55%" stopColor={color || "#0D855C"} />
+          <stop offset="100%" stopColor={color || "#6554C0"} />
+        </linearGradient>
+      </defs>
+      {/* Crisp infinity-ascender geometric crest (distinct Hirevix silhouette) */}
+      <rect
+        x="2"
+        y="2"
+        width="32"
+        height="32"
+        rx="9"
+        fill={isDark ? "#22292D" : "#F3F8F6"}
+        stroke={isDark ? "rgba(255,255,255,0.14)" : "#DCE7E2"}
+        strokeWidth="1.2"
+      />
+      <path
+        d="M10.5 11.5V24.5M10.5 18H19.5M19.5 11.5L26 18L19.5 24.5"
+        stroke="url(#hirevixMintViolet)"
+        strokeWidth="3.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="25.5" cy="11.5" r="2.2" fill="#2DC08D" />
+    </svg>
   );
 }
 
@@ -76,31 +80,33 @@ export function HirevixLogo({
   size = "md",
   href = "/",
   showMarkOnly = false,
+  showText = true,
   isDark = false,
+  forceWhiteText = false,
+  iconColor,
 }: LogoProps) {
-  const textSizeMap = {
-    sm: "text-lg tracking-tight",
-    md: "text-[21px] tracking-[-0.03em]",
-    lg: "text-3xl tracking-[-0.03em]",
-    xl: "text-4xl tracking-[-0.04em]",
+  const textSizes = {
+    sm: "text-[17px]",
+    md: "text-[20px]",
+    lg: "text-[24px]",
+    xl: "text-[28px]",
   };
 
+  const displayWordmark = showText && !showMarkOnly;
+  const whiteInk = isDark || forceWhiteText;
+
   const content = (
-    <span className={cn("inline-flex items-center gap-2.5 group cursor-pointer", className)}>
-      <HirevixMark size={size} />
-      {!showMarkOnly && (
+    <span className={cn("inline-flex items-center gap-2.5 select-none group", className)}>
+      <HirevixMark size={size} isDark={whiteInk} color={iconColor} />
+      {displayWordmark && (
         <span
           className={cn(
-            "font-sans font-bold transition-colors lowercase select-none flex items-center tracking-tight",
-            textSizeMap[size],
-            isDark ? "text-white" : "text-[#09090B] dark:text-white"
+            "font-display font-bold tracking-[-0.03em] leading-none transition-colors",
+            textSizes[size],
+            whiteInk ? "text-white" : "text-[#161B1D] group-hover:text-[#0D855C]"
           )}
         >
-          hire
-          <span className="relative inline-flex items-center">
-            <span className={isDark ? "text-[#A78BFA]" : "text-[#5B3FD9]"}>v</span>
-          </span>
-          ix
+          hirevix
         </span>
       )}
     </span>
@@ -108,11 +114,7 @@ export function HirevixLogo({
 
   if (href) {
     return (
-      <Link
-        href={href}
-        aria-label="Hirevix Home"
-        className="no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] rounded-[8px]"
-      >
+      <Link href={href} className="inline-flex items-center no-underline focus:outline-none">
         {content}
       </Link>
     );

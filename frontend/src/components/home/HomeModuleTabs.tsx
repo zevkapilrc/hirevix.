@@ -2,264 +2,238 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import {
   FileText,
+  FileSearch,
   Compass,
-  Mic,
+  Video,
   Briefcase,
-  GraduationCap,
-  Check,
+  BookOpen,
+  CheckCircle2,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 
-type ModuleTabId = "resume" | "career" | "interview" | "jobs" | "learning";
-
-interface ModuleItem {
-  id: ModuleTabId;
-  num: string;
-  label: string;
-  headline: string;
-  description: string;
-  href: string;
-  ctaLabel: string;
-  metricTag: string;
-  points: string[];
-  icon: React.ComponentType<{ className?: string }>;
-  previewRows: Array<{ label: string; value: string }>;
-}
-
-const MODULES: ModuleItem[] = [
+const TOOLKIT_MODULES = [
   {
-    id: "resume",
-    num: "01",
-    label: "Resume Studio",
-    headline: "Draft, audit, and export ATS-proof A4 resumes.",
-    description:
-      "Write with STAR bullet calibration, run 28 deterministic Workday & Greenhouse format checks, and export vector PDFs.",
-    href: "/resume",
-    ctaLabel: "Open Resume Hub",
-    metricTag: "28 Deterministic Checks",
-    points: [
-      "15 clean A4 templates free of multi-column parser traps",
-      "Line-by-line JD tailoring strictly grounded in real experience",
-      "2-pane drafting canvas engineered for distraction-free focus",
-    ],
+    id: "builder",
+    label: "Resume Builder",
     icon: FileText,
-    previewRows: [
-      { label: "Parser Safety", value: "100% Clean" },
-      { label: "Bullet Impact", value: "STAR Verified" },
-      { label: "Export Format", value: "A4 Vector PDF" },
+    title: "Start with a resume that passes both parsers and human eyes.",
+    desc: "Compose in a live dual-pane studio with recruiter-vetted typography, flexible A4 columns, and clean vector PDF export.",
+    bullets: [
+      "Real-time spacing and section balance controls",
+      "Match custom color accents cleanly without breaking ATS contrast",
+      "Import existing DOCX/PDF drafts in seconds",
     ],
+    href: "/resume/builder",
+    cta: "Launch Resume Builder",
+    metricLabel: "Vector Output",
+    metricValue: "A4 & US Letter PDF",
+    highlight: "99.4% Parser Readability",
   },
   {
-    id: "career",
-    num: "02",
-    label: "Career OS",
-    headline: "Compare roles, simulate skill gaps, and map next steps.",
-    description:
-      "Turn role targets into a weighted 6-dimensional readiness baseline with market compensation bands and skill proofs.",
-    href: "/career",
-    ctaLabel: "Open Career Studio",
-    metricTag: "6D Readiness Engine",
-    points: [
-      "What-If skill toggle previewing score lift before you study",
-      "Side-by-side comparison across engineering, product, and AI tracks",
-      "Shareable Proof-of-Skill Passport backed by real project artifacts",
+    id: "ats",
+    label: "ATS Checker",
+    icon: FileSearch,
+    title: "28 deterministic checks isolate every formatting and keyword trap.",
+    desc: "Pinpoint missing technical requirements, unquantified statements, and structural blind spots before submitting an application.",
+    bullets: [
+      "Objective deterministic score with zero AI score fabrication",
+      "Side-by-side extracted plaintext inspection",
+      "Priority fix list ranked by recruiter screening impact",
     ],
-    icon: Compass,
-    previewRows: [
-      { label: "Active Track", value: "AI Systems" },
-      { label: "Composite Fit", value: "6-Factor Rubric" },
-      { label: "Compensation View", value: "INR & USD" },
-    ],
+    href: "/resume/analyzer",
+    cta: "Check Your Resume Score",
+    metricLabel: "Diagnostic Depth",
+    metricValue: "28 Verified Rules",
+    highlight: "Workday & Greenhouse Audited",
   },
   {
     id: "interview",
-    num: "03",
-    label: "AI Interviewer",
-    headline: "Practice 1-on-1 HR & technical interviews cleanly.",
-    description:
-      "Run structured 6-stage voice, video, or text sessions with an experienced HR partner and autofetched engineering banks.",
+    label: "AI HR Interview",
+    icon: Video,
+    title: "Rehearse realistic 1-on-1 HR conversations tuned to your actual resume.",
+    desc: "Practice conversational voice or text interviews with adaptive follow-up questions, STAR clarity scoring, and pacing feedback.",
+    bullets: [
+      "HR interviewer asks specific questions referencing your past projects",
+      "Detailed rubric covering structure, conciseness, and confidence",
+      "Full curated STAR behavioral & role-specific question archive",
+    ],
     href: "/interview",
-    ctaLabel: "Open Interview Studio",
-    metricTag: "6-Stage Live Call",
-    points: [
-      "Autofetched questions across Coding, System Design, and STAR Behavioral",
-      "Natural 1-on-1 dialogue flow with zero mid-call UI interruptions",
-      "Immediate feedback across communication clarity and technical depth",
+    cta: "Start Live HR Practice",
+    metricLabel: "Feedback Style",
+    metricValue: "1-on-1 Adaptive Call",
+    highlight: "Real-Time Rubric Debrief",
+  },
+  {
+    id: "career",
+    label: "Career Twin OS",
+    icon: Compass,
+    title: "Visualize your 6-dimension promotion readiness and target transition plan.",
+    desc: "Synthesize resume strengths, interview fluency, and market expectations into a realistic step-by-step career trajectory.",
+    bullets: [
+      "Track concrete readiness benchmarks across target levels",
+      "Spot missing leadership or systems competencies early",
+      "Sync roadmap milestones directly with curated study tracks",
     ],
-    icon: Mic,
-    previewRows: [
-      { label: "Session Format", value: "Voice / Video / Text" },
-      { label: "Question Sync", value: "Live Online Feed" },
-      { label: "Rubric Output", value: "5 Dimensions" },
-    ],
+    href: "/career",
+    cta: "Open Career Twin OS",
+    metricLabel: "Readiness Axis",
+    metricValue: "6 Core Dimensions",
+    highlight: "Dynamic Skill Gap Telemetry",
   },
   {
     id: "jobs",
-    num: "04",
-    label: "Job Discovery",
-    headline: "Discover matched roles and track every application.",
-    description:
-      "Search aggregated openings ranked directly against your active resume skills alongside an integrated pipeline Kanban.",
-    href: "/jobs",
-    ctaLabel: "Explore Matched Jobs",
-    metricTag: "Multi-Provider Feed",
-    points: [
-      "Compatibility ranking tied to your active resume skills matrix",
-      "Filter cleanly across 20 domains, work modes, and countries",
-      "Direct transition from any opening into JD resume tailoring",
-    ],
+    label: "Job Radar",
     icon: Briefcase,
-    previewRows: [
-      { label: "Feed Coverage", value: "4 Live Providers" },
-      { label: "Skill Ranking", value: "Resume Grounded" },
-      { label: "Pipeline View", value: "Kanban Board" },
+    title: "Evaluate compatibility and organize active applications cleanly.",
+    desc: "Compare real open roles against your verified skills profile, prepare tailored cover letters, and manage pipeline status in one tracker.",
+    bullets: [
+      "Transparent skill compatibility breakdown for every saved job",
+      "One-click launch into Job Tailor before applying",
+      "Pipeline stage tracker from saved lead to final offer",
     ],
+    href: "/jobs",
+    cta: "Explore Job Radar",
+    metricLabel: "Application Flow",
+    metricValue: "Match + Track + Tailor",
+    highlight: "Zero Fabricated Listings",
   },
   {
     id: "learning",
-    num: "05",
     label: "Learning Hub",
-    headline: "Close verified skill gaps with structured tracks.",
-    description:
-      "Follow curated free technical coursework mapped to your missing role skills, quizzes, and portfolio capstones.",
+    icon: BookOpen,
+    title: "Close verified skill gaps with targeted technical and interview tracks.",
+    desc: "Follow practical study playlists linked directly to weaknesses surfaced inside your ATS analysis and mock HR sessions.",
+    bullets: [
+      "Curated topic milestones without overwhelming filler",
+      "Direct tie-in to role requirements you plan to apply for next",
+      "Track completion right inside your weekly workspace goals",
+    ],
     href: "/learning",
-    ctaLabel: "Browse Learning Hub",
-    metricTag: "Curated Pathways",
-    points: [
-      "Focused skill paths across AI/ML, Systems, Cloud, and Full-Stack",
-      "Interactive quizzes and practical capstone verification labs",
-      "Completed milestones sync straight to your Career Passport",
-    ],
-    icon: GraduationCap,
-    previewRows: [
-      { label: "Curated Library", value: "100+ Free Courses" },
-      { label: "Verification", value: "Quizzes & Labs" },
-      { label: "Passport Sync", value: "Automatic" },
-    ],
+    cta: "Browse Learning Hub",
+    metricLabel: "Focus Mode",
+    metricValue: "Gap-Linked Tracks",
+    highlight: "Integrated Study Progress",
   },
 ];
 
+/**
+ * HomeModuleTabs — Full-Bleed Dark (#161B1D) All-In-One Toolkit Switcher
+ * Vibrant Mint active pill selector driving an interactive showcase container.
+ */
 export function HomeModuleTabs() {
-  const [activeId, setActiveId] = useState<ModuleTabId>("resume");
-  const active = MODULES.find((m) => m.id === activeId) || MODULES[0];
-  const reduceMotion = useReducedMotion();
+  const [activeId, setActiveId] = useState("builder");
+  const active = TOOLKIT_MODULES.find((m) => m.id === activeId) || TOOLKIT_MODULES[0];
+  const ActiveIcon = active.icon;
 
   return (
     <section
-      id="platform-modules"
-      className="py-14 sm:py-20 bg-[#FAFAFB] dark:bg-[#0D0D12] border-b border-[#E4E4EA] dark:border-white/10 select-none text-left"
+      id="modules"
+      className="relative overflow-hidden bg-[#161B1D] py-16 sm:py-24 text-white"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#09090B] dark:text-white tracking-tight m-0">
-            Five connected workspaces under one roof.
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full blur-3xl opacity-20"
+        style={{
+          background: "radial-gradient(circle, rgba(45,192,141,0.45), rgba(101,84,192,0.35), transparent 72%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Section Heading */}
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[42px] leading-[1.12] text-white m-0">
+            One place to run your entire job search
           </h2>
-          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] m-0">
-            Select a module to inspect how data flows from resume audit to offer.
+          <p className="text-[15px] sm:text-[17px] text-white/70 m-0 leading-[1.6]">
+            Every tool connects seamlessly so your resume updates inform your ATS checks, mock HR rounds, and application pipeline.
           </p>
         </div>
 
-        {/* 4 / 8 Vertical Architecture Rail + Showcase Canvas */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Vertical Selector */}
-          <div className="lg:col-span-4 divide-y divide-[#E4E4EA] dark:divide-white/10 border-t border-b border-[#E4E4EA] dark:border-white/10">
-            {MODULES.map((mod) => {
-              const Icon = mod.icon;
-              const isSelected = mod.id === active.id;
-              return (
-                <button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => setActiveId(mod.id)}
-                  className={`relative w-full py-4 px-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer border-none ${
-                    isSelected
-                      ? "bg-white dark:bg-[#14141A] text-[#09090B] dark:text-white"
-                      : "bg-transparent text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.03]"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="module-rail-indicator"
-                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#5B3FD9]"
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 320, damping: 28 }
-                      }
-                    />
-                  )}
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono text-[11px] font-semibold text-[#71717A] shrink-0">
-                      {mod.num}
-                    </span>
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        isSelected ? "text-[#5B3FD9] dark:text-[#A78BFA]" : "text-[#71717A]"
-                      }`}
-                    />
-                    <span className="text-sm font-semibold truncate">{mod.label}</span>
-                  </div>
-                  <ArrowRight
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                      isSelected ? "text-[#09090B] dark:text-white translate-x-0" : "opacity-30 -translate-x-1"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right Workspace Specification Panel */}
-          <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4EA] dark:border-white/10 pb-5">
-              <div>
-                <div className="text-xs font-mono font-semibold text-[#5B3FD9] dark:text-[#A78BFA]">
-                  {active.metricTag}
-                </div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#09090B] dark:text-white tracking-tight mt-1 m-0">
-                  {active.headline}
-                </h3>
-              </div>
-              <Link
-                href={active.href}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8] text-white text-xs font-semibold transition-colors no-underline whitespace-nowrap"
+        {/* Interactive Mint Pill Tab Row */}
+        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2">
+          {TOOLKIT_MODULES.map((mod) => {
+            const Icon = mod.icon;
+            const isSelected = mod.id === active.id;
+            return (
+              <button
+                key={mod.id}
+                type="button"
+                onClick={() => setActiveId(mod.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] text-[13px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all border ${
+                  isSelected
+                    ? "bg-[#0D855C] text-white border-[#2DC08D] shadow-[0_6px_20px_rgba(13,133,92,0.35)]"
+                    : "bg-white/[0.06] hover:bg-white/[0.12] text-white/80 hover:text-white border-white/10"
+                }`}
               >
-                <span>{active.ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+                <Icon className="w-4 h-4" />
+                <span>{mod.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Module Content Stage */}
+        <div className="rounded-[20px] bg-[#1F2629] border border-white/12 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D855C]/20 border border-[#2DC08D]/40 text-[#6EE7B7] text-xs font-bold">
+              <ActiveIcon className="w-3.5 h-3.5" />
+              <span>{active.label}</span>
             </div>
 
-            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed m-0 max-w-2xl">
-              {active.description}
+            <h3 className="font-display font-bold text-[24px] sm:text-[32px] leading-[1.18] text-white m-0">
+              {active.title}
+            </h3>
+
+            <p className="text-[15px] text-white/75 leading-[1.65] m-0">
+              {active.desc}
             </p>
 
-            <ul className="space-y-2.5 list-none p-0 m-0">
-              {active.points.map((pt) => (
-                <li
-                  key={pt}
-                  className="flex items-start gap-2.5 text-sm text-[#09090B] dark:text-[#E4E4E7] font-medium"
-                >
-                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5 stroke-[2.5]" />
-                  <span>{pt}</span>
+            <ul className="space-y-2.5 p-0 m-0 list-none">
+              {active.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-[14px] text-white/90">
+                  <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-1" />
+                  <span>{b}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#E4E4EA] dark:border-white/10">
-              {active.previewRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="p-3.5 rounded-xl bg-[#FAFAFB] dark:bg-white/[0.03] border border-[#E4E4EA] dark:border-white/10"
-                >
-                  <div className="text-[11px] font-mono text-[#71717A]">{row.label}</div>
-                  <div className="text-sm font-bold text-[#09090B] dark:text-white mt-0.5">
-                    {row.value}
-                  </div>
-                </div>
-              ))}
+            <div className="pt-2">
+              <Link
+                href={active.href}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-[8px] bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-sm font-bold shadow-[0_8px_24px_rgba(13,133,92,0.34)] no-underline transition-colors"
+              >
+                <span>{active.cta}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Crisp Telemetry Highlight Card inside Dark Container */}
+          <div className="lg:col-span-5">
+            <div className="rounded-[16px] bg-white text-[#161B1D] p-6 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] space-y-4">
+              <div className="flex items-center justify-between border-b border-[#EDF1F5] pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#68767E]">
+                  {active.metricLabel}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECFDF7] text-[#0A6E4B] text-[11px] font-bold">
+                  <Sparkles className="w-3 h-3" />
+                  <span>Active Module</span>
+                </span>
+              </div>
+
+              <div className="font-display font-bold text-[22px] text-[#161B1D]">
+                {active.metricValue}
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1.5">
+                <div className="text-xs font-bold text-[#6554C0]">{active.highlight}</div>
+                <p className="text-xs text-[#47545B] m-0 leading-relaxed">
+                  Synced directly with Helix AI context and your central Hirevix workspace history.
+                </p>
+              </div>
             </div>
           </div>
         </div>

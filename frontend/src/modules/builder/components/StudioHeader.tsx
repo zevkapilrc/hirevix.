@@ -221,8 +221,8 @@ export function StudioHeader({
             className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90 no-underline"
             title="Hirevix Resume Studio"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#09090B] flex items-center justify-center text-white shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#0D855C] to-[#6554C0] flex items-center justify-center text-white shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-white" />
             </div>
             <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#09090B]">
               hirevix
@@ -369,7 +369,7 @@ export function StudioHeader({
             type="button"
             onClick={onDownloadPDF}
             disabled={isExportingPDF}
-            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#09090B] hover:bg-[#1F1F26] text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer border-none whitespace-nowrap disabled:opacity-60"
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none whitespace-nowrap disabled:opacity-60"
             title="Export A4 PDF"
           >
             {isExportingPDF ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
@@ -596,7 +596,7 @@ export function StudioHeader({
                 type="button"
                 onClick={() => onChangeZoom(80)}
                 className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border-none cursor-pointer transition-all ${
-                  zoom === 80 ? "bg-[#6941F5] text-white" : "bg-transparent text-[#64748B] hover:text-[#0F172A]"
+                  zoom === 80 ? "bg-[#0D855C] text-white" : "bg-transparent text-[#68767E] hover:text-[#161B1D]"
                 }`}
               >
                 Fit

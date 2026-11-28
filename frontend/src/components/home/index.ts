@@ -1,4 +1,5 @@
 export * from "./HomeHero";
+export * from "./HomeTemplatesCarousel";
 export * from "./HeroBackgroundVectors";
 export * from "./HomeCapabilities";
 export * from "./HomeModuleTabs";
@@ -8,6 +9,7 @@ export * from "./HomeInterviewPreparation";
 export * from "./HomeJobTracking";
 export * from "./HomeLearningSkills";
 export * from "./HomeHowItWorks";
+export * from "./HomeRoleExamples";
 export * from "./HomePricingSection";
 export * from "./HomeFaqSection";
 export * from "./HomeFinalCta";

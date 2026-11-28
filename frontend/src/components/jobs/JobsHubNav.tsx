@@ -102,8 +102,8 @@ export function JobsHubNav({
                 href={tab.href}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold transition-all no-underline ${
                   isActive
-                    ? "bg-[#09090B] text-white shadow-2xs"
-                    : "text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F7]"
+                    ? "bg-[#0D855C] text-white shadow-xs"
+                    : "text-[#47545B] hover:text-[#161B1D] hover:bg-[#F3F5F7]"
                 }`}
               >
                 <Icon size={14} className={isActive ? "text-white" : "text-[#71717A]"} />

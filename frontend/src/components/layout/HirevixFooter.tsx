@@ -1,313 +1,184 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck, Cpu, Lock } from "lucide-react";
-import { HirevixLogo } from "@/components/ui/HirevixLogo";
+import { ShieldCheck, Lock, Globe } from "lucide-react";
+import { HirevixLogo } from "@/src/components/ui/HirevixLogo";
 
 /**
- * Hyrevix Universal Master Footer (Phase 1 Specification)
- * Dark ink-950 canvas (#120D2B) · Fixed noise grain overlay · 5-Column Hierarchy
- * Giant faint outlined "HYREVIX" wordmark clipped at bottom (6% white opacity)
+ * HirevixFooter — Airy Warm Light Slate (#F3F5F7) Editorial Footer
+ * High contrast Contrast separation below the dark Emerald-Charcoal bottom CTA.
  */
 export function HirevixFooter() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim() && email.includes("@")) {
-      setSubscribed(true);
-      setEmail("");
-    }
-  };
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#09090B] text-white border-t border-white/10 select-none overflow-x-clip overflow-y-hidden text-left max-w-full">
-      {/* Subtle architectural top spotlight */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] max-w-full h-[220px] bg-[#5B3FD9]/10 blur-[110px] pointer-events-none -z-10 overflow-hidden"
-        aria-hidden="true"
-      />
-
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-8 relative z-10">
-        {/* ── Top Newsletter & Value Proposition Row ── */}
-        <div className="pb-9 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="max-w-xl">
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight m-0">
-              Your career deserves <span className="text-[#A78BFA]">more</span> than a static resume.
-            </h2>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] mt-2 leading-relaxed m-0">
-              Deterministic ATS telemetry, engineering salary benchmarks, and STAR interview prompts delivered cleanly. Zero spam.
+    <footer className="bg-[#F3F5F7] text-[#161B1D] border-t border-[#E2E8F0]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-14 sm:pb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 pb-10 border-b border-[#E2E8F0]">
+          {/* Brand Column */}
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2 space-y-4">
+            <HirevixLogo size="md" href="/" isDark={false} />
+            <p className="text-[13.5px] leading-relaxed text-[#47545B] max-w-xs m-0">
+              AI career operating system combining recruiter-approved resume templates,
+              28 deterministic ATS checks, and realistic 1-on-1 mock HR interviews.
             </p>
-          </div>
-
-          {/* Email Capture Form */}
-          <div className="w-full lg:w-auto">
-            {subscribed ? (
-              <div className="inline-flex items-center gap-2 px-4 py-3 rounded-[10px] bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>You are subscribed. We only send evidence-backed product releases.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your work or student email"
-                  required
-                  aria-label="Email address for career intelligence updates"
-                  className="w-full sm:w-80 px-4 py-2.5 rounded-[10px] bg-white/[0.06] border border-white/12 text-white placeholder-[#A1A1AA] text-xs focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]/40 focus:border-[#7C5CFF] transition-all"
-                />
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-[10px] bg-white hover:bg-[#F4F4F7] active:scale-[0.98] text-[#09090B] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer shrink-0"
-                >
-                  <span>Subscribe</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-
-        {/* ── 5 Strict Master Columns ── */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8 py-10 border-b border-white/10 text-xs">
-          
-          {/* Column 1: Brand & Promise */}
-          <div className="col-span-2 md:col-span-1 space-y-3.5">
-            <HirevixLogo size="md" href="/" isDark={true} />
-            <p className="text-xs text-ink-300 leading-relaxed">
-              Hirevix is the AI Career Operating System guiding every step from ATS resume scoring to 1-on-1 interviews and job discovery.
-            </p>
-            <div className="flex items-center gap-3 pt-2">
-              {/* Monogram/SVG Social Icons */}
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="in (LinkedIn)"
-                className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-violet-400 text-ink-300 hover:text-white flex items-center justify-center transition-colors text-[11px] font-bold"
-              >
-                in
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="𝕏 (X / Twitter)"
-                className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-violet-400 text-ink-300 hover:text-white flex items-center justify-center transition-colors text-[11px] font-bold"
-              >
-                𝕏
-              </a>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="git (GitHub)"
-                className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-violet-400 text-ink-300 hover:text-white flex items-center justify-center transition-colors text-[11px] font-bold"
-              >
-                git
-              </a>
+            <div className="flex items-center gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-semibold text-[#0A6E4B]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0D855C]" />
+                <span>Verified ATS Engine</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-semibold text-[#5241AD]">
+                <Lock className="w-3.5 h-3.5 text-[#6554C0]" />
+                <span>Private Docs</span>
+              </span>
             </div>
           </div>
 
-          {/* Column 2: Product Ecosystem */}
+          {/* Column 1: Resume Tools */}
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-400 block mb-4">
-              Product Suite
-            </span>
-            <ul className="space-y-2.5 list-none p-0 m-0">
+            <h3 className="text-[12px] font-bold uppercase tracking-wider text-[#161B1D] mb-3.5">
+              Resume
+            </h3>
+            <ul className="space-y-2.5 text-[13px] p-0 m-0 list-none">
               <li>
-                <Link href="/resume/builder" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Resume Builder
+                <Link href="/resume/builder" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  AI Resume Builder
                 </Link>
               </li>
               <li>
-                <Link href="/resume/analyzer" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  ATS Scanner (28-Point)
+                <Link href="/templates" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Resume Templates
                 </Link>
               </li>
               <li>
-                <Link href="/resume/tailor" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Resume Tailoring
+                <Link href="/resume/analyzer" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  ATS Resume Checker
                 </Link>
               </li>
               <li>
-                <Link href="/templates/resume" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  15 ATS Templates
+                <Link href="/resume/tailor" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  One-Click Job Tailor
                 </Link>
               </li>
               <li>
-                <Link href="/career/roadmap" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Career Roadmap
-                </Link>
-              </li>
-              <li>
-                <Link href="/interview/mock" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Mock Interview
-                </Link>
-              </li>
-              <li>
-                <Link href="/jobs/tracker" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Application Kanban
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  All Career Tools
+                <Link href="/resume/cover-letter" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Cover Letter Builder
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Resources & Telemetry */}
+          {/* Column 2: Career & Prep */}
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-400 block mb-4">
-              Resources
-            </span>
-            <ul className="space-y-2.5 list-none p-0 m-0">
+            <h3 className="text-[12px] font-bold uppercase tracking-wider text-[#161B1D] mb-3.5">
+              Career Platform
+            </h3>
+            <ul className="space-y-2.5 text-[13px] p-0 m-0 list-none">
               <li>
-                <Link href="/resources" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  ATS Scanner Specs
+                <Link href="/career" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Career Twin OS
                 </Link>
               </li>
               <li>
-                <Link href="/career/explorer" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Role Taxonomy &amp; Levels
+                <Link href="/interview" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  1-on-1 AI HR Interview
                 </Link>
               </li>
               <li>
-                <Link href="/interview/questions" className="text-ink-300 hover:text-white transition-colors no-underline">
+                <Link href="/interview/questions" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
                   STAR Question Bank
                 </Link>
               </li>
               <li>
-                <Link href="/learning/paths" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Curated Learning Paths
+                <Link href="/jobs" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Job Match Radar
                 </Link>
               </li>
               <li>
-                <Link href="/design-system" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Design System Specimen
+                <Link href="/learning/paths" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Curated Learning Paths
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Company & Institutional */}
+          {/* Column 3: Company */}
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-400 block mb-4">
-              Company
-            </span>
-            <ul className="space-y-2.5 list-none p-0 m-0">
+            <h3 className="text-[12px] font-bold uppercase tracking-wider text-[#161B1D] mb-3.5">
+              Hirevix
+            </h3>
+            <ul className="space-y-2.5 text-[13px] p-0 m-0 list-none">
               <li>
-                <Link href="/about" className="text-ink-300 hover:text-white transition-colors no-underline">
+                <Link href="/about" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Pricing (Free vs Pro)
+                <Link href="/pricing" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Pricing Plans
                 </Link>
               </li>
               <li>
-                <Link href="/organizations/universities" className="text-ink-300 hover:text-white transition-colors no-underline">
+                <Link href="/organizations/universities" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
                   For Universities
                 </Link>
               </li>
               <li>
-                <Link href="/organizations/enterprises" className="text-ink-300 hover:text-white transition-colors no-underline">
+                <Link href="/organizations/enterprises" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
                   For Enterprises
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-ink-300 hover:text-white transition-colors no-underline">
-                  Help Center &amp; Support
+                <Link href="/contact" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Help &amp; Support
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 5: Legal & Security Baseline */}
+          {/* Column 4: Legal & Standards */}
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-400 block mb-4">
-              Legal &amp; Trust
-            </span>
-            <ul className="space-y-2.5 list-none p-0 m-0">
+            <h3 className="text-[12px] font-bold uppercase tracking-wider text-[#161B1D] mb-3.5">
+              Legal &amp; Craft
+            </h3>
+            <ul className="space-y-2.5 text-[13px] p-0 m-0 list-none">
               <li>
-                <Link href="/privacy" className="text-ink-300 hover:text-white transition-colors no-underline">
+                <Link href="/privacy" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="text-ink-300 hover:text-white transition-colors no-underline">
+                <Link href="/terms" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/refund" className="text-ink-300 hover:text-white transition-colors no-underline">
+                <Link href="/refund" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
                   Refund Policy
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="text-ink-400 hover:text-white transition-colors flex items-center gap-1.5 no-underline">
-                  <ShieldCheck className="w-3.5 h-3.5 text-violet-400 shrink-0" />
-                  <span>Encrypted Data Storage</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="text-ink-400 hover:text-white transition-colors flex items-center gap-1.5 no-underline">
-                  <Lock className="w-3.5 h-3.5 text-violet-400 shrink-0" />
-                  <span>We Never Sell Your Data</span>
+                <Link href="/design-system" className="text-[#47545B] hover:text-[#0D855C] transition-colors no-underline">
+                  Design System
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* ── Bottom Bar: Copyright & Verified Status ── */}
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-400 font-sans">
-          <div className="flex items-center gap-3 text-center md:text-left">
-            <span>&copy; {new Date().getFullYear()} Hirevix Technologies Inc. All rights reserved.</span>
+        {/* Bottom Copyright & Standards Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12.5px] text-[#68767E]">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span>&copy; {year} Hirevix. All rights reserved.</span>
+            <span className="hidden sm:inline">&middot;</span>
+            <span>Built for verifiable career intelligence.</span>
           </div>
-
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-2 text-[11px]">
-            <Link href="/maintenance" className="inline-flex items-center gap-1.5 text-ink-300 hover:text-white transition-colors no-underline">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              <span>Platform Health</span>
-            </Link>
-            <span className="hidden sm:inline">&bull;</span>
-            <span className="flex items-center gap-1 text-ink-300">
-              <Cpu className="w-3 h-3 text-violet-400 shrink-0" />
-              <span>Deterministic ATS Engine</span>
-            </span>
-            <span className="hidden sm:inline">&bull;</span>
-            <span className="text-ink-300">UPI &amp; Card Secure</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-[#161B1D] font-medium">
+            <Globe className="w-3.5 h-3.5 text-[#0D855C]" />
+            <span>English (Global A4 &amp; US Letter)</span>
           </div>
         </div>
-      </div>
-
-      {/* ── Giant Faint Outlined Wordmark Clipped at Bottom (6% opacity) ── */}
-      <div
-        className="w-full max-w-full flex justify-center overflow-hidden pointer-events-none select-none -mb-6 sm:-mb-10 lg:-mb-14"
-        aria-hidden="true"
-      >
-        <span
-          className="text-[90px] sm:text-[130px] md:text-[150px] lg:text-[220px] font-black tracking-widest text-transparent leading-none max-w-full overflow-hidden text-center block"
-          style={{
-            WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.06)",
-            fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif',
-          }}
-        >
-          HIREVIX
-        </span>
       </div>
     </footer>
   );

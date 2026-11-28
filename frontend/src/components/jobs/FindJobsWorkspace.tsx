@@ -349,7 +349,7 @@ export function FindJobsWorkspace() {
 
       {/* ── 02. GLOBAL HERO SEARCH & INTELLIGENCE HEADER ── */}
       <div className="bg-white rounded-2xl border border-[#E4E4EA] p-4 sm:p-6 shadow-[0_1px_2px_rgba(9,9,11,0.04)] space-y-4 relative isolate overflow-hidden">
-        <HomeHeroBackdrop />
+        <HomeHeroBackdrop mode="mesh" />
 
         <div className="relative z-10 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -454,7 +454,7 @@ export function FindJobsWorkspace() {
             {/* Search Submit Button */}
             <button
               type="submit"
-              className="w-full lg:w-auto px-7 py-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-bold font-['General_Sans',sans-serif] transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+              className="w-full lg:w-auto px-7 py-3 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs sm:text-sm font-bold font-['General_Sans',sans-serif] transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"
             >
               <span>Search Opportunities</span>
               <ChevronRight size={15} />

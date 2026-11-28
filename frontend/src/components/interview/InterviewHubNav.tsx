@@ -94,8 +94,8 @@ export function InterviewHubNav({
               href={tab.href}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[9px] font-sans text-xs font-semibold transition-all no-underline shrink-0 border ${
                 isActive
-                  ? "bg-[#09090B] text-white border-[#09090B] shadow-2xs"
-                  : "bg-white text-[#52525B] border-[#E4E4EA] hover:text-[#09090B] hover:bg-[#F4F4F7]"
+                  ? "bg-[#0D855C] text-white border-[#0D855C] shadow-xs"
+                  : "bg-white text-[#47545B] border-[#E2E8F0] hover:text-[#161B1D] hover:bg-[#F3F5F7]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />

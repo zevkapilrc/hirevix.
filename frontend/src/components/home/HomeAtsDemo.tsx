@@ -2,188 +2,186 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { ResumeSheet } from "@/src/components/ui/ResumeSheet";
+import { ArrowRight, CheckCircle2, Sparkles, SlidersHorizontal, AlertCircle } from "lucide-react";
 
-type CategoryId = "structure" | "keywords" | "impact" | "verbs";
-
-interface CategoryData {
-  id: CategoryId;
-  label: string;
-  score: number;
-  checks: string[];
-}
-
-const CATEGORIES: CategoryData[] = [
+const SAMPLE_CHECKS = [
   {
-    id: "structure",
-    label: "Vector Layout & Parseability",
-    score: 100,
-    checks: [
-      "Single-column vector text stream verified",
-      "Standard 0.75-inch printable margins",
-      "Zero nested table or text-box traps",
-      "Canonical machine-readable section headers",
-    ],
-  },
-  {
-    id: "keywords",
-    label: "Keywords & Skill Fit",
-    score: 94,
-    checks: [
-      "14 of 15 target JD keywords verified",
-      "Acronym normalization active (K8s, Go)",
-      "Zero invisible keyword padding",
-      "Role-contextual skill term frequency",
-    ],
+    id: "parse",
+    title: "ATS Parse Rate",
+    score: "98%",
+    status: "pass" as const,
+    detail: "Single-column heading hierarchy verified across Workday, Greenhouse, and Lever.",
   },
   {
     id: "impact",
-    label: "STAR Accomplishments & Metrics",
-    score: 88,
-    checks: [
-      "11 of 12 bullets follow STAR structure",
-      "Latency and scale figures preserved accurately",
-      "Clear ownership before measurable outcome",
-      "Evidence grounded without fabricated claims",
-    ],
+    title: "Quantified Impact Metrics",
+    score: "8/9 bullets",
+    status: "pass" as const,
+    detail: "Revenue, latency, and team scale figures detected with zero unverified exaggerations.",
   },
   {
-    id: "verbs",
-    label: "Action Verbs & Density",
-    score: 92,
-    checks: [
-      "Direct leadership and build verbs first",
-      "Zero passive phrasing",
-      "Tight 18-24 word scannable line density",
-      "Verified reverse-chronological timeline",
-    ],
+    id: "keywords",
+    title: "Role Keyword Alignment",
+    score: "16/18 matched",
+    status: "warn" as const,
+    detail: "Consider surfacing distributed caching and OpenTelemetry in Senior Lead role bullets.",
   },
 ];
 
+/**
+ * HomeAtsDemo — Deep Charcoal Slate (#2B3338) ATS Showcase Band
+ * Direct structural homage to Enhancv's full-bleed dark slate ATS showcase.
+ */
 export function HomeAtsDemo() {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryId>("impact");
-  const activeCategory =
-    CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
+  const [activeCheck, setActiveCheck] = useState("parse");
 
   return (
-    <section className="py-14 sm:py-20 bg-[#FAFAFB] dark:bg-[#0D0D12] border-b border-[#E4E4EA] dark:border-white/10 select-none text-left">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#09090B] dark:text-white tracking-tight m-0">
-            See how enterprise ATS engines read your document.
-          </h2>
-          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] m-0">
-            Inspect layout parsing, keyword fit, and bullet quantification deterministically.
-          </p>
-        </div>
+    <section
+      id="ats-showcase"
+      className="relative overflow-hidden bg-enhancv-charcoal-band py-16 sm:py-24 text-white"
+    >
+      {/* Subtle Concentric Orbital Rings behind the resume sheet */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 600"
+        className="hidden lg:block pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 w-[580px] h-[580px] text-white/[0.04]"
+        fill="none"
+      >
+        <circle cx="300" cy="300" r="140" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="300" cy="300" r="210" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 8" />
+        <circle cx="300" cy="300" r="280" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
 
-        {/* Clean Drafting Mat vs Heuristic Matrix */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left: Drafting Mat + A4 Resume */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#EFEFF3] dark:bg-[#14141A] border border-[#E4E4EA] dark:border-white/10 p-5 sm:p-7 flex justify-center">
-            <Link
-              href="/resume/analyzer"
-              className="max-w-sm w-full block no-underline cursor-pointer group"
-              title="Launch 28-point ATS audit"
-            >
-              <ResumeSheet
-                name="Arjun Venkat"
-                role="Staff Systems Engineer"
-                score={94}
-                isScanning={true}
-                className="group-hover:-translate-y-0.5 transition-transform"
-              />
-            </Link>
-          </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* LEFT: Crisp White Copy & Mint CTA on Deep Charcoal Slate */}
+          <div className="lg:col-span-6 space-y-6 text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#6EE7B7] text-xs font-semibold">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Deterministic ATS Engine</span>
+            </div>
 
-          {/* Right: Interactive Heuristic Breakdown */}
-          <div className="lg:col-span-7 space-y-5">
-            {/* Clickable Diagnostic Rows */}
-            <div className="rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 divide-y divide-[#E4E4EA] dark:divide-white/10 overflow-hidden shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
-              <div className="px-5 py-3.5 bg-[#FAFAFB] dark:bg-white/[0.02] flex items-center justify-between text-xs">
-                <span className="font-mono font-semibold uppercase tracking-wider text-[#71717A]">
-                  Deterministic Rubric Categories
-                </span>
-                <span className="font-mono font-bold text-[#059669]">
-                  Aggregate: 94 / 100
-                </span>
-              </div>
+            <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[40px] leading-[1.12] text-white">
+              Resumes optimized for Applicant Tracking Systems (ATS)
+            </h2>
 
-              {CATEGORIES.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
+            <p className="text-[15px] sm:text-[17px] leading-[1.65] text-white/75 max-w-xl">
+              We audit every layout against 28 real parsing rules used by modern recruiting systems
+              so your achievements reach human hiring managers cleanly instead of getting garbled
+              in table columns.
+            </p>
+
+            {/* Interactive Check Pill Switcher */}
+            <div className="space-y-2.5 pt-1">
+              {SAMPLE_CHECKS.map((chk) => {
+                const selected = activeCheck === chk.id;
                 return (
                   <button
-                    key={cat.id}
+                    key={chk.id}
                     type="button"
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer border-none transition-colors ${
-                      isSelected
-                        ? "bg-[#F4F3FF] dark:bg-[#19172E]"
-                        : "bg-white dark:bg-[#111115] hover:bg-[#FAFAFB] dark:hover:bg-white/[0.03]"
+                    onClick={() => setActiveCheck(chk.id)}
+                    className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
+                      selected
+                        ? "bg-white/12 border-[#2DC08D]/60 shadow-sm"
+                        : "bg-white/[0.04] border-white/10 hover:bg-white/[0.08]"
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`w-2 h-2 rounded-full shrink-0 ${
-                          isSelected ? "bg-[#5B3FD9]" : "bg-[#D4D4DD] dark:bg-white/20"
-                        }`}
-                      />
-                      <span
-                        className={`text-sm font-semibold truncate ${
-                          isSelected
-                            ? "text-[#09090B] dark:text-white"
-                            : "text-[#3F3F46] dark:text-[#D4D4D8]"
-                        }`}
-                      >
-                        {cat.label}
-                      </span>
+                    {chk.status === "pass" ? (
+                      <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 text-[#FBBF24] shrink-0 mt-0.5" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[13.5px] font-bold text-white">{chk.title}</span>
+                        <span className="text-[12px] font-mono font-bold text-[#6EE7B7]">
+                          {chk.score}
+                        </span>
+                      </div>
+                      <p className="text-[12.5px] text-white/70 mt-0.5 m-0 leading-snug">
+                        {chk.detail}
+                      </p>
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#09090B] dark:text-white tabular-nums shrink-0">
-                      {cat.score}%
-                    </span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Active Category Check Output */}
-            <div className="rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 p-5 space-y-3.5 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#09090B] dark:text-white">
-                  Audited Checks: <span className="text-[#5B3FD9] dark:text-[#A78BFA]">{activeCategory.label}</span>
-                </span>
-                <span className="font-mono font-semibold text-[#059669]">
-                  {activeCategory.score}% Passing
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                {activeCategory.checks.map((check) => (
-                  <div
-                    key={check}
-                    className="p-3 rounded-xl bg-[#FAFAFB] dark:bg-white/[0.03] border border-[#E4E4EA] dark:border-white/10 flex items-center gap-2"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0" />
-                    <span className="font-medium text-[#09090B] dark:text-[#E4E4E7]">{check}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="pt-2">
               <Link
                 href="/resume/analyzer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8] text-white font-semibold text-xs transition-colors no-underline"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[8px] bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-[14px] font-bold shadow-[0_8px_24px_rgba(13,133,92,0.34)] transition-all no-underline"
               >
-                <span>Analyze Your Resume</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Build an ATS-Friendly Resume</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                href="/resume/builder"
-                className="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-[10px] bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 text-[#09090B] dark:text-white font-semibold text-xs hover:bg-[#F4F4F7] transition-colors no-underline"
-              >
-                <span>Build Your Resume</span>
-              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT: Crisp Floating White ATS Inspector Card + Live Highlighter Badges */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative rounded-[18px] bg-white text-[#161B1D] p-5 sm:p-6 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.45)] border border-white/20">
+              {/* Inspector Header */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDF1F5] pb-4 mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#ECFDF7] border border-[#B8EED8] flex items-center justify-center font-display font-bold text-[17px] text-[#0A6E4B]">
+                    94
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#68767E]">
+                      Deterministic Score
+                    </div>
+                    <div className="text-sm font-bold text-[#161B1D]">
+                      Senior Product Designer Resume.pdf
+                    </div>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF7] text-[#0A6E4B] text-xs font-bold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>ATS Optimal</span>
+                </span>
+              </div>
+
+              {/* Document Highlight Preview */}
+              <div className="rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] p-4 space-y-3 text-left">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#68767E] uppercase tracking-wider">
+                  <span>Extracted Plaintext Reading Order</span>
+                  <span className="text-[#0A6E4B]">Linear Stream Verified</span>
+                </div>
+
+                <div className="p-3 rounded-lg bg-white border border-[#E2E8F0] space-y-2 text-[12px] text-[#161B1D]">
+                  <div className="font-bold">Work Experience</div>
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="m-0 text-[#47545B] leading-relaxed">
+                      <span className="bg-[#D1FAE5] text-[#064E3B] px-1 rounded font-semibold">
+                        Redesigned checkout onboarding
+                      </span>{" "}
+                      across iOS and Web surfaces, cutting drop-off by{" "}
+                      <span className="bg-[#EDE9FE] text-[#4C1D95] px-1 rounded font-semibold">
+                        31% in Q3
+                      </span>
+                      .
+                    </p>
+                    <span className="shrink-0 px-2 py-0.5 rounded bg-[#ECFDF7] text-[#0A6E4B] text-[10px] font-bold">
+                      +12 pts
+                    </span>
+                  </div>
+                </div>
+
+                {/* Progress Bar Diagnostics */}
+                <div className="grid grid-cols-3 gap-2.5 pt-1">
+                  {[
+                    { label: "Formatting", val: "100%" },
+                    { label: "Impact Verbs", val: "92%" },
+                    { label: "Keywords", val: "89%" },
+                  ].map((m) => (
+                    <div key={m.label} className="p-2.5 rounded-lg bg-white border border-[#E2E8F0]">
+                      <div className="text-[10px] font-semibold text-[#68767E]">{m.label}</div>
+                      <div className="text-[15px] font-bold text-[#161B1D] mt-0.5">{m.val}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

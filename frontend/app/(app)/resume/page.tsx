@@ -206,7 +206,7 @@ export default function ResumeHubPage() {
 
         {/* ── 01. COMPACT EXECUTIVE HERO ── */}
         <section className="relative isolate py-8 sm:py-12 overflow-hidden bg-white border-b border-[#E4E4EA]">
-          <HomeHeroBackdrop />
+          <HomeHeroBackdrop mode="mesh" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -229,7 +229,7 @@ export default function ResumeHubPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <Link
                     href="/resume/builder"
-                    className="group p-4 rounded-2xl bg-[#09090B] hover:bg-[#1F1F26] text-white shadow-sm hover:shadow-md transition-all no-underline flex flex-col justify-between"
+                    className="group p-4 rounded-2xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white shadow-[0_8px_22px_rgba(13,133,92,0.22)] hover:shadow-[0_12px_28px_rgba(13,133,92,0.3)] transition-all no-underline flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
