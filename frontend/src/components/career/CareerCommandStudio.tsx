@@ -685,29 +685,28 @@ export function CareerCommandStudio() {
       />
 
       {/* ── 02. EXECUTIVE HERO & LIVE DIGITAL TWIN CARD ── */}
-      <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 lg:p-10 shadow-xs">
+      <section className="relative isolate overflow-hidden rounded-2xl bg-white border border-[#E4E4EA] p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
         <HomeHeroBackdrop />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column */}
           <div className="lg:col-span-7 flex flex-col items-start space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>Career Operating System &bull; Grounded Telemetry</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[#52525B] font-mono text-[11px] font-semibold uppercase tracking-wider">
+              <span>Career Operating System</span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="font-['Satoshi',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#17143F] tracking-tight leading-[1.08] m-0">
+              <h1 className="font-['Satoshi',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#09090B] tracking-tight leading-[1.08] m-0">
                 Architect Your Next{" "}
-                <span className="text-[#6941F5]">Career Move.</span>
+                <span className="text-[#5B3FD9]">Career Move.</span>
               </h1>
-              <p className="text-sm sm:text-base text-[#51607A] max-w-xl leading-relaxed m-0">
+              <p className="text-sm sm:text-base text-[#52525B] max-w-xl leading-relaxed m-0">
                 Calibrate your target role, simulate closing skill gaps, benchmark market pay, and validate readiness with verifiable proof.
               </p>
             </div>
 
             {/* Target Role Calibrator Bar */}
-            <div className="w-full max-w-xl p-3.5 rounded-2xl bg-white/95 border border-[#E9E2FF] shadow-2xs space-y-3">
+            <div className="w-full max-w-xl p-3.5 rounded-xl bg-white/95 border border-[#E4E4EA] shadow-2xs space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                 <div className="flex-1">
                   <label

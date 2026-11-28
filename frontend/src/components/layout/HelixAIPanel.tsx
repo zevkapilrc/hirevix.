@@ -791,63 +791,39 @@ export default function HelixAIPanel() {
                   <Send size={12} />
                 </button>
               </div>
-              <div className="flex items-center justify-between mt-1 px-1 text-[9px] text-[#94A3B8] font-mono">
+              <div className="flex items-center justify-between mt-1 px-1 text-[9px] text-[#71717A] font-mono">
                 <span>Enter to send · Shift+Enter newline</span>
-                <span>Hyrevix Intelligence</span>
+                <span>Hirevix Intelligence</span>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* ── FLOATING TRIGGER PILL (PREMIUM OBSIDIAN + VIOLET AI DOCK) ── */}
+      {/* ── FLOATING TRIGGER PILL (COMPACT OBSIDIAN AI DOCK) ── */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.88, y: 10 }}
+            initial={{ opacity: 0, scale: 0.9, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.88, y: 10 }}
+            exit={{ opacity: 0, scale: 0.9, y: 8 }}
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => openHelix()}
-            className="group relative overflow-hidden flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-[#0D0A24]/95 backdrop-blur-md text-white border border-[#A78BFA]/35 shadow-[0_14px_34px_-6px_rgba(23,20,63,0.58),0_0_0_1px_rgba(167,139,250,0.18)] hover:border-[#C4B5FD]/60 hover:shadow-[0_18px_40px_-6px_rgba(105,65,245,0.48)] cursor-pointer transition-all duration-200 pointer-events-auto"
+            className="group relative overflow-hidden flex items-center gap-2 px-3 py-2 rounded-full bg-[#09090B]/95 backdrop-blur-md text-white border border-white/15 shadow-[0_12px_30px_-6px_rgba(9,9,11,0.45)] hover:border-[#7C5CFF]/60 hover:shadow-[0_16px_36px_-6px_rgba(91,63,217,0.38)] cursor-pointer transition-all duration-200 pointer-events-auto"
             aria-label="Open Helix AI Copilot"
           >
-            {/* Subtle hover specular sweep */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent"
-            />
-
-            {/* Bespoke Sapphire-Violet AI Emblem */}
-            <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-[#7C5CFF] via-[#6941F5] to-[#4322C7] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(105,65,245,0.45)] shrink-0">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-4 h-4 text-white"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 2.5L14.3 9.7L21.5 12L14.3 14.3L12 21.5L9.7 14.3L2.5 12L9.7 9.7L12 2.5Z"
-                  fill="currentColor"
-                />
-                <circle cx="18.2" cy="5.8" r="1.35" fill="#DDD6FE" />
-              </svg>
+            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#5B3FD9] text-white shrink-0">
+              <Sparkles className="w-3.5 h-3.5" />
             </span>
 
-            <span className="flex flex-col items-start leading-none text-left">
-              <span className="text-[12.5px] font-extrabold tracking-tight text-white flex items-center gap-1.5">
-                <span>Ask Helix</span>
-                <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#6941F5]/30 border border-[#A78BFA]/35 text-[#DDD6FE]">
-                  AI
-                </span>
-              </span>
-              <span className="text-[10px] font-medium text-[#BDB6E8] mt-0.5 hidden sm:inline">
-                Ask anything · Instant answers
-              </span>
+            <span className="text-[12px] font-semibold tracking-tight text-white">
+              Ask Helix
             </span>
 
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] ml-0.5 shrink-0" />
+            <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-[#D4C8FF]">
+              AI
+            </span>
           </motion.button>
         )}
       </AnimatePresence>

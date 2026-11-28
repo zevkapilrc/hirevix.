@@ -8,7 +8,7 @@ export type CardAreaTint = "lavender" | "mint" | "peach" | "sky" | "none";
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "default" | "elevated" | "tinted" | "interactive";
   area?: CardAreaTint;
-  radius?: "10" | "14" | "20" | "28";
+  radius?: "10" | "14" | "16" | "20" | "28";
   padding?: "none" | "sm" | "md" | "lg";
   hoverLift?: boolean;
   hoverEffect?: boolean;
@@ -16,16 +16,20 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function IconChip({ icon: Icon, className = "" }: { icon: any; className?: string }) {
   return (
-    <div className={cn("w-8 h-8 rounded-lg bg-[#EFEAFF] dark:bg-[#211B44] text-[#5B3DF5] dark:text-[#A78BFA] flex items-center justify-center shrink-0", className)}>
+    <div
+      className={cn(
+        "w-8 h-8 rounded-[9px] bg-[#F4F4F7] dark:bg-white/10 text-[#09090B] dark:text-white border border-[#E4E4EA] dark:border-white/10 flex items-center justify-center shrink-0",
+        className
+      )}
+    >
       <Icon className="w-4 h-4" />
     </div>
   );
 }
 
 /**
- * Hyrevix Canonical Card Primitive
- * Clean white surface, 1px line border, single soft purple shadow
- * Area tints strictly for product pillar coding (lavender, mint, peach, sky)
+ * Hirevix Atelier Card Primitive
+ * Neutral porcelain surface, 1px hairline border (#E4E4EA), crisp elevation
  */
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   (
@@ -33,7 +37,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       className,
       variant = "default",
       area = "none",
-      radius = "20",
+      radius = "16",
       padding = "md",
       hoverLift = false,
       children,
@@ -44,8 +48,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     const radiusStyles = {
       "10": "rounded-[10px]",
       "14": "rounded-[14px]",
+      "16": "rounded-[16px]",
       "20": "rounded-[20px]",
-      "28": "rounded-[28px]",
+      "28": "rounded-[24px]",
     }[radius];
 
     const paddingStyles = {
@@ -56,19 +61,21 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     }[padding];
 
     const areaStyles = {
-      none: "bg-white dark:bg-[#15112B]",
-      lavender: "bg-[#F1ECFF] dark:bg-[#241C4A] border-[#E6E1F6] dark:border-[#2A2254]",
-      mint: "bg-[#E6F7F0] dark:bg-[#0E2E23] border-[#C3EEDD] dark:border-[#1A4B3A]",
-      peach: "bg-[#FFF0E8] dark:bg-[#381F17] border-[#FFE0D0] dark:border-[#522D22]",
-      sky: "bg-[#E8F1FF] dark:bg-[#132442] border-[#D1E3FF] dark:border-[#1E3660]",
+      none: "bg-white dark:bg-[#111115]",
+      lavender: "bg-[#F4F3FF] dark:bg-[#19172E] border-[#E4E0F8] dark:border-white/10",
+      mint: "bg-[#ECFDF5] dark:bg-[#0B251C] border-[#C3EEDD] dark:border-emerald-900/40",
+      peach: "bg-[#FAFAFB] dark:bg-[#18181D] border-[#E4E4EA] dark:border-white/10",
+      sky: "bg-[#F4F4F7] dark:bg-[#14161F] border-[#E4E4EA] dark:border-white/10",
     }[area];
 
     const variantStyles = {
-      default: "border border-[#E6E1F6] dark:border-[#2A2254] shadow-[0_4px_20px_-2px_rgba(91,61,245,0.06)]",
-      elevated: "border border-[#E6E1F6] dark:border-[#2A2254] shadow-[0_12px_30px_-4px_rgba(91,61,245,0.12)]",
+      default:
+        "border border-[#E4E4EA] dark:border-white/10 shadow-[0_1px_2px_rgba(9,9,11,0.04)]",
+      elevated:
+        "border border-[#E4E4EA] dark:border-white/10 shadow-[0_10px_28px_-8px_rgba(9,9,11,0.09)]",
       tinted: "border",
       interactive:
-        "border border-[#E6E1F6] dark:border-[#2A2254] shadow-[0_4px_20px_-2px_rgba(91,61,245,0.06)] hover:border-[#5B3DF5]/40 hover:shadow-[0_12px_30px_-4px_rgba(91,61,245,0.12)] cursor-pointer transition-all duration-200",
+        "border border-[#E4E4EA] dark:border-white/10 shadow-[0_1px_2px_rgba(9,9,11,0.04)] hover:border-[#09090B]/25 hover:shadow-[0_12px_28px_-8px_rgba(9,9,11,0.08)] cursor-pointer transition-all duration-200",
     }[variant];
 
     const liftStyles = hoverLift ? "hover:-translate-y-0.5 transition-transform duration-200" : "";
@@ -77,7 +84,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "relative overflow-hidden text-[#1A1535] dark:text-[#F6F4FF]",
+          "relative overflow-hidden text-[#09090B] dark:text-[#FAFAFA]",
           radiusStyles,
           paddingStyles,
           areaStyles,

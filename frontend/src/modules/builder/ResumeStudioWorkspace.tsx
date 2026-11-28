@@ -628,7 +628,7 @@ export function ResumeStudioWorkspace() {
         </AnimatePresence>
 
         {/* CENTER: Strictly Centered Live A4 Resume Stage */}
-        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#F4F3FA]">
+        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#F5F5F7]">
           <LiveDocumentPreview
             resumeData={resumeData}
             hiddenSections={hiddenSections}

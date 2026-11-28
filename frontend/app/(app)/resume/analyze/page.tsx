@@ -266,26 +266,26 @@ export default function ResumeAnalyzePage() {
         {/* ── STATE A: Two-Column Editorial Upload Workspace ── */}
         {scanState === "upload" && (
           <div>
-            <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF]">
+            <section className="relative isolate overflow-hidden bg-white border-b border-[#E4E4EA]">
               <HomeHeroBackdrop />
               <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               {/* Top-Left on Desktop / First on Mobile: Headline & Value Prop */}
               <div className="lg:col-span-5 space-y-4 text-left pt-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#6941F5] border border-[#E9E2FF] text-[11px] font-mono font-bold shadow-2xs">
-                  <ScanLine className="w-3.5 h-3.5 text-[#6941F5]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F7] text-[#52525B] border border-[#E4E4EA] text-[11px] font-mono font-semibold">
+                  <ScanLine className="w-3.5 h-3.5 text-[#5B3FD9]" />
                   <span>28-Point Deterministic ATS Engine</span>
                 </div>
 
                 <div className="space-y-3">
                   <h1
-                    className="font-display text-3xl sm:text-[38px] font-bold text-[#17143F] tracking-tight leading-[1.12] m-0"
+                    className="font-display text-3xl sm:text-[38px] font-bold text-[#09090B] tracking-tight leading-[1.12] m-0"
                     style={{ fontWeight: 700, fontFamily: "var(--font-satoshi), var(--font-heading), sans-serif" }}
                   >
                     Upload your resume.{" "}
-                    <span className="text-[#6941F5]">Get an honest audit.</span>
+                    <span className="text-[#5B3FD9]">Get an honest audit.</span>
                   </h1>
-                  <p className="text-sm sm:text-[15px] text-[#51607A] leading-relaxed m-0 max-w-md">
+                  <p className="text-sm sm:text-[15px] text-[#52525B] leading-relaxed m-0 max-w-md">
                     Receive a verifiable ATS readiness score, passive verb diagnostics, and a 6-second recruiter skim audit with zero hallucinated claims.
                   </p>
                 </div>
@@ -293,13 +293,13 @@ export default function ResumeAnalyzePage() {
 
               {/* Right 7 Cols (spanning 2 rows on Desktop) / Directly under Headline on Mobile */}
               <div className="lg:col-span-7 lg:row-span-2">
-                <div className="bg-white rounded-3xl border border-[#E9E2FF] shadow-[0_12px_40px_rgba(23,20,63,0.05)] p-5 sm:p-7 space-y-5">
+                <div className="bg-white rounded-2xl border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04),0_12px_32px_-12px_rgba(9,9,11,0.07)] p-5 sm:p-7 space-y-5">
                   {/* Top Mode Switcher + Toggle */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div
                       role="tablist"
                       aria-label="Analysis mode"
-                      className="inline-flex items-center p-1 bg-[#F0ECFF]/80 rounded-xl border border-[#E9E2FF] self-start sm:self-auto"
+                      className="inline-flex items-center p-1 bg-[#F4F4F7] rounded-[10px] border border-[#E4E4EA] self-start sm:self-auto"
                     >
                       <button
                         type="button"
@@ -308,10 +308,10 @@ export default function ResumeAnalyzePage() {
                         data-testid="upload-mode-general"
                         onClick={() => setAnalysisMode("general")}
                         className={cn(
-                          "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border-none",
+                          "px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-all cursor-pointer border-none",
                           analysisMode === "general"
-                            ? "bg-white text-[#6941F5] shadow-2xs"
-                            : "bg-transparent text-[#51607A] hover:text-[#17143F]"
+                            ? "bg-[#09090B] text-white shadow-2xs"
+                            : "bg-transparent text-[#52525B] hover:text-[#09090B]"
                         )}
                       >
                         General Audit
@@ -326,10 +326,10 @@ export default function ResumeAnalyzePage() {
                           setShowJdInput(true);
                         }}
                         className={cn(
-                          "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border-none",
+                          "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-all cursor-pointer border-none",
                           analysisMode === "job_specific"
-                            ? "bg-white text-[#6941F5] shadow-2xs"
-                            : "bg-transparent text-[#51607A] hover:text-[#17143F]"
+                            ? "bg-[#09090B] text-white shadow-2xs"
+                            : "bg-transparent text-[#52525B] hover:text-[#09090B]"
                         )}
                       >
                         <Target className="w-3.5 h-3.5" />
@@ -341,7 +341,7 @@ export default function ResumeAnalyzePage() {
                       {[".pdf", ".docx", ".doc", ".txt"].map((ext) => (
                         <span
                           key={ext}
-                          className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10.5px] font-mono font-semibold text-[#51607A]"
+                          className="px-2 py-0.5 rounded-md bg-[#FAFAFB] border border-[#E4E4EA] text-[10.5px] font-mono font-semibold text-[#52525B]"
                         >
                           {ext}
                         </span>
@@ -449,22 +449,22 @@ export default function ResumeAnalyzePage() {
                         if (dropped) handleSelectedFile(dropped);
                       }}
                       className={cn(
-                        "group relative rounded-2xl border-2 border-dashed transition-all px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6941F5]",
+                        "group relative rounded-xl border-2 border-dashed transition-all px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9]",
                         isDragOver
-                          ? "border-[#6941F5] bg-[#F0ECFF]/80 scale-[1.005]"
-                          : "border-[#D8CCFF] bg-[#FAF8FF]/70 hover:border-[#6941F5] hover:bg-[#F0ECFF]/40"
+                          ? "border-[#5B3FD9] bg-[#F4F3FF] scale-[1.005]"
+                          : "border-[#D4D4DD] bg-[#FAFAFB] hover:border-[#09090B]/40 hover:bg-[#F4F4F7]"
                       )}
                     >
-                      <div className="w-14 h-14 rounded-2xl bg-white border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center mb-4 shadow-2xs transition-transform group-hover:-translate-y-0.5">
-                        <UploadCloud className="w-7 h-7 stroke-[1.8]" />
+                      <div className="w-12 h-12 rounded-xl bg-white border border-[#E4E4EA] text-[#09090B] flex items-center justify-center mb-4 shadow-2xs transition-transform group-hover:-translate-y-0.5">
+                        <UploadCloud className="w-6 h-6 stroke-[1.8]" />
                       </div>
 
                       <h2
-                        className="font-display text-lg sm:text-xl font-bold text-[#17143F] m-0"
+                        className="font-display text-lg sm:text-xl font-bold text-[#09090B] m-0"
                         style={{ fontWeight: 700, fontFamily: "var(--font-satoshi), var(--font-heading), sans-serif" }}
                       >
                         Drop your resume here, or{" "}
-                        <span className="text-[#6941F5] underline decoration-[#C4B5FD] underline-offset-4">
+                        <span className="text-[#5B3FD9] underline decoration-[#5B3FD9]/40 underline-offset-4">
                           browse files
                         </span>
                       </h2>
@@ -473,7 +473,7 @@ export default function ResumeAnalyzePage() {
                         Supports text-based PDF, DOCX, DOC, or TXT up to 15 MB.
                       </p>
 
-                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6941F5] group-hover:bg-[#5427D9] text-white text-xs font-bold shadow-2xs transition-colors">
+                      <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#09090B] group-hover:bg-[#1F1F26] text-white text-xs font-semibold shadow-2xs transition-colors">
                         <span>Choose Resume File</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>

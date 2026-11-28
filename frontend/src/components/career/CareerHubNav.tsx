@@ -108,7 +108,7 @@ export function CareerHubNav({ activeTab, targetRole, readinessScore }: Props) {
       </div>
 
       {/* Horizontal Studio Navigation Ribbon */}
-      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-1.5 shadow-2xs flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <div className="bg-white rounded-xl border border-[#E4E4EA] p-1 shadow-[0_1px_2px_rgba(9,9,11,0.03)] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-1 min-w-max">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -118,24 +118,24 @@ export function CareerHubNav({ activeTab, targetRole, readinessScore }: Props) {
               <Link
                 key={tab.id}
                 href={tab.href}
-                className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all no-underline whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold transition-all no-underline whitespace-nowrap shrink-0 ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-xs"
-                    : "text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF]"
+                    ? "bg-[#09090B] text-white shadow-2xs"
+                    : "text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F7]"
                 }`}
               >
                 <Icon
                   size={14}
-                  className={isActive ? "text-white" : "text-[#6941F5]"}
+                  className={isActive ? "text-white" : "text-[#71717A]"}
                 />
                 <span>{tab.label}</span>
 
                 {typeof tab.count === "number" && tab.count > 0 && (
                   <span
-                    className={`ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold leading-none ${
+                    className={`ml-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold leading-none ${
                       isActive
-                        ? "bg-white/25 text-white"
-                        : "bg-[#F0ECFF] text-[#6941F5]"
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F4F4F7] text-[#3F3F46]"
                     }`}
                   >
                     {tab.count}
@@ -147,16 +147,16 @@ export function CareerHubNav({ activeTab, targetRole, readinessScore }: Props) {
         </div>
 
         {(targetRole || typeof readinessScore === "number") && (
-          <div className="hidden xl:flex items-center gap-3 pr-3 text-xs text-[#51607A] shrink-0">
+          <div className="hidden xl:flex items-center gap-3 pr-3 text-xs text-[#52525B] shrink-0">
             {targetRole && (
               <div className="flex items-center gap-1.5">
-                <ShieldCheck size={14} className="text-[#10B981]" />
+                <ShieldCheck size={14} className="text-[#059669]" />
                 <span>Target:</span>
-                <span className="font-bold text-[#17143F]">{targetRole}</span>
+                <span className="font-bold text-[#09090B]">{targetRole}</span>
               </div>
             )}
             {typeof readinessScore === "number" && (
-              <span className="px-2.5 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5] font-mono text-[11px] font-bold">
+              <span className="px-2.5 py-1 rounded-md bg-[#F4F3FF] text-[#5B3FD9] font-mono text-[11px] font-bold">
                 {Math.round(readinessScore)}% Ready
               </span>
             )}

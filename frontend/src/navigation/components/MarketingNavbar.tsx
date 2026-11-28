@@ -73,22 +73,8 @@ export const AUTH_NAV_PILLARS: NavPillar[] = [
   { id: "learning", label: "Learning", href: "/learning" },
 ];
 
-function getCategoryColor(categoryKey: string) {
-  switch (categoryKey) {
-    case "career":
-      return "bg-indigo-50 text-indigo-600 border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white";
-    case "interview":
-      return "bg-rose-50 text-rose-600 border-rose-100 group-hover:bg-rose-600 group-hover:text-white";
-    case "jobs":
-      return "bg-teal-50 text-teal-600 border-teal-100 group-hover:bg-teal-600 group-hover:text-white";
-    case "learning":
-      return "bg-amber-50 text-amber-600 border-amber-100 group-hover:bg-amber-600 group-hover:text-white";
-    case "resume":
-      return "bg-violet-50 text-violet-600 border-violet-100 group-hover:bg-violet-600 group-hover:text-white";
-    case "tools":
-    default:
-      return "bg-sky-50 text-sky-600 border-sky-100 group-hover:bg-sky-600 group-hover:text-white";
-  }
+function getCategoryColor(_categoryKey: string) {
+  return "bg-[#F4F4F7] text-[#09090B] border-[#E4E4EA] group-hover:bg-[#09090B] group-hover:text-white group-hover:border-[#09090B]";
 }
 
 export function MarketingNavbar({
@@ -245,13 +231,13 @@ export function MarketingNavbar({
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full h-[72px] transition-all duration-200 select-none",
+        "sticky top-0 z-50 w-full h-16 transition-all duration-200 select-none",
         isScrolled
-          ? "bg-white/95 dark:bg-ink-950/95 backdrop-blur-md border-b border-border-light dark:border-border-dark shadow-xs"
-          : "bg-white/90 dark:bg-ink-950/90 backdrop-blur-md border-b border-border-light/70 dark:border-border-dark/70"
+          ? "bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-xl border-b border-[#E4E4EA] dark:border-white/10 shadow-[0_1px_2px_rgba(9,9,11,0.04)]"
+          : "bg-white/85 dark:bg-[#09090B]/85 backdrop-blur-xl border-b border-[#E4E4EA]/80 dark:border-white/10"
       )}
     >
-      <div className="w-full h-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between relative">
+      <div className="w-full max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
         {/* ── Left Corner: Brand Logo and Wordmark ── */}
         <div className="flex items-center gap-4 shrink-0 z-20">
           <HirevixLogo size="md" href="/" isDark={false} />
@@ -283,16 +269,16 @@ export function MarketingNavbar({
                     setActiveDropdown(null);
                   }}
                   className={cn(
-                    "relative px-4 py-2 rounded-full transition-colors duration-150 no-underline font-sans text-sm",
+                    "relative px-3.5 py-1.5 rounded-lg transition-colors duration-150 no-underline font-sans text-[13.5px]",
                     active
-                      ? "text-violet-600 font-semibold"
-                      : "text-ink-700 hover:text-ink-950 hover:bg-lavender-50/50"
+                      ? "text-[#09090B] dark:text-white font-semibold"
+                      : "text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white"
                   )}
                 >
                   {hoveredTab === pillar.id && (
                     <motion.div
                       layoutId="nav-hover-pill"
-                      className="absolute inset-0 bg-lavender-100/70 rounded-full -z-10"
+                      className="absolute inset-0 bg-[#F4F4F7] dark:bg-white/10 rounded-lg -z-10"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -300,7 +286,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-1 left-4 right-4 h-[2px] bg-violet-600 rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2px] bg-[#5B3FD9] rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -327,16 +313,16 @@ export function MarketingNavbar({
                     prefetch={true}
                     onClick={() => setActiveDropdown(null)}
                     className={cn(
-                      "relative pl-4 pr-1 py-2 rounded-l-full transition-colors duration-150 no-underline flex items-center gap-1 font-sans text-sm",
+                      "relative pl-3.5 pr-1 py-1.5 rounded-l-lg transition-colors duration-150 no-underline flex items-center gap-1 font-sans text-[13.5px]",
                       active
-                        ? "text-violet-600 font-semibold"
-                        : "text-ink-700 hover:text-ink-950"
+                        ? "text-[#09090B] dark:text-white font-semibold"
+                        : "text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white"
                     )}
                   >
                     {hoveredTab === pillar.id && (
                       <motion.div
                         layoutId="nav-hover-pill"
-                        className="absolute inset-0 bg-lavender-100/70 rounded-full -z-10"
+                        className="absolute inset-0 bg-[#F4F4F7] dark:bg-white/10 rounded-lg -z-10"
                         transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                       />
                     )}
@@ -352,10 +338,10 @@ export function MarketingNavbar({
                     aria-expanded={isOpen}
                     aria-label={`Toggle ${pillar.label} menu`}
                     className={cn(
-                      "pr-3 pl-0.5 py-2 rounded-r-full transition-colors flex items-center cursor-pointer",
+                      "pr-2.5 pl-0.5 py-1.5 rounded-r-lg transition-colors flex items-center cursor-pointer",
                       isOpen || active
-                        ? "text-violet-600"
-                        : "text-ink-700 hover:text-ink-950"
+                        ? "text-[#5B3FD9]"
+                        : "text-[#52525B] hover:text-[#09090B]"
                     )}
                   >
                     <ChevronDown
@@ -369,7 +355,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-1 left-4 right-4 h-[2px] bg-violet-600 rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2px] bg-[#5B3FD9] rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -383,7 +369,7 @@ export function MarketingNavbar({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] p-5 bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark rounded-2xl shadow-xl z-50 grid grid-cols-12 gap-5"
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 w-[660px] p-5 bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 rounded-2xl shadow-[0_20px_48px_-12px_rgba(9,9,11,0.16)] z-50 grid grid-cols-12 gap-5"
                     >
                       {/* Left: Categorized Menu Items (7 cols) */}
                       <div className="col-span-7 space-y-1 text-left">
@@ -498,19 +484,19 @@ export function MarketingNavbar({
               <UserAccountDropdown align="right" />
             </div>
           ) : (
-            <div className="hidden sm:flex items-center gap-1.5 sm:gap-3">
+            <div className="hidden sm:flex items-center gap-2">
               <Link
                 href="/login"
-                className="inline-block text-sm font-semibold text-ink-700 hover:text-ink-950 px-3.5 py-2 rounded-xl transition-colors no-underline"
+                className="inline-block text-[13.5px] font-medium text-[#52525B] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white px-3 py-2 rounded-[10px] transition-colors no-underline"
               >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="btn-sheen inline-flex items-center justify-center gap-1 px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs no-underline"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8] active:scale-[0.98] text-white font-semibold text-[13.5px] transition-all shadow-[0_1px_2px_rgba(9,9,11,0.16)] no-underline whitespace-nowrap"
               >
-                <span>Sign up</span>
-                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span>Get Started</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           )}
@@ -535,7 +521,7 @@ export function MarketingNavbar({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 top-[72px] z-50 bg-white dark:bg-ink-950 flex flex-col justify-between p-6 overflow-y-auto xl:hidden"
+            className="fixed inset-0 top-16 z-50 bg-white dark:bg-[#09090B] flex flex-col justify-between p-6 overflow-y-auto xl:hidden"
           >
             <div className="space-y-2">
               {activePillars.map((pillar) => {
@@ -619,9 +605,9 @@ export function MarketingNavbar({
                   <Link
                     href="/signup"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm min-h-[44px] shadow-xs no-underline"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] text-white font-semibold text-sm min-h-[44px] shadow-xs no-underline"
                   >
-                    <span>Sign up free</span>
+                    <span>Get Started</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link

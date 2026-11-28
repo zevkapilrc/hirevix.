@@ -83,7 +83,7 @@ export function InterviewHubNav({
   return (
     <div className="w-full space-y-4 mb-6">
       {/* ── Sub-Navigation Tabs ── */}
-      <div className="flex items-center gap-2 border-b border-[#E9E2FF] pb-2 overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-1.5 border-b border-[#E4E4EA] pb-2.5 overflow-x-auto scrollbar-none">
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           const Icon = tab.icon;
@@ -92,19 +92,19 @@ export function InterviewHubNav({
             <Link
               key={tab.id}
               href={tab.href}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all no-underline shrink-0 border ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[9px] font-sans text-xs font-semibold transition-all no-underline shrink-0 border ${
                 isActive
-                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                  : "bg-white text-[#51607A] border-[#E9E2FF] hover:text-[#17143F] hover:bg-[#FAF8FF]"
+                  ? "bg-[#09090B] text-white border-[#09090B] shadow-2xs"
+                  : "bg-white text-[#52525B] border-[#E4E4EA] hover:text-[#09090B] hover:bg-[#F4F4F7]"
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               <span>{tab.label}</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold ${
+                className={`text-[10px] px-2 py-0.5 rounded-md font-mono font-semibold ${
                   isActive
                     ? "bg-white/20 text-white"
-                    : "bg-[#FAF8FF] text-[#51607A]"
+                    : "bg-[#F4F4F7] text-[#52525B]"
                 }`}
               >
                 {tab.id === "overview"

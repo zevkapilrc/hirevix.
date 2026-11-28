@@ -13,10 +13,10 @@ import { SmoothScrollProvider, ScrollProgressBar } from "@/lib/motion";
 import { GlobalStatusToaster } from "@/src/components/shared/UiverseStatusToast";
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://hyrevix.com"),
-  title: "Hyrevix — Your career, connected.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"),
+  title: "Hirevix - Your career, connected.",
   description:
-    "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+    "AI Career Operating System for candidates and engineers. Know where you stand. Know what is next.",
   keywords:
     "AI career operating system, resume builder, ATS score, interview prep, skill gap analysis, job matching, career roadmap",
   icons: {
@@ -31,17 +31,17 @@ export const metadata = {
     shortcut: "/icon.svg",
   },
   openGraph: {
-    title: "Hyrevix — Your career, connected.",
+    title: "Hirevix - Your career, connected.",
     description:
-      "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "AI Career Operating System for candidates and engineers. Know where you stand. Know what is next.",
     type: "website",
-    siteName: "Hyrevix",
+    siteName: "Hirevix",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hyrevix — Your career, connected.",
+    title: "Hirevix - Your career, connected.",
     description:
-      "AI Career Operating System for students and early-career professionals. Know where you stand. Know what's next.",
+      "AI Career Operating System for candidates and engineers. Know where you stand. Know what is next.",
   },
 };
 
@@ -49,7 +49,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1.0,
   viewportFit: "cover",
-  themeColor: "#5B3FD9",
+  themeColor: "#09090B",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

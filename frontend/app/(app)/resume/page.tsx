@@ -163,14 +163,14 @@ export default function ResumeHubPage() {
     ATS_AUDIT_PILLARS.find((p) => p.id === activePillar) || ATS_AUDIT_PILLARS[0];
 
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-[#17143F] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#FAFAFB] text-[#09090B] flex flex-col font-sans selection:bg-[#F4F3FF] selection:text-[#5B3FD9]">
       <MarketingNavbar />
 
       <main className="flex-1">
         {/* ── COMPACT SUB-WORKSPACE STRIP ── */}
-        <div className="bg-white border-b border-[#E9E2FF]">
+        <div className="bg-white border-b border-[#E4E4EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-1.5 min-w-max">
+            <div className="flex items-center gap-1 min-w-max">
               {[
                 { label: "Resume Hub", href: "/resume", active: true, icon: Layers },
                 { label: "Resume Builder", href: "/resume/builder", active: false, icon: Plus },
@@ -185,10 +185,10 @@ export default function ResumeHubPage() {
                     key={nav.href}
                     href={nav.href}
                     className={cn(
-                      "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap no-underline transition-all",
+                      "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-xs font-semibold whitespace-nowrap no-underline transition-all",
                       nav.active
-                        ? "bg-[#6941F5] text-white shadow-2xs"
-                        : "text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF]"
+                        ? "bg-[#09090B] text-white shadow-2xs"
+                        : "text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F7]"
                     )}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export default function ResumeHubPage() {
                 );
               })}
             </div>
-            <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md shrink-0">
               <ShieldCheck className="w-3.5 h-3.5" />
               28-Point Deterministic Engine
             </span>
@@ -205,24 +205,23 @@ export default function ResumeHubPage() {
         </div>
 
         {/* ── 01. COMPACT EXECUTIVE HERO ── */}
-        <section className="relative isolate py-6 sm:py-10 overflow-hidden bg-white border-b border-[#E9E2FF]">
+        <section className="relative isolate py-8 sm:py-12 overflow-hidden bg-white border-b border-[#E4E4EA]">
           <HomeHeroBackdrop />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Action Hub */}
               <div className="lg:col-span-7 space-y-4 text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Hirevix Resume Intelligence Hub</span>
+                <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[#52525B] font-mono text-[11px] font-semibold uppercase tracking-wider">
+                  <span>Resume Intelligence Hub</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#17143F] leading-[1.08] m-0 font-display">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#09090B] leading-[1.08] m-0 font-display">
                   Create Resumes That{" "}
-                  <span className="text-[#6941F5]">Open Doors.</span>
+                  <span className="text-[#5B3FD9]">Open Doors.</span>
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#51607A] leading-relaxed max-w-xl m-0">
+                <p className="text-sm sm:text-base text-[#52525B] leading-relaxed max-w-xl m-0">
                   Build vector-perfect resumes, run deterministic 28-point ATS diagnostics, and tailor to any job description without fabricated experience.
                 </p>
 
@@ -230,35 +229,35 @@ export default function ResumeHubPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <Link
                     href="/resume/builder"
-                    className="group p-4 rounded-2xl bg-[#6941F5] hover:bg-[#5427D9] text-white shadow-sm hover:shadow-md transition-all no-underline flex flex-col justify-between"
+                    className="group p-4 rounded-2xl bg-[#09090B] hover:bg-[#1F1F26] text-white shadow-sm hover:shadow-md transition-all no-underline flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+                      <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
                         <Plus className="w-4 h-4" />
                       </span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                     <div>
                       <div className="font-bold text-sm">Build Resume</div>
-                      <div className="text-[11px] text-white/80 mt-0.5">15 ATS layouts ready</div>
+                      <div className="text-[11px] text-white/75 mt-0.5">15 ATS layouts ready</div>
                     </div>
                   </Link>
 
                   <Link
                     href="/resume/analyzer"
-                    className="group p-4 rounded-2xl bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] hover:border-[#6941F5] text-[#17143F] shadow-2xs transition-all no-underline flex flex-col justify-between"
+                    className="group p-4 rounded-2xl bg-white hover:bg-[#FAFAFB] border border-[#E4E4EA] hover:border-[#09090B]/30 text-[#09090B] shadow-2xs transition-all no-underline flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="w-8 h-8 rounded-lg bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+                      <span className="w-8 h-8 rounded-lg bg-[#F4F4F7] text-[#09090B] flex items-center justify-center">
                         <Search className="w-4 h-4" />
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-[#6941F5] bg-[#F0ECFF] px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-mono font-semibold text-[#5B3FD9] bg-[#F4F3FF] px-2 py-0.5 rounded">
                         28 Checks
                       </span>
                     </div>
                     <div>
-                      <div className="font-bold text-sm group-hover:text-[#6941F5]">ATS Scanner</div>
-                      <div className="text-[11px] text-[#51607A] mt-0.5">Instant score audit</div>
+                      <div className="font-bold text-sm group-hover:text-[#5B3FD9]">ATS Scanner</div>
+                      <div className="text-[11px] text-[#52525B] mt-0.5">Instant score audit</div>
                     </div>
                   </Link>
 

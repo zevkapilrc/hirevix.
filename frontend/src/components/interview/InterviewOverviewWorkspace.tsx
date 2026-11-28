@@ -369,11 +369,11 @@ export function InterviewOverviewWorkspace() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-[#17143F]">
+    <div className="min-h-screen bg-[#FAFAFB] text-[#09090B]">
       <InterviewHubNav activeTab="overview" />
 
-      {/* SIMULATOR STUDIO HERO (Unified HomeHeroBackdrop) */}
-      <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF] px-4 sm:px-6 pt-8 pb-10">
+      {/* SIMULATOR STUDIO HERO (Quiet Atelier Backdrop) */}
+      <section className="relative isolate overflow-hidden bg-white border-b border-[#E4E4EA] px-4 sm:px-6 pt-8 pb-10">
         <HomeHeroBackdrop />
 
         <div className="relative z-10 max-w-7xl mx-auto space-y-6">
@@ -381,11 +381,10 @@ export function InterviewOverviewWorkspace() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-2.5 max-w-2xl">
               <div className="inline-flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#D8CEFF] text-[11px] font-mono font-bold text-[#6941F5]">
-                  <Sparkles size={12} />
-                  <span>LIVE INTERVIEW SIMULATOR STUDIO</span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[11px] font-mono font-semibold text-[#52525B]">
+                  <span>LIVE INTERVIEW SIMULATOR</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-emerald-700">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-semibold text-emerald-700">
                   {isSyncing ? (
                     <>
                       <Loader2 size={12} className="animate-spin" />
@@ -404,13 +403,13 @@ export function InterviewOverviewWorkspace() {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#17143F] m-0 leading-[1.12]">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#09090B] m-0 leading-[1.1]">
                 Practice Real Interviews Like a{" "}
-                <span className="text-[#6941F5]">Live Engineering Loop</span>
+                <span className="text-[#5B3FD9]">Live Engineering Loop</span>
               </h1>
-              <p className="text-sm text-[#51607A] leading-relaxed m-0">
+              <p className="text-sm text-[#52525B] leading-relaxed m-0">
                 Autofetched technical, system-design, coding, and STAR behavioral questions pulled
-                live from open engineering repositories — paired with AI voice readout, speech
+                live from open engineering repositories, paired with AI voice readout, speech
                 dictation, rubric scoring, and adaptive follow-up probes.
               </p>
             </div>
@@ -421,15 +420,15 @@ export function InterviewOverviewWorkspace() {
                 type="button"
                 onClick={() => syncQuestionsOnline(true)}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#17143F] hover:border-[#6941F5] hover:text-[#6941F5] shadow-2xs transition cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-white border border-[#E4E4EA] text-xs font-semibold text-[#09090B] hover:border-[#09090B]/30 shadow-2xs transition cursor-pointer disabled:opacity-60"
               >
-                <RefreshCw size={14} className={isSyncing ? "animate-spin text-[#6941F5]" : ""} />
+                <RefreshCw size={14} className={isSyncing ? "animate-spin text-[#5B3FD9]" : ""} />
                 <span>Refresh Online Bank</span>
               </button>
 
               <Link
                 href="/interview/mock"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#17143F] text-white text-xs font-bold hover:bg-[#2A2563] shadow-xs transition"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#09090B] text-white text-xs font-semibold hover:bg-[#1F1F26] shadow-xs transition no-underline"
               >
                 <Video size={14} />
                 <span>Full Mock Arena</span>
@@ -439,17 +438,17 @@ export function InterviewOverviewWorkspace() {
           </div>
 
           {/* Interactive Simulator Configurator Console */}
-          <div className="rounded-[26px] bg-white/95 backdrop-blur-xs border border-[#E9E2FF] shadow-md p-5 sm:p-6 space-y-5">
+          <div className="rounded-2xl bg-white border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] p-5 sm:p-6 space-y-5">
             {/* Primary Mode Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9E2FF]/80 pb-4">
-              <div className="inline-flex p-1 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] gap-1">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4EA] pb-4">
+              <div className="inline-flex p-1 rounded-[10px] bg-[#F4F4F7] border border-[#E4E4EA] gap-1">
                 <button
                   type="button"
                   onClick={() => setStudioMode("hr_1on1")}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
                     studioMode === "hr_1on1"
-                      ? "bg-[#6941F5] text-white shadow-xs"
-                      : "text-[#51607A] hover:text-[#17143F]"
+                      ? "bg-[#09090B] text-white shadow-2xs"
+                      : "text-[#52525B] hover:text-[#09090B]"
                   }`}
                 >
                   <PhoneCall size={13} />
@@ -458,10 +457,10 @@ export function InterviewOverviewWorkspace() {
                 <button
                   type="button"
                   onClick={() => setStudioMode("online_drill")}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
                     studioMode === "online_drill"
-                      ? "bg-[#6941F5] text-white shadow-xs"
-                      : "text-[#51607A] hover:text-[#17143F]"
+                      ? "bg-[#09090B] text-white shadow-2xs"
+                      : "text-[#52525B] hover:text-[#09090B]"
                   }`}
                 >
                   <Zap size={13} />
@@ -469,10 +468,10 @@ export function InterviewOverviewWorkspace() {
                 </button>
               </div>
 
-              <span className="text-[11px] text-[#51607A]">
+              <span className="text-[11px] text-[#52525B]">
                 {studioMode === "hr_1on1"
-                  ? "Realistic 6-stage voice/video 1-on-1 conversation with an experienced HR Partner — zero mid-call interruptions."
-                  : "Rapid-fire practice against live autofetched technical, coding & system-design questions."}
+                  ? "Realistic 6-stage voice or video 1-on-1 conversation with an experienced HR Partner and zero mid-call interruptions."
+                  : "Rapid-fire practice against live autofetched technical, coding, and system-design questions."}
               </span>
             </div>
 

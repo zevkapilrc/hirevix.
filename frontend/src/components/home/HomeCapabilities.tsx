@@ -8,180 +8,163 @@ import {
   Mic,
   Briefcase,
   GraduationCap,
-  Wrench,
   ArrowRight,
-  Layers,
-  Sparkles,
-  CheckCircle2,
+  Check,
 } from "lucide-react";
-
-interface Capability {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
-  badge: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-  accentColor: string;
-  tagColor: string;
-  metric: string;
-}
-
-const CAPABILITIES: Capability[] = [
-  {
-    id: "resume-intel",
-    number: "01",
-    title: "Resume Intelligence",
-    description:
-      "Deterministic 28-point ATS screening, real-time parser diagnostics, and evidence-grounded STAR bullet drafting without hallucinations.",
-    badge: "ATS Scored",
-    href: "/resume",
-    icon: FileText,
-    accentColor: "group-hover:border-violet-500 group-hover:bg-violet-50/30 dark:group-hover:bg-violet-950/20",
-    tagColor: "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800",
-    metric: "28 Screening Checks",
-  },
-  {
-    id: "career-intel",
-    number: "02",
-    title: "Career Intelligence",
-    description:
-      "Explore role trajectories, benchmark your skills against industry standards, and construct an adaptive milestone roadmap toward your target position.",
-    badge: "Milestones",
-    href: "/career",
-    icon: Compass,
-    accentColor: "group-hover:border-indigo-500 group-hover:bg-indigo-50/30 dark:group-hover:bg-indigo-950/20",
-    tagColor: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
-    metric: "Twin Gap Analysis",
-  },
-  {
-    id: "interview-prep",
-    number: "03",
-    title: "Interview Preparation",
-    description:
-      "Practice technical and behavioral interview questions tailored to your target company with structured response formulation and scoring.",
-    badge: "Simulation",
-    href: "/interview",
-    icon: Mic,
-    accentColor: "group-hover:border-amber-500 group-hover:bg-amber-50/30 dark:group-hover:bg-amber-950/20",
-    tagColor: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
-    metric: "Role-Specific Banks",
-  },
-  {
-    id: "job-opportunities",
-    number: "04",
-    title: "Job Opportunities",
-    description:
-      "Discover match-calibrated job requisitions, evaluate fit percentages, save roles, and track applications across every hiring phase.",
-    badge: "Pipeline",
-    href: "/jobs",
-    icon: Briefcase,
-    accentColor: "group-hover:border-teal-500 group-hover:bg-teal-50/30 dark:group-hover:bg-teal-950/20",
-    tagColor: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
-    metric: "Application Kanban",
-  },
-  {
-    id: "learning-skills",
-    number: "05",
-    title: "Learning and Skills",
-    description:
-      "Close identified skill gaps with targeted curriculum pathways, curated engineering courses, and verifiable competency benchmarks.",
-    badge: "Curriculum",
-    href: "/learning",
-    icon: GraduationCap,
-    accentColor: "group-hover:border-sky-500 group-hover:bg-sky-50/30 dark:group-hover:bg-sky-950/20",
-    tagColor: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800",
-    metric: "Competency Paths",
-  },
-  {
-    id: "career-tools",
-    number: "06",
-    title: "Career Tools",
-    description:
-      "Rapid standalone workflows including STAR Bullet Rewriter, Job Description Keyword Analyzer, and instant ATS Parseability Checker.",
-    badge: "Utilities",
-    href: "/tools",
-    icon: Wrench,
-    accentColor: "group-hover:border-purple-500 group-hover:bg-purple-50/30 dark:group-hover:bg-purple-950/20",
-    tagColor: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800",
-    metric: "Instant Execution",
-  },
-];
 
 export function HomeCapabilities() {
   return (
     <section
       id="capabilities"
-      className="py-12 sm:py-16 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      className="py-14 sm:py-20 bg-white dark:bg-[#09090B] border-b border-[#E4E4EA] dark:border-white/10 select-none text-left"
     >
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-10 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider">
-            <Layers className="w-3.5 h-3.5" />
-            <span>Unified Platform Architecture</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 font-display">
-            Everything your career needs.{" "}
-            <span className="text-[#6941F5]">
-              Connected.
-            </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#09090B] dark:text-white tracking-tight m-0">
+            Designed to replace fragmented spreadsheets and guesswork.
           </h2>
-
-          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
-            Six cohesive product workspaces replacing fragmented tools, spreadsheets, and generic prompts.
+          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] m-0">
+            Every workflow operates on your verified skill history rather than fabricated claims.
           </p>
         </div>
 
-        {/* 6 Capabilities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {CAPABILITIES.map((cap) => {
-            const Icon = cap.icon;
-            return (
-              <Link
-                key={cap.id}
-                href={cap.href}
-                className={`group p-6 sm:p-7 rounded-2xl bg-white dark:bg-ink-900/80 border border-border-light dark:border-border-dark shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between no-underline cursor-pointer ${cap.accentColor}`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-lavender-50 dark:bg-ink-950 border border-border-light dark:border-border-dark flex items-center justify-center text-ink-950 dark:text-white group-hover:scale-105 transition-transform">
-                      <Icon className="w-5 h-5 text-violet-600 dark:text-violet-400" />
-                    </div>
-                    <span
-                      className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${cap.tagColor}`}
-                    >
-                      {cap.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-ink-950 dark:text-white mb-2 leading-snug group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
-                    {cap.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 leading-relaxed font-medium mb-6">
-                    {cap.description}
-                  </p>
+        {/* Asymmetric 5-Cell Bento Grid (7+5 / 4+4+4) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          {/* Cell 1 (7 cols): Featured Obsidian Card */}
+          <Link
+            href="/resume"
+            className="lg:col-span-7 group p-6 sm:p-8 rounded-2xl bg-[#09090B] text-white border border-[#09090B] hover:border-[#5B3FD9] transition-all flex flex-col justify-between gap-6 no-underline"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-[10px] bg-white/10 border border-white/10 flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-white" />
                 </div>
+                <span className="text-[11px] font-mono font-semibold text-emerald-400">
+                  28 Screening Rules
+                </span>
+              </div>
 
-                <div className="pt-4 border-t border-border-light dark:border-border-dark flex items-center justify-between text-xs font-semibold">
-                  <span className="font-mono text-[11px] text-ink-400">{cap.metric}</span>
-                  <span className="text-violet-600 dark:text-violet-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    <span>Explore module</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight m-0 pt-2">
+                Resume Studio &amp; Deterministic ATS Audits
+              </h3>
+              <p className="text-sm text-[#A1A1AA] leading-relaxed m-0 max-w-xl">
+                Distraction-free two-pane drafting with live A4 pagination, STAR verb calibration, and transparent Workday/Greenhouse layout verification.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10 text-xs">
+              <div className="flex flex-wrap items-center gap-3 text-[#D4D4D8]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-400" /> 15 A4 templates
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-400" /> JD tailoring diff
+                </span>
+              </div>
+              <span className="font-semibold text-white inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                Open Resume Hub <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </Link>
+
+          {/* Cell 2 (5 cols): Soft Mineral Contrast Card */}
+          <Link
+            href="/interview"
+            className="lg:col-span-5 group p-6 sm:p-8 rounded-2xl bg-[#F4F4F7] dark:bg-[#14141A] border border-[#E4E4EA] dark:border-white/10 hover:border-[#09090B]/30 dark:hover:border-white/25 transition-all flex flex-col justify-between gap-6 no-underline"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-white/10 border border-[#E4E4EA] dark:border-white/10 flex items-center justify-center">
+                  <Mic className="w-5 h-5 text-[#5B3FD9] dark:text-[#A78BFA]" />
                 </div>
-              </Link>
-            );
-          })}
+                <span className="text-[11px] font-mono font-semibold text-[#52525B] dark:text-[#A1A1AA]">
+                  Live Simulation
+                </span>
+              </div>
+
+              <h3 className="font-display text-xl font-bold text-[#09090B] dark:text-white tracking-tight m-0 pt-2">
+                1-on-1 Live HR Interview Room
+              </h3>
+              <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed m-0">
+                Practice 6-stage behavioral and architecture loops using voice, video, or text backed by autofetched engineering question banks.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-[#E4E4EA] dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#09090B] dark:text-white">
+              <span className="font-mono text-[11px] text-[#71717A]">5-dimension scoring</span>
+              <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                Enter Arena <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </Link>
+
+          {/* Cell 3 (4 cols): Crisp White */}
+          <Link
+            href="/career"
+            className="lg:col-span-4 group p-6 rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 hover:border-[#09090B]/30 transition-all flex flex-col justify-between gap-5 no-underline"
+          >
+            <div className="space-y-3">
+              <div className="w-9 h-9 rounded-[9px] bg-[#F4F4F7] dark:bg-white/10 border border-[#E4E4EA] dark:border-white/10 flex items-center justify-center">
+                <Compass className="w-4 h-4 text-[#09090B] dark:text-white" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-[#09090B] dark:text-white m-0">
+                Career Digital Twin
+              </h3>
+              <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed m-0">
+                Benchmark current competencies against staff-level roles, compare trajectories, and publish a Skill Passport.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-[#E4E4EA] dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#09090B] dark:text-white">
+              <span className="font-mono text-[11px] text-[#71717A]">6D Gap Matrix</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </Link>
+
+          {/* Cell 4 (4 cols): Subtle Signature Indigo Tint */}
+          <Link
+            href="/jobs"
+            className="lg:col-span-4 group p-6 rounded-2xl bg-[#F4F3FF] dark:bg-[#19172E] border border-[#E2DDFC] dark:border-white/10 hover:border-[#5B3FD9]/40 transition-all flex flex-col justify-between gap-5 no-underline"
+          >
+            <div className="space-y-3">
+              <div className="w-9 h-9 rounded-[9px] bg-white dark:bg-white/10 border border-[#E2DDFC] dark:border-white/10 flex items-center justify-center">
+                <Briefcase className="w-4 h-4 text-[#5B3FD9] dark:text-[#A78BFA]" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-[#09090B] dark:text-white m-0">
+                Matched Jobs &amp; Kanban
+              </h3>
+              <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#D4D4D8] leading-relaxed m-0">
+                Explore real multi-provider listings scored by skill alignment and track stages cleanly without messy tabs.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-[#E2DDFC] dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#5B3FD9] dark:text-[#A78BFA]">
+              <span className="font-mono text-[11px]">Live Role Radar</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </Link>
+
+          {/* Cell 5 (4 cols): Crisp White */}
+          <Link
+            href="/learning"
+            className="lg:col-span-4 group p-6 rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 hover:border-[#09090B]/30 transition-all flex flex-col justify-between gap-5 no-underline"
+          >
+            <div className="space-y-3">
+              <div className="w-9 h-9 rounded-[9px] bg-[#F4F4F7] dark:bg-white/10 border border-[#E4E4EA] dark:border-white/10 flex items-center justify-center">
+                <GraduationCap className="w-4 h-4 text-[#09090B] dark:text-white" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-[#09090B] dark:text-white m-0">
+                Learning Paths &amp; Utilities
+              </h3>
+              <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed m-0">
+                Curated technical courses mapped directly to missing target skills, paired with instant STAR rewriters.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-[#E4E4EA] dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#09090B] dark:text-white">
+              <span className="font-mono text-[11px] text-[#71717A]">100+ Free Tracks</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </Link>
         </div>
-
       </div>
     </section>
   );

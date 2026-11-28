@@ -350,7 +350,7 @@ export default function PricingPage() {
     },
     {
       q: "Can I cancel my subscription?",
-      a: "Because Hyrevix utilizes transparent payments rather than lock-in auto-debits, you have complete control. If you choose not to renew at the end of your 30-day period, your account simply returns to the Free plan with zero cancellation fees or penalties.",
+      a: "Because Hirevix utilizes transparent payments rather than lock-in auto-debits, you have complete control. If you choose not to renew at the end of your 30-day period, your account simply returns to the Free plan with zero cancellation fees or penalties.",
     },
     {
       q: "What happens to my data if I change plans?",
@@ -358,12 +358,12 @@ export default function PricingPage() {
     },
     {
       q: "Is my payment secure?",
-      a: "Yes. All transactions are encrypted with bank-grade TLS protocols and processed through licensed, RBI-compliant payment infrastructure. Hyrevix never stores sensitive bank passwords, UPI PINs, or card CVVs.",
+      a: "Yes. All transactions are encrypted with bank-grade TLS protocols and processed through licensed, RBI-compliant payment infrastructure. Hirevix never stores sensitive bank passwords, UPI PINs, or card CVVs.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5] overflow-x-clip">
+    <div className="min-h-screen bg-white text-[#09090B] font-sans selection:bg-[#F4F3FF] selection:text-[#5B3FD9] overflow-x-clip">
       {/* ── 01. GLOBAL PRESERVED NAVBAR ── */}
       <MarketingNavbar />
 
@@ -371,17 +371,17 @@ export default function PricingPage() {
         
         {/* Payment Processing Feedback */}
         {paymentState === "PAYMENT_PENDING" && (
-          <div className="mb-8 p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3 text-left">
+          <div className="mb-8 p-4 rounded-xl bg-[#FAFAFB] border border-[#E4E4EA] flex items-center justify-between gap-3 text-left">
             <div className="flex items-center gap-3">
               <Clock className="w-5 h-5 text-amber-500 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-[#17143F]">Payment processing via UPI...</p>
-                <p className="text-xs text-[#51607A]">Please complete the transfer in your UPI app. Do not refresh.</p>
+                <p className="text-sm font-semibold text-[#09090B]">Payment processing via UPI...</p>
+                <p className="text-xs text-[#52525B]">Please complete the transfer in your UPI app. Do not refresh.</p>
               </div>
             </div>
             <button
               onClick={() => setPaymentState("IDLE")}
-              className="text-xs font-mono font-medium text-[#51607A] hover:text-[#17143F] px-3 py-1.5 border border-[#E9E2FF] rounded-lg"
+              className="text-xs font-mono font-medium text-[#52525B] hover:text-[#09090B] px-3 py-1.5 border border-[#E4E4EA] rounded-lg"
             >
               Dismiss
             </button>
@@ -389,25 +389,20 @@ export default function PricingPage() {
         )}
 
         {/* ── 02. COMPACT & ELEGANT HERO ── */}
-        <div className="mb-14 relative isolate overflow-hidden p-6 sm:p-10 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs text-left">
-          {/* Home Page Hero Backdrop (Aurora + Grid + Vectors + Trellis Pattern Overlay) */}
+        <div className="mb-14 relative isolate overflow-hidden p-6 sm:p-10 rounded-2xl bg-white border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] text-left">
           <HomeHeroBackdrop />
 
           <div className="relative z-10 max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
-              <span>Transparent Pricing · Value Architecture</span>
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[11px] font-mono font-semibold uppercase tracking-wider text-[#52525B]">
+              <span>Transparent Pricing</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight leading-[1.1] m-0">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-['Satoshi',sans-serif] text-[#09090B] tracking-tight leading-[1.1] m-0">
               Invest in Your Career. Not Just Another Tool.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#51607A] leading-relaxed m-0 font-['General_Sans',sans-serif]">
-              Choose the right Hyrevix experience for your career journey, from getting started to empowering an entire organization.
-            </p>
-
-            <p className="text-xs sm:text-sm text-[#6941F5] font-semibold m-0">
-              Simple plans. Clear value. A connected career ecosystem.
+            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed m-0 font-['General_Sans',sans-serif]">
+              Choose the right Hirevix experience for your career journey, from getting started to empowering an entire organization.
             </p>
           </div>
         </div>
@@ -510,48 +505,40 @@ export default function PricingPage() {
             </div>
           </div>
 
-          {/* ── CARD 02: PRO — ₹99 / MONTH (MOST POPULAR) ── */}
-          <div className="relative p-7 sm:p-8 rounded-[28px] bg-[#FAF8FF] border-2 border-[#6941F5] flex flex-col justify-between shadow-lg shadow-[#6941F5]/10 lg:-translate-y-2 z-10 transition-all text-left">
-            {/* Recommended Pill */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#6941F5] text-white shadow-xs">
-                <Sparkles className="w-3 h-3 text-amber-300" />
-                <span>RECOMMENDED PLAN</span>
-              </span>
-            </div>
-
+          {/* ── CARD 02: PRO — ₹99 / MONTH (OBSIDIAN CENTERPIECE) ── */}
+          <div className="relative p-7 sm:p-8 rounded-2xl bg-[#09090B] text-white border border-[#09090B] flex flex-col justify-between shadow-[0_24px_48px_-14px_rgba(9,9,11,0.28)] z-10 transition-all text-left">
             <div>
               <div className="flex items-center justify-between mb-3 mt-1">
-                <span className="text-xs font-mono font-bold text-[#6941F5] uppercase tracking-wider">
-                  02 — PRO
+                <span className="text-xs font-mono font-bold text-[#A78BFA] uppercase tracking-wider">
+                  Pro Candidate
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF] font-semibold">
-                  Individual Candidate
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-[#5B3FD9] text-white font-semibold">
+                  Most Popular
                 </span>
               </div>
 
               {/* Price with Explicit Billing Unit */}
               <div className="flex items-baseline gap-1 my-3">
-                <span className="text-4xl sm:text-5xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight tabular-nums">
+                <span className="text-4xl sm:text-5xl font-bold font-['Satoshi',sans-serif] text-white tracking-tight tabular-nums">
                   ₹99
                 </span>
-                <span className="text-xs font-mono font-semibold text-[#6941F5] ml-1">
+                <span className="text-xs font-mono font-medium text-[#A1A1AA] ml-1">
                   / month
                 </span>
               </div>
 
               {/* Plan Positioning & Description */}
-              <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0 mb-1">
+              <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-white m-0 mb-1">
                 Accelerate Your Career.
               </h3>
-              <p className="text-xs text-[#51607A] leading-relaxed m-0 mb-6">
-                Get a more complete career toolkit to prepare, develop and pursue opportunities with greater confidence.
+              <p className="text-xs text-[#D4D4D8] leading-relaxed m-0 mb-6">
+                Complete toolkit to build tailored resumes, close gaps, and practice 1-on-1 interviews.
               </p>
 
-              <div className="w-full h-px bg-[#E9E2FF] mb-6" />
+              <div className="w-full h-px bg-white/12 mb-6" />
 
               {/* Bullet Features */}
-              <ul className="space-y-3 text-xs text-[#1B1535] p-0 m-0 list-none font-medium">
+              <ul className="space-y-3 text-xs text-[#E4E4E7] p-0 m-0 list-none font-medium">
                 <li className="flex items-start gap-2.5">
                   <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
@@ -604,14 +591,14 @@ export default function PricingPage() {
             </div>
 
             {/* Card CTA */}
-            <div className="mt-8 pt-6 border-t border-[#E9E2FF] space-y-2">
-              <p className="text-[11px] text-center font-semibold text-[#6941F5] m-0">
+            <div className="mt-8 pt-6 border-t border-white/12 space-y-2">
+              <p className="text-[11px] text-center font-medium text-[#A1A1AA] m-0">
                 Best for students, graduates and working professionals
               </p>
               <button
                 type="button"
                 onClick={() => handleUpgrade("PRO_99")}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-[10px] bg-white hover:bg-[#F4F4F7] text-[#09090B] font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>Choose Pro (₹99 / month)</span>
                 <ArrowRight className="w-3.5 h-3.5" />

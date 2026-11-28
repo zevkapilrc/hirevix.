@@ -364,7 +364,7 @@ export function LiveDocumentPreview({
                       .getElementById(`resume-page-sheet-${idx + 1}`)
                       ?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className="px-1.5 py-0.2 rounded text-[10px] font-bold text-[#2563EB] hover:bg-white hover:shadow-2xs cursor-pointer border-none bg-transparent transition-all"
+                  className="px-1.5 py-0.2 rounded text-[10px] font-bold text-[#5B3FD9] hover:bg-white hover:shadow-2xs cursor-pointer border-none bg-transparent transition-all"
                   title={`Scroll to Page ${idx + 1}`}
                 >
                   P{idx + 1}
@@ -417,7 +417,7 @@ export function LiveDocumentPreview({
               onClick={handleFitToWidth}
               className={`text-[10px] font-semibold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
                 zoom === fitZoom
-                  ? "bg-[#2563EB] text-white shadow-2xs"
+                  ? "bg-[#09090B] text-white shadow-2xs"
                   : "text-[#64748B] hover:text-[#0F172A] hover:bg-white"
               }`}
               title={`Fit width (${fitZoom}%)`}
@@ -430,7 +430,7 @@ export function LiveDocumentPreview({
               onClick={handleResetZoom}
               className={`hidden sm:inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded cursor-pointer border-none transition-all ${
                 zoom === 100
-                  ? "bg-[#2563EB] text-white shadow-2xs"
+                  ? "bg-[#09090B] text-white shadow-2xs"
                   : "text-[#64748B] hover:text-[#0F172A] hover:bg-white"
               }`}
               title="Actual A4 scale (100%)"
@@ -456,7 +456,7 @@ export function LiveDocumentPreview({
               type="button"
               onClick={onDownloadPDF}
               disabled={isExportingPDF}
-              className="sm:hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-md bg-[#6941F5] text-white text-[10px] font-bold border-none cursor-pointer"
+              className="sm:hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-md bg-[#09090B] text-white text-[10px] font-bold border-none cursor-pointer"
               title="Download PDF"
             >
               <Download className="w-3 h-3" />
@@ -472,9 +472,9 @@ export function LiveDocumentPreview({
         data-lenis-prevent="true"
         data-testid="live-preview-canvas-backdrop"
         style={{
-          backgroundColor: "#F4F3FA",
-          backgroundImage: "radial-gradient(#D5CEE8 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
+          backgroundColor: "#F5F5F7",
+          backgroundImage: "radial-gradient(#D4D4DD 1px, transparent 1px)",
+          backgroundSize: "20px 20px",
         }}
         className="flex-1 min-h-0 overflow-auto overscroll-contain px-3 py-5 sm:px-6 md:px-8 sm:py-8 flex flex-col items-center justify-start print:bg-white print:p-0 print:[background-image:none]"
       >

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import {
   FileText,
   Compass,
@@ -10,13 +11,13 @@ import {
   GraduationCap,
   Check,
   ArrowRight,
-  Layers,
 } from "lucide-react";
 
 type ModuleTabId = "resume" | "career" | "interview" | "jobs" | "learning";
 
 interface ModuleItem {
   id: ModuleTabId;
+  num: string;
   label: string;
   headline: string;
   description: string;
@@ -25,113 +26,118 @@ interface ModuleItem {
   metricTag: string;
   points: string[];
   icon: React.ComponentType<{ className?: string }>;
-  previewRows: Array<{ label: string; value: string; status: string }>;
+  previewRows: Array<{ label: string; value: string }>;
 }
 
 const MODULES: ModuleItem[] = [
   {
     id: "resume",
+    num: "01",
     label: "Resume Studio",
-    headline: "Build, audit, and tailor ATS-proof resumes in minutes.",
+    headline: "Draft, audit, and export ATS-proof A4 resumes.",
     description:
-      "Write with STAR bullet calibration, run 28 deterministic Workday & Greenhouse format checks, and export clean A4 vector PDFs.",
+      "Write with STAR bullet calibration, run 28 deterministic Workday & Greenhouse format checks, and export vector PDFs.",
     href: "/resume",
     ctaLabel: "Open Resume Hub",
     metricTag: "28 Deterministic Checks",
     points: [
-      "15 A4 templates engineered against multi-column parser traps",
-      "Before/after job-description tailoring grounded in your real facts",
-      "Real-time score diagnostics with zero hallucinated metrics",
+      "15 clean A4 templates free of multi-column parser traps",
+      "Line-by-line JD tailoring strictly grounded in real experience",
+      "2-pane drafting canvas engineered for distraction-free focus",
     ],
     icon: FileText,
     previewRows: [
-      { label: "Formatting & Parsing Safety", value: "100%", status: "Passed" },
-      { label: "Quantified Impact Bullets", value: "92%", status: "Strong" },
-      { label: "Target JD Keyword Overlap", value: "14 / 15", status: "Matched" },
+      { label: "Parser Safety", value: "100% Clean" },
+      { label: "Bullet Impact", value: "STAR Verified" },
+      { label: "Export Format", value: "A4 Vector PDF" },
     ],
   },
   {
     id: "career",
+    num: "02",
     label: "Career OS",
-    headline: "Compare roles, simulate skill gaps, and map your next move.",
+    headline: "Compare roles, simulate skill gaps, and map next steps.",
     description:
-      "Turn career goals into a data-backed 4-stage execution roadmap with live INR/USD benchmarks and Proof-of-Skill credentials.",
+      "Turn role targets into a weighted 6-dimensional readiness baseline with market compensation bands and skill proofs.",
     href: "/career",
     ctaLabel: "Open Career Studio",
     metricTag: "6D Readiness Engine",
     points: [
-      "What-If Skill Simulator showing exact readiness gains before you study",
-      "Side-by-side comparison across engineering, product, cloud, and AI tracks",
-      "Shareable Proof-of-Skill Passport backed by real repo evidence",
+      "What-If skill toggle previewing score lift before you study",
+      "Side-by-side comparison across engineering, product, and AI tracks",
+      "Shareable Proof-of-Skill Passport backed by real project artifacts",
     ],
     icon: Compass,
     previewRows: [
-      { label: "Primary Track Alignment", value: "AI Systems", status: "Active" },
-      { label: "6-Dimensional Readiness", value: "78 / 100", status: "Calibrated" },
-      { label: "Passport Verification", value: "Public Link", status: "Verified" },
+      { label: "Active Track", value: "AI Systems" },
+      { label: "Composite Fit", value: "6-Factor Rubric" },
+      { label: "Compensation View", value: "INR & USD" },
     ],
   },
   {
     id: "interview",
+    num: "03",
     label: "AI Interviewer",
-    headline: "Practice 1-on-1 live HR & technical loops without pressure.",
+    headline: "Practice 1-on-1 HR & technical interviews cleanly.",
     description:
-      "Experience structured 6-stage voice, video, or text conversations with an experienced AI HR partner calibrated to your role.",
+      "Run structured 6-stage voice, video, or text sessions with an experienced HR partner and autofetched engineering banks.",
     href: "/interview",
-    ctaLabel: "Launch Interview Studio",
+    ctaLabel: "Open Interview Studio",
     metricTag: "6-Stage Live Call",
     points: [
-      "Autofetched online questions across DSA, System Design, and Behavioral",
-      "Continuous 1-on-1 conversation flow with zero mid-call interruptions",
-      "Detailed rubric report highlighting communication & technical gaps",
+      "Autofetched questions across Coding, System Design, and STAR Behavioral",
+      "Natural 1-on-1 dialogue flow with zero mid-call UI interruptions",
+      "Immediate feedback across communication clarity and technical depth",
     ],
     icon: Mic,
     previewRows: [
-      { label: "Interviewer Persona", value: "Senior HR Partner", status: "Live" },
-      { label: "Question Bank Sync", value: "GitHub & StackEx", status: "Active" },
-      { label: "Feedback Breakdown", value: "5 Dimensions", status: "Scored" },
+      { label: "Session Format", value: "Voice / Video / Text" },
+      { label: "Question Sync", value: "Live Online Feed" },
+      { label: "Rubric Output", value: "5 Dimensions" },
     ],
   },
   {
     id: "jobs",
+    num: "04",
     label: "Job Discovery",
-    headline: "Find matched global opportunities and track every stage.",
+    headline: "Discover matched roles and track every application.",
     description:
-      "Search real openings across Adzuna, Arbeitnow, Remotive, and Jobicy ranked by skill fit alongside an integrated Kanban pipeline.",
+      "Search aggregated openings ranked directly against your active resume skills alongside an integrated pipeline Kanban.",
     href: "/jobs",
     ctaLabel: "Explore Matched Jobs",
     metricTag: "Multi-Provider Feed",
     points: [
-      "Instant compatibility matching against your active resume skills",
-      "Filter across 20 discovery sectors, remote modes, and countries",
-      "Direct transition from job listing to tailored resume & interview prep",
+      "Compatibility ranking tied to your active resume skills matrix",
+      "Filter cleanly across 20 domains, work modes, and countries",
+      "Direct transition from any opening into JD resume tailoring",
     ],
     icon: Briefcase,
     previewRows: [
-      { label: "Discovery Sources", value: "4 Live APIs", status: "Synced" },
-      { label: "Role Match Engine", value: "Skills Matrix", status: "Grounded" },
-      { label: "Pipeline Tracker", value: "Kanban Board", status: "Organized" },
+      { label: "Feed Coverage", value: "4 Live Providers" },
+      { label: "Skill Ranking", value: "Resume Grounded" },
+      { label: "Pipeline View", value: "Kanban Board" },
     ],
   },
   {
     id: "learning",
+    num: "05",
     label: "Learning Hub",
-    headline: "Close verified skill gaps with structured tracks and capstones.",
+    headline: "Close verified skill gaps with structured tracks.",
     description:
-      "Follow free, verified technical courses mapped directly to your missing target-role competencies and capstone labs.",
+      "Follow curated free technical coursework mapped to your missing role skills, quizzes, and portfolio capstones.",
     href: "/learning",
     ctaLabel: "Browse Learning Hub",
     metricTag: "Curated Pathways",
     points: [
-      "Focused skill paths across AI/ML, Systems, Cloud, Full-Stack & Data",
-      "Interactive quizzes and practical capstone verification projects",
-      "Progress feeds directly into your Career Readiness and Passport",
+      "Focused skill paths across AI/ML, Systems, Cloud, and Full-Stack",
+      "Interactive quizzes and practical capstone verification labs",
+      "Completed milestones sync straight to your Career Passport",
     ],
     icon: GraduationCap,
     previewRows: [
-      { label: "Technical Tracks", value: "6 Core Domains", status: "Curated" },
-      { label: "Assessment Quizzes", value: "Instant Check", status: "Included" },
-      { label: "Capstone Labs", value: "Repo Verified", status: "Tracked" },
+      { label: "Curated Library", value: "100+ Free Courses" },
+      { label: "Verification", value: "Quizzes & Labs" },
+      { label: "Passport Sync", value: "Automatic" },
     ],
   },
 ];
@@ -139,26 +145,27 @@ const MODULES: ModuleItem[] = [
 export function HomeModuleTabs() {
   const [activeId, setActiveId] = useState<ModuleTabId>("resume");
   const active = MODULES.find((m) => m.id === activeId) || MODULES[0];
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
       id="platform-modules"
-      className="py-10 sm:py-14 bg-[#FAF8FF]/70 dark:bg-ink-900/40 border-b border-border-light dark:border-border-dark select-none text-left"
+      className="py-14 sm:py-20 bg-[#FAFAFB] dark:bg-[#0D0D12] border-b border-[#E4E4EA] dark:border-white/10 select-none text-left"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-ink-950 border border-[#E9E2FF] text-[#6941F5] text-[11px] font-mono font-bold uppercase tracking-wider">
-              <Layers className="w-3.5 h-3.5" />
-              <span>Interactive Workflow Switcher</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight m-0 font-display">
-              Five specialized workspaces, connected end to end.
-            </h2>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#09090B] dark:text-white tracking-tight m-0">
+            Five connected workspaces under one roof.
+          </h2>
+          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] m-0">
+            Select a module to inspect how data flows from resume audit to offer.
+          </p>
+        </div>
 
-          {/* Horizontal Pill Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        {/* 4 / 8 Vertical Architecture Rail + Showcase Canvas */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Vertical Selector */}
+          <div className="lg:col-span-4 divide-y divide-[#E4E4EA] dark:divide-white/10 border-t border-b border-[#E4E4EA] dark:border-white/10">
             {MODULES.map((mod) => {
               const Icon = mod.icon;
               const isSelected = mod.id === active.id;
@@ -167,81 +174,93 @@ export function HomeModuleTabs() {
                   key={mod.id}
                   type="button"
                   onClick={() => setActiveId(mod.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+                  className={`relative w-full py-4 px-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer border-none ${
                     isSelected
-                      ? "bg-[#6941F5] text-white shadow-sm border border-[#6941F5]"
-                      : "bg-white dark:bg-ink-950 text-[#51607A] border border-[#E9E2FF] hover:text-[#17143F]"
+                      ? "bg-white dark:bg-[#14141A] text-[#09090B] dark:text-white"
+                      : "bg-transparent text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.03]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{mod.label}</span>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="module-rail-indicator"
+                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#5B3FD9]"
+                      transition={
+                        reduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 320, damping: 28 }
+                      }
+                    />
+                  )}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="font-mono text-[11px] font-semibold text-[#71717A] shrink-0">
+                      {mod.num}
+                    </span>
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        isSelected ? "text-[#5B3FD9] dark:text-[#A78BFA]" : "text-[#71717A]"
+                      }`}
+                    />
+                    <span className="text-sm font-semibold truncate">{mod.label}</span>
+                  </div>
+                  <ArrowRight
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                      isSelected ? "text-[#09090B] dark:text-white translate-x-0" : "opacity-30 -translate-x-1"
+                    }`}
+                  />
                 </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Active Module Panel */}
-        <div className="rounded-2xl bg-white dark:bg-ink-950 border border-[#E9E2FF] dark:border-border-dark p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-[#6941F5] bg-[#F0ECFF] px-2.5 py-1 rounded-md">
-              {active.metricTag}
-            </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#17143F] dark:text-white tracking-tight m-0">
-              {active.headline}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#51607A] dark:text-ink-300 leading-relaxed m-0">
-              {active.description}
-            </p>
-            <ul className="space-y-2 list-none p-0 m-0 pt-1">
-              {active.points.map((pt) => (
-                <li key={pt} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#17143F] dark:text-ink-200 font-medium">
-                  <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-2.5 h-2.5 stroke-[3]" />
-                  </span>
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-2">
+          {/* Right Workspace Specification Panel */}
+          <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4EA] dark:border-white/10 pb-5">
+              <div>
+                <div className="text-xs font-mono font-semibold text-[#5B3FD9] dark:text-[#A78BFA]">
+                  {active.metricTag}
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#09090B] dark:text-white tracking-tight mt-1 m-0">
+                  {active.headline}
+                </h3>
+              </div>
               <Link
                 href={active.href}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-xs transition-all no-underline"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8] text-white text-xs font-semibold transition-colors no-underline whitespace-nowrap"
               >
                 <span>{active.ctaLabel}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </div>
 
-          <div className="lg:col-span-6 p-4 sm:p-6 rounded-2xl bg-[#FAF8FF] dark:bg-ink-900 border border-[#E9E2FF] dark:border-border-dark space-y-3">
-            <div className="flex items-center justify-between pb-2.5 border-b border-[#E9E2FF] dark:border-border-dark">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#51607A]">
-                {active.label} Telemetry
-              </span>
-              <span className="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                Operational
-              </span>
-            </div>
+            <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed m-0 max-w-2xl">
+              {active.description}
+            </p>
 
-            {active.previewRows.map((row) => (
-              <div
-                key={row.label}
-                className="p-3.5 rounded-xl bg-white dark:bg-ink-950 border border-[#E9E2FF] dark:border-border-dark flex items-center justify-between gap-3"
-              >
-                <div>
-                  <div className="text-xs font-bold text-[#17143F] dark:text-white">
-                    {row.label}
-                  </div>
-                  <div className="text-[11px] font-mono text-[#6941F5] font-semibold mt-0.5">
+            <ul className="space-y-2.5 list-none p-0 m-0">
+              {active.points.map((pt) => (
+                <li
+                  key={pt}
+                  className="flex items-start gap-2.5 text-sm text-[#09090B] dark:text-[#E4E4E7] font-medium"
+                >
+                  <Check className="w-4 h-4 text-[#059669] shrink-0 mt-0.5 stroke-[2.5]" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#E4E4EA] dark:border-white/10">
+              {active.previewRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="p-3.5 rounded-xl bg-[#FAFAFB] dark:bg-white/[0.03] border border-[#E4E4EA] dark:border-white/10"
+                >
+                  <div className="text-[11px] font-mono text-[#71717A]">{row.label}</div>
+                  <div className="text-sm font-bold text-[#09090B] dark:text-white mt-0.5">
                     {row.value}
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5] font-mono text-[10px] font-bold">
-                  {row.status}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

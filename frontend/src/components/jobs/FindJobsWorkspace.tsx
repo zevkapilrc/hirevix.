@@ -348,45 +348,40 @@ export function FindJobsWorkspace() {
       <JobsHubNav activeTab="find" targetRole={targetRole} />
 
       {/* ── 02. GLOBAL HERO SEARCH & INTELLIGENCE HEADER ── */}
-      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-4 sm:p-6 shadow-xs space-y-4 relative isolate overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#E4E4EA] p-4 sm:p-6 shadow-[0_1px_2px_rgba(9,9,11,0.04)] space-y-4 relative isolate overflow-hidden">
         <HomeHeroBackdrop />
 
         <div className="relative z-10 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="max-w-2xl space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-full border border-[#E9E2FF] inline-block">
+                <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#52525B] bg-[#F4F4F7] px-2.5 py-0.5 rounded-md border border-[#E4E4EA] inline-block">
                   Global Job Discovery
                 </span>
-                <span className="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 flex items-center gap-1">
                   Live Multi-Provider Feed
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0 leading-tight">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold font-['Satoshi',sans-serif] text-[#09090B] tracking-tight m-0 leading-tight">
                 Discover Opportunities Matched to Your Skills.
               </h1>
-              <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+              <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#52525B] leading-relaxed m-0">
                 Real-time multi-country discovery across India, North America, Europe, and global remote teams.
               </p>
             </div>
 
-            {/* Provider provenance pills */}
-            <div className="hidden xl:flex flex-col items-end gap-1.5 text-xs text-[#51607A]">
-              <span className="font-semibold text-[#17143F]">Aggregated Across Providers:</span>
+            {/* Provider provenance tags */}
+            <div className="hidden xl:flex flex-col items-end gap-1.5 text-xs text-[#52525B]">
+              <span className="font-semibold text-[#09090B]">Aggregated Across Providers</span>
               <div className="flex flex-wrap gap-1.5 justify-end">
-                <span className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-mono font-bold text-[#6941F5]">
-                  Adzuna API
-                </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-mono font-bold text-purple-700">
-                  Arbeitnow
-                </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-mono font-bold text-emerald-700">
-                  Remotive
-                </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-mono font-bold text-amber-700">
-                  Jobicy
-                </span>
+                {["Adzuna API", "Arbeitnow", "Remotive", "Jobicy"].map((src) => (
+                  <span
+                    key={src}
+                    className="px-2 py-0.5 rounded-md bg-[#FAFAFB] border border-[#E4E4EA] text-[10px] font-mono font-semibold text-[#3F3F46]"
+                  >
+                    {src}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -394,7 +389,7 @@ export function FindJobsWorkspace() {
           {/* Unified Search Bar Form */}
           <form
             onSubmit={handleSearchSubmit}
-            className="p-2 sm:p-2.5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex flex-col lg:flex-row items-center gap-2 shadow-2xs"
+            className="p-2 sm:p-2.5 rounded-xl border border-[#E4E4EA] bg-[#FAFAFB] flex flex-col lg:flex-row items-center gap-2 shadow-2xs"
           >
             {/* Country Selector */}
             <div className="relative w-full lg:w-56 shrink-0">

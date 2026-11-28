@@ -2,105 +2,46 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  FileText,
-  Compass,
-  CheckCircle2,
-  ArrowRight,
-  Sparkles,
-  Zap,
-  Target,
-  Mic,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-interface Step {
+interface StepItem {
   number: string;
   title: string;
   description: string;
-  badge: string;
+  outcome: string;
   href: string;
   actionLabel: string;
-  preview: React.ReactNode;
+  emphasized?: boolean;
 }
 
-const STEPS: Step[] = [
+const STEPS: StepItem[] = [
   {
     number: "01",
     title: "Build your foundation",
-    description: "Create your professional resume and establish your career profile.",
-    badge: "Foundation",
+    description:
+      "Import an existing PDF or draft inside a calm two-pane A4 studio verified against 28 ATS checks.",
+    outcome: "Deterministic layout score and clean PDF export.",
     href: "/resume/builder",
-    actionLabel: "Build Resume",
-    preview: (
-      <div className="p-3.5 bg-lavender-50/70 dark:bg-ink-950 rounded-xl border border-border-light dark:border-border-dark space-y-2 text-left font-mono text-[11px]">
-        <div className="flex items-center justify-between text-violet-600 dark:text-violet-400 font-bold">
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-600 animate-pulse" />
-            ATS GEOMETRY
-          </span>
-          <span className="text-emerald-600 dark:text-emerald-400 font-mono">100% PARSED</span>
-        </div>
-        <div className="h-1.5 bg-violet-200 dark:bg-violet-900 rounded-full w-full overflow-hidden">
-          <div className="h-full bg-violet-600 rounded-full w-4/5" />
-        </div>
-        <div className="flex items-center justify-between text-ink-500 text-[10px] pt-0.5">
-          <span>28 Checks Cleared</span>
-          <span>Zero Table Traps</span>
-        </div>
-      </div>
-    ),
+    actionLabel: "Open Resume Studio",
+    emphasized: true,
   },
   {
     number: "02",
-    title: "Discover your direction",
-    description: "Explore career paths, understand your skills and find relevant opportunities.",
-    badge: "Trajectory",
+    title: "Calibrate your direction",
+    description:
+      "Compare target engineering tracks, simulate closing missing skills, and publish verifiable project credentials.",
+    outcome: "Weighted 6D readiness index and compensation benchmarks.",
     href: "/career",
-    actionLabel: "Explore Careers",
-    preview: (
-      <div className="p-3.5 bg-lavender-50/70 dark:bg-ink-950 rounded-xl border border-border-light dark:border-border-dark space-y-2 text-left font-mono text-[11px]">
-        <div className="flex items-center justify-between text-indigo-600 dark:text-indigo-400 font-bold">
-          <span className="flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5" />
-            CAREER TWIN
-          </span>
-          <span className="text-indigo-600 dark:text-indigo-400">88% FIT</span>
-        </div>
-        <div className="h-1.5 bg-indigo-200 dark:bg-indigo-900 rounded-full w-full overflow-hidden">
-          <div className="h-full bg-indigo-600 rounded-full w-3/4" />
-        </div>
-        <div className="flex items-center justify-between text-ink-500 text-[10px] pt-0.5">
-          <span>Target: Staff Architect</span>
-          <span>2 Minor Gaps</span>
-        </div>
-      </div>
-    ),
+    actionLabel: "Explore Career Studio",
   },
   {
     number: "03",
-    title: "Prepare and progress",
-    description: "Improve your skills, prepare for interviews and track your applications.",
-    badge: "Execution",
+    title: "Practice and ship",
+    description:
+      "Run realistic 1-on-1 voice and video HR sessions while tracking applications from screening to offer.",
+    outcome: "Rubric-backed interview drills and structured job pipeline.",
     href: "/interview",
-    actionLabel: "Start Prep",
-    preview: (
-      <div className="p-3.5 bg-lavender-50/70 dark:bg-ink-950 rounded-xl border border-border-light dark:border-border-dark space-y-2 text-left font-mono text-[11px]">
-        <div className="flex items-center justify-between text-amber-600 dark:text-amber-400 font-bold">
-          <span className="flex items-center gap-1.5">
-            <Mic className="w-3.5 h-3.5" />
-            READINESS SCORE
-          </span>
-          <span className="text-emerald-600 dark:text-emerald-400">92% READY</span>
-        </div>
-        <div className="h-1.5 bg-amber-200 dark:bg-amber-900 rounded-full w-full overflow-hidden">
-          <div className="h-full bg-amber-600 rounded-full w-[92%]" />
-        </div>
-        <div className="flex items-center justify-between text-ink-500 text-[10px] pt-0.5">
-          <span>STAR Answer Formulated</span>
-          <span>3 Pipeline Jobs</span>
-        </div>
-      </div>
-    ),
+    actionLabel: "Launch Interview Studio",
   },
 ];
 
@@ -108,84 +49,56 @@ export function HomeHowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="py-12 sm:py-16 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      className="py-14 sm:py-20 bg-white dark:bg-[#09090B] border-b border-[#E4E4EA] dark:border-white/10 select-none text-left"
     >
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-10 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider">
-            <Target className="w-3.5 h-3.5" />
-            <span>How Hirevix Works</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 font-display">
-            A clearer way to move your career{" "}
-            <span className="text-[#6941F5]">
-              forward.
-            </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#09090B] dark:text-white tracking-tight m-0">
+            One workflow from draft to offer.
           </h2>
-
-          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
-            Three connected stages eliminating guesswork, structuring skill proof, and unlocking interviews.
+          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] m-0">
+            Structured execution across document quality, role calibration, and interview readiness.
           </p>
         </div>
 
-        {/* 3 Steps Connected Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 relative">
-          
-          {/* Subtle Horizontal Connector Line (Desktop Only) */}
-          <div
-            className="hidden md:block absolute top-[44px] left-[15%] right-[15%] h-[1.5px] bg-gradient-to-r from-violet-200 via-indigo-200 to-amber-200 dark:from-violet-800 dark:via-indigo-800 dark:to-amber-800 pointer-events-none z-0"
-            aria-hidden="true"
-          />
-
+        {/* Open 3-Column Editorial Index (No boxed card clutter) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
           {STEPS.map((step) => (
             <div
               key={step.number}
-              className="relative z-10 p-6 sm:p-7 rounded-3xl bg-white dark:bg-ink-900/80 border border-border-light dark:border-border-dark shadow-xs hover:shadow-xl hover:border-violet-300 dark:hover:border-violet-700 transition-all duration-300 flex flex-col justify-between"
+              className={`pt-6 flex flex-col justify-between gap-6 ${
+                step.emphasized
+                  ? "border-t-2 border-[#09090B] dark:border-[#5B3FD9]"
+                  : "border-t border-[#D4D4DD] dark:border-white/15"
+              }`}
             >
-              <div>
-                {/* Step Header */}
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-lavender-100 dark:bg-ink-950 border border-border-light dark:border-border-dark flex items-center justify-center font-mono font-bold text-sm text-violet-600 dark:text-violet-400 shadow-2xs">
-                    {step.number}
-                  </div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-500 bg-lavender-50 dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                    {step.badge}
-                  </span>
-                </div>
-
-                <h3 className="text-lg font-bold text-ink-950 dark:text-white mb-2 leading-snug">
+              <div className="space-y-3">
+                <span className="font-mono text-xs font-bold text-[#5B3FD9] dark:text-[#A78BFA] block">
+                  {step.number}
+                </span>
+                <h3 className="font-display text-xl font-bold text-[#09090B] dark:text-white m-0">
                   {step.title}
                 </h3>
-
-                <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 leading-relaxed font-medium mb-6">
+                <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed m-0">
                   {step.description}
                 </p>
-
-                {/* Micro Visual Preview */}
-                <div className="mb-6">{step.preview}</div>
               </div>
 
-              {/* Action Link */}
-              <div className="pt-4 border-t border-border-light dark:border-border-dark">
+              <div className="space-y-4">
+                <p className="text-xs font-medium text-[#3F3F46] dark:text-[#D4D4D8] m-0 pt-3 border-t border-[#E4E4EA] dark:border-white/10">
+                  {step.outcome}
+                </p>
                 <Link
                   href={step.href}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 no-underline group"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#09090B] dark:text-white hover:text-[#5B3FD9] dark:hover:text-[#A78BFA] no-underline group"
                 >
                   <span>{step.actionLabel}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             </div>
           ))}
-
         </div>
-
       </div>
     </section>
   );

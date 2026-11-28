@@ -50,41 +50,41 @@ const config: Config = {
           sky:      "#E8F1FF", // Jobs / Learning
         },
 
-        /* ── Canvas & Surfaces (Pure White Canvas & Soft Lavender) ── */
-        page:      "#FAF8FF",
+        /* ── Canvas & Surfaces (Architectural White & Mineral Stone) ── */
+        page:      "#FFFFFF",
         surface:   "#FFFFFF",
-        subtle:    "#EFEAFF",
-        secondary: "#EFEAFF",
-        tinted:    "#FAF8FF",
+        subtle:    "#F4F4F7",
+        secondary: "#F4F4F7",
+        tinted:    "#FAFAFB",
         paper:     "#FFFFFF",
 
-        /* ── Royal Purple Scale (Definitive Brand Primary: #6941F5) ── */
+        /* ── Signature Indigo Accent Scale ── */
         purple: {
-          50:  "#F0ECFF",
-          100: "#E9E2FF",
-          200: "#D2C7FE",
+          50:  "#F4F3FF",
+          100: "#EAE6FF",
+          200: "#D5CCFF",
           300: "#B3A0FF",
           400: "#9378FF",
           500: "#7C5CFF",
-          600: "#6941F5", // PRIMARY ACTION
-          700: "#5427D9", // HOVER / DEEP PURPLE
+          600: "#5B3FD9",
+          700: "#4A31B8",
           800: "#3B1B9C",
           900: "#261763",
-          950: "#17143F",
-          DEFAULT: "#6941F5",
+          950: "#09090B",
+          DEFAULT: "#5B3FD9",
         },
 
-        /* ── Soft Lavender Scale ── */
+        /* ── Mineral Neutral Scale (Compat for legacy lavender classes) ── */
         lavender: {
-          50:     "#FAF8FF",
-          100:    "#F0ECFF",
-          200:    "#E9E2FF",
-          300:    "#D2C7FE",
-          400:    "#B3A0FF",
-          soft:   "#F8F7FF",
-          tint:   "#F0ECFF",
-          border: "#E9E2FF",
-          DEFAULT: "#F8F7FF",
+          50:     "#FAFAFB",
+          100:    "#F4F4F7",
+          200:    "#E4E4EA",
+          300:    "#D4D4DD",
+          400:    "#A1A1AA",
+          soft:   "#FAFAFB",
+          tint:   "#F4F4F7",
+          border: "#E4E4EA",
+          DEFAULT: "#FAFAFB",
         },
 
         /* ── Pastel Feature Accents ── */
@@ -158,14 +158,14 @@ const config: Config = {
           DEFAULT: "#FCEBFA",
         },
 
-        /* ── Master Ink Scale (Dark Surfaces & Text) ── */
+        /* ── Master Ink Scale (Obsidian & Mineral Neutrals) ── */
         ink: {
-          950: "#120D2B",
-          900: "#1B1535",
-          700: "#3B3558",
-          500: "#6B6585",
-          300: "#B7B2CC",
-          DEFAULT: "#1B1535",
+          950: "#09090B",
+          900: "#111116",
+          700: "#3F3F46",
+          500: "#71717A",
+          300: "#A1A1AA",
+          DEFAULT: "#111116",
         },
         peach: {
           500: "#FFB88A",
@@ -251,12 +251,12 @@ const config: Config = {
           DEFAULT:       "#6941F5",
         },
         border: {
-          DEFAULT: "#E7E3F5",
-          default: "#E7E3F5",
-          strong:  "#D9CEFF",
-          subtle:  "#E7E3F5",
-          divider: "#E7E3F5",
-          lavender:"#E9E2FF",
+          DEFAULT: "#E4E4EA",
+          default: "#E4E4EA",
+          strong:  "#D4D4DD",
+          subtle:  "#ECECF0",
+          divider: "#E4E4EA",
+          lavender:"#E4E4EA",
         },
       },
 
@@ -341,19 +341,19 @@ const config: Config = {
       },
 
       boxShadow: {
-        "soft-purple": "0 8px 30px rgba(91, 61, 245, 0.08)",
-        subtle: "0 1px 3px rgba(23, 20, 63, 0.05), 0 1px 2px rgba(23, 20, 63, 0.03)",
-        card:   "0 4px 20px -2px rgba(105, 65, 245, 0.05), 0 2px 6px -1px rgba(23, 20, 63, 0.03)",
-        hover:  "0 16px 36px -6px rgba(105, 65, 245, 0.12), 0 4px 12px -2px rgba(23, 20, 63, 0.04)",
-        panel:  "0 12px 32px rgba(23, 20, 63, 0.08), 0 2px 6px rgba(105, 65, 245, 0.04)",
-        modal:  "0 20px 48px -10px rgba(23, 20, 63, 0.14), 0 4px 16px -2px rgba(105, 65, 245, 0.06)",
-        popover:"0 20px 48px -10px rgba(23, 20, 63, 0.14), 0 4px 16px -2px rgba(105, 65, 245, 0.06)",
-        a4:     "0 20px 48px -12px rgba(23, 20, 63, 0.18), 0 8px 16px -4px rgba(23, 20, 63, 0.08)",
-        sm: "0 1px 3px rgba(23, 20, 63, 0.05)",
-        md: "0 4px 14px rgba(105, 65, 245, 0.06)",
-        lg: "0 12px 32px rgba(105, 65, 245, 0.10)",
-        "soft-sm": "0 1px 3px rgba(23, 20, 63, 0.05)",
-        "soft-md": "0 4px 14px rgba(105, 65, 245, 0.06)",
+        "soft-purple": "0 8px 28px rgba(9, 9, 11, 0.06)",
+        subtle: "0 1px 2px rgba(9, 9, 11, 0.04)",
+        card:   "0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -10px rgba(9, 9, 11, 0.07)",
+        hover:  "0 4px 14px -2px rgba(9, 9, 11, 0.06), 0 18px 36px -12px rgba(9, 9, 11, 0.11)",
+        panel:  "0 12px 32px rgba(9, 9, 11, 0.08), 0 2px 6px rgba(9, 9, 11, 0.04)",
+        modal:  "0 24px 54px -12px rgba(9, 9, 11, 0.16), 0 4px 16px -2px rgba(9, 9, 11, 0.06)",
+        popover:"0 20px 44px -10px rgba(9, 9, 11, 0.14), 0 4px 12px -2px rgba(9, 9, 11, 0.05)",
+        a4:     "0 24px 48px -12px rgba(9, 9, 11, 0.16), 0 8px 16px -4px rgba(9, 9, 11, 0.06)",
+        sm: "0 1px 2px rgba(9, 9, 11, 0.04)",
+        md: "0 4px 14px rgba(9, 9, 11, 0.06)",
+        lg: "0 14px 32px rgba(9, 9, 11, 0.09)",
+        "soft-sm": "0 1px 2px rgba(9, 9, 11, 0.04)",
+        "soft-md": "0 4px 14px rgba(9, 9, 11, 0.06)",
       },
 
       transitionTimingFunction: {

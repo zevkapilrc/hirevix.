@@ -15,12 +15,11 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 /**
  * ═══════════════════════════════════════════════════════════════
- * HYREVIX CANONICAL BUTTON PRIMITIVE — Master Spec
- * Primary: #5B3FD9, hover #4A31B8, active #3A2692, with sheen sweep
- * Secondary: Surface White, hairline #E7E3F5, hover #FAF8FF
- * Ghost: Transparent, hover #F3EFFF
- * Danger: Crimson #DC2626
- * Radius: 12px (Section 8)
+ * HIREVIX ATELIER BUTTON PRIMITIVE
+ * Primary: Obsidian #09090B (hover #18181B) with crisp white ink
+ * Tint / Accent: Electric Indigo #5B3FD9
+ * Secondary: Surface White, crisp 1px #E4E4EA hairline
+ * Radius: 10px unified precision control scale
  * ═══════════════════════════════════════════════════════════════
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -42,7 +41,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isSpinning = loading ?? isLoading ?? false;
 
     const baseStyles =
-      "inline-flex items-center justify-center font-semibold font-sans select-none rounded-xl transition-[transform,background-color,border-color,box-shadow,opacity] duration-75 ease-out cursor-pointer disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:ring-offset-2 active:scale-[0.97] transform-gpu will-change-transform";
+      "inline-flex items-center justify-center font-semibold font-sans select-none rounded-[10px] transition-[transform,background-color,border-color,box-shadow,opacity] duration-150 ease-out cursor-pointer disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:ring-offset-2 active:scale-[0.98] transform-gpu";
 
     const sizeStyles = {
       sm: "text-xs px-3.5 py-1.5 gap-1.5 min-h-[32px] h-8",
@@ -52,19 +51,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "btn-sheen bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white shadow-xs hover:shadow-[0_4px_16px_rgba(91,63,217,0.25)] border border-transparent",
+        "bg-[#09090B] hover:bg-[#1F1F26] active:bg-[#000000] text-white shadow-[0_1px_2px_rgba(9,9,11,0.16)] border border-transparent dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8]",
       secondary:
-        "bg-white hover:bg-[#FAF8FF] text-[#1B1535] border border-[#E7E3F5] shadow-xs hover:border-[#D9CEFF]",
+        "bg-white hover:bg-[#FAFAFB] text-[#09090B] border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] hover:border-[#D4D4DD] dark:bg-[#111115] dark:text-white dark:border-white/10",
       ghost:
-        "bg-transparent hover:bg-[#F3EFFF] text-[#1B1535] border border-transparent",
+        "bg-transparent hover:bg-[#F4F4F7] text-[#3F3F46] hover:text-[#09090B] border border-transparent dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white",
       outline:
-        "bg-transparent hover:bg-[#FAF8FF] text-[#5B3FD9] border border-[#5B3FD9]/30 hover:border-[#5B3FD9]",
+        "bg-transparent hover:bg-[#F4F3FF] text-[#5B3FD9] border border-[#5B3FD9]/30 hover:border-[#5B3FD9]",
       danger:
         "bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white shadow-xs border border-transparent",
       icon:
-        "p-2 bg-white hover:bg-[#FAF8FF] text-[#1B1535] border border-[#E7E3F5] shadow-xs hover:border-[#D9CEFF]",
+        "p-2 bg-white hover:bg-[#F4F4F7] text-[#09090B] border border-[#E4E4EA] shadow-2xs hover:border-[#D4D4DD]",
       tint:
-        "bg-[#F3EFFF] hover:bg-[#E9E2FF] text-[#5B3FD9] border border-[#E9E2FF]",
+        "bg-[#5B3FD9] hover:bg-[#4A31B8] text-white border border-transparent shadow-xs",
     }[variant];
 
     return (

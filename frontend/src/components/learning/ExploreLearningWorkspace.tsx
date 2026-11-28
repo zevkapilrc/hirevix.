@@ -321,33 +321,32 @@ export function ExploreLearningWorkspace() {
       <LearningHubNav activeTab="explore" targetRole={targetRole} />
 
       {/* ── 02. EDITORIAL LEARNING HERO & PERSONAL COCKPIT ── */}
-      <section className="relative isolate z-20 bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
-        <HomeHeroBackdrop className="rounded-[28px]" />
+      <section className="relative isolate z-20 bg-white rounded-2xl border border-[#E4E4EA] p-6 sm:p-10 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
+        <HomeHeroBackdrop className="rounded-2xl" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column: Headline, Search & Quick Domain Tags */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#E9E2FF] text-[#6941F5] text-[11px] font-mono font-bold uppercase tracking-wider shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[#52525B] text-[11px] font-mono font-semibold uppercase tracking-wider">
               <span>
-                Verified Technical Education &bull; {courseCatalog.length}+ Curated Courses
+                Verified Curriculum · {courseCatalog.length}+ Curated Courses
               </span>
             </div>
 
             <div className="space-y-2.5">
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-['Satoshi'] text-[#1B1535] tracking-tight leading-[1.1] m-0">
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-['Satoshi'] text-[#09090B] tracking-tight leading-[1.1] m-0">
                 Learn Skills. Build Expertise. Move Forward.
               </h1>
-              <p className="text-xs sm:text-sm lg:text-base text-[#51607A] leading-relaxed m-0 max-w-2xl">
-                Curated coursework from Harvard, MIT, Google, and DeepLearning.AI — paired with sequential role roadmaps, skill quizzes, and portfolio capstones for{" "}
-                <strong className="text-[#1B1535] font-semibold">{targetRole}</strong>.
+              <p className="text-xs sm:text-sm lg:text-base text-[#52525B] leading-relaxed m-0 max-w-2xl">
+                Curated coursework from Harvard, MIT, Google, and DeepLearning.AI, paired with sequential role roadmaps, skill quizzes, and portfolio capstones for{" "}
+                <strong className="text-[#09090B] font-semibold">{targetRole}</strong>.
               </p>
             </div>
 
             {/* Search Bar with Instant Autocomplete */}
             <div ref={searchContainerRef} className="relative max-w-2xl">
               <div className="relative flex items-center">
-                <Search className="w-4 h-4 text-[#6941F5] absolute left-4 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#71717A] absolute left-4 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search courses, frameworks, or providers (e.g. PyTorch, Next.js, SQL, Harvard)..."
@@ -357,7 +356,7 @@ export function ExploreLearningWorkspace() {
                     setSearchQuery(e.target.value);
                     setSearchOpen(true);
                   }}
-                  className="w-full pl-11 pr-10 py-3.5 text-xs sm:text-sm bg-white border border-[#E9E2FF] rounded-2xl text-[#1B1535] placeholder-[#51607A]/65 focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 shadow-xs transition"
+                  className="w-full pl-11 pr-10 py-3.5 text-xs sm:text-sm bg-white border border-[#E4E4EA] rounded-xl text-[#09090B] placeholder-[#71717A] focus:outline-none focus:border-[#5B3FD9] focus:ring-2 focus:ring-[#5B3FD9]/15 shadow-2xs transition"
                 />
                 {searchQuery && (
                   <button

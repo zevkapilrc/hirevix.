@@ -12,13 +12,6 @@ export interface ScoreBarProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-/**
- * ═══════════════════════════════════════════════════════════════
- * SCORE BAR PRIMITIVE — Section 7 & 10.2
- * Clean category horizontal metric bar with 1.4s ease-out animation
- * and colour bands: <50 danger, 50-74 amber, 75+ green.
- * ═══════════════════════════════════════════════════════════════
- */
 export function ScoreBar({
   label,
   score,
@@ -32,22 +25,22 @@ export function ScoreBar({
 
   const barColor =
     percentage >= 75
-      ? "bg-[#16A34A]"
+      ? "bg-[#059669]"
       : percentage >= 50
-      ? "bg-[#F59E0B]"
+      ? "bg-[#D97706]"
       : "bg-[#DC2626]";
 
   const textColor =
     percentage >= 75
-      ? "text-[#16A34A]"
+      ? "text-[#059669]"
       : percentage >= 50
-      ? "text-[#F59E0B]"
+      ? "text-[#D97706]"
       : "text-[#DC2626]";
 
   return (
     <div className={cn("w-full select-none text-left", className)} {...props}>
       <div className="flex items-center justify-between text-xs mb-1.5">
-        <span className="font-semibold text-[#1B1535] truncate">{label}</span>
+        <span className="font-semibold text-[#09090B] dark:text-white truncate">{label}</span>
         {showPercent && (
           <span className={cn("font-mono font-bold tabular-nums", textColor)}>
             {percentage}%
@@ -56,22 +49,21 @@ export function ScoreBar({
       </div>
 
       {/* Progress Track */}
-      <div className="w-full h-2 rounded-full bg-[#F3EFFF] border border-[#E9E2FF] overflow-hidden">
+      <div className="w-full h-1.5 rounded-full bg-[#F4F4F7] dark:bg-white/10 overflow-hidden">
         <div
-          className={cn("h-full rounded-full transition-all duration-1000", barColor)}
+          className={cn("h-full rounded-full transition-all duration-700", barColor)}
           style={{
             width: `${percentage}%`,
-            transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+            transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         />
       </div>
 
       {subtext && (
-        <p className="text-[10px] text-[#6B6585] mt-1 font-mono">{subtext}</p>
+        <p className="text-[10px] text-[#71717A] mt-1 font-mono">{subtext}</p>
       )}
     </div>
   );
 }
 
 export default ScoreBar;
-

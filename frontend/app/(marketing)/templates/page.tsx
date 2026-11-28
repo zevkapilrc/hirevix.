@@ -251,41 +251,40 @@ export default function TemplatesHubPage() {
 
       <main className="flex-1">
         {/* ── 01. COMPACT DOCUMENT GALLERY HERO ── */}
-        <section className="relative isolate py-6 sm:py-9 overflow-hidden bg-white border-b border-[#E9E2FF]">
+        <section className="relative isolate py-8 sm:py-11 overflow-hidden bg-white border-b border-[#E4E4EA]">
           <HomeHeroBackdrop />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4 text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>Hirevix Document Library</span>
+                <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[#52525B] font-mono text-[11px] font-semibold uppercase tracking-wider">
+                  <span>Document Library</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#17143F] leading-[1.08] m-0 font-display">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#09090B] leading-[1.08] m-0 font-display">
                   The Right Template{" "}
-                  <span className="text-[#6941F5]">Changes Everything.</span>
+                  <span className="text-[#5B3FD9]">Changes Everything.</span>
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#51607A] leading-relaxed max-w-2xl m-0">
+                <p className="text-sm sm:text-base text-[#52525B] leading-relaxed max-w-2xl m-0">
                   Explore {unifiedCatalog.length} ATS-verified resumes, executive cover letters, role briefs, and LinkedIn branding packs built on exact A4 vector grids.
                 </p>
 
                 {/* Mobile-Safe Search Input */}
                 <div className="max-w-xl relative flex items-center">
-                  <Search className="w-4 h-4 text-[#6941F5] absolute left-3.5 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#71717A] absolute left-3.5 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search templates by name or role..."
-                    className="w-full h-11 pl-10 pr-10 rounded-xl bg-white border border-[#E9E2FF] focus:border-[#6941F5] focus:outline-none text-xs sm:text-sm text-[#17143F] placeholder:text-[#51607A] shadow-2xs"
+                    className="w-full h-11 pl-10 pr-10 rounded-[10px] bg-white border border-[#E4E4EA] focus:border-[#5B3FD9] focus:outline-none text-xs sm:text-sm text-[#09090B] placeholder:text-[#71717A] shadow-2xs"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-3 text-[#51607A] hover:text-[#17143F] p-1 cursor-pointer"
+                      className="absolute right-3 text-[#71717A] hover:text-[#09090B] p-1 cursor-pointer"
                       aria-label="Clear search"
                     >
                       <X className="w-4 h-4" />
@@ -294,7 +293,7 @@ export default function TemplatesHubPage() {
                 </div>
 
                 {/* Single-Row Scrollable Category Switcher */}
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
                   {[
                     { id: "all", label: "All Formats", count: unifiedCatalog.length, icon: Layers },
                     { id: "resume", label: "Resumes", count: RESUME_TEMPLATES_REGISTRY.length, icon: FileText },
@@ -310,18 +309,18 @@ export default function TemplatesHubPage() {
                         type="button"
                         onClick={() => setSelectedType(tab.id as DocumentClass)}
                         className={cn(
-                          "px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-all",
+                          "px-3.5 py-2 rounded-[9px] text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-all border",
                           active
-                            ? "bg-[#6941F5] text-white shadow-sm"
-                            : "bg-white text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5]/50"
+                            ? "bg-[#09090B] text-white border-[#09090B] shadow-2xs"
+                            : "bg-white text-[#52525B] border-[#E4E4EA] hover:text-[#09090B] hover:bg-[#F4F4F7]"
                         )}
                       >
                         <Icon className="w-3.5 h-3.5" />
                         <span>{tab.label}</span>
                         <span
                           className={cn(
-                            "text-[10px] font-mono px-1.5 py-0.2 rounded-full",
-                            active ? "bg-white/20 text-white" : "bg-[#FAF8FF] text-[#6941F5]"
+                            "text-[10px] font-mono px-1.5 py-0.2 rounded-md",
+                            active ? "bg-white/20 text-white" : "bg-[#F4F4F7] text-[#3F3F46]"
                           )}
                         >
                           {tab.count}
@@ -334,16 +333,16 @@ export default function TemplatesHubPage() {
 
               {/* Right Quick Feature Strip */}
               <div className="lg:col-span-4 hidden lg:block">
-                <div className="p-5 rounded-2xl bg-white/95 border border-[#E9E2FF] shadow-md space-y-3 text-left">
+                <div className="p-5 rounded-2xl bg-white border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] space-y-3 text-left">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#6941F5]">
+                    <span className="text-[10px] font-mono font-semibold uppercase text-[#71717A]">
                       Parser Quality Guarantee
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold border border-emerald-200">
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-mono text-[10px] font-semibold border border-emerald-200">
                       98% ATS Safe
                     </span>
                   </div>
-                  <div className="space-y-2 text-xs text-[#3B3558]">
+                  <div className="space-y-2 text-xs text-[#3F3F46]">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                       <span>Exact A4 vector coordinates</span>

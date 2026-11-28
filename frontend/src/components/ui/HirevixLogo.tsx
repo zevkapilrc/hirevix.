@@ -15,7 +15,6 @@ interface LogoProps {
 export function HirevixMark({
   size = "md",
   className,
-  color,
   ...props
 }: {
   size?: "sm" | "md" | "lg" | "xl";
@@ -26,21 +25,21 @@ export function HirevixMark({
   const sizeMap = {
     sm: "w-6 h-6 rounded-[7px]",
     md: "w-8 h-8 rounded-[9px]",
-    lg: "w-10 h-10 rounded-[12px]",
-    xl: "w-12 h-12 rounded-[14px]",
+    lg: "w-10 h-10 rounded-[11px]",
+    xl: "w-12 h-12 rounded-[13px]",
   };
 
   const svgSize = {
-    sm: 14,
-    md: 18,
-    lg: 22,
-    xl: 26,
+    sm: 13,
+    md: 17,
+    lg: 21,
+    xl: 25,
   };
 
   return (
     <div
       className={cn(
-        "bg-[#5B3FD9] flex items-center justify-center shadow-sm text-white shrink-0 select-none transition-transform hover:scale-105",
+        "bg-[#09090B] dark:bg-[#5B3FD9] flex items-center justify-center shadow-[0_1px_2px_rgba(9,9,11,0.18)] text-white shrink-0 select-none transition-transform duration-150 hover:scale-[1.03] border border-white/10",
         sizeMap[size],
         className
       )}
@@ -54,7 +53,6 @@ export function HirevixMark({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Forward path notch "v" */}
         <path
           d="M4.5 7.5L10.5 17.5C11.1 18.5 12.9 18.5 13.5 17.5L19.5 7.5"
           stroke="white"
@@ -64,8 +62,8 @@ export function HirevixMark({
         />
         <path
           d="M12 15L16.5 7.5"
-          stroke="#D9CEFF"
-          strokeWidth="2.2"
+          stroke="#A78BFA"
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
       </svg>
@@ -82,7 +80,7 @@ export function HirevixLogo({
 }: LogoProps) {
   const textSizeMap = {
     sm: "text-lg tracking-tight",
-    md: "text-2xl tracking-[-0.03em]",
+    md: "text-[21px] tracking-[-0.03em]",
     lg: "text-3xl tracking-[-0.03em]",
     xl: "text-4xl tracking-[-0.04em]",
   };
@@ -95,12 +93,12 @@ export function HirevixLogo({
           className={cn(
             "font-sans font-bold transition-colors lowercase select-none flex items-center tracking-tight",
             textSizeMap[size],
-            isDark ? "text-white" : "text-[#1B1535] group-hover:text-[#5B3FD9]"
+            isDark ? "text-white" : "text-[#09090B] dark:text-white"
           )}
         >
           hire
           <span className="relative inline-flex items-center">
-            <span className={isDark ? "text-[#D9CEFF]" : "text-[#5B3FD9]"}>v</span>
+            <span className={isDark ? "text-[#A78BFA]" : "text-[#5B3FD9]"}>v</span>
           </span>
           ix
         </span>
@@ -112,7 +110,7 @@ export function HirevixLogo({
     return (
       <Link
         href={href}
-        aria-label="Hyrevix Home"
+        aria-label="Hirevix Home"
         className="no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] rounded-[8px]"
       >
         {content}
@@ -124,4 +122,3 @@ export function HirevixLogo({
 }
 
 export default HirevixLogo;
-

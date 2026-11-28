@@ -1,145 +1,144 @@
 /* ═══════════════════════════════════════════════════════════════
-   HIREVIX CANONICAL DESIGN SYSTEM TOKENS — MASTER V3.0
-   Hand-crafted Career Platform · Violet & Lavender · High Polish
+   HIREVIX CANONICAL DESIGN SYSTEM TOKENS — ATELIER V4.0
+   Architectural Swiss Obsidian & Alabaster · Single Electric Indigo Signal
    WCAG AA Compliant · Light & Dark Native
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── 1. PRIMARY VIOLET SCALE ──────────────────────────────── */
+  /* ── 1. SIGNATURE BRAND ACCENT (ELECTRIC INDIGO) ───────────── */
   --violet-500:       #7355EA;
-  --violet-600:       #5B3FD9;  /* BRAND PRIMARY ACTION */
+  --violet-600:       #5B3FD9;  /* BRAND SIGNATURE ACCENT */
   --violet-700:       #4A31B8;  /* HOVER */
-  --violet-800:       #3A2692;  /* DEEP VIOLET */
+  --violet-800:       #3A2692;  /* DEEP */
   --color-primary:    #5B3FD9;
   --color-primary-hover: #4A31B8;
 
-  /* ── 2. INK (DARK SURFACES & TEXT) ────────────────────────── */
-  --ink-950:          #120D2B;  /* DEEP CANVAS / DARK PANEL */
-  --ink-900:          #1B1535;  /* PRIMARY HIGH-CONTRAST HEADINGS */
-  --ink-700:          #3B3558;  /* SUBHEADINGS & LABELS */
-  --ink-500:          #6B6585;  /* SECONDARY / BODY TEXT */
-  --ink-300:          #B7B2CC;  /* MUTED / PLACEHOLDERS */
+  /* ── 2. INK (CRISP OBSIDIAN TEXT SCALE) ────────────────────── */
+  --ink-950:          #09090B;  /* OBSIDIAN PRIMARY CANVAS / HEADINGS */
+  --ink-900:          #111116;  /* PRIMARY HIGH-CONTRAST INK */
+  --ink-700:          #3F3F46;  /* SUBHEADINGS & BODY */
+  --ink-500:          #71717A;  /* SECONDARY / CAPTION TEXT */
+  --ink-300:          #A1A1AA;  /* MUTED / PLACEHOLDERS */
   --color-ink:        var(--ink-900);
   --color-muted:      var(--ink-500);
 
-  /* ── 3. LAVENDER SURFACES ─────────────────────────────────── */
-  --lav-50:           #FAF8FF;  /* AIRY BASE CANVAS */
-  --lav-100:          #F3EFFF;  /* SOFT PILL / HOVER */
-  --lav-200:          #E9E2FF;  /* BORDER / DIVIDER */
-  --lav-300:          #D9CEFF;  /* ACTIVE RING */
-  --color-bg:         var(--lav-50);
+  /* ── 3. ARCHITECTURAL NEUTRAL SURFACES ─────────────────────── */
+  --lav-50:           #FAFAFB;  /* ALABASTER BASE CANVAS */
+  --lav-100:          #F4F4F7;  /* SUBTLE MINERAL SURFACE */
+  --lav-200:          #E4E4EA;  /* CRISP 1PX HAIRLINE */
+  --lav-300:          #D4D4DD;  /* ACTIVE RING / FOCUS */
+  --color-bg:         #FFFFFF;
   --color-surface:    #FFFFFF;
-  --color-soft:       var(--lav-100);
+  --color-soft:       #F4F4F7;
 
-  /* ── 4. BORDERS (1PX HAIRLINE) ────────────────────────────── */
-  --border-light:     #E7E3F5;  /* 1px hairline on light */
-  --border-dark:      rgba(255, 255, 255, 0.08); /* 1px hairline on dark */
+  /* ── 4. BORDERS (1PX ARCHITECTURAL HAIRLINE) ───────────────── */
+  --border-light:     #E4E4EA;  /* 1px crisp mineral hairline */
+  --border-dark:      rgba(255, 255, 255, 0.09); /* 1px hairline on dark */
   --color-line:       var(--border-light);
 
-  /* ── 5. STATUS COLORS ─────────────────────────────────────── */
-  --status-success:   #16A34A;
+  /* ── 5. STATUS COLORS (HIGH-DISCIPLINE SEMANTIC ONLY) ──────── */
+  --status-success:   #059669;
   --status-warning:   #D97706;
   --status-danger:    #DC2626;
-  --status-info:      #2563EB;
+  --status-info:      #5B3FD9;
   --color-success:    var(--status-success);
   --color-warning:    var(--status-warning);
   --color-danger:     var(--status-danger);
 
-  /* ── 6. FEATURE ACCENTS (TINY DOSES ONLY) ─────────────────── */
-  --accent-resume:    #7355EA;  /* Violet */
-  --accent-career:    #4F46E5;  /* Indigo */
-  --accent-interview: #E5457B;  /* Rose */
-  --accent-jobs:      #0D9488;  /* Teal */
-  --accent-learning:  #F59E0B;  /* Amber */
-  --accent-tools:     #0EA5E9;  /* Sky */
+  /* ── 6. FEATURE ACCENTS ────────────────────────────────────── */
+  --accent-resume:    #5B3FD9;
+  --accent-career:    #4F46E5;
+  --accent-interview: #09090B;
+  --accent-jobs:      #059669;
+  --accent-learning:  #5B3FD9;
+  --accent-tools:     #09090B;
 
-  /* ── 7. WARM HIGHLIGHT (MAX 1 PER PAGE) ───────────────────── */
-  --accent-peach:     #FFB88A;
+  /* ── 7. WARM HIGHLIGHT (DISCIPLINED) ──────────────────────── */
+  --accent-peach:     #F59E0B;
 
-  /* ── 8. PRODUCT AREA TINTS ────────────────────────────────── */
-  --tint-lavender:    #F1ECFF;  /* Resume */
-  --tint-mint:        #E6F7F0;  /* Analysis */
-  --tint-peach:       #FFF0E8;  /* Templates */
-  --tint-sky:         #E8F1FF;  /* Jobs & Learning */
+  /* ── 8. PRODUCT AREA TINTS ─────────────────────────────────── */
+  --tint-lavender:    #F4F3FF;
+  --tint-mint:        #ECFDF5;
+  --tint-peach:       #F8F8FA;
+  --tint-sky:         #F4F4F7;
 
-  /* ── 9. LEGACY COMPATIBILITY ALIASES ──────────────────────── */
+  /* ── 9. LEGACY COMPATIBILITY ALIASES ───────────────────────── */
   --primary-purple:       var(--violet-600);
   --primary-purple-hover: var(--violet-700);
-  --primary-purple-tint:  var(--lav-100);
+  --primary-purple-tint:  #F4F3FF;
   --primary-purple-deep:  var(--ink-950);
   --primary-brand:        var(--violet-600);
-  --primary-action:       var(--violet-600);
-  --primary-hover:        var(--violet-700);
-  --brand-900:            var(--violet-600);
-  --brand-800:            var(--violet-700);
+  --primary-action:       #09090B;
+  --primary-hover:        #18181B;
+  --brand-900:            #09090B;
+  --brand-800:            #18181B;
   --brand-500:            var(--violet-600);
   --brand-100:            var(--lav-100);
   --brand-50:             var(--lav-50);
 
-  --page:                 var(--lav-50);
+  --page:                 #FFFFFF;
   --paper:                #FFFFFF;
   --surface:              #FFFFFF;
-  --subtle:               var(--lav-100);
-  --secondary:            var(--lav-100);
-  --tinted:               var(--lav-50);
-  --line:                 var(--border-light);
-  --border-default:       var(--border-light);
-  --border-subtle:        var(--border-light);
-  --border-strong:        var(--lav-200);
-  --border-lavender:      var(--lav-200);
+  --subtle:               #F4F4F7;
+  --secondary:            #F4F4F7;
+  --tinted:               #FAFAFB;
+  --line:                 #E4E4EA;
+  --border-default:       #E4E4EA;
+  --border-subtle:        #ECECF0;
+  --border-strong:        #D4D4DD;
+  --border-lavender:      #E4E4EA;
 
-  --ink-primary:          var(--ink-900);
-  --ink-secondary:        var(--ink-500);
+  --ink-primary:          var(--ink-950);
+  --ink-secondary:        var(--ink-700);
   --ink-muted:            var(--ink-500);
-  --primary-text:         var(--ink-900);
+  --primary-text:         var(--ink-950);
   --secondary-text:       var(--ink-500);
   --muted-text:           var(--ink-500);
-  --ink:                  var(--ink-900);
+  --ink:                  var(--ink-950);
   --muted:                var(--ink-500);
 
   --accent-ats:           var(--status-success);
 
   --semantic-success:     var(--status-success);
-  --semantic-success-bg:  #F0FDF4;
+  --semantic-success-bg:  #ECFDF5;
   --semantic-warning:     var(--status-warning);
-  --semantic-warning-bg:  #FAF8FF;
+  --semantic-warning-bg:  #FFFBEB;
   --semantic-danger:      var(--status-danger);
   --semantic-danger-bg:   #FEF2F2;
   --semantic-info:        var(--status-info);
-  --semantic-info-bg:     #EFF6FF;
+  --semantic-info-bg:     #F4F3FF;
 
-  /* ── 10. GEOMETRY & RADIUS ────────────────────────────────── */
+  /* ── 10. GEOMETRY & RADIUS (UNIFIED PRECISION SCALE) ───────── */
   --radius-xs:        6px;
   --radius-sm:        8px;
-  --radius-md:        12px;
-  --radius-lg:        16px;
-  --radius-xl:        20px;
-  --radius-2xl:       28px;
-  --radius-3xl:       32px;
-  --radius-card:      20px;
-  --radius-modal:     24px;
-  --radius-button:    12px;
+  --radius-md:        10px;
+  --radius-lg:        14px;
+  --radius-xl:        16px;
+  --radius-2xl:       20px;
+  --radius-3xl:       24px;
+  --radius-card:      16px;
+  --radius-modal:     20px;
+  --radius-button:    10px;
   --radius-input:     8px;
   --radius-pill:      9999px;
 
-  /* ── 11. SHADOWS & DEPTH ──────────────────────────────────── */
-  --shadow-xs:        0 1px 2px rgba(18, 13, 43, 0.04);
-  --shadow-card:      0 1px 2px rgba(18, 13, 43, 0.04), 0 12px 32px -12px rgba(91, 63, 217, 0.12);
-  --shadow-hover:     0 4px 16px -2px rgba(18, 13, 43, 0.06), 0 20px 48px -12px rgba(91, 63, 217, 0.22);
-  --shadow-popover:   0 16px 40px -8px rgba(18, 13, 43, 0.14), 0 4px 12px -2px rgba(91, 63, 217, 0.08);
-  --shadow-a4:        0 1px 3px rgba(18, 13, 43, 0.06), 0 20px 48px -12px rgba(18, 13, 43, 0.18);
-  --shadow-spotlight: 0 0 80px -20px rgba(91, 63, 217, 0.25);
+  /* ── 11. SHADOWS & DEPTH (CLEAN NEUTRAL ARCHITECTURAL) ─────── */
+  --shadow-xs:        0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-card:      0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -10px rgba(9, 9, 11, 0.08);
+  --shadow-hover:     0 4px 12px -2px rgba(9, 9, 11, 0.06), 0 16px 36px -12px rgba(9, 9, 11, 0.12);
+  --shadow-popover:   0 12px 32px -6px rgba(9, 9, 11, 0.12), 0 2px 6px rgba(9, 9, 11, 0.05);
+  --shadow-a4:        0 1px 3px rgba(9, 9, 11, 0.06), 0 24px 48px -12px rgba(9, 9, 11, 0.14);
+  --shadow-spotlight: 0 0 60px -20px rgba(91, 63, 217, 0.18);
 
-  /* ── 12. ANIMATION TIMING TOKENS ──────────────────────────── */
-  --ease-out:         cubic-bezier(0.22, 1, 0.36, 1);
+  /* ── 12. ANIMATION TIMING TOKENS ───────────────────────────── */
+  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out:      cubic-bezier(0.65, 0, 0.35, 1);
   --duration-micro:   150ms;
-  --duration-ui:      250ms;
-  --duration-reveal:  700ms;
+  --duration-ui:      240ms;
+  --duration-reveal:  600ms;
   --duration-ambient: 30s;
 
   /* ── 13. CANONICAL TYPOGRAPHY TOKENS (SATOSHI + GENERAL SANS) ─ */
-  /* Primary Semantic Typeface Tokens referencing Next.js localFont CSS variables */
   --font-display: var(--font-satoshi), 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-satoshi), 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body:    var(--font-general-sans), 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -158,7 +157,7 @@
   --font-spacegrotesk: var(--font-body);
   --font-jetbrains-mono: var(--font-mono);
 
-  /* ── 14. CANONICAL FONT WEIGHT TOKENS ─────────────────────── */
+  /* ── 14. CANONICAL FONT WEIGHT TOKENS ──────────────────────── */
   --weight-light:     300;
   --weight-normal:    400;
   --weight-medium:    500;
@@ -168,20 +167,20 @@
   --weight-black:     700;
 }
 
-/* ── 14. FULL DARK THEME (DARK MODE CLASS) ──────────────────── */
+/* ── 14. FULL DARK THEME (OBSIDIAN NATIVE DARK MODE) ───────────── */
 .dark {
-  --color-bg:         #0C0A1A;  /* Deep Night Canvas */
-  --color-surface:    #15112B;  /* Elevated Dark Card Surface */
-  --color-deep:       #080614;
-  --color-soft:       #211B44;  /* Muted Purple Container */
-  --color-ink:        #F6F4FF;  /* High Contrast White-Lavender Text */
-  --color-muted:      #9E98C2;  /* Clear Secondary Text */
-  --color-line:       rgba(255, 255, 255, 0.08);
+  --color-bg:         #09090B;
+  --color-surface:    #111115;
+  --color-deep:       #050507;
+  --color-soft:       #18181D;
+  --color-ink:        #FAFAFA;
+  --color-muted:      #A1A1AA;
+  --color-line:       rgba(255, 255, 255, 0.09);
 
-  --tint-lavender:    #241C4A;
-  --tint-mint:        #0E2E23;
-  --tint-peach:       #381F17;
-  --tint-sky:         #132442;
+  --tint-lavender:    #19172E;
+  --tint-mint:        #0B251C;
+  --tint-peach:       #18181D;
+  --tint-sky:         #14161F;
 
   --page:             var(--color-bg);
   --paper:            var(--color-surface);
@@ -192,7 +191,7 @@
   --line:             var(--color-line);
   --border-default:   var(--color-line);
   --border-subtle:    var(--color-line);
-  --border-strong:    #3E3474;
+  --border-strong:    rgba(255, 255, 255, 0.16);
   --border-lavender:  var(--color-line);
 
   --ink-primary:      var(--color-ink);
@@ -204,8 +203,8 @@
   --ink:              var(--color-ink);
   --muted:            var(--color-muted);
 
-  --shadow-card:      0 4px 24px -2px rgba(0, 0, 0, 0.4);
-  --shadow-hover:     0 12px 36px -4px rgba(0, 0, 0, 0.6);
-  --shadow-popover:   0 16px 48px -8px rgba(0, 0, 0, 0.7);
-  --shadow-a4:        0 16px 48px -8px rgba(0, 0, 0, 0.8);
+  --shadow-card:      0 4px 24px -2px rgba(0, 0, 0, 0.45);
+  --shadow-hover:     0 12px 36px -4px rgba(0, 0, 0, 0.65);
+  --shadow-popover:   0 16px 48px -8px rgba(0, 0, 0, 0.75);
+  --shadow-a4:        0 16px 48px -8px rgba(0, 0, 0, 0.85);
 }

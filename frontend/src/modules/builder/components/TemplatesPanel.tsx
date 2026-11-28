@@ -26,7 +26,7 @@ const GALLERY_FILLED_SAMPLE: ResumeData = {
     ...DEFAULT_RESUME_DATA.personalInfo,
     fullName: DEFAULT_RESUME_DATA.personalInfo?.fullName || "ALEXANDER MORGAN",
     professionalTitle: DEFAULT_RESUME_DATA.personalInfo?.professionalTitle || "Senior Product Engineer",
-    email: DEFAULT_RESUME_DATA.personalInfo?.email || "alex.morgan@hyrevix.ai",
+    email: DEFAULT_RESUME_DATA.personalInfo?.email || "alex.morgan@hirevix.ai",
     phone: DEFAULT_RESUME_DATA.personalInfo?.phone || "+1 (555) 234-8901",
     location: DEFAULT_RESUME_DATA.personalInfo?.location || "Bengaluru, India",
     linkedin: DEFAULT_RESUME_DATA.personalInfo?.linkedin || "linkedin.com/in/alex-morgan",
@@ -36,7 +36,7 @@ const GALLERY_FILLED_SAMPLE: ResumeData = {
     : [
         {
           id: "g_proj_1",
-          name: "Hyrevix ATS Engine",
+          name: "Hirevix ATS Engine",
           description: "High-throughput semantic parser built with FastAPI & Next.js.",
           technologies: ["Python", "Next.js"],
           achievements: ["Sub-40ms p99 scoring latency"],

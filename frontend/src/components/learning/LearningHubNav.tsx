@@ -100,7 +100,7 @@ export function LearningHubNav({ activeTab, targetRole }: Props) {
       </div>
 
       {/* ── 5-TAB LEARNING SUB-NAVIGATION ── */}
-      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-1.5 shadow-2xs flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+      <div className="bg-white rounded-xl border border-[#E4E4EA] p-1 shadow-[0_1px_2px_rgba(9,9,11,0.03)] flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-1 min-w-max">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -110,24 +110,24 @@ export function LearningHubNav({ activeTab, targetRole }: Props) {
               <Link
                 key={tab.id}
                 href={tab.href}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all no-underline ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold transition-all no-underline ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-xs"
-                    : "text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF]"
+                    ? "bg-[#09090B] text-white shadow-2xs"
+                    : "text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F7]"
                 }`}
               >
                 <Icon
                   size={14}
-                  className={isActive ? "text-white" : "text-[#6941F5]"}
+                  className={isActive ? "text-white" : "text-[#71717A]"}
                 />
                 <span>{tab.label}</span>
 
                 {typeof tab.count === "number" && tab.count > 0 && (
                   <span
-                    className={`ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold leading-none ${
+                    className={`ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold leading-none ${
                       isActive
-                        ? "bg-white/25 text-white"
-                        : "bg-[#F0ECFF] text-[#6941F5]"
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F4F4F7] text-[#3F3F46]"
                     }`}
                   >
                     {tab.count}
@@ -139,10 +139,10 @@ export function LearningHubNav({ activeTab, targetRole }: Props) {
         </div>
 
         {targetRole && (
-          <div className="hidden lg:flex items-center gap-2 pr-3 text-xs text-[#51607A]">
-            <GraduationCap size={14} className="text-[#6941F5]" />
+          <div className="hidden lg:flex items-center gap-2 pr-3 text-xs text-[#52525B]">
+            <GraduationCap size={14} className="text-[#5B3FD9]" />
             <span>Target Goal:</span>
-            <span className="font-bold text-[#17143F]">{targetRole}</span>
+            <span className="font-bold text-[#09090B]">{targetRole}</span>
           </div>
         )}
       </div>

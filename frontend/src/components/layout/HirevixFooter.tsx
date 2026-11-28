@@ -23,10 +23,10 @@ export function HirevixFooter() {
   };
 
   return (
-    <footer className="relative bg-[#120D2B] text-white border-t border-white/10 select-none overflow-x-clip overflow-y-hidden text-left bg-noise-grain max-w-full">
-      {/* Background radial spotlight accent */}
+    <footer className="relative bg-[#09090B] text-white border-t border-white/10 select-none overflow-x-clip overflow-y-hidden text-left max-w-full">
+      {/* Subtle architectural top spotlight */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] max-w-full h-[300px] bg-violet-600/10 blur-[120px] pointer-events-none -z-10 overflow-hidden"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] max-w-full h-[220px] bg-[#5B3FD9]/10 blur-[110px] pointer-events-none -z-10 overflow-hidden"
         aria-hidden="true"
       />
 
@@ -35,17 +35,17 @@ export function HirevixFooter() {
         <div className="pb-9 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight m-0">
-              Your career deserves <span className="text-peach">more</span> than a static resume.
+              Your career deserves <span className="text-[#A78BFA]">more</span> than a static resume.
             </h2>
-            <p className="text-xs sm:text-sm text-ink-300 mt-2 leading-relaxed m-0">
-              Deterministic ATS telemetry, engineering salary benchmarks, and STAR interview prompts delivered to your inbox. Zero marketing spam.
+            <p className="text-xs sm:text-sm text-[#A1A1AA] mt-2 leading-relaxed m-0">
+              Deterministic ATS telemetry, engineering salary benchmarks, and STAR interview prompts delivered cleanly. Zero spam.
             </p>
           </div>
 
           {/* Email Capture Form */}
           <div className="w-full lg:w-auto">
             {subscribed ? (
-              <div className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-4 py-3 rounded-[10px] bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>You are subscribed. We only send evidence-backed product releases.</span>
               </div>
@@ -55,16 +55,16 @@ export function HirevixFooter() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your student or work email"
+                  placeholder="Enter your work or student email"
                   required
                   aria-label="Email address for career intelligence updates"
-                  className="w-full sm:w-80 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-ink-400 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500 transition-all shadow-xs"
+                  className="w-full sm:w-80 px-4 py-2.5 rounded-[10px] bg-white/[0.06] border border-white/12 text-white placeholder-[#A1A1AA] text-xs focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]/40 focus:border-[#7C5CFF] transition-all"
                 />
                 <button
                   type="submit"
-                  className="btn-sheen w-full sm:w-auto px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-[10px] bg-white hover:bg-[#F4F4F7] active:scale-[0.98] text-[#09090B] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer shrink-0"
                 >
-                  <span>Stay informed</span>
+                  <span>Subscribe</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </form>

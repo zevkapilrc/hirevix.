@@ -2,9 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck, FileText, Check, Sparkles, Terminal, Activity, Eye } from "lucide-react";
-import { ScoreRing } from "@/src/components/ui/ScoreRing";
-import { ScoreBar } from "@/src/components/ui/ScoreBar";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { ResumeSheet } from "@/src/components/ui/ResumeSheet";
 
 type CategoryId = "structure" | "keywords" | "impact" | "verbs";
@@ -22,10 +20,10 @@ const CATEGORIES: CategoryData[] = [
     label: "Vector Layout & Parseability",
     score: 100,
     checks: [
-      "Single-column vector stream verified",
-      "Standard 0.75-inch margins preserved",
-      "Zero nested graphic table traps",
-      "Valid standard section header tags",
+      "Single-column vector text stream verified",
+      "Standard 0.75-inch printable margins",
+      "Zero nested table or text-box traps",
+      "Canonical machine-readable section headers",
     ],
   },
   {
@@ -33,10 +31,10 @@ const CATEGORIES: CategoryData[] = [
     label: "Keywords & Skill Fit",
     score: 94,
     checks: [
-      "14 of 15 target JD keywords detected",
-      "Acronym expansion active (e.g. K8s / Go)",
-      "Zero keyword stuffing or white-text penalty",
-      "Contextual semantic skill frequency",
+      "14 of 15 target JD keywords verified",
+      "Acronym normalization active (K8s, Go)",
+      "Zero invisible keyword padding",
+      "Role-contextual skill term frequency",
     ],
   },
   {
@@ -44,10 +42,10 @@ const CATEGORIES: CategoryData[] = [
     label: "STAR Accomplishments & Metrics",
     score: 88,
     checks: [
-      "11 of 12 bullets use STAR formula",
-      "P99 latency & throughput numbers verified",
-      "Scale & financial metrics present",
-      "Evidence grounded — zero hallucinated claims",
+      "11 of 12 bullets follow STAR structure",
+      "Latency and scale figures preserved accurately",
+      "Clear ownership before measurable outcome",
+      "Evidence grounded without fabricated claims",
     ],
   },
   {
@@ -55,160 +53,140 @@ const CATEGORIES: CategoryData[] = [
     label: "Action Verbs & Density",
     score: 92,
     checks: [
-      "High-velocity leadership action verbs",
-      "Zero passive voice ('was responsible for')",
-      "Optimal 18–24 word bullet length",
-      "Reverse chronological sequence verified",
+      "Direct leadership and build verbs first",
+      "Zero passive phrasing",
+      "Tight 18-24 word scannable line density",
+      "Verified reverse-chronological timeline",
     ],
   },
 ];
 
 export function HomeAtsDemo() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("impact");
-  const activeCategory = CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
+  const activeCategory =
+    CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
 
   return (
-    <section className="py-12 sm:py-16 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden">
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-30 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-8 text-center space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider">
-            <Eye className="w-3.5 h-3.5" />
-            <span>Live ATS Diagnostic Telemetry</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 font-display">
-            See how enterprise ATS scanners{" "}
-            <span className="text-[#6941F5]">
-              actually
-            </span>{" "}
-            read your resume.
+    <section className="py-14 sm:py-20 bg-[#FAFAFB] dark:bg-[#0D0D12] border-b border-[#E4E4EA] dark:border-white/10 select-none text-left">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#09090B] dark:text-white tracking-tight m-0">
+            See how enterprise ATS engines read your document.
           </h2>
-
-          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
-            Dual vector parsing checks layout geometry, section tokens, keyword density, and STAR accomplishment impact in real time.
+          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] m-0">
+            Inspect layout parsing, keyword fit, and bullet quantification deterministically.
           </p>
         </div>
 
-        {/* Split Screen Simulator with Cockpit Glass */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-gradient-to-b from-lavender-50/70 via-white to-lavender-50/70 dark:from-ink-900/90 dark:via-ink-950 dark:to-ink-900/90 rounded-2xl p-5 sm:p-7 border border-border-light dark:border-border-dark shadow-md backdrop-blur-xl">
-          
-          {/* Left: Code-Rendered Resume Sheet with Live Violet Scan Beam */}
-          <div className="lg:col-span-6 flex justify-center">
+        {/* Clean Drafting Mat vs Heuristic Matrix */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Drafting Mat + A4 Resume */}
+          <div className="lg:col-span-5 rounded-2xl bg-[#EFEFF3] dark:bg-[#14141A] border border-[#E4E4EA] dark:border-white/10 p-5 sm:p-7 flex justify-center">
             <Link
               href="/resume/analyzer"
-              className="max-w-md w-full relative block no-underline cursor-pointer group"
-              title="Click to launch interactive 28-point ATS scan"
+              className="max-w-sm w-full block no-underline cursor-pointer group"
+              title="Launch 28-point ATS audit"
             >
               <ResumeSheet
-                name="Arjun Nair"
+                name="Arjun Venkat"
                 role="Staff Systems Engineer"
                 score={94}
                 isScanning={true}
-                className="shadow-xl group-hover:shadow-2xl transition-all group-hover:scale-[1.01]"
+                className="group-hover:-translate-y-0.5 transition-transform"
               />
             </Link>
           </div>
 
-          {/* Right: Live Telemetry Category Bars & Checklist */}
-          <div className="lg:col-span-6 space-y-5">
-            
-            {/* Overall Score Banner */}
-            <div className="p-5 rounded-2xl bg-white/95 dark:bg-ink-950/95 border border-border-light dark:border-border-dark shadow-xs flex items-center justify-between gap-4 backdrop-blur-md">
-              <div className="flex items-center gap-3.5">
-                <ScoreRing score={94} size="md" showBandLabel={false} />
-                <div>
-                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-400">
-                    Live Diagnostic Readout · Workday v41
-                  </div>
-                  <div className="text-base sm:text-lg font-bold text-ink-950 dark:text-white">
-                    Strong Candidate Match (94/100)
-                  </div>
-                  <div className="text-xs text-emerald-600 dark:text-emerald-400 font-bold font-mono">
-                    Target Score &ge; 85 for Staff Systems Roles
-                  </div>
-                </div>
-              </div>
-              <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                TOP 3%
-              </span>
-            </div>
-
-            {/* Category Score Bars (Interactive Selection) */}
-            <div className="p-5 rounded-2xl bg-white/95 dark:bg-ink-950/95 border border-border-light dark:border-border-dark shadow-xs space-y-3 backdrop-blur-md">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="font-bold uppercase tracking-wider text-ink-400">Heuristic Breakdown</span>
-                <span className="text-[11px] text-violet-600 dark:text-violet-400 font-bold">Click a metric to inspect checks</span>
-              </div>
-
-              <div className="space-y-2">
-                {CATEGORIES.map((cat) => {
-                  const isSelected = selectedCategory === cat.id;
-                  return (
-                    <div
-                      key={cat.id}
-                      onClick={() => setSelectedCategory(cat.id)}
-                      className={`p-2.5 rounded-xl transition-all cursor-pointer border ${
-                        isSelected
-                          ? "bg-violet-50/90 dark:bg-violet-950/50 border-violet-400 dark:border-violet-600 shadow-2xs"
-                          : "border-transparent hover:bg-lavender-50/60 dark:hover:bg-ink-900"
-                      }`}
-                    >
-                      <ScoreBar label={cat.label} score={cat.score} />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 4 Deterministic Screening Checks for the Active Category */}
-            <div className="p-4 rounded-2xl bg-white/95 dark:bg-ink-950/95 border border-border-light dark:border-border-dark shadow-xs space-y-3 backdrop-blur-md">
-              <div className="flex items-center justify-between text-xs border-b border-border-light dark:border-border-dark pb-2 font-mono">
-                <span className="font-bold text-ink-950 dark:text-white">
-                  Audited Checks: <span className="text-violet-600 dark:text-violet-400 font-bold">{activeCategory.label}</span>
+          {/* Right: Interactive Heuristic Breakdown */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Clickable Diagnostic Rows */}
+            <div className="rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 divide-y divide-[#E4E4EA] dark:divide-white/10 overflow-hidden shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
+              <div className="px-5 py-3.5 bg-[#FAFAFB] dark:bg-white/[0.02] flex items-center justify-between text-xs">
+                <span className="font-mono font-semibold uppercase tracking-wider text-[#71717A]">
+                  Deterministic Rubric Categories
                 </span>
-                <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                <span className="font-mono font-bold text-[#059669]">
+                  Aggregate: 94 / 100
+                </span>
+              </div>
+
+              {CATEGORIES.map((cat) => {
+                const isSelected = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer border-none transition-colors ${
+                      isSelected
+                        ? "bg-[#F4F3FF] dark:bg-[#19172E]"
+                        : "bg-white dark:bg-[#111115] hover:bg-[#FAFAFB] dark:hover:bg-white/[0.03]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className={`w-2 h-2 rounded-full shrink-0 ${
+                          isSelected ? "bg-[#5B3FD9]" : "bg-[#D4D4DD] dark:bg-white/20"
+                        }`}
+                      />
+                      <span
+                        className={`text-sm font-semibold truncate ${
+                          isSelected
+                            ? "text-[#09090B] dark:text-white"
+                            : "text-[#3F3F46] dark:text-[#D4D4D8]"
+                        }`}
+                      >
+                        {cat.label}
+                      </span>
+                    </div>
+                    <span className="font-mono text-xs font-bold text-[#09090B] dark:text-white tabular-nums shrink-0">
+                      {cat.score}%
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Category Check Output */}
+            <div className="rounded-2xl bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 p-5 space-y-3.5 shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-[#09090B] dark:text-white">
+                  Audited Checks: <span className="text-[#5B3FD9] dark:text-[#A78BFA]">{activeCategory.label}</span>
+                </span>
+                <span className="font-mono font-semibold text-[#059669]">
                   {activeCategory.score}% Passing
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                {activeCategory.checks.map((check, idx) => (
+                {activeCategory.checks.map((check) => (
                   <div
-                    key={idx}
-                    className="p-2.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900 border border-border-light dark:border-border-dark flex items-center gap-2"
+                    key={check}
+                    className="p-3 rounded-xl bg-[#FAFAFB] dark:bg-white/[0.03] border border-[#E4E4EA] dark:border-white/10 flex items-center gap-2"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="font-semibold text-ink-900 dark:text-ink-200 text-[11px]">{check}</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0" />
+                    <span className="font-medium text-[#09090B] dark:text-[#E4E4E7]">{check}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Action CTA */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center gap-3.5">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 href="/resume/analyzer"
-                className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-xs transition-all shadow-md no-underline w-full sm:w-auto cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] dark:bg-[#5B3FD9] dark:hover:bg-[#4A31B8] text-white font-semibold text-xs transition-colors no-underline"
               >
-                <span>Upload and analyze your resume</span>
+                <span>Analyze Your Resume</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/resume/builder"
-                className="glass-cockpit inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-xl text-ink-800 dark:text-ink-200 font-bold text-xs transition-all hover:bg-lavender-100/60 dark:hover:bg-ink-800 no-underline w-full sm:w-auto cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-[10px] bg-white dark:bg-[#111115] border border-[#E4E4EA] dark:border-white/10 text-[#09090B] dark:text-white font-semibold text-xs hover:bg-[#F4F4F7] transition-colors no-underline"
               >
-                <span>Open Resume Builder</span>
+                <span>Build Your Resume</span>
               </Link>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

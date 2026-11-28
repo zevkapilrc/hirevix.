@@ -294,7 +294,7 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
   personalInfo: {
     fullName: "Alex Morgan",
     professionalTitle: "Senior Product Engineer",
-    email: "alex.morgan@hyrevix.ai",
+    email: "alex.morgan@hirevix.ai",
     phone: "+1 (555) 234-8901",
     location: "Bengaluru, India",
     linkedin: "linkedin.com/in/alex-morgan",
@@ -403,10 +403,10 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
   projects: [
     {
       id: "proj-1",
-      name: "Hyrevix Resume Intelligence Engine",
+      name: "Hirevix Resume Intelligence Engine",
       description: "High-throughput resume parser and semantic ATS scoring pipeline built with Python and Next.js.",
       technologies: ["FastAPI", "Next.js", "TypeScript", "TailwindCSS", "PDF-Parse"],
-      url: "https://hyrevix.ai",
+      url: "https://hirevix.ai",
       github: "https://github.com/hirevix/intelligence-engine",
       achievements: [
         "Parsed 20,000+ resumes with 99.2% extraction accuracy across PDF/DOCX layouts.",

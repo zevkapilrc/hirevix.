@@ -20,37 +20,30 @@ export interface ResumeSheetProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
-/**
- * ═══════════════════════════════════════════════════════════════
- * RESUME SHEET PRIMITIVE — Section 6.10 & 10.1 & 10.2
- * Real product UI rendered in code: crisp A4 proportions,
- * paper shadow, optional scan beam, zero fake stock imagery.
- * ═══════════════════════════════════════════════════════════════
- */
 export function ResumeSheet({
   name = "Arjun Venkat",
-  role = "Full-Stack Engineer & Systems Specialist",
-  summary = "Software engineer focused on high-throughput microservices, React UI performance, and deterministic ATS-compliant pipelines. 3+ years production experience.",
+  role = "Staff Systems Engineer",
+  summary = "Software engineer focused on high-throughput microservices, React performance, and deterministic ATS pipelines with measurable production outcomes.",
   experience = [
     {
-      role: "Software Engineering Intern",
+      role: "Senior Software Engineer",
       company: "Apex Telemetry Labs",
-      period: "2024 — Present",
+      period: "2023 - Present",
       bullets: [
         "Reduced p99 Redis latency by 34% by refactoring pipeline batching in Node.js.",
-        "Implemented real-time telemetry ingestion processing 12,000 events/sec.",
+        "Architected real-time telemetry ingestion handling 12,000 events/sec.",
       ],
     },
     {
-      role: "Undergraduate Researcher",
+      role: "Systems Researcher",
       company: "Distributed Systems Lab",
-      period: "2023 — 2024",
+      period: "2021 - 2023",
       bullets: [
         "Authored benchmark suite for Raft consensus across 5 distributed node clusters.",
       ],
     },
   ],
-  skills = ["TypeScript", "Next.js", "Python", "PostgreSQL", "Docker", "Tailwind CSS"],
+  skills = ["TypeScript", "Next.js", "Python", "PostgreSQL", "Docker", "Kubernetes"],
   tilt = false,
   isScanning = false,
   score,
@@ -60,71 +53,70 @@ export function ResumeSheet({
   return (
     <div
       className={cn(
-        "relative bg-white text-[#1B1535] rounded-xl border border-[#E7E3F5] overflow-hidden select-none transition-transform duration-300",
-        "aspect-[1/1.414] w-full max-w-[480px] p-6 sm:p-8 flex flex-col justify-between text-left",
-        tilt && "rotate-2 hover:rotate-0",
+        "relative bg-white text-[#09090B] rounded-xl border border-[#E4E4EA] overflow-hidden select-none transition-transform duration-300",
+        "aspect-[1/1.414] w-full max-w-[480px] p-6 sm:p-7 flex flex-col justify-between text-left",
+        tilt && "rotate-1 hover:rotate-0",
         className
       )}
       style={{
         boxShadow:
-          "0 1px 3px rgba(18, 13, 43, 0.06), 0 20px 48px -12px rgba(18, 13, 43, 0.18)",
+          "0 1px 3px rgba(9, 9, 11, 0.05), 0 20px 44px -14px rgba(9, 9, 11, 0.14)",
       }}
       {...props}
     >
-      {/* Optional Violet Scan Beam */}
+      {/* Subtle Scan Line */}
       {isScanning && (
         <div
-          className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#7355EA] to-transparent shadow-[0_0_12px_#5B3FD9] z-20 pointer-events-none animate-bounce"
-          style={{ animationDuration: "2.4s" }}
+          className="animate-scan-beam absolute left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#5B3FD9] to-transparent z-20 pointer-events-none"
         />
       )}
 
       {/* Header */}
-      <div className="border-b border-[#E7E3F5] pb-4 mb-4">
+      <div className="border-b border-[#E4E4EA] pb-3.5 mb-3.5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="font-display font-extrabold text-base sm:text-lg text-[#1B1535] tracking-tight leading-snug">
+            <div className="font-display font-bold text-base sm:text-lg text-[#09090B] tracking-tight leading-snug">
               {name}
             </div>
-            <p className="text-[11px] sm:text-xs font-semibold text-[#5B3FD9] mt-0.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#5B3FD9] mt-0.5 m-0">
               {role}
             </p>
           </div>
           {typeof score === "number" && (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F3EFFF] border border-[#E9E2FF] text-[11px] font-mono font-bold text-[#5B3FD9]">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[10px] font-mono font-bold text-[#059669]">
               <span>ATS {score}</span>
             </div>
           )}
         </div>
-        <p className="text-[9px] sm:text-[10px] text-[#6B6585] mt-1.5 font-mono">
-          bengaluru, in · github.com/arjunv · arjun@example.com
+        <p className="text-[9px] sm:text-[10px] text-[#71717A] mt-1.5 font-mono m-0">
+          Bengaluru, IN · github.com/arjunv · arjun@example.com
         </p>
       </div>
 
       {/* Summary */}
-      <div className="mb-4">
-        <div className="text-[9px] font-mono uppercase tracking-[0.12em] font-bold text-[#6B6585] mb-1">
-          Professional Summary
+      <div className="mb-3.5">
+        <div className="text-[9px] font-mono uppercase tracking-[0.12em] font-bold text-[#71717A] mb-1">
+          Summary
         </div>
-        <p className="text-[10px] sm:text-[11px] text-[#3B3558] leading-relaxed line-clamp-3">
+        <p className="text-[10px] sm:text-[11px] text-[#3F3F46] leading-relaxed line-clamp-3 m-0">
           {summary}
         </p>
       </div>
 
       {/* Experience */}
-      <div className="mb-4 flex-1">
-        <div className="text-[9px] font-mono uppercase tracking-[0.12em] font-bold text-[#6B6585] mb-2">
+      <div className="mb-3.5 flex-1">
+        <div className="text-[9px] font-mono uppercase tracking-[0.12em] font-bold text-[#71717A] mb-2">
           Experience
         </div>
         <div className="space-y-3">
           {experience.map((exp, i) => (
             <div key={i} className="text-left">
               <div className="flex items-baseline justify-between text-[10px] sm:text-[11px]">
-                <span className="font-bold text-[#1B1535]">{exp.role}</span>
-                <span className="text-[9px] font-mono text-[#6B6585]">{exp.period}</span>
+                <span className="font-bold text-[#09090B]">{exp.role}</span>
+                <span className="text-[9px] font-mono text-[#71717A]">{exp.period}</span>
               </div>
-              <p className="text-[10px] text-[#5B3FD9] font-medium">{exp.company}</p>
-              <ul className="mt-1 space-y-1 list-disc list-inside text-[9px] sm:text-[10px] text-[#3B3558] leading-relaxed">
+              <p className="text-[10px] text-[#5B3FD9] font-medium m-0">{exp.company}</p>
+              <ul className="mt-1 space-y-1 list-disc list-inside text-[9px] sm:text-[10px] text-[#3F3F46] leading-relaxed p-0 m-0">
                 {exp.bullets.map((b, bi) => (
                   <li key={bi} className="truncate">
                     {b}
@@ -137,15 +129,15 @@ export function ResumeSheet({
       </div>
 
       {/* Skills Footer */}
-      <div className="border-t border-[#E7E3F5] pt-3">
-        <div className="text-[9px] font-mono uppercase tracking-[0.12em] font-bold text-[#6B6585] mb-1.5">
-          Key Skills
+      <div className="border-t border-[#E4E4EA] pt-2.5">
+        <div className="text-[9px] font-mono uppercase tracking-[0.12em] font-bold text-[#71717A] mb-1.5">
+          Skills
         </div>
         <div className="flex flex-wrap gap-1">
           {skills.map((s, idx) => (
             <span
               key={idx}
-              className="px-1.5 py-0.5 rounded bg-[#FAF8FF] border border-[#E7E3F5] text-[9px] font-mono text-[#3B3558]"
+              className="px-1.5 py-0.5 rounded bg-[#FAFAFB] border border-[#E4E4EA] text-[9px] font-mono text-[#3F3F46]"
             >
               {s}
             </span>
@@ -157,4 +149,3 @@ export function ResumeSheet({
 }
 
 export default ResumeSheet;
-

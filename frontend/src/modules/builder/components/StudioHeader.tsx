@@ -210,7 +210,7 @@ export function StudioHeader({
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
           <Link
             href="/resume"
-            className="w-8 h-8 rounded-lg bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] flex items-center justify-center text-[#17143F] hover:text-[#6941F5] transition-colors shrink-0"
+            className="w-8 h-8 rounded-lg bg-[#F4F4F7] hover:bg-[#EAEAF0] border border-[#E4E4EA] flex items-center justify-center text-[#09090B] transition-colors shrink-0"
             title="Back to Resume Hub"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -221,30 +221,30 @@ export function StudioHeader({
             className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90 no-underline"
             title="Hirevix Resume Studio"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#6941F5] flex items-center justify-center text-white shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 fill-white/20" />
+            <div className="w-7 h-7 rounded-lg bg-[#09090B] flex items-center justify-center text-white shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
             </div>
-            <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#17143F]">
-              Hirevix
+            <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#09090B]">
+              hirevix
             </span>
           </Link>
 
-          <span className="w-px h-4 bg-[#E9E2FF] hidden sm:block" />
+          <span className="w-px h-4 bg-[#E4E4EA] hidden sm:block" />
 
           <Link
             href="/dashboard"
-            className="hidden md:inline-flex text-xs font-medium text-[#64748B] hover:text-[#0F172A] whitespace-nowrap"
+            className="hidden md:inline-flex text-xs font-medium text-[#64748B] hover:text-[#09090B] whitespace-nowrap"
           >
             My Resumes
           </Link>
 
-          <span className="w-px h-4 bg-[#E2E8F0] hidden md:block" />
+          <span className="w-px h-4 bg-[#E4E4EA] hidden md:block" />
 
           {/* Studio Mode Switcher */}
-          <div className="hidden xl:flex items-center gap-0.5 p-0.5 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0]">
+          <div className="hidden xl:flex items-center gap-0.5 p-0.5 rounded-lg bg-[#F4F4F7] border border-[#E4E4EA]">
             <Link
               href="/resume/builder"
-              className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#6941F5] shadow-2xs whitespace-nowrap"
+              className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#09090B] shadow-2xs whitespace-nowrap"
             >
               Resume
             </Link>
@@ -369,7 +369,7 @@ export function StudioHeader({
             type="button"
             onClick={onDownloadPDF}
             disabled={isExportingPDF}
-            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-2xs transition-all cursor-pointer border-none whitespace-nowrap disabled:opacity-60"
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#09090B] hover:bg-[#1F1F26] text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer border-none whitespace-nowrap disabled:opacity-60"
             title="Export A4 PDF"
           >
             {isExportingPDF ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
@@ -422,7 +422,7 @@ export function StudioHeader({
                   onClick={onDownloadPDF}
                   className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 cursor-pointer border-none bg-transparent"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <Download className="w-3.5 h-3.5 text-[#09090B]" />
                   <span>Download PDF</span>
                 </button>
                 <button
@@ -430,7 +430,7 @@ export function StudioHeader({
                   onClick={onOpenVersionManager}
                   className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 cursor-pointer border-none bg-transparent"
                 >
-                  <History className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <History className="w-3.5 h-3.5 text-[#5B3FD9]" />
                   <span>Version History</span>
                 </button>
                 <button
@@ -438,7 +438,7 @@ export function StudioHeader({
                   onClick={onOpenATSAnalyzer}
                   className="w-full px-3.5 py-2 text-left text-[#0F172A] hover:bg-[#F8FAFC] flex items-center gap-2 cursor-pointer border-none bg-transparent"
                 >
-                  <BarChart3 className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <BarChart3 className="w-3.5 h-3.5 text-[#5B3FD9]" />
                   <span>Full ATS Intelligence Report</span>
                 </button>
                 <button
