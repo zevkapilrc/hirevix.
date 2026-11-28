@@ -154,7 +154,7 @@ export function AssessmentQuizModal({ quizId, onClose }: AssessmentQuizModalProp
                   </div>
                 ) : (
                   <p className="text-xs text-rose-700 max-w-md mx-auto">
-                    You need 70% to pass. Study the detailed question explanations below and retake whenever you're ready.
+                    You need 70% to pass. Study the detailed question explanations below and retake whenever you&apos;re ready.
                   </p>
                 )}
               </div>

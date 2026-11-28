@@ -141,7 +141,7 @@ const VERIFIED_FAQS: FAQItem[] = [
     question: "What should I do if I didn't receive my login verification code or email?",
     answer: (
       <span>
-        First, check your email spam or promotions folder for messages from Hyrevix. If it hasn't arrived within 2
+        First, check your email spam or promotions folder for messages from Hirevix. If it hasn&apos;t arrived within 2
         minutes, return to the{" "}
         <Link href="/auth/login" className="text-violet-600 font-medium hover:underline">
           Authentication Portal

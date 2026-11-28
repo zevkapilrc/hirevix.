@@ -180,7 +180,7 @@ export function ModernTemplate({ data, theme, font, spacing }: TemplateProps) {
               </h2>
               {data.publications!.map((pub, idx) => (
                 <div key={pub.id || idx} className="text-xs">
-                  <div className="font-bold text-[#171717]">"{pub.title}"</div>
+                  <div className="font-bold text-[#171717]">&ldquo;{pub.title}&rdquo;</div>
                   <div className="text-[11px] text-[#5F5F5F]">{pub.publisher} {pub.date ? `• ${pub.date}` : ""}</div>
                 </div>
               ))}

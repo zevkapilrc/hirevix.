@@ -629,9 +629,9 @@ export function TemplateCustomizerDrawer({
               {/* Hyrevix Watermark Branding Toggle */}
               <div className="p-4 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-[#17143F]">Hyrevix Branding Watermark</h4>
+                  <h4 className="text-xs font-bold text-[#17143F]">Hirevix Branding Watermark</h4>
                   <p className="text-[11px] text-[#51607A]">
-                    Subtle "Created with Hyrevix" footer stamp
+                    Subtle &ldquo;Created with Hirevix&rdquo; footer stamp
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">

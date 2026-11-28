@@ -263,8 +263,9 @@ export function UniversalTemplateDocRenderer({
     >
       <BackgroundSvgLayer pattern={activeBgPattern} primaryColor={theme.primary} />
 
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=PT+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&display=swap');
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         #hyrevix-universal-doc-canvas h1 {
           font-family: ${fontFamily} !important;
           font-size: calc(25px * ${rfScale}) !important;
@@ -295,7 +296,9 @@ export function UniversalTemplateDocRenderer({
             padding: 0 !important;
           }
         }
-      `}</style>
+      `,
+        }}
+      />
 
       <div className="relative z-10">{bodyContent}</div>
 

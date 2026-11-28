@@ -59,7 +59,7 @@ export function RecommendedTemplatesCarousel({
             </h3>
           </div>
           <p className="text-xs text-[#51607A] m-0">
-            "The missing 10% of your score isn't your experience — it's your template format." Switch with 1 click.
+            &ldquo;The missing 10% of your score isn&apos;t your experience, it&apos;s your template format.&rdquo; Switch with 1 click.
           </p>
         </div>
 

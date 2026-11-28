@@ -104,7 +104,7 @@ export function RepetitionAnalyzerCard({ repeatedWords }: RepetitionAnalyzerCard
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-extrabold text-[#17143F] capitalize">
-                  "{item.word}"
+                  &ldquo;{item.word}&rdquo;
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold">
                   {item.count}x occurrences
@@ -143,7 +143,7 @@ export function RepetitionAnalyzerCard({ repeatedWords }: RepetitionAnalyzerCard
             {/* Context snippet */}
             {item.contextExamples?.[0] && (
               <div className="pt-2 border-t border-[#E9E2FF]/80 text-[10px] text-[#51607A] italic truncate">
-                e.g. "{item.contextExamples[0]}"
+                e.g. &ldquo;{item.contextExamples[0]}&rdquo;
               </div>
             )}
           </div>

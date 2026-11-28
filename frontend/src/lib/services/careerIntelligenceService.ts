@@ -153,9 +153,23 @@ function getAuthHeaders(): HeadersInit {
   return headers;
 }
 
+function hasClientAuth(): boolean {
+  if (typeof window === "undefined") return false;
+  return Boolean(
+    useAuthStore.getState().token ||
+      localStorage.getItem("ciq-jwt") ||
+      localStorage.getItem("token") ||
+      localStorage.getItem("auth_token") ||
+      localStorage.getItem("hv_token")
+  );
+}
+
 export const careerIntelligenceService = {
   // ── 1. Career Digital Twin ────────────────────────────────────────────────
   async getTwin(targetRole?: string): Promise<CareerTwinData> {
+    if (!hasClientAuth()) {
+      throw new Error("Guest session");
+    }
     const query = targetRole ? `?target_role=${encodeURIComponent(targetRole)}` : "";
     const res = await fetch(`${API_BASE}/api/career-intelligence/twin${query}`, {
       headers: getAuthHeaders(),
@@ -184,6 +198,9 @@ export const careerIntelligenceService = {
 
   // ── 2. Proof-of-Skill Passport ────────────────────────────────────────────
   async getPassport(): Promise<{ config: PassportConfig; evidence: PassportEvidenceItem[]; total_evidence: number }> {
+    if (!hasClientAuth()) {
+      throw new Error("Guest session");
+    }
     const res = await fetch(`${API_BASE}/api/career-intelligence/passport`, {
       headers: getAuthHeaders(),
     });
@@ -267,6 +284,9 @@ export const careerIntelligenceService = {
 
   // ── 3. Adaptive Career Missions ───────────────────────────────────────────
   async getMissions(targetRole?: string): Promise<CareerMissionItem[]> {
+    if (!hasClientAuth()) {
+      throw new Error("Guest session");
+    }
     const query = targetRole ? `?target_role=${encodeURIComponent(targetRole)}` : "";
     const res = await fetch(`${API_BASE}/api/career-intelligence/missions${query}`, {
       headers: getAuthHeaders(),

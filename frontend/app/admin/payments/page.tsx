@@ -539,7 +539,7 @@ export default function AdminPaymentsPage() {
               {selectedPayment.action_required_note ? (
                 <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
                   <span className="font-bold block text-amber-950">Clarification Request:</span>
-                  <span>"{selectedPayment.action_required_note}"</span>
+                  <span>&ldquo;{selectedPayment.action_required_note}&rdquo;</span>
                 </div>
               ) : null}
               <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">

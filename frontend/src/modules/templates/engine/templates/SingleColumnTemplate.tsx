@@ -184,7 +184,7 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
               {data.publications!.map((pub, idx) => (
                 <div key={pub.id || idx} className="flex justify-between items-baseline">
                   <div>
-                    <strong className="text-[#171717]">"{pub.title}"</strong>
+                    <strong className="text-[#171717]">&ldquo;{pub.title}&rdquo;</strong>
                     {pub.publisher && <span className="text-[#4A4A4A]"> - {pub.publisher}</span>}
                   </div>
                   {pub.date && <span className="text-[11px] font-mono text-[#5F5F5F]">{pub.date}</span>}

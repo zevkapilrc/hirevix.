@@ -1015,7 +1015,7 @@ export default function ResumeReportPage() {
               ATS Diagnostic Summary
             </span>
             <h2 className="text-base sm:text-xl font-bold text-[#17143F] m-0">
-              The missing 10% of your resume isn't your experience — it's your template format.
+              The missing 10% of your resume isn&apos;t your experience, it&apos;s your template format.
             </h2>
             <p className="text-xs text-[#51607A] m-0">
               Your resume achieved an ATS parse confidence of {data.parsabilityConfidence || 95}%. Reformatting into an ATS-certified single-column layout recovers up to 14 points.

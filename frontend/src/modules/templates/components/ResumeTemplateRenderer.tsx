@@ -358,8 +358,9 @@ export function ResumeTemplateRenderer({
       {/* Dedicated 50% opacity background SVG/pattern strictly inside the A4 sheet */}
       <BackgroundSvgLayer pattern={effectiveBackground} primaryColor={theme.primary} />
 
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=PT+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&display=swap');
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         .resume-print-page {
           --rf: ${rfScale};
           --resume-accent: ${theme.primary};
@@ -373,8 +374,8 @@ export function ResumeTemplateRenderer({
           color: ${theme.primary} !important;
         }
         .resume-print-page[data-has-bg="true"] .bg-white,
-        .resume-print-page[data-has-bg="true"] .bg-\[\#FAF9F7\],
-        .resume-print-page[data-has-bg="true"] .bg-\[\#F8FAFC\] {
+        .resume-print-page[data-has-bg="true"] .bg-\\[\\#FAF9F7\\],
+        .resume-print-page[data-has-bg="true"] .bg-\\[\\#F8FAFC\\] {
           background-color: rgba(255, 255, 255, 0.65) !important;
         }
         .resume-print-page .text-xs { font-size: calc(11.5px * ${rfScale}) !important; }
@@ -474,7 +475,9 @@ export function ResumeTemplateRenderer({
             page-break-inside: avoid !important;
           }
         }
-      `}</style>
+      `,
+        }}
+      />
       <div className="relative z-10" style={{ fontFamily: fontFamilyStyle }}>
         {/* Page Continuation Header (Page 2+) */}
         {isContinuationPage && (

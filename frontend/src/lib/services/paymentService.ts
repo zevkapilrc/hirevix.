@@ -281,6 +281,21 @@ export const paymentService = {
    */
   async getSubscriptionStatus(): Promise<SubscriptionStatusResult> {
     const authHeaders = await getAuthHeaders();
+    if (!authHeaders["Authorization"]) {
+      return {
+        status: "free",
+        state: "FREE",
+        is_pro: false,
+        plan_id: "FREE",
+        subscription: {},
+        quotas: {
+          resume_scans: {},
+          interview_attempts: {},
+          job_match_depth: {},
+        },
+      };
+    }
+
     const res = await fetch(`${BACKEND_URL}/api/payments/subscription-status`, {
       method: "GET",
       headers: authHeaders,

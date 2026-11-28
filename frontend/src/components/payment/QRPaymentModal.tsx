@@ -547,7 +547,7 @@ export default function QRPaymentModal({
                   <span>Action Required by Finance Desk</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-amber-900 m-0 font-medium">
-                  "{order?.action_required_note || existingPayment?.action_required_note}"
+                  &ldquo;{order?.action_required_note || existingPayment?.action_required_note}&rdquo;
                 </p>
                 <p className="text-[10px] text-amber-700 m-0">
                   Please upload a clearer screenshot receipt or provide the corrected 12-digit UTR reference below.

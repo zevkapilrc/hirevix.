@@ -516,7 +516,7 @@ export function CoursesWorkspace() {
               {selectedCourseModal.objectives && (
                 <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2">
                   <strong className="text-[#6941F5] font-bold block">
-                    What You'll Learn:
+                    What You&apos;ll Learn:
                   </strong>
                   <ul className="list-disc list-inside space-y-1 text-xs text-[#51607A]">
                     {selectedCourseModal.objectives.map((obj, i) => (

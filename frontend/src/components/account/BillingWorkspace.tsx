@@ -233,7 +233,7 @@ export function BillingWorkspace() {
                     Clarification Required on Payment ({actionRequiredPayment.order_id || actionRequiredPayment.payment_id})
                   </strong>
                   <p className="text-xs text-amber-900 mt-0.5 m-0 font-medium">
-                    "{actionRequiredPayment.action_required_note || "Our finance team requested clarification or updated payment proof."}"
+                    &ldquo;{actionRequiredPayment.action_required_note || "Our finance team requested clarification or updated payment proof."}&rdquo;
                   </p>
                 </div>
               </div>
