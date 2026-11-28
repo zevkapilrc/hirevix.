@@ -30,15 +30,14 @@ export function HirevixFooter() {
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12 relative z-10">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-8 relative z-10">
         {/* ── Top Newsletter & Value Proposition Row ── */}
-        <div className="pb-12 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="pb-9 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight m-0">
-              Your career deserves <br className="hidden sm:inline" />
-              <span className="font-editorial italic font-normal text-peach">more</span> than a static resume.
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight m-0">
+              Your career deserves <span className="text-peach">more</span> than a static resume.
             </h2>
-            <p className="text-xs sm:text-sm text-ink-300 mt-2.5 leading-relaxed m-0">
+            <p className="text-xs sm:text-sm text-ink-300 mt-2 leading-relaxed m-0">
               Deterministic ATS telemetry, engineering salary benchmarks, and STAR interview prompts delivered to your inbox. Zero marketing spam.
             </p>
           </div>
@@ -74,13 +73,13 @@ export function HirevixFooter() {
         </div>
 
         {/* ── 5 Strict Master Columns ── */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 sm:gap-10 py-14 border-b border-white/10 text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8 py-10 border-b border-white/10 text-xs">
           
           {/* Column 1: Brand & Promise */}
-          <div className="col-span-2 md:col-span-1 space-y-4">
+          <div className="col-span-2 md:col-span-1 space-y-3.5">
             <HirevixLogo size="md" href="/" isDark={true} />
             <p className="text-xs text-ink-300 leading-relaxed">
-              HYREVIX is the AI Career Operating System answering &ldquo;What should I do next in my career?&rdquo; through continuous next best actions.
+              Hirevix is the AI Career Operating System guiding every step from ATS resume scoring to 1-on-1 interviews and job discovery.
             </p>
             <div className="flex items-center gap-3 pt-2">
               {/* Monogram/SVG Social Icons */}
@@ -274,9 +273,9 @@ export function HirevixFooter() {
         </div>
 
         {/* ── Bottom Bar: Copyright & Verified Status ── */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-400 font-sans">
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-400 font-sans">
           <div className="flex items-center gap-3 text-center md:text-left">
-            <span>&copy; {new Date().getFullYear()} Hyrevix Technologies Inc. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} Hirevix Technologies Inc. All rights reserved.</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-2 text-[11px]">
@@ -307,7 +306,7 @@ export function HirevixFooter() {
             fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif',
           }}
         >
-          HYREVIX
+          HIREVIX
         </span>
       </div>
     </footer>

@@ -63,7 +63,7 @@ const AUDIT_PILLARS = [
   {
     num: "04",
     title: "1-Click Resume Studio Sync",
-    desc: "Open parsed sections in Hyrevix Resume Studio to fix and export A4 PDF.",
+    desc: "Open parsed sections in Hirevix Resume Studio to fix and export A4 PDF.",
   },
 ];
 
@@ -265,7 +265,7 @@ export default function ResumeAnalyzePage() {
       <main id="main-content" className="flex-1 w-full">
         {/* ── STATE A: Two-Column Editorial Upload Workspace ── */}
         {scanState === "upload" && (
-          <div className="animate-fade-in">
+          <div>
             <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF]">
               <HomeHeroBackdrop />
               <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
@@ -691,7 +691,7 @@ export default function ResumeAnalyzePage() {
             {/* Full-Width 4-Step Engine Pipeline */}
             <section className="pt-6 border-t border-[#E9E2FF]">
               <WorkflowDiagram
-                title="How the Hyrevix Analysis Engine Works"
+                title="How the Hirevix Analysis Engine Works"
                 subtitle="From text extraction to verifiable improvements in seconds without generic AI hallucinations."
                 steps={[
                   {
@@ -736,7 +736,7 @@ export default function ResumeAnalyzePage() {
 
         {/* ── STATE B: Scanning Pipeline View ── */}
         {scanState === "scanning" && (
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-5 flex flex-col items-center">
               <div className="relative w-full max-w-sm aspect-[1/1.414] bg-white rounded-[20px] border border-[#E9E2FF] shadow-soft-md p-5 overflow-hidden flex flex-col justify-between select-none text-left">
                 <div className="space-y-2.5 font-sans text-xs">
@@ -895,7 +895,7 @@ export default function ResumeAnalyzePage() {
 
         {/* ── STATE C: Error Fallback ── */}
         {scanState === "error" && (
-          <div className="max-w-md mx-auto animate-fade-in py-8">
+          <div className="max-w-md mx-auto py-8">
             <ErrorState
               title="Analysis could not be completed"
               message={errorMessage || "We encountered an issue reading or validating this document."}

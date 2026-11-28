@@ -209,27 +209,27 @@ export function StudioHeader({
         {/* Left: Back, Brand & Editable Document Title */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
           <Link
-            href="/dashboard"
-            className="w-8 h-8 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center text-[#475569] hover:text-[#0F172A] transition-colors shrink-0"
-            title="Back to My Resumes"
+            href="/resume"
+            className="w-8 h-8 rounded-lg bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] flex items-center justify-center text-[#17143F] hover:text-[#6941F5] transition-colors shrink-0"
+            title="Back to Resume Hub"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
 
           <Link
             href="/dashboard"
-            className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90"
-            title="Hyrevix Resume Studio"
+            className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90 no-underline"
+            title="Hirevix Resume Studio"
           >
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#6941F5] flex items-center justify-center text-white shadow-2xs">
+            <div className="w-7 h-7 rounded-lg bg-[#6941F5] flex items-center justify-center text-white shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 fill-white/20" />
             </div>
-            <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#0F172A]">
-              HYREVIX
+            <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#17143F]">
+              Hirevix
             </span>
           </Link>
 
-          <span className="w-px h-4 bg-[#E2E8F0] hidden sm:block" />
+          <span className="w-px h-4 bg-[#E9E2FF] hidden sm:block" />
 
           <Link
             href="/dashboard"
@@ -365,6 +365,17 @@ export function StudioHeader({
             <span>{qualityScore}/100</span>
           </button>
 
+          <button
+            type="button"
+            onClick={onDownloadPDF}
+            disabled={isExportingPDF}
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-2xs transition-all cursor-pointer border-none whitespace-nowrap disabled:opacity-60"
+            title="Export A4 PDF"
+          >
+            {isExportingPDF ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+            <span>Export PDF</span>
+          </button>
+
           <div ref={moreMenuRef} className="relative">
             <button
               type="button"
@@ -455,8 +466,8 @@ export function StudioHeader({
         </div>
       </div>
 
-      {/* ── ROW 2: STUDIO ACTION RIBBON (Scrollable on Mobile & Tablet, Unchanged Full Layout on Desktop) ── */}
-      <div className="flex h-10 md:h-11 px-2.5 sm:px-4 md:px-5 items-center justify-between gap-2 md:gap-3 bg-[#FCFCFD] overflow-x-auto no-scrollbar">
+      {/* ── ROW 2: STUDIO ACTION RIBBON ── */}
+      <div className="flex h-10 md:h-11 px-2.5 sm:px-4 md:px-5 items-center justify-between gap-2 md:gap-3 bg-[#FAF8FF] border-t border-[#E9E2FF] overflow-x-auto no-scrollbar">
         {/* Left: Left Content Panel Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           {onToggleContentPanel && (
@@ -466,8 +477,8 @@ export function StudioHeader({
               onClick={onToggleContentPanel}
               className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap ${
                 isContentPanelOpen
-                  ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]"
-                  : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
+                  ? "bg-[#F0ECFF] text-[#6941F5] border-[#DDD6FE]"
+                  : "bg-white hover:bg-[#FAF8FF] text-[#17143F] border-[#E9E2FF]"
               }`}
               title="Toggle Left Content Editor Panel"
             >
@@ -477,7 +488,7 @@ export function StudioHeader({
           )}
         </div>
 
-        {/* Center: Primary Tools (Fix Mistakes, Check & Tailor, Templates, Design & Font) */}
+        {/* Center: Primary Tools */}
         <div className="flex items-center gap-1.5 whitespace-nowrap shrink-0">
           {onOpenFixMistakes && (
             <button
@@ -502,15 +513,15 @@ export function StudioHeader({
               type="button"
               data-testid="studio-header-tailor-btn"
               onClick={onOpenCheckAndTailor}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] text-xs font-medium transition-all cursor-pointer"
+              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-medium transition-all cursor-pointer"
               title="Check ATS score & match job description keywords"
             >
-              <Target className="w-3.5 h-3.5 text-[#2563EB]" />
+              <Target className="w-3.5 h-3.5 text-[#6941F5]" />
               <span>Check &amp; Tailor</span>
             </button>
           )}
 
-          <span className="w-px h-4 bg-[#E2E8F0] mx-0.5" />
+          <span className="w-px h-4 bg-[#E9E2FF] mx-0.5" />
 
           <button
             type="button"
@@ -521,12 +532,12 @@ export function StudioHeader({
             }}
             className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
               isRightPanelOpen && activeRightTab === "templates"
-                ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] font-bold"
-                : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] font-medium"
+                ? "bg-[#F0ECFF] text-[#6941F5] border-[#DDD6FE] font-bold"
+                : "bg-white hover:bg-[#FAF8FF] text-[#17143F] border-[#E9E2FF] font-medium"
             }`}
-            title="Browse templates in Right Panel"
+            title="Browse templates"
           >
-            <LayoutTemplate className="w-3.5 h-3.5 text-[#2563EB]" />
+            <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
             <span>Templates</span>
           </button>
 
@@ -539,20 +550,20 @@ export function StudioHeader({
             }}
             className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
               isRightPanelOpen && activeRightTab === "design"
-                ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] font-bold"
-                : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] font-medium"
+                ? "bg-[#F0ECFF] text-[#6941F5] border-[#DDD6FE] font-bold"
+                : "bg-white hover:bg-[#FAF8FF] text-[#17143F] border-[#E9E2FF] font-medium"
             }`}
-            title="Customize Design & Font in Right Panel"
+            title="Customize Design & Font"
           >
-            <Sliders className="w-3.5 h-3.5 text-[#2563EB]" />
+            <Sliders className="w-3.5 h-3.5 text-[#6941F5]" />
             <span>Design &amp; Font</span>
           </button>
         </div>
 
-        {/* Right: Permanent A4 Badge, Zoom, Undo, Redo, History */}
+        {/* Right: A4 Badge, Zoom, Undo, Redo */}
         <div className="flex items-center gap-2 shrink-0">
           <div
-            className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] text-[10px] font-bold text-[#2563EB]"
+            className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-[10px] font-bold text-[#6941F5]"
             title="Permanent A4 Standard (210 × 297 mm)"
           >
             A4 • 210×297mm

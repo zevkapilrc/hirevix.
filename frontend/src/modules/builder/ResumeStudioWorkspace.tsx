@@ -137,9 +137,9 @@ export function ResumeStudioWorkspace() {
 
   // ── Drawers, Panels & Canvas State ──
   const [isContentPanelOpen, setIsContentPanelOpen] = useState(true);
-  const [isRightPanelOpen, setIsRightPanelOpen] = useState(true);
+  const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
   const [activeRightTab, setActiveRightTab] = useState<RightStudioTab>("design");
-  const [previewZoom, setPreviewZoom] = useState<number>(80);
+  const [previewZoom, setPreviewZoom] = useState<number>(85);
   const [paperSize, setPaperSize] = useState<PaperSize>("a4");
   const [isQualityDrawerOpen, setIsQualityDrawerOpen] = useState(false);
   const [isCustomizerDrawerOpen, setIsCustomizerDrawerOpen] = useState(false);
@@ -163,7 +163,7 @@ export function ResumeStudioWorkspace() {
           setDocTitle(`${extracted.personalInfo.fullName} - Resume`);
         }
         setActiveSection("personalInfo");
-        toast.success("Resume extracted and auto-filled into Hyrevix Studio!", {
+        toast.success("Resume extracted and auto-filled into Hirevix Studio!", {
           id: loadingId,
         });
       } catch (err: any) {
@@ -213,12 +213,12 @@ export function ResumeStudioWorkspace() {
         }
       } else if (w < 1280) {
         setIsContentPanelOpen(true);
-        setIsRightPanelOpen(true);
-        setPreviewZoom(56);
+        setIsRightPanelOpen(false);
+        setPreviewZoom(68);
       } else {
         setIsContentPanelOpen(true);
-        setIsRightPanelOpen(true);
-        setPreviewZoom(80);
+        setIsRightPanelOpen(false);
+        setPreviewZoom(85);
       }
     };
     syncBreakpoint();
@@ -548,7 +548,7 @@ export function ResumeStudioWorkspace() {
             if (isMobile) {
               setMobileMode((prev) => (prev === "edit" ? "preview" : "edit"));
             } else {
-              if (isTablet) setIsRightPanelOpen(false);
+              if (viewportWidth < 1366) setIsRightPanelOpen(false);
               setIsContentPanelOpen((prev) => !prev);
             }
           }}
@@ -563,7 +563,7 @@ export function ResumeStudioWorkspace() {
             if (isRightPanelOpen && activeRightTab === tab) {
               setIsRightPanelOpen(false);
             } else {
-              if (isTablet) setIsContentPanelOpen(false);
+              if (viewportWidth < 1366) setIsContentPanelOpen(false);
               setActiveRightTab(tab);
               setIsRightPanelOpen(true);
             }
@@ -627,8 +627,8 @@ export function ResumeStudioWorkspace() {
           )}
         </AnimatePresence>
 
-        {/* CENTER: Strictly Centered Live A4 Resume (Pure White Canvas, Zero Box BG) */}
-        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#FFFFFF]">
+        {/* CENTER: Strictly Centered Live A4 Resume Stage */}
+        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#F4F3FA]">
           <LiveDocumentPreview
             resumeData={resumeData}
             hiddenSections={hiddenSections}

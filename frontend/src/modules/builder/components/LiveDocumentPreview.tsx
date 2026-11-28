@@ -456,7 +456,7 @@ export function LiveDocumentPreview({
               type="button"
               onClick={onDownloadPDF}
               disabled={isExportingPDF}
-              className="sm:hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-md bg-[#2563EB] text-white text-[10px] font-bold border-none cursor-pointer"
+              className="sm:hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-md bg-[#6941F5] text-white text-[10px] font-bold border-none cursor-pointer"
               title="Download PDF"
             >
               <Download className="w-3 h-3" />
@@ -466,17 +466,17 @@ export function LiveDocumentPreview({
         </div>
       </div>
 
-      {/* ── Clean Empty Dotted Studio Canvas (Differentiates Canvas vs A4 Sheet) ── */}
+      {/* ── Calm Studio Paper Canvas ── */}
       <div
         ref={containerRef}
         data-lenis-prevent="true"
         data-testid="live-preview-canvas-backdrop"
         style={{
-          backgroundColor: "#F8FAFC",
-          backgroundImage: "radial-gradient(#CBD5E1 1.2px, transparent 1.2px)",
+          backgroundColor: "#F4F3FA",
+          backgroundImage: "radial-gradient(#D5CEE8 1px, transparent 1px)",
           backgroundSize: "18px 18px",
         }}
-        className="flex-1 min-h-0 overflow-auto overscroll-contain px-2.5 py-4 sm:px-6 md:px-8 sm:py-8 flex flex-col items-center justify-start print:bg-white print:p-0 print:[background-image:none]"
+        className="flex-1 min-h-0 overflow-auto overscroll-contain px-3 py-5 sm:px-6 md:px-8 sm:py-8 flex flex-col items-center justify-start print:bg-white print:p-0 print:[background-image:none]"
       >
         {isRearrangeMode && (
           <div
@@ -593,7 +593,7 @@ export function LiveDocumentPreview({
                   <button
                     type="button"
                     onClick={onOpenAI}
-                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer border-none"
+                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#6941F5] flex items-center justify-center transition-colors cursor-pointer border-none"
                     title="AI Resume Copilot"
                   >
                     <Sparkles className="w-4 h-4" />

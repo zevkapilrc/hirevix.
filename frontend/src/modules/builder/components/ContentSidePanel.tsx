@@ -243,18 +243,18 @@ export function ContentSidePanel({
     <aside
       aria-label="Resume Content Editor"
       data-lenis-prevent="true"
-      className={`shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden z-10 ${className || "w-[265px] xl:w-[340px]"}`}
+      className={`shrink-0 border-r border-[#E9E2FF] bg-white flex flex-col h-full min-h-0 overflow-hidden z-10 ${className || "w-[330px] xl:w-[390px]"}`}
     >
       {/* ── 1. PREMIUM STUDIO INSPECTOR HEADER ── */}
-      <div className="h-11 px-3.5 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-white">
+      <div className="h-11 px-3.5 border-b border-[#E9E2FF] flex items-center justify-between shrink-0 bg-white">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-6 h-6 rounded-md bg-[#0F172A] text-white flex items-center justify-center shrink-0">
+          <div className="w-6 h-6 rounded-md bg-[#6941F5] text-white flex items-center justify-center shrink-0">
             <Layers className="w-3.5 h-3.5 stroke-[2.2]" />
           </div>
-          <span className="text-[12.5px] font-bold text-[#0F172A] tracking-tight truncate">
+          <span className="text-[12.5px] font-bold text-[#17143F] tracking-tight truncate">
             Resume Editor
           </span>
-          <span className="px-1.5 py-0.5 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] text-[10px] font-bold tabular-nums">
+          <span className="px-1.5 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-[10px] font-bold tabular-nums">
             {completedCount}/{orderedSections.length}
           </span>
         </div>

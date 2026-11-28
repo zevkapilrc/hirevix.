@@ -17,7 +17,7 @@ export interface HeroPatternOverlayProps {
  */
 export function HeroPatternOverlay({
   className = "",
-  opacity = 0.18, // calibrated luxury SaaS opacity: crisp black pattern overlay over colors
+  opacity = 0.06, // whisper-quiet subtle lattice watermark over soft ambient tones
   mask = true,
   variant = "auto",
 }: HeroPatternOverlayProps) {
@@ -60,7 +60,7 @@ export interface HomeHeroBackdropProps {
  */
 export function HomeHeroBackdrop({
   className = "",
-  opacity = 0.18,
+  opacity = 0.06,
   variant = "auto",
 }: HomeHeroBackdropProps) {
   return (
@@ -68,18 +68,18 @@ export function HomeHeroBackdrop({
       className={`absolute inset-0 pointer-events-none overflow-hidden select-none z-0 ${className}`}
       aria-hidden="true"
     >
-      <div className="bg-aurora-glow" aria-hidden="true" />
+      <div className="bg-aurora-glow opacity-75" aria-hidden="true" />
       <div
-        className="absolute inset-0 bg-cyber-grid pointer-events-none opacity-20 z-0"
+        className="absolute inset-0 bg-cyber-grid pointer-events-none opacity-10 z-0"
         aria-hidden="true"
       />
       <div
-        className="absolute top-[-100px] left-[-60px] w-[620px] h-[620px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none z-0"
+        className="absolute top-[-100px] left-[-60px] w-[580px] h-[580px] bg-violet-600/8 rounded-full blur-[140px] pointer-events-none z-0"
         style={{ willChange: "transform", transform: "translateZ(0)" }}
         aria-hidden="true"
       />
       <div
-        className="absolute top-[80px] right-[-80px] w-[680px] h-[680px] bg-peach/12 rounded-full blur-[150px] pointer-events-none z-0"
+        className="absolute top-[80px] right-[-80px] w-[620px] h-[620px] bg-peach/10 rounded-full blur-[150px] pointer-events-none z-0"
         style={{ willChange: "transform", transform: "translateZ(0)" }}
         aria-hidden="true"
       />

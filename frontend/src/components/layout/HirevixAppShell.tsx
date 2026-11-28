@@ -23,7 +23,7 @@ export interface HirevixAppShellProps {
  */
 export function HirevixAppShell({
   children,
-  showNextBestAction = true,
+  showNextBestAction = false,
   nextBestActionProps,
 }: HirevixAppShellProps) {
   const [nextActionDismissed, setNextActionDismissed] = useState(false);
