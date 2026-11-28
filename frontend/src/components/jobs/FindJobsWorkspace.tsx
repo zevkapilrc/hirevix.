@@ -443,7 +443,7 @@ export function FindJobsWorkspace() {
               }}
               className={`w-full lg:w-auto px-4 py-3 rounded-xl border text-xs font-bold font-['General_Sans',sans-serif] transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 isRemoteOnly
-                  ? "bg-[#6941F5] text-white border-[#6941F5]"
+                  ? "bg-[#8064D8] text-white border-[#8064D8]"
                   : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]"
               }`}
             >
@@ -454,7 +454,7 @@ export function FindJobsWorkspace() {
             {/* Search Submit Button */}
             <button
               type="submit"
-              className="w-full lg:w-auto px-7 py-3 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs sm:text-sm font-bold font-['General_Sans',sans-serif] transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+              className="w-full lg:w-auto px-7 py-3 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs sm:text-sm font-bold font-['General_Sans',sans-serif] transition flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(128,100,216,0.26)] cursor-pointer"
             >
               <span>Search Opportunities</span>
               <ChevronRight size={15} />
@@ -489,7 +489,7 @@ export function FindJobsWorkspace() {
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold font-['General_Sans',sans-serif] whitespace-nowrap border transition cursor-pointer flex items-center gap-1.5 shrink-0 ${
                       isActive
-                        ? "bg-[#17143F] text-white border-[#17143F] shadow-xs"
+                        ? "bg-[#8064D8] text-white border-[#8064D8] shadow-xs"
                         : "bg-white text-[#51607A] border-[#E9E2FF] hover:bg-[#FAF8FF] hover:border-[#6941F5]/40"
                     }`}
                   >
@@ -680,7 +680,7 @@ export function FindJobsWorkspace() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold transition shadow-xs cursor-pointer inline-flex items-center gap-1.5"
               >
                 <RotateCcw size={13} />
                 <span>Reset to All Opportunities</span>
@@ -890,7 +890,7 @@ export function FindJobsWorkspace() {
                   <button
                     type="button"
                     onClick={() => handleOpenApplyModal(selectedJob)}
-                    className="flex-1 px-5 py-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                    className="flex-1 px-5 py-3 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <span>Apply for Role</span>
                     <ExternalLink size={13} />

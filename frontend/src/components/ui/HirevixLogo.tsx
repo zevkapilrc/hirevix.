@@ -46,31 +46,30 @@ export function HirevixMark({
       {...props}
     >
       <defs>
-        <linearGradient id="hirevixMintViolet" x1="2" y1="4" x2="34" y2="32" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor={color || "#2DC08D"} />
-          <stop offset="55%" stopColor={color || "#0D855C"} />
-          <stop offset="100%" stopColor={color || "#6554C0"} />
+        <linearGradient id="hirevixRoyalLavender" x1="2" y1="4" x2="34" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={color || "#9B82E6"} />
+          <stop offset="55%" stopColor={color || "#8064D8"} />
+          <stop offset="100%" stopColor={color || "#583DB2"} />
         </linearGradient>
       </defs>
-      {/* Crisp infinity-ascender geometric crest (distinct Hirevix silhouette) */}
       <rect
         x="2"
         y="2"
         width="32"
         height="32"
         rx="9"
-        fill={isDark ? "#22292D" : "#F3F8F6"}
-        stroke={isDark ? "rgba(255,255,255,0.14)" : "#DCE7E2"}
+        fill={isDark ? "#251F47" : "#F4F1FC"}
+        stroke={isDark ? "rgba(255,255,255,0.14)" : "#E2DAF7"}
         strokeWidth="1.2"
       />
       <path
         d="M10.5 11.5V24.5M10.5 18H19.5M19.5 11.5L26 18L19.5 24.5"
-        stroke="url(#hirevixMintViolet)"
+        stroke="url(#hirevixRoyalLavender)"
         strokeWidth="3.1"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="25.5" cy="11.5" r="2.2" fill="#2DC08D" />
+      <circle cx="25.5" cy="11.5" r="2.2" fill="#8064D8" />
     </svg>
   );
 }
@@ -103,7 +102,7 @@ export function HirevixLogo({
           className={cn(
             "font-display font-bold tracking-[-0.03em] leading-none transition-colors",
             textSizes[size],
-            whiteInk ? "text-white" : "text-[#161B1D] group-hover:text-[#0D855C]"
+            whiteInk ? "text-white" : "text-[#17132B] group-hover:text-[#6C4EC7]"
           )}
         >
           hirevix

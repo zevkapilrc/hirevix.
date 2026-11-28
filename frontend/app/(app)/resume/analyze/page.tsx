@@ -272,18 +272,18 @@ export default function ResumeAnalyzePage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
               {/* Top-Left on Desktop / First on Mobile: Headline & Value Prop */}
               <div className="lg:col-span-5 space-y-4 text-left pt-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF7] text-[#0A6E4B] border border-[#B8EED8] text-[11px] font-mono font-bold">
-                  <ScanLine className="w-3.5 h-3.5 text-[#0D855C]" />
-                  <span>RESUME CHECKER · 28 ATS CHECKS</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F1FC] text-[#583DB2] border border-[#DDD5F7] text-[11px] font-mono font-bold">
+                  <ScanLine className="w-3.5 h-3.5 text-[#8064D8]" />
+                  <span>28-POINT DETERMINISTIC ENGINE</span>
                 </div>
 
                 <div className="space-y-3">
                   <h1
-                    className="font-display text-3xl sm:text-[40px] font-bold text-[#161B1D] tracking-tight leading-[1.1] m-0"
+                    className="font-display text-3xl sm:text-[40px] font-bold text-[#17132B] tracking-tight leading-[1.1] m-0"
                     style={{ fontWeight: 700, fontFamily: "var(--font-satoshi), var(--font-heading), sans-serif" }}
                   >
-                    Is your resume{" "}
-                    <span className="text-[#6554C0]">good enough?</span>
+                    Audit your resume with{" "}
+                    <span className="text-[#8064D8]">28-Point ATS Precision.</span>
                   </h1>
                   <p className="text-sm sm:text-[15.5px] text-[#47545B] leading-relaxed m-0 max-w-md">
                     A fast AI and deterministic resume checker performing 28 crucial parsing, keyword, and impact checks so your application gets interview callbacks.
@@ -310,7 +310,7 @@ export default function ResumeAnalyzePage() {
                         className={cn(
                           "px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-all cursor-pointer border-none",
                           analysisMode === "general"
-                            ? "bg-[#09090B] text-white shadow-2xs"
+                            ? "bg-[#8064D8] text-white shadow-xs"
                             : "bg-transparent text-[#52525B] hover:text-[#09090B]"
                         )}
                       >
@@ -328,7 +328,7 @@ export default function ResumeAnalyzePage() {
                         className={cn(
                           "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-all cursor-pointer border-none",
                           analysisMode === "job_specific"
-                            ? "bg-[#09090B] text-white shadow-2xs"
+                            ? "bg-[#8064D8] text-white shadow-xs"
                             : "bg-transparent text-[#52525B] hover:text-[#09090B]"
                         )}
                       >
@@ -416,7 +416,7 @@ export default function ResumeAnalyzePage() {
                         type="button"
                         data-testid="upload-start-scan-btn"
                         onClick={() => handleStartScan()}
-                        className="w-full py-3 px-6 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white font-bold text-sm shadow-sm transition-all inline-flex items-center justify-center gap-2 cursor-pointer border-none"
+                        className="w-full py-3 px-6 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white font-bold text-sm shadow-[0_6px_18px_rgba(128,100,216,0.28)] transition-all inline-flex items-center justify-center gap-2 cursor-pointer border-none"
                       >
                         <span>Analyze Resume Now</span>
                         <ArrowRight className="w-4 h-4" />
@@ -449,13 +449,13 @@ export default function ResumeAnalyzePage() {
                         if (dropped) handleSelectedFile(dropped);
                       }}
                       className={cn(
-                        "group relative rounded-xl border-2 border-dashed transition-all px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D855C]",
+                        "group relative rounded-xl border-2 border-dashed transition-all px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8064D8]",
                         isDragOver
-                          ? "border-[#0D855C] bg-[#ECFDF7] scale-[1.005]"
-                          : "border-[#0D855C]/50 bg-[#F2FBF7]/90 hover:border-[#0D855C] hover:bg-[#ECFDF7]/75"
+                          ? "border-[#8064D8] bg-[#F4F1FC] scale-[1.005]"
+                          : "border-[#8064D8]/45 bg-[#FAF9FE] hover:border-[#8064D8] hover:bg-[#F4F1FC]/75"
                       )}
                     >
-                      <div className="w-12 h-12 rounded-xl bg-white border border-[#B8EED8] text-[#0D855C] flex items-center justify-center mb-4 shadow-2xs transition-transform group-hover:-translate-y-0.5">
+                      <div className="w-12 h-12 rounded-xl bg-white border border-[#DDD5F7] text-[#8064D8] flex items-center justify-center mb-4 shadow-2xs transition-transform group-hover:-translate-y-0.5">
                         <UploadCloud className="w-6 h-6 stroke-[1.8]" />
                       </div>
 
@@ -473,7 +473,7 @@ export default function ResumeAnalyzePage() {
                         Supports text-based PDF, DOCX, DOC, or TXT up to 15 MB.
                       </p>
 
-                      <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#09090B] group-hover:bg-[#1F1F26] text-white text-xs font-semibold shadow-2xs transition-colors">
+                      <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[10px] bg-[#8064D8] group-hover:bg-[#6C4EC7] text-white text-xs font-bold shadow-[0_6px_16px_rgba(128,100,216,0.28)] transition-colors">
                         <span>Choose Resume File</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
@@ -561,7 +561,7 @@ export default function ResumeAnalyzePage() {
                       type="button"
                       data-testid="upload-toggle-jd-btn"
                       onClick={() => setShowJdInput(true)}
-                      className="w-full py-2.5 px-4 rounded-xl border border-dashed border-[#0D855C]/35 hover:border-[#0D855C]/70 bg-[#F2FBF7]/75 hover:bg-[#ECFDF7] text-xs font-semibold text-[#0A6E4B] flex items-center justify-between cursor-pointer transition-colors"
+                      className="w-full py-2.5 px-4 rounded-xl border border-dashed border-[#8064D8]/35 hover:border-[#8064D8]/70 bg-[#FAF9FE] hover:bg-[#F4F1FC] text-xs font-semibold text-[#583DB2] flex items-center justify-between cursor-pointer transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Plus className="w-3.5 h-3.5" />

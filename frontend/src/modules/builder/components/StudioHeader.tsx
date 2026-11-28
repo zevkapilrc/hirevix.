@@ -221,7 +221,7 @@ export function StudioHeader({
             className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90 no-underline"
             title="Hirevix Resume Studio"
           >
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#0D855C] to-[#6554C0] flex items-center justify-center text-white shadow-2xs">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#9B82E6] to-[#6C4EC7] flex items-center justify-center text-white shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-white" />
             </div>
             <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#09090B]">
@@ -369,7 +369,7 @@ export function StudioHeader({
             type="button"
             onClick={onDownloadPDF}
             disabled={isExportingPDF}
-            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none whitespace-nowrap disabled:opacity-60"
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold shadow-[0_4px_12px_rgba(128,100,216,0.28)] transition-all cursor-pointer border-none whitespace-nowrap disabled:opacity-60"
             title="Export A4 PDF"
           >
             {isExportingPDF ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
@@ -596,7 +596,7 @@ export function StudioHeader({
                 type="button"
                 onClick={() => onChangeZoom(80)}
                 className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border-none cursor-pointer transition-all ${
-                  zoom === 80 ? "bg-[#0D855C] text-white" : "bg-transparent text-[#68767E] hover:text-[#161B1D]"
+                  zoom === 80 ? "bg-[#8064D8] text-white" : "bg-transparent text-[#6D678A] hover:text-[#17132B]"
                 }`}
               >
                 Fit

@@ -187,7 +187,7 @@ export default function ResumeHubPage() {
                     className={cn(
                       "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-xs font-semibold whitespace-nowrap no-underline transition-all",
                       nav.active
-                        ? "bg-[#09090B] text-white shadow-2xs"
+                        ? "bg-[#8064D8] text-white shadow-xs"
                         : "text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F7]"
                     )}
                   >
@@ -229,7 +229,7 @@ export default function ResumeHubPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <Link
                     href="/resume/builder"
-                    className="group p-4 rounded-2xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white shadow-[0_8px_22px_rgba(13,133,92,0.22)] hover:shadow-[0_12px_28px_rgba(13,133,92,0.3)] transition-all no-underline flex flex-col justify-between"
+                    className="group p-4 rounded-2xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white shadow-[0_8px_22px_rgba(128,100,216,0.28)] hover:shadow-[0_12px_28px_rgba(128,100,216,0.38)] transition-all no-underline flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
@@ -293,7 +293,7 @@ export default function ResumeHubPage() {
                       className="shadow-none border-none max-w-full"
                     />
                   </div>
-                  <div className="absolute -top-3 -right-3 bg-[#17143F] text-white px-3 py-1.5 rounded-xl shadow-lg border border-white/15 flex items-center gap-2">
+                  <div className="absolute -top-3 -right-3 bg-[#17132B] text-white px-3 py-1.5 rounded-xl shadow-lg border border-white/15 flex items-center gap-2">
                     <span className="w-6 h-6 rounded-lg bg-emerald-500 flex items-center justify-center font-mono font-bold text-[11px]">
                       96
                     </span>
@@ -330,7 +330,7 @@ export default function ResumeHubPage() {
                 </Link>
                 <Link
                   href="/resume/builder"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold no-underline transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold no-underline transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>New Draft</span>

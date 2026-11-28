@@ -14,10 +14,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 /**
- * Button — Mint Emerald & Warm Charcoal Design System
- * Primary: WCAG AA Mint Emerald (#0D855C, hover #0A6E4B) with crisp white ink
- * Secondary: Crisp white with Warm Charcoal (#161B1D) hairline
- * Tint: Soft Royal Violet (#F4F2FF) with #5241AD ink
+ * Button — Hirevix Royal Lavender (#8064D8) Design System
+ * Primary: Royal Lavender (#8064D8, hover #6C4EC7) with crisp white ink
+ * Secondary: Pure white with Deep Royal Charcoal (#17132B) hairline
+ * Tint: Soft Lavender (#F4F1FC) with high-contrast #583DB2 ink
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -39,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || isActuallyLoading;
 
     const baseStyles =
-      "relative overflow-hidden inline-flex items-center justify-center font-semibold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D855C]/35 active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none whitespace-nowrap shrink-0 rounded-[8px]";
+      "relative overflow-hidden inline-flex items-center justify-center font-semibold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8064D8]/40 active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none whitespace-nowrap shrink-0 rounded-[10px]";
 
     const sizeStyles = {
       sm: "text-xs px-3.5 py-1.5 gap-1.5 min-h-[34px] h-[34px]",
@@ -49,19 +49,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-[#0D855C] hover:bg-[#0A6E4B] text-white border border-[#0A6E4B]/20 shadow-[0_2px_10px_rgba(13,133,92,0.22)] hover:shadow-[0_6px_20px_rgba(13,133,92,0.32)]",
+        "bg-[#8064D8] hover:bg-[#6C4EC7] text-white border border-[#6C4EC7]/25 shadow-[0_6px_20px_rgba(128,100,216,0.28)] hover:shadow-[0_10px_28px_rgba(128,100,216,0.38)]",
       tint:
-        "bg-[#F4F2FF] hover:bg-[#EAE6FF] text-[#5241AD] border border-[#DDD6FE]",
+        "bg-[#F4F1FC] hover:bg-[#EAE3FA] text-[#583DB2] border border-[#D4CCF0]",
       secondary:
-        "bg-white dark:bg-[#191E22] hover:bg-[#F3F5F7] dark:hover:bg-[#22282D] text-[#161B1D] dark:text-[#F8FAFC] border border-[#161B1D]/20 dark:border-white/15 shadow-[0_1px_2px_rgba(22,27,29,0.04)]",
+        "bg-white dark:bg-[#19152E] hover:bg-[#FAF9FE] dark:hover:bg-[#241E40] text-[#17132B] dark:text-[#F8FAFC] border border-[#D4CCF0] dark:border-white/15 shadow-[0_1px_2px_rgba(23,19,43,0.04)]",
       outline:
-        "bg-white dark:bg-transparent hover:bg-[#F3F5F7] dark:hover:bg-white/5 text-[#161B1D] dark:text-[#F8FAFC] border border-[#161B1D]/25 dark:border-white/20",
+        "bg-white dark:bg-transparent hover:bg-[#F4F1FC] dark:hover:bg-white/5 text-[#17132B] dark:text-[#F8FAFC] border border-[#17132B]/25 dark:border-white/20",
       ghost:
-        "bg-transparent hover:bg-[#F3F5F7] dark:hover:bg-white/8 text-[#47545B] hover:text-[#161B1D] dark:text-[#9AA5AE] dark:hover:text-white",
+        "bg-transparent hover:bg-[#F4F1FC] dark:hover:bg-white/8 text-[#4B4666] hover:text-[#17132B] dark:text-[#A7A1C4] dark:hover:text-white",
       danger:
         "bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-transparent shadow-xs",
       icon:
-        "bg-white dark:bg-[#191E22] hover:bg-[#F3F5F7] dark:hover:bg-[#22282D] text-[#161B1D] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/10 shadow-2xs p-0 w-9 h-9 min-h-0",
+        "bg-white dark:bg-[#19152E] hover:bg-[#F4F1FC] dark:hover:bg-[#241E40] text-[#17132B] dark:text-[#F8FAFC] border border-[#E6E1F5] dark:border-white/10 shadow-2xs p-0 w-9 h-9 min-h-0",
     }[variant];
 
     return (

@@ -112,8 +112,8 @@ export function LearningHubNav({ activeTab, targetRole }: Props) {
                 href={tab.href}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold transition-all no-underline ${
                   isActive
-                    ? "bg-[#0D855C] text-white shadow-xs"
-                    : "text-[#47545B] hover:text-[#161B1D] hover:bg-[#F3F5F7]"
+                    ? "bg-[#8064D8] text-white shadow-[0_4px_14px_rgba(128,100,216,0.28)]"
+                    : "text-[#4B4666] hover:text-[#17132B] hover:bg-[#F4F1FC]"
                 }`}
               >
                 <Icon

@@ -758,7 +758,7 @@ export function CareerCommandStudio() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/career/roadmap"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-white text-xs sm:text-sm font-bold shadow-sm transition-all no-underline whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs sm:text-sm font-bold shadow-[0_6px_18px_rgba(128,100,216,0.28)] transition-all no-underline whitespace-nowrap"
               >
                 <Route size={16} />
                 <span>Open Full Roadmap</span>
@@ -834,7 +834,7 @@ export function CareerCommandStudio() {
                 </div>
                 <div className="w-full h-2.5 rounded-full bg-[#EFEAFE] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#6941F5] transition-all duration-300"
+                    className="h-full rounded-full bg-[#8064D8] transition-all duration-300"
                     style={{ width: `${readinessBreakdown.projectedScore}%` }}
                   />
                 </div>
@@ -1144,7 +1144,7 @@ export function CareerCommandStudio() {
                   </div>
                   <div className="w-full h-2 rounded-full bg-white border border-[#E9E2FF] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#6941F5] transition-all duration-300"
+                      className="h-full rounded-full bg-[#8064D8] transition-all duration-300"
                       style={{ width: `${dim.score}%` }}
                     />
                   </div>
@@ -1158,7 +1158,7 @@ export function CareerCommandStudio() {
       {/* ── 05. MARKET RADAR & ROLE EXPLORER ── */}
       <section id="market-radar" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Market Radar Signals */}
-        <div className="lg:col-span-5 rounded-3xl bg-[#161B1D] text-white p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-md border border-white/10">
+        <div className="lg:col-span-5 rounded-3xl bg-[#17132B] text-white p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-md border border-white/10">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-[#C9BCFF] font-mono text-[10px] font-bold uppercase tracking-wider">
@@ -1578,7 +1578,7 @@ export function CareerCommandStudio() {
 
                 <Link
                   href={mission.internal_route || "/career/missions"}
-                  className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold text-center whitespace-nowrap shrink-0 no-underline transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold text-center whitespace-nowrap shrink-0 no-underline transition-colors"
                 >
                   Start Sprint →
                 </Link>
@@ -1630,7 +1630,7 @@ export function CareerCommandStudio() {
               <button
                 type="button"
                 onClick={handleCopyPassportLink}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-[11px] font-bold cursor-pointer shrink-0 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-[11px] font-bold cursor-pointer shrink-0 transition-colors"
               >
                 {copiedPassport ? <Check size={12} /> : <Copy size={12} />}
                 <span>{copiedPassport ? "Copied" : "Copy URL"}</span>
@@ -1646,7 +1646,7 @@ export function CareerCommandStudio() {
               </Link>
               <Link
                 href="/jobs"
-                className="flex-1 py-2.5 px-4 rounded-xl bg-[#0D855C] hover:bg-[#0A6E4B] text-xs font-bold text-white text-center no-underline transition-colors inline-flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-xs font-bold text-white text-center no-underline transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <Briefcase size={13} />
                 <span>Matched Jobs</span>

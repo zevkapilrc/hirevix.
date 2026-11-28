@@ -428,7 +428,7 @@ export function InterviewOverviewWorkspace() {
 
               <Link
                 href="/interview/mock"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#0D855C] text-white text-xs font-bold hover:bg-[#0A6E4B] shadow-xs transition no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#8064D8] text-white text-xs font-bold hover:bg-[#6C4EC7] shadow-[0_6px_18px_rgba(128,100,216,0.26)] transition no-underline"
               >
                 <Video size={14} />
                 <span>Full Mock Arena</span>
@@ -447,7 +447,7 @@ export function InterviewOverviewWorkspace() {
                   onClick={() => setStudioMode("hr_1on1")}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
                     studioMode === "hr_1on1"
-                      ? "bg-[#09090B] text-white shadow-2xs"
+                      ? "bg-[#8064D8] text-white shadow-xs"
                       : "text-[#52525B] hover:text-[#09090B]"
                   }`}
                 >
@@ -459,7 +459,7 @@ export function InterviewOverviewWorkspace() {
                   onClick={() => setStudioMode("online_drill")}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
                     studioMode === "online_drill"
-                      ? "bg-[#09090B] text-white shadow-2xs"
+                      ? "bg-[#8064D8] text-white shadow-xs"
                       : "text-[#52525B] hover:text-[#09090B]"
                   }`}
                 >
@@ -611,7 +611,7 @@ export function InterviewOverviewWorkspace() {
                         onClick={() => setSelectedChannel(ch.id)}
                         className={`inline-flex items-center justify-center gap-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
                           active
-                            ? "bg-[#6941F5] text-white shadow-2xs"
+                            ? "bg-[#8064D8] text-white shadow-xs"
                             : "text-[#51607A] hover:text-[#17143F]"
                         }`}
                       >
@@ -836,7 +836,7 @@ export function InterviewOverviewWorkspace() {
                   onClick={() => setSelectedTrack(track)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
                     active
-                      ? "bg-[#6941F5] text-white shadow-2xs"
+                      ? "bg-[#8064D8] text-white shadow-xs"
                       : "bg-white border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F]"
                   }`}
                 >
@@ -953,7 +953,7 @@ export function InterviewOverviewWorkspace() {
                             ...filteredQuestions.filter((other) => other.id !== q.id).slice(0, 3),
                           ])
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D855C] text-white text-[11px] font-bold hover:bg-[#0A6E4B] transition cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#8064D8] text-white text-[11px] font-bold hover:bg-[#6C4EC7] transition cursor-pointer shrink-0"
                       >
                         <Play size={11} className="fill-white" />
                         <span>Simulate Now</span>

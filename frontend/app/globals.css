@@ -1332,46 +1332,46 @@
 
 
 /* ═══════════════════════════════════════════════════════════════════════
-   HYREVIX — ENHANCED ATMOSPHERIC SURFACE UTILITIES
-   Luminous Mint-Cyan-Violet mist, Blueprint Grid & 3D Mockup Stage
+   HIREVIX — ROYAL LAVENDER ATMOSPHERIC SURFACE UTILITIES
+   Primary Signature: Royal Lavender (#8064D8), Indigo Mist & 3D Depth
    ═══════════════════════════════════════════════════════════════════════ */
 .bg-enhancv-hero-mesh {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 52% 48% at 62% 58%, rgba(45, 192, 141, 0.20) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 42% at 46% 68%, rgba(56, 189, 248, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 42% 45% at 78% 36%, rgba(101, 84, 192, 0.16) 0%, transparent 70%);
+    radial-gradient(ellipse 56% 50% at 68% 48%, rgba(128, 100, 216, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 44% 68%, rgba(99, 102, 241, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 42% at 84% 24%, rgba(192, 132, 252, 0.16) 0%, transparent 70%);
 }
 
 .bg-enhancv-checker-mesh {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 55% 60% at 45% 24%, rgba(45, 192, 141, 0.22) 0%, transparent 70%),
-    radial-gradient(ellipse 65% 58% at 78% 72%, rgba(101, 84, 192, 0.28) 0%, transparent 72%),
-    radial-gradient(ellipse 40% 45% at 22% 76%, rgba(56, 189, 248, 0.12) 0%, transparent 72%);
+    radial-gradient(ellipse 58% 60% at 38% 24%, rgba(128, 100, 216, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 58% at 78% 72%, rgba(91, 63, 217, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 45% at 22% 76%, rgba(167, 139, 250, 0.16) 0%, transparent 72%);
 }
 
 .bg-enhancv-blueprint {
-  background-color: #fafbfd;
+  background-color: #faf9fe;
   background-image:
-    radial-gradient(circle at 60% 48%, rgba(45, 192, 141, 0.14) 0%, rgba(101, 84, 192, 0.08) 38%, transparent 70%),
-    radial-gradient(rgba(100, 116, 139, 0.20) 1.2px, transparent 1.2px);
+    radial-gradient(circle at 62% 46%, rgba(128, 100, 216, 0.18) 0%, rgba(91, 63, 217, 0.08) 40%, transparent 72%),
+    radial-gradient(rgba(128, 100, 216, 0.20) 1.2px, transparent 1.2px);
   background-size: 100% 100%, 24px 24px;
 }
 
 .bg-enhancv-charcoal-band {
-  background-color: #2b3338;
+  background-color: #17132b;
   background-image:
-    radial-gradient(ellipse 48% 58% at 78% 50%, rgba(45, 192, 141, 0.12) 0%, transparent 68%),
-    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.03) 0%, transparent 55%);
+    radial-gradient(ellipse 52% 62% at 76% 50%, rgba(128, 100, 216, 0.26) 0%, transparent 70%),
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.04) 0%, transparent 55%);
 }
 
 .bg-enhancv-ai-gradient {
-  background: linear-gradient(104deg, #0d1014 0%, #151722 46%, #45389c 78%, #6d5ce3 100%);
+  background: linear-gradient(108deg, #130f26 0%, #1e173d 44%, #533ab5 80%, #8064d8 100%);
 }
 
 .bg-enhancv-cta-band {
-  background: linear-gradient(112deg, #109468 0%, #165e4c 42%, #161b1d 88%);
+  background: linear-gradient(114deg, #8064d8 0%, #583db2 44%, #17132b 92%);
 }
 
 .hero-3d-stage {

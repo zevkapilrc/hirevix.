@@ -74,7 +74,7 @@ export const AUTH_NAV_PILLARS: NavPillar[] = [
 ];
 
 function getCategoryColor(_categoryKey: string) {
-  return "bg-[#ECFDF7] text-[#0D855C] border-[#BDF0DC] group-hover:bg-[#0D855C] group-hover:text-white group-hover:border-[#0D855C]";
+  return "bg-[#F4F1FC] text-[#6C4EC7] border-[#D4CCF0] group-hover:bg-[#8064D8] group-hover:text-white group-hover:border-[#8064D8]";
 }
 
 export function MarketingNavbar({
@@ -286,7 +286,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#0D855C] rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#8064D8] rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -355,7 +355,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#0D855C] rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#8064D8] rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -487,13 +487,13 @@ export function MarketingNavbar({
             <div className="hidden sm:flex items-center gap-2">
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center text-[13.5px] font-bold text-[#161B1D] bg-white hover:bg-[#F3F5F7] border border-[#161B1D]/25 dark:text-white dark:bg-transparent dark:border-white/20 px-4 py-2 rounded-[8px] transition-colors no-underline whitespace-nowrap"
+                className="inline-flex items-center justify-center text-[13.5px] font-bold text-[#17132B] bg-white hover:bg-[#F4F1FC] border border-[#D4CCF0] dark:text-white dark:bg-transparent dark:border-white/20 px-4 py-2 rounded-[9px] transition-colors no-underline whitespace-nowrap"
               >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center gap-1.5 px-4.5 py-2 rounded-[8px] bg-[#0D855C] hover:bg-[#0A6E4B] active:scale-[0.98] text-white font-bold text-[13.5px] transition-all shadow-[0_2px_10px_rgba(13,133,92,0.22)] no-underline whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4.5 py-2 rounded-[9px] bg-[#8064D8] hover:bg-[#6C4EC7] active:scale-[0.98] text-white font-bold text-[13.5px] transition-all shadow-[0_6px_18px_rgba(128,100,216,0.28)] no-underline whitespace-nowrap"
               >
                 <span>Get Started</span>
                 <ArrowRight className="w-3.5 h-3.5" />

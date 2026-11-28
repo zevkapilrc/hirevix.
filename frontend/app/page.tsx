@@ -18,7 +18,7 @@ import {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#161B1D]">
+    <div className="min-h-screen flex flex-col bg-white text-[#17132B]">
       <MarketingNavbar />
 
       <main className="flex-1 overflow-x-hidden">
