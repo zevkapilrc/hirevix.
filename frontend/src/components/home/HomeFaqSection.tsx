@@ -93,7 +93,7 @@ export function HomeFaqSection() {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-28 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      className="py-12 sm:py-16 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
     >
       {/* Background Cyber Grid */}
       <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
@@ -101,21 +101,21 @@ export function HomeFaqSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="mb-14 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
+        <div className="mb-8 text-center space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>Section 10 · FAQ</span>
+            <span>Frequently Asked Questions</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 font-display">
             Everything you{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
+            <span className="text-[#6941F5]">
               need to know.
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-            Clear, transparent answers about our deterministic ATS technology, privacy standards, and platform capabilities.
+          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
+            Clear answers about our deterministic ATS technology, privacy standards, and career workflows.
           </p>
         </div>
 

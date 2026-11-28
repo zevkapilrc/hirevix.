@@ -10,7 +10,7 @@ export function HomePricingSection() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-24 py-24 sm:py-32 bg-gradient-to-b from-white via-lavender-50/40 to-white dark:from-ink-950 dark:via-[#130E2E]/60 dark:to-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      className="scroll-mt-24 py-12 sm:py-16 bg-gradient-to-b from-white via-lavender-50/40 to-white dark:from-ink-950 dark:via-[#130E2E]/60 dark:to-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
     >
       {/* Pattern Overlay */}
       <HeroPatternOverlay opacity={0.14} />
@@ -23,26 +23,26 @@ export function HomePricingSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
+        <div className="max-w-3xl mx-auto mb-10 text-center space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider">
             <Zap className="w-3.5 h-3.5" />
-            <span>PRICING &amp; PLANS</span>
+            <span>Pricing &amp; Plans</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 font-display">
             Predictable, transparent plans for{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
+            <span className="text-[#6941F5]">
               every stage of your career.
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-            Start for free today. Upgrade when you are ready to accelerate your career or equip your entire college and team.
+          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
+            Start free today. Upgrade whenever you need unlimited scans, mock loops, or institutional seats.
           </p>
         </div>
 
         {/* 3-Card Premium Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch max-w-7xl mx-auto">
           
           {/* ── CARD 01 — FREE ── */}
           <div className="relative p-7 sm:p-8 rounded-3xl bg-white dark:bg-ink-900 border border-[#E7E3F5] dark:border-border-dark flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-200 group">

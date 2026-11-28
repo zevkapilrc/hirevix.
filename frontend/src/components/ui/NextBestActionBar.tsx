@@ -54,48 +54,46 @@ export function NextBestActionBar({
   return (
     <aside
       aria-label="Next best career action"
-      className={`w-full p-3 sm:px-4 sm:py-3 rounded-[16px] bg-white border border-[#E9E2FF] shadow-soft-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all ${className}`}
-      style={{ borderLeftColor: accentColor, borderLeftWidth: 4 }}
+      className={`w-full px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs flex items-center justify-between gap-2.5 transition-all ${className}`}
+      style={{ borderLeftColor: accentColor, borderLeftWidth: 3 }}
     >
-      <div className="flex items-center gap-3 flex-1 min-w-0 w-full">
-        <div className="w-8 h-8 rounded-xl bg-[#F0ECFF] flex items-center justify-center shrink-0 text-[#6941F5]">
-          <Compass className="w-4 h-4 text-[#6941F5]" />
+      <div className="flex items-center gap-2.5 flex-1 min-w-0">
+        <div className="w-6 h-6 rounded-lg bg-[#F0ECFF] flex items-center justify-center shrink-0 text-[#6941F5]">
+          <Compass className="w-3.5 h-3.5 text-[#6941F5]" />
         </div>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#6941F5]">
-              Next Best Action
+        <div className="min-w-0 flex-1 flex items-center gap-2">
+          <span className="hidden md:inline-flex font-mono text-[10px] font-bold uppercase tracking-wider text-[#6941F5] shrink-0">
+            Next Action
+          </span>
+          {impactLabel && (
+            <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full bg-[#E8F8F0] text-[#059669] shrink-0">
+              {impactLabel}
             </span>
-            {impactLabel && (
-              <span className="inline-flex items-center text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#E8F8F0] text-[#10B981]">
-                {impactLabel}
-              </span>
-            )}
-          </div>
-          <p className="font-sans text-xs sm:text-sm text-[#17143F] font-medium truncate max-w-full">
+          )}
+          <p className="font-sans text-xs text-[#17143F] font-medium truncate m-0">
             {effectiveText}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+      <div className="flex items-center gap-1.5 shrink-0">
         {ctaHref ? (
           <Link
             href={ctaHref}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white font-sans text-xs font-semibold transition-all shadow-soft-sm no-underline"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white font-sans text-[11px] font-bold transition-all no-underline whitespace-nowrap"
           >
             <span>{effectiveCta}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3 h-3" />
           </Link>
         ) : (
           <button
             type="button"
             onClick={onCtaClick}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white font-sans text-xs font-semibold transition-all shadow-soft-sm cursor-pointer border-none"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white font-sans text-[11px] font-bold transition-all cursor-pointer border-none whitespace-nowrap"
           >
             <span>{effectiveCta}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3 h-3" />
           </button>
         )}
 
@@ -103,10 +101,10 @@ export function NextBestActionBar({
           <button
             type="button"
             onClick={onDismiss}
-            className="p-1.5 rounded-lg text-[#4A5578] hover:text-[#0B1535] hover:bg-[#F5F7FC] transition-colors cursor-pointer"
+            className="p-1 rounded-md text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition-colors cursor-pointer"
             aria-label="Dismiss action recommendation"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         )}
       </div>

@@ -33,10 +33,10 @@ export function HirevixAppShell({
       {/* ── Universal Authoritative Sticky 72px Navbar ── */}
       <MarketingNavbar isAuthenticated={true} />
 
-      {/* ── Persistent Next Best Action Bar (Under Top Bar) ── */}
+      {/* ── Persistent Next Best Action Bar (Compact Strip) ── */}
       {showNextBestAction && !nextActionDismissed && (
-        <div className="w-full border-b border-[#EBE5FF] bg-white">
-          <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-2">
+        <div className="w-full border-b border-[#EBE5FF] bg-[#FAF8FF]/70">
+          <div className="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-1.5">
             <NextBestActionBar
               actionText={
                 nextBestActionProps?.actionText ||
@@ -52,8 +52,8 @@ export function HirevixAppShell({
         </div>
       )}
 
-      {/* ── Main Content Container (Widescreen 1720px width) ── */}
-      <main className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 pb-24 lg:pb-8">
+      {/* ── Main Content Container (Compact 7xl Container) ── */}
+      <main className="flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5 pb-24 lg:pb-8">
         {children}
       </main>
     </div>

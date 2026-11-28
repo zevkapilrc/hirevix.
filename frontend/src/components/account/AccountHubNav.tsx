@@ -75,21 +75,21 @@ export function AccountHubNav({ activeTab, subscriptionState }: AccountHubNavPro
     badge?: number;
   }> = [
     { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { id: "recommendations", label: "Recommendations", href: "/recommendations", icon: Sparkles },
-    { id: "progress", label: "My Progress", href: "/dashboard/progress", icon: TrendingUp },
-    { id: "saved", label: "Saved Items", href: "/dashboard/saved", icon: Bookmark },
+    { id: "recommendations", label: "For You", href: "/recommendations", icon: Sparkles },
+    { id: "progress", label: "Progress", href: "/dashboard/progress", icon: TrendingUp },
+    { id: "saved", label: "Saved", href: "/dashboard/saved", icon: Bookmark },
     { id: "profile", label: "Profile", href: "/profile", icon: User },
     { id: "preferences", label: "Preferences", href: "/preferences", icon: Sliders },
     {
       id: "notifications",
-      label: "Notifications",
+      label: "Alerts",
       href: "/notifications",
       icon: Bell,
       badge: unreadCount > 0 ? unreadCount : undefined,
     },
     { id: "settings", label: "Settings", href: "/settings", icon: Settings },
-    { id: "billing", label: "Billing & Plans", href: "/billing", icon: CreditCard },
-    { id: "usage", label: "Usage & Quotas", href: "/usage", icon: Activity },
+    { id: "billing", label: "Billing", href: "/billing", icon: CreditCard },
+    { id: "usage", label: "Usage", href: "/usage", icon: Activity },
   ];
 
   const getPlanChip = (state: string | null) => {

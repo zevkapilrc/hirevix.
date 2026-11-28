@@ -343,31 +343,31 @@ export function FindJobsWorkspace() {
   };
 
   return (
-    <div className="w-full max-w-[1720px] mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-7xl mx-auto space-y-5 pb-12">
       {/* ── 01. NAVIGATION HUB ── */}
       <JobsHubNav activeTab="find" targetRole={targetRole} />
 
       {/* ── 02. GLOBAL HERO SEARCH & INTELLIGENCE HEADER ── */}
-      <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs space-y-6 relative isolate overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-4 sm:p-6 shadow-xs space-y-4 relative isolate overflow-hidden">
         <HomeHeroBackdrop />
 
-        <div className="relative z-10 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="max-w-3xl space-y-2">
+        <div className="relative z-10 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="max-w-2xl space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block font-['General_Sans',sans-serif]">
-                  Global Job Discovery Engine
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-full border border-[#E9E2FF] inline-block">
+                  Global Job Discovery
                 </span>
-                <span className="text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                <span className="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Live Multi-Provider Feed
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
-                Discover Legitimate Global Opportunities. Calibrated to Your Skills.
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0 leading-tight">
+                Discover Opportunities Matched to Your Skills.
               </h1>
-              <p className="text-xs sm:text-sm lg:text-base font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
-                Indeed + Naukri + Internshala scale with real-time multi-country discovery across India, North America, Europe, and worldwide remote teams.
+              <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+                Real-time multi-country discovery across India, North America, Europe, and global remote teams.
               </p>
             </div>
 

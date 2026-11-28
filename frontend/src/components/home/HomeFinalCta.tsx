@@ -6,7 +6,7 @@ import { ArrowRight, ShieldCheck, Check, Sparkles } from "lucide-react";
 
 export function HomeFinalCta() {
   return (
-    <section className="py-24 sm:py-32 bg-gradient-to-b from-white via-lavender-50 to-lavender-100/60 dark:from-ink-950 dark:via-[#130E2E]/80 dark:to-ink-950 border-t border-border-light dark:border-border-dark select-none text-center relative overflow-hidden">
+    <section className="py-12 sm:py-16 bg-gradient-to-b from-white via-lavender-50 to-lavender-100/60 dark:from-ink-950 dark:via-[#130E2E]/80 dark:to-ink-950 border-t border-border-light dark:border-border-dark select-none text-center relative overflow-hidden">
       
       {/* Ambient Radial Lavender Glow */}
       <div
@@ -14,42 +14,42 @@ export function HomeFinalCta() {
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
         
         {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-ink-900 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-ink-900 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
-          <span>Section 11 · Next Step</span>
+          <span>Get Started</span>
         </div>
 
         {/* Headline */}
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display max-w-3xl mx-auto">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display max-w-2xl mx-auto">
           Your next opportunity starts with{" "}
-          <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
+          <span className="text-[#6941F5]">
             preparation.
           </span>
         </h2>
 
         {/* Description */}
-        <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-          Build a stronger resume. Understand your potential. Take control of your career journey with Hyrevix.
+        <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
+          Build a stronger resume, uncover skill gaps, and practice real interviews with Hirevix.
         </p>
 
         {/* Actions */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/signup"
-            className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-white font-bold text-base tracking-wide no-underline cursor-pointer group shadow-lg"
+            className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-white font-bold text-sm tracking-wide no-underline cursor-pointer group shadow-lg"
           >
-            <span>Get Started with Hyrevix</span>
+            <span>Get Started with Hirevix</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
 
           <Link
             href="/tools"
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white dark:bg-ink-900 text-ink-950 dark:text-white border border-border-light dark:border-border-dark font-bold text-base transition-all hover:bg-lavender-50 dark:hover:bg-ink-800 shadow-xs active:scale-[0.98] no-underline cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-ink-900 text-ink-950 dark:text-white border border-border-light dark:border-border-dark font-bold text-sm transition-all hover:bg-lavender-50 dark:hover:bg-ink-800 shadow-xs active:scale-[0.98] no-underline cursor-pointer"
           >
-            <span>Explore Free Career Tools</span>
+            <span>Explore Free Tools</span>
           </Link>
         </div>
 

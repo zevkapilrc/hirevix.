@@ -68,34 +68,34 @@ export function HomeAtsDemo() {
   const activeCategory = CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
 
   return (
-    <section className="py-20 sm:py-28 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden">
+    <section className="py-12 sm:py-16 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden">
       {/* Background Cyber Grid */}
       <div className="absolute inset-0 bg-cyber-grid opacity-30 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
+        <div className="max-w-3xl mx-auto mb-8 text-center space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider">
             <Eye className="w-3.5 h-3.5" />
             <span>Live ATS Diagnostic Telemetry</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 font-display">
             See how enterprise ATS scanners{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:to-indigo-300">
+            <span className="text-[#6941F5]">
               actually
             </span>{" "}
-            see your resume.
+            read your resume.
           </h2>
 
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
+          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
             Dual vector parsing checks layout geometry, section tokens, keyword density, and STAR accomplishment impact in real time.
           </p>
         </div>
 
         {/* Split Screen Simulator with Cockpit Glass */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-gradient-to-b from-lavender-50/70 via-white to-lavender-50/70 dark:from-ink-900/90 dark:via-ink-950 dark:to-ink-900/90 rounded-3xl p-6 sm:p-10 border border-border-light dark:border-border-dark shadow-xl backdrop-blur-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-gradient-to-b from-lavender-50/70 via-white to-lavender-50/70 dark:from-ink-900/90 dark:via-ink-950 dark:to-ink-900/90 rounded-2xl p-5 sm:p-7 border border-border-light dark:border-border-dark shadow-md backdrop-blur-xl">
           
           {/* Left: Code-Rendered Resume Sheet with Live Violet Scan Beam */}
           <div className="lg:col-span-6 flex justify-center">
@@ -105,7 +105,7 @@ export function HomeAtsDemo() {
               title="Click to launch interactive 28-point ATS scan"
             >
               <ResumeSheet
-                name="Alex Chen"
+                name="Arjun Nair"
                 role="Staff Systems Engineer"
                 score={94}
                 isScanning={true}

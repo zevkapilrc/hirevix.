@@ -1,6 +1,7 @@
 export * from "./HomeHero";
 export * from "./HeroBackgroundVectors";
 export * from "./HomeCapabilities";
+export * from "./HomeModuleTabs";
 export * from "./HomeResumeIntelligence";
 export * from "./HomeCareerIntelligence";
 export * from "./HomeInterviewPreparation";

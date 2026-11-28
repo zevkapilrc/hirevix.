@@ -108,7 +108,7 @@ export function HomeHowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="py-20 sm:py-28 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      className="py-12 sm:py-16 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
     >
       {/* Background Cyber Grid */}
       <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
@@ -116,26 +116,26 @@ export function HomeHowItWorks() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
+        <div className="max-w-3xl mx-auto mb-10 text-center space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-[11px] font-mono font-bold uppercase tracking-wider">
             <Target className="w-3.5 h-3.5" />
-            <span>Section 08 · How Hyrevix Works</span>
+            <span>How Hirevix Works</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 font-display">
             A clearer way to move your career{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
+            <span className="text-[#6941F5]">
               forward.
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-            Three connected stages designed to eliminate guesswork, structure your growth, and unlock high-conviction opportunities.
+          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-xl mx-auto leading-relaxed m-0 font-medium">
+            Three connected stages eliminating guesswork, structuring skill proof, and unlocking interviews.
           </p>
         </div>
 
         {/* 3 Steps Connected Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 relative">
           
           {/* Subtle Horizontal Connector Line (Desktop Only) */}
           <div

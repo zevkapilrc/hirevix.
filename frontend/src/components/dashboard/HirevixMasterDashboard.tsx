@@ -179,12 +179,12 @@ export function HirevixMasterDashboard() {
 
   return (
     <HirevixAppShell showNextBestAction={false}>
-      <div className="max-w-7xl mx-auto pb-24 text-left font-['General_Sans',sans-serif]">
+      <div className="max-w-7xl mx-auto pb-12 text-left font-['General_Sans',sans-serif]">
         {/* Account Hub Tab Bar */}
         <AccountHubNav activeTab="dashboard" subscriptionState={userPlan === "Free" ? null : "active"} />
 
         {/* ── SECTION 1: HEADER / HERO & QUICK ACTIONS ── */}
-        <section className="mt-4 rounded-3xl bg-white border border-[#E9E2FF] p-6 sm:p-8 lg:p-10 shadow-sm relative isolate overflow-hidden">
+        <section className="mt-3 rounded-2xl bg-white border border-[#E9E2FF] p-5 sm:p-6 shadow-xs relative isolate overflow-hidden">
           <HomeHeroBackdrop />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]/80">
