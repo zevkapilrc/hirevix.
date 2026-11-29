@@ -1,99 +1,98 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   HIREVIX — ROYAL LAVENDER SIGNATURE DESIGN TOKENS
-   Brand Identity: Royal Lavender (#8064D8) · Deep Indigo (#17132B)
-   Surface Clarity: Pure White (#FFFFFF) · Lavender Mist (#F7F6FC)
+   HIREVIX — SIGNATURE DESIGN TOKENS
+   Clean Editorial Surfaces · Varied Semantic Accents · Purple Important CTAs (#8064D8)
    WCAG AA Compliant · Light & Dark Native
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── 1. Brand Signatures (Royal Lavender #8064D8 Primary) ───── */
+  /* ── 1. Primary Action Button Signature (#8064D8) ─────────── */
   --lavender-400:     #9B82E6;
-  --lavender-500:     #8064D8;  /* HIREVIX PRIMARY BRAND IDENTITY */
-  --lavender-600:     #6C4EC7;  /* HOVER / PRESSED */
-  --lavender-700:     #583DB2;  /* HIGH-CONTRAST INK / TEXT LINKS */
-  --lavender-800:     #3F2B87;  /* DEEP ROYAL INDIGO */
-  --lavender-soft:    #F4F1FC;
+  --lavender-500:     #8064D8;  /* IMPORTANT ACTION BUTTONS ONLY */
+  --lavender-600:     #6C4EC7;  /* BUTTON HOVER / PRESSED */
+  --lavender-700:     #583DB2;
+  --lavender-800:     #0F172A;
+  --lavender-soft:    #F8FAFC;
 
   --violet-500:       #8064D8;
   --violet-600:       #6C4EC7;
-  --violet-700:       #583DB2;
-  --violet-800:       #3F2B87;
+  --violet-700:       #2563EB;  /* Cobalt link ink */
+  --violet-800:       #0F172A;
   --color-primary:    #8064D8;
   --color-primary-hover: #6C4EC7;
 
-  /* ── 2. Midnight Indigo-Charcoal Ink Ladder ─────────────────── */
-  --ink-950:          #17132B;  /* Deep Royal Charcoal Headings */
-  --ink-900:          #201B38;  /* Primary Ink */
-  --ink-700:          #4B4666;  /* Body / Editorial Copy */
-  --ink-500:          #6D678A;  /* Secondary / Meta Labels */
-  --ink-300:          #A29DBB;  /* Muted / Placeholders */
+  /* ── 2. Crisp Obsidian Slate Ink Ladder ────────────────────── */
+  --ink-950:          #0F172A;  /* Crisp Midnight Slate Headings */
+  --ink-900:          #1E293B;  /* Primary Ink */
+  --ink-700:          #475569;  /* Body / Editorial Copy */
+  --ink-500:          #64748B;  /* Secondary / Meta Labels */
+  --ink-300:          #94A3B8;  /* Muted / Placeholders */
   --color-ink:        var(--ink-950);
   --color-muted:      var(--ink-500);
 
-  /* ── 3. Airy Lavender-Tinted Surface Ladder ─────────────────── */
-  --lav-50:           #FAF9FE;  /* Soft Editorial Canvas */
-  --lav-100:          #F4F1FC;  /* Warm Lavender Surface / Footer */
-  --lav-200:          #E6E1F5;  /* Crisp Hairline */
-  --lav-300:          #D4CCF0;  /* Active Ring */
-  --charcoal-band:    #1D1836;  /* Deep Indigo Feature Band */
+  /* ── 3. Neutral Gallery Surface Ladder ────────────────────── */
+  --lav-50:           #F8FAFC;  /* Crisp Alabaster Surface */
+  --lav-100:          #F1F5F9;  /* Clean Neutral Tinted Canvas / Footer */
+  --lav-200:          #E2E8F0;  /* Crisp Slate Hairline */
+  --lav-300:          #CBD5E1;  /* Subtle Focus Border */
+  --charcoal-band:    #0F172A;  /* Deep Obsidian Slate Feature Band */
   --color-bg:         #FFFFFF;
   --color-surface:    #FFFFFF;
-  --color-soft:       #F4F1FC;
+  --color-soft:       #F8FAFC;
 
   /* ── 4. Borders ─────────────────────────────────────────────── */
-  --border-light:     #E6E1F5;
+  --border-light:     #E2E8F0;
   --border-dark:      rgba(255, 255, 255, 0.11);
   --color-line:       var(--border-light);
 
-  /* ── 5. Semantic Telemetry (Green strictly for pass/verified) ─ */
+  /* ── 5. Semantic Telemetry Palette ─────────────────────────── */
   --status-success:   #059669;
   --status-warning:   #D97706;
-  --status-danger:    #DC2626;
-  --status-info:      #8064D8;
+  --status-danger:    #E11D48;
+  --status-info:      #2563EB;
   --color-success:    var(--status-success);
   --color-warning:    var(--status-warning);
   --color-danger:     var(--status-danger);
 
-  /* ── 6. Module Semantic Accents ─────────────────────────────── */
-  --accent-resume:    #8064D8;
-  --accent-career:    #6C4EC7;
-  --accent-interview: #583DB2;
-  --accent-jobs:      #059669;
-  --accent-learning:  #8064D8;
-  --accent-tools:     #17132B;
+  /* ── 6. Module Semantic Accents (Multi-Color Hierarchy) ──── */
+  --accent-resume:    #2563EB;  /* Cobalt Blue */
+  --accent-career:    #0D9488;  /* Teal Cyan */
+  --accent-interview: #E11D48;  /* Warm Rose Coral */
+  --accent-jobs:      #059669;  /* Emerald Mint */
+  --accent-learning:  #D97706;  /* Warm Amber Gold */
+  --accent-tools:     #0F172A;  /* Obsidian Slate */
   --accent-peach:     #F59E0B;
 
   /* ── 7. Soft Atmospheric Pastels ────────────────────────────── */
-  --tint-lavender:    #F4F1FC;
+  --tint-lavender:    #F8FAFC;
   --tint-mint:        #ECFDF5;
-  --tint-peach:       #FFF8F1;
+  --tint-peach:       #FFFBEB;
   --tint-sky:         #EFF6FF;
 
-  /* ── 8. Legacy Variable Aliases (Zero Regression Bridge) ──── */
+  /* ── 8. Legacy Variable Aliases (Button Accent Kept Isolated) ─ */
   --primary-purple:       #8064D8;
   --primary-purple-hover: #6C4EC7;
-  --primary-purple-tint:  #F4F1FC;
-  --primary-purple-deep:  #17132B;
+  --primary-purple-tint:  #F1F5F9;
+  --primary-purple-deep:  #0F172A;
   --primary-brand:        #8064D8;
   --primary-action:       #8064D8;
   --primary-hover:        #6C4EC7;
-  --brand-900:            #17132B;
-  --brand-800:            #241D45;
-  --brand-500:            #8064D8;
+  --brand-900:            #0F172A;
+  --brand-800:            #1E293B;
+  --brand-500:            #2563EB;
   --brand-100:            var(--lav-100);
   --brand-50:             var(--lav-50);
 
   --page:                 #FFFFFF;
   --paper:                #FFFFFF;
   --surface:              #FFFFFF;
-  --subtle:               #F4F1FC;
-  --secondary:            #F4F1FC;
-  --tinted:               #FAF9FE;
-  --line:                 #E6E1F5;
-  --border-default:       #E6E1F5;
-  --border-subtle:        #EFEBF9;
-  --border-strong:        #D4CCF0;
-  --border-lavender:      #E6E1F5;
+  --subtle:               #F8FAFC;
+  --secondary:            #F1F5F9;
+  --tinted:               #F8FAFC;
+  --line:                 #E2E8F0;
+  --border-default:       #E2E8F0;
+  --border-subtle:        #F1F5F9;
+  --border-strong:        #CBD5E1;
+  --border-lavender:      #E2E8F0;
 
   --ink-primary:          var(--ink-950);
   --ink-secondary:        var(--ink-700);
@@ -110,9 +109,9 @@
   --semantic-warning:     var(--status-warning);
   --semantic-warning-bg:  #FFFBEB;
   --semantic-danger:      var(--status-danger);
-  --semantic-danger-bg:   #FEF2F2;
+  --semantic-danger-bg:   #FFF1F2;
   --semantic-info:        var(--status-info);
-  --semantic-info-bg:     #F4F1FC;
+  --semantic-info-bg:     #EFF6FF;
 
   /* ── 9. Geometry & Radius ───────────────────────────────────── */
   --radius-xs:        6px;
@@ -129,13 +128,13 @@
   --radius-input:     8px;
   --radius-pill:      9999px;
 
-  /* ── 10. Elevation & Royal Lavender Glow Shadows ────────────── */
-  --shadow-xs:        0 1px 2px rgba(23, 19, 43, 0.04);
-  --shadow-card:      0 2px 6px rgba(23, 19, 43, 0.04), 0 12px 30px -10px rgba(128, 100, 216, 0.08);
-  --shadow-hover:     0 8px 24px -4px rgba(23, 19, 43, 0.08), 0 20px 44px -12px rgba(128, 100, 216, 0.18);
-  --shadow-popover:   0 14px 36px -6px rgba(23, 19, 43, 0.14), 0 4px 10px rgba(23, 19, 43, 0.05);
-  --shadow-a4:        0 20px 56px -14px rgba(23, 19, 43, 0.16), 0 6px 20px rgba(128, 100, 216, 0.12);
-  --shadow-spotlight: 0 0 70px -18px rgba(128, 100, 216, 0.28);
+  /* ── 10. Elevation & Clean Shadows ──────────────────────────── */
+  --shadow-xs:        0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card:      0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px -12px rgba(15, 23, 42, 0.07);
+  --shadow-hover:     0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 18px 40px -12px rgba(15, 23, 42, 0.12);
+  --shadow-popover:   0 14px 36px -6px rgba(15, 23, 42, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
+  --shadow-a4:        0 20px 56px -14px rgba(15, 23, 42, 0.16), 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-spotlight: 0 0 70px -18px rgba(37, 99, 235, 0.18);
 
   /* ── 11. Motion & Typography ────────────────────────────────── */
   --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);

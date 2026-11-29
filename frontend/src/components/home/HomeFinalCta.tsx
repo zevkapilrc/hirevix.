@@ -13,25 +13,25 @@ export function HomeFinalCta() {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white text-[#17132B] p-6 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.42)] text-left space-y-4">
-              <div className="flex items-center justify-between border-b border-[#EFEBF9] pb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#8064D8]">
+            <div className="rounded-2xl bg-white text-[#0F172A] p-6 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.42)] text-left space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                   Connected Hiring Stack
                 </span>
                 <ShieldCheck className="w-4 h-4 text-[#059669]" />
               </div>
-              <p className="text-[15px] font-semibold text-[#17132B] leading-relaxed m-0">
+              <p className="text-[15px] font-semibold text-[#0F172A] leading-relaxed m-0">
                 &ldquo;Seeing my exact ATS gaps, tailoring bullets with factual guardrails, and rehearsing with an adaptive HR lead changed how confidently I apply.&rdquo;
               </p>
               <div className="pt-1 flex items-center gap-3">
                 <img
                   src="/images/avatars/candidate-arjun.jpg"
                   alt="Candidate portrait"
-                  className="w-9 h-9 rounded-full object-cover object-top border border-[#E6E1F5]"
+                  className="w-9 h-9 rounded-full object-cover object-top border border-[#E2E8F0]"
                 />
                 <div className="text-xs">
-                  <div className="font-bold text-[#17132B]">Engineering &amp; Product Track</div>
-                  <div className="text-[#6D678A]">28-Point ATS &amp; STAR Verified</div>
+                  <div className="font-bold text-[#0F172A]">Engineering &amp; Product Track</div>
+                  <div className="text-[#64748B]">28-Point ATS &amp; STAR Verified</div>
                 </div>
               </div>
             </div>
@@ -47,7 +47,7 @@ export function HomeFinalCta() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
               <Link
                 href="/resume/builder"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[10px] bg-white hover:bg-[#FAF9FE] text-[#583DB2] text-[15px] font-bold shadow-[0_10px_28px_rgba(0,0,0,0.24)] no-underline transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[10px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-[15px] font-bold shadow-[0_10px_28px_rgba(128,100,216,0.38)] no-underline transition-all"
               >
                 <span>Open Resume Studio</span>
                 <ArrowRight className="w-4 h-4" />
@@ -56,7 +56,7 @@ export function HomeFinalCta() {
                 href="/resume/analyzer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] bg-white/10 hover:bg-white/18 text-white border border-white/25 text-[15px] font-bold no-underline transition-all"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#D4CCF0]" />
+                <CheckCircle2 className="w-4 h-4 text-[#34D399]" />
                 <span>Free ATS Score Check</span>
               </Link>
             </div>

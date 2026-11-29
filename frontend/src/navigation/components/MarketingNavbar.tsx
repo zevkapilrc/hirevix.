@@ -73,8 +73,21 @@ export const AUTH_NAV_PILLARS: NavPillar[] = [
   { id: "learning", label: "Learning", href: "/learning" },
 ];
 
-function getCategoryColor(_categoryKey: string) {
-  return "bg-[#F4F1FC] text-[#6C4EC7] border-[#D4CCF0] group-hover:bg-[#8064D8] group-hover:text-white group-hover:border-[#8064D8]";
+function getCategoryColor(categoryKey: string) {
+  switch (categoryKey) {
+    case "resume":
+      return "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB]";
+    case "career":
+      return "bg-[#ECFDF5] text-[#059669] border-[#A7F3D0] group-hover:bg-[#059669] group-hover:text-white group-hover:border-[#059669]";
+    case "interview":
+      return "bg-[#FFFBEB] text-[#D97706] border-[#FDE68A] group-hover:bg-[#D97706] group-hover:text-white group-hover:border-[#D97706]";
+    case "jobs":
+      return "bg-[#F0FDFA] text-[#0D9488] border-[#99F6E4] group-hover:bg-[#0D9488] group-hover:text-white group-hover:border-[#0D9488]";
+    case "learning":
+      return "bg-[#FFF1F2] text-[#E11D48] border-[#FECDD3] group-hover:bg-[#E11D48] group-hover:text-white group-hover:border-[#E11D48]";
+    default:
+      return "bg-[#F1F5F9] text-[#334155] border-[#E2E8F0] group-hover:bg-[#0F172A] group-hover:text-white group-hover:border-[#0F172A]";
+  }
 }
 
 export function MarketingNavbar({
@@ -286,7 +299,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#8064D8] rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#0F172A] dark:bg-white rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -355,7 +368,7 @@ export function MarketingNavbar({
                   {active && (
                     <motion.div
                       layoutId="nav-active-indicator"
-                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#8064D8] rounded-full"
+                      className="absolute -bottom-[15px] left-3.5 right-3.5 h-[2.5px] bg-[#0F172A] dark:bg-white rounded-full"
                       transition={{ type: "spring", bounce: 0.15, duration: 0.25 }}
                     />
                   )}
@@ -487,7 +500,7 @@ export function MarketingNavbar({
             <div className="hidden sm:flex items-center gap-2">
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center text-[13.5px] font-bold text-[#17132B] bg-white hover:bg-[#F4F1FC] border border-[#D4CCF0] dark:text-white dark:bg-transparent dark:border-white/20 px-4 py-2 rounded-[9px] transition-colors no-underline whitespace-nowrap"
+                className="inline-flex items-center justify-center text-[13.5px] font-bold text-[#0F172A] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] dark:text-white dark:bg-transparent dark:border-white/20 px-4 py-2 rounded-[9px] transition-colors no-underline whitespace-nowrap"
               >
                 Log in
               </Link>

@@ -51,17 +51,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         "bg-[#8064D8] hover:bg-[#6C4EC7] text-white border border-[#6C4EC7]/25 shadow-[0_6px_20px_rgba(128,100,216,0.28)] hover:shadow-[0_10px_28px_rgba(128,100,216,0.38)]",
       tint:
-        "bg-[#F4F1FC] hover:bg-[#EAE3FA] text-[#583DB2] border border-[#D4CCF0]",
+        "bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] border border-[#CBD5E1]",
       secondary:
-        "bg-white dark:bg-[#19152E] hover:bg-[#FAF9FE] dark:hover:bg-[#241E40] text-[#17132B] dark:text-[#F8FAFC] border border-[#D4CCF0] dark:border-white/15 shadow-[0_1px_2px_rgba(23,19,43,0.04)]",
+        "bg-white dark:bg-[#1E293B] hover:bg-[#F8FAFC] dark:hover:bg-[#334155] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-white/15 shadow-[0_1px_2px_rgba(15,23,42,0.04)]",
       outline:
-        "bg-white dark:bg-transparent hover:bg-[#F4F1FC] dark:hover:bg-white/5 text-[#17132B] dark:text-[#F8FAFC] border border-[#17132B]/25 dark:border-white/20",
+        "bg-white dark:bg-transparent hover:bg-[#F8FAFC] dark:hover:bg-white/5 text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-white/20",
       ghost:
-        "bg-transparent hover:bg-[#F4F1FC] dark:hover:bg-white/8 text-[#4B4666] hover:text-[#17132B] dark:text-[#A7A1C4] dark:hover:text-white",
+        "bg-transparent hover:bg-[#F1F5F9] dark:hover:bg-white/8 text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-white",
       danger:
         "bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-transparent shadow-xs",
       icon:
-        "bg-white dark:bg-[#19152E] hover:bg-[#F4F1FC] dark:hover:bg-[#241E40] text-[#17132B] dark:text-[#F8FAFC] border border-[#E6E1F5] dark:border-white/10 shadow-2xs p-0 w-9 h-9 min-h-0",
+        "bg-white dark:bg-[#1E293B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] text-[#0F172A] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/10 shadow-2xs p-0 w-9 h-9 min-h-0",
     }[variant];
 
     return (

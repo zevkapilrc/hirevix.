@@ -30,14 +30,14 @@ export function HomeTemplatesCarousel() {
   return (
     <section
       id="templates-showcase"
-      className="relative bg-hirevix-dotted py-14 sm:py-20 border-t border-[#EFEBF9]"
+      className="relative bg-hirevix-dotted py-14 sm:py-20 border-t border-[#E2E8F0]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 className="font-display font-bold tracking-[-0.025em] text-[28px] sm:text-[38px] leading-[1.15] text-[#17132B] mb-2.5">
+          <h2 className="font-display font-bold tracking-[-0.025em] text-[28px] sm:text-[38px] leading-[1.15] text-[#0F172A] mb-2.5">
             Studio-crafted A4 templates built for speed
           </h2>
-          <p className="text-[15px] text-[#4B4666] m-0">
+          <p className="text-[15px] text-[#475569] m-0">
             Recruiter-tested layouts engineered for clean ATS reading order and executive typography.
           </p>
         </div>
@@ -48,7 +48,7 @@ export function HomeTemplatesCarousel() {
           type="button"
           onClick={() => scrollByCard(-1)}
           aria-label="Previous templates"
-          className="hidden md:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white border border-[#E6E1F5] shadow-[0_10px_28px_rgba(23,19,43,0.12)] items-center justify-center text-[#17132B] hover:text-[#8064D8] cursor-pointer transition-all"
+          className="hidden md:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white border border-[#E2E8F0] shadow-[0_10px_28px_rgba(15,23,42,0.12)] items-center justify-center text-[#0F172A] hover:text-[#2563EB] cursor-pointer transition-all"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -57,7 +57,7 @@ export function HomeTemplatesCarousel() {
           type="button"
           onClick={() => scrollByCard(1)}
           aria-label="Next templates"
-          className="hidden md:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white border border-[#E6E1F5] shadow-[0_10px_28px_rgba(23,19,43,0.12)] items-center justify-center text-[#17132B] hover:text-[#8064D8] cursor-pointer transition-all"
+          className="hidden md:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-white border border-[#E2E8F0] shadow-[0_10px_28px_rgba(15,23,42,0.12)] items-center justify-center text-[#0F172A] hover:text-[#2563EB] cursor-pointer transition-all"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
@@ -69,9 +69,9 @@ export function HomeTemplatesCarousel() {
           {featuredTemplates.map((tpl) => (
             <div
               key={tpl.id}
-              className="group snap-center shrink-0 w-[235px] sm:w-[275px] rounded-[16px] bg-white border border-[#E6E1F5] hover:border-[#8064D8]/65 shadow-[0_8px_28px_-10px_rgba(23,19,43,0.10)] hover:shadow-[0_22px_50px_-14px_rgba(128,100,216,0.24)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
+              className="group snap-center shrink-0 w-[235px] sm:w-[275px] rounded-[16px] bg-white border border-[#E2E8F0] hover:border-[#94A3B8] shadow-[0_8px_28px_-10px_rgba(15,23,42,0.10)] hover:shadow-[0_22px_50px_-14px_rgba(15,23,42,0.16)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative aspect-[1/1.28] bg-[#FAF9FE] overflow-hidden border-b border-[#EFEBF9] flex justify-center">
+              <div className="relative aspect-[1/1.28] bg-[#F8FAFC] overflow-hidden border-b border-[#E2E8F0] flex justify-center">
                 <div
                   className="origin-top pointer-events-none transition-transform duration-300 group-hover:scale-[0.36]"
                   style={{
@@ -89,7 +89,7 @@ export function HomeTemplatesCarousel() {
                   />
                 </div>
 
-                <div className="absolute inset-0 bg-[#17132B]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+                <div className="absolute inset-0 bg-[#0F172A]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
                   <Link
                     href={`/resume/builder?template=${tpl.id}`}
                     className="px-4 py-2 rounded-[9px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold shadow-lg inline-flex items-center gap-1.5 no-underline"
@@ -102,14 +102,14 @@ export function HomeTemplatesCarousel() {
 
               <div className="px-4 py-3 flex items-center justify-between gap-2 bg-white">
                 <div className="min-w-0 text-left">
-                  <div className="text-[13.5px] font-bold text-[#17132B] truncate">
+                  <div className="text-[13.5px] font-bold text-[#0F172A] truncate">
                     {tpl.name}
                   </div>
-                  <div className="text-[11px] text-[#6D678A] capitalize">
+                  <div className="text-[11px] text-[#64748B] capitalize">
                     {tpl.category || "Executive"} Format
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#F4F1FC] text-[#583DB2] text-[10.5px] font-bold shrink-0">
+                <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[10.5px] font-bold shrink-0">
                   ATS {tpl.atsScore || 98}%
                 </span>
               </div>
@@ -132,7 +132,7 @@ export function HomeTemplatesCarousel() {
                 }
               }}
               className={`h-2 rounded-full transition-all border-none cursor-pointer ${
-                activeIdx === idx ? "w-6 bg-[#8064D8]" : "w-2 bg-[#D4CCF0] hover:bg-[#9B82E6]"
+                activeIdx === idx ? "w-6 bg-[#0F172A]" : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
               }`}
             />
           ))}
@@ -140,18 +140,18 @@ export function HomeTemplatesCarousel() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-left sm:text-center">
           {[
-            "Recruiter-verified A4 layouts with zero table traps",
-            "Live typography, accent swatches, and margin sliders",
-            "One-click export to clean selectable vector PDF",
+            { text: "Recruiter-verified A4 layouts with zero table traps", pill: "bg-[#ECFDF5] text-[#059669]" },
+            { text: "Live typography, accent swatches, and margin sliders", pill: "bg-[#EFF6FF] text-[#2563EB]" },
+            { text: "One-click export to clean selectable vector PDF", pill: "bg-[#FFFBEB] text-[#D97706]" },
           ].map((point) => (
             <div
-              key={point}
-              className="flex items-center sm:justify-center gap-2 text-[13.5px] text-[#4B4666] font-medium"
+              key={point.text}
+              className="flex items-center sm:justify-center gap-2 text-[13.5px] text-[#475569] font-medium"
             >
-              <span className="w-5 h-5 rounded-full bg-[#F4F1FC] text-[#6C4EC7] inline-flex items-center justify-center shrink-0">
+              <span className={`w-5 h-5 rounded-full ${point.pill} inline-flex items-center justify-center shrink-0`}>
                 <Check className="w-3.5 h-3.5" />
               </span>
-              <span>{point}</span>
+              <span>{point.text}</span>
             </div>
           ))}
         </div>
@@ -159,7 +159,7 @@ export function HomeTemplatesCarousel() {
         <div className="text-center pt-1">
           <Link
             href="/templates"
-            className="inline-flex items-center gap-1.5 text-[14.5px] font-bold text-[#6C4EC7] hover:text-[#583DB2] no-underline transition-colors"
+            className="inline-flex items-center gap-1.5 text-[14.5px] font-bold text-[#2563EB] hover:text-[#1D4ED8] no-underline transition-colors"
           >
             <span>Explore Full Template Library</span>
             <ArrowRight className="w-4 h-4" />

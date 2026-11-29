@@ -691,16 +691,16 @@ export function CareerCommandStudio() {
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column */}
           <div className="lg:col-span-7 flex flex-col items-start space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[#52525B] font-mono text-[11px] font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#E2E8F0] text-[#0F172A] font-mono text-[11px] font-semibold uppercase tracking-wider">
               <span>Career Operating System</span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="font-['Satoshi',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#09090B] tracking-tight leading-[1.08] m-0">
+              <h1 className="font-['Satoshi',sans-serif] text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0F172A] tracking-tight leading-[1.08] m-0">
                 Architect Your Next{" "}
-                <span className="text-[#5B3FD9]">Career Move.</span>
+                <span className="text-[#0D9488]">Career Move.</span>
               </h1>
-              <p className="text-sm sm:text-base text-[#52525B] max-w-xl leading-relaxed m-0">
+              <p className="text-sm sm:text-base text-[#475569] max-w-xl leading-relaxed m-0">
                 Calibrate your target role, simulate closing skill gaps, benchmark market pay, and validate readiness with verifiable proof.
               </p>
             </div>

@@ -134,9 +134,9 @@ export function HomeModuleTabs() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full blur-3xl opacity-25"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full blur-3xl opacity-20"
         style={{
-          background: "radial-gradient(circle, rgba(128,100,216,0.55), rgba(91,63,217,0.35), transparent 72%)",
+          background: "radial-gradient(circle, rgba(56,189,248,0.45), rgba(16,185,129,0.28), transparent 72%)",
         }}
       />
 
@@ -151,9 +151,17 @@ export function HomeModuleTabs() {
         </div>
 
         <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2">
-          {TOOLKIT_MODULES.map((mod) => {
+          {TOOLKIT_MODULES.map((mod, idx) => {
             const Icon = mod.icon;
             const isSelected = mod.id === active.id;
+            const modIconColors = [
+              "text-[#38BDF8]",
+              "text-[#34D399]",
+              "text-[#FBBF24]",
+              "text-[#2DD4BF]",
+              "text-[#60A5FA]",
+              "text-[#FB7185]",
+            ];
             return (
               <button
                 key={mod.id}
@@ -161,21 +169,21 @@ export function HomeModuleTabs() {
                 onClick={() => setActiveId(mod.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-[13px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all border ${
                   isSelected
-                    ? "bg-[#8064D8] text-white border-[#9B82E6] shadow-[0_8px_22px_rgba(128,100,216,0.40)]"
-                    : "bg-white/[0.06] hover:bg-white/[0.12] text-white/80 hover:text-white border-white/10"
+                    ? "bg-white text-[#0F172A] border-white shadow-[0_8px_22px_rgba(0,0,0,0.28)]"
+                    : "bg-white/[0.06] hover:bg-white/[0.12] text-white/85 hover:text-white border-white/10"
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className={`w-4 h-4 ${isSelected ? "text-[#2563EB]" : modIconColors[idx % modIconColors.length]}`} />
                 <span>{mod.label}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="rounded-[20px] bg-[#211B3F] border border-white/12 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
+        <div className="rounded-[20px] bg-[#1E293B] border border-white/12 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8064D8]/25 border border-[#9B82E6]/40 text-[#D4CCF0] text-xs font-bold">
-              <ActiveIcon className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#BAE6FD] text-xs font-bold">
+              <ActiveIcon className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>{active.label}</span>
             </div>
 
@@ -190,7 +198,7 @@ export function HomeModuleTabs() {
             <ul className="space-y-2.5 p-0 m-0 list-none">
               {active.bullets.map((b) => (
                 <li key={b} className="flex items-start gap-2.5 text-[14px] text-white/90">
-                  <CheckCircle2 className="w-4 h-4 text-[#9B82E6] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-1" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -208,24 +216,24 @@ export function HomeModuleTabs() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-[16px] bg-white text-[#17132B] p-6 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] space-y-4">
-              <div className="flex items-center justify-between border-b border-[#EFEBF9] pb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#6D678A]">
+            <div className="rounded-[16px] bg-white text-[#0F172A] p-6 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   {active.metricLabel}
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F4F1FC] text-[#583DB2] text-[11px] font-bold">
-                  <Sparkles className="w-3 h-3 text-[#8064D8]" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[11px] font-bold">
+                  <Sparkles className="w-3 h-3 text-[#059669]" />
                   <span>Active Module</span>
                 </span>
               </div>
 
-              <div className="font-display font-bold text-[22px] text-[#17132B]">
+              <div className="font-display font-bold text-[22px] text-[#0F172A]">
                 {active.metricValue}
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FAF9FE] border border-[#E6E1F5] space-y-1.5">
-                <div className="text-xs font-bold text-[#8064D8]">{active.highlight}</div>
-                <p className="text-xs text-[#4B4666] m-0 leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+                <div className="text-xs font-bold text-[#2563EB]">{active.highlight}</div>
+                <p className="text-xs text-[#475569] m-0 leading-relaxed">
                   Synced directly with Helix AI intelligence and your unified Hirevix workspace state.
                 </p>
               </div>

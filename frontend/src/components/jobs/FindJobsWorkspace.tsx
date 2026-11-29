@@ -443,8 +443,8 @@ export function FindJobsWorkspace() {
               }}
               className={`w-full lg:w-auto px-4 py-3 rounded-xl border text-xs font-bold font-['General_Sans',sans-serif] transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 isRemoteOnly
-                  ? "bg-[#8064D8] text-white border-[#8064D8]"
-                  : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]"
+                  ? "bg-[#0F172A] text-white border-[#0F172A]"
+                  : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#2563EB]"
               }`}
             >
               <Zap size={14} className={isRemoteOnly ? "text-amber-300 fill-amber-300" : "text-[#51607A]"} />

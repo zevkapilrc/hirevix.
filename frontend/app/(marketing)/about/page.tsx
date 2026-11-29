@@ -311,17 +311,17 @@ export default function AboutPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] shadow-xs text-xs font-semibold text-[#6941F5] mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#6941F5]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-xs font-semibold text-[#0F172A] mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
             <span className="tracking-wide uppercase font-mono text-[11px]">
-              ABOUT HYREVIX · PURPOSE & ARCHITECTURE
+              ABOUT HIREVIX · PURPOSE &amp; ARCHITECTURE
             </span>
           </div>
 
           {/* Headline in Satoshi Bold 700 */}
-          <h1 className="font-['Satoshi',sans-serif] font-bold text-4xl sm:text-5xl lg:text-6xl text-[#1B1535] tracking-tight leading-[1.12] max-w-4xl mx-auto mb-6">
+          <h1 className="font-['Satoshi',sans-serif] font-bold text-4xl sm:text-5xl lg:text-6xl text-[#0F172A] tracking-tight leading-[1.12] max-w-4xl mx-auto mb-6">
             A Better Future Starts With{" "}
-            <span className="text-[#6941F5] inline-block">Better Career Decisions.</span>
+            <span className="text-[#2563EB] inline-block">Better Career Decisions.</span>
           </h1>
 
           {/* Supporting Text in General Sans */}

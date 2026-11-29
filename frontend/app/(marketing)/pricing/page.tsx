@@ -411,77 +411,77 @@ export default function PricingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-20">
           
           {/* ── CARD 01: FREE — ₹0 ── */}
-          <div className="relative p-7 sm:p-8 rounded-[28px] bg-white border border-[#E9E2FF] flex flex-col justify-between shadow-xs hover:border-[#6941F5]/40 transition-all text-left">
+          <div className="relative p-7 sm:p-8 rounded-[28px] bg-white border border-[#E2E8F0] flex flex-col justify-between shadow-xs hover:border-[#94A3B8] transition-all text-left">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold text-[#6941F5] uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
                   01 — FREE
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FAF8FF] text-[#51607A] border border-[#E9E2FF] font-semibold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0] font-semibold">
                   No Card Required
                 </span>
               </div>
 
               {/* Price */}
               <div className="flex items-baseline gap-1 my-3">
-                <span className="text-4xl sm:text-5xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight tabular-nums">
+                <span className="text-4xl sm:text-5xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] tracking-tight tabular-nums">
                   ₹0
                 </span>
-                <span className="text-xs text-[#51607A] font-medium ml-1">
+                <span className="text-xs text-[#64748B] font-medium ml-1">
                   forever free
                 </span>
               </div>
 
               {/* Plan Positioning & Description */}
-              <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0 mb-1">
+              <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#0F172A] m-0 mb-1">
                 Start Your Journey.
               </h3>
-              <p className="text-xs text-[#51607A] leading-relaxed m-0 mb-6">
+              <p className="text-xs text-[#475569] leading-relaxed m-0 mb-6">
                 Explore the tools you need to begin building a stronger career foundation.
               </p>
 
-              <div className="w-full h-px bg-[#E9E2FF] mb-6" />
+              <div className="w-full h-px bg-[#E2E8F0] mb-6" />
 
               {/* Bullet Features */}
-              <ul className="space-y-3 text-xs text-[#1B1535] p-0 m-0 list-none">
+              <ul className="space-y-3 text-xs text-[#0F172A] p-0 m-0 list-none">
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Essential resume tools &amp; 1 active resume</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Basic resume analysis access (2 ATS scans/month)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Career exploration &amp; foundational roadmap</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Job discovery &amp; public opportunity search</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Interview preparation &amp; 2 mock interviews/month</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>35+ open-access university learning courses</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>5 AI career requests every day</span>
@@ -490,14 +490,14 @@ export default function PricingPage() {
             </div>
 
             {/* Card CTA */}
-            <div className="mt-8 pt-6 border-t border-[#E9E2FF] space-y-2">
-              <p className="text-[11px] text-center font-medium text-[#51607A] m-0">
-                Ideal for students and individuals exploring Hyrevix
+            <div className="mt-8 pt-6 border-t border-[#E2E8F0] space-y-2">
+              <p className="text-[11px] text-center font-medium text-[#64748B] m-0">
+                Ideal for students and individuals exploring Hirevix
               </p>
               <Link href="/register" className="block no-underline">
                 <button
                   type="button"
-                  className="w-full py-3 px-4 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-[#1B1535] hover:bg-[#FAF8FF] font-bold text-xs transition-all cursor-pointer"
+                  className="w-full py-3 px-4 rounded-xl border border-[#CBD5E1] hover:border-[#0F172A] text-[#0F172A] hover:bg-[#F8FAFC] font-bold text-xs transition-all cursor-pointer"
                 >
                   Get Started Free
                 </button>
@@ -505,14 +505,14 @@ export default function PricingPage() {
             </div>
           </div>
 
-          {/* ── CARD 02: PRO — ₹99 / MONTH (ROYAL LAVENDER CENTERPIECE) ── */}
-          <div className="relative p-7 sm:p-8 rounded-2xl bg-[#17132B] text-white border-2 border-[#8064D8] flex flex-col justify-between shadow-[0_24px_56px_-14px_rgba(128,100,216,0.34)] z-10 transition-all text-left">
+          {/* ── CARD 02: PRO — ₹99 / MONTH (OBSIDIAN CENTERPIECE WITH PURPLE PRIMARY CTA) ── */}
+          <div className="relative p-7 sm:p-8 rounded-2xl bg-[#0F172A] text-white border-2 border-[#334155] flex flex-col justify-between shadow-[0_24px_56px_-14px_rgba(15,23,42,0.34)] z-10 transition-all text-left">
             <div>
               <div className="flex items-center justify-between mb-3 mt-1">
-                <span className="text-xs font-mono font-bold text-[#D4CCF0] uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-[#38BDF8] uppercase tracking-wider">
                   Pro Candidate
                 </span>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-[#8064D8] text-white font-semibold">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-[#F59E0B] text-[#0F172A] font-bold">
                   Most Popular
                 </span>
               </div>
@@ -705,16 +705,16 @@ export default function PricingPage() {
         </div>
 
         {/* ── 04. WHY HYREVIX / VALUE SECTION ── */}
-        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-hirevix-dotted-soft border border-[#E6E1F5] shadow-xs text-left space-y-8">
+        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-hirevix-dotted-soft border border-[#E2E8F0] shadow-xs text-left space-y-8">
           <div className="max-w-3xl space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2563EB] bg-[#EFF6FF] px-3 py-1 rounded-full border border-[#BFDBFE] inline-block">
               Integrated Value Architecture
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] tracking-tight m-0">
               One Connected Platform. Every Step of Your Career.
             </h2>
-            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
-              Traditional job tools treat resume writing, learning, and job hunting as isolated events. Hyrevix binds every capability into a single intelligence loop where progress in one domain accelerates every other.
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed m-0">
+              Traditional job tools treat resume writing, learning, and job hunting as isolated events. Hirevix binds every capability into a single intelligence loop where progress in one domain accelerates every other.
             </p>
           </div>
 
@@ -725,37 +725,47 @@ export default function PricingPage() {
                 title: "Discover Direction",
                 desc: "Explore high-growth engineering roles matched to your natural aptitude and background.",
                 icon: Compass,
+                accent: "text-[#0D9488]",
+                bg: "bg-[#F0FDFA] border-[#99F6E4]",
               },
               {
                 step: "02",
                 title: "Build & Tailor Resumes",
                 desc: "Create ATS-compliant documents and dynamically match keywords for specific job descriptions.",
                 icon: FileCheck2,
+                accent: "text-[#2563EB]",
+                bg: "bg-[#EFF6FF] border-[#BFDBFE]",
               },
               {
                 step: "03",
                 title: "Bridge Skill Gaps",
                 desc: "Learn through verified university coursework and complete practical engineering capstones.",
                 icon: GraduationCap,
+                accent: "text-[#D97706]",
+                bg: "bg-[#FFFBEB] border-[#FDE68A]",
               },
               {
                 step: "04",
                 title: "Practice & Land Roles",
                 desc: "Master technical and behavioral interviews with real-time AI drills and track applications.",
                 icon: Award,
+                accent: "text-[#059669]",
+                bg: "bg-[#ECFDF5] border-[#A7F3D0]",
               },
             ].map((v) => {
               const Icon = v.icon;
               return (
-                <div key={v.step} className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2">
+                <div key={v.step} className="p-5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs space-y-2.5">
                   <div className="flex items-center justify-between text-xs font-mono font-bold">
-                    <span className="text-[#6941F5]">{v.step}</span>
-                    <Icon size={16} className="text-[#6941F5]" />
+                    <span className={v.accent}>{v.step}</span>
+                    <span className={`w-7 h-7 rounded-lg border flex items-center justify-center ${v.bg}`}>
+                      <Icon size={15} className={v.accent} />
+                    </span>
                   </div>
-                  <h4 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
+                  <h4 className="text-sm font-bold font-['Satoshi',sans-serif] text-[#0F172A] m-0">
                     {v.title}
                   </h4>
-                  <p className="text-xs text-[#51607A] leading-relaxed m-0">
+                  <p className="text-xs text-[#475569] leading-relaxed m-0">
                     {v.desc}
                   </p>
                 </div>

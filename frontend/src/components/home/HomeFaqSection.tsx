@@ -41,13 +41,13 @@ const FAQ_ITEMS: AccordionItem[] = [
  */
 export function HomeFaqSection() {
   return (
-    <section id="faq" className="bg-hirevix-dotted-soft py-16 sm:py-24 border-t border-[#E6E1F5]">
+    <section id="faq" className="bg-hirevix-dotted-soft py-16 sm:py-24 border-t border-[#E2E8F0]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[38px] leading-[1.15] text-[#17132B] mb-3">
+          <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[38px] leading-[1.15] text-[#0F172A] mb-3">
             Frequently asked questions about Hirevix
           </h2>
-          <p className="text-[15px] text-[#4B4666] m-0">
+          <p className="text-[15px] text-[#475569] m-0">
             Clear answers on ATS scoring accuracy, AI privacy, templates, and PDF exports.
           </p>
         </div>

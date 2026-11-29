@@ -187,8 +187,8 @@ export default function ResumeHubPage() {
                     className={cn(
                       "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-xs font-semibold whitespace-nowrap no-underline transition-all",
                       nav.active
-                        ? "bg-[#8064D8] text-white shadow-xs"
-                        : "text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F7]"
+                        ? "bg-[#0F172A] text-white shadow-xs"
+                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
                     )}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -216,12 +216,12 @@ export default function ResumeHubPage() {
                   <span>Resume Intelligence Hub</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#09090B] leading-[1.08] m-0 font-display">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A] leading-[1.08] m-0 font-display">
                   Create Resumes That{" "}
-                  <span className="text-[#5B3FD9]">Open Doors.</span>
+                  <span className="text-[#2563EB]">Open Doors.</span>
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#52525B] leading-relaxed max-w-xl m-0">
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl m-0">
                   Build vector-perfect resumes, run deterministic 28-point ATS diagnostics, and tailor to any job description without fabricated experience.
                 </p>
 
@@ -232,50 +232,50 @@ export default function ResumeHubPage() {
                     className="group p-4 rounded-2xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white shadow-[0_8px_22px_rgba(128,100,216,0.28)] hover:shadow-[0_12px_28px_rgba(128,100,216,0.38)] transition-all no-underline flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                      <span className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
                         <Plus className="w-4 h-4" />
                       </span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                     <div>
                       <div className="font-bold text-sm">Build Resume</div>
-                      <div className="text-[11px] text-white/75 mt-0.5">15 ATS layouts ready</div>
+                      <div className="text-[11px] text-white/80 mt-0.5">15 ATS layouts ready</div>
                     </div>
                   </Link>
 
                   <Link
                     href="/resume/analyzer"
-                    className="group p-4 rounded-2xl bg-white hover:bg-[#FAFAFB] border border-[#E4E4EA] hover:border-[#09090B]/30 text-[#09090B] shadow-2xs transition-all no-underline flex flex-col justify-between"
+                    className="group p-4 rounded-2xl bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB]/40 text-[#0F172A] shadow-2xs transition-all no-underline flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="w-8 h-8 rounded-lg bg-[#F4F4F7] text-[#09090B] flex items-center justify-center">
+                      <span className="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
                         <Search className="w-4 h-4" />
                       </span>
-                      <span className="text-[10px] font-mono font-semibold text-[#5B3FD9] bg-[#F4F3FF] px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-mono font-semibold text-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 rounded">
                         28 Checks
                       </span>
                     </div>
                     <div>
-                      <div className="font-bold text-sm group-hover:text-[#5B3FD9]">ATS Scanner</div>
-                      <div className="text-[11px] text-[#52525B] mt-0.5">Instant score audit</div>
+                      <div className="font-bold text-sm group-hover:text-[#2563EB]">ATS Scanner</div>
+                      <div className="text-[11px] text-[#475569] mt-0.5">Instant score audit</div>
                     </div>
                   </Link>
 
                   <Link
                     href="/resume/tailor"
-                    className="group p-4 rounded-2xl bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] hover:border-[#6941F5] text-[#17143F] shadow-2xs transition-all no-underline flex flex-col justify-between"
+                    className="group p-4 rounded-2xl bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#059669]/40 text-[#0F172A] shadow-2xs transition-all no-underline flex flex-col justify-between"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                      <span className="w-8 h-8 rounded-lg bg-[#ECFDF5] text-[#059669] flex items-center justify-center">
                         <Target className="w-4 h-4" />
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-mono font-bold text-[#059669] bg-[#ECFDF5] px-2 py-0.5 rounded">
                         JD Match
                       </span>
                     </div>
                     <div>
-                      <div className="font-bold text-sm group-hover:text-[#6941F5]">Tailor to Job</div>
-                      <div className="text-[11px] text-[#51607A] mt-0.5">Keyword precision</div>
+                      <div className="font-bold text-sm group-hover:text-[#059669]">Tailor to Job</div>
+                      <div className="text-[11px] text-[#475569] mt-0.5">Keyword precision</div>
                     </div>
                   </Link>
                 </div>
@@ -338,32 +338,34 @@ export default function ResumeHubPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {SAMPLE_WORKSPACE_RESUMES.map((resume) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {SAMPLE_WORKSPACE_RESUMES.map((resume, idx) => {
+                const tplColors = ["text-[#2563EB]", "text-[#0D9488]", "text-[#D97706]"];
+                return (
                 <div
                   key={resume.id}
-                  className="p-4 sm:p-5 rounded-2xl bg-[#FAF8FF] hover:bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 transition-all flex flex-col justify-between gap-3 text-left"
+                  className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] hover:bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] transition-all flex flex-col justify-between gap-3 text-left"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="text-[11px] font-mono text-[#6941F5] font-bold">
+                      <span className={`text-[11px] font-mono font-bold ${tplColors[idx % tplColors.length]}`}>
                         {resume.templateName}
                       </span>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-emerald-700">
                         ATS {resume.score}%
                       </span>
                     </div>
-                    <h3 className="text-sm font-bold text-[#17143F] m-0 truncate">
+                    <h3 className="text-sm font-bold text-[#0F172A] m-0 truncate">
                       {resume.title}
                     </h3>
-                    <div className="text-xs text-[#51607A] mt-0.5">
+                    <div className="text-xs text-[#475569] mt-0.5">
                       Target: {resume.targetRole}
                     </div>
                     <div className="flex flex-wrap gap-1.5 mt-3">
                       {resume.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[10px] text-[#3B3558] font-medium"
+                          className="px-2 py-0.5 rounded-md bg-white border border-[#E2E8F0] text-[10px] text-[#334155] font-medium"
                         >
                           {tag}
                         </span>
@@ -371,27 +373,27 @@ export default function ResumeHubPage() {
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-[#51607A] flex items-center gap-1">
+                  <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
+                    <span className="text-[11px] text-[#64748B] flex items-center gap-1">
                       <Clock className="w-3 h-3" /> {resume.lastEdited}
                     </span>
                     <div className="flex items-center gap-2">
                       <Link
                         href="/resume/analyzer"
-                        className="font-semibold text-[#51607A] hover:text-[#6941F5] no-underline"
+                        className="font-semibold text-[#475569] hover:text-[#0F172A] no-underline"
                       >
                         Audit
                       </Link>
                       <Link
                         href="/resume/builder"
-                        className="font-bold text-[#6941F5] hover:underline no-underline inline-flex items-center gap-0.5"
+                        className="font-bold text-[#2563EB] hover:underline no-underline inline-flex items-center gap-0.5"
                       >
                         Edit <ChevronRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   </div>
                 </div>
-              ))}
+              );})}
             </div>
 
             {!isAuthenticated && (

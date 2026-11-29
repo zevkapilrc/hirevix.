@@ -42,7 +42,7 @@ export function HomeAtsDemo() {
       <svg
         aria-hidden="true"
         viewBox="0 0 600 600"
-        className="hidden lg:block pointer-events-none absolute -left-28 top-1/2 -translate-y-1/2 w-[560px] h-[560px] text-[#8064D8]/15"
+        className="hidden lg:block pointer-events-none absolute -left-28 top-1/2 -translate-y-1/2 w-[560px] h-[560px] text-[#38BDF8]/15"
         fill="none"
       >
         <circle cx="300" cy="300" r="140" stroke="currentColor" strokeWidth="1.5" />
@@ -52,19 +52,19 @@ export function HomeAtsDemo() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* LEFT ON DESKTOP: Floating Live ATS Inspector Panel (Swapped asymmetry vs Enhancv!) */}
+          {/* LEFT ON DESKTOP: Floating Live ATS Inspector Panel */}
           <div className="lg:col-span-6 relative order-2 lg:order-1">
-            <div className="relative rounded-[18px] bg-white text-[#17132B] p-5 sm:p-6 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.5)] border border-white/20">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEBF9] pb-4 mb-4">
+            <div className="relative rounded-[18px] bg-white text-[#0F172A] p-5 sm:p-6 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.5)] border border-white/20">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#F4F1FC] border border-[#D4CCF0] flex items-center justify-center font-display font-bold text-[17px] text-[#6C4EC7]">
+                  <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center font-display font-bold text-[17px] text-[#2563EB]">
                     94
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#6D678A]">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                       Deterministic Engine
                     </div>
-                    <div className="text-sm font-bold text-[#17132B]">
+                    <div className="text-sm font-bold text-[#0F172A]">
                       Staff_Systems_Resume.pdf
                     </div>
                   </div>
@@ -75,17 +75,17 @@ export function HomeAtsDemo() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-[#FAF9FE] border border-[#E6E1F5] p-4 space-y-3 text-left">
-                <div className="flex items-center justify-between text-[11px] font-bold text-[#6D678A] uppercase tracking-wider">
+              <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-3 text-left">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
                   <span>Linear Plaintext Extraction</span>
                   <span className="text-[#059669]">100% Parseable</span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-white border border-[#E6E1F5] space-y-2 text-[12px] text-[#17132B]">
+                <div className="p-3 rounded-lg bg-white border border-[#E2E8F0] space-y-2 text-[12px] text-[#0F172A]">
                   <div className="font-bold">Work Experience</div>
                   <div className="flex items-start justify-between gap-3">
-                    <p className="m-0 text-[#4B4666] leading-relaxed">
-                      <span className="bg-[#F4F1FC] text-[#583DB2] px-1 rounded font-semibold">
+                    <p className="m-0 text-[#475569] leading-relaxed">
+                      <span className="bg-[#EFF6FF] text-[#1D4ED8] px-1 rounded font-semibold">
                         Redesigned checkout onboarding
                       </span>{" "}
                       across iOS and Web surfaces, cutting drop-off by{" "}
@@ -94,7 +94,7 @@ export function HomeAtsDemo() {
                       </span>
                       .
                     </p>
-                    <span className="shrink-0 px-2 py-0.5 rounded bg-[#F4F1FC] text-[#583DB2] text-[10px] font-bold">
+                    <span className="shrink-0 px-2 py-0.5 rounded bg-[#FFFBEB] text-[#B45309] text-[10px] font-bold">
                       +12 pts
                     </span>
                   </div>
@@ -102,13 +102,13 @@ export function HomeAtsDemo() {
 
                 <div className="grid grid-cols-3 gap-2.5 pt-1">
                   {[
-                    { label: "Formatting", val: "100%" },
-                    { label: "Impact Verbs", val: "92%" },
-                    { label: "JD Match", val: "89%" },
+                    { label: "Formatting", val: "100%", color: "text-[#059669]" },
+                    { label: "Impact Verbs", val: "92%", color: "text-[#2563EB]" },
+                    { label: "JD Match", val: "89%", color: "text-[#0D9488]" },
                   ].map((m) => (
-                    <div key={m.label} className="p-2.5 rounded-lg bg-white border border-[#E6E1F5]">
-                      <div className="text-[10px] font-semibold text-[#6D678A]">{m.label}</div>
-                      <div className="text-[15px] font-bold text-[#17132B] mt-0.5">{m.val}</div>
+                    <div key={m.label} className="p-2.5 rounded-lg bg-white border border-[#E2E8F0]">
+                      <div className="text-[10px] font-semibold text-[#64748B]">{m.label}</div>
+                      <div className={`text-[15px] font-bold mt-0.5 ${m.color}`}>{m.val}</div>
                     </div>
                   ))}
                 </div>
@@ -116,10 +116,10 @@ export function HomeAtsDemo() {
             </div>
           </div>
 
-          {/* RIGHT ON DESKTOP: Crisp Copy & Royal Lavender CTA */}
+          {/* RIGHT ON DESKTOP: Crisp Copy & Primary Purple CTA */}
           <div className="lg:col-span-6 space-y-6 text-left order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#D4CCF0] text-xs font-semibold">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#9B82E6]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#BAE6FD] text-xs font-semibold">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>Zero AI Score Guesswork</span>
             </div>
 
@@ -141,7 +141,7 @@ export function HomeAtsDemo() {
                     onClick={() => setActiveCheck(chk.id)}
                     className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
                       selected
-                        ? "bg-white/12 border-[#9B82E6]/70 shadow-sm"
+                        ? "bg-white/12 border-[#38BDF8]/70 shadow-sm"
                         : "bg-white/[0.04] border-white/10 hover:bg-white/[0.08]"
                     }`}
                   >
@@ -153,7 +153,7 @@ export function HomeAtsDemo() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[13.5px] font-bold text-white">{chk.title}</span>
-                        <span className="text-[12px] font-mono font-bold text-[#D4CCF0]">
+                        <span className="text-[12px] font-mono font-bold text-[#93C5FD]">
                           {chk.score}
                         </span>
                       </div>

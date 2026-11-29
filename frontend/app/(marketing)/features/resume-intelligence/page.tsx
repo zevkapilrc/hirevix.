@@ -47,23 +47,23 @@ export default function ResumeIntelligenceFeaturePage() {
   return (
     <div className="space-y-8 max-w-6xl text-left">
       {/* ── Section Header ── */}
-      <div className="relative isolate overflow-hidden bg-white rounded-2xl border border-[#E6E1F5] p-6 sm:p-8 shadow-xs">
+      <div className="relative isolate overflow-hidden bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-xs">
         <HomeHeroBackdrop mode="mesh" />
         <div className="relative z-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#DDD5F7] mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-[#8064D8]" />
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#583DB2]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#E2E8F0] mb-4">
+          <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0F172A]">
             CORE RESUME INTELLIGENCE ENGINE
           </span>
         </div>
 
-        <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#17132B] tracking-tight leading-tight m-0">
+        <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#0F172A] tracking-tight leading-tight m-0">
           Deterministic ATS Parsing. <br className="hidden sm:inline" />
-          <span className="text-[#8064D8]">Evidence-Grounded Improvements.</span>
+          <span className="text-[#2563EB]">Evidence-Grounded Improvements.</span>
         </h1>
 
-        <p className="font-sans text-sm sm:text-base text-[#4B4666] mt-3 max-w-2xl leading-relaxed m-0">
-          Most resume checkers provide opaque, arbitrary scores and generic complaints. Hyrevix evaluates your document against 28 deterministic parser tests and pairs every diagnosis with an exact, cite-backed STAR rewrite.
+        <p className="font-sans text-sm sm:text-base text-[#475569] mt-3 max-w-2xl leading-relaxed m-0">
+          Most resume checkers provide opaque, arbitrary scores and generic complaints. Hirevix evaluates your document against 28 deterministic parser tests and pairs every diagnosis with an exact, cite-backed STAR rewrite.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -77,9 +77,9 @@ export default function ResumeIntelligenceFeaturePage() {
 
           <Link
             href="/resume/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF9FE] text-[#17132B] border border-[#DDD5F7] hover:border-[#8064D8]/40 text-xs font-semibold transition-all no-underline"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#CBD5E1] hover:border-[#0F172A]/40 text-xs font-semibold transition-all no-underline"
           >
-            <FileText className="w-3.5 h-3.5 text-[#8064D8]" />
+            <FileText className="w-3.5 h-3.5 text-[#0D9488]" />
             <span>Open Resume Studio</span>
           </Link>
         </div>

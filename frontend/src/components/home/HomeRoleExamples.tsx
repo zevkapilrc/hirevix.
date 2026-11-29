@@ -95,21 +95,21 @@ export function HomeRoleExamples() {
   return (
     <section
       id="role-examples"
-      className="bg-hirevix-dotted py-16 sm:py-24 border-t border-[#EFEBF9]"
+      className="bg-hirevix-dotted py-16 sm:py-24 border-t border-[#E2E8F0]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6 text-left">
             <div className="space-y-3">
-              <h2 className="font-display font-bold tracking-[-0.025em] text-[28px] sm:text-[36px] leading-[1.15] text-[#17132B]">
+              <h2 className="font-display font-bold tracking-[-0.025em] text-[28px] sm:text-[36px] leading-[1.15] text-[#0F172A]">
                 Benchmarks calibrated to your target role and track
               </h2>
-              <p className="text-[15px] text-[#4B4666] leading-[1.6] m-0">
+              <p className="text-[15px] text-[#475569] leading-[1.6] m-0">
                 Inspect high-signal summaries, STAR bullets, and keyword sets vetted for real screening pipelines.
               </p>
               <Link
                 href="/templates"
-                className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#6C4EC7] hover:text-[#583DB2] no-underline transition-colors"
+                className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#2563EB] hover:text-[#1D4ED8] no-underline transition-colors"
               >
                 <span>Browse Template Library</span>
                 <ArrowRight className="w-4 h-4" />
@@ -117,9 +117,16 @@ export function HomeRoleExamples() {
             </div>
 
             <div className="space-y-1.5">
-              {ROLE_EXAMPLES.map((role) => {
+              {ROLE_EXAMPLES.map((role, idx) => {
                 const Icon = role.icon;
                 const active = role.id === current.id;
+                const iconColors = [
+                  "text-[#2563EB]",
+                  "text-[#0D9488]",
+                  "text-[#059669]",
+                  "text-[#E11D48]",
+                  "text-[#D97706]",
+                ];
                 return (
                   <button
                     key={role.id}
@@ -127,17 +134,17 @@ export function HomeRoleExamples() {
                     onClick={() => setSelectedRole(role.id)}
                     className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-left text-[14px] font-bold transition-all cursor-pointer border ${
                       active
-                        ? "bg-[#8064D8] text-white border-[#8064D8] shadow-[0_8px_22px_rgba(128,100,216,0.30)]"
-                        : "bg-white hover:bg-[#F4F1FC] text-[#17132B] border-[#E6E1F5]"
+                        ? "bg-[#0F172A] text-white border-[#0F172A] shadow-[0_8px_22px_rgba(15,23,42,0.18)]"
+                        : "bg-white hover:bg-[#F8FAFC] text-[#0F172A] border-[#E2E8F0]"
                     }`}
                   >
                     <span className="inline-flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${active ? "text-white" : "text-[#8064D8]"}`} />
+                      <Icon className={`w-4 h-4 ${active ? "text-[#38BDF8]" : iconColors[idx % iconColors.length]}`} />
                       <span>{role.label}</span>
                     </span>
                     <span
                       className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
-                        active ? "bg-white/20 text-white" : "bg-[#F4F1FC] text-[#583DB2]"
+                        active ? "bg-white/15 text-[#34D399]" : "bg-[#F1F5F9] text-[#475569]"
                       }`}
                     >
                       {role.atsScore}% ATS
@@ -150,19 +157,19 @@ export function HomeRoleExamples() {
 
           <div className="lg:col-span-7">
             <div
-              className="rounded-[22px] p-5 sm:p-8 shadow-[0_24px_60px_-16px_rgba(128,100,216,0.18)] border border-[#DDD5F7]"
+              className="rounded-[22px] p-5 sm:p-8 shadow-[0_24px_60px_-16px_rgba(15,23,42,0.12)] border border-[#E2E8F0]"
               style={{
                 background:
-                  "linear-gradient(145deg, #F4F1FC 0%, #EAE3FB 52%, #EEF2FF 100%)",
+                  "linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 52%, #EFF6FF 100%)",
               }}
             >
-              <div className="rounded-[16px] bg-white border border-[#E6E1F5] p-6 sm:p-7 shadow-[0_20px_50px_-14px_rgba(23,19,43,0.16)] text-left space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EFEBF9] pb-4">
+              <div className="rounded-[16px] bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-[0_20px_50px_-14px_rgba(15,23,42,0.14)] text-left space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#F1F5F9] pb-4">
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#8064D8]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
                       {current.label} Benchmark
                     </div>
-                    <h3 className="font-display font-bold text-[19px] sm:text-[21px] text-[#17132B] mt-1 m-0">
+                    <h3 className="font-display font-bold text-[19px] sm:text-[21px] text-[#0F172A] mt-1 m-0">
                       {current.headline}
                     </h3>
                   </div>
@@ -173,37 +180,37 @@ export function HomeRoleExamples() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#6D678A]">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B]">
                     Executive Summary
                   </div>
-                  <p className="text-[13.5px] text-[#17132B] leading-relaxed m-0">
+                  <p className="text-[13.5px] text-[#0F172A] leading-relaxed m-0">
                     {current.summary}
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#6D678A]">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B]">
                     STAR-Calibrated Impact Bullets
                   </div>
                   <ul className="space-y-2 p-0 m-0 list-none">
                     {current.bullets.map((b) => (
                       <li
                         key={b}
-                        className="p-3 rounded-xl bg-[#FAF9FE] border border-[#E6E1F5] text-[13px] text-[#4B4666] leading-relaxed flex items-start gap-2.5"
+                        className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[13px] text-[#475569] leading-relaxed flex items-start gap-2.5"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#8064D8] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                         <span>{b}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#EFEBF9]">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#F1F5F9]">
                   <div className="flex flex-wrap gap-1.5">
                     {current.skills.map((sk) => (
                       <span
                         key={sk}
-                        className="px-2.5 py-1 rounded-md bg-[#F4F1FC] text-[#17132B] text-xs font-semibold"
+                        className="px-2.5 py-1 rounded-md bg-[#F1F5F9] text-[#0F172A] text-xs font-semibold"
                       >
                         {sk}
                       </span>
@@ -211,7 +218,7 @@ export function HomeRoleExamples() {
                   </div>
                   <Link
                     href="/resume/builder"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold shrink-0 no-underline transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold shrink-0 no-underline transition-colors shadow-[0_6px_16px_rgba(128,100,216,0.28)]"
                   >
                     <span>Draft This Track</span>
                     <ArrowRight className="w-3.5 h-3.5" />

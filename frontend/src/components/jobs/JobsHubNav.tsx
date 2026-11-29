@@ -102,11 +102,11 @@ export function JobsHubNav({
                 href={tab.href}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold transition-all no-underline ${
                   isActive
-                    ? "bg-[#8064D8] text-white shadow-[0_4px_14px_rgba(128,100,216,0.28)]"
-                    : "text-[#4B4666] hover:text-[#17132B] hover:bg-[#F4F1FC]"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-white" : "text-[#71717A]"} />
+                <Icon size={14} className={isActive ? "text-[#2DD4BF]" : "text-[#64748B]"} />
                 <span>{tab.label}</span>
 
                 {typeof tab.count === "number" && tab.count > 0 && (

@@ -403,9 +403,9 @@ export function InterviewOverviewWorkspace() {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#09090B] m-0 leading-[1.1]">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] m-0 leading-[1.1]">
                 Practice Real Interviews Like a{" "}
-                <span className="text-[#5B3FD9]">Live Engineering Loop</span>
+                <span className="text-[#059669]">Live Engineering Loop</span>
               </h1>
               <p className="text-sm text-[#52525B] leading-relaxed m-0">
                 Autofetched technical, system-design, coding, and STAR behavioral questions pulled
@@ -441,14 +441,14 @@ export function InterviewOverviewWorkspace() {
           <div className="rounded-2xl bg-white border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] p-5 sm:p-6 space-y-5">
             {/* Primary Mode Tabs */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4EA] pb-4">
-              <div className="inline-flex p-1 rounded-[10px] bg-[#F4F4F7] border border-[#E4E4EA] gap-1">
+              <div className="inline-flex p-1 rounded-[10px] bg-[#F1F5F9] border border-[#E2E8F0] gap-1">
                 <button
                   type="button"
                   onClick={() => setStudioMode("hr_1on1")}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
                     studioMode === "hr_1on1"
-                      ? "bg-[#8064D8] text-white shadow-xs"
-                      : "text-[#52525B] hover:text-[#09090B]"
+                      ? "bg-[#0F172A] text-white shadow-xs"
+                      : "text-[#475569] hover:text-[#0F172A]"
                   }`}
                 >
                   <PhoneCall size={13} />
@@ -459,8 +459,8 @@ export function InterviewOverviewWorkspace() {
                   onClick={() => setStudioMode("online_drill")}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
                     studioMode === "online_drill"
-                      ? "bg-[#8064D8] text-white shadow-xs"
-                      : "text-[#52525B] hover:text-[#09090B]"
+                      ? "bg-[#0F172A] text-white shadow-xs"
+                      : "text-[#475569] hover:text-[#0F172A]"
                   }`}
                 >
                   <Zap size={13} />

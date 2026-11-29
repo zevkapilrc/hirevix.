@@ -1332,82 +1332,82 @@
 
 
 /* ═══════════════════════════════════════════════════════════════════════
-   HIREVIX — ROYAL LAVENDER ATMOSPHERIC & ARCHITECTURAL SURFACE UTILITIES
-   Primary Signature: Royal Lavender (#8064D8), Indigo Mist & Dotted Depth
+   HIREVIX — ARCHITECTURAL ATMOSPHERIC GRADIENTS & DOTTED SECTION SURFACES
+   Neutral Gallery Canvas + Multi-Tone Accent Depth (Purple Reserved for Key CTAs)
    ═══════════════════════════════════════════════════════════════════════ */
 .bg-enhancv-hero-mesh {
-  background-color: #faf9fe;
+  background-color: #fafbfc;
   background-image:
-    radial-gradient(ellipse 68% 58% at 74% 38%, rgba(128, 100, 216, 0.26) 0%, rgba(128, 100, 216, 0.09) 46%, transparent 74%),
-    radial-gradient(ellipse 50% 46% at 18% 22%, rgba(167, 139, 250, 0.22) 0%, transparent 70%),
-    radial-gradient(ellipse 46% 42% at 46% 84%, rgba(99, 102, 241, 0.14) 0%, transparent 72%),
-    linear-gradient(155deg, #fbf9ff 0%, #f1ecfe 52%, #ffffff 100%);
+    radial-gradient(ellipse 64% 56% at 76% 36%, rgba(14, 165, 233, 0.15) 0%, rgba(37, 99, 235, 0.06) 46%, transparent 74%),
+    radial-gradient(ellipse 52% 48% at 18% 20%, rgba(16, 185, 129, 0.11) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 44% at 48% 84%, rgba(245, 158, 11, 0.09) 0%, transparent 72%),
+    linear-gradient(155deg, #ffffff 0%, #f4f7fb 52%, #ffffff 100%);
 }
 
 .bg-enhancv-checker-mesh {
-  background-color: #faf9fe;
+  background-color: #fafbfc;
   background-image:
-    radial-gradient(ellipse 62% 58% at 36% 24%, rgba(128, 100, 216, 0.26) 0%, transparent 70%),
-    radial-gradient(ellipse 66% 58% at 78% 74%, rgba(88, 61, 178, 0.22) 0%, transparent 72%),
-    radial-gradient(ellipse 42% 45% at 16% 78%, rgba(167, 139, 250, 0.18) 0%, transparent 72%),
-    linear-gradient(148deg, #faf8ff 0%, #eee8fd 54%, #f8f7fe 100%);
+    radial-gradient(ellipse 60% 56% at 34% 24%, rgba(37, 99, 235, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 64% 58% at 78% 74%, rgba(13, 148, 136, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 45% at 16% 78%, rgba(245, 158, 11, 0.09) 0%, transparent 72%),
+    linear-gradient(148deg, #ffffff 0%, #f3f6fb 54%, #f8fafc 100%);
 }
 
 .bg-enhancv-blueprint {
-  background-color: #faf9fe;
+  background-color: #fafbfc;
   background-image:
-    radial-gradient(ellipse 66% 56% at 72% 38%, rgba(128, 100, 216, 0.24) 0%, rgba(91, 63, 217, 0.09) 44%, transparent 74%),
-    radial-gradient(ellipse 48% 46% at 22% 26%, rgba(167, 139, 250, 0.20) 0%, transparent 70%),
-    linear-gradient(160deg, #fbf9fe 0%, #efe9fc 50%, #f8f7fc 100%);
+    radial-gradient(ellipse 66% 56% at 72% 38%, rgba(13, 148, 136, 0.14) 0%, rgba(37, 99, 235, 0.06) 44%, transparent 74%),
+    radial-gradient(ellipse 48% 46% at 22% 26%, rgba(56, 189, 248, 0.13) 0%, transparent 70%),
+    linear-gradient(160deg, #ffffff 0%, #f3f7fb 50%, #f8fafc 100%);
 }
 
-/* ── Important Sections: Clean Royal Lavender Dotted Surfaces ── */
+/* ── Important Sections: Clean Architectural Dotted Surfaces ── */
 .bg-hirevix-dotted {
-  background-color: #faf9fe;
+  background-color: #f8fafc;
   background-image:
-    radial-gradient(ellipse 64% 52% at 50% 18%, rgba(128, 100, 216, 0.10) 0%, transparent 72%),
-    radial-gradient(rgba(128, 100, 216, 0.27) 1.35px, transparent 1.35px);
+    radial-gradient(ellipse 64% 52% at 50% 18%, rgba(14, 165, 233, 0.06) 0%, transparent 72%),
+    radial-gradient(rgba(15, 23, 42, 0.14) 1.3px, transparent 1.3px);
   background-size: 100% 100%, 22px 22px;
 }
 
 .bg-hirevix-dotted-soft {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 58% 50% at 82% 28%, rgba(128, 100, 216, 0.08) 0%, transparent 70%),
-    radial-gradient(rgba(128, 100, 216, 0.21) 1.25px, transparent 1.25px);
+    radial-gradient(ellipse 58% 50% at 82% 28%, rgba(16, 185, 129, 0.05) 0%, transparent 70%),
+    radial-gradient(rgba(15, 23, 42, 0.11) 1.25px, transparent 1.25px);
   background-size: 100% 100%, 22px 22px;
 }
 
 .bg-hirevix-dotted-dark {
-  background-color: #17132b;
+  background-color: #0f172a;
   background-image:
-    radial-gradient(rgba(212, 204, 240, 0.18) 1.25px, transparent 1.25px),
-    radial-gradient(ellipse 56% 52% at 50% 12%, rgba(128, 100, 216, 0.28) 0%, transparent 72%);
+    radial-gradient(rgba(226, 232, 240, 0.16) 1.2px, transparent 1.2px),
+    radial-gradient(ellipse 56% 52% at 50% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 72%);
   background-size: 24px 24px, 100% 100%;
 }
 
 .bg-enhancv-charcoal-band {
-  background-color: #17132b;
+  background-color: #0f172a;
   background-image:
-    radial-gradient(rgba(212, 204, 240, 0.17) 1.25px, transparent 1.25px),
-    radial-gradient(ellipse 52% 62% at 76% 50%, rgba(128, 100, 216, 0.28) 0%, transparent 70%),
-    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.05) 0%, transparent 55%);
+    radial-gradient(rgba(226, 232, 240, 0.16) 1.2px, transparent 1.2px),
+    radial-gradient(ellipse 52% 62% at 76% 50%, rgba(14, 165, 233, 0.18) 0%, transparent 70%),
+    radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.10) 0%, transparent 55%);
   background-size: 24px 24px, 100% 100%, 100% 100%;
 }
 
 .bg-enhancv-ai-gradient {
-  background-color: #1e173d;
+  background-color: #0f172a;
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
-    linear-gradient(108deg, #130f26 0%, #1e173d 44%, #533ab5 80%, #8064d8 100%);
+    linear-gradient(108deg, #0b1120 0%, #162238 48%, #0f3a4a 82%, #134e4a 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
 .bg-enhancv-cta-band {
-  background-color: #583db2;
+  background-color: #0f172a;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.15) 1.2px, transparent 1.2px),
-    linear-gradient(114deg, #8064d8 0%, #583db2 44%, #17132b 92%);
+    radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
+    linear-gradient(114deg, #0f172a 0%, #172554 52%, #0f3a4a 100%);
   background-size: 24px 24px, 100% 100%;
 }
 

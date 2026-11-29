@@ -257,19 +257,19 @@ export default function TemplatesHubPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4 text-left">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F1FC] border border-[#DDD5F7] text-[#583DB2] font-mono text-[11px] font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#CBD5E1] text-[#0F172A] font-mono text-[11px] font-bold uppercase tracking-wider">
                   <span>Recruiter-Approved Formats</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#17132B] leading-[1.12] m-0 font-display flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0F172A] leading-[1.12] m-0 font-display flex flex-wrap items-center gap-x-3 gap-y-2">
                   <span>RESUME</span>
-                  <span className="relative inline-block px-3 py-0.5 border-[1.5px] border-[#8064D8] bg-white/80 backdrop-blur-2xs">
+                  <span className="relative inline-block px-3 py-0.5 border-[1.5px] border-[#2563EB] bg-white/90 backdrop-blur-2xs">
                     {/* Designer Corner Selection Handles */}
-                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#8064D8] absolute -top-1 -left-1" />
-                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#8064D8] absolute -top-1 -right-1" />
-                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#8064D8] absolute -bottom-1 -left-1" />
-                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#8064D8] absolute -bottom-1 -right-1" />
-                    <span className="bg-gradient-to-r from-[#17132B] via-[#8064D8] to-[#583DB2] bg-clip-text text-transparent">
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#2563EB] absolute -top-1 -left-1" />
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#2563EB] absolute -top-1 -right-1" />
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#2563EB] absolute -bottom-1 -left-1" />
+                    <span className="w-2 h-2 bg-white border-[1.5px] border-[#2563EB] absolute -bottom-1 -right-1" />
+                    <span className="bg-gradient-to-r from-[#0F172A] via-[#2563EB] to-[#0D9488] bg-clip-text text-transparent">
                       TEMPLATES
                     </span>
                   </span>
@@ -320,8 +320,8 @@ export default function TemplatesHubPage() {
                         className={cn(
                           "px-3.5 py-2 rounded-[9px] text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-all border",
                           active
-                            ? "bg-[#8064D8] text-white border-[#8064D8] shadow-[0_4px_14px_rgba(128,100,216,0.28)]"
-                            : "bg-white text-[#52525B] border-[#E4E4EA] hover:text-[#09090B] hover:bg-[#F4F4F7]"
+                            ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                            : "bg-white text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
                         )}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -379,13 +379,13 @@ export default function TemplatesHubPage() {
         </section>
 
         {/* ── 02. IMMEDIATE FILTERABLE & PAGINATED TEMPLATE GALLERY ── */}
-        <section id="template-explorer" className="py-7 sm:py-10 bg-hirevix-dotted">
+        <section id="template-explorer" className="py-7 sm:py-10 bg-hirevix-dotted border-t border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             {/* Compact Toolbar: Style Pills, Theme Swatches & Sort */}
-            <div className="p-3.5 rounded-2xl bg-white border border-[#E6E1F5] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               {/* Style Filter */}
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#6D678A] shrink-0 mr-1" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#64748B] shrink-0 mr-1" />
                 {[
                   { id: "all", label: "All Styles" },
                   { id: "minimal", label: "Minimal" },
@@ -401,8 +401,8 @@ export default function TemplatesHubPage() {
                     className={cn(
                       "px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all",
                       selectedStyle === s.id
-                        ? "bg-[#8064D8] text-white shadow-2xs"
-                        : "bg-[#F4F1FC] text-[#4B4666] hover:text-[#17132B]"
+                        ? "bg-[#0F172A] text-white shadow-2xs"
+                        : "bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A]"
                     )}
                   >
                     {s.label}
@@ -455,19 +455,19 @@ export default function TemplatesHubPage() {
                   {visibleItems.map((item) => (
                     <div
                       key={item.id}
-                      className="group rounded-2xl bg-white border border-[#E9E2FF] overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#6941F5]/40 transition-all flex flex-col justify-between"
+                      className="group rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#94A3B8] transition-all flex flex-col justify-between"
                     >
                       {/* Clean Metadata Top Strip (no floating badges covering resume typography) */}
-                      <div className="px-3.5 py-2 bg-[#FAF8FF] border-b border-[#E9E2FF] flex items-center justify-between gap-2">
+                      <div className="px-3.5 py-2 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between gap-2">
                         <span className="text-[10px] font-mono font-bold text-[#059669]">
                           {item.atsScore ? `ATS ${item.atsScore}%` : "VERIFIED"}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-white border border-[#E9E2FF] text-[9px] font-bold uppercase text-[#6941F5]">
+                        <span className="px-2 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-[9px] font-bold uppercase text-[#2563EB]">
                           {item.typeLabel}
                         </span>
                       </div>
 
-                      <div className="relative aspect-[1/1.28] bg-white overflow-hidden border-b border-[#E9E2FF] select-none flex justify-center">
+                      <div className="relative aspect-[1/1.28] bg-white overflow-hidden border-b border-[#E2E8F0] select-none flex justify-center">
                         {item.type === "resume" && (
                           <div
                             className="origin-top pointer-events-none transition-transform duration-300 group-hover:scale-[0.38]"
