@@ -273,16 +273,27 @@ class MultiStageOrchestrator:
         base_ats_score = ats_result.get("overall_score", 50.0)
 
         # Layer B (Gemini Interpretation Agent) & Layer C (Zero-Hallucination Evidence Validator)
-        interpretation_raw = await interpretation_agent.interpret(
-            deterministic_score=base_ats_score,
-            category_scores=ats_result.get("categoryScores", {}),
-            structured_resume=structured_json,
-            jd_text=job_description,
-        )
-        interpretation_validated = await evidence_validator.validate(
-            feedback_json=interpretation_raw,
-            raw_resume_text=text,
-        )
+        interpretation_raw = {}
+        interpretation_validated = {}
+        try:
+            interpretation_raw = await asyncio.wait_for(
+                interpretation_agent.interpret(
+                    deterministic_score=base_ats_score,
+                    category_scores=ats_result.get("categoryScores", {}),
+                    structured_resume=structured_json,
+                    jd_text=job_description,
+                ),
+                timeout=7.5,
+            )
+            interpretation_validated = await asyncio.wait_for(
+                evidence_validator.validate(
+                    feedback_json=interpretation_raw,
+                    raw_resume_text=text,
+                ),
+                timeout=4.0,
+            )
+        except Exception as interp_err:
+            print(f"[Interpretation/Validation Non-Fatal Timeout]: {interp_err}")
 
         # Skills Engine (13 Categories)
         skills_result = skills_engine.analyze(text)
@@ -442,7 +453,7 @@ class MultiStageOrchestrator:
                             target_role=best_role,
                         ),
                         "system_prompt": RESUME_ANALYSIS_SYSTEM,
-                        "timeout": 9.0,
+                        "timeout": 8.0,
                     },
                     {
                         "name": "bullet_rewrites",
@@ -451,7 +462,7 @@ class MultiStageOrchestrator:
                             target_role=best_role,
                         ),
                         "system_prompt": RESUME_ANALYSIS_SYSTEM,
-                        "timeout": 9.0,
+                        "timeout": 8.0,
                     },
                     {
                         "name": "career_narrative",
@@ -464,31 +475,41 @@ class MultiStageOrchestrator:
                             projects_summary=proj_summary,
                         ),
                         "system_prompt": RESUME_ANALYSIS_SYSTEM,
-                        "timeout": 9.0,
+                        "timeout": 8.0,
                     },
                 ]
 
-                parallel_results = await gemini_client.generate_parallel(parallel_requests, default_timeout=9.0)
-                gemini_strengths_weaknesses = parallel_results.get("strengths_weaknesses")
-                gemini_bullet_rewrites = parallel_results.get("bullet_rewrites")
-                gemini_career_narrative = parallel_results.get("career_narrative")
+                parallel_task = asyncio.wait_for(
+                    gemini_client.generate_parallel(parallel_requests, default_timeout=8.0),
+                    timeout=9.5,
+                )
+                intel_task = asyncio.wait_for(
+                    gemini_resume_intelligence.analyze_document(
+                        file_bytes=file_bytes,
+                        filename=filename,
+                        mime_type=parsed.get("file_type", "pdf"),
+                        raw_text=text,
+                        target_role=best_role,
+                        job_description=job_description,
+                    ),
+                    timeout=9.5,
+                )
+                gathered = await asyncio.gather(parallel_task, intel_task, return_exceptions=True)
+
+                if isinstance(gathered[0], dict):
+                    gemini_strengths_weaknesses = gathered[0].get("strengths_weaknesses")
+                    gemini_bullet_rewrites = gathered[0].get("bullet_rewrites")
+                    gemini_career_narrative = gathered[0].get("career_narrative")
+                if not isinstance(gathered[1], Exception):
+                    gemini_intel = gathered[1]
+                else:
+                    gemini_intel = None
 
             except Exception as e:
                 print(f"[Gemini Parallel Multi-Agent Error]: {e}")
-
-        # STEP 11.5: Gemini-Powered Multimodal Resume Intelligence Engine
-        gemini_intel = None
-        try:
-            gemini_intel = await gemini_resume_intelligence.analyze_document(
-                file_bytes=file_bytes,
-                filename=filename,
-                mime_type=parsed.get("file_type", "pdf"),
-                raw_text=text,
-                target_role=best_role,
-                job_description=job_description,
-            )
-        except Exception as e:
-            print(f"[Gemini Resume Intelligence Error]: {e}")
+                gemini_intel = None
+        else:
+            gemini_intel = None
 
         # Wire verified traceable optimizations to bullet rewrites if not already present
         if not gemini_bullet_rewrites and gemini_intel and gemini_intel.get("traceable_optimizations"):
@@ -508,10 +529,13 @@ class MultiStageOrchestrator:
         # Multi-AI Bullet Rewrite Fallback (Groq / Mistral / Deterministic via AI Gateway)
         if not gemini_bullet_rewrites and raw_candidate_bullets:
             try:
-                gemini_bullet_rewrites = await ai_gateway.optimize_bullets(
-                    raw_bullets=raw_candidate_bullets[:8],
-                    detected_skills=detected_skills,
-                    user_id=user_id or "anonymous",
+                gemini_bullet_rewrites = await asyncio.wait_for(
+                    ai_gateway.optimize_bullets(
+                        raw_bullets=raw_candidate_bullets[:8],
+                        detected_skills=detected_skills,
+                        user_id=user_id or "anonymous",
+                    ),
+                    timeout=6.0,
                 )
             except Exception as ex:
                 print(f"[AI Gateway Bullet Optimize Error]: {ex}")

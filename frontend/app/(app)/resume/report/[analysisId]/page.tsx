@@ -2177,15 +2177,15 @@ export default function ResumeReportPage() {
     </div>
 
         {/* ── Mobile Floating Quick Action Dock (Screens < md) ── */}
-        <div className="md:hidden fixed bottom-[74px] left-3 right-3 z-50 bg-white/95 backdrop-blur-md border border-[#E9E2FF] rounded-2xl p-2.5 px-3.5 shadow-soft-lg flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div className="md:hidden fixed bottom-[92px] left-3 right-3 z-30 bg-white/95 backdrop-blur-md border border-[#E2E8F0] rounded-2xl p-2.5 px-3.5 shadow-soft-lg flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#F0ECFF] border border-[#E9E2FF] flex items-center justify-center font-display font-black text-sm text-[#6941F5] tabular-nums shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center font-display font-black text-sm text-[#2563EB] tabular-nums shrink-0">
               {data.atsScore}
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[10px] font-mono text-[#51607A] uppercase leading-none">ATS Score</span>
-              <span className="text-xs font-bold text-[#10B981] leading-tight truncate">
-                {data.recruiterVerdict || "Strong Match"}
+              <span className="text-[10px] font-mono text-[#64748B] uppercase leading-none">ATS Score</span>
+              <span className="text-xs font-bold text-[#059669] leading-tight truncate capitalize">
+                {(data.recruiterVerdict || "Strong Match").replace(/_/g, " ")}
               </span>
             </div>
           </div>
@@ -2194,7 +2194,7 @@ export default function ResumeReportPage() {
             <button
               type="button"
               onClick={() => setIsAtsChecksOpen(true)}
-              className="p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold flex items-center justify-center min-h-[40px] min-w-[40px] cursor-pointer"
+              className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0D9488] text-xs font-semibold flex items-center justify-center min-h-[40px] min-w-[40px] cursor-pointer"
               title="Inspect 28 ATS Checks"
             >
               <Sliders className="w-4 h-4" />
@@ -2202,7 +2202,7 @@ export default function ResumeReportPage() {
             <button
               type="button"
               onClick={handleOpenInBuilder}
-              className="py-2.5 px-3.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-soft-sm flex items-center gap-1.5 min-h-[40px] cursor-pointer"
+              className="py-2.5 px-3.5 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold shadow-soft-sm flex items-center gap-1.5 min-h-[40px] cursor-pointer"
             >
               <FileEdit className="w-3.5 h-3.5" />
               <span>Edit in Builder</span>

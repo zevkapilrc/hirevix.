@@ -63,7 +63,7 @@ export async function uploadAndAnalyze(
       headers["Authorization"] = `Bearer ${authToken}`;
     }
 
-    const response = await fetch(`${API_BASE}/api/v1/resume/upload-and-analyze`, {
+    const response = await fetch(`/api/resume/upload-and-analyze`, {
       method: "POST",
       body: formData,
       signal: internalController.signal,
@@ -89,6 +89,8 @@ export async function uploadAndAnalyze(
       const errBody = await response.json().catch(() => ({}));
       const errDetail = errBody.detail || errBody.message || errBody.error || `Request rejected with status ${response.status}`;
       throw new Error(typeof errDetail === "string" ? errDetail : JSON.stringify(errDetail));
+    } else {
+      console.warn(`[uploadAndAnalyze] Proxy returned HTTP ${response.status}. Switching to Next.js parse + analysis fallback...`);
     }
   } catch (err: any) {
     clearTimeout(timeoutId);

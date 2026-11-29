@@ -329,8 +329,14 @@ export default function HelixAIPanel() {
     }
   };
 
+  const hasSecondaryMobileBar = Boolean(pathname?.startsWith("/resume/report"));
+
   return (
-    <div className="fixed bottom-20 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-3 pointer-events-none max-w-[calc(100vw-24px)]">
+    <div
+      className={`fixed right-3 lg:bottom-5 lg:right-5 z-40 flex flex-col items-end gap-3 pointer-events-none max-w-[calc(100vw-24px)] ${
+        hasSecondaryMobileBar ? "bottom-[164px] md:bottom-[88px]" : "bottom-[88px]"
+      }`}
+    >
       <AnimatePresence>
         {isOpen && (
           <motion.div
