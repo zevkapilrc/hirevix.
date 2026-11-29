@@ -52,24 +52,24 @@ export function MobileAccordion({ section, onNavigate }: MobileAccordionProps) {
   const allItems = section.categories.flatMap((cat) => cat.items);
 
   return (
-    <div className="border-b border-[#E9E2FF]/80 py-1">
+    <div className="border-b border-[#E2E8F0] py-1">
       {/* ── Accordion Header Button ── */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className={`w-full flex items-center justify-between py-2.5 px-3 rounded-xl transition-all text-left group cursor-pointer border ${
+        className={`w-full min-h-[46px] flex items-center justify-between py-2.5 px-3 rounded-xl transition-all text-left group cursor-pointer border ${
           isOpen
-            ? "bg-[#F0ECFF] border-[#6941F5]/25 text-[#6941F5] font-bold shadow-2xs"
-            : "hover:bg-[#FAF8FF] border-transparent text-[#17143F] font-semibold"
+            ? "bg-[#F8FAFC] border-[#CBD5E1] text-[#0F172A] font-bold shadow-2xs"
+            : "hover:bg-[#F8FAFC] border-transparent text-[#0F172A] font-semibold"
         }`}
       >
         <div className="flex items-center gap-3">
           <div
             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
               isOpen
-                ? "bg-white text-[#6941F5] border-[#6941F5]/25 shadow-2xs"
-                : "bg-[#FAF8FF] text-[#51607A] group-hover:text-[#6941F5] group-hover:bg-white border-[#E9E2FF]"
+                ? "bg-[#0F172A] text-white border-[#0F172A] shadow-2xs"
+                : "bg-[#F8FAFC] text-[#475569] group-hover:text-[#0F172A] group-hover:bg-white border-[#E2E8F0]"
             }`}
           >
             <SectionIcon size={16} strokeWidth={2} />
@@ -82,8 +82,8 @@ export function MobileAccordion({ section, onNavigate }: MobileAccordionProps) {
 
         <ChevronDown
           size={16}
-          className={`text-[#51607A] transition-transform duration-200 group-hover:text-[#6941F5] ${
-            isOpen ? "rotate-180 text-[#6941F5]" : ""
+          className={`text-[#64748B] transition-transform duration-200 group-hover:text-[#0F172A] ${
+            isOpen ? "rotate-180 text-[#0F172A]" : ""
           }`}
         />
       </button>
@@ -98,7 +98,7 @@ export function MobileAccordion({ section, onNavigate }: MobileAccordionProps) {
                 key={item.id}
                 href={item.href}
                 onClick={onNavigate}
-                className="flex items-start gap-2.5 py-2 px-2.5 rounded-xl hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] transition-colors no-underline group"
+                className="flex items-start gap-2.5 py-2.5 px-2.5 min-h-[44px] rounded-xl hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#2563EB] transition-colors no-underline group"
               >
                 {Icon ? (
                   <CategoryIcon
@@ -109,7 +109,7 @@ export function MobileAccordion({ section, onNavigate }: MobileAccordionProps) {
                     className="w-7 h-7 min-w-[28px] min-h-[28px] rounded-lg mt-0.5"
                   />
                 ) : item.thumbnail ? (
-                  <div className="w-6 h-8 min-w-[24px] rounded-md border border-[#E9E2FF] overflow-hidden shrink-0 mt-0.5 bg-white shadow-2xs">
+                  <div className="w-6 h-8 min-w-[24px] rounded-md border border-[#E2E8F0] overflow-hidden shrink-0 mt-0.5 bg-white shadow-2xs">
                     <img
                       src={item.thumbnail}
                       alt={item.label}
@@ -120,17 +120,17 @@ export function MobileAccordion({ section, onNavigate }: MobileAccordionProps) {
                 ) : null}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs sm:text-[13.5px] font-semibold tracking-tight text-[#17143F] group-hover:text-[#6941F5] transition-colors">
+                    <span className="text-xs sm:text-[13.5px] font-semibold tracking-tight text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                       {item.label}
                     </span>
                     {item.badge && (
-                      <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/20">
+                      <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                         {item.badge}
                       </span>
                     )}
                   </div>
                   {item.description && (
-                    <p className="text-[11px] text-[#51607A] line-clamp-1 mt-0.5">
+                    <p className="text-[11px] text-[#64748B] line-clamp-1 mt-0.5">
                       {item.description}
                     </p>
                   )}

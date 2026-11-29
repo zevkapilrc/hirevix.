@@ -318,7 +318,7 @@ export default function TemplatesHubPage() {
                         type="button"
                         onClick={() => setSelectedType(tab.id as DocumentClass)}
                         className={cn(
-                          "px-3.5 py-2 rounded-[9px] text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-all border",
+                          "px-3.5 py-2 min-h-[40px] rounded-[9px] text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition-all border",
                           active
                             ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
                             : "bg-white text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
@@ -337,6 +337,17 @@ export default function TemplatesHubPage() {
                       </button>
                     );
                   })}
+                </div>
+
+                {/* Mobile Primary Action Shortcut */}
+                <div className="pt-1 lg:hidden">
+                  <Link
+                    href="/resume/builder"
+                    className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold flex items-center justify-center gap-1.5 no-underline transition-colors shadow-[0_6px_18px_rgba(128,100,216,0.28)]"
+                  >
+                    <span>Open Blank Studio</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
 
@@ -399,7 +410,7 @@ export default function TemplatesHubPage() {
                     type="button"
                     onClick={() => setSelectedStyle(s.id as StyleCategory)}
                     className={cn(
-                      "px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all",
+                      "px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all",
                       selectedStyle === s.id
                         ? "bg-[#0F172A] text-white shadow-2xs"
                         : "bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A]"
@@ -412,8 +423,8 @@ export default function TemplatesHubPage() {
 
               {/* Theme Swatch + Sort + Count */}
               <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-mono font-bold text-[#51607A]">Accent:</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono font-bold text-[#475569]">Accent:</span>
                   {THEME_SWATCHES.map((sw) => (
                     <button
                       key={sw.id}
@@ -422,9 +433,9 @@ export default function TemplatesHubPage() {
                       title={sw.label}
                       aria-label={`Preview ${sw.label} accent`}
                       className={cn(
-                        "w-5 h-5 rounded-full cursor-pointer transition-transform border-2",
+                        "w-7 h-7 sm:w-5 sm:h-5 rounded-full cursor-pointer transition-transform border-2",
                         themeOverride === sw.id
-                          ? "border-[#17143F] scale-110"
+                          ? "border-[#0F172A] scale-110"
                           : "border-white shadow-2xs"
                       )}
                       style={{ backgroundColor: sw.color }}

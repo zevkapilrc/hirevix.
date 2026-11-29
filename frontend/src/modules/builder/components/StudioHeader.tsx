@@ -467,7 +467,7 @@ export function StudioHeader({
       </div>
 
       {/* ── ROW 2: STUDIO ACTION RIBBON ── */}
-      <div className="flex h-10 md:h-11 px-2.5 sm:px-4 md:px-5 items-center justify-between gap-2 md:gap-3 bg-[#FAF8FF] border-t border-[#E9E2FF] overflow-x-auto no-scrollbar">
+      <div className="flex h-11 px-2.5 sm:px-4 md:px-5 items-center justify-between gap-1.5 md:gap-3 bg-[#F8FAFC] border-t border-[#E2E8F0] overflow-x-auto no-scrollbar">
         {/* Left: Left Content Panel Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           {onToggleContentPanel && (
@@ -475,10 +475,10 @@ export function StudioHeader({
               type="button"
               data-testid="studio-header-content-btn"
               onClick={onToggleContentPanel}
-              className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap ${
+              className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap ${
                 isContentPanelOpen
-                  ? "bg-[#F0ECFF] text-[#6941F5] border-[#DDD6FE]"
-                  : "bg-white hover:bg-[#FAF8FF] text-[#17143F] border-[#E9E2FF]"
+                  ? "bg-[#0F172A] text-white border-[#0F172A]"
+                  : "bg-white hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1]"
               }`}
               title="Toggle Left Content Editor Panel"
             >
@@ -495,7 +495,7 @@ export function StudioHeader({
               type="button"
               data-testid="studio-header-fix-mistakes-btn"
               onClick={onOpenFixMistakes}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 text-xs font-semibold transition-all cursor-pointer"
+              className="h-9 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-lg bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 text-xs font-semibold transition-all cursor-pointer"
               title="Review and fix spelling, weak verbs & unquantified metrics"
             >
               <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
@@ -513,15 +513,16 @@ export function StudioHeader({
               type="button"
               data-testid="studio-header-tailor-btn"
               onClick={onOpenCheckAndTailor}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] text-xs font-medium transition-all cursor-pointer"
+              className="h-9 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-lg bg-white hover:bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition-all cursor-pointer"
               title="Check ATS score & match job description keywords"
             >
-              <Target className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Check &amp; Tailor</span>
+              <Target className="w-3.5 h-3.5 text-[#0D9488]" />
+              <span>Tailor</span>
+              <span className="hidden sm:inline">&amp; Check</span>
             </button>
           )}
 
-          <span className="w-px h-4 bg-[#E9E2FF] mx-0.5" />
+          <span className="hidden sm:inline-block w-px h-4 bg-[#E2E8F0] mx-0.5" />
 
           <button
             type="button"
@@ -530,14 +531,14 @@ export function StudioHeader({
               if (onSelectRightTab) onSelectRightTab("templates");
               else onOpenTemplates();
             }}
-            className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
+            className={`hidden sm:inline-flex h-9 items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
               isRightPanelOpen && activeRightTab === "templates"
-                ? "bg-[#F0ECFF] text-[#6941F5] border-[#DDD6FE] font-bold"
-                : "bg-white hover:bg-[#FAF8FF] text-[#17143F] border-[#E9E2FF] font-medium"
+                ? "bg-[#0F172A] text-white border-[#0F172A] font-bold"
+                : "bg-white hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] font-medium"
             }`}
             title="Browse templates"
           >
-            <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
+            <LayoutTemplate className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Templates</span>
           </button>
 
@@ -548,29 +549,29 @@ export function StudioHeader({
               if (onSelectRightTab) onSelectRightTab("design");
               else onOpenDesign?.();
             }}
-            className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
+            className={`hidden sm:inline-flex h-9 items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
               isRightPanelOpen && activeRightTab === "design"
-                ? "bg-[#F0ECFF] text-[#6941F5] border-[#DDD6FE] font-bold"
-                : "bg-white hover:bg-[#FAF8FF] text-[#17143F] border-[#E9E2FF] font-medium"
+                ? "bg-[#0F172A] text-white border-[#0F172A] font-bold"
+                : "bg-white hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] font-medium"
             }`}
             title="Customize Design & Font"
           >
-            <Sliders className="w-3.5 h-3.5 text-[#6941F5]" />
+            <Sliders className="w-3.5 h-3.5 text-[#0D9488]" />
             <span>Design &amp; Font</span>
           </button>
         </div>
 
         {/* Right: A4 Badge, Zoom, Undo, Redo */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div
-            className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-[10px] font-bold text-[#6941F5]"
+            className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#0F172A]"
             title="Permanent A4 Standard (210 × 297 mm)"
           >
             A4 • 210×297mm
           </div>
 
           {onChangeZoom && (
-            <div className="flex items-center gap-0.5 bg-[#F8FAFC] px-1.5 py-0.5 rounded-lg border border-[#E2E8F0]">
+            <div className="hidden sm:flex items-center gap-0.5 bg-[#F8FAFC] px-1.5 py-0.5 rounded-lg border border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => onChangeZoom(Math.max(30, zoom - 10))}
@@ -596,7 +597,7 @@ export function StudioHeader({
                 type="button"
                 onClick={() => onChangeZoom(80)}
                 className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border-none cursor-pointer transition-all ${
-                  zoom === 80 ? "bg-[#8064D8] text-white" : "bg-transparent text-[#6D678A] hover:text-[#17132B]"
+                  zoom === 80 ? "bg-[#0F172A] text-white" : "bg-transparent text-[#64748B] hover:text-[#0F172A]"
                 }`}
               >
                 Fit

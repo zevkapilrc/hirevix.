@@ -230,8 +230,8 @@ export function HomeHero() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-12 gap-4 text-[10.5px] leading-[1.45]">
-                    <div className="col-span-7 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4 text-[11px] sm:text-[10.5px] leading-[1.45]">
+                    <div className="sm:col-span-7 space-y-3">
                       <div>
                         <div className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#2563EB] border-b border-[#F1F5F9] pb-1 mb-1.5">
                           Executive Summary
@@ -276,7 +276,7 @@ export function HomeHero() {
                       </div>
                     </div>
 
-                    <div className="col-span-5 space-y-3 pl-3 border-l border-[#F1F5F9]">
+                    <div className="sm:col-span-5 space-y-3 pt-3 sm:pt-0 sm:pl-3 border-t sm:border-t-0 sm:border-l border-[#F1F5F9]">
                       <div>
                         <div className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#059669] border-b border-[#F1F5F9] pb-1 mb-1.5">
                           Verified Impact

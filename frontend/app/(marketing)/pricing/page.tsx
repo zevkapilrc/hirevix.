@@ -57,6 +57,7 @@ export default function PricingPage() {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [targetPlanId, setTargetPlanId] = useState<string>("PRO_99");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [mobilePlanTab, setMobilePlanTab] = useState<"free" | "pro" | "enterprise">("pro");
 
   const handleUpgrade = (planId: string = "PRO_99") => {
     setTargetPlanId(planId);
@@ -769,16 +770,100 @@ export default function PricingPage() {
 
         {/* ── 05. DETAILED COMPARISON TABLE (6 CATEGORIES) ── */}
         <div className="mb-20 text-left space-y-6">
-          <div className="space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] m-0">
-              Side-by-Side Capability Breakdown
-            </h2>
-            <p className="text-xs sm:text-sm text-[#475569] m-0">
-              Transparent review of every feature, ceiling, and capability across all three plans.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] m-0">
+                Side-by-Side Capability Breakdown
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] m-0">
+                Transparent review of every feature, ceiling, and capability across all three plans.
+              </p>
+            </div>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-xs -mx-4 px-4 sm:mx-0 sm:px-0">
+          {/* Mobile Plan Switcher Comparison (< 768px, zero horizontal table cutoff) */}
+          <div className="block md:hidden space-y-4">
+            <div className="sticky top-16 z-20 p-1.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] shadow-xs grid grid-cols-3 gap-1">
+              {[
+                { id: "free" as const, label: "Free · ₹0" },
+                { id: "pro" as const, label: "Pro · ₹99" },
+                { id: "enterprise" as const, label: "Teams · ₹149" },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setMobilePlanTab(t.id)}
+                  className={cn(
+                    "min-h-[40px] px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border-none",
+                    mobilePlanTab === t.id
+                      ? "bg-[#0F172A] text-white shadow-xs"
+                      : "bg-transparent text-[#475569] hover:text-[#0F172A]"
+                  )}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-4">
+              {COMPARISON_CATEGORIES.map((cat, cIdx) => (
+                <div key={cIdx} className="rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-2xs">
+                  <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                    <div className="text-xs font-bold font-['Satoshi',sans-serif] text-[#0F172A] uppercase tracking-wider">
+                      {cat.category}
+                    </div>
+                    <div className="text-[11px] text-[#64748B] mt-0.5">{cat.description}</div>
+                  </div>
+                  <div className="divide-y divide-[#F1F5F9]">
+                    {cat.items.map((row, rIdx) => {
+                      const val =
+                        mobilePlanTab === "free"
+                          ? row.free
+                          : mobilePlanTab === "pro"
+                          ? row.pro
+                          : row.enterprise;
+                      return (
+                        <div key={rIdx} className="p-4 flex items-start justify-between gap-3">
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-bold text-[#0F172A]">{row.feature}</div>
+                            <div className="text-[11px] text-[#64748B] mt-0.5 leading-snug">{row.subtext}</div>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            {typeof val === "boolean" ? (
+                              val ? (
+                                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#ECFDF5] text-[#059669]">
+                                  <Check className="w-3.5 h-3.5" />
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#F1F5F9] text-[#94A3B8]">
+                                  <X className="w-3.5 h-3.5" />
+                                </span>
+                              )
+                            ) : (
+                              <span
+                                className={cn(
+                                  "inline-block px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold border",
+                                  mobilePlanTab === "pro"
+                                    ? "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]"
+                                    : mobilePlanTab === "enterprise"
+                                    ? "bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]"
+                                    : "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
+                                )}
+                              >
+                                {val}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden md:block w-full overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-xs">
             <table className="w-full text-left text-xs divide-y divide-[#E2E8F0] min-w-[580px]">
               <thead className="bg-[#F8FAFC] text-[#0F172A] font-mono sticky top-0 z-10 border-b border-[#E2E8F0]">
                 <tr>

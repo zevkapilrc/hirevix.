@@ -52,9 +52,9 @@ export function HomeTemplatesCarousel() {
             Recruiter-tested layouts engineered for clean ATS reading order and executive typography.
           </p>
 
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] px-1.5">
-              Live Palette
+          <div className="mt-5 flex sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl sm:rounded-full bg-white border border-[#E2E8F0] shadow-xs overflow-x-auto no-scrollbar max-w-full">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] px-1.5 shrink-0">
+              Palette
             </span>
             {PREVIEW_SWATCHES.map((sw) => {
               const active = selectedTheme === sw.id;
@@ -63,7 +63,7 @@ export function HomeTemplatesCarousel() {
                   key={sw.id || "signature"}
                   type="button"
                   onClick={() => setSelectedTheme(sw.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer border ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] shrink-0 whitespace-nowrap rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                     active
                       ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
                       : "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#94A3B8]"

@@ -242,14 +242,15 @@ export function MarketingNavbar({
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full h-16 transition-all duration-200 select-none",
-        isScrolled
-          ? "bg-white/95 dark:bg-[#111417]/95 backdrop-blur-xl border-b border-[#E2E8F0] dark:border-white/10 shadow-[0_2px_10px_rgba(22,27,29,0.05)]"
-          : "bg-white/92 dark:bg-[#111417]/92 backdrop-blur-xl border-b border-[#E2E8F0]/90 dark:border-white/10"
-      )}
-    >
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-50 w-full h-16 transition-all duration-200 select-none",
+          isScrolled
+            ? "bg-white/95 dark:bg-[#111417]/95 backdrop-blur-xl border-b border-[#E2E8F0] dark:border-white/10 shadow-[0_2px_10px_rgba(22,27,29,0.05)]"
+            : "bg-white/92 dark:bg-[#111417]/92 backdrop-blur-xl border-b border-[#E2E8F0]/90 dark:border-white/10"
+        )}
+      >
       <div className="w-full max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
         {/* ── Left Corner: Brand Logo and Wordmark ── */}
         <div className="flex items-center gap-4 shrink-0 z-20">
@@ -518,13 +519,14 @@ export function MarketingNavbar({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((p) => !p)}
-            className="xl:hidden p-1.5 sm:p-2 rounded-xl text-ink-950 hover:bg-lavender-50 transition-colors cursor-pointer"
+            className="xl:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[#0F172A] hover:bg-[#F1F5F9] dark:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Toggle mobile navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
           </button>
         </div>
       </div>
+      </header>
 
       {/* ── Mobile Navigation Drawer ── */}
       <AnimatePresence>
@@ -534,9 +536,9 @@ export function MarketingNavbar({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 top-16 z-50 bg-white dark:bg-[#09090B] flex flex-col justify-between p-6 overflow-y-auto xl:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-[999] bg-white dark:bg-[#09090B] flex flex-col justify-between p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] overflow-y-auto xl:hidden shadow-2xl"
           >
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {activePillars.map((pillar) => {
                 const hasSub = Boolean(!isUserAuthenticated && pillar.config);
                 const isExpanded = mobileExpandedPillar === pillar.id;
@@ -547,21 +549,21 @@ export function MarketingNavbar({
                       key={pillar.id}
                       href={pillar.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between p-3 rounded-xl text-base font-semibold text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 no-underline min-h-[44px]"
+                      className="flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] font-semibold text-[#0F172A] dark:text-white hover:bg-[#F8FAFC] dark:hover:bg-ink-900 no-underline min-h-[46px] transition-colors"
                     >
                       <span>{pillar.label}</span>
-                      <ArrowRight className="w-4 h-4 text-ink-400" />
+                      <ArrowRight className="w-4 h-4 text-[#64748B]" />
                     </Link>
                   );
                 }
 
                 return (
-                  <div key={pillar.id} className="border-b border-border-light dark:border-border-dark pb-2">
-                    <div className="flex items-center justify-between min-h-[44px]">
+                  <div key={pillar.id} className="border-b border-[#E2E8F0] dark:border-border-dark pb-2">
+                    <div className="flex items-center justify-between min-h-[46px] px-3.5">
                       <Link
                         href={pillar.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="text-base font-semibold text-ink-950 dark:text-white hover:text-violet-600 no-underline"
+                        className="text-[15px] font-semibold text-[#0F172A] dark:text-white hover:text-[#2563EB] no-underline py-2 flex-1"
                       >
                         {pillar.label}
                       </Link>
@@ -571,7 +573,7 @@ export function MarketingNavbar({
                         onClick={() =>
                           setMobileExpandedPillar(isExpanded ? null : pillar.id)
                         }
-                        className="p-2 text-ink-500 hover:text-violet-600 cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#475569] hover:text-[#0F172A] rounded-xl hover:bg-[#F1F5F9] cursor-pointer"
                         aria-label={`Expand ${pillar.label} section`}
                       >
                         <ChevronDown
@@ -584,7 +586,7 @@ export function MarketingNavbar({
                     </div>
 
                     {isExpanded && pillar.config && (
-                      <div className="pl-3 pr-1 pt-1 pb-2 space-y-1 bg-lavender-50 dark:bg-ink-900 border border-border-light dark:border-border-dark rounded-xl mt-1">
+                      <div className="p-2 space-y-1 bg-[#F8FAFC] dark:bg-ink-900 border border-[#E2E8F0] dark:border-border-dark rounded-xl mt-1">
                         {pillar.config.categories.flatMap((c) => c.items).map((subItem) => {
                           const SubIcon = subItem.icon;
                           return (
@@ -592,12 +594,12 @@ export function MarketingNavbar({
                               key={subItem.id}
                               href={subItem.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-2.5 p-2 rounded-lg text-sm text-ink-950 dark:text-white hover:text-violet-600 no-underline min-h-[44px]"
+                              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#0F172A] dark:text-white hover:bg-white hover:text-[#2563EB] no-underline min-h-[44px] transition-colors"
                             >
-                              {SubIcon && <SubIcon className="w-4 h-4 text-violet-600 shrink-0" />}
-                              <span className="font-medium">{subItem.label}</span>
+                              {SubIcon && <SubIcon className="w-4 h-4 text-[#2563EB] shrink-0" />}
+                              <span className="font-semibold">{subItem.label}</span>
                               {subItem.badge && (
-                                <span className="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full bg-lavender-100 text-violet-700 border border-violet-200">
+                                <span className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                                   {subItem.badge}
                                 </span>
                               )}
@@ -612,13 +614,13 @@ export function MarketingNavbar({
             </div>
 
             {/* Mobile Footer Actions */}
-            <div className="pt-6 border-t border-border-light dark:border-border-dark flex flex-col gap-3">
+            <div className="pt-5 border-t border-[#E2E8F0] dark:border-border-dark flex flex-col gap-3">
               {!isUserAuthenticated ? (
                 <>
                   <Link
                     href="/signup"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[10px] bg-[#09090B] hover:bg-[#1F1F26] text-white font-semibold text-sm min-h-[44px] shadow-xs no-underline"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[10px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white font-bold text-sm min-h-[48px] shadow-[0_6px_18px_rgba(128,100,216,0.28)] no-underline transition-colors"
                   >
                     <span>Get Started</span>
                     <ArrowRight className="w-4 h-4" />
@@ -626,18 +628,18 @@ export function MarketingNavbar({
                   <Link
                     href="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center py-3 rounded-xl border border-border-light text-sm font-semibold text-ink-950 dark:text-white hover:bg-lavender-50 min-h-[44px] no-underline"
+                    className="w-full inline-flex items-center justify-center py-3 rounded-[10px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-sm font-bold text-[#0F172A] dark:text-white min-h-[46px] no-underline transition-colors"
                   >
                     Log in
                   </Link>
                 </>
               ) : (
-                <div className="space-y-2">
-                  <div className="p-3 rounded-xl bg-lavender-50 dark:bg-ink-900 border border-border-light">
-                    <p className="text-xs font-bold text-ink-950 dark:text-white truncate">
+                <div className="space-y-2.5">
+                  <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-ink-900 border border-[#E2E8F0]">
+                    <p className="text-xs font-bold text-[#0F172A] dark:text-white truncate">
                       {userDisplayName || "Candidate"}
                     </p>
-                    <p className="text-[11px] text-ink-500 truncate font-mono">
+                    <p className="text-[11px] text-[#64748B] truncate font-mono">
                       {userEmail}
                     </p>
                   </div>
@@ -645,35 +647,35 @@ export function MarketingNavbar({
                     <Link
                       href="/dashboard"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2.5 rounded-lg bg-violet-50 text-violet-700 font-semibold text-center no-underline hover:bg-violet-100"
+                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#0F172A] text-white font-bold text-center no-underline hover:bg-[#1E293B]"
                     >
                       Dashboard
                     </Link>
                     <Link
                       href="/profile"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
                     >
                       Profile
                     </Link>
                     <Link
                       href="/dashboard/saved"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
                     >
                       Saved Items
                     </Link>
                     <Link
                       href="/dashboard/progress"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
                     >
                       My Progress
                     </Link>
                     <Link
                       href="/resume"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
                     >
                       My Resumes
                     </Link>
@@ -683,11 +685,11 @@ export function MarketingNavbar({
                         setMobileMenuOpen(false);
                         setIsDrawerOpen(true);
                       }}
-                      className="p-2.5 rounded-lg bg-violet-50 text-violet-700 font-semibold text-center flex items-center justify-center gap-1.5 cursor-pointer border-none"
+                      className="min-h-[44px] p-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-center flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Notifications</span>
                       {unreadCount > 0 && (
-                        <span className="px-1.5 py-0.2 rounded-full bg-violet-600 text-white text-[10px] font-bold">
+                        <span className="px-1.5 py-0.2 rounded-full bg-[#2563EB] text-white text-[10px] font-bold">
                           {unreadCount}
                         </span>
                       )}
@@ -695,7 +697,7 @@ export function MarketingNavbar({
                     <Link
                       href="/settings"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2.5 rounded-lg bg-lavender-50 text-ink-800 font-semibold text-center no-underline hover:bg-lavender-100"
+                      className="col-span-2 min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
                     >
                       Settings
                     </Link>
@@ -707,7 +709,7 @@ export function MarketingNavbar({
                       await signOut?.();
                       window.location.href = "/";
                     }}
-                    className="w-full py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 text-center cursor-pointer border border-rose-200 mt-2"
+                    className="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 text-center cursor-pointer border border-rose-200 mt-1"
                   >
                     Sign Out
                   </button>
@@ -732,7 +734,7 @@ export function MarketingNavbar({
 
       {/* Contextual Push Notification Permission Modal */}
       <NotificationPermissionModal />
-    </header>
+    </>
   );
 }
 

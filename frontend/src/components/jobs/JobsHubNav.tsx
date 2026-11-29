@@ -67,30 +67,30 @@ export function JobsHubNav({
   ];
 
   return (
-    <div className="w-full max-w-full space-y-4 overflow-hidden">
+    <div className="w-full max-w-full space-y-3 sm:space-y-4 overflow-hidden">
       {/* ── BREADCRUMB STRIP ── */}
-      <div className="flex items-center gap-2 text-xs text-[#51607A] font-medium overflow-hidden">
+      <div className="flex items-center gap-2 text-xs text-[#64748B] font-medium overflow-hidden">
         <Link
           href="/dashboard"
-          className="hover:text-[#6941F5] transition no-underline text-[#51607A] truncate"
+          className="hover:text-[#0F172A] transition no-underline text-[#64748B] truncate"
         >
           Career Platform
         </Link>
-        <ChevronRight size={12} className="text-[#51607A]/60 shrink-0" />
+        <ChevronRight size={12} className="text-[#94A3B8] shrink-0" />
         <Link
           href="/jobs"
-          className="hover:text-[#6941F5] transition no-underline text-[#51607A] truncate"
+          className="hover:text-[#0F172A] transition no-underline text-[#64748B] truncate"
         >
           Jobs Ecosystem
         </Link>
-        <ChevronRight size={12} className="text-[#51607A]/60 shrink-0" />
-        <span className="text-[#17143F] font-bold truncate">
+        <ChevronRight size={12} className="text-[#94A3B8] shrink-0" />
+        <span className="text-[#0F172A] font-bold truncate">
           {tabs.find((t) => t.id === activeTab)?.label}
         </span>
       </div>
 
       {/* ── 4-TAB JOBS HUB SUB-NAVIGATION ── */}
-      <div className="w-full max-w-full bg-white rounded-xl border border-[#E4E4EA] p-1 shadow-[0_1px_2px_rgba(9,9,11,0.03)] flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+      <div className="w-full max-w-full bg-white rounded-xl border border-[#E2E8F0] p-1.5 shadow-2xs flex items-center justify-between gap-1 overflow-x-auto no-scrollbar snap-x">
         <div className="flex items-center gap-1 min-w-max">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -100,7 +100,7 @@ export function JobsHubNav({
               <Link
                 key={tab.id}
                 href={tab.href}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold transition-all no-underline ${
+                className={`flex items-center gap-2 px-3.5 py-2.5 min-h-[40px] rounded-[9px] text-xs font-semibold transition-all no-underline whitespace-nowrap shrink-0 snap-start ${
                   isActive
                     ? "bg-[#0F172A] text-white shadow-xs"
                     : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
@@ -114,7 +114,7 @@ export function JobsHubNav({
                     className={`ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold leading-none ${
                       isActive
                         ? "bg-white/20 text-white"
-                        : "bg-[#F4F4F7] text-[#3F3F46]"
+                        : "bg-[#F1F5F9] text-[#334155]"
                     }`}
                   >
                     {tab.count}
@@ -126,10 +126,10 @@ export function JobsHubNav({
         </div>
 
         {targetRole && (
-          <div className="hidden lg:flex items-center gap-2 pr-3 text-xs text-[#52525B]">
-            <Briefcase size={13} className="text-[#5B3FD9]" />
+          <div className="hidden lg:flex items-center gap-2 pr-3 text-xs text-[#475569]">
+            <Briefcase size={13} className="text-[#0D9488]" />
             <span>Target:</span>
-            <span className="font-bold text-[#09090B]">{targetRole}</span>
+            <span className="font-bold text-[#0F172A]">{targetRole}</span>
           </div>
         )}
       </div>

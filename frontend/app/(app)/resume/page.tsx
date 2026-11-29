@@ -163,13 +163,13 @@ export default function ResumeHubPage() {
     ATS_AUDIT_PILLARS.find((p) => p.id === activePillar) || ATS_AUDIT_PILLARS[0];
 
   return (
-    <div className="min-h-screen bg-[#FAFAFB] text-[#09090B] flex flex-col font-sans selection:bg-[#F4F3FF] selection:text-[#5B3FD9]">
+    <div className="min-h-screen bg-[#FAFAFB] text-[#0F172A] flex flex-col font-sans selection:bg-[#EFF6FF] selection:text-[#1D4ED8] pb-20 lg:pb-0">
       <MarketingNavbar />
 
       <main className="flex-1">
         {/* ── COMPACT SUB-WORKSPACE STRIP ── */}
-        <div className="bg-white border-b border-[#E4E4EA]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+        <div className="bg-white border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar snap-x">
             <div className="flex items-center gap-1 min-w-max">
               {[
                 { label: "Resume Hub", href: "/resume", active: true, icon: Layers },
@@ -185,7 +185,7 @@ export default function ResumeHubPage() {
                     key={nav.href}
                     href={nav.href}
                     className={cn(
-                      "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-xs font-semibold whitespace-nowrap no-underline transition-all",
+                      "inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-[9px] text-xs font-semibold whitespace-nowrap no-underline transition-all snap-start",
                       nav.active
                         ? "bg-[#0F172A] text-white shadow-xs"
                         : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"

@@ -87,28 +87,28 @@ export function CareerHubNav({ activeTab, targetRole, readinessScore }: Props) {
   const activeLabel = tabs.find((t) => t.id === activeTab)?.label || "Career Studio";
 
   return (
-    <div className="w-full space-y-4 font-sans">
+    <div className="w-full space-y-3 sm:space-y-4 font-sans">
       {/* Breadcrumb Strip */}
-      <div className="flex items-center gap-2 text-xs text-[#51607A] font-medium">
+      <div className="flex items-center gap-2 text-xs text-[#64748B] font-medium overflow-hidden">
         <Link
           href="/dashboard"
-          className="hover:text-[#6941F5] transition no-underline text-[#51607A]"
+          className="hover:text-[#0F172A] transition no-underline text-[#64748B] shrink-0"
         >
           Career Platform
         </Link>
-        <ChevronRight size={12} className="text-[#51607A]/60" />
+        <ChevronRight size={12} className="text-[#94A3B8] shrink-0" />
         <Link
           href="/career"
-          className="hover:text-[#6941F5] transition no-underline text-[#51607A]"
+          className="hover:text-[#0F172A] transition no-underline text-[#64748B] shrink-0"
         >
           Career OS
         </Link>
-        <ChevronRight size={12} className="text-[#51607A]/60" />
-        <span className="text-[#17143F] font-bold">{activeLabel}</span>
+        <ChevronRight size={12} className="text-[#94A3B8] shrink-0" />
+        <span className="text-[#0F172A] font-bold truncate">{activeLabel}</span>
       </div>
 
       {/* Horizontal Studio Navigation Ribbon */}
-      <div className="bg-white rounded-xl border border-[#E4E4EA] p-1 shadow-[0_1px_2px_rgba(9,9,11,0.03)] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <div className="bg-white rounded-xl border border-[#E2E8F0] p-1.5 shadow-2xs flex items-center justify-between gap-2 overflow-x-auto no-scrollbar snap-x">
         <div className="flex items-center gap-1 min-w-max">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -118,7 +118,7 @@ export function CareerHubNav({ activeTab, targetRole, readinessScore }: Props) {
               <Link
                 key={tab.id}
                 href={tab.href}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold transition-all no-underline whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-2 px-3.5 py-2.5 min-h-[40px] rounded-[9px] text-xs font-semibold transition-all no-underline whitespace-nowrap shrink-0 snap-start ${
                   isActive
                     ? "bg-[#0F172A] text-white shadow-xs"
                     : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
@@ -135,7 +135,7 @@ export function CareerHubNav({ activeTab, targetRole, readinessScore }: Props) {
                     className={`ml-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold leading-none ${
                       isActive
                         ? "bg-white/20 text-white"
-                        : "bg-[#F4F4F7] text-[#3F3F46]"
+                        : "bg-[#F1F5F9] text-[#334155]"
                     }`}
                   >
                     {tab.count}
@@ -147,16 +147,16 @@ export function CareerHubNav({ activeTab, targetRole, readinessScore }: Props) {
         </div>
 
         {(targetRole || typeof readinessScore === "number") && (
-          <div className="hidden xl:flex items-center gap-3 pr-3 text-xs text-[#52525B] shrink-0">
+          <div className="hidden xl:flex items-center gap-3 pr-3 text-xs text-[#475569] shrink-0">
             {targetRole && (
               <div className="flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-[#059669]" />
                 <span>Target:</span>
-                <span className="font-bold text-[#09090B]">{targetRole}</span>
+                <span className="font-bold text-[#0F172A]">{targetRole}</span>
               </div>
             )}
             {typeof readinessScore === "number" && (
-              <span className="px-2.5 py-1 rounded-md bg-[#F4F3FF] text-[#5B3FD9] font-mono text-[11px] font-bold">
+              <span className="px-2.5 py-1 rounded-md bg-[#EFF6FF] text-[#1D4ED8] font-mono text-[11px] font-bold">
                 {Math.round(readinessScore)}% Ready
               </span>
             )}

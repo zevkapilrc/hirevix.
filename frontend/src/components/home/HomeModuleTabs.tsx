@@ -174,7 +174,7 @@ export function HomeModuleTabs() {
           </p>
         </div>
 
-        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2">
+        <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap sm:justify-center gap-2 w-full sm:w-auto">
           {TOOLKIT_MODULES.map((mod, idx) => {
             const Icon = mod.icon;
             const isSelected = mod.id === active.id;
@@ -191,37 +191,37 @@ export function HomeModuleTabs() {
                 key={mod.id}
                 type="button"
                 onClick={() => setActiveId(mod.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-[13px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all border ${
+                className={`inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2.5 min-h-[44px] rounded-[10px] text-[12.5px] sm:text-[13px] font-bold whitespace-nowrap cursor-pointer transition-all border ${
                   isSelected
                     ? "bg-white text-[#0F172A] border-white shadow-[0_8px_22px_rgba(0,0,0,0.28)]"
                     : "bg-white/[0.06] hover:bg-white/[0.12] text-white/85 hover:text-white border-white/10"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isSelected ? "text-[#2563EB]" : modIconColors[idx % modIconColors.length]}`} />
-                <span>{mod.label}</span>
+                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#2563EB]" : modIconColors[idx % modIconColors.length]}`} />
+                <span className="truncate">{mod.label}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="rounded-[20px] bg-[#1E293B] border border-white/12 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="rounded-[20px] bg-[#1E293B] border border-white/12 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center text-left">
+          <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#BAE6FD] text-xs font-bold">
               <ActiveIcon className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>{active.label}</span>
             </div>
 
-            <h3 className="font-display font-bold text-[24px] sm:text-[32px] leading-[1.18] text-white m-0">
+            <h3 className="font-display font-bold text-[22px] sm:text-[32px] leading-[1.18] text-white m-0">
               {active.title}
             </h3>
 
-            <p className="text-[15px] text-white/75 leading-[1.65] m-0">
+            <p className="text-[14.5px] sm:text-[15px] text-white/75 leading-[1.65] m-0">
               {active.desc}
             </p>
 
             <ul className="space-y-2.5 p-0 m-0 list-none">
               {active.bullets.map((b) => (
-                <li key={b} className="flex items-start gap-2.5 text-[14px] text-white/90">
+                <li key={b} className="flex items-start gap-2.5 text-[13.5px] sm:text-[14px] text-white/90">
                   <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-1" />
                   <span>{b}</span>
                 </li>
@@ -231,7 +231,7 @@ export function HomeModuleTabs() {
             <div className="pt-2">
               <Link
                 href={active.href}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-sm font-bold shadow-[0_8px_24px_rgba(128,100,216,0.38)] no-underline transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-[10px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-sm font-bold shadow-[0_8px_24px_rgba(128,100,216,0.38)] no-underline transition-colors"
               >
                 <span>{active.cta}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -239,7 +239,7 @@ export function HomeModuleTabs() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 order-1 lg:order-2">
             <div className="rounded-[18px] bg-white text-[#0F172A] overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] border border-white/15">
               {/* Dynamic Module Visual Window */}
               <div className={`relative h-48 sm:h-52 w-full ${active.visualBg} flex items-center justify-center overflow-hidden border-b border-[#E2E8F0]`}>
