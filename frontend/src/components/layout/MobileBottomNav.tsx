@@ -352,6 +352,16 @@ export function MobileBottomNav() {
 
             {/* Featured Hero Spotlight: 1-on-1 AI HR Interview */}
             <div className="relative overflow-hidden mb-4 rounded-[22px] bg-[#0B0F19] text-white p-4 shadow-[0_14px_34px_rgba(15,23,42,0.24)] ring-1 ring-white/10">
+              {/* Architectural Dark Dotted Pattern Layer */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(226,232,240,0.13) 1px, transparent 1px)",
+                  backgroundSize: "18px 18px",
+                }}
+              />
               {/* Subtle Ambient Specular Glows */}
               <div
                 aria-hidden="true"

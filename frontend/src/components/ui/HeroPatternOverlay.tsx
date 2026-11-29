@@ -21,6 +21,9 @@ export function HeroPatternOverlay({
   const isDark = variant === "dark";
 
   if (pattern === "dots" || pattern === "blueprint") {
+    if (!isDark) {
+      return null;
+    }
     return (
       <div
         aria-hidden="true"
@@ -29,10 +32,9 @@ export function HeroPatternOverlay({
           className
         )}
         style={{
-          opacity: opacity ?? (isDark ? 0.35 : 0.72),
-          backgroundImage: isDark
-            ? "radial-gradient(rgba(226,232,240,0.16) 1.2px, transparent 1.2px)"
-            : "radial-gradient(rgba(15,23,42,0.13) 1.25px, transparent 1.25px)",
+          opacity: opacity ?? 0.35,
+          backgroundImage:
+            "radial-gradient(rgba(226,232,240,0.16) 1.2px, transparent 1.2px)",
           backgroundSize: "22px 22px",
           WebkitMaskImage: mask
             ? "radial-gradient(ellipse 88% 82% at 50% 45%, #000 58%, transparent 100%)"
@@ -86,7 +88,7 @@ export interface HomeHeroBackdropProps {
 }
 
 /**
- * HomeHeroBackdrop — Multi-tonal sky, mint & champagne atmospheric hero with slate motif
+ * HomeHeroBackdrop — Sapphire, Indigo Mist & Ivory Slate atmospheric hero with geometric motif
  */
 export function HomeHeroBackdrop({
   className,
@@ -101,7 +103,7 @@ export function HomeHeroBackdrop({
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none select-none absolute inset-0 overflow-hidden bg-[#0F172A]",
+          "pointer-events-none select-none absolute inset-0 overflow-hidden bg-[#0B1120]",
           className
         )}
       >
@@ -109,7 +111,7 @@ export function HomeHeroBackdrop({
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 62% 54% at 72% 38%, rgba(56,189,248,0.18), transparent 72%), radial-gradient(ellipse 50% 48% at 22% 72%, rgba(16,185,129,0.14), transparent 74%), linear-gradient(155deg, #090D16 0%, #0F172A 55%, #162238 100%)",
+              "radial-gradient(ellipse 62% 54% at 72% 38%, rgba(56,189,248,0.18), transparent 72%), radial-gradient(ellipse 52% 48% at 22% 72%, rgba(128,100,216,0.16), transparent 74%), linear-gradient(155deg, #090D16 0%, #0F172A 55%, #162238 100%)",
           }}
         />
         <HeroPatternOverlay opacity={0.18} variant="dark" pattern="luxury" />
@@ -127,7 +129,7 @@ export function HomeHeroBackdrop({
           : mode === "blueprint"
           ? "bg-enhancv-blueprint"
           : mode === "subtle"
-          ? "bg-gradient-to-br from-[#FFFFFF] via-[#F4F7FB] to-[#F8FAFC]"
+          ? "bg-gradient-to-br from-[#FFFFFF] via-[#F4F7FC] to-[#EEF3FB]"
           : "bg-enhancv-hero-mesh",
         className
       )}
@@ -137,12 +139,12 @@ export function HomeHeroBackdrop({
         variant="light"
         pattern="luxury"
       />
-      {/* Gentle atmospheric highlight behind hero text block for effortless reading contrast */}
+      {/* Gentle sapphire-indigo atmospheric highlight behind hero copy for effortless contrast */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 64% at 32% 44%, rgba(255,255,255,0.54) 0%, transparent 72%), radial-gradient(ellipse 54% 50% at 76% 36%, rgba(56,189,248,0.08) 0%, transparent 72%)",
+            "radial-gradient(ellipse 68% 64% at 32% 44%, rgba(255,255,255,0.58) 0%, transparent 72%), radial-gradient(ellipse 54% 50% at 76% 34%, rgba(59,130,246,0.08) 0%, transparent 72%), radial-gradient(ellipse 46% 42% at 20% 80%, rgba(128,100,216,0.06) 0%, transparent 74%)",
         }}
       />
     </div>

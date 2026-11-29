@@ -260,10 +260,10 @@ export function HomeHowItWorks() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-8 left-6 w-72 h-72 rounded-full blur-3xl opacity-45"
                 style={{
-                  background: "radial-gradient(circle, rgba(245,158,11,0.22), rgba(16,185,129,0.14), transparent 72%)",
+                  background: "radial-gradient(circle, rgba(56,189,248,0.22), rgba(128,100,216,0.16), transparent 72%)",
                 }}
               />
-              <div className="relative rounded-[20px] bg-[#0F172A] border border-[#1E293B] overflow-hidden shadow-[0_24px_64px_-16px_rgba(15,23,42,0.26)] text-left text-white">
+              <div className="relative rounded-[20px] bg-hirevix-dotted-dark border border-[#1E293B] overflow-hidden shadow-[0_24px_64px_-16px_rgba(15,23,42,0.26)] text-left text-white">
                 {/* Dark Obsidian 6-Axis Radar Visualization Stage */}
                 <div className="relative h-56 sm:h-64 w-full bg-[linear-gradient(135deg,#102643_0%,#0a1b2f_100%)] flex items-center justify-center overflow-hidden border-b border-white/10">
                   <img

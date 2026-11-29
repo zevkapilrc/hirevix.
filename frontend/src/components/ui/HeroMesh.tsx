@@ -70,21 +70,6 @@ export function HeroMesh({
       {/* ── 2b. Calibrated 18% Black Trellis Architectural Pattern Overlay ── */}
       <HeroPatternOverlay opacity={0.18} />
 
-      {/* ── 3. High-Precision Architectural Micro-Grid (Soft Vignette) ── */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-30"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(45, 7, 21, 0.05) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-          maskImage:
-            "radial-gradient(ellipse 80% 65% at 50% 35%, black 25%, transparent 80%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 80% 65% at 50% 35%, black 25%, transparent 80%)",
-        }}
-        aria-hidden="true"
-      />
-
       {/* ── 4. Pure White Canvas ── */}
 
       {/* ── 5. Foreground Content Slot ── */}

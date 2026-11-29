@@ -983,10 +983,14 @@
     background-image: radial-gradient(circle at 50% 0%, rgba(9, 9, 11, 0.015) 0%, transparent 60%);
   }
 
-  /* 2. Architectural Dot Grid: 1px crisp graphite dots, 24px spacing */
+  /* 2. Architectural Dot Grid: Disabled on light surfaces (restricted to dark containers) */
   .bg-dot-grid {
+    background-image: none;
+  }
+  .dark .bg-dot-grid,
+  [data-theme='dark'] .bg-dot-grid {
     background-size: 24px 24px;
-    background-image: radial-gradient(circle, rgba(9, 9, 11, 0.09) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(226, 232, 240, 0.14) 1px, transparent 1px);
     mask-image: radial-gradient(ellipse 75% 60% at 50% 40%, #000 50%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 40%, #000 50%, transparent 100%);
   }
@@ -1140,35 +1144,33 @@
     z-index: 0;
   }
 
-  /* 11. Subtle Graphite Micro-Grid */
+  /* 11. Subtle Micro-Grid: Light disabled; Dark containers retain crisp white dots */
   .bg-cyber-grid {
-    background-size: 32px 32px;
-    background-image: radial-gradient(circle, rgba(9, 9, 11, 0.065) 1px, transparent 1px);
-    mask-image: radial-gradient(ellipse 75% 55% at 50% 30%, #000 45%, transparent 95%);
-    -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 30%, #000 45%, transparent 95%);
+    background-image: none;
   }
 
   .bg-cyber-grid-dark {
-    background-size: 32px 32px;
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%);
+    background-size: 24px 24px;
+    background-image: radial-gradient(circle, rgba(226, 232, 240, 0.13) 1.15px, transparent 1.15px);
+    mask-image: radial-gradient(ellipse 84% 66% at 50% 50%, #000 45%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 66% at 50% 50%, #000 45%, transparent 100%);
   }
 
-  /* 11b. Retired Heavy Lattice Wallpaper -> Clean Fine Dot Texture */
+  /* 11b. Light dot texture removed — reserved for dark surfaces only */
   .bg-hero-trellis-pattern {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(9, 9, 11, 0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-    opacity: 0.4;
+    background-image: none;
+    opacity: 0;
     pointer-events: none;
     z-index: 1;
   }
   .dark .bg-hero-trellis-pattern,
   [data-theme='dark'] .bg-hero-trellis-pattern,
   .hero-pattern-dark {
-    opacity: 0.2 !important;
+    background-image: radial-gradient(rgba(226, 232, 240, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.35 !important;
   }
 
   /* 12. Glass Cockpit & Floating Elements */
@@ -1332,82 +1334,78 @@
 
 
 /* ═══════════════════════════════════════════════════════════════════════
-   HIREVIX — ARCHITECTURAL ATMOSPHERIC GRADIENTS & DOTTED SECTION SURFACES
-   Neutral Gallery Canvas + Multi-Tone Accent Depth (Purple Reserved for Key CTAs)
+   HIREVIX — ARCHITECTURAL SAPPHIRE-SLATE HERO GRADIENTS & DARK DOTTED CONTAINERS
+   Airy Sapphire & Cool Periwinkle Mist for Light Heroes (Zero Green) · Dots on Dark Surfaces Only
    ═══════════════════════════════════════════════════════════════════════ */
 .bg-enhancv-hero-mesh {
-  background-color: #fafbfc;
+  background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 64% 56% at 76% 36%, rgba(14, 165, 233, 0.15) 0%, rgba(37, 99, 235, 0.06) 46%, transparent 74%),
-    radial-gradient(ellipse 52% 48% at 18% 20%, rgba(16, 185, 129, 0.11) 0%, transparent 70%),
-    radial-gradient(ellipse 46% 44% at 48% 84%, rgba(245, 158, 11, 0.09) 0%, transparent 72%),
-    linear-gradient(155deg, #ffffff 0%, #f4f7fb 52%, #ffffff 100%);
+    radial-gradient(ellipse 68% 58% at 78% 26%, rgba(37, 99, 235, 0.11) 0%, rgba(59, 130, 246, 0.045) 48%, transparent 76%),
+    radial-gradient(ellipse 56% 50% at 18% 18%, rgba(99, 102, 241, 0.085) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 44% at 50% 88%, rgba(56, 189, 248, 0.075) 0%, transparent 74%),
+    linear-gradient(155deg, #ffffff 0%, #f5f8fd 50%, #eef3fb 100%);
 }
 
 .bg-enhancv-checker-mesh {
-  background-color: #fafbfc;
+  background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 60% 56% at 34% 24%, rgba(37, 99, 235, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 64% 58% at 78% 74%, rgba(13, 148, 136, 0.14) 0%, transparent 72%),
-    radial-gradient(ellipse 42% 45% at 16% 78%, rgba(245, 158, 11, 0.09) 0%, transparent 72%),
-    linear-gradient(148deg, #ffffff 0%, #f3f6fb 54%, #f8fafc 100%);
+    radial-gradient(ellipse 62% 54% at 30% 24%, rgba(37, 99, 235, 0.105) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 56% at 78% 72%, rgba(99, 102, 241, 0.09) 0%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 16% 80%, rgba(56, 189, 248, 0.07) 0%, transparent 72%),
+    linear-gradient(148deg, #ffffff 0%, #f4f7fc 54%, #eef2fa 100%);
 }
 
 .bg-enhancv-blueprint {
-  background-color: #fafbfc;
+  background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 66% 56% at 72% 38%, rgba(13, 148, 136, 0.14) 0%, rgba(37, 99, 235, 0.06) 44%, transparent 74%),
-    radial-gradient(ellipse 48% 46% at 22% 26%, rgba(56, 189, 248, 0.13) 0%, transparent 70%),
-    linear-gradient(160deg, #ffffff 0%, #f3f7fb 50%, #f8fafc 100%);
+    radial-gradient(ellipse 64% 56% at 72% 36%, rgba(37, 99, 235, 0.105) 0%, rgba(79, 70, 229, 0.05) 46%, transparent 76%),
+    radial-gradient(ellipse 50% 46% at 22% 24%, rgba(56, 189, 248, 0.09) 0%, transparent 72%),
+    linear-gradient(160deg, #ffffff 0%, #f4f7fc 52%, #f8fafc 100%);
 }
 
-/* ── Important Sections: Clean Architectural Dotted Surfaces ── */
+/* ── Light Sections: Clean Flat Surfaces (Dots Removed Per Design Directive) ── */
 .bg-hirevix-dotted {
   background-color: #f8fafc;
-  background-image:
-    radial-gradient(ellipse 64% 52% at 50% 18%, rgba(14, 165, 233, 0.06) 0%, transparent 72%),
-    radial-gradient(rgba(15, 23, 42, 0.14) 1.3px, transparent 1.3px);
-  background-size: 100% 100%, 22px 22px;
+  background-image: none;
 }
 
 .bg-hirevix-dotted-soft {
   background-color: #ffffff;
-  background-image:
-    radial-gradient(ellipse 58% 50% at 82% 28%, rgba(16, 185, 129, 0.05) 0%, transparent 70%),
-    radial-gradient(rgba(15, 23, 42, 0.11) 1.25px, transparent 1.25px);
-  background-size: 100% 100%, 22px 22px;
+  background-image: none;
 }
 
+/* ── Dark Containers Only: Crisp Architectural White Dot Matrices ── */
 .bg-hirevix-dotted-dark {
-  background-color: #0f172a;
+  background-color: #0b1120;
   background-image:
     radial-gradient(rgba(226, 232, 240, 0.16) 1.2px, transparent 1.2px),
-    radial-gradient(ellipse 56% 52% at 50% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 72%);
-  background-size: 24px 24px, 100% 100%;
+    radial-gradient(ellipse 56% 52% at 50% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 86% 85%, rgba(128, 100, 216, 0.12) 0%, transparent 70%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
 }
 
 .bg-enhancv-charcoal-band {
-  background-color: #0f172a;
+  background-color: #0b1120;
   background-image:
     radial-gradient(rgba(226, 232, 240, 0.16) 1.2px, transparent 1.2px),
-    radial-gradient(ellipse 52% 62% at 76% 50%, rgba(14, 165, 233, 0.18) 0%, transparent 70%),
-    radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.10) 0%, transparent 55%);
+    radial-gradient(ellipse 52% 62% at 76% 50%, rgba(37, 99, 235, 0.18) 0%, transparent 70%),
+    radial-gradient(circle at 20% 25%, rgba(128, 100, 216, 0.12) 0%, transparent 55%);
   background-size: 24px 24px, 100% 100%, 100% 100%;
 }
 
 .bg-enhancv-ai-gradient {
-  background-color: #0f172a;
+  background-color: #0b1120;
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
-    linear-gradient(108deg, #0b1120 0%, #162238 48%, #0f3a4a 82%, #134e4a 100%);
+    linear-gradient(108deg, #090d16 0%, #111c33 48%, #162344 82%, #1b284d 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
 .bg-enhancv-cta-band {
-  background-color: #0f172a;
+  background-color: #0b1120;
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
-    linear-gradient(114deg, #0f172a 0%, #172554 52%, #0f3a4a 100%);
+    linear-gradient(114deg, #0b1120 0%, #152347 54%, #1e244d 100%);
   background-size: 24px 24px, 100% 100%;
 }
 

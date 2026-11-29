@@ -58,16 +58,6 @@ const AUDIENCE_CARDS: AudienceCardData[] = [
 export function AudienceStagesSection() {
   return (
     <section className="py-20 lg:py-28 bg-[var(--bg)] border-b border-[var(--hairline)] relative overflow-hidden select-none">
-      
-      {/* Subtle Constellation/Dotted Background */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-25 pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(var(--text-3) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }}
-      />
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

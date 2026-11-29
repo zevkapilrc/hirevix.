@@ -39,14 +39,6 @@ export function TemplateCard({ template, onSelect, className }: TemplateCardProp
     >
       {/* Visual A4 Stage with 3D Tilt */}
       <div className="relative p-5 sm:p-6 bg-[var(--surface-alt)] flex items-center justify-center overflow-hidden border-b border-[var(--hairline)]">
-        {/* Subtle dot pattern background */}
-        <div 
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(var(--text-3) 1px, transparent 1px)",
-            backgroundSize: "16px 16px",
-          }}
-        />
 
         {/* ATS-Safe Badge */}
         {template.isAtsSafe && (

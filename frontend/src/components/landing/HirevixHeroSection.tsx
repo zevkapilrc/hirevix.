@@ -204,17 +204,8 @@ export default function HirevixHeroSection() {
       {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
       <HeroPatternOverlay opacity={0.18} />
 
-      {/* Ambient background architectural glow blending Burgundy, Champagne Gold, and Emerald */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-gradient-to-b from-[#6941F5]/12 via-[#D97706]/8 to-[#10B981]/6 blur-[140px] pointer-events-none -z-10" />
-      
-      {/* Subtle fine dot grid */}
-      <div
-        className="absolute inset-0 opacity-[0.025] pointer-events-none -z-10"
-        style={{
-          backgroundImage: "radial-gradient(#111827 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      {/* Ambient background architectural glow blending Sapphire, Indigo & Warm Pearl */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-gradient-to-b from-[#2563EB]/10 via-[#8064D8]/8 to-[#38BDF8]/6 blur-[140px] pointer-events-none -z-10" />
 
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Top Social Trust Bar */}

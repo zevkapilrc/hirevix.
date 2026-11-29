@@ -56,19 +56,10 @@ export default function CareerOSHeroSection() {
 
       {/* Ambient gradient mesh background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#6941F5]/5 via-[#6366F1]/5 to-transparent blur-[80px]" />
-        <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-[#6941F5]/5 via-[#E6ECF7]/30 to-transparent blur-[60px]" />
-        <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] rounded-full bg-[#6941F5]/3 blur-[100px]" />
+        <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#2563EB]/8 via-[#6366F1]/6 to-transparent blur-[80px]" />
+        <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-[#38BDF8]/8 via-[#E6ECF7]/35 to-transparent blur-[60px]" />
+        <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] rounded-full bg-[#8064D8]/4 blur-[100px]" />
       </div>
-
-      {/* Subtle dot pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(circle, #51607A 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }}
-      />
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Trust Pill */}

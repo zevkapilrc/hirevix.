@@ -88,9 +88,6 @@ export function CareerIntelligenceNetwork() {
   return (
     <div className="relative w-full aspect-[4/3] max-h-[380px] rounded-3xl bg-gradient-to-b from-white to-slate-50/80 border border-slate-200/80 p-4 shadow-sm overflow-hidden select-none font-sans">
       
-      {/* Background Soft Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#120D2B_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] pointer-events-none" />
-
       {/* Ambient Core Radial Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#120D2B]/5 rounded-full blur-3xl pointer-events-none" />
 

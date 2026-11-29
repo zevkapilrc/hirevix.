@@ -126,9 +126,9 @@ export function HomePricingSection() {
             </div>
           </div>
 
-          {/* Tier 2: Pro Candidate (Flagship Obsidian Centerpiece + Royal Lavender Primary CTA) */}
+          {/* Tier 2: Pro Candidate (Flagship Obsidian Centerpiece + Dotted Dark Texture + Royal Lavender CTA) */}
           <div
-            className={`relative rounded-2xl bg-[#0F172A] text-white p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 overflow-hidden ${
+            className={`relative rounded-2xl bg-hirevix-dotted-dark text-white p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 overflow-hidden ${
               focusMode === "individual"
                 ? "border-2 border-[#38BDF8]/55 shadow-[0_28px_72px_-16px_rgba(15,23,42,0.42)] lg:-translate-y-1.5"
                 : "border border-[#334155] shadow-[0_20px_48px_-14px_rgba(15,23,42,0.32)]"
@@ -139,7 +139,7 @@ export function HomePricingSection() {
               aria-hidden="true"
               className="pointer-events-none absolute top-0 left-0 right-0 h-[2px]"
               style={{
-                background: "linear-gradient(90deg, transparent 5%, #38BDF8 35%, #10B981 65%, transparent 95%)",
+                background: "linear-gradient(90deg, transparent 5%, #38BDF8 35%, #8064D8 65%, transparent 95%)",
               }}
             />
 
