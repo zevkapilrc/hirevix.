@@ -847,6 +847,48 @@ export const adminService = {
     if (!res.ok) throw new Error("Failed to load financial audit logs");
     return res.json();
   },
+
+  // ── PRIVACY & COOKIE GOVERNANCE ──
+  async getPrivacyGovernance(limit: number = 25): Promise<{
+    config: {
+      policy_version: string;
+      consent_version: number;
+      expiration_days: number;
+      categories: any[];
+      updated_by: string;
+      updated_at?: string;
+    };
+    statistics: {
+      total_records: number;
+      accepted_all_count: number;
+      rejected_optional_count: number;
+      custom_count: number;
+      opt_in_rates: Record<string, number>;
+    };
+    recent_records: any[];
+    audit_logs: any[];
+  }> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/privacy/overview?limit=${limit}`);
+    if (!res.ok) throw new Error("Failed to load cookie & privacy governance overview");
+    return res.json();
+  },
+
+  async updatePrivacyGovernance(payload: {
+    policy_version?: string;
+    expiration_days?: number;
+    categories_config?: any[];
+    reason?: string;
+  }): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/privacy/config`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Failed to update cookie configuration" }));
+      throw new Error(err.detail || "Failed to update cookie configuration");
+    }
+    return res.json();
+  },
 };
 
 export default adminService;

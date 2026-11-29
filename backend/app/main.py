@@ -27,6 +27,7 @@ from .routes import (
     dashboard,
     recommendations,
     contact,
+    privacy,
 )
 from .routes import career_intelligence
 from .routes import career_dna
@@ -231,6 +232,10 @@ def create_app() -> FastAPI:
     # ── Contact Us System ──────────────────────────────────────
     app.include_router(contact.router, prefix="/api/v1/contact", tags=["contact"])
     app.include_router(contact.router, prefix="/api/contact", tags=["contact-legacy"])
+
+    # ── Privacy & Cookie Consent Governance ────────────────────
+    app.include_router(privacy.router, prefix="/api/v1/privacy", tags=["privacy"])
+    app.include_router(privacy.router, prefix="/api/privacy", tags=["privacy-legacy"])
 
     return app
 

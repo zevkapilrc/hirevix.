@@ -3,10 +3,12 @@ import "@/app/globals.css";
 import { ReactNode } from "react";
 import { fontSatoshi, fontGeneralSans, fontGeistMono, fontHand } from "@/src/styles/fonts";
 import ThemeProvider from "@/src/components/shared/ThemeProvider";
+import { ConsentProvider } from "@/src/context/ConsentContext";
 import { FirebaseAuthProvider } from "@/src/context/FirebaseAuthContext";
 import { ResumeProvider } from "@/src/context/ResumeContext";
 import HelixAIPanel from "@/src/components/layout/HelixAIPanel";
 import { MobileBottomNav } from "@/src/components/layout/MobileBottomNav";
+import { CookieConsentManager } from "@/src/components/privacy/CookieConsentManager";
 import ScrollToTopOnNavigation from "@/src/components/shared/ScrollToTopOnNavigation";
 import { GlobalCommandCenterUniversal } from "@/src/components/shared/GlobalCommandCenter";
 import { SmoothScrollProvider, ScrollProgressBar } from "@/lib/motion";
@@ -77,19 +79,22 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <ScrollToTopOnNavigation />
-        <ThemeProvider>
-          <FirebaseAuthProvider>
-            <ResumeProvider>
-              <SmoothScrollProvider>
-                {children}
-                <GlobalStatusToaster />
-                <GlobalCommandCenterUniversal />
-                <HelixAIPanel />
-                <MobileBottomNav />
-              </SmoothScrollProvider>
-            </ResumeProvider>
-          </FirebaseAuthProvider>
-        </ThemeProvider>
+        <ConsentProvider>
+          <ThemeProvider>
+            <FirebaseAuthProvider>
+              <ResumeProvider>
+                <SmoothScrollProvider>
+                  {children}
+                  <GlobalStatusToaster />
+                  <GlobalCommandCenterUniversal />
+                  <HelixAIPanel />
+                  <MobileBottomNav />
+                  <CookieConsentManager />
+                </SmoothScrollProvider>
+              </ResumeProvider>
+            </FirebaseAuthProvider>
+          </ThemeProvider>
+        </ConsentProvider>
       </body>
     </html>
   );

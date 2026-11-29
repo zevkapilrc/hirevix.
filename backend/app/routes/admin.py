@@ -2196,3 +2196,249 @@ async def update_admin_contact_request(
         "data": updated.to_dict()
     }
 
+
+# ── 12. SUPER ADMIN COOKIE & PRIVACY GOVERNANCE ──
+
+class UpdateCookieGovernancePayload(BaseModel):
+    policy_version: Optional[str] = None
+    expiration_days: Optional[int] = None
+    categories_config: Optional[List[Dict[str, Any]]] = None
+    reason: Optional[str] = "Administrative privacy policy update"
+
+
+@router.get("/privacy/overview")
+async def get_admin_cookie_governance(
+    limit: int = Query(25, ge=1, le=100),
+    admin: AdminUserRecord = Depends(require_permission("platform.config.manage")),
+    db: Session = Depends(get_db),
+):
+    """
+    Super Admin only: Inspect active cookie categories, policy version, aggregate opt-in telemetry,
+    pseudonymized consent records (no PII), and configuration audit trail.
+    """
+    from ..models.cookie_consent import (
+        CookiePolicyConfig,
+        CookieConsentRecord,
+        CookieConfigAuditLog,
+        get_default_cookie_categories,
+        DEFAULT_POLICY_VERSION,
+        DEFAULT_CONSENT_SCHEMA_VERSION,
+        DEFAULT_EXPIRATION_DAYS,
+    )
+
+    cfg = db.query(CookiePolicyConfig).filter_by(key="default").first()
+    if not cfg:
+        cfg = CookiePolicyConfig(
+            key="default",
+            policy_version=DEFAULT_POLICY_VERSION,
+            consent_version=DEFAULT_CONSENT_SCHEMA_VERSION,
+            expiration_days=DEFAULT_EXPIRATION_DAYS,
+            categories_config=get_default_cookie_categories(),
+            updated_by="system",
+        )
+        db.add(cfg)
+        db.commit()
+        db.refresh(cfg)
+
+    total_records = db.query(CookieConsentRecord).count()
+    accepted_all_count = db.query(CookieConsentRecord).filter(CookieConsentRecord.status == "accepted_all").count()
+    rejected_count = db.query(CookieConsentRecord).filter(CookieConsentRecord.status.in_(["rejected_optional", "withdrawn"])).count()
+    custom_count = db.query(CookieConsentRecord).filter(CookieConsentRecord.status == "custom").count()
+
+    functional_opt_in = db.query(CookieConsentRecord).filter(CookieConsentRecord.functional == True).count()
+    analytics_opt_in = db.query(CookieConsentRecord).filter(CookieConsentRecord.analytics == True).count()
+    performance_opt_in = db.query(CookieConsentRecord).filter(CookieConsentRecord.performance == True).count()
+    marketing_opt_in = db.query(CookieConsentRecord).filter(CookieConsentRecord.marketing == True).count()
+
+    def _pct(part: int) -> float:
+        return round((part / total_records) * 100, 1) if total_records > 0 else 0.0
+
+    recent_records = (
+        db.query(CookieConsentRecord)
+        .order_by(CookieConsentRecord.created_at.desc())
+        .limit(limit)
+        .all()
+    )
+    sanitized_records = [
+        {
+            "id": rec.id,
+            "consent_id_prefix": f"{(rec.consent_id or '')[:10]}...",
+            "policy_version": rec.policy_version,
+            "consent_version": rec.consent_version,
+            "status": rec.status,
+            "necessary": True,
+            "functional": bool(rec.functional),
+            "analytics": bool(rec.analytics),
+            "performance": bool(rec.performance),
+            "marketing": bool(rec.marketing),
+            "source": rec.source,
+            "created_at": rec.created_at.isoformat() if rec.created_at else None,
+            "expires_at": rec.expires_at.isoformat() if rec.expires_at else None,
+        }
+        for rec in recent_records
+    ]
+
+    audit_entries = (
+        db.query(CookieConfigAuditLog)
+        .order_by(CookieConfigAuditLog.created_at.desc())
+        .limit(25)
+        .all()
+    )
+
+    return {
+        "config": {
+            "policy_version": cfg.policy_version,
+            "consent_version": cfg.consent_version,
+            "expiration_days": cfg.expiration_days,
+            "categories": cfg.categories_config or get_default_cookie_categories(),
+            "updated_by": cfg.updated_by,
+            "updated_at": cfg.updated_at.isoformat() if cfg.updated_at else None,
+        },
+        "statistics": {
+            "total_records": total_records,
+            "accepted_all_count": accepted_all_count,
+            "rejected_optional_count": rejected_count,
+            "custom_count": custom_count,
+            "opt_in_rates": {
+                "necessary": 100.0,
+                "functional": _pct(functional_opt_in),
+                "analytics": _pct(analytics_opt_in),
+                "performance": _pct(performance_opt_in),
+                "marketing": _pct(marketing_opt_in),
+            },
+        },
+        "recent_records": sanitized_records,
+        "audit_logs": [
+            {
+                "id": entry.id,
+                "admin_email": entry.admin_email,
+                "action": entry.action,
+                "previous_version": entry.previous_version,
+                "new_version": entry.new_version,
+                "details": entry.details,
+                "created_at": entry.created_at.isoformat() if entry.created_at else None,
+            }
+            for entry in audit_entries
+        ],
+    }
+
+
+@router.post("/privacy/config")
+async def update_admin_cookie_governance(
+    payload: UpdateCookieGovernancePayload,
+    request: Request,
+    admin: AdminUserRecord = Depends(require_permission("platform.config.manage")),
+    db: Session = Depends(get_db),
+):
+    """
+    Super Admin only: Update cookie policy version, expiration, or category disclosures.
+    Audits every mutation immutably. Never modifies individual user consent records.
+    """
+    from datetime import timezone
+    from ..models.cookie_consent import (
+        CookiePolicyConfig,
+        CookieConfigAuditLog,
+        get_default_cookie_categories,
+        DEFAULT_POLICY_VERSION,
+        DEFAULT_CONSENT_SCHEMA_VERSION,
+        DEFAULT_EXPIRATION_DAYS,
+    )
+
+    cfg = db.query(CookiePolicyConfig).filter_by(key="default").first()
+    if not cfg:
+        cfg = CookiePolicyConfig(
+            key="default",
+            policy_version=DEFAULT_POLICY_VERSION,
+            consent_version=DEFAULT_CONSENT_SCHEMA_VERSION,
+            expiration_days=DEFAULT_EXPIRATION_DAYS,
+            categories_config=get_default_cookie_categories(),
+            updated_by="system",
+        )
+        db.add(cfg)
+        db.commit()
+        db.refresh(cfg)
+
+    prev_version = cfg.policy_version
+    before_state = {
+        "policy_version": cfg.policy_version,
+        "expiration_days": cfg.expiration_days,
+    }
+
+    if payload.policy_version is not None:
+        clean_ver = payload.policy_version.strip()
+        if not clean_ver or len(clean_ver) > 32:
+            raise HTTPException(status_code=400, detail="Invalid policy_version format.")
+        cfg.policy_version = clean_ver
+
+    if payload.expiration_days is not None:
+        exp_days = int(payload.expiration_days)
+        if exp_days < 30 or exp_days > 365:
+            raise HTTPException(status_code=400, detail="expiration_days must be between 30 and 365.")
+        cfg.expiration_days = exp_days
+
+    if payload.categories_config is not None:
+        if not isinstance(payload.categories_config, list) or len(payload.categories_config) != 5:
+            raise HTTPException(status_code=400, detail="All 5 canonical cookie categories must be present.")
+        required_ids = {"necessary", "functional", "analytics", "performance", "marketing"}
+        provided_ids = {str(c.get("id")) for c in payload.categories_config if isinstance(c, dict)}
+        if provided_ids != required_ids:
+            raise HTTPException(status_code=400, detail="Category IDs must match canonical cookie categories.")
+        # Enforce strictly necessary invariant
+        sanitized_categories = []
+        for c in payload.categories_config:
+            entry = dict(c)
+            if entry.get("id") == "necessary":
+                entry["required"] = True
+                entry["default_enabled"] = True
+            else:
+                entry["required"] = False
+            sanitized_categories.append(entry)
+        cfg.categories_config = sanitized_categories
+
+    cfg.updated_by = admin.email
+    cfg.updated_at = datetime.now(timezone.utc)
+
+    audit_entry = CookieConfigAuditLog(
+        admin_email=admin.email,
+        action="UPDATE_COOKIE_GOVERNANCE_CONFIG",
+        previous_version=prev_version,
+        new_version=cfg.policy_version,
+        details=payload.reason or "Updated cookie policy & category disclosures",
+        before_state=before_state,
+        after_state={
+            "policy_version": cfg.policy_version,
+            "expiration_days": cfg.expiration_days,
+        },
+        ip_address=request.client.host if request and request.client else "unknown",
+    )
+    db.add(audit_entry)
+    db.commit()
+    db.refresh(cfg)
+
+    log_admin_audit(
+        db=db,
+        admin_email=admin.email,
+        action="UPDATE_COOKIE_GOVERNANCE_CONFIG",
+        target_type="PRIVACY_CONFIG",
+        target_id="GLOBAL",
+        details=f"Updated cookie policy configuration from v{prev_version} to v{cfg.policy_version}",
+        before_state=before_state,
+        after_state={"policy_version": cfg.policy_version, "expiration_days": cfg.expiration_days},
+        ip_address=request.client.host if request and request.client else None,
+        user_agent=request.headers.get("User-Agent") if request else None,
+        status="SUCCESS",
+    )
+
+    return {
+        "success": True,
+        "config": {
+            "policy_version": cfg.policy_version,
+            "consent_version": cfg.consent_version,
+            "expiration_days": cfg.expiration_days,
+            "categories": cfg.categories_config,
+            "updated_by": cfg.updated_by,
+            "updated_at": cfg.updated_at.isoformat() if cfg.updated_at else None,
+        },
+    }
+
+

@@ -26,6 +26,7 @@ import {
   Activity,
   ChevronRight,
   ShieldAlert,
+  Cookie,
 } from "lucide-react";
 import { HirevixLogo } from "@/src/components/shared/HirevixLogo";
 import { adminService } from "@/src/lib/services/adminService";
@@ -81,6 +82,7 @@ const SUPER_ADMIN_NAVIGATION: NavGroup[] = [
     items: [
       { label: "System Telemetry", href: "/admin/system-health", icon: Activity },
       { label: "AI Engine Telemetry", href: "/admin/ai", icon: Cpu },
+      { label: "Cookie Governance", href: "/admin/privacy", icon: Cookie },
       { label: "Admins & Roles", href: "/admin/admins", icon: ShieldCheck },
     ],
   },

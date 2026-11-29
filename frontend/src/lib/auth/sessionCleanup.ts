@@ -73,11 +73,17 @@ export function purgeClientSessionData(): void {
         sessionStorage.removeItem(key);
       }
 
-      // Dynamically remove all keys matching analysis pattern
+      // Dynamically remove user-scoped analysis caches only.
+      // Privacy & cookie consent (`hirevix_consent_preferences_v1`, `hirevix_cookie_consent`)
+      // are intentionally preserved across login/logout per DPDPA / ePrivacy continuity rules.
       const keysToRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && (k.startsWith("hirevix_analysis_") || k.startsWith("hv_") || k.includes("user_profile"))) {
+        if (
+          k &&
+          k !== "hirevix_consent_preferences_v1" &&
+          (k.startsWith("hirevix_analysis_") || k.startsWith("hv_") || k.includes("user_profile"))
+        ) {
           keysToRemove.push(k);
         }
       }

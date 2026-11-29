@@ -4,12 +4,14 @@ import React from "react";
 import Link from "next/link";
 import { ShieldCheck, Lock, Globe } from "lucide-react";
 import { HirevixLogo } from "@/src/components/ui/HirevixLogo";
+import { useCookieConsent } from "@/src/context/ConsentContext";
 
 /**
- * HirevixFooter — Airy Lavender-Tinted (#F7F6FC) Editorial Footer
+ * HirevixFooter — Airy Gallery Editorial Footer
  */
 export function HirevixFooter() {
   const year = new Date().getFullYear();
+  const { openPreferences } = useCookieConsent();
 
   return (
     <footer className="bg-[#F8FAFC] text-[#0F172A] border-t border-[#E2E8F0]">
@@ -140,6 +142,21 @@ export function HirevixFooter() {
                 <Link href="/privacy" className="text-[#475569] hover:text-[#0F172A] transition-colors no-underline">
                   Privacy Policy
                 </Link>
+              </li>
+              <li>
+                <Link href="/cookies" className="text-[#475569] hover:text-[#0F172A] transition-colors no-underline">
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openPreferences}
+                  data-testid="footer-manage-cookies"
+                  className="text-left text-[#475569] hover:text-[#8064D8] transition-colors bg-transparent border-none p-0 text-[13px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8064D8] rounded"
+                >
+                  Manage Cookie Preferences
+                </button>
               </li>
               <li>
                 <Link href="/terms" className="text-[#475569] hover:text-[#0F172A] transition-colors no-underline">

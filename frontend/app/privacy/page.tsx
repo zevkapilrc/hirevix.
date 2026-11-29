@@ -9,6 +9,7 @@ import {
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { useCookieConsent } from "@/src/context/ConsentContext";
 
 const PRIVACY_SECTIONS = [
   { id: "information-we-collect", title: "1. Information We Collect" },
@@ -27,6 +28,7 @@ const PRIVACY_SECTIONS = [
 ];
 
 export default function PrivacyPolicyPage() {
+  const { openPreferences } = useCookieConsent();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeSection, setActiveSection] = useState("information-we-collect");
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -96,7 +98,7 @@ export default function PrivacyPolicyPage() {
           </p>
 
           <div className="pt-2 text-xs font-mono text-slate-400">
-            Last Updated: <strong className="text-slate-700">July 2026</strong>
+            Last Updated: <strong className="text-slate-700">November 2026</strong>
           </div>
         </div>
       </header>
@@ -193,11 +195,25 @@ export default function PrivacyPolicyPage() {
           {/* SECTION 5 */}
           <section id="cookies" className="space-y-4 border-b border-slate-100 pb-10">
             <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
-              5. Cookies & Local Storage
+              5. Cookies &amp; Local Storage
             </h2>
             <p>
-              We use essential cookies and browser local storage (`localStorage`) to preserve your active session token, application tracker memory, and workspace state across browser sessions.
+              Hyrevix uses Strictly Necessary cookies (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">hirevix_session</code>, <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">hv_admin_jwt</code>, <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">hirevix_cookie_consent</code>, and NextAuth CSRF tokens) alongside workspace <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> to keep sessions secure and isolate resume workspace state.
             </p>
+            <p>
+              Optional Functional, Analytics, Performance, and Marketing cookies remain disabled by default until you explicitly grant consent via our Cookie Preference Center. You may review the exact cookie inventory in our{" "}
+              <Link href="/cookies" className="text-[#8064D8] font-semibold underline">
+                Cookie Policy
+              </Link>{" "}
+              or withdraw consent anytime.
+            </p>
+            <button
+              type="button"
+              onClick={openPreferences}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-semibold cursor-pointer border-none transition-colors"
+            >
+              Manage Cookie Preferences
+            </button>
           </section>
 
           {/* SECTION 6 */}
@@ -206,13 +222,14 @@ export default function PrivacyPolicyPage() {
               6. Third-Party Services
             </h2>
             <p>
-              We integrate with trusted third-party infrastructure providers to operate Hyrevix efficiently:
+              We integrate with trusted infrastructure and billing providers to operate Hyrevix reliably:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
-              <li><strong>Firebase Authentication:</strong> Secure user identity verification.</li>
-              <li><strong>Hyrevix Neural AI Engine:</strong> Secure AI text analysis and STAR rewriting.</li>
-              <li><strong>Adzuna & JSearch APIs:</strong> Live global job search listings.</li>
-              <li><strong>Vercel Cloud Infrastructure:</strong> High-speed hosting and edge deployment.</li>
+              <li><strong>Firebase Authentication &amp; NextAuth:</strong> Secure user identity verification and OAuth sign-in.</li>
+              <li><strong>Cashfree Checkout &amp; UPI Verification:</strong> Encrypted transaction execution and verification when upgrading plans.</li>
+              <li><strong>AI Inference Providers:</strong> Configured LLM endpoints (Gemini, Groq, OpenAI, OpenRouter) used strictly on demand for resume parsing and career simulations.</li>
+              <li><strong>Adzuna &amp; JSearch APIs:</strong> Live global job search listings.</li>
+              <li><strong>Google Analytics 4 (Consent-Gated Only):</strong> Only loaded if configured by the operator and explicitly consented under Analytics Cookies.</li>
             </ul>
           </section>
 
@@ -248,9 +265,9 @@ export default function PrivacyPolicyPage() {
               Regardless of your location, you hold full ownership of your data:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
-              <li>Right to access and inspect your personal data.</li>
-              <li>Right to request correction or deletion of your profile history.</li>
-              <li>Right to export stored resume files in standard formats.</li>
+              <li>Right to withdraw or update optional cookie and telemetry consent at any time without impacting core access.</li>
+              <li>Right to access, correct, or request erasure of your personal data under applicable frameworks including India DPDPA 2023 and GDPR.</li>
+              <li>Right to export stored resume files and candidate workspace records in standard formats.</li>
             </ul>
           </section>
 

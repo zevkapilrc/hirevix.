@@ -22,7 +22,9 @@ import {
   Bookmark,
   ShieldCheck,
   Briefcase,
+  Cookie,
 } from "lucide-react";
+import { useCookieConsent } from "@/src/context/ConsentContext";
 import { CommandPalette } from "@/src/components/navigation/CommandPalette";
 import { motion, AnimatePresence } from "framer-motion";
 import { HirevixLogo } from "@/components/ui/HirevixLogo";
@@ -102,6 +104,7 @@ export function MarketingNavbar({
 }) {
   const pathname = usePathname() || "/";
   const { user, signOut } = useFirebaseAuth();
+  const { openPreferences } = useCookieConsent();
   const authStoreUser = useAuthStore((s) => s.user);
   const unreadCount = useNotificationStore((s) => s.unreadCount || 0);
 
@@ -732,6 +735,29 @@ export function MarketingNavbar({
                   </div>
                   <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
                 </Link>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openPreferences();
+                  }}
+                  data-testid="mobile-profile-manage-cookies"
+                  className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-[#F8FAFC] text-left bg-transparent border-none transition-colors min-h-[52px] cursor-pointer"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#F4F1FC] text-[#8064D8] flex items-center justify-center shrink-0">
+                    <Cookie className="w-4 h-4" />
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[13px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      Cookie Preferences
+                    </span>
+                    <span className="block text-[11px] text-[#64748B] mt-0.5">
+                      Manage privacy choices &amp; optional tracking
+                    </span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                </button>
               </div>
 
               {/* Tablet (1024-1279px) Explore Modules Strip where bottom dock hides */}

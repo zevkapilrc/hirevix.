@@ -27,6 +27,7 @@ import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useSavedJobsStore } from "@/src/store/useSavedJobsStore";
 import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
+import { useCookieConsent } from "@/src/context/ConsentContext";
 import toast from "react-hot-toast";
 
 type SettingsSection = "general" | "security" | "privacy";
@@ -54,6 +55,7 @@ export function HirevixSettingsView() {
   const urlTab = searchParams?.get("tab");
 
   const { user, sendResetEmail, signOut } = useFirebaseAuth();
+  const { openPreferences, categories, policyConfig, consent } = useCookieConsent();
   const profile = useCareerProfileStore((s) => s.profile);
   const updateProfileSection = useCareerProfileStore((s) => s.updateProfileSection);
   const resetForNewResume = useCareerProfileStore((s) => s.resetForNewResume);
@@ -489,6 +491,47 @@ export function HirevixSettingsView() {
                       <span>Manage Passport</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </Link>
+                  </div>
+
+                  {/* Cookie & Telemetry Consent Preferences */}
+                  <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold text-[#0F172A]">
+                          Cookie &amp; Telemetry Preferences
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[10px] font-mono text-[#475569]">
+                          Policy v{policyConfig.policyVersion}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-[#51607A]">
+                        Status:{" "}
+                        <strong className="text-[#0F172A] capitalize">
+                          {consent?.status ? consent.status.replace(/_/g, " ") : "Essential Only"}
+                        </strong>{" "}
+                        &middot; Functional: {categories.functional ? "On" : "Off"} &middot; Analytics:{" "}
+                        {categories.analytics ? "On" : "Off"} &middot; Performance:{" "}
+                        {categories.performance ? "On" : "Off"} &middot; Marketing:{" "}
+                        {categories.marketing ? "On" : "Off"}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Link
+                        href="/cookies"
+                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-semibold no-underline"
+                      >
+                        <span>Policy</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={openPreferences}
+                        data-testid="settings-manage-cookies"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white font-semibold cursor-pointer border-none"
+                      >
+                        <Sliders className="w-3.5 h-3.5" />
+                        <span>Manage Cookies</span>
+                      </button>
+                    </div>
                   </div>
 
                   {/* Export JSON */}

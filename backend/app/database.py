@@ -80,6 +80,11 @@ def init_db() -> None:
         from .models.helix import (
             HelixConversation, HelixMessageRecord, HelixToolAudit
         )
+        from .models.cookie_consent import (
+            CookiePolicyConfig, CookieConsentRecord, CookieConfigAuditLog,
+            get_default_cookie_categories, DEFAULT_POLICY_VERSION,
+            DEFAULT_CONSENT_SCHEMA_VERSION, DEFAULT_EXPIRATION_DAYS,
+        )
     except Exception as import_err:
         print(f"[DB Init Notice] Model pre-import: {import_err}")
 
@@ -115,6 +120,32 @@ def init_db() -> None:
                 print(f"[DB Init] Synced payment_config.qr_image_url to {default_qr}")
     except Exception as cfg_init_err:
         print(f"[DB Init Notice] PaymentConfig bootstrap: {cfg_init_err}")
+
+    # 1c. Ensure default cookie_policy_config row exists
+    try:
+        from .models.cookie_consent import (
+            CookiePolicyConfig,
+            get_default_cookie_categories,
+            DEFAULT_POLICY_VERSION,
+            DEFAULT_CONSENT_SCHEMA_VERSION,
+            DEFAULT_EXPIRATION_DAYS,
+        )
+        with SessionLocal() as db_session:
+            cookie_cfg = db_session.query(CookiePolicyConfig).filter_by(key="default").first()
+            if not cookie_cfg:
+                cookie_cfg = CookiePolicyConfig(
+                    key="default",
+                    policy_version=DEFAULT_POLICY_VERSION,
+                    consent_version=DEFAULT_CONSENT_SCHEMA_VERSION,
+                    expiration_days=DEFAULT_EXPIRATION_DAYS,
+                    categories_config=get_default_cookie_categories(),
+                    updated_by="system",
+                )
+                db_session.add(cookie_cfg)
+                db_session.commit()
+                print(f"[DB Init] Bootstrapped default cookie_policy_config v{DEFAULT_POLICY_VERSION}")
+    except Exception as cookie_init_err:
+        print(f"[DB Init Notice] CookiePolicyConfig bootstrap: {cookie_init_err}")
 
     # 2. Schema migration check: ensure 'role' column exists on 'users' table
     try:
