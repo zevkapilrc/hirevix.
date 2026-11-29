@@ -26,6 +26,9 @@ import {
   Target,
   LogIn,
   ArrowRight,
+  ArrowUpRight,
+  ChevronRight,
+  BookOpen,
   Video,
 } from "lucide-react";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
@@ -42,7 +45,28 @@ export function MobileBottomNav() {
 
   const [moreSheetOpen, setMoreSheetOpen] = useState(false);
   const [uploadSheetOpen, setUploadSheetOpen] = useState(false);
+  const [latestScan, setLatestScan] = useState<{ score: number; role: string } | null>(null);
   const isAuthenticated = Boolean(user || authStoreUser);
+
+  // Sync latest local scan telemetry when opening the More command sheet
+  useEffect(() => {
+    if (!moreSheetOpen || typeof window === "undefined") return;
+    try {
+      const raw = localStorage.getItem("hirevix_analysis_latest");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const score = Math.round(parsed?.overallScore || parsed?.atsScore || 0);
+        if (score > 0) {
+          setLatestScan({
+            score,
+            role: (parsed?.detectedRole || parsed?.specialization || "Resume Verified") as string,
+          });
+        }
+      }
+    } catch {
+      // Ignore storage parse error
+    }
+  }, [moreSheetOpen]);
 
   // Close overlays smoothly on navigation
   useEffect(() => {
@@ -278,199 +302,298 @@ export function MobileBottomNav() {
         onClose={() => setUploadSheetOpen(false)}
       />
 
-      {/* ── Slide-Up "More" Sheet (Interview Spotlight + Tools + Account) ── */}
+      {/* ── Slide-Up Luxury "More" Sheet (Executive Career OS Command Suite) ── */}
       {moreSheetOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Interview and Career Tools Menu"
           data-testid="mobile-more-sheet"
-          className="lg:hidden fixed inset-0 z-[1000] bg-[#0F172A]/55 backdrop-blur-sm flex flex-col justify-end animate-in fade-in duration-150"
+          className="lg:hidden fixed inset-0 z-[1000] bg-[#090D16]/60 backdrop-blur-md flex flex-col justify-end animate-in fade-in duration-150"
           onClick={() => setMoreSheetOpen(false)}
         >
           <div
-            className="bg-white dark:bg-[#0F172A] rounded-t-3xl border-t border-[#E2E8F0] dark:border-white/10 p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[86vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom duration-200"
+            className="bg-white dark:bg-[#0B0F19] rounded-t-[28px] border-t border-white/80 dark:border-white/10 px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] max-h-[89vh] overflow-y-auto shadow-[0_-24px_64px_rgba(15,23,42,0.24)] animate-in slide-in-from-bottom duration-200"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-12 h-1.5 bg-[#CBD5E1] dark:bg-white/20 rounded-full mx-auto mb-4" />
+            {/* Tactile Sheet Handle */}
+            <div className="w-10 h-1 bg-[#CBD5E1] dark:bg-white/20 rounded-full mx-auto mb-3.5" />
 
-            <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E2E8F0] dark:border-white/10">
-              <div>
-                <h3 className="text-sm font-bold text-[#0F172A] dark:text-white m-0">
+            {/* Executive Header */}
+            <div className="flex items-start justify-between gap-3 pb-3.5 mb-4 border-b border-[#F1F5F9] dark:border-white/10">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 mb-0.5">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
+                    Hirevix Career OS
+                  </span>
+                  {latestScan && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      <span>ATS {latestScan.score}%</span>
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-[17px] font-extrabold tracking-tight text-[#0F172A] dark:text-white m-0 leading-snug">
                   Interview &amp; Career Suite
                 </h3>
-                <p className="text-[11px] text-[#64748B] m-0">
-                  Direct access to HR practice, diagnostics &amp; tools
+                <p className="text-[11.5px] text-[#64748B] m-0 mt-0.5">
+                  Voice interviewer, 28-point diagnostics &amp; growth tools
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setMoreSheetOpen(false)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full hover:bg-[#F1F5F9] dark:hover:bg-white/5 text-[#64748B] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F8FAFC] hover:bg-[#F1F5F9] dark:bg-white/5 dark:hover:bg-white/10 border border-[#E2E8F0] dark:border-white/10 text-[#475569] dark:text-slate-300 cursor-pointer shrink-0 transition-colors"
                 aria-label="Close menu"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
 
-            {/* Featured Primary Destination: 1-on-1 AI HR Interview */}
-            <div className="mb-4 rounded-2xl bg-[#0F172A] text-white p-4 space-y-3 shadow-md">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-[#E11D48] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Video size={18} />
+            {/* Featured Hero Spotlight: 1-on-1 AI HR Interview */}
+            <div className="relative overflow-hidden mb-4 rounded-[22px] bg-[#0B0F19] text-white p-4 shadow-[0_14px_34px_rgba(15,23,42,0.24)] ring-1 ring-white/10">
+              {/* Subtle Ambient Specular Glows */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -left-10 w-36 h-36 rounded-full bg-[#E11D48]/20 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-12 -right-8 w-40 h-40 rounded-full bg-[#0284C7]/20 blur-2xl"
+              />
+
+              <div className="relative space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.13em] text-emerald-400">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                    </span>
+                    <span>Adaptive Voice AI</span>
                   </span>
-                  <div>
-                    <div className="text-sm font-bold text-white">1-on-1 AI HR Interview</div>
-                    <div className="text-[11px] text-[#CBD5E1]">
-                      Live adaptive calls &amp; STAR debrief
+                  <span className="text-[10px] font-semibold text-slate-300 bg-white/10 border border-white/10 px-2 py-0.5 rounded-full">
+                    STAR Rubric
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#F43F5E] to-[#E11D48] text-white flex items-center justify-center shrink-0 shadow-[0_8px_20px_rgba(225,29,72,0.36)]">
+                      <Video size={20} />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[15px] font-extrabold tracking-tight text-white truncate">
+                        1-on-1 AI HR Interview
+                      </div>
+                      <div className="text-[11.5px] text-slate-300/90 leading-snug">
+                        Live mock calls &amp; structured debrief
+                      </div>
                     </div>
                   </div>
+                  <Link
+                    href="/interview"
+                    onClick={() => setMoreSheetOpen(false)}
+                    className="px-4 py-2.5 min-h-[40px] rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold inline-flex items-center gap-1 no-underline shrink-0 shadow-[0_8px_20px_rgba(128,100,216,0.45)] active:scale-95 transition-all"
+                  >
+                    <span>Start</span>
+                    <ArrowRight size={13} />
+                  </Link>
                 </div>
-                <Link
-                  href="/interview"
-                  onClick={() => setMoreSheetOpen(false)}
-                  className="px-3.5 py-2 min-h-[38px] rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold inline-flex items-center gap-1 no-underline shrink-0"
-                >
-                  <span>Start</span>
-                  <ArrowRight size={13} />
-                </Link>
+
+                <div className="grid grid-cols-2 gap-1.5 bg-white/[0.06] border border-white/10 rounded-xl p-1">
+                  <Link
+                    href="/interview/mock"
+                    onClick={() => setMoreSheetOpen(false)}
+                    className="min-h-[36px] py-1.5 px-2.5 rounded-lg hover:bg-white/10 text-[11.5px] font-semibold text-white flex items-center justify-center gap-1.5 no-underline transition-colors"
+                  >
+                    <Mic size={13} className="text-amber-400 shrink-0" />
+                    <span>Mock Arena</span>
+                  </Link>
+                  <Link
+                    href="/interview/questions"
+                    onClick={() => setMoreSheetOpen(false)}
+                    className="min-h-[36px] py-1.5 px-2.5 rounded-lg hover:bg-white/10 text-[11.5px] font-semibold text-white flex items-center justify-center gap-1.5 no-underline transition-colors"
+                  >
+                    <BookOpen size={13} className="text-sky-400 shrink-0" />
+                    <span>Question Bank</span>
+                  </Link>
+                </div>
               </div>
-              <div className="flex items-center gap-2 pt-1 border-t border-white/10">
+            </div>
+
+            {/* Section 1: Core Workspace Elevated Bento Cards */}
+            <div className="mb-4">
+              <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#64748B] px-1 mb-2">
+                Core Workspace
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
                 <Link
-                  href="/interview/mock"
+                  href="/resume/builder"
                   onClick={() => setMoreSheetOpen(false)}
-                  className="flex-1 py-2 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-white text-center no-underline"
+                  className="group relative flex flex-col justify-between p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-[0_4px_14px_rgba(15,23,42,0.04)] hover:border-[#CBD5E1] no-underline min-h-[86px] transition-all active:scale-[0.98]"
                 >
-                  Mock Arena
+                  <div className="flex items-start justify-between">
+                    <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#DBEAFE] flex items-center justify-center shrink-0">
+                      <FileText size={17} />
+                    </div>
+                    <ArrowUpRight size={15} className="text-[#94A3B8] group-hover:text-[#0F172A] transition-colors" />
+                  </div>
+                  <div className="mt-2.5">
+                    <span className="block text-[13px] font-extrabold text-[#0F172A] dark:text-white leading-tight">
+                      Resume Studio
+                    </span>
+                    <span className="block text-[10.5px] text-[#64748B] mt-0.5">
+                      A4 precision PDF editor
+                    </span>
+                  </div>
                 </Link>
+
                 <Link
-                  href="/interview/questions"
+                  href="/resume/analyzer"
                   onClick={() => setMoreSheetOpen(false)}
-                  className="flex-1 py-2 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-white text-center no-underline"
+                  className="group relative flex flex-col justify-between p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-[0_4px_14px_rgba(15,23,42,0.04)] hover:border-[#CBD5E1] no-underline min-h-[86px] transition-all active:scale-[0.98]"
                 >
-                  Question Bank
+                  <div className="flex items-start justify-between">
+                    <div className="w-9 h-9 rounded-xl bg-[#F0FDFA] text-[#0D9488] border border-[#CCFBF1] flex items-center justify-center shrink-0">
+                      <ScanLine size={17} />
+                    </div>
+                    {latestScan ? (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        {latestScan.score}%
+                      </span>
+                    ) : (
+                      <ArrowUpRight size={15} className="text-[#94A3B8] group-hover:text-[#0F172A] transition-colors" />
+                    )}
+                  </div>
+                  <div className="mt-2.5">
+                    <span className="block text-[13px] font-extrabold text-[#0F172A] dark:text-white leading-tight">
+                      28-Point ATS
+                    </span>
+                    <span className="block text-[10.5px] text-[#64748B] mt-0.5">
+                      Full parser &amp; score audit
+                    </span>
+                  </div>
                 </Link>
               </div>
             </div>
 
-            {/* Core Career OS Modules Grid */}
+            {/* Section 2: Intelligence & Growth Grouped Inset Surface */}
+            <div className="mb-3.5">
+              <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#64748B] px-1 mb-2">
+                Intelligence &amp; Growth
+              </div>
+              <div className="rounded-2xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0]/90 dark:border-white/10 divide-y divide-[#E2E8F0]/80 dark:divide-white/5 overflow-hidden">
+                <Link
+                  href="/resume/tailor"
+                  onClick={() => setMoreSheetOpen(false)}
+                  className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-white dark:hover:bg-white/5 no-underline min-h-[50px] transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-xl bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] flex items-center justify-center shrink-0">
+                    <Target size={16} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[12.5px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      JD Tailoring
+                    </span>
+                    <span className="block text-[10.5px] text-[#64748B] truncate">
+                      Align keywords to target job descriptions
+                    </span>
+                  </div>
+                  <ChevronRight size={15} className="text-[#94A3B8] shrink-0" />
+                </Link>
+
+                <Link
+                  href="/career"
+                  onClick={() => setMoreSheetOpen(false)}
+                  className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-white dark:hover:bg-white/5 no-underline min-h-[50px] transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shrink-0">
+                    <Compass size={16} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[12.5px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      Career Twin OS
+                    </span>
+                    <span className="block text-[10.5px] text-[#64748B] truncate">
+                      Role trajectories, readiness &amp; fit
+                    </span>
+                  </div>
+                  <ChevronRight size={15} className="text-[#94A3B8] shrink-0" />
+                </Link>
+
+                <Link
+                  href="/learning"
+                  onClick={() => setMoreSheetOpen(false)}
+                  className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-white dark:hover:bg-white/5 no-underline min-h-[50px] transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A] flex items-center justify-center shrink-0">
+                    <GraduationCap size={16} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[12.5px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      Learning Hub
+                    </span>
+                    <span className="block text-[10.5px] text-[#64748B] truncate">
+                      Targeted skill tracks &amp; courses
+                    </span>
+                  </div>
+                  <ChevronRight size={15} className="text-[#94A3B8] shrink-0" />
+                </Link>
+
+                <Link
+                  href="/tools"
+                  onClick={() => setMoreSheetOpen(false)}
+                  className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-white dark:hover:bg-white/5 no-underline min-h-[50px] transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-xl bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD] flex items-center justify-center shrink-0">
+                    <Sparkles size={16} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[12.5px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      All Career Tools
+                    </span>
+                    <span className="block text-[10.5px] text-[#64748B] truncate">
+                      Cover letter, recruiter outreach &amp; more
+                    </span>
+                  </div>
+                  <ChevronRight size={15} className="text-[#94A3B8] shrink-0" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Section 3: Compact Utility Strip */}
             <div className="grid grid-cols-2 gap-2.5 pb-4">
-              <Link
-                href="/resume/builder"
-                onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
-              >
-                <div className="w-8 h-8 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0">
-                  <FileText size={16} />
-                </div>
-                <div>
-                  <span className="block leading-tight">Resume Studio</span>
-                  <span className="text-[10px] text-[#64748B] font-normal">A4 PDF Editor</span>
-                </div>
-              </Link>
-
-              <Link
-                href="/resume/analyzer"
-                onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
-              >
-                <div className="w-8 h-8 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shrink-0">
-                  <ScanLine size={16} />
-                </div>
-                <div>
-                  <span className="block leading-tight">28-Point ATS</span>
-                  <span className="text-[10px] text-[#64748B] font-normal">Full Audit</span>
-                </div>
-              </Link>
-
-              <Link
-                href="/resume/tailor"
-                onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
-              >
-                <div className="w-8 h-8 rounded-xl bg-[#059669] text-white flex items-center justify-center shrink-0">
-                  <Target size={16} />
-                </div>
-                <div>
-                  <span className="block leading-tight">JD Tailoring</span>
-                  <span className="text-[10px] text-[#64748B] font-normal">Keyword Match</span>
-                </div>
-              </Link>
-
-              <Link
-                href="/career"
-                onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
-              >
-                <div className="w-8 h-8 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shrink-0">
-                  <Compass size={16} />
-                </div>
-                <div>
-                  <span className="block leading-tight">Career Twin OS</span>
-                  <span className="text-[10px] text-[#64748B] font-normal">Roadmaps &amp; Fit</span>
-                </div>
-              </Link>
-
-              <Link
-                href="/learning"
-                onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
-              >
-                <div className="w-8 h-8 rounded-xl bg-[#D97706] text-white flex items-center justify-center shrink-0">
-                  <GraduationCap size={16} />
-                </div>
-                <div>
-                  <span className="block leading-tight">Learning Hub</span>
-                  <span className="text-[10px] text-[#64748B] font-normal">Courses &amp; Paths</span>
-                </div>
-              </Link>
-
-              <Link
-                href="/tools"
-                onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
-              >
-                <div className="w-8 h-8 rounded-xl bg-[#0284C7] text-white flex items-center justify-center shrink-0">
-                  <Sparkles size={16} />
-                </div>
-                <div>
-                  <span className="block leading-tight">All Career Tools</span>
-                  <span className="text-[10px] text-[#64748B] font-normal">Cover Letter &amp; AI</span>
-                </div>
-              </Link>
-
               <Link
                 href="/saved-jobs"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
+                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] no-underline min-h-[46px]"
               >
-                <div className="w-8 h-8 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shrink-0">
-                  <Bookmark size={16} />
+                <div className="w-7 h-7 rounded-lg bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0">
+                  <Bookmark size={14} />
                 </div>
-                <div>
-                  <span className="block leading-tight">Saved Jobs</span>
-                  <span className="text-[10px] text-[#64748B] font-normal">Pipeline Shortlist</span>
+                <div className="min-w-0">
+                  <span className="block leading-tight truncate">Saved Jobs</span>
+                  <span className="text-[10px] text-[#64748B] font-normal">Shortlist</span>
                 </div>
               </Link>
 
               <Link
                 href="/pricing"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] no-underline min-h-[48px]"
+                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] no-underline min-h-[46px]"
               >
-                <div className="w-8 h-8 rounded-xl bg-[#334155] text-white flex items-center justify-center shrink-0">
-                  <CreditCard size={16} />
+                <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] text-[#334155] flex items-center justify-center shrink-0">
+                  <CreditCard size={14} />
                 </div>
-                <div>
-                  <span className="block leading-tight">Plans &amp; Pricing</span>
+                <div className="min-w-0">
+                  <span className="block leading-tight truncate">Plans &amp; Pricing</span>
                   <span className="text-[10px] text-[#64748B] font-normal">Free · ₹99 Pro</span>
                 </div>
               </Link>
             </div>
 
             {/* Account Section */}
-            <div className="pt-3 border-t border-[#E2E8F0] space-y-2.5">
+            <div className="pt-3 border-t border-[#F1F5F9] dark:border-white/10 space-y-2.5">
               {isAuthenticated ? (
                 <>
                   <div className="grid grid-cols-4 gap-2">
@@ -529,7 +652,7 @@ export function MobileBottomNav() {
                   <Link
                     href="/login"
                     onClick={() => setMoreSheetOpen(false)}
-                    className="min-h-[46px] py-2.5 px-3 rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-1.5 no-underline"
+                    className="min-h-[46px] py-2.5 px-3 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-bold flex items-center justify-center gap-1.5 no-underline transition-colors"
                   >
                     <LogIn size={15} />
                     <span>Log in</span>
@@ -537,7 +660,7 @@ export function MobileBottomNav() {
                   <Link
                     href="/signup"
                     onClick={() => setMoreSheetOpen(false)}
-                    className="min-h-[46px] py-2.5 px-3 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold flex items-center justify-center gap-1.5 no-underline shadow-xs"
+                    className="min-h-[46px] py-2.5 px-3 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold flex items-center justify-center gap-1.5 no-underline shadow-[0_6px_18px_rgba(128,100,216,0.3)] transition-colors"
                   >
                     <span>Get Started Free</span>
                     <ArrowRight size={14} />

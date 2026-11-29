@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
+  ChevronRight,
   ArrowRight,
-  Menu,
   X,
   LayoutDashboard,
   LogOut,
@@ -18,6 +18,10 @@ import {
   Search,
   User,
   FileText,
+  Sparkles,
+  Bookmark,
+  ShieldCheck,
+  Briefcase,
 } from "lucide-react";
 import { CommandPalette } from "@/src/components/navigation/CommandPalette";
 import { motion, AnimatePresence } from "framer-motion";
@@ -119,7 +123,6 @@ export function MarketingNavbar({
 
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileExpandedPillar, setMobileExpandedPillar] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -165,6 +168,23 @@ export function MarketingNavbar({
       window.removeEventListener("hirevix-open-notifications", handleOpenNotifications);
     };
   }, [currentUser, fetchNotifications]);
+
+  // Close profile drawer automatically on route navigation & lock body scroll when open
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setActiveDropdown(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   // Keyboard shortcut for command palette (Ctrl+K or ⌘K)
   useEffect(() => {
@@ -494,8 +514,10 @@ export function MarketingNavbar({
                 />
               </div>
 
-              {/* User Account Dropdown */}
-              <UserAccountDropdown align="right" />
+              {/* User Account Dropdown (Desktop xl+) */}
+              <div className="hidden xl:block">
+                <UserAccountDropdown align="right" />
+              </div>
             </div>
           ) : (
             <div className="hidden sm:flex items-center gap-2">
@@ -515,207 +537,266 @@ export function MarketingNavbar({
             </div>
           )}
 
-          {/* ── Mobile Hamburger Toggle (Viewport < 1280px) ── */}
+          {/* ── Mobile Profile Trigger (Replaces 3-line hamburger on < 1280px) ── */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((p) => !p)}
-            className="xl:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[#0F172A] hover:bg-[#F1F5F9] dark:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Toggle mobile navigation menu"
+            data-testid="mobile-top-profile-btn"
+            className="xl:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-[#0F172A] hover:bg-[#F1F5F9] dark:text-white dark:hover:bg-white/10 transition-all cursor-pointer active:scale-95"
+            aria-label={mobileMenuOpen ? "Close profile menu" : "Open profile and account menu"}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
+            {mobileMenuOpen ? (
+              <span className="w-9 h-9 rounded-full bg-[#F1F5F9] dark:bg-white/10 border border-[#CBD5E1] dark:border-white/20 flex items-center justify-center text-[#0F172A] dark:text-white">
+                <X className="w-4 h-4 stroke-[2.2]" />
+              </span>
+            ) : isUserAuthenticated ? (
+              <span className="relative w-9 h-9 rounded-full bg-[#0F172A] text-white border border-[#E2E8F0] shadow-xs flex items-center justify-center overflow-hidden text-xs font-bold">
+                {(currentUser as any)?.photoURL ? (
+                  <img
+                    src={(currentUser as any).photoURL}
+                    alt={userDisplayName || "Profile"}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span>{userInitials}</span>
+                )}
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#111417]" />
+              </span>
+            ) : (
+              <span className="w-9 h-9 rounded-full bg-[#F8FAFC] dark:bg-white/10 border border-[#CBD5E1]/90 dark:border-white/20 shadow-[0_1px_4px_rgba(15,23,42,0.06)] flex items-center justify-center text-[#0F172A] dark:text-white">
+                <User className="w-[18px] h-[18px] stroke-[2]" />
+              </span>
+            )}
           </button>
         </div>
       </div>
       </header>
 
-      {/* ── Mobile Navigation Drawer ── */}
+      {/* ── Mobile Profile & Account Drawer ── */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-16 bottom-0 z-[999] bg-white dark:bg-[#09090B] flex flex-col justify-between p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] overflow-y-auto xl:hidden shadow-2xl"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            data-testid="mobile-profile-drawer"
+            className="fixed inset-x-0 top-16 bottom-0 z-[999] bg-[#F8FAFC] dark:bg-[#09090B] flex flex-col justify-between p-5 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] overflow-y-auto xl:hidden shadow-2xl border-t border-[#E2E8F0] dark:border-white/10"
           >
-            <div className="space-y-1.5">
-              {activePillars.map((pillar) => {
-                const hasSub = Boolean(!isUserAuthenticated && pillar.config);
-                const isExpanded = mobileExpandedPillar === pillar.id;
+            <div className="space-y-4">
+              {/* Profile Identity Hero Card */}
+              <div className="rounded-2xl bg-white dark:bg-[#111417] border border-[#E2E8F0] dark:border-white/10 p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
+                {isUserAuthenticated ? (
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-2xl bg-[#0F172A] text-white flex items-center justify-center font-bold text-base shrink-0 overflow-hidden shadow-xs">
+                      {(currentUser as any)?.photoURL ? (
+                        <img
+                          src={(currentUser as any).photoURL}
+                          alt={userDisplayName || "Profile"}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span>{userInitials}</span>
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-extrabold text-[#0F172A] dark:text-white truncate m-0">
+                          {userDisplayName || "Candidate Profile"}
+                        </p>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">
+                          Active
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#64748B] truncate font-mono mt-0.5 mb-0">
+                        {userEmail || "Synced across Career OS"}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-white flex items-center justify-center shrink-0">
+                        <User className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm font-extrabold text-[#0F172A] dark:text-white m-0">
+                            Your Hirevix Profile
+                          </p>
+                          <span className="px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] text-[10px] font-bold">
+                            Guest
+                          </span>
+                        </div>
+                        <p className="text-xs text-[#64748B] m-0 mt-0.5">
+                          Save resumes, ATS reports &amp; AI mock interviews
+                        </p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <Link
+                        href="/login"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-xs font-bold text-[#0F172A] no-underline transition-colors"
+                      >
+                        Log in
+                      </Link>
+                      <Link
+                        href="/signup"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold shadow-[0_6px_16px_rgba(128,100,216,0.28)] no-underline transition-colors"
+                      >
+                        <span>Get Started</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
 
-                if (!hasSub) {
-                  return (
+              {/* Account & Workspace Shortcuts */}
+              <div className="rounded-2xl bg-white dark:bg-[#111417] border border-[#E2E8F0] dark:border-white/10 divide-y divide-[#F1F5F9] dark:divide-white/5 overflow-hidden shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+                <Link
+                  href={isUserAuthenticated ? "/profile" : "/resume"}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-[#F8FAFC] no-underline transition-colors min-h-[52px]"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
+                    <FileText className="w-4 h-4" />
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[13px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      {isUserAuthenticated ? "My Profile & Career Twin" : "My Resumes & Scans"}
+                    </span>
+                    <span className="block text-[11px] text-[#64748B] mt-0.5">
+                      {isUserAuthenticated ? "Edit profile details & career targets" : "Studio workspace & recent ATS reports"}
+                    </span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                </Link>
+
+                <Link
+                  href="/saved-jobs"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-[#F8FAFC] no-underline transition-colors min-h-[52px]"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0">
+                    <Bookmark className="w-4 h-4" />
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[13px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      Saved Jobs &amp; Matches
+                    </span>
+                    <span className="block text-[11px] text-[#64748B] mt-0.5">
+                      Track shortlisted openings &amp; fit scores
+                    </span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                </Link>
+
+                <Link
+                  href="/pricing"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-[#F8FAFC] no-underline transition-colors min-h-[52px]"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#ECFDF5] text-[#059669] flex items-center justify-center shrink-0">
+                    <CreditCard className="w-4 h-4" />
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[13px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      Subscription &amp; Plan
+                    </span>
+                    <span className="block text-[11px] text-[#64748B] mt-0.5">
+                      Free tier &amp; ₹99 Pro career suite
+                    </span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                </Link>
+
+                <Link
+                  href={isUserAuthenticated ? "/settings" : "/about"}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-[#F8FAFC] no-underline transition-colors min-h-[52px]"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#FFFBEB] text-[#D97706] flex items-center justify-center shrink-0">
+                    {isUserAuthenticated ? <Settings className="w-4 h-4" /> : <ShieldCheck className="w-4 h-4" />}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <span className="block text-[13px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                      {isUserAuthenticated ? "Account Settings" : "About Hirevix & Trust"}
+                    </span>
+                    <span className="block text-[11px] text-[#64748B] mt-0.5">
+                      {isUserAuthenticated ? "Preferences, privacy & billing" : "Evidence-grounded ATS architecture"}
+                    </span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                </Link>
+              </div>
+
+              {/* Tablet (1024-1279px) Explore Modules Strip where bottom dock hides */}
+              <div className="hidden lg:block xl:hidden rounded-2xl bg-white dark:bg-[#111417] border border-[#E2E8F0] p-3.5">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] mb-2.5 m-0">
+                  Workspace Modules
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {activePillars.map((pillar) => (
                     <Link
                       key={pillar.id}
                       href={pillar.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] font-semibold text-[#0F172A] dark:text-white hover:bg-[#F8FAFC] dark:hover:bg-ink-900 no-underline min-h-[46px] transition-colors"
+                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] no-underline text-center"
                     >
-                      <span>{pillar.label}</span>
-                      <ArrowRight className="w-4 h-4 text-[#64748B]" />
+                      {pillar.label}
                     </Link>
-                  );
-                }
-
-                return (
-                  <div key={pillar.id} className="border-b border-[#E2E8F0] dark:border-border-dark pb-2">
-                    <div className="flex items-center justify-between min-h-[46px] px-3.5">
-                      <Link
-                        href={pillar.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="text-[15px] font-semibold text-[#0F172A] dark:text-white hover:text-[#2563EB] no-underline py-2 flex-1"
-                      >
-                        {pillar.label}
-                      </Link>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setMobileExpandedPillar(isExpanded ? null : pillar.id)
-                        }
-                        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#475569] hover:text-[#0F172A] rounded-xl hover:bg-[#F1F5F9] cursor-pointer"
-                        aria-label={`Expand ${pillar.label} section`}
-                      >
-                        <ChevronDown
-                          className={cn(
-                            "w-4 h-4 transition-transform duration-200 stroke-[2.2]",
-                            isExpanded && "rotate-180"
-                          )}
-                        />
-                      </button>
-                    </div>
-
-                    {isExpanded && pillar.config && (
-                      <div className="p-2 space-y-1 bg-[#F8FAFC] dark:bg-ink-900 border border-[#E2E8F0] dark:border-border-dark rounded-xl mt-1">
-                        {pillar.config.categories.flatMap((c) => c.items).map((subItem) => {
-                          const SubIcon = subItem.icon;
-                          return (
-                            <Link
-                              key={subItem.id}
-                              href={subItem.href}
-                              onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#0F172A] dark:text-white hover:bg-white hover:text-[#2563EB] no-underline min-h-[44px] transition-colors"
-                            >
-                              {SubIcon && <SubIcon className="w-4 h-4 text-[#2563EB] shrink-0" />}
-                              <span className="font-semibold">{subItem.label}</span>
-                              {subItem.badge && (
-                                <span className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
-                                  {subItem.badge}
-                                </span>
-                              )}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Mobile Footer Actions */}
-            <div className="pt-5 border-t border-[#E2E8F0] dark:border-border-dark flex flex-col gap-3">
-              {!isUserAuthenticated ? (
-                <>
+            {/* Authenticated Bottom Controls */}
+            {isUserAuthenticated && (
+              <div className="pt-4 space-y-2.5">
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
                   <Link
-                    href="/signup"
+                    href="/dashboard"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[10px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white font-bold text-sm min-h-[48px] shadow-[0_6px_18px_rgba(128,100,216,0.28)] no-underline transition-colors"
+                    className="min-h-[44px] flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-[#0F172A] text-white font-bold text-center no-underline hover:bg-[#1E293B]"
                   >
-                    <span>Get Started</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <LayoutDashboard className="w-4 h-4" />
+                    <span>Dashboard</span>
                   </Link>
-                  <Link
-                    href="/login"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center py-3 rounded-[10px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-sm font-bold text-[#0F172A] dark:text-white min-h-[46px] no-underline transition-colors"
-                  >
-                    Log in
-                  </Link>
-                </>
-              ) : (
-                <div className="space-y-2.5">
-                  <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-ink-900 border border-[#E2E8F0]">
-                    <p className="text-xs font-bold text-[#0F172A] dark:text-white truncate">
-                      {userDisplayName || "Candidate"}
-                    </p>
-                    <p className="text-[11px] text-[#64748B] truncate font-mono">
-                      {userEmail}
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#0F172A] text-white font-bold text-center no-underline hover:bg-[#1E293B]"
-                    >
-                      Dashboard
-                    </Link>
-                    <Link
-                      href="/profile"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
-                    >
-                      Profile
-                    </Link>
-                    <Link
-                      href="/dashboard/saved"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
-                    >
-                      Saved Items
-                    </Link>
-                    <Link
-                      href="/dashboard/progress"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
-                    >
-                      My Progress
-                    </Link>
-                    <Link
-                      href="/resume"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
-                    >
-                      My Resumes
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        setIsDrawerOpen(true);
-                      }}
-                      className="min-h-[44px] p-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-center flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <span>Notifications</span>
-                      {unreadCount > 0 && (
-                        <span className="px-1.5 py-0.2 rounded-full bg-[#2563EB] text-white text-[10px] font-bold">
-                          {unreadCount}
-                        </span>
-                      )}
-                    </button>
-                    <Link
-                      href="/settings"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="col-span-2 min-h-[44px] flex items-center justify-center p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold text-center no-underline hover:bg-[#F1F5F9]"
-                    >
-                      Settings
-                    </Link>
-                  </div>
                   <button
                     type="button"
-                    onClick={async () => {
+                    onClick={() => {
                       setMobileMenuOpen(false);
-                      await signOut?.();
-                      window.location.href = "/";
+                      setIsDrawerOpen(true);
                     }}
-                    className="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 text-center cursor-pointer border border-rose-200 mt-1"
+                    className="min-h-[44px] p-2.5 rounded-xl bg-white border border-[#E2E8F0] text-[#0F172A] font-bold text-center flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    Sign Out
+                    <Bell className="w-4 h-4 text-[#2563EB]" />
+                    <span>Alerts</span>
+                    {unreadCount > 0 && (
+                      <span className="px-1.5 py-0.2 rounded-full bg-[#2563EB] text-white text-[10px] font-bold">
+                        {unreadCount}
+                      </span>
+                    )}
                   </button>
                 </div>
-              )}
-            </div>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setMobileMenuOpen(false);
+                    await signOut?.();
+                    window.location.href = "/";
+                  }}
+                  className="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 text-center cursor-pointer border border-rose-200 flex items-center justify-center gap-1.5"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
