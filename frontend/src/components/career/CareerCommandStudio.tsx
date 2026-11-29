@@ -972,7 +972,7 @@ export function CareerCommandStudio() {
       {/* ── 04. INTERACTIVE WHAT-IF SKILL SIMULATOR & 6-D READINESS ENGINE ── */}
       <section
         id="readiness-simulator"
-        className="rounded-3xl bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs space-y-6"
+        className="rounded-3xl bg-hirevix-dotted-soft border border-[#E6E1F5] p-6 sm:p-8 shadow-2xs space-y-6"
       >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#E9E2FF]">
           <div>
@@ -1330,7 +1330,7 @@ export function CareerCommandStudio() {
       {/* ── 06. INTERACTIVE ROADMAP & 5-YEAR PROGRESSION LADDER ── */}
       <section
         id="roadmap-preview"
-        className="rounded-3xl bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs space-y-6"
+        className="rounded-3xl bg-hirevix-dotted border border-[#E6E1F5] p-6 sm:p-8 shadow-2xs space-y-6"
       >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#E9E2FF]">
           <div>

@@ -250,9 +250,9 @@ export default function TemplatesHubPage() {
       <MarketingNavbar />
 
       <main className="flex-1">
-        {/* ── 01. ARCHITECTURAL BLUEPRINT DOCUMENT GALLERY HERO ── */}
-        <section className="relative isolate py-10 sm:py-14 overflow-hidden bg-white border-b border-[#E2E8F0]">
-          <HomeHeroBackdrop mode="blueprint" />
+        {/* ── 01. ARCHITECTURAL LUXURY GALLERY HERO ── */}
+        <section className="relative isolate py-10 sm:py-14 overflow-hidden bg-white border-b border-[#E6E1F5]">
+          <HomeHeroBackdrop mode="mesh" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -379,7 +379,7 @@ export default function TemplatesHubPage() {
         </section>
 
         {/* ── 02. IMMEDIATE FILTERABLE & PAGINATED TEMPLATE GALLERY ── */}
-        <section id="template-explorer" className="py-7 sm:py-10 bg-[#FAF9FE]">
+        <section id="template-explorer" className="py-7 sm:py-10 bg-hirevix-dotted">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             {/* Compact Toolbar: Style Pills, Theme Swatches & Sort */}
             <div className="p-3.5 rounded-2xl bg-white border border-[#E6E1F5] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">

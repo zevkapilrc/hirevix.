@@ -16,7 +16,7 @@ import {
   CheckCircle2,
   Cpu,
 } from "lucide-react";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 interface NodeItem {
   id: string;
@@ -38,18 +38,8 @@ export default function AboutHero() {
   const [activeNode, setActiveNode] = useState<string>("intelligence");
 
   return (
-    <section className="relative min-h-[85vh] flex flex-col justify-center pt-24 pb-20 bg-[#FFFFFF] text-navy-900 overflow-hidden border-b border-slate-200">
-      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.18} />
-
-      {/* Grid texture overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.25] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(#E7E3F5 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-        }}
-      />
+    <section className="relative min-h-[85vh] flex flex-col justify-center pt-24 pb-20 bg-white text-navy-900 overflow-hidden border-b border-[#E6E1F5]">
+      <HomeHeroBackdrop mode="mesh" />
 
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">

@@ -17,7 +17,7 @@ import {
  */
 export function HomeHowItWorks() {
   return (
-    <section id="how-it-works" className="bg-white py-16 sm:py-24 overflow-hidden">
+    <section id="how-it-works" className="bg-hirevix-dotted-soft py-16 sm:py-24 overflow-hidden border-t border-[#EFEBF9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F1FC] border border-[#DDD5F7] text-[#583DB2] text-xs font-semibold mb-3.5">

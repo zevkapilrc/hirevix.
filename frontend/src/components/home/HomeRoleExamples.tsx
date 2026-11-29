@@ -95,7 +95,7 @@ export function HomeRoleExamples() {
   return (
     <section
       id="role-examples"
-      className="bg-[#FAF9FE] py-16 sm:py-24 border-t border-[#EFEBF9]"
+      className="bg-hirevix-dotted py-16 sm:py-24 border-t border-[#EFEBF9]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

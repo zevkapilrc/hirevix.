@@ -9,7 +9,7 @@ import { Check, Sparkles, ArrowRight } from "lucide-react";
  */
 export function HomePricingSection() {
   return (
-    <section id="pricing" className="bg-[#FAF9FE] py-16 sm:py-24 border-t border-[#EFEBF9]">
+    <section id="pricing" className="bg-hirevix-dotted py-16 sm:py-24 border-t border-[#EFEBF9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F1FC] border border-[#DDD5F7] text-[#583DB2] text-xs font-bold">

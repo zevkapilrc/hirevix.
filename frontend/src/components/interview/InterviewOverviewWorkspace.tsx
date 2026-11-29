@@ -788,7 +788,7 @@ export function InterviewOverviewWorkspace() {
         )}
 
         {/* LIVE ONLINE AUTOFETCHED QUESTIONS STREAM */}
-        <section className="space-y-5">
+        <section className="space-y-5 p-5 sm:p-7 rounded-3xl border border-[#E6E1F5] bg-hirevix-dotted shadow-2xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">

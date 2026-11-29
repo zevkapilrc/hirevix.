@@ -14,6 +14,7 @@ import {
   Eye,
   FileCheck2,
 } from "lucide-react";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export default function ResumeIntelligenceFeaturePage() {
   const capabilities = [
@@ -46,27 +47,29 @@ export default function ResumeIntelligenceFeaturePage() {
   return (
     <div className="space-y-8 max-w-6xl text-left">
       {/* ── Section Header ── */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF1] p-6 sm:p-8 shadow-xs">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-[#17143F]" />
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#17143F]">
+      <div className="relative isolate overflow-hidden bg-white rounded-2xl border border-[#E6E1F5] p-6 sm:p-8 shadow-xs">
+        <HomeHeroBackdrop mode="mesh" />
+        <div className="relative z-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#DDD5F7] mb-4">
+          <Sparkles className="w-3.5 h-3.5 text-[#8064D8]" />
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#583DB2]">
             CORE RESUME INTELLIGENCE ENGINE
           </span>
         </div>
 
-        <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#172B45] tracking-tight leading-tight m-0">
+        <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#17132B] tracking-tight leading-tight m-0">
           Deterministic ATS Parsing. <br className="hidden sm:inline" />
-          <span className="text-[#17143F]">Evidence-Grounded Improvements.</span>
+          <span className="text-[#8064D8]">Evidence-Grounded Improvements.</span>
         </h1>
 
-        <p className="font-sans text-sm sm:text-base text-[#536174] mt-3 max-w-2xl leading-relaxed m-0">
+        <p className="font-sans text-sm sm:text-base text-[#4B4666] mt-3 max-w-2xl leading-relaxed m-0">
           Most resume checkers provide opaque, arbitrary scores and generic complaints. Hyrevix evaluates your document against 28 deterministic parser tests and pairs every diagnosis with an exact, cite-backed STAR rewrite.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href="/resume/analyze"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold transition-all shadow-xs no-underline"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold transition-all shadow-xs no-underline"
           >
             <span>Analyze Resume Now</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -74,11 +77,12 @@ export default function ResumeIntelligenceFeaturePage() {
 
           <Link
             href="/resume/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#F4F6F9] text-[#172B45] border border-[#E5EAF1] hover:border-[#CFD7E2] text-xs font-semibold transition-all no-underline"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF9FE] text-[#17132B] border border-[#DDD5F7] hover:border-[#8064D8]/40 text-xs font-semibold transition-all no-underline"
           >
-            <FileText className="w-3.5 h-3.5 text-[#17143F]" />
-            <span>Open Resume Forge</span>
+            <FileText className="w-3.5 h-3.5 text-[#8064D8]" />
+            <span>Open Resume Studio</span>
           </Link>
+        </div>
         </div>
       </div>
 

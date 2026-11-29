@@ -627,6 +627,7 @@ export default function ResumeAnalyzePage() {
               </div>
             </section>
 
+            <div className="w-full bg-hirevix-dotted border-t border-[#E6E1F5]">
             <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10 sm:space-y-12">
             {/* Recent Resumes History Strip */}
             {previousAnalyses.length > 0 && (
@@ -730,6 +731,7 @@ export default function ResumeAnalyzePage() {
                 ]}
               />
             </section>
+            </div>
             </div>
           </div>
         )}

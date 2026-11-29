@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
-import { HomeHeroBackdrop, HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { cn } from "@/lib/utils";
 
 // ── 6 Real Fragmentation Problems ──
@@ -354,7 +354,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── 2. THE PROBLEM WE WANT TO SOLVE ── */}
-      <section className="py-20 sm:py-28 bg-white border-b border-[#E9E2FF]/80">
+      <section className="py-20 sm:py-28 bg-hirevix-dotted-soft border-b border-[#E6E1F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
             <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
@@ -455,7 +455,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── 4. WHAT WE ARE BUILDING (6 PRODUCT PILLARS) ── */}
-      <section className="py-20 sm:py-28 bg-white border-b border-[#E9E2FF]/80">
+      <section className="py-20 sm:py-28 bg-hirevix-dotted-soft border-b border-[#E6E1F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
             <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
@@ -526,7 +526,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── 5. OUR PRODUCT PHILOSOPHY (4 PRINCIPLES) ── */}
-      <section className="py-20 sm:py-28 bg-[#FAF8FF]/60 border-b border-[#E9E2FF]/80">
+      <section className="py-20 sm:py-28 bg-hirevix-dotted border-b border-[#E6E1F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
             <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
@@ -615,7 +615,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── 7. TRUST, PRIVACY & RESPONSIBLE AI ── */}
-      <section className="py-20 sm:py-28 bg-[#FAF8FF]/60 border-b border-[#E9E2FF]/80">
+      <section className="py-20 sm:py-28 bg-hirevix-dotted border-b border-[#E6E1F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
             <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
@@ -711,8 +711,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── 9. ABOUT FINAL CTA ── */}
-      <section className="relative overflow-hidden py-20 sm:py-28 bg-[#FAF8FF]">
-        <HeroPatternOverlay opacity={0.14} />
+      <section className="relative overflow-hidden py-20 sm:py-28 bg-hirevix-dotted border-t border-[#E6E1F5]">
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] shadow-xs text-xs font-semibold text-[#6941F5] mb-6">
@@ -734,7 +733,7 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/register"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2.5 shadow-md shadow-[#6941F5]/20 hover:scale-[1.01]"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2.5 shadow-[0_8px_22px_rgba(128,100,216,0.32)] hover:scale-[1.01] no-underline"
             >
               <span>Explore Hyrevix</span>
               <ArrowRight className="w-4 h-4" />

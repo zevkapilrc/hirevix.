@@ -555,7 +555,7 @@ export function ExploreLearningWorkspace() {
       {/* ── 03. ACTIVE PATH ROADMAP & CONTINUE LEARNING BENTO ROW ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left: Interactive Active Path Stepper */}
-        <section className="lg:col-span-7 bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
+        <section className="lg:col-span-7 bg-hirevix-dotted-soft rounded-[28px] border border-[#E6E1F5] p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
               <div>
@@ -939,7 +939,7 @@ export function ExploreLearningWorkspace() {
       </section>
 
       {/* ── 06. SKILL ASSESSMENTS & PORTFOLIO CAPSTONES ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 space-y-6 shadow-xs">
+      <section className="bg-hirevix-dotted rounded-[28px] border border-[#E6E1F5] p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
           <div>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-1 rounded-full border border-[#E9E2FF]">

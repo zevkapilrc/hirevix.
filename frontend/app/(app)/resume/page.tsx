@@ -309,7 +309,7 @@ export default function ResumeHubPage() {
         </section>
 
         {/* ── 02. ACTIVE RESUMES WORKSPACE ── */}
-        <section className="py-8 sm:py-10 bg-white border-b border-[#E9E2FF]">
+        <section className="py-8 sm:py-10 bg-hirevix-dotted-soft border-b border-[#E9E2FF]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
@@ -420,7 +420,7 @@ export default function ResumeHubPage() {
         </section>
 
         {/* ── 03. CURATED TEMPLATES QUICK PICKER ── */}
-        <section className="py-8 sm:py-10 bg-[#FAF8FF] border-b border-[#E9E2FF]">
+        <section className="py-8 sm:py-10 bg-hirevix-dotted border-b border-[#E9E2FF]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
@@ -524,7 +524,7 @@ export default function ResumeHubPage() {
         </section>
 
         {/* ── 04. COMPACT ATS AUDIT SPEC + PLAYBOOKS ── */}
-        <section className="py-8 sm:py-10 bg-white">
+        <section className="py-8 sm:py-10 bg-hirevix-dotted-soft">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Deterministic Audit Pillars */}
             <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-4">

@@ -41,7 +41,7 @@ const FAQ_ITEMS: AccordionItem[] = [
  */
 export function HomeFaqSection() {
   return (
-    <section id="faq" className="bg-white py-16 sm:py-24 border-t border-[#E6E1F5]">
+    <section id="faq" className="bg-hirevix-dotted-soft py-16 sm:py-24 border-t border-[#E6E1F5]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[38px] leading-[1.15] text-[#17132B] mb-3">

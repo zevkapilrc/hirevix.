@@ -30,7 +30,7 @@ export function HomeTemplatesCarousel() {
   return (
     <section
       id="templates-showcase"
-      className="relative bg-[#FAF9FE] py-14 sm:py-20 border-t border-[#EFEBF9]"
+      className="relative bg-hirevix-dotted py-14 sm:py-20 border-t border-[#EFEBF9]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">

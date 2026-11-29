@@ -130,7 +130,7 @@ export function HomeModuleTabs() {
   return (
     <section
       id="modules"
-      className="relative overflow-hidden bg-[#17132B] py-16 sm:py-24 text-white"
+      className="relative overflow-hidden bg-hirevix-dotted-dark py-16 sm:py-24 text-white"
     >
       <div
         aria-hidden="true"

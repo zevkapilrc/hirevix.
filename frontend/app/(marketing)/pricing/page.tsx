@@ -705,7 +705,7 @@ export default function PricingPage() {
         </div>
 
         {/* ── 04. WHY HYREVIX / VALUE SECTION ── */}
-        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs text-left space-y-8">
+        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-hirevix-dotted-soft border border-[#E6E1F5] shadow-xs text-left space-y-8">
           <div className="max-w-3xl space-y-2">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
               Integrated Value Architecture
@@ -850,7 +850,7 @@ export default function PricingPage() {
         </div>
 
         {/* ── 06. DEDICATED ENTERPRISE SECTION ── */}
-        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs text-left flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-hirevix-dotted border border-[#E6E1F5] shadow-xs text-left flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-2">
               <Building2 className="w-4 h-4 text-[#6941F5]" />
@@ -958,7 +958,7 @@ export default function PricingPage() {
         </div>
 
         {/* ── 08. PRICING FINAL CONVERTING CTA ── */}
-        <div className="p-8 sm:p-12 rounded-[28px] bg-gradient-to-r from-[#1B1535] to-[#120D2B] text-white text-center space-y-5 shadow-lg relative overflow-hidden">
+        <div className="p-8 sm:p-12 rounded-[28px] bg-enhancv-cta-band text-white text-center space-y-5 shadow-lg relative overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto space-y-2">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-['Satoshi',sans-serif] tracking-tight m-0">
               Your Next Career Move Starts Here.
