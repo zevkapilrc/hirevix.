@@ -11,6 +11,13 @@ const SAMPLE_CHECKS = [
     score: "98%",
     status: "pass" as const,
     detail: "Single-column heading hierarchy verified across Workday, Greenhouse, and Lever.",
+    previewLabel: "Linear Plaintext Extraction",
+    previewBadge: "100% Parseable",
+    previewTone: "text-[#059669]",
+    previewTitle: "DOM Section Sequence",
+    previewText: "Header -> Executive Summary -> Work Experience -> Education -> Core Skills rendered linearly with zero floating table traps.",
+    previewTag: "Order Safe",
+    previewTagTone: "bg-[#ECFDF5] text-[#059669]",
   },
   {
     id: "impact",
@@ -18,6 +25,13 @@ const SAMPLE_CHECKS = [
     score: "8/9 bullets",
     status: "pass" as const,
     detail: "Revenue, latency, and throughput metrics detected without vague adjectives.",
+    previewLabel: "Metric Quantification Check",
+    previewBadge: "89% Quantified",
+    previewTone: "text-[#2563EB]",
+    previewTitle: "Work Experience",
+    previewText: "Redesigned checkout onboarding across iOS and Web surfaces, cutting drop-off by 31% in Q3 while keeping P99 latency under 180ms.",
+    previewTag: "+12 pts",
+    previewTagTone: "bg-[#FFFBEB] text-[#B45309]",
   },
   {
     id: "keywords",
@@ -25,14 +39,22 @@ const SAMPLE_CHECKS = [
     score: "16/18 matched",
     status: "warn" as const,
     detail: "Surface distributed tracing and incident SLA metrics in recent Senior role.",
+    previewLabel: "Competency Alignment Diff",
+    previewBadge: "2 Missing Signals",
+    previewTone: "text-[#D97706]",
+    previewTitle: "Missing From Active Draft",
+    previewText: "Matched: TypeScript, PostgreSQL, AWS, Kafka, CI/CD. Suggested grounded additions: OpenTelemetry tracing, Incident SLA.",
+    previewTag: "+5% Lift",
+    previewTagTone: "bg-[#EFF6FF] text-[#1D4ED8]",
   },
 ];
 
 /**
- * HomeAtsDemo — Deep Indigo (#17132B) Deterministic ATS Showcase Band
+ * HomeAtsDemo — Deep Slate Deterministic ATS Showcase Band
  */
 export function HomeAtsDemo() {
   const [activeCheck, setActiveCheck] = useState("parse");
+  const currentCheck = SAMPLE_CHECKS.find((c) => c.id === activeCheck) || SAMPLE_CHECKS[0];
 
   return (
     <section
@@ -77,27 +99,20 @@ export function HomeAtsDemo() {
 
               <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-3 text-left">
                 <div className="flex items-center justify-between text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
-                  <span>Linear Plaintext Extraction</span>
-                  <span className="text-[#059669]">100% Parseable</span>
+                  <span>{currentCheck.previewLabel}</span>
+                  <span className={currentCheck.previewTone}>{currentCheck.previewBadge}</span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-white border border-[#E2E8F0] space-y-2 text-[12px] text-[#0F172A]">
-                  <div className="font-bold">Work Experience</div>
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="m-0 text-[#475569] leading-relaxed">
-                      <span className="bg-[#EFF6FF] text-[#1D4ED8] px-1 rounded font-semibold">
-                        Redesigned checkout onboarding
-                      </span>{" "}
-                      across iOS and Web surfaces, cutting drop-off by{" "}
-                      <span className="bg-[#ECFDF5] text-[#059669] px-1 rounded font-semibold">
-                        31% in Q3
-                      </span>
-                      .
-                    </p>
-                    <span className="shrink-0 px-2 py-0.5 rounded bg-[#FFFBEB] text-[#B45309] text-[10px] font-bold">
-                      +12 pts
+                <div className="p-3.5 rounded-lg bg-white border border-[#E2E8F0] space-y-2 text-[12px] text-[#0F172A]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold">{currentCheck.previewTitle}</span>
+                    <span className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ${currentCheck.previewTagTone}`}>
+                      {currentCheck.previewTag}
                     </span>
                   </div>
+                  <p className="m-0 text-[#475569] leading-relaxed">
+                    {currentCheck.previewText}
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2.5 pt-1">
@@ -108,7 +123,7 @@ export function HomeAtsDemo() {
                   ].map((m) => (
                     <div key={m.label} className="p-2.5 rounded-lg bg-white border border-[#E2E8F0]">
                       <div className="text-[10px] font-semibold text-[#64748B]">{m.label}</div>
-                      <div className={`text-[15px] font-bold mt-0.5 ${m.color}`}>{m.val}</div>
+                      <div className={`text-[15px] font-bold mt-0.5 tabular-nums ${m.color}`}>{m.val}</div>
                     </div>
                   ))}
                 </div>
@@ -118,11 +133,6 @@ export function HomeAtsDemo() {
 
           {/* RIGHT ON DESKTOP: Crisp Copy & Primary Purple CTA */}
           <div className="lg:col-span-6 space-y-6 text-left order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#BAE6FD] text-xs font-semibold">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>Zero AI Score Guesswork</span>
-            </div>
-
             <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[40px] leading-[1.12] text-white">
               Transparent 28-point ATS diagnostics built on real parser rules
             </h2>

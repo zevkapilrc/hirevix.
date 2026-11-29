@@ -363,25 +363,25 @@ export default function PricingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#09090B] font-sans selection:bg-[#F4F3FF] selection:text-[#5B3FD9] overflow-x-clip">
+    <div className="min-h-screen bg-white text-[#0F172A] font-sans selection:bg-[#EFF6FF] selection:text-[#1D4ED8] overflow-x-clip">
       {/* ── 01. GLOBAL PRESERVED NAVBAR ── */}
       <MarketingNavbar />
 
-      <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-10 pb-24 font-['General_Sans',sans-serif]">
+      <main id="main-content" className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-10 pb-24 font-['General_Sans',sans-serif]">
         
         {/* Payment Processing Feedback */}
         {paymentState === "PAYMENT_PENDING" && (
-          <div className="mb-8 p-4 rounded-xl bg-[#FAFAFB] border border-[#E4E4EA] flex items-center justify-between gap-3 text-left">
+          <div className="mb-8 p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3 text-left">
             <div className="flex items-center gap-3">
               <Clock className="w-5 h-5 text-amber-500 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-[#09090B]">Payment processing via UPI...</p>
-                <p className="text-xs text-[#52525B]">Please complete the transfer in your UPI app. Do not refresh.</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Payment processing via UPI...</p>
+                <p className="text-xs text-[#475569]">Please complete the transfer in your UPI app. Do not refresh.</p>
               </div>
             </div>
             <button
               onClick={() => setPaymentState("IDLE")}
-              className="text-xs font-mono font-medium text-[#52525B] hover:text-[#09090B] px-3 py-1.5 border border-[#E4E4EA] rounded-lg"
+              className="text-xs font-mono font-medium text-[#475569] hover:text-[#0F172A] px-3 py-1.5 border border-[#E2E8F0] rounded-lg"
             >
               Dismiss
             </button>
@@ -389,19 +389,15 @@ export default function PricingPage() {
         )}
 
         {/* ── 02. COMPACT & ELEGANT HERO ── */}
-        <div className="mb-14 relative isolate overflow-hidden p-6 sm:p-10 rounded-2xl bg-white border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] text-left">
+        <div className="mb-14 relative isolate overflow-hidden p-6 sm:p-10 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs text-left">
           <HomeHeroBackdrop mode="mesh" />
 
           <div className="relative z-10 max-w-3xl space-y-3">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[11px] font-mono font-semibold uppercase tracking-wider text-[#52525B]">
-              <span>Transparent Pricing</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-['Satoshi',sans-serif] text-[#09090B] tracking-tight leading-[1.1] m-0">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] tracking-tight leading-[1.1] m-0">
               Invest in Your Career. Not Just Another Tool.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed m-0 font-['General_Sans',sans-serif]">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed m-0 font-['General_Sans',sans-serif]">
               Choose the right Hirevix experience for your career journey, from getting started to empowering an entire organization.
             </p>
           </div>
@@ -410,12 +406,12 @@ export default function PricingPage() {
         {/* ── 03. THREE POLISHED PRICING CARDS ── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-20">
           
-          {/* ── CARD 01: FREE — ₹0 ── */}
-          <div className="relative p-7 sm:p-8 rounded-[28px] bg-white border border-[#E2E8F0] flex flex-col justify-between shadow-xs hover:border-[#94A3B8] transition-all text-left">
+          {/* ── CARD 01: FREE ── */}
+          <div className="relative p-7 sm:p-8 rounded-2xl bg-white border border-[#E2E8F0] flex flex-col justify-between shadow-2xs hover:border-[#94A3B8] transition-all text-left">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
-                  01 — FREE
+                  Free Tier
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0] font-semibold">
                   No Card Required
@@ -607,77 +603,77 @@ export default function PricingPage() {
           </div>
 
           {/* ── CARD 03: ENTERPRISE — ₹149 / MEMBER / MONTH ── */}
-          <div className="relative p-7 sm:p-8 rounded-[28px] bg-white border border-[#E9E2FF] flex flex-col justify-between shadow-xs hover:border-[#6941F5]/40 transition-all text-left">
+          <div className="relative p-7 sm:p-8 rounded-2xl bg-white border border-[#E2E8F0] flex flex-col justify-between shadow-2xs hover:border-[#94A3B8] transition-all text-left">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold text-[#1B1535] uppercase tracking-wider">
-                  03 — ENTERPRISE
+                <span className="text-xs font-mono font-bold text-[#0F172A] uppercase tracking-wider">
+                  Enterprise
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-semibold">
                   Colleges &amp; Organizations
                 </span>
               </div>
 
               {/* Price with Explicit Billing Unit */}
               <div className="flex items-baseline gap-1 my-3">
-                <span className="text-4xl sm:text-5xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight tabular-nums">
+                <span className="text-4xl sm:text-5xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] tracking-tight tabular-nums">
                   ₹149
                 </span>
-                <span className="text-xs font-mono font-medium text-[#51607A] ml-1">
+                <span className="text-xs font-mono font-medium text-[#475569] ml-1">
                   / member / month
                 </span>
               </div>
 
               {/* Plan Positioning & Description */}
-              <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0 mb-1">
+              <h3 className="text-base font-bold font-['Satoshi',sans-serif] text-[#0F172A] m-0 mb-1">
                 Empower Your Organization.
               </h3>
-              <p className="text-xs text-[#51607A] leading-relaxed m-0 mb-6">
+              <p className="text-xs text-[#475569] leading-relaxed m-0 mb-6">
                 Bring career development, skill intelligence and placement readiness together across your organization.
               </p>
 
-              <div className="w-full h-px bg-[#E9E2FF] mb-6" />
+              <div className="w-full h-px bg-[#E2E8F0] mb-6" />
 
               {/* Bullet Features */}
-              <ul className="space-y-3 text-xs text-[#1B1535] p-0 m-0 list-none">
+              <ul className="space-y-3 text-xs text-[#0F172A] p-0 m-0 list-none">
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
-                  <span className="font-semibold text-[#1B1535]">Everything included in Pro for each member</span>
+                  <span className="font-semibold text-[#0F172A]">Everything included in Pro for each member</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>60 ATS analyses &amp; mock interviews per member/month</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Dedicated team workspace &amp; role administration</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Centralized member onboarding &amp; seat management</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Team skill gap telemetry &amp; cohort analytics</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Placement readiness reporting &amp; cohort exports</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <div className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-4 h-4 rounded-full bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   </div>
                   <span>Bulk roster onboarding &amp; centralized invoice billing</span>
@@ -686,14 +682,14 @@ export default function PricingPage() {
             </div>
 
             {/* Card CTA */}
-            <div className="mt-8 pt-6 border-t border-[#E9E2FF] space-y-2">
-              <p className="text-[11px] text-center font-medium text-[#51607A] m-0">
+            <div className="mt-8 pt-6 border-t border-[#E2E8F0] space-y-2">
+              <p className="text-[11px] text-center font-medium text-[#64748B] m-0">
                 Built for colleges, institutions and growing teams
               </p>
               <Link href="/organizations" className="block no-underline">
                 <button
                   type="button"
-                  className="w-full py-3 px-4 rounded-xl bg-[#1B1535] hover:bg-[#120D2B] text-white font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+                  className="w-full py-3 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
                 >
                   <Building2 className="w-3.5 h-3.5" />
                   <span>Choose Enterprise</span>
@@ -704,12 +700,9 @@ export default function PricingPage() {
 
         </div>
 
-        {/* ── 04. WHY HYREVIX / VALUE SECTION ── */}
-        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-hirevix-dotted-soft border border-[#E2E8F0] shadow-xs text-left space-y-8">
+        {/* ── 04. WHY HIREVIX / VALUE SECTION ── */}
+        <div className="mb-20 p-8 sm:p-12 rounded-2xl bg-hirevix-dotted-soft border border-[#E2E8F0] shadow-xs text-left space-y-8">
           <div className="max-w-3xl space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2563EB] bg-[#EFF6FF] px-3 py-1 rounded-full border border-[#BFDBFE] inline-block">
-              Integrated Value Architecture
-            </span>
             <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] tracking-tight m-0">
               One Connected Platform. Every Step of Your Career.
             </h2>
@@ -777,74 +770,71 @@ export default function PricingPage() {
         {/* ── 05. DETAILED COMPARISON TABLE (6 CATEGORIES) ── */}
         <div className="mb-20 text-left space-y-6">
           <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase text-[#6941F5] font-bold tracking-wider block">
-              DETAILED SPECIFICATION MATRIX
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
+            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] m-0">
               Side-by-Side Capability Breakdown
             </h2>
-            <p className="text-xs sm:text-sm text-[#51607A] m-0">
+            <p className="text-xs sm:text-sm text-[#475569] m-0">
               Transparent review of every feature, ceiling, and capability across all three plans.
             </p>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-2xl border border-[#E9E2FF] bg-white shadow-xs -mx-4 px-4 sm:mx-0 sm:px-0">
-            <table className="w-full text-left text-xs divide-y divide-[#E9E2FF] min-w-[580px]">
-              <thead className="bg-[#FAF8FF] text-[#1B1535] font-mono sticky top-0 z-10">
+          <div className="w-full overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-xs -mx-4 px-4 sm:mx-0 sm:px-0">
+            <table className="w-full text-left text-xs divide-y divide-[#E2E8F0] min-w-[580px]">
+              <thead className="bg-[#F8FAFC] text-[#0F172A] font-mono sticky top-0 z-10 border-b border-[#E2E8F0]">
                 <tr>
                   <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px]">Feature &amp; Metric</th>
-                  <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px] w-40">01 — Free (₹0)</th>
-                  <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px] w-48 text-[#6941F5]">02 — Pro (₹99/mo)</th>
-                  <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px] w-52 text-[#1B1535]">03 — Enterprise (₹149/mem/mo)</th>
+                  <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px] w-40">Free (₹0)</th>
+                  <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px] w-48 text-[#2563EB]">Pro (₹99/mo)</th>
+                  <th className="py-4 px-6 font-bold uppercase tracking-wider text-[11px] w-52 text-[#0F172A]">Enterprise (₹149/mem)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E9E2FF]">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {COMPARISON_CATEGORIES.map((cat, cIdx) => (
                   <React.Fragment key={cIdx}>
-                    <tr className="bg-[#FAF8FF]/60 border-t-2 border-[#E9E2FF]">
+                    <tr className="bg-[#F8FAFC] border-t border-[#E2E8F0]">
                       <td colSpan={4} className="py-3 px-6">
-                        <span className="font-bold font-['Satoshi',sans-serif] text-xs text-[#1B1535] uppercase tracking-wider">
+                        <span className="font-bold font-['Satoshi',sans-serif] text-xs text-[#0F172A] uppercase tracking-wider">
                           {cat.category}
                         </span>
-                        <span className="text-[11px] text-[#51607A] ml-2 font-normal hidden sm:inline">
-                          — {cat.description}
+                        <span className="text-[11px] text-[#64748B] ml-2 font-normal hidden sm:inline">
+                          ({cat.description})
                         </span>
                       </td>
                     </tr>
                     {cat.items.map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-[#FAF8FF]/30 transition-colors">
+                      <tr key={rIdx} className="hover:bg-[#F8FAFC] transition-colors">
                         <td className="py-3 px-6">
-                          <span className="font-semibold text-[#1B1535] block">{row.feature}</span>
-                          <span className="text-[11px] text-[#51607A] block">{row.subtext}</span>
+                          <span className="font-semibold text-[#0F172A] block">{row.feature}</span>
+                          <span className="text-[11px] text-[#64748B] block">{row.subtext}</span>
                         </td>
-                        <td className="py-3 px-6 text-[#51607A]">
+                        <td className="py-3 px-6 text-[#475569]">
                           {typeof row.free === "boolean" ? (
                             row.free ? (
-                              <Check className="w-4 h-4 text-[#10B981]" />
+                              <Check className="w-4 h-4 text-[#059669]" />
                             ) : (
-                              <X className="w-4 h-4 text-[#51607A]/50" />
+                              <X className="w-4 h-4 text-[#94A3B8]" />
                             )
                           ) : (
                             <span className="font-mono text-[11px]">{row.free}</span>
                           )}
                         </td>
-                        <td className="py-3 px-6 text-[#6941F5] font-semibold">
+                        <td className="py-3 px-6 text-[#0F172A] font-semibold">
                           {typeof row.pro === "boolean" ? (
                             row.pro ? (
-                              <Check className="w-4 h-4 text-[#10B981]" />
+                              <Check className="w-4 h-4 text-[#059669]" />
                             ) : (
-                              <X className="w-4 h-4 text-[#51607A]/50" />
+                              <X className="w-4 h-4 text-[#94A3B8]" />
                             )
                           ) : (
-                            <span className="font-mono text-[11px]">{row.pro}</span>
+                            <span className="font-mono text-[11px] text-[#2563EB]">{row.pro}</span>
                           )}
                         </td>
-                        <td className="py-3 px-6 text-[#1B1535] font-medium">
+                        <td className="py-3 px-6 text-[#0F172A] font-medium">
                           {typeof row.enterprise === "boolean" ? (
                             row.enterprise ? (
-                              <Check className="w-4 h-4 text-[#10B981]" />
+                              <Check className="w-4 h-4 text-[#0D9488]" />
                             ) : (
-                              <X className="w-4 h-4 text-[#51607A]/50" />
+                              <X className="w-4 h-4 text-[#94A3B8]" />
                             )
                           ) : (
                             <span className="font-mono text-[11px]">{row.enterprise}</span>
@@ -860,50 +850,50 @@ export default function PricingPage() {
         </div>
 
         {/* ── 06. DEDICATED ENTERPRISE SECTION ── */}
-        <div className="mb-20 p-8 sm:p-12 rounded-[28px] bg-hirevix-dotted border border-[#E6E1F5] shadow-xs text-left flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="mb-20 p-8 sm:p-12 rounded-2xl bg-hirevix-dotted border border-[#E2E8F0] shadow-xs text-left flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#6941F5]" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+              <Building2 className="w-4 h-4 text-[#2563EB]" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2563EB]">
                 ENTERPRISE &amp; INSTITUTIONAL ARCHITECTURE
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] tracking-tight m-0">
               Career Intelligence for Entire Organizations.
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed m-0">
               Empower colleges, placement cells, and enterprise teams with centralized governance:
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-[#1B1535]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-[#0F172A]">
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
                 <span>Centralized team workspace &amp; member admin</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
                 <span>Placement readiness insights &amp; reports</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
                 <span>Team skill-gap analytics &amp; benchmarks</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
                 <span>Bulk roster onboarding &amp; unified billing</span>
               </div>
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-4 shrink-0 w-full lg:w-72 text-center lg:text-left">
+          <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] space-y-4 shrink-0 w-full lg:w-72 text-center lg:text-left shadow-xs">
             <div>
-              <span className="text-xs font-mono text-[#51607A] block">Enterprise Rate</span>
-              <div className="text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535]">
+              <span className="text-xs font-mono text-[#64748B] block">Enterprise Rate</span>
+              <div className="text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] tabular-nums">
                 ₹149
               </div>
-              <span className="text-[11px] text-[#6941F5] font-semibold block">per member / month</span>
+              <span className="text-[11px] text-[#2563EB] font-semibold block">per member / month</span>
             </div>
 
             <Link href="/organizations" className="block no-underline">
@@ -921,13 +911,10 @@ export default function PricingPage() {
         {/* ── 07. PRICING FAQ (10 DETAILED QUESTIONS) ── */}
         <div className="max-w-3xl mx-auto mb-20 text-left space-y-6">
           <div className="text-center space-y-1">
-            <span className="text-[11px] font-mono uppercase text-[#6941F5] font-bold tracking-wider">
-              CLEAR BILLING ANSWERS
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] m-0">
+            <h2 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#0F172A] m-0">
               Frequently Asked Questions
             </h2>
-            <p className="text-xs text-[#51607A] m-0">
+            <p className="text-xs text-[#475569] m-0">
               Transparent details on billing cycles, cancellation, security, and data handling.
             </p>
           </div>
@@ -938,26 +925,26 @@ export default function PricingPage() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#E9E2FF] bg-white overflow-hidden transition-all shadow-2xs"
+                  className="rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden transition-all shadow-2xs"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#FAF8FF]/60 transition"
+                    className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#F8FAFC] transition"
                   >
-                    <span className="font-bold text-sm text-[#1B1535]">
+                    <span className="font-bold text-sm text-[#0F172A]">
                       {faq.q}
                     </span>
                     <ChevronDown
                       size={16}
                       className={cn(
-                        "text-[#6941F5] transition-transform duration-200 shrink-0",
+                        "text-[#475569] transition-transform duration-200 shrink-0",
                         isOpen ? "rotate-180" : ""
                       )}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-0 text-xs text-[#51607A] leading-relaxed border-t border-[#E9E2FF]/40 mt-1">
+                    <div className="px-5 pb-5 pt-0 text-xs text-[#475569] leading-relaxed border-t border-[#E2E8F0] mt-1">
                       <p className="m-0 pt-2">{faq.a}</p>
                     </div>
                   )}
@@ -968,13 +955,13 @@ export default function PricingPage() {
         </div>
 
         {/* ── 08. PRICING FINAL CONVERTING CTA ── */}
-        <div className="p-8 sm:p-12 rounded-[28px] bg-enhancv-cta-band text-white text-center space-y-5 shadow-lg relative overflow-hidden">
+        <div className="p-8 sm:p-12 rounded-2xl bg-enhancv-cta-band text-white text-center space-y-5 shadow-lg relative overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-['Satoshi',sans-serif] tracking-tight m-0">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-['Satoshi',sans-serif] text-white tracking-tight m-0">
               Your Next Career Move Starts Here.
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed m-0 font-['General_Sans',sans-serif]">
-              Build your skills, strengthen your profile and discover opportunities with Hyrevix.
+              Build your skills, strengthen your profile and discover opportunities with Hirevix.
             </p>
             <div className="pt-3">
               <Link href="/register" className="inline-block no-underline">
