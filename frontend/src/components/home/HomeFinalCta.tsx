@@ -13,25 +13,38 @@ export function HomeFinalCta() {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white text-[#0F172A] p-6 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.42)] text-left space-y-4">
-              <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                  Connected Hiring Stack
-                </span>
-                <ShieldCheck className="w-4 h-4 text-[#059669]" />
-              </div>
-              <p className="text-[15px] font-semibold text-[#0F172A] leading-relaxed m-0">
-                &ldquo;Seeing my exact ATS gaps, tailoring bullets with factual guardrails, and rehearsing with an adaptive HR lead changed how confidently I apply.&rdquo;
-              </p>
-              <div className="pt-1 flex items-center gap-3">
+            <div className="rounded-2xl bg-white text-[#0F172A] overflow-hidden shadow-[0_24px_60px_-14px_rgba(0,0,0,0.42)] text-left border border-white/15">
+              <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-[#E2E8F0]">
                 <img
-                  src="/images/avatars/candidate-arjun.jpg"
-                  alt="Candidate portrait"
-                  className="w-9 h-9 rounded-full object-cover object-top border border-[#E2E8F0]"
+                  src="/images/home/executive-coach.jpg"
+                  alt="Senior career advisor reviewing candidate preparation notes at a studio desk"
+                  className="w-full h-full object-cover object-top"
                 />
-                <div className="text-xs">
-                  <div className="font-bold text-[#0F172A]">Engineering &amp; Product Track</div>
-                  <div className="text-[#64748B]">28-Point ATS &amp; STAR Verified</div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-[#0F172A]/15 to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[#0F172A] text-[11px] font-bold shadow-xs">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#059669]" />
+                    <span>28-Point ATS &amp; STAR Verified</span>
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#0F172A]/80 backdrop-blur-xs text-white text-[10.5px] font-semibold">
+                    Zero Fabrication
+                  </span>
+                </div>
+              </div>
+              <div className="p-5 sm:p-6 space-y-3.5">
+                <p className="text-[14.5px] font-semibold text-[#0F172A] leading-relaxed m-0">
+                  &ldquo;Seeing my exact ATS gaps, tailoring bullets with factual guardrails, and rehearsing with an adaptive HR lead changed how confidently I apply.&rdquo;
+                </p>
+                <div className="pt-1 flex items-center gap-3 border-t border-[#F1F5F9]">
+                  <img
+                    src="/images/avatars/candidate-arjun.jpg"
+                    alt="Candidate portrait"
+                    className="w-9 h-9 rounded-full object-cover object-top border border-[#E2E8F0]"
+                  />
+                  <div className="text-xs">
+                    <div className="font-bold text-[#0F172A]">Engineering &amp; Product Track</div>
+                    <div className="text-[#64748B]">Resume Studio + Live HR Simulator</div>
+                  </div>
                 </div>
               </div>
             </div>

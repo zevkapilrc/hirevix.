@@ -88,6 +88,21 @@ export function HomeHero() {
                 </span>
               </div>
             </div>
+
+            {/* Supported ATS Parser Compatibility Strip */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mr-1">
+                Parser Tested For
+              </span>
+              {["Workday", "Greenhouse", "Lever", "Ashby", "iCIMS"].map((ats) => (
+                <span
+                  key={ats}
+                  className="px-2.5 py-1 rounded-md bg-white/85 border border-[#E2E8F0] text-[11px] font-semibold text-[#334155] shadow-xs"
+                >
+                  {ats}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* RIGHT: Unboxed 3D Triple-Signal Hirevix Workspace Stack */}

@@ -23,7 +23,7 @@ const TOOLKIT_MODULES = [
     desc: "Control spacing, typography, and A4 columns with real-time ATS feedback and instant selectable PDF exports.",
     bullets: [
       "Real-time visual margin & column balance controls",
-      "Match Royal Lavender or executive themes cleanly with full contrast",
+      "Match executive cobalt, teal, or slate themes with crisp contrast",
       "Import existing DOCX or PDF drafts without re-typing",
     ],
     href: "/resume/builder",
@@ -31,6 +31,10 @@ const TOOLKIT_MODULES = [
     metricLabel: "Vector Output",
     metricValue: "A4 & US Letter PDF",
     highlight: "99.4% Parser Readability",
+    visualSrc: "/images/home/resume-craft-studio.jpg",
+    visualAlt: "Editorial studio flatlay showing textured A4 stationery, aluminum laptop wireframe, and tactile accent swatches",
+    visualContain: false,
+    visualBg: "bg-[#F1F5F9]",
   },
   {
     id: "ats",
@@ -48,6 +52,10 @@ const TOOLKIT_MODULES = [
     metricLabel: "Diagnostic Depth",
     metricValue: "28 Verified Rules",
     highlight: "Workday & Greenhouse Safe",
+    visualSrc: "/images/pillar-ats.webp",
+    visualAlt: "Precision laser ATS document scan verifying structured sections",
+    visualContain: true,
+    visualBg: "bg-[linear-gradient(135deg,#102643_0%,#0a1b2f_100%)]",
   },
   {
     id: "interview",
@@ -65,6 +73,10 @@ const TOOLKIT_MODULES = [
     metricLabel: "Session Format",
     metricValue: "1-on-1 Adaptive HR Call",
     highlight: "Live STAR Rubric Debrief",
+    visualSrc: "/images/home/hr-interview-desk.jpg",
+    visualAlt: "Senior HR interviewer seated at a sunlit glass-walled office desk ready for a 1-on-1 interview",
+    visualContain: false,
+    visualBg: "bg-[#E2E8F0]",
   },
   {
     id: "career",
@@ -82,6 +94,10 @@ const TOOLKIT_MODULES = [
     metricLabel: "Readiness Model",
     metricValue: "6 Core Dimensions",
     highlight: "Dynamic Gap Telemetry",
+    visualSrc: "/images/pillar-career.webp",
+    visualAlt: "Six-axis Career Twin competency radar benchmark visualization",
+    visualContain: true,
+    visualBg: "bg-[linear-gradient(135deg,#102643_0%,#0a1b2f_100%)]",
   },
   {
     id: "jobs",
@@ -99,6 +115,10 @@ const TOOLKIT_MODULES = [
     metricLabel: "Pipeline Mode",
     metricValue: "Match + Tailor + Track",
     highlight: "Verified Vacancy Sync",
+    visualSrc: "/images/pillar-jobs.webp",
+    visualAlt: "Role compatibility orbit and vacancy skill matching diagram",
+    visualContain: true,
+    visualBg: "bg-[linear-gradient(135deg,#102643_0%,#0a1b2f_100%)]",
   },
   {
     id: "learning",
@@ -116,6 +136,10 @@ const TOOLKIT_MODULES = [
     metricLabel: "Curriculum Flow",
     metricValue: "Gap-Linked Tracks",
     highlight: "Direct Career Twin Sync",
+    visualSrc: "/images/pillar-skillgap.webp",
+    visualAlt: "Skill gap progression trajectory bars linked to Career Twin growth",
+    visualContain: true,
+    visualBg: "bg-[linear-gradient(135deg,#102643_0%,#0a1b2f_100%)]",
   },
 ];
 
@@ -216,26 +240,46 @@ export function HomeModuleTabs() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-[16px] bg-white text-[#0F172A] p-6 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                  {active.metricLabel}
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[11px] font-bold">
-                  <Sparkles className="w-3 h-3 text-[#059669]" />
-                  <span>Active Module</span>
-                </span>
+            <div className="rounded-[18px] bg-white text-[#0F172A] overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] border border-white/15">
+              {/* Dynamic Module Visual Window */}
+              <div className={`relative h-48 sm:h-52 w-full ${active.visualBg} flex items-center justify-center overflow-hidden border-b border-[#E2E8F0]`}>
+                <img
+                  key={active.id}
+                  src={active.visualSrc}
+                  alt={active.visualAlt}
+                  className={
+                    active.visualContain
+                      ? "h-full w-auto object-contain scale-[1.15] transition-opacity duration-300"
+                      : "w-full h-full object-cover object-top transition-opacity duration-300"
+                  }
+                />
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#059669] text-[10.5px] font-bold shadow-xs">
+                    <Sparkles className="w-3 h-3 text-[#059669]" />
+                    <span>Active Module</span>
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#0F172A]/85 text-white text-[10.5px] font-semibold backdrop-blur-xs">
+                    {active.label}
+                  </span>
+                </div>
               </div>
 
-              <div className="font-display font-bold text-[22px] text-[#0F172A]">
-                {active.metricValue}
-              </div>
+              <div className="p-5 space-y-3.5 text-left">
+                <div className="flex items-baseline justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                    {active.metricLabel}
+                  </span>
+                  <span className="font-display font-bold text-[19px] text-[#0F172A]">
+                    {active.metricValue}
+                  </span>
+                </div>
 
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-                <div className="text-xs font-bold text-[#2563EB]">{active.highlight}</div>
-                <p className="text-xs text-[#475569] m-0 leading-relaxed">
-                  Synced directly with Helix AI intelligence and your unified Hirevix workspace state.
-                </p>
+                <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+                  <div className="text-xs font-bold text-[#2563EB]">{active.highlight}</div>
+                  <p className="text-xs text-[#475569] m-0 leading-relaxed">
+                    Synced directly with Helix AI intelligence and your unified Hirevix workspace state.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

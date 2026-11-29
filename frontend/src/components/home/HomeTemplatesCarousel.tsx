@@ -10,9 +10,20 @@ import { ResumeTemplateRenderer } from "@/src/modules/templates/components/Resum
 /**
  * HomeTemplatesCarousel — Studio-Crafted A4 Templates Shelf in Royal Lavender
  */
+const PREVIEW_SWATCHES = [
+  { id: "", label: "Signature", swatch: "linear-gradient(135deg, #0F172A 0%, #2563EB 55%, #0D9488 100%)" },
+  { id: "navy", label: "Midnight", swatch: "#0F172A" },
+  { id: "cobalt", label: "Cobalt", swatch: "#2563EB" },
+  { id: "teal", label: "Teal", swatch: "#0D9488" },
+  { id: "emerald", label: "Emerald", swatch: "#059669" },
+  { id: "crimson", label: "Crimson", swatch: "#DC2626" },
+  { id: "charcoal", label: "Charcoal", swatch: "#262626" },
+];
+
 export function HomeTemplatesCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [selectedTheme, setSelectedTheme] = useState("");
 
   const featuredTemplates = RESUME_TEMPLATES_REGISTRY.slice(0, 8);
 
@@ -33,13 +44,40 @@ export function HomeTemplatesCarousel() {
       className="relative bg-hirevix-dotted py-14 sm:py-20 border-t border-[#E2E8F0]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <h2 className="font-display font-bold tracking-[-0.025em] text-[28px] sm:text-[38px] leading-[1.15] text-[#0F172A] mb-2.5">
             Studio-crafted A4 templates built for speed
           </h2>
           <p className="text-[15px] text-[#475569] m-0">
             Recruiter-tested layouts engineered for clean ATS reading order and executive typography.
           </p>
+
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] px-1.5">
+              Live Palette
+            </span>
+            {PREVIEW_SWATCHES.map((sw) => {
+              const active = selectedTheme === sw.id;
+              return (
+                <button
+                  key={sw.id || "signature"}
+                  type="button"
+                  onClick={() => setSelectedTheme(sw.id)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer border ${
+                    active
+                      ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                      : "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#94A3B8]"
+                  }`}
+                >
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15"
+                    style={{ background: sw.swatch }}
+                  />
+                  <span>{sw.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -84,14 +122,14 @@ export function HomeTemplatesCarousel() {
                   <ResumeTemplateRenderer
                     data={DEFAULT_RESUME_DATA}
                     templateId={tpl.id}
-                    themeId={tpl.defaultTheme || "navy"}
+                    themeId={selectedTheme || tpl.defaultTheme || "navy"}
                     isThumbnail={true}
                   />
                 </div>
 
                 <div className="absolute inset-0 bg-[#0F172A]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
                   <Link
-                    href={`/resume/builder?template=${tpl.id}`}
+                    href={selectedTheme ? `/resume/builder?template=${tpl.id}&theme=${selectedTheme}` : `/resume/builder?template=${tpl.id}`}
                     className="px-4 py-2 rounded-[9px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold shadow-lg inline-flex items-center gap-1.5 no-underline"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
