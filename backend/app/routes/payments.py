@@ -526,3 +526,43 @@ async def verify_cashfree_order(
         "plan_id": plan_id,
         "amount": payload.amount,
     }
+
+
+@router.post("/lifecycle/reconcile")
+@router.get("/lifecycle/reconcile")
+async def reconcile_subscriptions_cron(
+    x_internal_secret: Optional[str] = Header(None),
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """
+    Secret-protected serverless lifecycle reconciliation endpoint for Vercel Cron.
+    Idempotently activates due SCHEDULED subscriptions (00:00 IST), expires past-due
+    ACTIVE subscriptions, and triggers idempotent 7d/3d/1d expiry reminders.
+    """
+    import hmac
+    from ..services.subscription_lifecycle import reconcile_subscription_lifecycle
+
+    configured_secret = (
+        os.getenv("CRON_SECRET")
+        or os.getenv("INTERNAL_API_SECRET")
+        or ""
+    ).strip()
+    if not configured_secret:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="CRON_SECRET / INTERNAL_API_SECRET is not configured.",
+        )
+
+    provided = (x_internal_secret or "").strip()
+    if not provided and authorization and authorization.startswith("Bearer "):
+        provided = authorization.replace("Bearer ", "", 1).strip()
+
+    if not provided or not hmac.compare_digest(provided, configured_secret):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing cron secret.",
+        )
+
+    result = reconcile_subscription_lifecycle(db, dispatch_emails=True)
+    return {"success": True, **result}
