@@ -158,8 +158,8 @@ export const AUTHENTICATED_NAVIGATION_ITEMS: readonly LockedNavigationItem[] =
     freezeItem({
       id: "home",
       label: "Home",
-      href: "/dashboard",
-      activePaths: ["/", "/dashboard", "/home"],
+      href: "/",
+      activePaths: ["/", "/home", "/dashboard"],
       align: "left",
     }),
     freezeItem({

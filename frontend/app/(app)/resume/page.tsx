@@ -247,7 +247,7 @@ export default function ResumeLandingPage() {
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               {/* Left Narrative & Quick Jump */}
-              <div className="lg:col-span-7 space-y-4 text-left">
+              <div className="lg:col-span-7 space-y-4 lg:pr-4 text-left">
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#D9CEE6] text-[#6D44B8] text-[10.5px] sm:text-[11px] type-tech-label uppercase tracking-[0.12em] shadow-[0_2px_8px_-4px_rgba(109,68,184,0.28)]">
                     <HugeiconsIcon icon={SparklesIcon} size={13} className="text-[#6D44B8]" />
@@ -269,9 +269,22 @@ export default function ResumeLandingPage() {
                   </span>
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#575163] leading-relaxed max-w-xl m-0">
-                  Draft A4 vector resumes, verify 28 deterministic ATS signals, and tailor bullets cleanly to any job description without fabricated experience.
+                <p className="text-sm sm:text-[15.5px] text-[#575163] leading-[1.68] max-w-none m-0">
+                  Draft clean, recruiter-ready A4 vector resumes, verify 28 deterministic ATS parsing and formatting signals, and tailor every bullet side-by-side against your target job description — with zero fabricated skills, zero watermarks on free exports, and instant print-ready PDF downloads built for modern hiring teams.
                 </p>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#28252D]">
+                  {[
+                    "Clean watermark-free PDFs",
+                    "Grounded, zero-fabrication bullets",
+                    "Instant JD keyword alignment",
+                  ].map((point) => (
+                    <span key={point} className="inline-flex items-center gap-1.5">
+                      <HugeiconsIcon icon={CheckmarkCircle02Icon} size={14} className="text-[#047857] shrink-0" />
+                      <span>{point}</span>
+                    </span>
+                  ))}
+                </div>
 
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                   <Link

@@ -205,7 +205,7 @@ export function MarketingNavbar({
           >
             <HirevixLogo
               size="md"
-              href={isUserAuthenticated ? "/dashboard" : "/"}
+              href="/"
               isDark={false}
             />
           </div>

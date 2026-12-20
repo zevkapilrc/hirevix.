@@ -263,7 +263,7 @@ export function MobileBottomNav() {
         >
           {/* 1. Home */}
           <Link
-            href={isAuthenticated ? "/dashboard" : "/"}
+            href="/"
             prefetch={true}
             aria-current={isHomeActive ? "page" : undefined}
             className={`relative type-nav min-h-[48px] flex flex-col items-center justify-center py-1 px-1 rounded-2xl font-medium transition-colors active:scale-95 no-underline ${

@@ -267,7 +267,7 @@ test("Public Navigation (Desktop, Tablet, Mobile) & Auth Transition Regression",
     assert.deepEqual(
       authSnapshot.links.map((l) => l.href),
       [
-        "/dashboard",
+        "/",
         "/resume",
         "/career",
         "/jobs",
