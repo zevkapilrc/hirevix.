@@ -180,22 +180,22 @@ function HeroRibbonLayer({
   const isDark = variant === "dark";
 
   // Calibrated above-Velaris / below-text palette:
-  // Harmonizes Hirevix Royal Muted Purple & Lavender with warm Butter Cream silk highlights.
+  // Harmonizes Hirevix Royal Purple & Lavender with warm Gold silk highlights.
   const palette = isDark
     ? {
-        slate: { color: "#A794C8", opacity: subtle ? 0.08 : 0.12 },
-        sage: { color: "#FEF8D4", opacity: subtle ? 0.06 : 0.095 },
-        gold: { color: "#C8B8E8", opacity: subtle ? 0.06 : 0.09 },
+        slate: { color: "#A78BFA", opacity: subtle ? 0.14 : 0.22 },
+        sage: { color: "#F5C542", opacity: subtle ? 0.1 : 0.16 },
+        gold: { color: "#DDD6FE", opacity: subtle ? 0.12 : 0.18 },
       }
     : {
-        slate: { color: "#7966A0", opacity: subtle ? 0.065 : 0.095 },
-        sage: { color: "#5F4A8B", opacity: subtle ? 0.055 : 0.08 },
-        gold: { color: "#D6C58F", opacity: subtle ? 0.05 : 0.085 },
+        slate: { color: "#6D44B8", opacity: subtle ? 0.13 : 0.19 },
+        sage: { color: "#8B5CF6", opacity: subtle ? 0.11 : 0.17 },
+        gold: { color: "#D4A017", opacity: subtle ? 0.1 : 0.16 },
       };
 
   const scaleFactor =
     typeof opacity === "number"
-      ? Math.max(0.03, Math.min(0.35, opacity)) / 0.125
+      ? Math.max(0.05, Math.min(0.4, opacity)) / 0.125
       : 1;
 
   return (
@@ -208,12 +208,47 @@ function HeroRibbonLayer({
         className
       )}
     >
+      {/* Mobile-dedicated portrait curve ribbons (never cropped by xMidYMid slice) */}
+      <svg
+        viewBox="0 0 390 680"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full block sm:hidden"
+      >
+        <path
+          d="M -30 95 C 95 25, 225 65, 200 165 C 178 250, 72 245, 95 155 C 125 45, 315 80, 425 220"
+          stroke={palette.slate.color}
+          strokeWidth={34}
+          strokeOpacity={Number(Math.min(0.32, palette.slate.opacity * 1.45).toFixed(3))}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 420 355 C 290 305, 165 375, 195 465 C 222 545, 325 520, 295 435 C 260 335, 85 370, -35 510"
+          stroke={palette.sage.color}
+          strokeWidth={30}
+          strokeOpacity={Number(Math.min(0.28, palette.sage.opacity * 1.4).toFixed(3))}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M -25 585 C 85 525, 210 565, 285 660"
+          stroke={palette.gold.color}
+          strokeWidth={24}
+          strokeOpacity={Number(Math.min(0.28, palette.gold.opacity * 1.45).toFixed(3))}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      {/* Desktop landscape silk ribbons */}
       <svg
         viewBox="0 0 1440 720"
         preserveAspectRatio="xMidYMid slice"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full block"
+        className="w-full h-full hidden sm:block"
       >
         {strokes.map((stroke, idx) => {
           const token = palette[stroke.role];
