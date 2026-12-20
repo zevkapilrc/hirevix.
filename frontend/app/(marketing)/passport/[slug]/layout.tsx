@@ -7,7 +7,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const slug = decodeURIComponent(String(params?.slug || "")).trim();
   if (!slug || /^(undefined|null|\d+)$/i.test(slug) || /^[0-9a-f-]{20,}$/i.test(slug)) {
-    return { title: "Skill Passport" };
+    return { title: "Skill Passport", description: "View a public Hirevix skill passport.", alternates: { canonical: `/passport/${encodeURIComponent(slug)}` }, robots: { index: false, follow: false } };
   }
   const backendUrl =
     process.env.BACKEND_API_URL ||
@@ -28,7 +28,7 @@ export async function generateMetadata({
   } catch {
     // Fall back cleanly if backend is offline during static build
   }
-  return { title: "Verified Skill Passport" };
+  return { title: "Verified Skill Passport", description: "View a public Hirevix skill passport.", alternates: { canonical: `/passport/${encodeURIComponent(slug)}` }, robots: { index: false, follow: false } };
 }
 
 export default function PublicPassportLayout({

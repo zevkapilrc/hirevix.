@@ -1,48 +1,110 @@
-﻿import { MetadataRoute } from "next";
+import { MetadataRoute } from "next";
 
 /**
- * Hirevix. Production Search Engine Robots Directives (BLK-06)
+ * Hirevix. Production Search Engine Robots Directives
  *
- * Directs legitimate web crawlers to public career tools, landing pages,
- * feature showcases, and templates, while strictly disallowing private candidate workspaces,
- * account settings, billing portals, and administrative surfaces.
+ * Allows crawlers on public marketing pages, feature showcases, tools,
+ * templates, and legal pages while disallowing private candidate workspaces,
+ * auth flows, billing portals, internal APIs, and admin surfaces.
  */
 
+const DISALLOW_PATHS = [
+  "/admin",
+  "/admin/*",
+  "/login",
+  "/signin",
+  "/signup",
+  "/register",
+  "/verify",
+  "/forgot-password",
+  "/reset-password",
+  "/onboarding",
+  "/career-onboarding",
+  "/user/*",
+  "/home",
+  "/dashboard",
+  "/dashboard/*",
+  "/resume",
+  "/resume/*",
+  "/career",
+  "/career/*",
+  "/career-intelligence",
+  "/career-intelligence/*",
+  "/career-dna",
+  "/career-radar",
+  "/career-path",
+  "/career-insights",
+  "/jobs",
+  "/jobs/*",
+  "/job-center",
+  "/job-match",
+  "/job-matches",
+  "/job-tailoring",
+  "/applications",
+  "/applications/*",
+  "/application-tracker",
+  "/saved-jobs",
+  "/saved-jobs/*",
+  "/interview",
+  "/interview/*",
+  "/interview-prep",
+  "/learning",
+  "/learning/*",
+  "/learning-hub",
+  "/learning-roadmap",
+  "/skill-gap",
+  "/skill-dna",
+  "/salary",
+  "/salary-predictor",
+  "/ai-coach",
+  "/helix",
+  "/ats-lab",
+  "/analytics",
+  "/billing",
+  "/billing/*",
+  "/chat",
+  "/cover-letter",
+  "/document-studio",
+  "/linkedin",
+  "/notifications",
+  "/portfolio",
+  "/portfolio/*",
+  "/preferences",
+  "/profile",
+  "/profile/*",
+  "/recommendations",
+  "/recruiter",
+  "/settings",
+  "/settings/*",
+  "/subscription",
+  "/usage",
+  "/templates/studio",
+  "/passport/*",
+  "/maintenance",
+  "/offline",
+  "/render-template",
+  "/api/*",
+  "/supabase-test",
+  "/test-navigation-1",
+  "/typography-specimen",
+  "/design-system",
+  "/design/*",
+];
+
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com";
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"
+  ).replace(/\/$/, "");
 
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/admin",
-          "/admin/*",
-          "/dashboard",
-          "/dashboard/*",
-          "/profile",
-          "/profile/*",
-          "/settings",
-          "/settings/*",
-          "/billing",
-          "/billing/*",
-          "/portfolio",
-          "/portfolio/*",
-          "/applications",
-          "/applications/*",
-          "/saved-jobs",
-          "/saved-jobs/*",
-          "/api/*",
-          "/supabase-test",
-          "/test-navigation-1",
-          "/typography-specimen",
-          "/design-system",
-          "/design/*",
-        ],
+        disallow: Array.from(new Set(DISALLOW_PATHS)),
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }
-

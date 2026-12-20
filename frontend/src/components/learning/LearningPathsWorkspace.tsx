@@ -79,7 +79,7 @@ export function LearningPathsWorkspace() {
   return (
     <div className="w-full max-w-7xl mx-auto space-y-8 pb-16 font-sans">
       {/* ── 01. SHARED LEARNING NAVIGATION HUB ── */}
-      <LearningHubNav activeTab="paths" />
+      <LearningHubNav activeTab="skills" />
 
       {/* ── 02. HEADER BANNER ── */}
       <section className="relative isolate overflow-hidden bg-surface rounded-[24px] border border-line p-6 sm:p-10 shadow-level-1">

@@ -232,10 +232,10 @@ export function Pricing6({
               data-testid={`pricing6-cta-${plan.id.toLowerCase()}`}
               className={`inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] border text-sm font-semibold transition-all whitespace-nowrap ${
                 isHighlighted
-                  ? "border-[#E5D2B0] bg-[#FEF8D4] text-[#5F4A8B] hover:bg-[#FFFFFF] shadow-[0_8px_22px_-4px_rgba(0,0,0,0.25)]"
+                  ? "border-white bg-white text-[#5F4A8B] hover:bg-[#FAF8FC] shadow-[0_8px_22px_-4px_rgba(0,0,0,0.22)]"
                   : plan.ctaVariant === "secondary"
                     ? "border-[#2B5B84] bg-[#2B5B84] text-white hover:bg-[#214768]"
-                    : "border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] hover:border-[#5F4A8B] hover:bg-[#F7F5F2]"
+                    : "border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] hover:border-[#5F4A8B] hover:bg-[#FAF8FC]"
               }`}
             >
               <span>{plan.ctaText}</span>
@@ -251,13 +251,13 @@ export function Pricing6({
               data-testid={`pricing6-card-${index}`}
               className={`relative flex flex-col justify-between rounded-[14px] text-left transition-all duration-300 ${
                 isHighlighted
-                  ? "z-20 border-2 border-[#49376F] bg-gradient-to-br from-[#392A59] via-[#5F4A8B] to-[#49376F] p-7 text-[#F7F5F2] shadow-[0_24px_56px_-16px_rgba(95,74,139,0.44)] sm:p-8 lg:-translate-y-2"
-                  : "z-10 border border-[#E6E1EC] bg-[#F7F5F2] p-7 text-[#28252D] shadow-level-1 hover:border-[#5F4A8B]/60 hover:shadow-level-2 sm:p-8"
+                  ? "z-20 border-2 border-[#49376F] bg-gradient-to-br from-[#392A59] via-[#5F4A8B] to-[#49376F] p-7 text-white shadow-[0_24px_56px_-16px_rgba(95,74,139,0.44)] sm:p-8 lg:-translate-y-2"
+                  : "z-10 border border-[#E6E1EC] bg-[#FFFFFF] p-7 text-[#28252D] shadow-level-1 hover:border-[#5F4A8B]/60 hover:shadow-level-2 sm:p-8"
               }`}
             >
               {isHighlighted && plan.highlightBadge && (
-                <div className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#E5D2B0] bg-[#FEF8D4] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#7D5422] shadow-md">
-                  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={2} className="text-[#9A6B2F]" />
+                <div className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#D9CEE6] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#5B34A3] shadow-md">
+                  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={2} className="text-[#6D44B8]" />
                   <span>{plan.highlightBadge}</span>
                 </div>
               )}
@@ -272,9 +272,9 @@ export function Pricing6({
                     <span
                       className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                         isHighlighted
-                          ? "border-[#FEF8D4]/45 bg-[#FEF8D4]/15 text-[#FEF8D4]"
+                          ? "border-white/40 bg-white/15 text-white"
                           : plan.id === "PRO_950"
-                            ? "border-[#EDE3AE] bg-[#FEF8D4] text-[#49376F]"
+                            ? "border-[#D9CEE6] bg-white text-[#5B34A3]"
                             : "border-[#D9CEE6] bg-[#E8DFF0] text-[#49376F]"
                       }`}
                     >
@@ -312,8 +312,8 @@ export function Pricing6({
                             !included
                               ? "bg-[#E8DFF0] text-[#7E778B]"
                               : isHighlighted
-                                ? "bg-[#0F766E]/35 border border-[#5EEAD4]/35 text-[#99F6E4]"
-                                : "bg-[#E3F4EC] border border-[#B8DFCD] text-[#1E7A55]"
+                                ? "bg-[#10B981]/30 border border-[#6EE7B7]/60 text-[#6EE7B7]"
+                                : "bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857]"
                           }`}
                         >
                           {included ? (

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { HirevixPublicNavbar } from "@/src/components/layout/HirevixPublicNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 
 export default function RefundPolicyPage() {
   return (
@@ -23,12 +24,16 @@ export default function RefundPolicyPage() {
           </Link>
         </div>
 
-        <section className="relative isolate overflow-hidden rounded-[28px] bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-10 shadow-xs mb-12 text-left">
+        <section className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#ECFDF5]/80 via-[#FFFFFF] to-[#EEE8FA]/65 border border-[#A7F3D0] p-6 sm:p-10 shadow-[0_18px_42px_-18px_rgba(4,120,87,0.22)] mb-12 text-left">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#047857] via-[#10B981] to-[#6D44B8] z-20"
+          />
           <HomeHeroBackdrop />
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#6EE7B7] text-[#047857] text-xs font-semibold shadow-2xs">
               <ShieldCheck size={14} />
-              <span>Billing &amp; Guarantees</span>
+              <span>Billing &amp; 7-Day Guarantee</span>
             </div>
             <h1 className="font-display font-bold text-4xl sm:text-5xl text-[#28252D] tracking-tight m-0">
               Refund &amp; Cancellation Policy
@@ -44,9 +49,9 @@ export default function RefundPolicyPage() {
 
         <div className="space-y-8 bg-[#FFFFFF] p-8 sm:p-12 rounded-3xl border border-[#E6E1EC] shadow-xs text-sm text-[#575163] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-display font-bold text-xl text-[#28252D] m-0">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="font-display font-bold text-xl text-[#28252D]">
               1. 7-Day Money-Back Guarantee
-            </h2>
+            </ScrollReveal>
             <p className="m-0">
               If you purchase a Hirevix. Pro monthly or annual plan and find that our ATS analysis, interview preparation, or career intelligence tools did not deliver clear value, you are eligible for a 100% full refund within 7 days of your initial purchase date.
             </p>
@@ -60,9 +65,9 @@ export default function RefundPolicyPage() {
           </section>
 
           <section className="space-y-3 border-t border-[#E6E1EC] pt-8">
-            <h2 className="font-display font-bold text-xl text-[#28252D] m-0">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="font-display font-bold text-xl text-[#28252D]">
               2. Cancellation Anytime
-            </h2>
+            </ScrollReveal>
             <p className="m-0">
               You may manage or cancel your subscription directly through your{" "}
               <Link href="/billing" className="text-[#5F4A8B] font-semibold underline">

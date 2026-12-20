@@ -19,7 +19,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const slug = decodeURIComponent(String(params?.slug || "")).trim().toLowerCase();
   if (FEATURE_TITLES[slug]) {
-    return { title: FEATURE_TITLES[slug] };
+    return {
+      title: FEATURE_TITLES[slug],
+      description: `Explore Hirevix ${FEATURE_TITLES[slug].toLowerCase()} tools and resources for your career.`,
+      alternates: { canonical: `/features/${encodeURIComponent(slug)}` },
+    };
   }
   const readable =
     slug && !/^(undefined|null|\d+)$/i.test(slug)
@@ -29,7 +33,7 @@ export async function generateMetadata({
           .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
           .join(" ")
       : "Platform Feature";
-  return { title: readable };
+  return { title: readable, description: `Explore Hirevix ${readable.toLowerCase()} tools and resources for your career.`, alternates: { canonical: `/features/${encodeURIComponent(slug)}` } };
 }
 
 export default function FeatureDetailLayout({

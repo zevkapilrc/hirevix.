@@ -21,6 +21,7 @@ import {
   type TemplatesHubTab,
 } from "@/app/(marketing)/templates/components/TemplatesHubNav";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { COVER_LETTER_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/cover-letter-registry";
 import { JOB_DESCRIPTIONS_REGISTRY } from "@/src/modules/templates/registry/job-descriptions-registry";
@@ -529,8 +530,9 @@ function TemplatesMarketplaceContent() {
 
       <main id="main-content" className="flex-1 w-full">
         {/* ═══ COMPACT EDITORIAL DESIGN STUDIO HERO ═══ */}
-        <section className="relative overflow-hidden border-b border-[#E6E1EC] bg-[#FFFFFF] pt-7 pb-7 sm:pt-9 sm:pb-9">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative isolate overflow-hidden border-b border-[#E6E1EC] bg-[#FFFFFF] pt-7 pb-7 sm:pt-9 sm:pb-9">
+          <HomeHeroBackdrop />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF8D4] border border-[#EDE3AE] text-[#49376F] text-[11px] font-mono font-semibold uppercase tracking-wider">
@@ -578,6 +580,19 @@ function TemplatesMarketplaceContent() {
                   <HugeiconsIcon icon={ArrowRight01Icon} size={14} />
                 </Link>
               </div>
+            </div>
+
+            {/* Powered by Hirevix Studio Branding Line */}
+            <div className="pt-4 border-t border-[#E6E1EC]/80 flex flex-wrap items-center gap-2.5 text-xs text-[#575163]">
+              <span className="font-medium">Editable templates are powered by</span>
+              <span className="inline-flex items-stretch leading-none select-none shadow-[0_2px_6px_-2px_rgba(0,0,0,0.24)]">
+                <span className="bg-[#0A0A0A] text-white font-bold uppercase tracking-[0.18em] px-1.5 py-[2px] text-[9px] flex items-center">
+                  HIREVIX
+                </span>
+                <span className="bg-white text-[#0A0A0A] border-y border-r border-[#0A0A0A] font-bold uppercase tracking-[0.18em] px-1.5 py-[2px] text-[9px] flex items-center">
+                  STUDIO
+                </span>
+              </span>
             </div>
           </div>
         </section>

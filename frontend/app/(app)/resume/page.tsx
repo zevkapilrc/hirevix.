@@ -25,6 +25,7 @@ import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import { ResumeHubNav } from "@/src/components/resume/ResumeHubNav";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 import { StarBorder } from "@/src/components/ui/StarBorder";
 import { ResumeSheet } from "@/src/components/ui/ResumeSheet";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
@@ -248,18 +249,24 @@ export default function ResumeLandingPage() {
               {/* Left Narrative & Quick Jump */}
               <div className="lg:col-span-7 space-y-4 text-left">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#D9CEE6] text-[#6D44B8] text-[10.5px] sm:text-[11px] type-tech-label uppercase tracking-[0.12em] shadow-2xs">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#D9CEE6] text-[#6D44B8] text-[10.5px] sm:text-[11px] type-tech-label uppercase tracking-[0.12em] shadow-[0_2px_8px_-4px_rgba(109,68,184,0.28)]">
                     <HugeiconsIcon icon={SparklesIcon} size={13} className="text-[#6D44B8]" />
-                    <span>Resume Intelligence Suite</span>
+                    <span>A4 Resume Intelligence Suite</span>
                   </div>
-                  <span className="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#6D44B8] text-white text-[10.5px] font-mono">
-                    28-pt Ready
+                  <span className="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0A0A0A] text-white text-[10.5px] font-mono">
+                    96 · ATS Ready
                   </span>
                 </div>
 
-                <h1 className="type-hero font-heading text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-[#28252D] tracking-[-0.02em] leading-[1.08] m-0">
-                  Everything your resume needs,{" "}
-                  <span className="text-[#6D44B8]">built in one studio.</span>
+                <h1 className="type-hero font-heading text-[32px] sm:text-[44px] lg:text-[52px] font-bold text-[#28252D] tracking-[-0.03em] leading-[1.05] m-0">
+                  Craft a resume that{" "}
+                  <span className="text-[#6D44B8] relative inline-block">
+                    clears every filter.
+                    <span
+                      aria-hidden="true"
+                      className="hidden sm:block absolute left-0 right-0 -bottom-1 h-[3px] rounded-full bg-gradient-to-r from-[#6D44B8]/70 via-[#A78BFA]/60 to-transparent"
+                    />
+                  </span>
                 </h1>
 
                 <p className="text-sm sm:text-base text-[#575163] leading-relaxed max-w-xl m-0">
@@ -267,25 +274,14 @@ export default function ResumeLandingPage() {
                 </p>
 
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-                  <StarBorder
-                    as={Link}
+                  <Link
                     href="/resume/builder"
                     data-typography-role="button"
-                    theme="dark"
-                    backgroundColor="#6D44B8"
-                    textColor="#FFFFFF"
-                    borderColor="rgba(255, 255, 255, 0.24)"
-                    color="#FEF8D4"
-                    trailColor="#EEE8FA"
-                    radius={12}
-                    thickness={1.25}
-                    glow={0.6}
-                    duration={4.2}
-                    className="hirevix-uiverse-btn type-button h-11 sm:h-12 px-4 sm:px-6 rounded-xl hover:bg-[#5B34A3] text-[#FFFFFF] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 no-underline transition-colors shadow-sm whitespace-nowrap"
+                    className="type-button h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] active:scale-[0.98] text-[#FFFFFF] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 no-underline shadow-[0_8px_22px_-8px_rgba(109,68,184,0.5)] hover:shadow-[0_12px_28px_-8px_rgba(109,68,184,0.65)] hover:-translate-y-[1px] transition-all duration-200 whitespace-nowrap"
                   >
                     <HugeiconsIcon icon={PlusIcon} size={15} />
                     <span>Build Free</span>
-                  </StarBorder>
+                  </Link>
 
                   <Link
                     href="/resume/analyzer"
@@ -297,20 +293,21 @@ export default function ResumeLandingPage() {
                 </div>
 
                 {/* Compact Proof Strip */}
-                <div className="grid grid-cols-3 gap-2.5 pt-2 max-w-md">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2 max-w-md">
                   {[
-                    { value: "28", label: "ATS Checks" },
-                    { value: "A4", label: "Vector PDF" },
-                    { value: "0", label: "Fake Claims" },
+                    { value: "28", label: "ATS Checks", accent: "bg-[#6D44B8]" },
+                    { value: "A4", label: "Vector PDF", accent: "bg-[#0A0A0A]" },
+                    { value: "0", label: "Fake Claims", accent: "bg-[#047857]" },
                   ].map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-xl bg-white/85 border border-[#E6E1EC] px-3 py-2 text-left"
+                      className="rounded-xl bg-white/95 backdrop-blur-sm border border-[#E6E1EC] px-3 py-2.5 text-left shadow-[0_6px_18px_-12px_rgba(40,37,45,0.16)]"
                     >
-                      <div className="type-dashboard-number text-base sm:text-lg text-[#6D44B8] leading-tight">
+                      <span className={`block w-5 h-[2px] rounded-full ${stat.accent} mb-1.5`} />
+                      <div className="type-dashboard-number text-lg sm:text-xl text-[#28252D] tabular-nums leading-tight">
                         {stat.value}
                       </div>
-                      <div className="text-[10.5px] text-[#575163] font-medium">
+                      <div className="text-[10.5px] text-[#575163] font-medium mt-0.5">
                         {stat.label}
                       </div>
                     </div>
@@ -350,18 +347,26 @@ export default function ResumeLandingPage() {
                   />
 
                   {/* Studio Window Chrome */}
-                  <div className="relative rounded-2xl bg-[#FFFFFF] border border-[#D9CEE6] shadow-[0_28px_64px_-18px_rgba(40,37,45,0.22)] overflow-hidden">
+                  <div className="relative rounded-2xl bg-[#FFFFFF] border border-[#D9CEE6] shadow-[0_32px_72px_-20px_rgba(40,37,45,0.28)] overflow-hidden">
                     <div className="px-4 py-2.5 bg-[#FAF8FC] border-b border-[#E6E1EC] flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#FCA5A5]" />
                         <span className="w-2.5 h-2.5 rounded-full bg-[#FCD34D]" />
                         <span className="w-2.5 h-2.5 rounded-full bg-[#6EE7B7]" />
                       </div>
-                      <span className="type-tech-label text-[10px] text-[#7E778B] tracking-wide">
-                        hirevix studio · a4 vector
+                      <span className="inline-flex items-stretch leading-none select-none">
+                        <span className="bg-[#0A0A0A] text-white font-bold uppercase tracking-[0.16em] px-1.5 py-[2px] text-[8px] flex items-center">
+                          HIREVIX
+                        </span>
+                        <span className="bg-white text-[#0A0A0A] border-y border-r border-[#0A0A0A] font-bold uppercase tracking-[0.16em] px-1.5 py-[2px] text-[8px] flex items-center">
+                          STUDIO
+                        </span>
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#247A57]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#247A57]" />
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#047857]">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#047857]" />
+                        </span>
                         Live
                       </span>
                     </div>
@@ -400,6 +405,19 @@ export default function ResumeLandingPage() {
                 </div>
               </div>
             </div>
+
+            {/* Powered by Hirevix Studio Branding Line */}
+            <div className="mt-7 sm:mt-8 pt-4 border-t border-[#E6E1EC]/80 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs text-[#575163]">
+              <span className="font-medium">Resume building is powered by</span>
+              <span className="inline-flex items-stretch leading-none select-none shadow-[0_2px_6px_-2px_rgba(0,0,0,0.24)]">
+                <span className="bg-[#0A0A0A] text-white font-bold uppercase tracking-[0.18em] px-1.5 py-[2px] text-[9px] flex items-center">
+                  HIREVIX
+                </span>
+                <span className="bg-white text-[#0A0A0A] border-y border-r border-[#0A0A0A] font-bold uppercase tracking-[0.18em] px-1.5 py-[2px] text-[9px] flex items-center">
+                  STUDIO
+                </span>
+              </span>
+            </div>
           </div>
         </section>
 
@@ -414,9 +432,22 @@ export default function ResumeLandingPage() {
                 <HugeiconsIcon icon={Layout01Icon} size={14} className="text-[#5F4A8B]" />
                 <span>Resume Features</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#28252D] tracking-tight m-0">
+              <ScrollReveal
+                mode="scrub"
+                splitBy="words"
+                effect="fade"
+                stagger={0.05}
+                smoothing={0}
+                baseOpacity={0.1}
+                baseRotation={2}
+                baseOffset={0}
+                enableBlur={true}
+                blurStrength={4}
+                containerClassName="m-0"
+                textClassName="font-display text-2xl sm:text-3xl font-bold text-[#28252D] tracking-tight"
+              >
                 Four connected tools built around one clean draft
-              </h2>
+              </ScrollReveal>
             </div>
 
             <Link
@@ -479,9 +510,22 @@ export default function ResumeLandingPage() {
                 <HugeiconsIcon icon={Shield01Icon} size={14} className="text-[#0F766E]" />
                 <span>28-Point ATS Engine</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#28252D] tracking-tight m-0">
+              <ScrollReveal
+                mode="scrub"
+                splitBy="words"
+                effect="fade"
+                stagger={0.05}
+                smoothing={0}
+                baseOpacity={0.1}
+                baseRotation={2}
+                baseOffset={0}
+                enableBlur={true}
+                blurStrength={4}
+                containerClassName="m-0"
+                textClassName="font-display text-2xl sm:text-3xl font-bold text-[#28252D] tracking-tight"
+              >
                 Inspect how screeners score every section
-              </h2>
+              </ScrollReveal>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">

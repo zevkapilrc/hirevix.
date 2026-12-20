@@ -103,26 +103,33 @@ export function UserAccountDropdown({
     ? "Payment Pending"
     : "Free Tier";
 
-  // Lock background scroll without scrollbar-width layout shift/flicker
+  // Lock background scroll via wheel/touch interception without mutating body/html overflow
+  // (prevents scrollbar-width jump and GPU compositor flicker on hero backdrops underneath).
   useEffect(() => {
-    if (typeof document === "undefined" || typeof window === "undefined") return;
-    if (!isOpen) return;
+    if (typeof window === "undefined" || !isOpen) return;
 
-    const prevBodyOverflow = document.body.style.overflow;
-    const prevBodyPaddingRight = document.body.style.paddingRight;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const handleWheel = (e: WheelEvent) => {
+      const target = e.target as Node | null;
+      if (containerRef.current && target && containerRef.current.contains(target)) {
+        return;
+      }
+      e.preventDefault();
+    };
 
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
+    const handleTouchMove = (e: TouchEvent) => {
+      const target = e.target as Node | null;
+      if (containerRef.current && target && containerRef.current.contains(target)) {
+        return;
+      }
+      e.preventDefault();
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
 
     return () => {
-      document.body.style.overflow = prevBodyOverflow;
-      document.body.style.paddingRight = prevBodyPaddingRight;
-      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchmove", handleTouchMove);
     };
   }, [isOpen]);
 

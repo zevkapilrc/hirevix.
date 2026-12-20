@@ -34,6 +34,10 @@ const FaviconSync = dynamic(
   () => import("@/src/components/shared/FaviconSync").then((m) => m.FaviconSync),
   { ssr: false }
 );
+const LoginRequiredModal = dynamic(
+  () => import("@/src/components/auth/LoginRequiredModal").then((m) => m.LoginRequiredModal),
+  { ssr: false }
+);
 
 export function ClientTopScrollProgress() {
   return <ScrollProgressBar />;
@@ -49,6 +53,7 @@ export function ClientRootOverlays() {
       <CookieConsentManager />
       <WelcomeToast />
       <FaviconSync />
+      <LoginRequiredModal />
     </>
   );
 }

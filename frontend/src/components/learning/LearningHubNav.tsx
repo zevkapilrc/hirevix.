@@ -10,9 +10,8 @@ import {
   Target,
 } from "lucide-react";
 import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
-import { CAREER_LEARNING_PATHS } from "@/src/modules/learning/data/careerLearningPaths";
 import { CURATED_FREE_RESOURCES } from "@/src/modules/learning/data/curatedFreeResources";
-import { FREE_SKILLS_CATALOG } from "@/src/modules/learning/data/freeSkillsCatalog";
+import { SKILL_DISCOVERY_CATALOG } from "@/src/modules/learning/data/skillDiscoveryCatalog";
 import {
   FixedPlatformLabelBar,
   type PlatformLabelItem,
@@ -22,7 +21,6 @@ export type LearningHubTab =
   | "explore"
   | "courses"
   | "skills"
-  | "paths"
   | "categories"
   | "mylearning";
 
@@ -64,19 +62,9 @@ export function buildLearningNavItems(
       shortLabel: "Skills",
       href: "/learning/skills",
       icon: Code2,
-      count: FREE_SKILLS_CATALOG.length,
+      count: SKILL_DISCOVERY_CATALOG.length,
       description:
-        "100% free individual skill paths with lessons, quizzes, exercises & projects",
-    },
-    {
-      id: "paths",
-      label: "Learning Paths",
-      shortLabel: "Paths",
-      href: "/learning/paths",
-      icon: GraduationCap,
-      count: CAREER_LEARNING_PATHS.length,
-      description:
-        "Structured step-by-step career curriculums calibrated to industry roles",
+        "Discover skills, learn from verified free external resources, and track progress",
     },
     {
       id: "categories",

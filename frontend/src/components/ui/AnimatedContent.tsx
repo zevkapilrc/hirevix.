@@ -1,30 +1,33 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+} from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+gsap.registerPlugin(ScrollTrigger);
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-const WIPES = {
-  none: undefined,
+const WIPES: Record<string, string> = {
   up: "linear-gradient(to top, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))",
   down: "linear-gradient(to bottom, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))",
   left: "linear-gradient(to left, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))",
-  right:
-    "linear-gradient(to right, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))",
+  right: "linear-gradient(to right, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))",
   center:
     "radial-gradient(farthest-corner at 50% 50%, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))",
-} as const;
+};
 
 export interface AnimatedContentProps
-  extends React.HTMLAttributes<HTMLDivElement> {
-  children?: React.ReactNode;
+  extends Omit<HTMLAttributes<HTMLDivElement>, "style"> {
+  children: ReactNode;
   container?: string | HTMLElement | null;
   distance?: number;
   direction?: "vertical" | "horizontal";
@@ -37,7 +40,7 @@ export interface AnimatedContentProps
   blur?: number;
   rotate?: number;
   tilt?: number;
-  wipe?: keyof typeof WIPES;
+  wipe?: "none" | "up" | "down" | "left" | "right" | "center";
   threshold?: number;
   delay?: number;
   stagger?: number;
@@ -51,9 +54,11 @@ export interface AnimatedContentProps
   onStart?: () => void;
   onComplete?: () => void;
   onDisappearanceComplete?: () => void;
+  className?: string;
+  style?: CSSProperties;
 }
 
-export const AnimatedContent: React.FC<AnimatedContentProps> = ({
+export function AnimatedContent({
   children,
   container,
   distance = 100,
@@ -84,23 +89,23 @@ export const AnimatedContent: React.FC<AnimatedContentProps> = ({
   className = "",
   style,
   ...props
-}) => {
+}: AnimatedContentProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const callbacksRef = useRef({
-    onStart,
-    onComplete,
-    onDisappearanceComplete,
-  });
+  const callbacksRef = useRef({ onStart, onComplete, onDisappearanceComplete });
   callbacksRef.current = { onStart, onComplete, onDisappearanceComplete };
 
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
 
-    const scroller: Element | HTMLElement | Window | null =
-      typeof container === "string"
-        ? document.querySelector(container)
-        : container || document.getElementById("snap-main-container") || null;
+    let scroller: HTMLElement | null = null;
+    if (typeof container === "string") {
+      scroller = document.querySelector<HTMLElement>(container);
+    } else if (container instanceof HTMLElement) {
+      scroller = container;
+    } else {
+      scroller = document.getElementById("snap-main-container");
+    }
 
     const reduce =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -266,6 +271,6 @@ export const AnimatedContent: React.FC<AnimatedContentProps> = ({
       {children}
     </div>
   );
-};
+}
 
 export default AnimatedContent;

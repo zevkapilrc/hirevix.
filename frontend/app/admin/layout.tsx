@@ -4,7 +4,16 @@ import AdminLayoutClient from "./AdminLayoutClient";
 export const metadata: Metadata = {
   title: {
     default: "Admin Panel",
-    template: "%s — Hirevix",
+    template: "%s — Hirevix.",
+  },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
   },
 };
 

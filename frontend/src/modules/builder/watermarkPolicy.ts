@@ -9,19 +9,15 @@ export interface AuthoritativeWatermarkState {
 }
 
 /**
- * Pure security-enforced rule determining whether a rendered or exported resume
- * must display the "Hirevix Studio" footer watermark.
- *
- * - Free, guest, expired, pending, or unverified sessions ALWAYS render the watermark
- *   even if client storage (localStorage / Zustand) was manually altered.
- * - Verified Pro sessions default ON (`true`) and allow toggling OFF (`false`).
+ * Watermark policy:
+ * Permanent Free Tier exports professional PDFs WITHOUT any forced Hirevix watermark.
+ * Both Free and Pro default to clean, watermark-free exports.
  */
 export function computeEffectiveShowWatermark(
-  isPro: boolean,
-  userPreference: boolean = true
+  _isPro: boolean,
+  _userPreference: boolean = false
 ): boolean {
-  if (!isPro) return true;
-  return userPreference !== false;
+  return false;
 }
 
 /**
@@ -32,13 +28,11 @@ export function resolveWatermarkText(_serverText?: string | null): string {
 }
 
 /**
- * Coerces a persisted or user-supplied watermark toggle preference under
- * authoritative subscription entitlement so Free tiers fail closed.
+ * Never forces watermarks on Free or Pro exports.
  */
 export function sanitizeWatermarkPreference(
-  isPro: boolean,
-  requestedShowWatermark: boolean
+  _isPro: boolean,
+  _requestedShowWatermark: boolean
 ): boolean {
-  if (!isPro) return true;
-  return Boolean(requestedShowWatermark);
+  return false;
 }

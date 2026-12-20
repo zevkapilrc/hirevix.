@@ -49,6 +49,7 @@ export interface LearningResource {
   format?: string;
   has_first_party_player?: boolean;
   objectives?: string[];
+  certificateAvailability?: string;
   curriculum?: Array<{
     section: string;
     lessons: Array<{

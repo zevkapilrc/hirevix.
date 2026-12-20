@@ -132,6 +132,56 @@ export interface SearchResultResponse {
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
+function asText(value: unknown, fallback = ""): string {
+  return typeof value === "string" ? value.trim() : fallback;
+}
+
+function normalizeMarketplaceJobs(value: unknown): NormalizedJob[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  const jobs: NormalizedJob[] = [];
+
+  for (const raw of value) {
+    if (!raw || typeof raw !== "object") continue;
+    const item = raw as Record<string, unknown>;
+    const title = asText(item.title);
+    const company = asText(item.company);
+    const applicationUrl = asText(item.applicationUrl ?? item.applyUrl ?? item.url);
+    if (!title || !company || !applicationUrl || applicationUrl === "#") continue;
+
+    const id = asText(item.id) || `${title}:${company}:${applicationUrl}`;
+    const key = applicationUrl.toLowerCase().replace(/\/$/, "") || `${title}:${company}`.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const workMode = asText(item.workMode, "On-site");
+    const employmentType = asText(item.employmentType, "Full-time");
+    jobs.push({
+      ...(item as unknown as NormalizedJob),
+      id,
+      source: asText(item.source, "Unknown"),
+      sources: Array.isArray(item.sources) ? item.sources.filter((source): source is string => typeof source === "string") : [],
+      title,
+      company,
+      description: asText(item.description ?? item.summary),
+      summary: asText(item.summary) || undefined,
+      location: asText(item.location, "Location not provided"),
+      country: asText(item.country),
+      workMode: workMode === "Remote" || workMode === "Hybrid" ? workMode : "On-site",
+      employmentType: employmentType as NormalizedJob["employmentType"],
+      salaryDisplay: asText(item.salaryDisplay ?? item.salaryRange, "Salary not provided"),
+      requiredSkills: Array.isArray(item.requiredSkills) ? item.requiredSkills.filter((skill): skill is string => typeof skill === "string") : [],
+      preferredSkills: Array.isArray(item.preferredSkills) ? item.preferredSkills.filter((skill): skill is string => typeof skill === "string") : [],
+      experienceLevel: asText(item.experienceLevel),
+      postedDateFormatted: asText(item.postedDateFormatted, "Recently"),
+      applicationUrl,
+      category: asText(item.category),
+      industry: asText(item.industry),
+    });
+  }
+  return jobs;
+}
+
 export class UniversalJobService {
   /**
    * Fetch personalized multi-section job recommendations based on user's career profile.
@@ -209,42 +259,22 @@ export class UniversalJobService {
     if (params.page) searchParams.set("page", String(params.page));
     if (params.limit) searchParams.set("limit", String(params.limit));
 
-    // Try Direct FastAPI Backend First
-    try {
-      const res = await fetch(`${BACKEND_URL}/api/v1/jobs/search?${searchParams.toString()}`);
-      if (res.ok) {
-        const data = await res.json();
-        return {
-          success: true,
-          jobs: data.jobs || [],
-          total: data.total || data.totalUniqueJobs || (data.jobs?.length || 0),
-          totalUniqueJobs: data.totalUniqueJobs || data.total || (data.jobs?.length || 0),
-          sources: data.sources || [],
-          providers: data.providers || {},
-          pagination: data.pagination,
-        };
-      }
-    } catch (e) {
-      console.warn("[JobService] Direct backend search failed, trying Next.js API proxy:", e);
-    }
-
-    // Proxy fallback via /api/jobs (Next.js server-side route)
+    // Use the same-origin proxy so deployed browsers never try to reach their own loopback.
     try {
       const proxyRes = await fetch(`/api/jobs?${searchParams.toString()}`);
-      if (proxyRes.ok) {
-        const proxyData = await proxyRes.json();
-        return {
-          success: true,
-          jobs: proxyData.jobs || [],
-          total: proxyData.total || proxyData.totalUniqueJobs || 0,
-          totalUniqueJobs: proxyData.totalUniqueJobs || proxyData.total || 0,
-          sources: proxyData.sources || [],
-          providers: proxyData.providers || {},
-          pagination: proxyData.pagination,
-        };
-      }
+      const proxyData = await proxyRes.json().catch(() => ({}));
+      const jobs = normalizeMarketplaceJobs(proxyData.jobs);
+      return {
+        success: proxyRes.ok && proxyData.success !== false,
+        jobs,
+        total: Number(proxyData.total ?? proxyData.totalUniqueJobs ?? jobs.length) || 0,
+        totalUniqueJobs: Number(proxyData.totalUniqueJobs ?? proxyData.total ?? jobs.length) || 0,
+        sources: Array.isArray(proxyData.sources) ? proxyData.sources : [],
+        providers: proxyData.providers || {},
+        pagination: proxyData.pagination,
+      };
     } catch (err) {
-      console.error("[JobService] Proxy search request failed:", err);
+      console.error("[JobService] Same-origin job search request failed:", err);
     }
 
     return {

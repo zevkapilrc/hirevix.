@@ -13,8 +13,13 @@ import {
   ClientRootOverlays,
 } from "@/src/components/layout/ClientRootOverlays";
 
+const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com").replace(/\/$/, "");
+const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const BING_SITE_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: {
     default: "Hirevix. — Your Career, Connected",
     template: "%s — Hirevix.",
@@ -24,6 +29,16 @@ export const metadata = {
   keywords:
     "AI career operating system, resume builder, ATS score, interview prep, skill gap analysis, job matching, career roadmap",
   manifest: "/manifest.json",
+  ...(GOOGLE_SITE_VERIFICATION || BING_SITE_VERIFICATION
+    ? {
+        verification: {
+          ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+          ...(BING_SITE_VERIFICATION
+            ? { other: { "msvalidate.01": BING_SITE_VERIFICATION } }
+            : {}),
+        },
+      }
+    : {}),
   icons: {
     icon: [
       {
@@ -41,12 +56,14 @@ export const metadata = {
       "AI Career Operating System for candidates and engineers. Know where you stand. Know what is next.",
     type: "website",
     siteName: "Hirevix.",
+    images: [{ url: "/hero_dashboard.png", alt: "Hirevix career platform dashboard preview" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hirevix — Your Career, Connected",
     description:
       "AI Career Operating System for candidates and engineers. Know where you stand. Know what is next.",
+    images: ["/hero_dashboard.png"],
   },
 };
 
@@ -69,6 +86,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body className="bg-[#F7F5F2] text-[#28252D] min-h-screen antialiased selection:bg-[#E8DFF0] selection:text-[#5F4A8B] font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                { "@type": "Organization", "@id": "https://hirevix.com/#organization", name: "Hirevix", url: "https://hirevix.com/", logo: "https://hirevix.com/logo.png" },
+                { "@type": "WebSite", "@id": "https://hirevix.com/#website", url: "https://hirevix.com/", name: "Hirevix", publisher: { "@id": "https://hirevix.com/#organization" }, inLanguage: "en" },
+                { "@type": "SoftwareApplication", "@id": "https://hirevix.com/#software", name: "Hirevix", url: "https://hirevix.com/", applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "A career platform with resume tools, ATS diagnostics, interview preparation, job discovery, learning resources, and career planning.", publisher: { "@id": "https://hirevix.com/#organization" } }
+              ]
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Pinned 2px scroll progress bar */}
         <ClientTopScrollProgress />
 

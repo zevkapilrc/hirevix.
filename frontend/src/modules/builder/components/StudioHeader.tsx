@@ -33,6 +33,7 @@ import {
   Layers,
 } from "lucide-react";
 import { AutosaveStatus } from "../types";
+import { HirevixMark } from "@/src/components/ui/HirevixLogo";
 import { PaperSize } from "./LiveDocumentPreview";
 import { RightStudioTab } from "./RightStudioPanel";
 
@@ -232,14 +233,17 @@ export function StudioHeader({
 
           <Link
             href="/dashboard"
-            className="hidden sm:flex items-center gap-1.5 shrink-0 no-underline hover:opacity-90"
-            title="Hirevix Resume Studio"
+            className="flex items-center gap-1.5 sm:gap-2 shrink-0 no-underline hover:opacity-95 transition-opacity"
+            title="Hirevix Studio"
           >
-            <div className="w-6 h-6 rounded-md bg-[#5F4A8B] flex items-center justify-center text-white">
-              <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
-            </div>
-            <span className="font-display text-xs font-bold tracking-tight text-[#28252D]">
-              HIREVIX
+            <HirevixMark size="sm" className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+            <span className="inline-flex items-stretch leading-none select-none shadow-[0_2px_6px_-2px_rgba(0,0,0,0.28)]">
+              <span className="bg-[#0A0A0A] text-white font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-1.5 sm:px-2 py-[2px] sm:py-[3px] text-[9.5px] sm:text-[11px] flex items-center">
+                HIREVIX
+              </span>
+              <span className="bg-white text-[#0A0A0A] border-y-2 border-r-2 border-[#0A0A0A] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-1.5 sm:px-2 py-[2px] sm:py-[3px] text-[9.5px] sm:text-[11px] flex items-center">
+                STUDIO
+              </span>
             </span>
           </Link>
 

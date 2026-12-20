@@ -29,12 +29,14 @@ import {
 } from "@/src/modules/learning/data/freeSkillsCatalog";
 import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
 
+const EMPTY_COMPLETED_LESSON_IDS: string[] = [];
+
 export default function SkillDetailPage() {
   const params = useParams<{ slug: string }>();
   const slug = typeof params?.slug === "string" ? params.slug : "";
   const skill = getSkillBySlug(slug);
 
-  const completedLessonIds = useLearningStore((s) => s.completedLessonIds);
+  const completedLessonIds = useLearningStore((s) => Array.isArray(s.completedLessonIds) ? s.completedLessonIds : EMPTY_COMPLETED_LESSON_IDS);
   const toggleCompleteLesson = useLearningStore((s) => s.toggleCompleteLesson);
 
   const [activeLevel, setActiveLevel] = useState<SkillLevel>("Beginner");
@@ -42,12 +44,8 @@ export default function SkillDetailPage() {
   const [revealedHints, setRevealedHints] = useState<Record<number, boolean>>({});
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
 
-  if (!skill) {
-    notFound();
-  }
-
   const allLessonIds = useMemo(
-    () => skill.modules.flatMap((m) => m.lessons.map((l) => l.id)),
+    () => skill?.modules.flatMap((m) => m.lessons.map((l) => l.id)) || [],
     [skill]
   );
   const completedCount = allLessonIds.filter((id) => completedLessonIds.includes(id)).length;
@@ -55,7 +53,11 @@ export default function SkillDetailPage() {
     allLessonIds.length > 0 ? Math.round((completedCount / allLessonIds.length) * 100) : 0;
 
   const activeModule =
-    skill.modules.find((m) => m.level === activeLevel) || skill.modules[0];
+    skill?.modules.find((m) => m.level === activeLevel) || skill?.modules[0];
+
+  if (!skill) {
+    notFound();
+  }
 
   const handleCopyCode = async (id: string, code: string) => {
     try {
@@ -232,7 +234,7 @@ export default function SkillDetailPage() {
 
           {/* Active Module Lessons */}
           <div className="space-y-4">
-            {activeModule.lessons.map((lesson) => {
+            {activeModule?.lessons.map((lesson) => {
               const isDone = completedLessonIds.includes(lesson.id);
               return (
                 <article

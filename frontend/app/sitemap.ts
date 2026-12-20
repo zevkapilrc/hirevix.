@@ -1,22 +1,28 @@
-﻿import { MetadataRoute } from "next";
+import { MetadataRoute } from "next";
 
 /**
- * Hirevix. Production Dynamic Sitemap Generator (BLK-06)
+ * Hirevix. Production Canonical Sitemap Generator
  *
- * Exposes canonical URLs for all public marketing, feature showcases,
- * career intelligence tools, role templates, and legal documentation.
- * Excludes private authenticated workspaces and administrative routes.
+ * Exposes only canonical, indexable, non-redirect public routes.
+ * Excludes redirects (/free-ats-checker, /refund-policy), private workspaces,
+ * auth flows, API endpoints, and admin pages.
  */
 
 const CANONICAL_PUBLIC_ROUTES: {
   path: string;
   priority: number;
-  changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  changeFrequency:
+    | "always"
+    | "hourly"
+    | "daily"
+    | "weekly"
+    | "monthly"
+    | "yearly"
+    | "never";
 }[] = [
   // ── Home & Commercial ──
   { path: "", priority: 1.0, changeFrequency: "daily" },
   { path: "/pricing", priority: 0.95, changeFrequency: "weekly" },
-  { path: "/free-ats-checker", priority: 0.95, changeFrequency: "weekly" },
 
   // ── Core Product Features ──
   { path: "/features", priority: 0.9, changeFrequency: "weekly" },
@@ -47,6 +53,8 @@ const CANONICAL_PUBLIC_ROUTES: {
   { path: "/global-jobs", priority: 0.8, changeFrequency: "daily" },
   { path: "/interview-arena", priority: 0.85, changeFrequency: "weekly" },
   { path: "/professional-branding", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/help", priority: 0.65, changeFrequency: "monthly" },
 
   // ── Document Templates ──
   { path: "/templates", priority: 0.8, changeFrequency: "weekly" },
@@ -62,11 +70,6 @@ const CANONICAL_PUBLIC_ROUTES: {
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
 
-  // ── Authentication Gateways ──
-  { path: "/login", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/signup", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/forgot-password", priority: 0.4, changeFrequency: "monthly" },
-
   // ── Legal & Compliance ──
   { path: "/privacy", priority: 0.5, changeFrequency: "monthly" },
   { path: "/cookies", priority: 0.5, changeFrequency: "monthly" },
@@ -75,14 +78,12 @@ const CANONICAL_PUBLIC_ROUTES: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com").replace(/\/$/, "");
-  const lastModified = new Date();
-
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"
+  ).replace(/\/$/, "");
   return CANONICAL_PUBLIC_ROUTES.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 }
-

@@ -30,16 +30,16 @@ const CoursesWorkspace = dynamic(
   }
 );
 
-const LearningPathsWorkspace = dynamic(
+const FreeSkillsWorkspace = dynamic(
   () =>
-    import("@/src/components/learning/LearningPathsWorkspace").then(
-      (m) => m.LearningPathsWorkspace
+    import("@/src/components/learning/FreeSkillsWorkspace").then(
+      (m) => m.FreeSkillsWorkspace
     ),
   {
     ssr: false,
     loading: () => (
       <div className="min-h-[340px] rounded-[24px] bg-white border border-[#E6E1EC] flex items-center justify-center font-mono text-xs text-[#575163]">
-        Loading Learning Paths...
+        Loading Free Skills Library...
       </div>
     ),
   }
@@ -79,7 +79,7 @@ export function normalizeLearningTab(raw?: string | null): LearningHubTab {
   if (!raw) return "explore";
   const lower = raw.replace(/^#/, "").toLowerCase();
   if (lower === "courses") return "courses";
-  if (lower === "paths") return "paths";
+  if (lower === "skills" || lower === "free-skills" || lower === "paths") return "skills";
   if (lower === "categories") return "categories";
   if (lower === "mylearning" || lower === "my-learning") return "mylearning";
   return "explore";
@@ -185,7 +185,7 @@ export function LearningPlatformShell({
         <div id="learning-platform-content" role="tabpanel">
           {activeTab === "explore" && <ExploreLearningWorkspace />}
           {activeTab === "courses" && <CoursesWorkspace />}
-          {activeTab === "paths" && <LearningPathsWorkspace />}
+          {activeTab === "skills" && <FreeSkillsWorkspace />}
           {activeTab === "categories" && <CategoriesWorkspace />}
           {activeTab === "mylearning" && <MyLearningWorkspace />}
         </div>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -17,6 +17,7 @@ import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { useCookieConsent } from "@/src/context/ConsentContext";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 
 const COOKIE_SECTIONS = [
   { id: "overview", title: "1. What This Policy Covers" },
@@ -59,11 +60,15 @@ export default function CookiePolicyPage() {
       <MarketingNavbar />
 
       {/* Hero Section */}
-      <header className="relative isolate overflow-hidden pt-14 pb-12 border-b border-[#E6E1EC] bg-[#E8DFF0]">
+      <header className="relative isolate overflow-hidden pt-14 pb-12 border-b border-[#D9CEE6] bg-gradient-to-br from-[#FFFBEB]/80 via-[#EEE8FA]/70 to-[#F0FDFA]/70">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#F59E0B] via-[#6D44B8] to-[#14B8A6] z-20"
+        />
         <HomeHeroBackdrop />
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EEF8] border border-[#CFC7DC] text-[#5F4A8B] text-xs font-semibold shadow-2xs">
-            <Cookie size={13} className="text-[#7966A0]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF8D4] border border-[#E5D28A] text-[#5C4810] text-xs font-semibold shadow-2xs">
+            <Cookie size={13} className="text-[#B45309]" />
             <span>PRIVACY &amp; COOKIE DISCLOSURES</span>
           </div>
 
@@ -189,9 +194,9 @@ export default function CookiePolicyPage() {
           </div>
 
           <section id="overview" className="space-y-3 border-b border-[#E6E1EC] pb-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#28252D] font-display m-0">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="text-xl sm:text-2xl font-bold text-[#28252D] font-display">
               1. What This Policy Covers
-            </h2>
+            </ScrollReveal>
             <p className="m-0">
               Cookies are small text files stored by your web browser when you visit a site. Hirevix. follows a privacy-by-default model: only Strictly Necessary cookies required for security, session authentication, CSRF protection, and checkout integrity are active before you make a choice. Optional Functional, Analytics, Performance, and Marketing cookies remain disabled until you explicitly grant consent.
             </p>
@@ -201,9 +206,9 @@ export default function CookiePolicyPage() {
           </section>
 
           <section id="categories" className="space-y-4 border-b border-[#E6E1EC] pb-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#28252D] font-display m-0">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="text-xl sm:text-2xl font-bold text-[#28252D] font-display">
               2. Cookie Categories We Use
-            </h2>
+            </ScrollReveal>
             <div className="space-y-3">
               {policyConfig.categories.map((cat) => (
                 <div

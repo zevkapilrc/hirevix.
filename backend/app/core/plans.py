@@ -1,10 +1,15 @@
 """
 Hirevix Centralized Plan Configuration
-Server-side single source of truth for all plan tiers, prices, and entitlements.
+Server-side single source of truth for all plan tiers, prices, limits, and entitlements.
 NEVER trust client-provided amounts or prices; always lookup here.
+
+Business Strategy:
+- FREE (₹0, Permanent, No trial expiry, No PDF watermark)
+- PRO_99 (₹99/member/month)
+- PRO_950 (₹950/year, 20% discount)
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 from enum import Enum
 
 
@@ -15,44 +20,97 @@ class PlanTier(str, Enum):
     PRO_199 = "PRO_199"
 
 
+FREE_LIMITS: Dict[str, Any] = {
+    "active_resumes": 3,
+    "pdf_downloads_per_month": 10,
+    "resume_analyses_per_month": 5,
+    "ai_writing_actions_per_month": 10,
+    "cover_letters": 3,
+    "interview_sessions_per_month": 5,
+    "ai_assistant_messages_per_month": 30,
+    "saved_jobs": 25,
+    "free_templates_count": 15,
+    "all_templates_unlocked": False,
+    "pdf_watermark": False,
+    "advanced_ats": False,
+    "unlimited_editing": True,
+    "unlimited_section_items": True,
+    "unlimited_learning": True,
+    "permanent_free": True,
+}
+
+PRO_LIMITS: Dict[str, Any] = {
+    "active_resumes": 10,
+    "pdf_downloads_per_month": 30,
+    "resume_analyses_per_month": 25,
+    "ai_writing_actions_per_month": 150,
+    "cover_letters": 25,
+    "interview_sessions_per_month": 20,
+    "ai_assistant_messages_per_month": 500,
+    "saved_jobs": 200,
+    "free_templates_count": 999,
+    "all_templates_unlocked": True,
+    "pdf_watermark": False,
+    "advanced_ats": True,
+    "unlimited_editing": True,
+    "unlimited_section_items": True,
+    "unlimited_learning": True,
+    "permanent_free": False,
+}
+
+
 # Official Plan Definitions
 PLANS: Dict[str, Dict[str, Any]] = {
     PlanTier.FREE.value: {
         "id": PlanTier.FREE.value,
         "name": "Free",
-        "display_name": "Free (₹0)",
+        "display_name": "Free (₹0 · Permanent)",
         "price": 0.0,
         "currency": "INR",
         "billing_interval": "forever",
         "is_paid": False,
+        "limits": FREE_LIMITS,
         "features": [
-            "Build your first resume",
-            "2 ATS analyses every month",
-            "Basic career roadmap",
-            "2 mock interviews every month",
-            "Explore jobs and learning resources",
-            "5 AI requests every day"
-        ]
+            "3 active resumes",
+            "Unlimited editing & section items",
+            "15+ selected professional resume templates",
+            "10 PDF downloads per month (no watermark)",
+            "5 AI resume analyses per month",
+            "10 AI writing actions per month",
+            "3 cover letters",
+            "Basic ATS score & feedback",
+            "5 interview practice sessions per month",
+            "30 AI Career Assistant messages per month",
+            "25 saved jobs",
+            "Unlimited Learning skills, free resources & progress tracking",
+            "Permanent access — no trial expiry",
+        ],
     },
     PlanTier.PRO_99.value: {
         "id": PlanTier.PRO_99.value,
         "name": "Pro Monthly",
-        "display_name": "Pro Monthly (₹99)",
+        "display_name": "Pro Monthly (₹99/member/month)",
         "price": 99.0,
         "currency": "INR",
         "billing_interval": "monthly",
         "duration_days": 30,
         "is_paid": True,
+        "limits": PRO_LIMITS,
         "features": [
             "10 active resumes",
-            "30 full ATS analyses every month",
-            "30 JD tailorings every month",
-            "All premium resume templates",
-            "Career Twin and Skill Passport",
-            "30 mock interviews every month",
-            "Unlimited saved jobs and applications",
-            "50 AI requests every day"
-        ]
+            "All professional resume templates",
+            "Unlimited resume editing & section items",
+            "30 PDF downloads per month (no watermark)",
+            "25 AI resume analyses per month",
+            "150 AI writing actions per month",
+            "25 cover letters",
+            "Advanced ATS analysis & recommendations",
+            "20 interview practice sessions per month",
+            "500 AI Career Assistant messages per month",
+            "200 saved jobs",
+            "Unlimited Learning skills, free resources & progress tracking",
+            "Access to all available premium features",
+        ],
     },
     PlanTier.PRO_950.value: {
         "id": PlanTier.PRO_950.value,
@@ -65,14 +123,16 @@ PLANS: Dict[str, Dict[str, Any]] = {
         "billing_interval": "yearly",
         "duration_days": 365,
         "is_paid": True,
+        "limits": PRO_LIMITS,
         "features": [
             "All Pro Monthly features included for 365 days",
             "Effective ₹79/month (20% discount off ₹1,188/yr)",
-            "All 110+ premium resume, cover letter & branding templates",
-            "30 ATS analyses & 30 JD tailorings every month",
-            "Career Twin sync, Skill Passport & 30 mock interviews/month",
-            "Priority verification & 50 AI requests every day"
-        ]
+            "10 active resumes & all professional templates",
+            "30 PDF downloads/month & 25 AI resume analyses/month",
+            "150 AI writing actions/month & 25 cover letters",
+            "20 interview sessions/month & 500 AI assistant messages/month",
+            "200 saved jobs & unlimited Learning skills",
+        ],
     },
     PlanTier.PRO_199.value: {
         "id": PlanTier.PRO_199.value,
@@ -83,14 +143,15 @@ PLANS: Dict[str, Dict[str, Any]] = {
         "billing_interval": "yearly",
         "duration_days": 365,
         "is_paid": True,
+        "limits": PRO_LIMITS,
         "features": [
             "All Pro Features Included for 365 Days",
-            "Direct Employer & Recruiter Match Engine",
-            "Autonomous Career Copilot & Roadmap",
-            "Executive Document Studio & Cover Letters",
-            "Dedicated Verified Candidate Badge"
-        ]
-    }
+            "10 active resumes & all professional templates",
+            "30 PDF downloads/month & 25 AI resume analyses/month",
+            "150 AI writing actions/month & 25 cover letters",
+            "200 saved jobs & unlimited Learning skills",
+        ],
+    },
 }
 
 # Aliases for plan IDs
@@ -131,6 +192,11 @@ def get_plan(plan_id: str) -> Dict[str, Any]:
     """Retrieve canonical plan configuration by plan ID or alias."""
     canonical_id = normalize_plan_id(plan_id)
     return PLANS[canonical_id]
+
+
+def get_plan_limits(plan_id: str) -> Dict[str, Any]:
+    """Retrieve structured usage limits for a given plan."""
+    return dict(get_plan(plan_id).get("limits", FREE_LIMITS))
 
 
 def get_plan_price(plan_id: str, seats: int = 1) -> float:

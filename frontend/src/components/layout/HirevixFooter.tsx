@@ -5,6 +5,11 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { HirevixLogo } from "@/components/ui/HirevixLogo";
 import { useCookieConsent } from "@/src/context/ConsentContext";
+import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
+import { useAuthStore } from "@/src/store/useAuthStore";
+import { openLoginRequiredModal } from "@/src/lib/auth/guestActivityClient";
+
+const PUBLIC_FOOTER_ROUTES = new Set(["/privacy", "/terms", "/cookies", "/refund"]);
 
 const SITEMAP_COLUMNS = [
   {
@@ -55,7 +60,19 @@ const SITEMAP_COLUMNS = [
  */
 export function HirevixFooter() {
   const { openPreferences } = useCookieConsent();
+  const { user } = useFirebaseAuth();
+  const authStoreUser = useAuthStore((s) => s.user);
+  const isAuthenticated = Boolean(user || authStoreUser);
   const currentYear = new Date().getFullYear();
+
+  const handleFooterLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (isAuthenticated || PUBLIC_FOOTER_ROUTES.has(href)) return;
+    e.preventDefault();
+    openLoginRequiredModal(
+      href,
+      "Sign in to access your Hirevix tools, saved documents, and personal workspace."
+    );
+  };
   const [dispatchEmail, setDispatchEmail] = useState("");
   const [dispatchState, setDispatchState] = useState<"idle" | "saved" | "error">("idle");
   const [dispatchError, setDispatchError] = useState("");
@@ -158,6 +175,7 @@ export function HirevixFooter() {
                     <li key={`${col.heading}-${item.label}`}>
                       <Link
                         href={item.href}
+                        onClick={(e) => handleFooterLinkClick(e, item.href)}
                         className="text-[13.5px] font-normal text-[#CFC7DC] hover:text-white hover:drop-shadow-[0_0_10px_rgba(232,223,240,0.55)] transition-all duration-200 no-underline"
                       >
                         {item.label}

@@ -26,7 +26,7 @@ export async function generateMetadata({
     "";
 
   if (templateName) {
-    return { title: `${templateName} Template` };
+    return { title: `${templateName} Template`, description: `Preview the ${templateName} template in the Hirevix career document collection.`, alternates: { canonical: `/templates/${encodeURIComponent(rawId)}` } };
   }
 
   const isReadableSlug =
@@ -43,7 +43,7 @@ export async function generateMetadata({
         .join(" ") + " Template"
     : "Template Preview";
 
-  return { title: label };
+  return { title: label, description: `Preview career document templates in the Hirevix template collection.`, alternates: { canonical: `/templates/${encodeURIComponent(rawId)}` } };
 }
 
 export default function TemplateDetailLayout({

@@ -2,11 +2,16 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * GlobalScrollReveal - Lightweight, hardware-safe IntersectionObserver + MutationObserver
- * that applies crisp entrance Scroll Reveal animations to below-the-fold sections across all routes
- * while preserving above-the-fold hero LCP, sticky columns, and internal A4 resume paper markup.
+ * GlobalScrollReveal — Site-wide GSAP AnimatedContent enhancer.
+ * Applies smooth React Bits AnimatedContent motion (vertical distance, opacity,
+ * power3.out easing) to below-the-fold sections across EVERY route while preserving
+ * instant above-the-fold LCP, sticky navbars, modals, and A4 resume paper markup.
  */
 export function GlobalScrollReveal() {
   const pathname = usePathname() || "/";
@@ -18,40 +23,15 @@ export function GlobalScrollReveal() {
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (prefersReduced) return;
 
-    // Limit heavy scroll reveal & MutationObserver to editorial marketing routes so interactive workspaces never stall
-    const isMarketingSurface =
-      pathname === "/" ||
-      pathname === "/about" ||
-      pathname === "/pricing" ||
-      pathname === "/faq" ||
-      pathname.startsWith("/templates");
-
-    // Ensure no element from a previous route remains hidden
+    // Reset any legacy pending class from previous navigations
     document.querySelectorAll<HTMLElement>(".hv-sr-pending").forEach((el) => {
       el.classList.remove("hv-sr-pending");
       el.classList.add("hv-sr-visible");
     });
 
-    if (!isMarketingSurface) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            el.classList.remove("hv-sr-pending");
-            el.classList.add("hv-sr-visible");
-            observer.unobserve(el);
-          }
-        });
-      },
-      {
-        threshold: 0.04,
-        rootMargin: "0px 0px -28px 0px",
-      }
-    );
-
-    const tracked = new Set<HTMLElement>();
+    const animated = new WeakSet<HTMLElement>();
+    const triggers: ScrollTrigger[] = [];
+    const tweens: gsap.core.Tween[] = [];
 
     const scanTargets = () => {
       const nodes = Array.from(
@@ -60,32 +40,62 @@ export function GlobalScrollReveal() {
         )
       ).filter(
         (el) =>
+          !animated.has(el) &&
           !el.closest('[data-resume-paper="true"]') &&
           !el.closest("header") &&
           !el.closest("nav") &&
           !el.closest("footer") &&
           !el.closest('[role="dialog"]') &&
-          !el.closest('[aria-modal="true"]')
+          !el.closest('[aria-modal="true"]') &&
+          !el.hasAttribute("data-no-animate")
       );
 
-      const viewportBottom = window.innerHeight * 0.96;
+      const viewportThreshold = window.innerHeight * 0.94;
 
       nodes.forEach((el) => {
-        if (tracked.has(el)) return;
-        tracked.add(el);
-
+        animated.add(el);
         const rect = el.getBoundingClientRect();
-        if (rect.top <= viewportBottom) {
-          el.classList.remove("hv-sr-pending");
-          el.classList.add("hv-sr-visible");
-        } else if (!el.classList.contains("hv-sr-visible")) {
-          el.classList.add("hv-sr-pending");
-          observer.observe(el);
+
+        // Keep above-the-fold sections immediately visible for crisp LCP
+        if (rect.top <= viewportThreshold) {
+          gsap.set(el, { clearProps: "transform,opacity" });
+          return;
         }
+
+        // Below-the-fold: apply AnimatedContent vertical reveal
+        const tween = gsap.fromTo(
+          el,
+          { y: 56, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            paused: true,
+          }
+        );
+        tweens.push(tween);
+
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: "top 92%",
+          once: true,
+          onEnter: () => tween.play(),
+          onRefresh: (self) => {
+            if (self.progress > 0 || el.getBoundingClientRect().top <= window.innerHeight * 0.95) {
+              tween.play();
+            }
+          },
+        });
+        triggers.push(st);
       });
     };
 
-    scanTargets();
+    const rafId = window.requestAnimationFrame(() => {
+      scanTargets();
+      ScrollTrigger.refresh();
+    });
 
     let scanFrame = 0;
     const scheduleScan = () => {
@@ -102,39 +112,15 @@ export function GlobalScrollReveal() {
       subtree: true,
     });
 
-    const onScrollCheck = () => {
-      const triggerY = window.innerHeight * 0.98;
-      tracked.forEach((el) => {
-        if (!el.classList.contains("hv-sr-pending")) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= triggerY) {
-          el.classList.remove("hv-sr-pending");
-          el.classList.add("hv-sr-visible");
-          observer.unobserve(el);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", onScrollCheck, { passive: true });
-    window.addEventListener("resize", scheduleScan, { passive: true });
-
-    // Safety sweep: guarantee no section stays hidden if IntersectionObserver is skipped during rapid scrolls
-    const safetyTimer = window.setTimeout(() => {
-      tracked.forEach((el) => {
-        if (el.classList.contains("hv-sr-pending")) {
-          el.classList.remove("hv-sr-pending");
-          el.classList.add("hv-sr-visible");
-        }
-      });
-    }, 900);
-
     return () => {
-      window.clearTimeout(safetyTimer);
+      window.cancelAnimationFrame(rafId);
       if (scanFrame) window.cancelAnimationFrame(scanFrame);
       mutationObserver.disconnect();
-      observer.disconnect();
-      window.removeEventListener("scroll", onScrollCheck);
-      window.removeEventListener("resize", scheduleScan);
+      triggers.forEach((st) => st.kill());
+      tweens.forEach((tw) => {
+        tw.progress(1);
+        tw.kill();
+      });
     };
   }, [pathname]);
 

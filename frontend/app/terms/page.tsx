@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import {
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 
 const TERMS_SECTIONS = [
   { id: "acceptance-of-terms", title: "1. Acceptance of Terms" },
@@ -85,12 +86,16 @@ export default function TermsOfServicePage() {
       <MarketingNavbar />
 
       {/* â”€â”€ HERO SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <header className="relative isolate overflow-hidden pt-16 pb-12 border-b border-[#E6E1EC] bg-[#FFFFFF]">
+      <header className="relative isolate overflow-hidden pt-16 pb-12 border-b border-[#D9CEE6] bg-gradient-to-br from-[#EEF2FF]/75 via-[#EEE8FA]/70 to-[#FFFBEB]/55">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#4F46E5] via-[#6D44B8] to-[#F59E0B] z-20"
+        />
         <HomeHeroBackdrop />
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] text-xs font-mono font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#4338CA] text-xs font-mono font-bold uppercase tracking-widest shadow-2xs">
             <Scale size={12} />
-            <span>LEGAL</span>
+            <span>TERMS &amp; CONDITIONS</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[#28252D] font-display">
@@ -111,7 +116,7 @@ export default function TermsOfServicePage() {
       <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
         {/* DESKTOP STICKY TABLE OF CONTENTS (4 COLS) */}
-        <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-4 p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-mono">
+        <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-4 p-6 rounded-3xl bg-gradient-to-b from-[#F5F3FF] to-[#FFFFFF] border border-[#D9CEE6] shadow-[0_12px_32px_-18px_rgba(79,70,229,0.18)] text-xs font-mono">
           <h3 className="font-extrabold uppercase tracking-wider text-[#28252D] text-sm border-b border-[#E6E1EC] pb-3 flex items-center gap-2">
             <FileText size={15} className="text-[#5F4A8B]" /> Table of Contents
           </h3>
@@ -141,9 +146,9 @@ export default function TermsOfServicePage() {
           
           {/* SECTION 1 */}
           <section id="acceptance-of-terms" className="space-y-4 pt-2 border-b border-[#E6E1EC] pb-10">
-            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               1. Acceptance of Terms
-            </h2>
+            </ScrollReveal>
             <p>
               By accessing, browsing, or creating an account on Hirevix. (&quot;Platform&quot; or &quot;Services&quot;), you acknowledge that you have read, understood, and agree to be bound by these Terms of Service (&quot;Terms&quot;).
             </p>
@@ -154,9 +159,9 @@ export default function TermsOfServicePage() {
 
           {/* SECTION 2 */}
           <section id="eligibility" className="space-y-4 border-b border-[#E6E1EC] pb-10">
-            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               2. Eligibility
-            </h2>
+            </ScrollReveal>
             <p>
               You must be at least 16 years of age to use Hirevix. By registering an account, you represent and warrant that you possess the legal authority to enter into these Terms and meet all eligibility requirements.
             </p>

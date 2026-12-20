@@ -28,6 +28,7 @@ import {
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
+import { AnimatedMenuSwitch } from "@/src/components/ui/AnimatedMenuSwitch";
 import {
   getPrimaryNavigationItems,
   isNavigationItemActive,
@@ -140,6 +141,14 @@ export function MobileBottomNav() {
     window.addEventListener("hirevix-toggle-mobile-more", handleToggleMore);
     return () => window.removeEventListener("hirevix-toggle-mobile-more", handleToggleMore);
   }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("hirevix-mobile-more-state", {
+        detail: { open: moreSheetOpen },
+      })
+    );
+  }, [moreSheetOpen]);
 
   useEffect(() => {
     if (moreSheetOpen || uploadSheetOpen) {
@@ -443,14 +452,16 @@ export function MobileBottomNav() {
                   ? { duration: 0 }
                   : { type: "spring", stiffness: 390, damping: 36, mass: 0.9 }
               }
-              className="bg-[#F7F5F2] rounded-t-[28px] border-t border-[#E6E1EC] px-4 pt-2.5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] max-h-[88dvh] overflow-y-auto overscroll-contain touch-auto shadow-[0_-20px_56px_rgba(20,18,24,0.28)]"
+              className="bg-[#F7F5F2] rounded-t-[28px] border-t border-[#E6E1EC] max-h-[88dvh] flex flex-col overflow-hidden overscroll-contain touch-auto shadow-[0_-20px_56px_rgba(20,18,24,0.28)]"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Drag Indicator */}
-              <div className="w-10 h-1 bg-[#CFC7DC] rounded-full mx-auto mb-3" />
+              {/* Fixed Pinned Header (stands completely still on scroll) */}
+              <div className="shrink-0 bg-[#F7F5F2] px-4 pt-2.5 pb-3 border-b border-[#E6E1EC]">
+                {/* Drag Indicator */}
+                <div className="w-10 h-1 bg-[#CFC7DC] rounded-full mx-auto mb-3" />
 
-              {/* Top Header Row: Title + Logout + Close (X) */}
-              <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#E6E1EC]">
+                {/* Top Header Row: Title + Logout + Close (X) */}
+                <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-[#F5C542] via-[#D4A017] to-[#A16207] text-[#28252D] shadow-[0_2px_10px_rgba(212,160,23,0.45)] shrink-0">
                     <HugeiconsIcon icon={Layout01Icon} size={13} strokeWidth={2.2} />
@@ -480,16 +491,20 @@ export function MobileBottomNav() {
                       <span>Logout</span>
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setMoreSheetOpen(false)}
-                    className="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] hover:border-[#6D44B8]/40 hover:rotate-90 transition-all shadow-2xs cursor-pointer"
-                    aria-label="Close navigation menu"
-                  >
-                    <HugeiconsIcon icon={Cancel01Icon} size={15} />
-                  </button>
+                  <div className="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-[#E6E1EC] hover:border-[#9941fc]/45 transition-colors shadow-2xs">
+                    <AnimatedMenuSwitch
+                      checked={moreSheetOpen}
+                      compact
+                      onChange={() => setMoreSheetOpen(false)}
+                      ariaLabel="Close navigation menu"
+                    />
+                  </div>
                 </div>
               </div>
+              </div>
+
+              {/* Independently Scrollable Body */}
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 pt-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
 
               {/* Executive Identity / Guest Hero Banner (Matches Home Hero Porcelain + Checker Style) */}
               {isAuthenticated ? (
@@ -727,6 +742,7 @@ export function MobileBottomNav() {
                   </div>
                 </div>
               )}
+              </div>
             </motion.div>
           </motion.div>
         )}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -117,13 +118,22 @@ export function HomeProblemSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Focused Vertical Section Header */}
         <div className="mb-10 sm:mb-12 max-w-2xl space-y-3">
-          <h2 className="type-section-heading font-heading text-[30px] sm:text-[42px] leading-[1.09] tracking-[-0.03em] text-[#28252D] m-0">
-            Effort fails when{" "}
-            <span className="text-[#6D44B8] italic font-semibold">
-              fragmented tools
-            </span>{" "}
-            break your signal.
-          </h2>
+          <ScrollReveal
+            mode="scrub"
+            splitBy="words"
+            effect="fade"
+            stagger={0.05}
+            smoothing={0}
+            baseOpacity={0.1}
+            baseRotation={2}
+            baseOffset={0}
+            enableBlur={true}
+            blurStrength={4}
+            containerClassName="m-0"
+            textClassName="type-section-heading font-heading text-[30px] sm:text-[42px] leading-[1.09] tracking-[-0.03em] text-[#28252D]"
+          >
+            Effort fails when fragmented tools break your signal.
+          </ScrollReveal>
           <p className="type-body text-sm sm:text-[15.5px] text-[#575163] leading-[1.6] m-0 max-w-[60ch]">
             Students and engineers rarely struggle from lack of talent. Disconnected resumes, opaque ATS filters, blind skill gaps, and scattered job tracking slow every step.
           </p>

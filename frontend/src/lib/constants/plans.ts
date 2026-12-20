@@ -1,7 +1,28 @@
-﻿/**
+/**
  * Hirevix. Centralized Plan Configuration (Client-side)
  * Synchronized with backend/app/core/plans.py
+ *
+ * Strategy: Generous Permanent Free Tier (₹0 forever, no watermark)
+ * and affordable Pro Plan (₹99/member/month).
  */
+
+export interface PlanLimits {
+  activeResumes: number;
+  pdfDownloadsPerMonth: number;
+  resumeAnalysesPerMonth: number;
+  aiWritingActionsPerMonth: number;
+  coverLetters: number;
+  interviewSessionsPerMonth: number;
+  aiAssistantMessagesPerMonth: number;
+  savedJobs: number;
+  freeTemplatesCount: number;
+  allTemplatesUnlocked: boolean;
+  pdfWatermark: boolean;
+  advancedAts: boolean;
+  unlimitedEditing: boolean;
+  unlimitedLearning: boolean;
+  permanentFree: boolean;
+}
 
 export interface PlanConfig {
   id: "FREE" | "PRO_99" | "PRO_950" | "PRO_199";
@@ -17,27 +38,72 @@ export interface PlanConfig {
   isPaid: boolean;
   popular?: boolean;
   isPerSeat?: boolean;
+  limits: PlanLimits;
   features: string[];
 }
+
+export const FREE_PLAN_LIMITS: PlanLimits = {
+  activeResumes: 3,
+  pdfDownloadsPerMonth: 10,
+  resumeAnalysesPerMonth: 5,
+  aiWritingActionsPerMonth: 10,
+  coverLetters: 3,
+  interviewSessionsPerMonth: 5,
+  aiAssistantMessagesPerMonth: 30,
+  savedJobs: 25,
+  freeTemplatesCount: 15,
+  allTemplatesUnlocked: false,
+  pdfWatermark: false,
+  advancedAts: false,
+  unlimitedEditing: true,
+  unlimitedLearning: true,
+  permanentFree: true,
+};
+
+export const PRO_PLAN_LIMITS: PlanLimits = {
+  activeResumes: 10,
+  pdfDownloadsPerMonth: 30,
+  resumeAnalysesPerMonth: 25,
+  aiWritingActionsPerMonth: 150,
+  coverLetters: 25,
+  interviewSessionsPerMonth: 20,
+  aiAssistantMessagesPerMonth: 500,
+  savedJobs: 200,
+  freeTemplatesCount: 999,
+  allTemplatesUnlocked: true,
+  pdfWatermark: false,
+  advancedAts: true,
+  unlimitedEditing: true,
+  unlimitedLearning: true,
+  permanentFree: false,
+};
 
 export const PLANS: Record<string, PlanConfig> = {
   FREE: {
     id: "FREE",
     name: "Free",
-    displayName: "Free",
-    badge: "Community",
+    displayName: "Free (₹0 · Permanent)",
+    badge: "Permanent Free",
     price: 0,
     currency: "INR",
     billingInterval: "forever",
     durationDays: 0,
     isPaid: false,
+    limits: FREE_PLAN_LIMITS,
     features: [
-      "Build your first resume",
-      "2 ATS analyses every month",
-      "Basic career roadmap",
-      "2 mock interviews every month",
-      "Explore jobs and learning resources",
-      "5 AI requests every day",
+      "3 active resumes",
+      "Unlimited editing & section items",
+      "15+ selected professional resume templates",
+      "10 PDF downloads per month (no watermark)",
+      "5 AI resume analyses per month",
+      "10 AI writing actions per month",
+      "3 cover letters",
+      "Basic ATS score & feedback",
+      "5 interview practice sessions per month",
+      "30 AI Career Assistant messages per month",
+      "25 saved jobs",
+      "Unlimited Learning skills & free resources",
+      "Permanent access — no trial expiry",
     ],
   },
   PRO_99: {
@@ -51,15 +117,22 @@ export const PLANS: Record<string, PlanConfig> = {
     durationDays: 30,
     isPaid: true,
     popular: true,
+    isPerSeat: true,
+    limits: PRO_PLAN_LIMITS,
     features: [
       "10 active resumes",
-      "30 full ATS analyses every month",
-      "30 JD tailorings every month",
-      "All premium resume templates",
-      "Career Twin and Skill Passport",
-      "30 mock interviews every month",
-      "Unlimited saved jobs and applications",
-      "50 AI requests every day",
+      "All professional resume templates",
+      "Unlimited resume editing & section items",
+      "30 PDF downloads per month (no watermark)",
+      "25 AI resume analyses per month",
+      "150 AI writing actions per month",
+      "25 cover letters",
+      "Advanced ATS analysis & recommendations",
+      "20 interview practice sessions per month",
+      "500 AI Career Assistant messages per month",
+      "200 saved jobs",
+      "Unlimited Learning skills & progress tracking",
+      "Access to all available premium features",
     ],
   },
   PRO_950: {
@@ -74,13 +147,15 @@ export const PLANS: Record<string, PlanConfig> = {
     billingInterval: "yearly",
     durationDays: 365,
     isPaid: true,
+    limits: PRO_PLAN_LIMITS,
     features: [
       "All Pro Monthly features included for 365 days",
       "Effective ₹79/month (20% discount off ₹1,188/yr)",
-      "All 110+ premium resume, cover letter & branding templates",
-      "30 full ATS analyses & 30 JD tailorings every month",
-      "Career Twin, Skill Passport & 30 mock interviews every month",
-      "Priority verification & 50 AI requests every day",
+      "10 active resumes & all professional templates",
+      "30 PDF downloads/month & 25 AI resume analyses/month",
+      "150 AI writing actions/month & 25 cover letters",
+      "20 interview sessions/month & 500 AI assistant messages/month",
+      "200 saved jobs & unlimited Learning skills",
     ],
   },
   PRO_199: {
@@ -93,13 +168,13 @@ export const PLANS: Record<string, PlanConfig> = {
     billingInterval: "yearly",
     durationDays: 365,
     isPaid: true,
+    limits: PRO_PLAN_LIMITS,
     features: [
       "All Pro Features Included for 365 Days",
-      "Direct Employer & Recruiter Match Engine",
-      "Autonomous Career Copilot & Roadmap",
-      "Executive Document Studio & Cover Letters",
-      "Dedicated Verified Candidate Badge",
-      "Priority Verification & VIP Placement Support",
+      "10 active resumes & all professional templates",
+      "30 PDF downloads/month & 25 AI resume analyses/month",
+      "150 AI writing actions/month & 25 cover letters",
+      "200 saved jobs & unlimited Learning skills",
     ],
   },
 };

@@ -18,6 +18,7 @@ import {
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 
 const ECOSYSTEM_MODULES = [
   {
@@ -192,27 +193,37 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Clean Product Ecosystem Composition */}
+              {/* Clean Colorful Product Ecosystem Composition */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl bg-white border border-[#E6E1EC] p-6 shadow-level-1 space-y-4 text-left">
-                  <div className="type-tech-label text-[10.5px] uppercase tracking-wider text-[#6D44B8]">
+                <div className="relative overflow-hidden rounded-2xl bg-white border border-[#D9CEE6] p-6 shadow-[0_18px_42px_-16px_rgba(109,68,184,0.22)] space-y-4 text-left">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#6D44B8] via-[#10B981] to-[#F5C542]"
+                  />
+                  <div className="type-tech-label text-[10.5px] uppercase tracking-wider text-[#6D44B8] pt-1">
                     Connected Career Architecture
                   </div>
                   <div className="space-y-2">
-                    {["Resume", "Career", "Learning", "Interview", "Jobs"].map((step, i) => (
+                    {[
+                      { step: "Resume", bg: "bg-[#F5F1FC] border-[#DDD3EE]", num: "text-[#6D44B8]", dot: "bg-[#6D44B8]" },
+                      { step: "Career", bg: "bg-[#ECFDF5] border-[#A7F3D0]", num: "text-[#047857]", dot: "bg-[#10B981]" },
+                      { step: "Learning", bg: "bg-[#EFF6FF] border-[#BFDBFE]", num: "text-[#1D4ED8]", dot: "bg-[#3B82F6]" },
+                      { step: "Interview", bg: "bg-[#FFFBEB] border-[#FDE68A]", num: "text-[#B45309]", dot: "bg-[#F59E0B]" },
+                      { step: "Jobs", bg: "bg-[#F0FDFA] border-[#99F6E4]", num: "text-[#0F766E]", dot: "bg-[#14B8A6]" },
+                    ].map((item, i) => (
                       <div
-                        key={step}
-                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF9F7] border border-[#E6E1EC]"
+                        key={item.step}
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${item.bg} transition-transform duration-150 hover:translate-x-1`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-[11px] text-[#6D44B8] font-semibold">
+                          <span className={`font-mono text-[11px] font-bold ${item.num}`}>
                             0{i + 1}
                           </span>
                           <span className="text-sm font-semibold text-[#28252D]">
-                            {step}
+                            {item.step}
                           </span>
                         </div>
-                        <span className="w-2 h-2 rounded-full bg-[#34D399]" />
+                        <span className={`w-2.5 h-2.5 rounded-full ${item.dot}`} />
                       </div>
                     ))}
                   </div>
@@ -232,9 +243,22 @@ export default function AboutPage() {
               <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
                 Our Purpose
               </span>
-              <h2 className="type-page-heading text-2xl sm:text-4xl text-[#28252D] tracking-tight leading-[1.12] m-0">
+              <ScrollReveal
+                mode="scrub"
+                splitBy="words"
+                effect="fade"
+                stagger={0.05}
+                smoothing={0}
+                baseOpacity={0.1}
+                baseRotation={2}
+                baseOffset={0}
+                enableBlur={true}
+                blurStrength={4}
+                containerClassName="m-0"
+                textClassName="type-page-heading text-2xl sm:text-4xl text-[#28252D] tracking-tight leading-[1.12]"
+              >
                 Careers should move forward with clarity, not confusion.
-              </h2>
+              </ScrollReveal>
             </div>
             <div className="lg:col-span-7 space-y-4 text-left type-body text-sm sm:text-base text-[#575163] leading-[1.7]">
               <p className="m-0">
@@ -254,9 +278,22 @@ export default function AboutPage() {
               <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
                 What Is Hirevix.?
               </span>
-              <h2 className="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
+              <ScrollReveal
+                mode="scrub"
+                splitBy="words"
+                effect="fade"
+                stagger={0.05}
+                smoothing={0}
+                baseOpacity={0.1}
+                baseRotation={2}
+                baseOffset={0}
+                enableBlur={true}
+                blurStrength={4}
+                containerClassName="m-0"
+                textClassName="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight"
+              >
                 One connected platform for your career journey.
-              </h2>
+              </ScrollReveal>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

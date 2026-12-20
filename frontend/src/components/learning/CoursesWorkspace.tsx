@@ -205,40 +205,54 @@ export function CoursesWorkspace() {
         </div>
       </section>
 
-      {/* ── 03. FILTER & SEARCH TOOLBAR ── */}
-      <div className="bg-surface rounded-[20px] border border-line p-5 shadow-level-1 space-y-4">
-        {/* Top search & dropdown row */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* ── 03. COMPACT FILTER & SEARCH TOOLBAR ── */}
+      <div className="bg-white rounded-2xl border border-[#E6E1EC] p-3 sm:p-3.5 shadow-[0_6px_20px_-14px_rgba(40,37,45,0.12)] space-y-2.5">
+        {/* Compact single-row search & filters */}
+        <div className="flex flex-col lg:flex-row lg:items-center gap-2.5">
           {/* Search Box */}
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-4 h-4 text-[#7E778B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search across 125+ courses by title, skill, or provider (e.g. PyTorch, Next.js, Docker, Harvard)..."
+              placeholder="Search courses by title, skill, or provider..."
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-subtle border border-line rounded-xl text-ink-950 placeholder-ink-400 focus:outline-none focus:bg-surface focus:border-primary-600 transition"
+              className="w-full h-10 pl-9 pr-8 text-xs sm:text-[13px] bg-[#FAF8FC] border border-[#E6E1EC] rounded-xl text-[#28252D] placeholder:text-[#7E778B] focus:outline-none focus:bg-white focus:border-[#6D44B8] focus:ring-2 focus:ring-[#6D44B8]/15 transition-all"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setCurrentPage(1);
+                }}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7E778B] hover:text-[#28252D] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
 
-          {/* Quick Filters */}
-          <div className="flex flex-wrap items-center gap-3">
+          {/* Inline Compact Controls */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {/* Access Type Pills */}
-            <div className="flex items-center gap-1 bg-subtle p-1 rounded-xl border border-line">
+            <div className="inline-flex items-center gap-0.5 bg-[#FAF8FC] p-0.5 rounded-xl border border-[#E6E1EC] h-10">
               {ACCESS_TYPES.map((type) => (
                 <button
                   key={type.value}
+                  type="button"
                   onClick={() => {
                     setSelectedAccessType(type.value);
                     setCurrentPage(1);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                  className={`h-full px-2.5 rounded-[10px] text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap ${
                     selectedAccessType === type.value
-                      ? "bg-primary-600 text-white shadow-xs"
-                      : "text-ink-600 hover:text-ink-950"
+                      ? "bg-[#6D44B8] text-white shadow-2xs"
+                      : "text-[#575163] hover:text-[#28252D]"
                   }`}
                 >
                   {type.label}
@@ -253,7 +267,8 @@ export function CoursesWorkspace() {
                 setSelectedDifficulty(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 text-xs font-semibold bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
+              aria-label="Filter by difficulty"
+              className="h-10 px-2.5 text-[11.5px] font-semibold bg-[#FAF8FC] border border-[#E6E1EC] rounded-xl text-[#28252D] focus:outline-none focus:bg-white focus:border-[#6D44B8] cursor-pointer"
             >
               {DIFFICULTIES.map((d) => (
                 <option key={d} value={d}>
@@ -266,30 +281,32 @@ export function CoursesWorkspace() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-2 text-xs font-semibold bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
+              aria-label="Sort courses"
+              className="h-10 px-2.5 text-[11.5px] font-semibold bg-[#FAF8FC] border border-[#E6E1EC] rounded-xl text-[#28252D] focus:outline-none focus:bg-white focus:border-[#6D44B8] cursor-pointer"
             >
-              <option value="popular">Most Popular</option>
-              <option value="rating">Highest Rated</option>
-              <option value="duration_asc">Shortest Duration</option>
+              <option value="popular">Popular</option>
+              <option value="rating">Top Rated</option>
+              <option value="duration_asc">Shortest</option>
             </select>
           </div>
         </div>
 
-        {/* Domain Category Scroll Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 custom-scrollbar">
+        {/* Slim Domain Category Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
           {CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
               <button
                 key={cat}
+                type="button"
                 onClick={() => {
                   setSelectedCategory(cat);
                   setCurrentPage(1);
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${
+                className={`px-3 py-1 rounded-full text-[11.5px] font-semibold shrink-0 transition cursor-pointer ${
                   isSelected
-                    ? "bg-[#5F4A8B] text-white shadow-xs"
-                    : "bg-[#FFFFFF] text-[#575163] hover:text-[#28252D] border border-[#E6E1EC]"
+                    ? "bg-[#6D44B8] text-white shadow-2xs"
+                    : "bg-[#FAF8FC] text-[#575163] hover:text-[#28252D] border border-[#E6E1EC]"
                 }`}
               >
                 {cat}

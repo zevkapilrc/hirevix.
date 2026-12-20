@@ -4,8 +4,8 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { AnimatedMenuSwitch } from "@/src/components/ui/AnimatedMenuSwitch";
 import { HirevixLogo } from "@/components/ui/HirevixLogo";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
@@ -77,6 +77,7 @@ export function MarketingNavbar({
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
 
   const navItemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
 
@@ -155,6 +156,19 @@ export function MarketingNavbar({
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleMobileMoreState = (e: Event) => {
+      const detail = (e as CustomEvent<{ open?: boolean }>).detail;
+      setIsMobileMoreOpen(Boolean(detail?.open));
+    };
+    window.addEventListener("hirevix-mobile-more-state", handleMobileMoreState);
+    return () =>
+      window.removeEventListener(
+        "hirevix-mobile-more-state",
+        handleMobileMoreState
+      );
   }, []);
 
   const handleTopNavKeyDown = (e: React.KeyboardEvent, idx: number) => {
@@ -305,28 +319,42 @@ export function MarketingNavbar({
                 </div>
 
                 {/* Mobile 3-line Categorized More Menu (replaces Profile in top bar on < lg) */}
-                <button
-                  type="button"
-                  data-testid="mobile-nav-menu-btn"
-                  onClick={() => window.dispatchEvent(new CustomEvent("hirevix-toggle-mobile-more"))}
-                  className="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded-full text-[#6D44B8] bg-white hover:bg-[#F7F5F2] border border-[#E6E1EC] shadow-[0_1px_2px_rgba(40,37,45,0.04)] transition-colors cursor-pointer"
-                  aria-label="Open categorized navigation menu"
-                >
-                  <Menu className="w-4 h-4" strokeWidth={2} />
-                </button>
+                <div className="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded-full bg-white hover:bg-[#F7F5F2] border border-[#E6E1EC] shadow-[0_1px_2px_rgba(40,37,45,0.04)] transition-colors">
+                  <AnimatedMenuSwitch
+                    checked={isMobileMoreOpen}
+                    testId="mobile-nav-menu-btn"
+                    onChange={() =>
+                      window.dispatchEvent(
+                        new CustomEvent("hirevix-toggle-mobile-more")
+                      )
+                    }
+                    ariaLabel={
+                      isMobileMoreOpen
+                        ? "Close categorized navigation menu"
+                        : "Open categorized navigation menu"
+                    }
+                  />
+                </div>
               </div>
             ) : (
               <div className="flex items-center gap-2">
                 <PublicNavActions layout="inline" />
-                <button
-                  type="button"
-                  data-testid="mobile-nav-menu-btn"
-                  onClick={() => window.dispatchEvent(new CustomEvent("hirevix-toggle-mobile-more"))}
-                  className="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded-full text-[#6D44B8] bg-white hover:bg-[#F7F5F2] border border-[#E6E1EC] shadow-[0_1px_2px_rgba(40,37,45,0.04)] transition-colors cursor-pointer"
-                  aria-label="Open categorized navigation menu"
-                >
-                  <Menu className="w-4 h-4" strokeWidth={2} />
-                </button>
+                <div className="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded-full bg-white hover:bg-[#F7F5F2] border border-[#E6E1EC] shadow-[0_1px_2px_rgba(40,37,45,0.04)] transition-colors">
+                  <AnimatedMenuSwitch
+                    checked={isMobileMoreOpen}
+                    testId="mobile-nav-menu-btn"
+                    onChange={() =>
+                      window.dispatchEvent(
+                        new CustomEvent("hirevix-toggle-mobile-more")
+                      )
+                    }
+                    ariaLabel={
+                      isMobileMoreOpen
+                        ? "Close categorized navigation menu"
+                        : "Open categorized navigation menu"
+                    }
+                  />
+                </div>
               </div>
             )}
           </div>

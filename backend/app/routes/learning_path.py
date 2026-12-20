@@ -871,3 +871,151 @@ async def get_free_skills_access_policy():
         "requires_payment": False,
         "policy": "All individual skills, Beginner/Intermediate/Advanced modules, exercises, assessments, and projects are free for every registered Hirevix user.",
     }
+
+
+class SkillProgressUpdateRequest(BaseModel):
+    status: str  # "not_started" | "in_progress" | "completed"
+    skill_name: Optional[str] = None
+    notes: Optional[str] = None
+
+
+_VALID_SKILL_STATUSES = {"not_started", "in_progress", "completed"}
+
+
+def _serialize_skill_progress(row: UserLearningProgress) -> Dict[str, Any]:
+    raw_key = row.resource_title or ""
+    slug = raw_key.replace("skill:", "", 1) if raw_key.startswith("skill:") else raw_key
+    return {
+        "slug": slug,
+        "skill_name": row.skill_name or slug,
+        "status": row.status or "not_started",
+        "progress_percent": float(row.progress_percent or 0.0),
+        "completed_at": row.completed_at.isoformat() if row.completed_at else None,
+        "notes": row.notes,
+        "created_at": row.created_at.isoformat() if row.created_at else None,
+        "updated_at": row.updated_at.isoformat() if row.updated_at else None,
+    }
+
+
+@router.get("/skills/progress")
+async def list_user_skill_progress(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """Return authenticated user's persisted skill tracking records (strict user isolation)."""
+    user = resolve_user_from_request(db, authorization=authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Authentication required to view skill progress.")
+
+    rows = (
+        db.query(UserLearningProgress)
+        .filter(
+            UserLearningProgress.user_id == user.id,
+            UserLearningProgress.resource_title.like("skill:%"),
+        )
+        .order_by(desc(UserLearningProgress.updated_at))
+        .all()
+    )
+    items = [_serialize_skill_progress(r) for r in rows]
+    in_progress = sum(1 for i in items if i["status"] == "in_progress")
+    completed = sum(1 for i in items if i["status"] == "completed")
+    return {
+        "success": True,
+        "user_id": user.id,
+        "items": items,
+        "summary": {
+            "total_tracked": len(items),
+            "in_progress": in_progress,
+            "completed": completed,
+        },
+    }
+
+
+@router.put("/skills/{skill_slug}/progress")
+async def upsert_user_skill_progress(
+    skill_slug: str,
+    payload: SkillProgressUpdateRequest,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """Create or update a user's persistent status for a single skill."""
+    user = resolve_user_from_request(db, authorization=authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Authentication required to update skill progress.")
+
+    clean_slug = skill_slug.strip().lower()
+    if not clean_slug or len(clean_slug) > 120:
+        raise HTTPException(status_code=400, detail="Invalid skill slug.")
+
+    next_status = (payload.status or "").strip().lower()
+    if next_status not in _VALID_SKILL_STATUSES:
+        raise HTTPException(
+            status_code=400,
+            detail="Status must be one of: not_started, in_progress, completed.",
+        )
+
+    key = f"skill:{clean_slug}"
+    now = datetime.utcnow()
+    row = (
+        db.query(UserLearningProgress)
+        .filter(
+            UserLearningProgress.user_id == user.id,
+            UserLearningProgress.resource_title == key,
+        )
+        .first()
+    )
+
+    pct = 100.0 if next_status == "completed" else (50.0 if next_status == "in_progress" else 0.0)
+    completed_at = now if next_status == "completed" else None
+
+    if row:
+        row.status = next_status
+        row.progress_percent = pct
+        row.completed_at = completed_at
+        if payload.skill_name:
+            row.skill_name = payload.skill_name[:100]
+        if payload.notes is not None:
+            row.notes = payload.notes
+        row.updated_at = now
+    else:
+        row = UserLearningProgress(
+            user_id=user.id,
+            resource_title=key,
+            skill_name=(payload.skill_name or clean_slug)[:100],
+            status=next_status,
+            progress_percent=pct,
+            completed_at=completed_at,
+            notes=payload.notes,
+            created_at=now,
+            updated_at=now,
+        )
+        db.add(row)
+
+    db.commit()
+    db.refresh(row)
+    return {"success": True, "item": _serialize_skill_progress(row)}
+
+
+@router.delete("/skills/{skill_slug}/progress")
+async def delete_user_skill_progress(
+    skill_slug: str,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """Remove a skill from the authenticated user's My Learning tracker."""
+    user = resolve_user_from_request(db, authorization=authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Authentication required to remove skill progress.")
+
+    clean_slug = skill_slug.strip().lower()
+    key = f"skill:{clean_slug}"
+    deleted = (
+        db.query(UserLearningProgress)
+        .filter(
+            UserLearningProgress.user_id == user.id,
+            UserLearningProgress.resource_title == key,
+        )
+        .delete(synchronize_session=False)
+    )
+    db.commit()
+    return {"success": True, "removed": deleted > 0, "slug": clean_slug}

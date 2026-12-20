@@ -10,7 +10,11 @@ export type SkillCategory =
   | "Software Engineering"
   | "Cybersecurity"
   | "Mobile Development"
-  | "Design";
+  | "Design"
+  | "Databases"
+  | "Cloud Computing"
+  | "DevOps & MLOps"
+  | "Career & Professional Skills";
 
 export interface SkillLesson {
   id: string;
@@ -76,6 +80,10 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   "Cybersecurity",
   "Mobile Development",
   "Design",
+  "Databases",
+  "Cloud Computing",
+  "DevOps & MLOps",
+  "Career & Professional Skills",
 ];
 
 function buildSkill(
@@ -1130,6 +1138,878 @@ export const FREE_SKILLS_CATALOG: SkillDefinition[] = [
     ],
     ["react", "nextjs", "flutter"],
     8
+  ),
+
+  // ── 11. JAVA ───────────────────────────────────────────────────────────
+  buildSkill(
+    "java",
+    "Java",
+    "Programming",
+    "Build strongly-typed, object-oriented backend services, Android foundations, and interview-ready algorithms with modern Java.",
+    [
+      "Classes, interfaces, inheritance, and polymorphism",
+      "Java Collections Framework (List, Set, Map) & Generics",
+      "Streams API, Optional, and functional lambdas",
+      "Exception handling, concurrency basics, and JVM memory model",
+    ],
+    ["Basic programming logic (variables, loops, conditionals)"],
+    "Official Java Tutorials (dev.java)",
+    "https://dev.java/learn/",
+    {
+      title: "Types, Classes & Object-Oriented Design",
+      explanation:
+        "Java programs organize behavior into strongly-typed classes and interfaces. Favor composition over deep inheritance, keep fields `private`, and expose clear constructors and methods that enforce invariants.",
+      code: `public record Candidate(String name, int yearsExp) {\n  public boolean isSenior() {\n    return yearsExp >= 5;\n  }\n}`,
+      lang: "java",
+    },
+    {
+      title: "Collections, Streams & Null Safety",
+      explanation:
+        "Use `List`, `Set`, and `Map` via their interface types so implementations stay swappable. Combine `Stream` pipelines with `Optional` to transform data declaratively without risking unexpected `NullPointerException`s.",
+      code: `List<String> seniors = candidates.stream()\n  .filter(Candidate::isSenior)\n  .map(Candidate::name)\n  .sorted()\n  .toList();`,
+      lang: "java",
+    },
+    {
+      title: "Concurrency & JVM Performance Basics",
+      explanation:
+        "Understand stack vs. heap allocation, garbage collection pauses, and thread safety. Use `ExecutorService` and immutable records instead of manually managing raw threads and shared mutable state.",
+    },
+    [
+      {
+        title: "Word Frequency Counter",
+        difficulty: "Beginner",
+        prompt: "Given a paragraph string, return a sorted map of each lowercase word and its count using `HashMap` or `Collectors.groupingBy`.",
+        hint: "Split on non-word characters and skip empty tokens.",
+      },
+      {
+        title: "Thread-Safe LRU Cache",
+        difficulty: "Advanced",
+        prompt: "Design a bounded cache using `LinkedHashMap` with access ordering and protect concurrent access cleanly.",
+        hint: "Override `removeEldestEntry(Map.Entry<K, V> eldest)`.",
+      },
+    ],
+    {
+      title: "CLI Task & Expense Tracker",
+      description: "Create a Java application storing typed tasks and expenses with CSV import/export, stream-based summaries, and JUnit tests.",
+      deliverables: ["Record/class domain model", "Stream reporting methods", "Unit test suite with JUnit 5"],
+    },
+    [
+      {
+        id: "java-q1",
+        question: "Which Java collection guarantees unique elements and O(1) average lookup?",
+        options: ["ArrayList", "LinkedList", "HashSet", "PriorityQueue"],
+        correctIndex: 2,
+        explanation: "HashSet backs uniqueness with a hash table, giving O(1) average contains/add/remove.",
+      },
+    ],
+    ["dsa", "system-design", "postgresql"],
+    14
+  ),
+
+  // ── 12. C PROGRAMMING ──────────────────────────────────────────────────
+  buildSkill(
+    "c",
+    "C Programming",
+    "Programming",
+    "Master pointers, stack vs. heap memory, structs, and low-level systems thinking that underpins OS kernels and compilers.",
+    [
+      "Data types, control flow, functions, and header files",
+      "Pointers, pointer arithmetic, arrays, and C strings",
+      "Dynamic memory (`malloc`, `calloc`, `realloc`, `free`) safely",
+      "Structs, file I/O, bitwise operations, and compiler warnings",
+    ],
+    ["No prior programming experience required"],
+    "cppreference — C Standard Reference",
+    "https://en.cppreference.com/w/c",
+    {
+      title: "Variables, Arrays & Pointer Fundamentals",
+      explanation:
+        "In C, a pointer holds a memory address. Always initialize pointers before dereferencing, check array bounds explicitly, and remember C strings are null-terminated (`'\\0'`).",
+      code: `#include <stdio.h>\nint main(void) {\n  int score = 95;\n  int *ptr = &score;\n  printf(\"Value: %d\\n\", *ptr);\n  return 0;\n}`,
+      lang: "c",
+    },
+    {
+      title: "Dynamic Memory & Structs",
+      explanation:
+        "Every `malloc` or `calloc` call must have a matching `free`, and you should always check for `NULL` return values. Pair `struct` definitions with init/destroy helper functions to prevent leaks.",
+    },
+    {
+      title: "Bitwise Ops, Compilation & Debugging",
+      explanation:
+        "Compile with `-Wall -Wextra -Werror` and use AddressSanitizer (`-fsanitize=address`) during practice to catch buffer overflows and use-after-free bugs immediately.",
+    },
+    [
+      {
+        title: "Safe String Length & Copy",
+        difficulty: "Beginner",
+        prompt: "Implement your own `my_strlen` and bounded `my_strncpy` using pointer arithmetic without reading past the null terminator.",
+        hint: "Always ensure the destination buffer ends with `'\\0'`.",
+      },
+    ],
+    {
+      title: "Dynamic Contact Directory (CLI)",
+      description: "Build a memory-safe contact manager supporting add, search, delete, and binary file save/load with zero leaks under AddressSanitizer.",
+      deliverables: ["Modular .h/.c files", "Clean Makefile", "Zero ASan/UBSan errors"],
+    },
+    [
+      {
+        id: "c-q1",
+        question: "What happens if you allocate memory with `malloc` and never call `free` in a long-running C program?",
+        options: ["Compile error", "Automatic garbage collection", "Memory leak", "Stack overflow"],
+        correctIndex: 2,
+        explanation: "Heap allocations persist until explicitly freed or the process exits, causing memory leaks.",
+      },
+    ],
+    ["cpp", "linux", "dsa"],
+    12
+  ),
+
+  // ── 13. C++ ────────────────────────────────────────────────────────────
+  buildSkill(
+    "cpp",
+    "C++",
+    "Programming",
+    "Write fast, modern C++ (C++17/20) with the STL, RAII, smart pointers, and templates for competitive programming and systems roles.",
+    [
+      "References, const-correctness, and RAII resource safety",
+      "STL containers (`vector`, `unordered_map`, `set`, `priority_queue`)",
+      "Smart pointers (`unique_ptr`, `shared_ptr`) and move semantics",
+      "Algorithms, lambdas, and time/space complexity discipline",
+    ],
+    ["Basic programming concepts (helpful to know C or Python)"],
+    "cppreference — C++ Reference",
+    "https://en.cppreference.com/w/",
+    {
+      title: "Modern C++ Basics & References",
+      explanation:
+        "Prefer `std::vector` and `std::string` over raw C arrays, pass large objects by `const T&` to avoid unnecessary copies, and use `auto` where types are already obvious.",
+      code: `#include <vector>\n#include <algorithm>\nint maxVal(const std::vector<int>& nums) {\n  return *std::max_element(nums.begin(), nums.end());\n}`,
+      lang: "cpp",
+    },
+    {
+      title: "RAII & Smart Pointers",
+      explanation:
+        "Resource Acquisition Is Initialization (RAII) ties memory, files, and locks to object lifetimes. Use `std::unique_ptr` by default and reach for `std::shared_ptr` only when shared ownership is truly required.",
+    },
+    {
+      title: "Move Semantics & STL Performance",
+      explanation:
+        "Understand cache locality (`std::vector` beats `std::list` for most workloads), `reserve()` to prevent reallocations, and how `std::move` transfers ownership instead of deep-copying.",
+    },
+    [
+      {
+        title: "Two-Sum with unordered_map",
+        difficulty: "Beginner",
+        prompt: "Solve Two-Sum in O(n) average time using `std::unordered_map<int, int>` and return the index pair.",
+        hint: "Store each seen value mapped to its index as you iterate once.",
+      },
+    ],
+    {
+      title: "Expression Evaluator & Mini Benchmark",
+      description: "Implement a stack-based arithmetic evaluator in modern C++20 and benchmark `vector` vs. `list` insertion/traversal.",
+      deliverables: ["Zero raw `new`/`delete`", "STL-based evaluator", "Timing comparison report"],
+    },
+    [
+      {
+        id: "cpp-q1",
+        question: "Which smart pointer expresses exclusive ownership of a heap-allocated object in modern C++?",
+        options: ["std::auto_ptr", "std::unique_ptr", "std::weak_ptr", "Raw T*"],
+        correctIndex: 1,
+        explanation: "std::unique_ptr enforces unique ownership and automatically frees memory when out of scope.",
+      },
+    ],
+    ["dsa", "system-design", "linux"],
+    14
+  ),
+
+  // ── 14. HTML & CSS ─────────────────────────────────────────────────────
+  buildSkill(
+    "html-css",
+    "HTML & CSS",
+    "Web Development",
+    "Build semantic, accessible, mobile-first web layouts with modern Flexbox, CSS Grid, custom properties, and responsive typography.",
+    [
+      "Semantic HTML5 structure, forms, and ARIA accessibility",
+      "Box model, Flexbox alignment, and CSS Grid layouts",
+      "CSS custom properties (tokens), fluid clamp() type, and media queries",
+      "Transitions, focus-visible states, and zero horizontal overflow",
+    ],
+    ["No prerequisites — ideal starting point for web development"],
+    "MDN Web Docs — HTML & CSS",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    {
+      title: "Semantic HTML5 & Document Structure",
+      explanation:
+        "Use `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, and `<footer>` for meaning, not just appearance. Always pair form inputs with `<label>` elements and provide descriptive `alt` text on images.",
+      code: `<main>\n  <article class=\"card\">\n    <h2>Frontend Roadmap</h2>\n    <p>Start with semantic HTML and responsive CSS.</p>\n  </article>\n</main>`,
+      lang: "html",
+    },
+    {
+      title: "Flexbox & CSS Grid Mastery",
+      explanation:
+        "Use Flexbox for one-dimensional rows/columns (navbars, button groups) and CSS Grid for two-dimensional page structures (`grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))`).",
+      code: `.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n  gap: 1.25rem;\n}`,
+      lang: "css",
+    },
+    {
+      title: "Design Tokens & Responsive Polish",
+      explanation:
+        "Centralize colors, spacing, and typography inside `:root` custom properties. Respect `prefers-reduced-motion`, test down to `320px`, and avoid fixed pixel widths that trigger horizontal scrollbars.",
+    },
+    [
+      {
+        title: "Responsive 3-Column Card Grid",
+        difficulty: "Beginner",
+        prompt: "Build a card grid that collapses smoothly from 3 columns on desktop to 2 on tablet and 1 on mobile without overflowing.",
+        hint: "Try `minmax(min(100%, 260px), 1fr)`.",
+      },
+    ],
+    {
+      title: "Accessible Personal Portfolio Page",
+      description: "Create a single-page responsive portfolio using only semantic HTML5 and modern CSS with keyboard-accessible navigation.",
+      deliverables: ["Valid semantic landmarks", "Mobile-first CSS Grid/Flex layout", "WCAG AA contrast check"],
+    },
+    [
+      {
+        id: "htmlcss-q1",
+        question: "Which CSS layout system is best suited for two-dimensional rows and columns simultaneously?",
+        options: ["Flexbox", "CSS Grid", "Floats", "Inline-block"],
+        correctIndex: 1,
+        explanation: "CSS Grid controls both rows and columns at once, while Flexbox is designed for one axis.",
+      },
+    ],
+    ["javascript", "react", "ui-ux"],
+    10
+  ),
+
+  // ── 15. NODE.JS ────────────────────────────────────────────────────────
+  buildSkill(
+    "nodejs",
+    "Node.js",
+    "Web Development",
+    "Build fast, scalable backend APIs, CLIs, and real-time services using JavaScript/TypeScript on the Node.js event loop.",
+    [
+      "Event loop, non-blocking I/O, and asynchronous patterns",
+      "HTTP servers, REST routing, middleware, and error handling",
+      "Environment variables, validation, auth middleware, and streams",
+      "Testing, structured logging, and graceful production shutdowns",
+    ],
+    ["Basic JavaScript fundamentals"],
+    "Official Node.js Learn Docs",
+    "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+    {
+      title: "The Event Loop & Non-Blocking I/O",
+      explanation:
+        "Node.js runs JavaScript on a single main thread while offloading I/O to the OS/libuv pool. Never block the event loop with synchronous file reads or heavy CPU loops inside request handlers.",
+      code: `import { readFile } from \"node:fs/promises\";\nconst content = await readFile(\"package.json\", \"utf8\");\nconsole.log(JSON.parse(content).name);`,
+      lang: "javascript",
+    },
+    {
+      title: "REST APIs, Validation & Error Middleware",
+      explanation:
+        "Validate every incoming request body, query, and param with a schema library like Zod. Centralize error handling so clients receive clean JSON errors without leaked stack traces.",
+    },
+    {
+      title: "Streams, Security & Production Readiness",
+      explanation:
+        "Stream large files instead of buffering everything in RAM, configure rate limiting and Helmet security headers, and listen for `SIGTERM` to close database pools cleanly on deploy.",
+    },
+    [
+      {
+        title: "Minimal JSON Health & Notes API",
+        difficulty: "Intermediate",
+        prompt: "Build GET/POST/DELETE endpoints for notes with input validation and proper HTTP status codes (200, 201, 400, 404).",
+        hint: "Return 201 Created on POST and 400 Bad Request for missing titles.",
+      },
+    ],
+    {
+      title: "URL Shortener REST Service",
+      description: "Build a Node.js API that creates short links, validates target URLs against unsafe schemes, redirects cleanly, and tracks click counts.",
+      deliverables: ["Validated REST endpoints", "Automated integration tests", "Clean .env.example"],
+    },
+    [
+      {
+        id: "node-q1",
+        question: "Why should you avoid synchronous `fs.readFileSync` inside a high-traffic HTTP route?",
+        options: ["It corrupts JSON", "It blocks the event loop for all concurrent requests", "It disables HTTPS", "It only works on Windows"],
+        correctIndex: 1,
+        explanation: "Synchronous I/O stalls the single JS thread until complete, delaying every other request.",
+      },
+    ],
+    ["typescript", "postgresql", "docker"],
+    12
+  ),
+
+  // ── 16. POSTGRESQL ─────────────────────────────────────────────────────
+  buildSkill(
+    "postgresql",
+    "PostgreSQL",
+    "Databases",
+    "Design reliable relational schemas, write fast indexed queries, use JSONB, and handle transactions safely in production Postgres.",
+    [
+      "Relational modeling, primary/foreign keys, and constraints",
+      "B-Tree, GIN, and composite indexes with EXPLAIN ANALYZE",
+      "Transactions, isolation levels, and row-level locking (`FOR UPDATE`)",
+      "Window functions, CTEs, JSONB, and Row-Level Security (RLS)",
+    ],
+    ["Basic SQL (SELECT, INSERT, UPDATE, JOIN)"],
+    "Official PostgreSQL Documentation",
+    "https://www.postgresql.org/docs/current/tutorial.html",
+    {
+      title: "Strong Schemas & Constraints",
+      explanation:
+        "Push integrity rules into the database: `NOT NULL`, `UNIQUE`, `CHECK`, and `FOREIGN KEY` constraints stop bad data even when multiple services or scripts write concurrently.",
+      code: `CREATE TABLE orders (\n  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id uuid NOT NULL,\n  amount_cents integer NOT NULL CHECK (amount_cents >= 0),\n  created_at timestamptz NOT NULL DEFAULT now()\n);`,
+      lang: "sql",
+    },
+    {
+      title: "Query Plans & Effective Indexing",
+      explanation:
+        "Always inspect slow queries with `EXPLAIN (ANALYZE, BUFFERS)`. Add composite indexes with equality columns first and range/order columns last, and index foreign keys used in joins or deletes.",
+    },
+    {
+      title: "Transactions & Concurrency Safety",
+      explanation:
+        "Use `SELECT ... FOR UPDATE` inside a transaction before updating wallet balances, seats, or payment approvals so concurrent requests cannot double-spend or create race conditions.",
+    },
+    [
+      {
+        title: "Top 3 Products Per Category",
+        difficulty: "Intermediate",
+        prompt: "Write a query using `ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC)` to return the top 3 items per category.",
+        hint: "Wrap the window query in a CTE and filter `rn <= 3`.",
+      },
+    ],
+    {
+      title: "Multi-Tenant SaaS Schema",
+      description: "Design a Postgres schema with organizations, members, billing records, constraints, indexes, and an EXPLAIN ANALYZE verification note.",
+      deliverables: ["Normalized SQL migration", "Composite index plan", "Safe transaction example"],
+    },
+    [
+      {
+        id: "pg-q1",
+        question: "Which PostgreSQL command shows both the planned and actual execution timing of a query?",
+        options: ["DESCRIBE QUERY", "EXPLAIN ANALYZE", "SHOW STATUS", "AUDIT PLAN"],
+        correctIndex: 1,
+        explanation: "EXPLAIN ANALYZE actually executes the query and reports real row counts and timings per node.",
+      },
+    ],
+    ["sql", "fastapi", "system-design"],
+    10
+  ),
+
+  // ── 17. MONGODB ────────────────────────────────────────────────────────
+  buildSkill(
+    "mongodb",
+    "MongoDB",
+    "Databases",
+    "Model flexible document data, build fast aggregation pipelines, and index collections safely in MongoDB.",
+    [
+      "Embedding vs. referencing patterns for document schemas",
+      "CRUD operations, atomic updates (`$set`, `$inc`, `$addToSet`)",
+      "Aggregation pipelines (`$match`, `$group`, `$lookup`, `$project`)",
+      "Single-field, compound, and TTL indexes for query speed",
+    ],
+    ["Basic JSON and JavaScript familiarity"],
+    "Official MongoDB Manual",
+    "https://www.mongodb.com/docs/manual/",
+    {
+      title: "Document Modeling: Embed vs. Reference",
+      explanation:
+        "Embed data that is always read together and bounded in size (like an invoice's line items). Reference data that grows unboundedly or is shared across many documents (like user accounts or audit logs).",
+      code: `db.orders.insertOne({\n  userId: \"u_101\",\n  status: \"paid\",\n  items: [{ sku: \"BK-1\", qty: 1, price: 499 }]\n});`,
+      lang: "javascript",
+    },
+    {
+      title: "Aggregation Pipelines",
+      explanation:
+        "Chain stages in order: place `$match` and `$project` as early as possible so MongoDB uses indexes and passes fewer documents to `$group` or `$sort`.",
+    },
+    {
+      title: "Indexes, TTL & Performance Hygiene",
+      explanation:
+        "Use `explain(\"executionStats\")` to spot full collection scans (`COLLSCAN`). Add TTL indexes on temporary session or OTP documents so expired records clean themselves up automatically.",
+    },
+    [
+      {
+        title: "Monthly Revenue Pipeline",
+        difficulty: "Intermediate",
+        prompt: "Write an aggregation pipeline grouping paid orders by month and summing total revenue.",
+        hint: "Start with `{ $match: { status: \"paid\" } }` before `$group`.",
+      },
+    ],
+    {
+      title: "Analytics Event Store",
+      description: "Design a MongoDB collection with a 90-day TTL index, compound query index, and aggregation pipeline for daily active users.",
+      deliverables: ["Schema rationale", "Index definitions", "Aggregation pipeline script"],
+    },
+    [
+      {
+        id: "mongo-q1",
+        question: "Why should `$match` generally be placed at the start of a MongoDB aggregation pipeline?",
+        options: ["It sorts results alphabetically", "It reduces documents early and enables index use", "It disables validation", "It is required by syntax"],
+        correctIndex: 1,
+        explanation: "Filtering early shrinks the working set and lets MongoDB satisfy `$match` with an index.",
+      },
+    ],
+    ["nodejs", "redis", "system-design"],
+    8
+  ),
+
+  // ── 18. REDIS ──────────────────────────────────────────────────────────
+  buildSkill(
+    "redis",
+    "Redis",
+    "Databases",
+    "Speed up applications with in-memory caching, rate limiting, session stores, pub/sub, and atomic counters using Redis.",
+    [
+      "Core data structures: Strings, Hashes, Lists, Sets, Sorted Sets",
+      "Cache-aside pattern, TTLs, and invalidation discipline",
+      "Fixed/sliding window rate limiting and distributed locks",
+      "Persistence trade-offs (RDB vs. AOF) and eviction policies",
+    ],
+    ["Basic backend API or database experience"],
+    "Official Redis Documentation",
+    "https://redis.io/docs/latest/",
+    {
+      title: "Data Structures & TTLs",
+      explanation:
+        "Redis keeps data in memory for sub-millisecond reads. Always attach an expiration (`EX` / `EXPIRE`) to cache keys so memory stays bounded.",
+      code: `SET user:42:profile '{\"name\":\"Ada\"}' EX 300\nINCR ratelimit:ip:127.0.0.1\nEXPIRE ratelimit:ip:127.0.0.1 60`,
+      lang: "bash",
+    },
+    {
+      title: "Cache-Aside & Stampede Prevention",
+      explanation:
+        "Check Redis first; on a miss, query the primary DB, populate Redis with a TTL (plus small random jitter), and return the value. Invalidate keys explicitly after writes.",
+    },
+    {
+      title: "Sorted Sets, Rate Limits & Pub/Sub",
+      explanation:
+        "Sorted Sets (`ZADD`, `ZRANGE`) power real-time leaderboards and sliding-window rate limiters cleanly in O(log n) time.",
+    },
+    [
+      {
+        title: "API Rate Limiter Design",
+        difficulty: "Intermediate",
+        prompt: "Outline a per-user 60-requests/minute limiter using `INCR` and `EXPIRE` (or a sliding-window sorted set).",
+        hint: "Return HTTP 429 when the counter exceeds the threshold.",
+      },
+    ],
+    {
+      title: "Cached Leaderboard Service",
+      description: "Build a small script or endpoint using Redis Sorted Sets to record scores and fetch the top 10 users with rank lookup.",
+      deliverables: ["Key naming convention", "TTL strategy", "Leaderboard demo script"],
+    },
+    [
+      {
+        id: "redis-q1",
+        question: "Which Redis data structure is ideal for maintaining a real-time ranked leaderboard?",
+        options: ["String", "Sorted Set", "HyperLogLog", "List"],
+        correctIndex: 1,
+        explanation: "Sorted Sets store unique members ordered by a numeric score with fast range queries.",
+      },
+    ],
+    ["nodejs", "fastapi", "system-design"],
+    6
+  ),
+
+  // ── 19. LINUX ──────────────────────────────────────────────────────────
+  buildSkill(
+    "linux",
+    "Linux & Shell",
+    "Cloud & DevOps",
+    "Navigate servers confidently with Bash commands, permissions, processes, systemd, networking checks, and SSH hygiene.",
+    [
+      "File system navigation, pipes, redirection, `grep`, `awk`, `find`",
+      "Users, groups, `chmod`/`chown`, and least-privilege permissions",
+      "Process monitoring (`ps`, `top`, `kill`), disk/RAM, and logs (`journalctl`)",
+      "Networking basics (`curl`, `ss`, DNS lookup) and SSH key auth",
+    ],
+    ["No prior Linux experience required"],
+    "Linux Command Line (linuxjourney.com)",
+    "https://linuxjourney.com/",
+    {
+      title: "Files, Pipes & Text Processing",
+      explanation:
+        "Combine small single-purpose commands using pipes (`|`) to inspect logs, filter errors, and automate repetitive developer tasks.",
+      code: `grep -i \"error\" app.log | tail -n 20\nfind . -name \"*.ts\" -not -path \"*/node_modules/*\" | wc -l`,
+      lang: "bash",
+    },
+    {
+      title: "Permissions & Processes",
+      explanation:
+        "Read permission strings (`rwxr-xr-x`) as owner/group/other. Never `chmod 777` production files—grant the minimum access needed and inspect active listeners with `ss -tulpn`.",
+    },
+    {
+      title: "Shell Scripting & Debugging Servers",
+      explanation:
+        "Start scripts with `set -euo pipefail` so failures stop immediately instead of cascading. Check CPU, memory (`free -h`), disk (`df -h`), and service logs first when debugging outages.",
+    },
+    [
+      {
+        title: "Log Error Summary One-Liner",
+        difficulty: "Beginner",
+        prompt: "Write a pipeline that counts unique HTTP 5xx lines in an access log and prints the top 5 offenders.",
+        hint: "Chain `grep`, `sort`, `uniq -c`, `sort -rn`, and `head -n 5`.",
+      },
+    ],
+    {
+      title: "Server Health Check Script",
+      description: "Create a safe Bash script that reports disk usage, free RAM, listening ports, and alerts if disk usage exceeds 85%.",
+      deliverables: ["Executable `.sh` script", "`set -euo pipefail` safety", "README with sample output"],
+    },
+    [
+      {
+        id: "linux-q1",
+        question: "What does `set -euo pipefail` accomplish at the top of a Bash script?",
+        options: ["Runs commands in parallel", "Exits on errors, unset variables, and failed pipeline stages", "Disables file permissions", "Enables root privileges"],
+        correctIndex: 1,
+        explanation: "It prevents silent failures by aborting on errors, undefined variables, or mid-pipe failures.",
+      },
+    ],
+    ["docker", "kubernetes", "aws"],
+    10
+  ),
+
+  // ── 20. GIT & GITHUB ───────────────────────────────────────────────────
+  buildSkill(
+    "git-github",
+    "Git & GitHub",
+    "Software Engineering",
+    "Collaborate cleanly with branches, meaningful commits, pull requests, conflict resolution, and GitHub Actions basics.",
+    [
+      "Staging, atomic commits, diffs, and reading history (`git log`)",
+      "Branching, rebasing vs. merging, and resolving merge conflicts",
+      "Pull Requests, code reviews, `.gitignore`, and secret safety",
+      "Recovering mistakes safely (`git restore`, `revert`, `reflog`)",
+    ],
+    ["No prerequisites — essential for every developer"],
+    "Official Pro Git Book (Free)",
+    "https://git-scm.com/book/en/v2",
+    {
+      title: "Clean Commits & Branching Workflow",
+      explanation:
+        "Make small, focused commits that explain *why* a change was made. Always work on a feature branch rather than committing directly to `main`.",
+      code: `git switch -c feat/job-filter\ngit add frontend/src/components/jobs/\ngit commit -m \"Add country filter to jobs search\"\ngit push -u origin feat/job-filter`,
+      lang: "bash",
+    },
+    {
+      title: "Merging, Rebasing & Conflict Resolution",
+      explanation:
+        "Resolve conflicts by reading both `HEAD` and incoming blocks carefully, running tests after editing, and completing the merge/rebase. Never force-push shared branches like `main`.",
+    },
+    {
+      title: "Safe Recovery & Secret Hygiene",
+      explanation:
+        "Use `git revert` to undo already-pushed commits safely. Keep `.env` files in `.gitignore` and run secret checks before pushing—removing a key in a later commit does not erase it from history.",
+    },
+    [
+      {
+        title: "Resolve a Simulated Merge Conflict",
+        difficulty: "Beginner",
+        prompt: "Create two branches modifying the same line of a file, merge them, resolve the conflict cleanly, and verify with `git log --graph`.",
+        hint: "Remove all `<<<<<<<`, `=======`, and `>>>>>>>` markers.",
+      },
+    ],
+    {
+      title: "Open-Source PR Workflow Demo",
+      description: "Create a repo with branch protection notes, a PR template, a clean `.gitignore`, and a GitHub Action running tests on every PR.",
+      deliverables: ["`.gitignore` & PR template", "Feature branch PR history", "CI workflow YAML"],
+    },
+    [
+      {
+        id: "git-q1",
+        question: "Which command safely undoes a commit that has already been pushed to a shared branch?",
+        options: ["git reset --hard", "git revert <commit>", "git clean -fd", "git push --force"],
+        correctIndex: 1,
+        explanation: "git revert creates a new inverse commit without rewriting shared history.",
+      },
+    ],
+    ["linux", "docker", "typescript"],
+    6
+  ),
+
+  // ── 21. KUBERNETES ─────────────────────────────────────────────────────
+  buildSkill(
+    "kubernetes",
+    "Kubernetes",
+    "Cloud & DevOps",
+    "Orchestrate containerized services with Pods, Deployments, Services, ConfigMaps, Secrets, and health probes.",
+    [
+      "Cluster architecture: Control Plane, Nodes, Pods, Namespaces",
+      "Deployments, rolling updates, rollbacks, and resource limits",
+      "Services, Ingress, ConfigMaps, and Kubernetes Secrets",
+      "Readiness/liveness probes, autoscaling (HPA), and debugging",
+    ],
+    ["Docker container fundamentals and basic Linux CLI"],
+    "Official Kubernetes Documentation",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    {
+      title: "Pods, Deployments & Services",
+      explanation:
+        "Never run lone Pods in production—manage them with a Deployment so Kubernetes restarts crashes and performs zero-downtime rolling updates behind a stable Service.",
+      code: `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web-api\nspec:\n  replicas: 2\n  selector:\n    matchLabels: { app: web-api }`,
+      lang: "yaml",
+    },
+    {
+      title: "Probes, Requests & Limits",
+      explanation:
+        "Configure `readinessProbe` so traffic only reaches ready containers, `livenessProbe` to recover deadlocks, and CPU/memory `requests`/`limits` so one noisy app cannot starve the node.",
+    },
+    {
+      title: "Debugging & Zero-Downtime Ops",
+      explanation:
+        "Follow the triage loop: `kubectl get pods`, `kubectl describe pod <name>`, `kubectl logs <name> --previous`. Always separate non-sensitive ConfigMaps from Secrets.",
+    },
+    [
+      {
+        title: "Write a Hardened Deployment Manifest",
+        difficulty: "Intermediate",
+        prompt: "Author a Deployment YAML with 2 replicas, non-root `securityContext`, resource limits, and a `/health` readiness probe.",
+        hint: "Use `runAsNonRoot: true` and `readOnlyRootFilesystem: true` where possible.",
+      },
+    ],
+    {
+      title: "Two-Service App on Local Kind/Minikube",
+      description: "Deploy a frontend + API with Service discovery, ConfigMap env vars, probes, and verify a rolling update with zero downtime.",
+      deliverables: ["Deployment & Service YAMLs", "Health probe verification", "Rollback demo notes"],
+    },
+    [
+      {
+        id: "k8s-q1",
+        question: "Which probe tells Kubernetes whether a Pod is ready to receive Service traffic?",
+        options: ["startupProbe", "readinessProbe", "livenessProbe", "metricsProbe"],
+        correctIndex: 1,
+        explanation: "A failing readinessProbe removes the Pod from Service endpoints without restarting it.",
+      },
+    ],
+    ["docker", "aws", "linux"],
+    12
+  ),
+
+  // ── 22. AWS FUNDAMENTALS ───────────────────────────────────────────────
+  buildSkill(
+    "aws",
+    "AWS Fundamentals",
+    "Cloud Computing",
+    "Understand core AWS building blocks—IAM, VPC, S3, EC2, RDS, Lambda, and CloudWatch—with cost and security best practices.",
+    [
+      "IAM least privilege, roles vs. access keys, and MFA hygiene",
+      "Networking basics: VPC, public/private subnets, security groups",
+      "Compute & storage: S3, EC2, ECS/Fargate, RDS, and Lambda",
+      "Observability, backups, and billing/free-tier guardrails",
+    ],
+    ["Basic Linux and web application architecture"],
+    "AWS Skill Builder & Docs",
+    "https://docs.aws.amazon.com/",
+    {
+      title: "IAM & Security First",
+      explanation:
+        "Lock down the root account with MFA and never use root access keys. Use IAM Roles for compute services instead of embedding static credentials in code or `.env` files.",
+    },
+    {
+      title: "S3, EC2, RDS & Serverless Choices",
+      explanation:
+        "Serve static assets and uploads via private S3 buckets + CloudFront. Run relational databases on managed RDS in private subnets, and choose Lambda/Fargate for elastic workloads with low ops overhead.",
+    },
+    {
+      title: "Cost Guardrails & Observability",
+      explanation:
+        "Set AWS Budgets alerts on day one, tag every resource by environment, enable CloudWatch logs/alarms, and keep automated database backups enabled.",
+    },
+    [
+      {
+        title: "Design a Secure S3 Upload Flow",
+        difficulty: "Intermediate",
+        prompt: "Sketch how a web app uploads user PDFs directly to a private S3 bucket using short-lived pre-signed URLs.",
+        hint: "Enforce file size, MIME type, and expiry on the backend before signing.",
+      },
+    ],
+    {
+      title: "Production Web Architecture Diagram",
+      description: "Design a cost-aware AWS architecture for a Next.js + FastAPI + Postgres SaaS including VPC subnets, IAM roles, and billing alerts.",
+      deliverables: ["Architecture diagram", "IAM least-privilege checklist", "Cost estimate notes"],
+    },
+    [
+      {
+        id: "aws-q1",
+        question: "What is the safest way for an EC2 instance or container to call S3 without hardcoding secrets?",
+        options: ["Put keys in GitHub", "Attach an IAM Role", "Email keys to developers", "Make the bucket public"],
+        correctIndex: 1,
+        explanation: "IAM Roles provide automatically rotated, temporary credentials to the compute resource.",
+      },
+    ],
+    ["docker", "kubernetes", "system-design"],
+    10
+  ),
+
+  // ── 23. FIGMA ──────────────────────────────────────────────────────────
+  buildSkill(
+    "figma",
+    "Figma",
+    "Design",
+    "Design responsive UI mockups, reusable Auto Layout components, variables, and interactive prototypes ready for engineering handoff.",
+    [
+      "Frames, constraints, and responsive Auto Layout",
+      "Components, variants, and boolean/text properties",
+      "Color, spacing, and typography Variables (design tokens)",
+      "Interactive prototyping and clean developer handoff",
+    ],
+    ["No prior design tool experience needed"],
+    "Official Figma Learn Help Center",
+    "https://help.figma.com/hc/en-us/categories/360002042553-Figma-Design",
+    {
+      title: "Auto Layout & Responsive Frames",
+      explanation:
+        "Auto Layout mimics CSS Flexbox inside Figma. Use `Fill container`, `Hug contents`, and consistent gap/padding tokens so cards and buttons adapt automatically when copy grows.",
+    },
+    {
+      title: "Components, Variants & Variables",
+      explanation:
+        "Build one master Button or Input component with variants for `state` (default, hover, disabled) and `size` (sm, md, lg). Bind colors and spacing to Variables so themes switch effortlessly.",
+    },
+    {
+      title: "Handoff & Accessibility Specs",
+      explanation:
+        "Name layers clearly, organize pages (`Foundations`, `Components`, `Screens`), annotate mobile/tablet/desktop breakpoints, and verify contrast before handing off to developers.",
+    },
+    [
+      {
+        title: "Build a Multi-State Button Component",
+        difficulty: "Beginner",
+        prompt: "Create an Auto Layout button component with Primary/Secondary variants and Default/Hover/Disabled states.",
+        hint: "Use consistent horizontal padding and 44px minimum touch height on mobile.",
+      },
+    ],
+    {
+      title: "Mobile + Desktop Landing Page Kit",
+      description: "Design a hero, feature grid, pricing table, and footer using shared Figma Variables and reusable components.",
+      deliverables: ["Color & type variables", "Reusable component sheet", "Clickable prototype"],
+    },
+    [
+      {
+        id: "figma-q1",
+        question: "Which Figma feature works similarly to CSS Flexbox for automatic spacing and resizing?",
+        options: ["Slices", "Auto Layout", "Masks", "Union"],
+        correctIndex: 1,
+        explanation: "Auto Layout arranges frames horizontally or vertically with dynamic padding, gap, and sizing.",
+      },
+    ],
+    ["ui-ux", "html-css", "react"],
+    8
+  ),
+
+  // ── 24. PROFESSIONAL COMMUNICATION ─────────────────────────────────────
+  buildSkill(
+    "communication",
+    "Professional Communication",
+    "Career & Professional Skills",
+    "Communicate ideas clearly in interviews, engineering standups, emails, and presentations using structured storytelling.",
+    [
+      "Structuring answers clearly with STAR (Situation, Task, Action, Result)",
+      "Crisp written updates: BLUF (Bottom Line Up Front)",
+      "Active listening, clarifying questions, and technical trade-off framing",
+      "Handling feedback, disagreement, and stakeholder alignment calmly",
+    ],
+    ["No prerequisites — valuable for every career role"],
+    "Harvard Business Review — Communication Guides",
+    "https://hbr.org/topic/subject/communication",
+    {
+      title: "BLUF: Lead With the Point",
+      explanation:
+        "In busy workplaces and interviews, state your conclusion first, then support it with 2–3 concise reasons and concrete evidence. Respect your listener's time.",
+    },
+    {
+      title: "STAR Storytelling for Behavioral Interviews",
+      explanation:
+        "Describe the **Situation** in one sentence, your specific **Task**, the concrete **Actions** you personally took, and the measurable **Result** (or what you learned).",
+    },
+    {
+      title: "Explaining Technical Trade-Offs to Non-Experts",
+      explanation:
+        "Translate jargon into user impact, time, risk, and cost. Offer a clear recommendation alongside one realistic alternative so leaders can decide quickly.",
+    },
+    [
+      {
+        title: "Write a 60-Second Project Pitch",
+        difficulty: "Beginner",
+        prompt: "Draft a concise summary of one project you built covering problem, your contribution, tech used, and outcome.",
+        hint: "Keep it under 150 words and read it aloud once.",
+      },
+    ],
+    {
+      title: "Personal Interview Story Bank",
+      description: "Prepare 6 structured STAR stories covering ownership, conflict, debugging under pressure, learning quickly, teamwork, and failure.",
+      deliverables: ["6 STAR outlines", "1-minute self-introduction", "Email follow-up template"],
+    },
+    [
+      {
+        id: "comm-q1",
+        question: "What does the 'A' stand for in the STAR behavioral interview framework?",
+        options: ["Assumption", "Action", "Achievement", "Authority"],
+        correctIndex: 1,
+        explanation: "STAR stands for Situation, Task, Action (your specific steps), and Result.",
+      },
+    ],
+    ["interview-resume", "system-design", "ui-ux"],
+    6
+  ),
+
+  // ── 25. INTERVIEW & RESUME MASTERY ─────────────────────────────────────
+  buildSkill(
+    "interview-resume",
+    "Interview & Resume Mastery",
+    "Career & Professional Skills",
+    "Turn real projects and skills into an ATS-friendly resume and prepare systematically for screening, technical, and HR rounds.",
+    [
+      "Writing truthful, evidence-backed resume bullets with clear impact",
+      "Tailoring keywords naturally to a job description without stuffing",
+      "Structuring a 4-week interview prep plan across rounds",
+      "Asking sharp reverse-interview questions and following up professionally",
+    ],
+    ["At least one project, internship, or academic experience to highlight"],
+    "Hirevix Resume & ATS Guide",
+    "https://hirevix.vercel.app/resume",
+    {
+      title: "Action + Context + Outcome Bullets",
+      explanation:
+        "Strong resume bullets start with a clear action verb, specify the tool or scope, and end with a verifiable outcome. Never fabricate metrics—if a number isn't known, describe the real qualitative improvement instead.",
+    },
+    {
+      title: "ATS Readability & Keyword Alignment",
+      explanation:
+        "Use standard section headings (Experience, Projects, Skills, Education), single-column or clean parseable layouts, and plain text for contact details so applicant tracking systems read every line accurately.",
+    },
+    {
+      title: "End-to-End Recruitment Round Strategy",
+      explanation:
+        "Map each role's interview loop: recruiter screen (story & fit), technical assessment (core skills), deep-dive/system design (trade-offs), and final round (values & growth). Debrief after every interview to close weak spots.",
+    },
+    [
+      {
+        title: "Rewrite 3 Weak Resume Bullets",
+        difficulty: "Beginner",
+        prompt: "Take 3 generic 'Responsible for...' bullets and rewrite them with clear action, tools used, and truthful outcomes.",
+        hint: "Drop filler words and make your personal contribution unmistakable.",
+      },
+    ],
+    {
+      title: "Job-Ready Application Kit",
+      description: "Assemble one tailored 1-page ATS resume, a role-specific study checklist, and 5 thoughtful questions to ask interviewers.",
+      deliverables: ["1-page clean resume", "Target-role keyword map", "Post-interview debrief template"],
+    },
+    [
+      {
+        id: "ir-q1",
+        question: "What makes a resume bullet both ATS-friendly and credible to a human recruiter?",
+        options: ["Keyword repetition in white text", "Action verb, specific tool/scope, and truthful outcome", "Decorative rating bars for skills", "Three-page autobiography"],
+        correctIndex: 1,
+        explanation: "Clear, truthful action-context-outcome bullets parse cleanly and show real evidence.",
+      },
+    ],
+    ["communication", "dsa", "system-design"],
+    6
   ),
 ];
 

@@ -105,6 +105,7 @@ export function FindJobsWorkspace() {
   const [isRemoteOnly, setIsRemoteOnly] = useState(false);
   const [sortBy, setSortBy] = useState<"match" | "recent" | "salary_high" | "title">("match");
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchAttempt, setSearchAttempt] = useState(0);
 
   // Data State
   const [jobs, setJobs] = useState<NormalizedJob[]>([]);
@@ -232,7 +233,10 @@ export function FindJobsWorkspace() {
     sortBy,
     currentPage,
     targetRole,
+    searchAttempt,
   ]);
+
+  const retryJobSearch = () => setSearchAttempt((attempt) => attempt + 1);
 
   // Handle Search Submission
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -607,7 +611,7 @@ export function FindJobsWorkspace() {
       </section>
 
       {/* ── 03. SEARCH & DISCOVERY CONTROLS BAR ── */}
-      <div className="rounded-[20px] bg-white border border-[#E6E1EC] p-4 sm:p-5 shadow-2xs space-y-3.5">
+      <div className="rounded-[20px] bg-white border border-[#E6E1EC] p-3 sm:p-4 shadow-[0_8px_26px_-18px_rgba(40,37,45,0.14)] space-y-3">
         {/* Unified Search Bar Form */}
         <form
           onSubmit={handleSearchSubmit}
@@ -833,8 +837,8 @@ export function FindJobsWorkspace() {
 
       {/* ── 04. TWO-COLUMN WORKSPACE: JOBS FEED + STICKY DETAILS ── */}
       <div className="p-3.5 sm:p-5 rounded-[20px] border border-[#E6E1EC] bg-[#FAF8F5] grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Job Cards List (7 cols) */}
-        <div className="lg:col-span-7 space-y-4">
+        {/* Left Column: Job Cards List (7 cols) — independently scrollable on desktop */}
+        <div className="lg:col-span-7 space-y-4 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto lg:pr-2 lg:overscroll-contain">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-ink-600 tabular-nums">
@@ -896,19 +900,33 @@ export function FindJobsWorkspace() {
                 <Search size={22} />
               </div>
               <h3 className="text-base font-extrabold text-ink-950 m-0">
-                No matching opportunities found
+                {providerNotice ? "Live job listings are temporarily unavailable" : "No matching opportunities found"}
               </h3>
               <p className="text-xs text-ink-600 max-w-md mx-auto m-0 leading-relaxed">
-                We queried Adzuna, Arbeitnow, Remotive, and Jobicy. Try widening your search keywords, switching to &quot;All Countries&quot;, or clearing selected filters.
+                {providerNotice
+                  ? providerNotice
+                  : "Try widening your search keywords, switching to All Countries, or clearing selected filters."}
               </p>
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-xs cursor-pointer inline-flex items-center gap-1.5"
-              >
-                <RotateCcw size={13} />
-                <span>Reset to All Opportunities</span>
-              </button>
+              <div className="flex flex-wrap justify-center gap-2">
+                {providerNotice ? (
+                  <button
+                    type="button"
+                    onClick={retryJobSearch}
+                    className="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <RotateCcw size={13} />
+                    <span>Retry job search</span>
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <RotateCcw size={13} />
+                  <span>Reset to All Opportunities</span>
+                </button>
+              </div>
             </div>
           ) : (
             <div className="space-y-3">
@@ -928,10 +946,10 @@ export function FindJobsWorkspace() {
                         setIsMobileDetailOpen(true);
                       }
                     }}
-                    className={`bg-[#FFFFFF] rounded-2xl border p-4 sm:p-5 transition cursor-pointer text-left space-y-3 relative group ${
+                    className={`rounded-2xl border p-4 sm:p-5 transition-all duration-150 cursor-pointer text-left space-y-3 relative group ${
                       isSelected
-                        ? "border-[#6D44B8] ring-1 ring-[#6D44B8] shadow-[0_6px_22px_-8px_rgba(95, 74, 139,0.2)]"
-                        : "border-[#E6E1EC] hover:border-[#6D44B8]/45 shadow-[0_2px_8px_rgba(40, 37, 45,0.03)]"
+                        ? "bg-[#FCFAFF] border-[#6D44B8] border-l-4 border-l-[#6D44B8] shadow-[0_10px_28px_-12px_rgba(109,68,184,0.28)]"
+                        : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#6D44B8]/45 hover:-translate-y-[1px] hover:shadow-[0_8px_20px_-14px_rgba(40,37,45,0.18)] shadow-[0_2px_8px_rgba(40,37,45,0.03)]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -1133,10 +1151,10 @@ export function FindJobsWorkspace() {
           )}
         </div>
 
-        {/* Right Column: Selected Job Detail Panel (5 cols) */}
-        <div className="hidden lg:block lg:col-span-5 sticky top-6">
+        {/* Right Column: Selected Job Detail Panel (5 cols) — fixed/sticky, no internal scrollbar */}
+        <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-[84px] self-start">
           {selectedJob ? (
-            <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6 max-h-[85vh] overflow-y-auto">
+            <div className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] p-6 sm:p-7 shadow-[0_16px_42px_-20px_rgba(109,68,184,0.20)] space-y-5">
               <div className="space-y-3 pb-6 border-b border-[#E6E1EC]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">

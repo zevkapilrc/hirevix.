@@ -730,14 +730,15 @@ export function CareerCommandStudio({
         <section
           data-testid="career-platform-hero"
           aria-label="Career Command Hub Header"
-          className="relative overflow-hidden rounded-3xl bg-white border border-[#E6E1EC] p-6 sm:p-8 shadow-[0_14px_40px_-18px_rgba(109,68,184,0.18)]"
+          className="relative isolate overflow-hidden rounded-3xl bg-white border border-[#E6E1EC] p-6 sm:p-8 shadow-[0_14px_40px_-18px_rgba(109,68,184,0.18)]"
         >
+          <HomeHeroBackdrop />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#6D44B8] via-[#8561C9] to-[#34D399]"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#6D44B8] via-[#8561C9] to-[#34D399] z-10"
           />
 
-          <div className="space-y-5">
+          <div className="relative z-10 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div className="min-w-0 space-y-2.5">
                 <div className="flex items-center gap-2.5 flex-wrap">
@@ -1290,8 +1291,8 @@ export function CareerCommandStudio({
       )}
 
       {/* ── 02. EXPANDED CAREER HERO / CALIBRATOR & LIVE DIGITAL TWIN COMMAND CENTER ── */}
-      <section className={embedded ? "relative overflow-hidden rounded-[24px] bg-white border border-[#E6E1EC] p-5 sm:p-7 shadow-[0_8px_28px_-14px_rgba(95,74,139,0.14)]" : "relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E6E1EC] p-5 sm:p-10 lg:p-12 shadow-[0_14px_40px_-16px_rgba(40,37,45,0.08)]"}>
-        {!embedded && <HomeHeroBackdrop />}
+      <section className={embedded ? "relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E6E1EC] p-5 sm:p-7 shadow-[0_8px_28px_-14px_rgba(95,74,139,0.14)]" : "relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E6E1EC] p-5 sm:p-10 lg:p-12 shadow-[0_14px_40px_-16px_rgba(40,37,45,0.08)]"}>
+        <HomeHeroBackdrop />
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Left Column */}
           <div className="lg:col-span-7 flex flex-col items-start space-y-5">

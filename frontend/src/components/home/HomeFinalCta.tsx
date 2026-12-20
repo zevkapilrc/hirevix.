@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -122,12 +123,22 @@ export function HomeFinalCta() {
           />
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-5">
-            <h2 className="type-section-heading font-heading font-semibold tracking-[-0.025em] text-[30px] sm:text-[42px] lg:text-[46px] leading-[1.08] text-white m-0">
-              Your Next Career Move{" "}
-              <span className="italic font-semibold text-[#FEF8D4] inline-block leading-[1.1] pb-1">
-                Starts Here.
-              </span>
-            </h2>
+            <ScrollReveal
+              mode="scrub"
+              splitBy="words"
+              effect="fade"
+              stagger={0.05}
+              smoothing={0}
+              baseOpacity={0.15}
+              baseRotation={2}
+              baseOffset={0}
+              enableBlur={true}
+              blurStrength={4}
+              containerClassName="m-0"
+              textClassName="type-section-heading font-heading font-semibold tracking-[-0.025em] text-[30px] sm:text-[42px] lg:text-[46px] leading-[1.08] text-white"
+            >
+              Your Next Career Move Starts Here.
+            </ScrollReveal>
 
             <p className="type-body text-sm sm:text-base text-[#F7F5F2]/85 leading-[1.6] max-w-xl mx-auto m-0">
               Manage your resume studio, 28-point ATS checks, skill roadmap, job pipeline, interview practice, and Helix guidance inside one unified workspace.

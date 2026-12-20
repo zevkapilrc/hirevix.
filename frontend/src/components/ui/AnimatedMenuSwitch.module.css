@@ -1,0 +1,78 @@
+/* From Uiverse.io by Creatlydev - https://uiverse.io/Creatlydev/pretty-gecko-71 */
+/* MIT License, Copyright (c) vinodjangid07, vinodjangid07 (Vinod Jangid), Creatlydev (Samir Yangua Ruiz) */
+
+.hxCheckIcon {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hxIconMenu {
+  --hx-gap: 5px;
+  --hx-height-bar: 2.5px;
+  --hx-pos-y-bar-one: 0;
+  --hx-pos-y-bar-three: 0;
+  --hx-scale-bar: 1;
+  --hx-rotate-bar-one: 0;
+  --hx-rotate-bar-three: 0;
+  --hx-bar-color: #9941fc;
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hx-gap);
+  cursor: pointer;
+  position: relative;
+}
+
+.hxIconMenuCompact {
+  --hx-gap: 4px;
+  --hx-height-bar: 2px;
+  width: 18px;
+}
+
+.hxBar {
+  position: relative;
+  height: var(--hx-height-bar);
+  width: 100%;
+  border-radius: 0.5rem;
+  background-color: var(--hx-bar-color);
+}
+
+.hxBarOne {
+  top: var(--hx-pos-y-bar-one);
+  transform: rotate(var(--hx-rotate-bar-one));
+  transition: top 200ms 100ms, transform 100ms;
+}
+
+.hxBarTwo {
+  transform: scaleX(var(--hx-scale-bar));
+  transition: transform 150ms 100ms;
+}
+
+.hxBarThree {
+  bottom: var(--hx-pos-y-bar-three);
+  transform: rotate(var(--hx-rotate-bar-three));
+  transition: bottom 200ms 100ms, transform 100ms;
+}
+
+.hxCheckIcon:checked + .hxIconMenu > .hxBarOne {
+  transition: top 200ms, transform 200ms 100ms;
+}
+
+.hxCheckIcon:checked + .hxIconMenu > .hxBarThree {
+  transition: bottom 200ms, transform 200ms 100ms;
+}
+
+.hxCheckIcon:checked + .hxIconMenu {
+  --hx-pos-y-bar-one: calc(var(--hx-gap) + var(--hx-height-bar));
+  --hx-pos-y-bar-three: calc(var(--hx-gap) + var(--hx-height-bar));
+  --hx-scale-bar: 0;
+  --hx-rotate-bar-one: 45deg;
+  --hx-rotate-bar-three: -45deg;
+}

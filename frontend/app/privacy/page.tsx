@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -10,6 +10,7 @@ import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { useCookieConsent } from "@/src/context/ConsentContext";
+import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
 
 const PRIVACY_SECTIONS = [
   { id: "information-we-collect", title: "1. Information We Collect" },
@@ -81,12 +82,16 @@ export default function PrivacyPolicyPage() {
       <MarketingNavbar />
 
       {/* â”€â”€ HERO SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <header className="relative isolate overflow-hidden pt-16 pb-12 border-b border-[#E6E1EC] bg-[#FFFFFF]">
+      <header className="relative isolate overflow-hidden pt-16 pb-12 border-b border-[#D9CEE6] bg-gradient-to-br from-[#FAF8FC] via-[#EEE8FA]/65 to-[#ECFDF5]/60">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#047857] via-[#6D44B8] to-[#3B82F6] z-20"
+        />
         <HomeHeroBackdrop />
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] text-xs font-mono font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-xs font-mono font-bold uppercase tracking-widest shadow-2xs">
             <Lock size={12} />
-            <span>LEGAL</span>
+            <span>PRIVACY &amp; DATA PROTECTION</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[#28252D] font-display">
@@ -107,7 +112,7 @@ export default function PrivacyPolicyPage() {
       <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
         {/* DESKTOP STICKY TABLE OF CONTENTS (4 COLS) */}
-        <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-4 p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-mono">
+        <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-4 p-6 rounded-3xl bg-gradient-to-b from-[#FAF8FC] to-[#FFFFFF] border border-[#D9CEE6] shadow-[0_12px_32px_-18px_rgba(109,68,184,0.18)] text-xs font-mono">
           <h3 className="font-extrabold uppercase tracking-wider text-[#28252D] text-sm border-b border-[#E6E1EC] pb-3 flex items-center gap-2">
             <FileText size={15} className="text-[#5F4A8B]" /> Table of Contents
           </h3>
@@ -137,9 +142,9 @@ export default function PrivacyPolicyPage() {
           
           {/* SECTION 1 */}
           <section id="information-we-collect" className="space-y-4 pt-2 border-b border-[#E6E1EC] pb-10">
-            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               1. Information We Collect
-            </h2>
+            </ScrollReveal>
             <p>
               Hirevix. (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) collects information that you provide directly to us when using our platform, creating an account, uploading a resume, or communicating with our team.
             </p>
@@ -152,9 +157,9 @@ export default function PrivacyPolicyPage() {
 
           {/* SECTION 2 */}
           <section id="how-we-use-your-data" className="space-y-4 border-b border-[#E6E1EC] pb-10">
-            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
+            <ScrollReveal mode="scrub" splitBy="words" effect="fade" stagger={0.05} smoothing={0} baseOpacity={0.1} baseRotation={2} baseOffset={0} enableBlur blurStrength={4} containerClassName="m-0" textClassName="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               2. How We Use Your Data
-            </h2>
+            </ScrollReveal>
             <p>
               We process your data strictly to deliver, improve, and secure our career intelligence modules:
             </p>

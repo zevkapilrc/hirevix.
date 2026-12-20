@@ -28,6 +28,7 @@ from .routes import (
     contact,
     privacy,
     email,
+    guest,
 )
 from .routes import career_intelligence
 from .routes import career_os
@@ -272,6 +273,9 @@ def create_app() -> FastAPI:
     # ── Centralized Resend Email & Webhooks ────────────────────
     app.include_router(email.router, prefix="/api/v1/email", tags=["email"])
     app.include_router(email.router, prefix="/api/email", tags=["email-legacy"])
+
+    # ── Guest Access & Weekly Quota Limiter ────────────────────
+    app.include_router(guest.router, prefix="/api/v1/guest", tags=["guest-access"])
 
     return app
 
