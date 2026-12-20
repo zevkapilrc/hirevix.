@@ -347,7 +347,30 @@ async def get_payment_proof(
             detail="Access forbidden: You do not have permission to view this payment proof.",
         )
 
-    if not payment.screenshot_path or not os.path.exists(payment.screenshot_path):
+    if not payment.screenshot_path:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No screenshot proof attached to this payment record.",
+        )
+
+    # Stream from PRIVATE Vercel Blob store when stored as an HTTPS blob URL
+    if payment.screenshot_path.startswith("https://"):
+        from fastapi.responses import Response
+        from ..services.blob_storage import fetch_private_blob
+
+        blob_bytes, blob_ct = fetch_private_blob(payment.screenshot_path)
+        if not blob_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Payment proof could not be retrieved from private storage.",
+            )
+        return Response(
+            content=blob_bytes,
+            media_type=blob_ct or "application/octet-stream",
+            headers={"Cache-Control": "private, no-store"},
+        )
+
+    if not os.path.exists(payment.screenshot_path):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No screenshot proof attached to this payment record.",

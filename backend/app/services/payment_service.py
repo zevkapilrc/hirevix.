@@ -484,12 +484,33 @@ class PaymentService:
 
             # Safe random server-side filename (prevents directory traversal)
             safe_filename = f"{payment.payment_id}_{uuid.uuid4().hex[:8]}{file_ext}"
-            saved_path = os.path.join(PROOFS_UPLOAD_DIR, safe_filename)
+            from .blob_storage import is_vercel_blob_configured, upload_private_blob
 
-            with open(saved_path, "wb") as f:
-                f.write(content)
+            if is_vercel_blob_configured():
+                mime_map = {
+                    ".png": "image/png",
+                    ".jpg": "image/jpeg",
+                    ".jpeg": "image/jpeg",
+                    ".webp": "image/webp",
+                    ".pdf": "application/pdf",
+                }
+                blob_url, blob_err = upload_private_blob(
+                    pathname=f"payment_proofs/{safe_filename}",
+                    content=content,
+                    content_type=mime_map.get(file_ext.lower(), "application/octet-stream"),
+                )
+                if not blob_url:
+                    raise HTTPException(
+                        status_code=status.HTTP_502_BAD_GATEWAY,
+                        detail=f"Failed to store payment proof securely: {blob_err}",
+                    )
+                screenshot_path = blob_url
+            else:
+                saved_path = os.path.join(PROOFS_UPLOAD_DIR, safe_filename)
+                with open(saved_path, "wb") as f:
+                    f.write(content)
+                screenshot_path = saved_path
 
-            screenshot_path = saved_path
             screenshot_url = f"/api/payments/{payment.payment_id}/proof"
 
         # Update Payment record
