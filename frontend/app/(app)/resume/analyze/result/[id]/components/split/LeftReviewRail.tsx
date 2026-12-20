@@ -71,20 +71,20 @@ export function LeftReviewRail({
 
   return (
     <nav
-      className="w-full lg:w-[22%] xl:w-[20%] shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto bg-[#FFFFFF] border-r border-slate-200 p-3.5 sm:p-4 space-y-5 select-none"
+      className="w-full lg:w-[22%] xl:w-[20%] shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto bg-[#FFFFFF] border-r border-[#E6E1EC] p-3.5 sm:p-4 space-y-5 select-none"
       aria-label="Review Navigation"
     >
       <div className="flex items-center justify-between pb-1 px-1">
         <h2 className="text-xs font-bold uppercase tracking-wider text-navy-900">
           Review
         </h2>
-        <span className="text-[11px] text-[#6B6585]">Audit Rail</span>
+        <span className="text-[11px] text-[#7E778B]">Audit Rail</span>
       </div>
 
       <div className="space-y-4">
         {REVIEW_NAV_GROUPS.map((grp) => (
           <div key={grp.groupId} className="space-y-1">
-            <div className="text-[11px] font-semibold text-[#6B6585] uppercase tracking-wider px-2 py-0.5">
+            <div className="text-[11px] font-semibold text-[#7E778B] uppercase tracking-wider px-2 py-0.5">
               {grp.title}
             </div>
 
@@ -99,14 +99,14 @@ export function LeftReviewRail({
                     onClick={() => onSelectSection(item.sectionKey, item.groupId)}
                     className={`w-full text-left rounded-md px-2.5 py-1.5 transition-all text-xs flex items-center justify-between group cursor-pointer ${
                       isSelected
-                        ? "bg-[#FAF8FF] text-[#6941F5] font-bold border-l-2 border-[#6941F5] pl-2"
-                        : "text-[#6B6585] hover:bg-white hover:text-navy-900 font-medium"
+                        ? "bg-[#FFFFFF] text-[#5F4A8B] font-bold border-l-2 border-[#5F4A8B] pl-2"
+                        : "text-[#7E778B] hover:bg-[#FFFFFF] hover:text-navy-900 font-medium"
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={`shrink-0 ${
-                          isSelected ? "text-[#6941F5]" : "text-[#6B6585] group-hover:text-navy-900"
+                          isSelected ? "text-[#5F4A8B]" : "text-[#7E778B] group-hover:text-navy-900"
                         }`}
                       >
                         {getNavIcon(item.id)}
@@ -118,8 +118,8 @@ export function LeftReviewRail({
                       <span
                         className={`font-mono text-[11px] px-1.5 py-0.2 rounded ${
                           isSelected
-                            ? "bg-[#6941F5] text-white font-bold"
-                            : "bg-slate-200 text-[#6B6585] font-medium"
+                            ? "bg-[#5F4A8B] text-white font-bold"
+                            : "bg-[#E6E1EC] text-[#7E778B] font-medium"
                         }`}
                       >
                         {dynamicCount}

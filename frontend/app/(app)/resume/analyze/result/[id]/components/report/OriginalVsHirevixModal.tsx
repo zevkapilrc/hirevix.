@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import {
@@ -126,7 +126,7 @@ export function OriginalVsHirevixModal({
           const nextStatus = item.status === "applied" ? "rejected" : "applied";
           toast.success(
             nextStatus === "applied"
-              ? "Hyrevix enhancement accepted!"
+              ? "Hirevix. enhancement accepted!"
               : "Reverted to original snippet."
           );
           return { ...item, status: nextStatus };
@@ -138,11 +138,11 @@ export function OriginalVsHirevixModal({
 
   const handleApplyAll = () => {
     setDiffs((prev) => prev.map((item) => ({ ...item, status: "applied" })));
-    toast.success("All 5 Hyrevix AI enhancements successfully applied!");
+    toast.success("All 5 Hirevix. AI enhancements successfully applied!");
   };
 
   const handleCopyEnhanced = () => {
-    const textToCopy = `=== HYREVIX AI OPTIMIZED RESUME ===
+    const textToCopy = `=== Hirevix. AI OPTIMIZED RESUME ===
 ${candidateName.toUpperCase()} | ${targetRole}
 
 SUMMARY:
@@ -163,25 +163,25 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in-50 zoom-in-95">
+    <div className="fixed inset-0 z-50 bg-black/60  flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in-50 zoom-in-95">
         
         {/* Header Bar */}
-        <div className="px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#FAF8FF] border border-[#DBEAFE] flex items-center justify-center text-[#6941F5]">
+            <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#DBEAFE] flex items-center justify-center text-[#5F4A8B]">
               <Columns className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-serif font-bold text-navy-900 tracking-tight">
-                  Original Document vs Hyrevix AI Enhanced
+                  Original Document vs Hirevix. AI Enhanced
                 </h3>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FAF8FF] text-[#16A34A] border border-[#10B981]/30">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#16A34A] border border-[#10B981]/30">
                   Interactive Live Diff
                 </span>
               </div>
-              <p className="text-xs text-[#6B6585] font-medium">
+              <p className="text-xs text-[#7E778B] font-medium">
                 Inspecting real text transformations, added metrics, and deterministic ATS structure
               </p>
             </div>
@@ -190,15 +190,15 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyEnhanced}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-[#FAF8FF] text-xs font-bold text-navy-900 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E6E1EC] hover:bg-[#FFFFFF] text-xs font-bold text-navy-900 transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5 text-[#6B6585]" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5 text-[#7E778B]" />}
               <span>{copied ? "Copied!" : "Copy Enhanced Text"}</span>
             </button>
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#6B6585] hover:text-navy-900 hover:bg-[#FAF8FF] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#7E778B] hover:text-navy-900 hover:bg-[#FFFFFF] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -209,15 +209,15 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
         <div className="px-6 py-3 bg-navy-900 text-white flex flex-wrap items-center justify-between gap-4 shrink-0 shadow-inner">
           <div className="flex items-center gap-6 text-xs">
             <div className="flex items-center gap-2">
-              <span className="text-[#6B6585] font-medium">Original Score:</span>
-              <span className="font-mono font-bold text-[#F59E0B] bg-[#FAF8FF]/10 px-2 py-0.5 rounded border border-[#F59E0B]/30">
+              <span className="text-[#7E778B] font-medium">Original Score:</span>
+              <span className="font-mono font-bold text-[#F59E0B] bg-[#FFFFFF]/10 px-2 py-0.5 rounded border border-[#F59E0B]/30">
                 72% ATS
               </span>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#6B6585] hidden sm:block" />
+            <ArrowRight className="w-4 h-4 text-[#7E778B] hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="text-[#6B6585] font-medium">Hyrevix Enhanced:</span>
-              <span className="font-mono font-bold text-[#10B981] bg-[#FAF8FF]/15 px-2 py-0.5 rounded border border-[#10B981]/40">
+              <span className="text-[#7E778B] font-medium">Hirevix. Enhanced:</span>
+              <span className="font-mono font-bold text-[#10B981] bg-[#FFFFFF]/15 px-2 py-0.5 rounded border border-[#10B981]/40">
                 96% ATS (+24 pts)
               </span>
             </div>
@@ -239,15 +239,15 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
         </div>
 
         {/* Mode & Category Bar */}
-        <div className="px-6 py-3 border-b border-slate-200 bg-[#FAF8FF] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-6 py-3 border-b border-[#E6E1EC] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-3 shrink-0">
           {/* View Mode Buttons */}
-          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200">
+          <div className="flex items-center gap-1 bg-[#FFFFFF] p-1 rounded-xl border border-[#E6E1EC]">
             <button
               onClick={() => setActiveTab("split")}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "split"
-                  ? "bg-[#6941F5] text-white shadow-xs"
-                  : "text-[#6B6585] hover:text-navy-900"
+                  ? "bg-[#5F4A8B] text-white shadow-xs"
+                  : "text-[#7E778B] hover:text-navy-900"
               }`}
             >
               Side-by-Side Split
@@ -256,8 +256,8 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
               onClick={() => setActiveTab("slider")}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "slider"
-                  ? "bg-[#6941F5] text-white shadow-xs"
-                  : "text-[#6B6585] hover:text-navy-900"
+                  ? "bg-[#5F4A8B] text-white shadow-xs"
+                  : "text-[#7E778B] hover:text-navy-900"
               }`}
             >
               Interactive Slider
@@ -266,8 +266,8 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
               onClick={() => setActiveTab("changelog")}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "changelog"
-                  ? "bg-[#6941F5] text-white shadow-xs"
-                  : "text-[#6B6585] hover:text-navy-900"
+                  ? "bg-[#5F4A8B] text-white shadow-xs"
+                  : "text-[#7E778B] hover:text-navy-900"
               }`}
             >
               Granular Changelog ({diffs.length})
@@ -276,7 +276,7 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
 
           {/* Category Filter Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold">
-            <span className="text-slate-400 mr-1">Filter:</span>
+            <span className="text-[#7E778B] mr-1">Filter:</span>
             {[
               { id: "all", label: "All Items" },
               { id: "metrics", label: "STAR Metrics" },
@@ -289,8 +289,8 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                 onClick={() => setCategoryFilter(cat.id)}
                 className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer border ${
                   categoryFilter === cat.id
-                    ? "bg-slate-900 text-white border-slate-900"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                    : "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                 }`}
               >
                 {cat.label}
@@ -308,65 +308,65 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 
                 {/* Left: Original Column */}
-                <div className="rounded-2xl border border-rose-200 bg-white p-5 space-y-4 shadow-2xs">
+                <div className="rounded-2xl border border-[#F2D2D2]/50 bg-[#FFFFFF] p-5 space-y-4 shadow-2xs">
                   <div className="flex items-center justify-between pb-3 border-b border-rose-100">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                      <span className="text-sm font-black text-slate-900">Original Unoptimized Resume</span>
+                      <span className="text-sm font-black text-[#28252D]">Original Unoptimized Resume</span>
                     </div>
-                    <span className="font-mono text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                    <span className="font-mono text-xs font-bold text-[#B74747] bg-[#FDF0F0] px-2 py-0.5 rounded border border-[#F2D2D2]/50">
                       72% ATS · Weak Verbs
                     </span>
                   </div>
 
                   <div className="space-y-4 text-xs font-sans">
                     <div className="p-3 rounded-xl bg-rose-50/40 border border-rose-100 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#B74747]">
                         Header & Profile Summary
                       </span>
-                      <p className="text-slate-600 line-through decoration-rose-400 font-mono text-[11px] leading-relaxed">
+                      <p className="text-[#7E778B] line-through decoration-rose-400 font-mono text-[11px] leading-relaxed">
                         Experienced engineer passionate about machine learning and building scalable systems.
                       </p>
-                      <div className="text-[10.5px] text-rose-700 flex items-center gap-1 font-semibold pt-1">
+                      <div className="text-[10.5px] text-[#B74747] flex items-center gap-1 font-semibold pt-1">
                         <AlertTriangle className="w-3 h-3" />
                         <span>Generic objective claim with 0 verifiable metrics.</span>
                       </div>
                     </div>
 
                     <div className="p-3 rounded-xl bg-rose-50/40 border border-rose-100 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#B74747]">
                         Experience Bullet 1
                       </span>
-                      <p className="text-slate-600 line-through decoration-rose-400 font-mono text-[11px] leading-relaxed">
+                      <p className="text-[#7E778B] line-through decoration-rose-400 font-mono text-[11px] leading-relaxed">
                         Built machine learning pipelines and worked on optimizing model latency for backend queries.
                       </p>
-                      <div className="text-[10.5px] text-rose-700 flex items-center gap-1 font-semibold pt-1">
+                      <div className="text-[10.5px] text-[#B74747] flex items-center gap-1 font-semibold pt-1">
                         <AlertTriangle className="w-3 h-3" />
                         <span>Passive verb (&ldquo;worked on&rdquo;) &amp; no quantified latency number.</span>
                       </div>
                     </div>
 
                     <div className="p-3 rounded-xl bg-rose-50/40 border border-rose-100 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#B74747]">
                         Experience Bullet 2
                       </span>
-                      <p className="text-slate-600 line-through decoration-rose-400 font-mono text-[11px] leading-relaxed">
+                      <p className="text-[#7E778B] line-through decoration-rose-400 font-mono text-[11px] leading-relaxed">
                         Responsible for managing a team of developers and helped launch the new cloud migration project.
                       </p>
-                      <div className="text-[10.5px] text-rose-700 flex items-center gap-1 font-semibold pt-1">
+                      <div className="text-[10.5px] text-[#B74747] flex items-center gap-1 font-semibold pt-1">
                         <AlertTriangle className="w-3 h-3" />
                         <span>Bureaucratic phrasing (&ldquo;Responsible for&rdquo;) without team size or dollar impact.</span>
                       </div>
                     </div>
 
                     <div className="p-3 rounded-xl bg-rose-50/40 border border-rose-100 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#B74747]">
                         Technical Skill Syntax
                       </span>
-                      <p className="text-slate-600 font-mono text-[11px]">
+                      <p className="text-[#7E778B] font-mono text-[11px]">
                         Python, Java, ML, Cloud, Docker, Git
                       </p>
-                      <div className="text-[10.5px] text-rose-700 flex items-center gap-1 font-semibold pt-1">
+                      <div className="text-[10.5px] text-[#B74747] flex items-center gap-1 font-semibold pt-1">
                         <AlertTriangle className="w-3 h-3" />
                         <span>Missing modern framework tags (PyTorch, TensorRT, Kubernetes).</span>
                       </div>
@@ -374,16 +374,16 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                   </div>
                 </div>
 
-                {/* Right: Hyrevix AI Enhanced Column */}
-                <div className="rounded-2xl border border-emerald-300 bg-white p-5 space-y-4 shadow-sm relative overflow-hidden">
+                {/* Right: Hirevix. AI Enhanced Column */}
+                <div className="rounded-2xl border border-[#CBE3D6] bg-[#FFFFFF] p-5 space-y-4 shadow-sm relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none" />
 
                   <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="text-sm font-black text-slate-900">Hyrevix AI Enhanced Version</span>
+                      <span className="text-sm font-black text-[#28252D]">Hirevix. AI Enhanced Version</span>
                     </div>
-                    <span className="font-mono text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded border border-emerald-300">
+                    <span className="font-mono text-xs font-bold text-[#287A55] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6]">
                       96% ATS · STAR Certified
                     </span>
                   </div>
@@ -391,58 +391,58 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                   <div className="space-y-4 text-xs font-sans">
                     <div className="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#287A55]">
                           Optimized Profile Summary
                         </span>
-                        <span className="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.2 rounded border border-emerald-200">
+                        <span className="text-[10px] font-bold text-[#287A55] bg-[#FFFFFF] px-1.5 py-0.2 rounded border border-[#CBE3D6]">
                           +5 pts
                         </span>
                       </div>
-                      <p className="text-slate-900 font-medium text-[11.5px] leading-relaxed">
+                      <p className="text-[#28252D] font-medium text-[11.5px] leading-relaxed">
                         Lead AI & Distributed Systems Engineer with 6+ years deploying high-throughput deep learning models in production, delivering <mark className="bg-emerald-200 text-emerald-950 font-bold px-1 rounded">99.98% SLA reliability</mark> across enterprise clusters.
                       </p>
                     </div>
 
                     <div className="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#287A55]">
                           STAR Calibrated Bullet 1
                         </span>
-                        <span className="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.2 rounded border border-emerald-200">
+                        <span className="text-[10px] font-bold text-[#287A55] bg-[#FFFFFF] px-1.5 py-0.2 rounded border border-[#CBE3D6]">
                           +8 pts
                         </span>
                       </div>
                       <p className="text-navy-900 font-medium text-[11.5px] leading-relaxed">
-                        <mark className="bg-[#FAF8FF] text-[#6941F5] font-bold px-1 rounded">Architected</mark> distributed ML inference pipelines serving <mark className="bg-[#FAF8FF] text-[#16A34A] font-bold px-1 rounded">4.2M daily queries</mark>, slashing p99 latency by <mark className="bg-[#FAF8FF] text-[#16A34A] font-bold px-1 rounded">44% (sub-45ms)</mark> across 12 microservices.
+                        <mark className="bg-[#FFFFFF] text-[#5F4A8B] font-bold px-1 rounded">Architected</mark> distributed ML inference pipelines serving <mark className="bg-[#FFFFFF] text-[#16A34A] font-bold px-1 rounded">4.2M daily queries</mark>, slashing p99 latency by <mark className="bg-[#FFFFFF] text-[#16A34A] font-bold px-1 rounded">44% (sub-45ms)</mark> across 12 microservices.
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-[#FAF8FF]/30 border border-[#10B981]/30 space-y-1">
+                    <div className="p-3 rounded-xl bg-[#FFFFFF]/30 border border-[#10B981]/30 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A]">
                           Executive Leadership Bullet 2
                         </span>
-                        <span className="text-[10px] font-bold text-[#16A34A] bg-white px-1.5 py-0.2 rounded border border-[#10B981]/30">
+                        <span className="text-[10px] font-bold text-[#16A34A] bg-[#FFFFFF] px-1.5 py-0.2 rounded border border-[#10B981]/30">
                           +6 pts
                         </span>
                       </div>
                       <p className="text-navy-900 font-medium text-[11.5px] leading-relaxed">
-                        <mark className="bg-[#FAF8FF] text-[#6941F5] font-bold px-1 rounded">Directed</mark> an 8-engineer agile squad to execute zero-downtime AWS cloud migration, cutting recurring infrastructure burn by <mark className="bg-[#FAF8FF] text-[#16A34A] font-bold px-1 rounded">$180K/yr</mark>.
+                        <mark className="bg-[#FFFFFF] text-[#5F4A8B] font-bold px-1 rounded">Directed</mark> an 8-engineer agile squad to execute zero-downtime AWS cloud migration, cutting recurring infrastructure burn by <mark className="bg-[#FFFFFF] text-[#16A34A] font-bold px-1 rounded">$180K/yr</mark>.
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-[#FAF8FF]/30 border border-[#10B981]/30 space-y-1">
+                    <div className="p-3 rounded-xl bg-[#FFFFFF]/30 border border-[#10B981]/30 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A]">
                           Ontology-Mapped Skill Tokens
                         </span>
-                        <span className="text-[10px] font-bold text-[#16A34A] bg-white px-1.5 py-0.2 rounded border border-[#10B981]/30">
+                        <span className="text-[10px] font-bold text-[#16A34A] bg-[#FFFFFF] px-1.5 py-0.2 rounded border border-[#10B981]/30">
                           100% Match
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {["PyTorch", "TensorRT", "Kubernetes", "Kafka", "Python/C++", "Distributed Systems", "AWS SageMaker"].map((sk) => (
-                          <span key={sk} className="px-2 py-0.5 rounded bg-white text-[#16A34A] font-mono font-bold text-[10px] border border-[#10B981]/30">
+                          <span key={sk} className="px-2 py-0.5 rounded bg-[#FFFFFF] text-[#16A34A] font-mono font-bold text-[10px] border border-[#10B981]/30">
                             {sk}
                           </span>
                         ))}
@@ -459,7 +459,7 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
           {activeTab === "slider" && (
             <div className="space-y-4 max-w-3xl mx-auto">
               <div className="text-center space-y-1">
-                <span className="text-xs font-bold text-[#6B6585]">
+                <span className="text-xs font-bold text-[#7E778B]">
                   Drag the slider horizontally to reveal before and after transformations
                 </span>
                 <div className="flex items-center justify-center gap-3">
@@ -470,38 +470,38 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                     max={100}
                     value={sliderPosition}
                     onChange={(e) => setSliderPosition(Number(e.target.value))}
-                    className="w-64 accent-[#6941F5] cursor-ew-resize"
+                    className="w-64 accent-[#5F4A8B] cursor-ew-resize"
                   />
-                  <span className="text-xs font-bold text-[#16A34A]">After: Hyrevix (96%)</span>
+                  <span className="text-xs font-bold text-[#16A34A]">After: Hirevix. (96%)</span>
                 </div>
               </div>
 
-              <div className="relative rounded-2xl border border-slate-200 bg-white shadow-md overflow-hidden min-h-[360px] p-6">
-                {/* Background Layer: Hyrevix Enhanced */}
+              <div className="relative rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] shadow-md overflow-hidden min-h-[360px] p-6">
+                {/* Background Layer: Hirevix. Enhanced */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-black text-emerald-900 flex items-center gap-1.5">
+                    <span className="text-sm font-black text-[#287A55] flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4 text-emerald-600" />
-                      Hyrevix AI Enhanced Document
+                      Hirevix. AI Enhanced Document
                     </span>
-                    <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="text-xs font-bold text-[#287A55] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6]">
                       96% Commercial Score
                     </span>
                   </div>
 
                   <div className="p-4 rounded-xl bg-emerald-50/40 border border-emerald-100 text-xs space-y-2">
                     <div className="font-bold text-emerald-950">Summary</div>
-                    <p className="text-slate-800 leading-relaxed font-medium">
+                    <p className="text-[#575163] leading-relaxed font-medium">
                       Lead AI & Distributed Systems Engineer with 6+ years deploying high-throughput deep learning models in production, delivering 99.98% SLA reliability across enterprise clusters.
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-emerald-50/40 border border-emerald-100 text-xs space-y-2">
                     <div className="font-bold text-emerald-950">Key Achievements</div>
-                    <p className="text-slate-800 leading-relaxed font-medium">
+                    <p className="text-[#575163] leading-relaxed font-medium">
                       • Architected distributed ML inference pipelines serving 4.2M daily queries, slashing p99 latency by 44% (sub-45ms) across 12 microservices.
                     </p>
-                    <p className="text-slate-800 leading-relaxed font-medium">
+                    <p className="text-[#575163] leading-relaxed font-medium">
                       • Directed an 8-engineer agile squad to execute zero-downtime AWS cloud migration, cutting recurring infrastructure burn by $180K/yr.
                     </p>
                   </div>
@@ -509,33 +509,33 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
 
                 {/* Foreground Layer: Clipped Original Document */}
                 <div
-                  className="absolute inset-0 bg-slate-50 p-6 border-r-2 border-[#6941F5] overflow-hidden select-none transition-none shadow-2xl"
+                  className="absolute inset-0 bg-[#FFFFFF] p-6 border-r-2 border-[#5F4A8B] overflow-hidden select-none transition-none shadow-2xl"
                   style={{ width: `${sliderPosition}%` }}
                 >
                   <div className="w-[680px] space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-black text-rose-900 flex items-center gap-1.5">
-                        <AlertTriangle className="w-4 h-4 text-rose-600" />
+                        <AlertTriangle className="w-4 h-4 text-[#B74747]" />
                         Original Resume Draft
                       </span>
-                      <span className="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                      <span className="text-xs font-bold text-[#B74747] bg-[#FDF0F0] px-2 py-0.5 rounded border border-[#F2D2D2]/50">
                         72% Score
                       </span>
                     </div>
 
                     <div className="p-4 rounded-xl bg-rose-50/40 border border-rose-100 text-xs space-y-2">
                       <div className="font-bold text-rose-950">Summary</div>
-                      <p className="text-slate-600 leading-relaxed">
+                      <p className="text-[#7E778B] leading-relaxed">
                         Experienced engineer passionate about machine learning and building scalable systems.
                       </p>
                     </div>
 
                     <div className="p-4 rounded-xl bg-rose-50/40 border border-rose-100 text-xs space-y-2">
                       <div className="font-bold text-rose-950">Key Achievements</div>
-                      <p className="text-slate-600 leading-relaxed">
+                      <p className="text-[#7E778B] leading-relaxed">
                         • Built machine learning pipelines and worked on optimizing model latency for backend queries.
                       </p>
-                      <p className="text-slate-600 leading-relaxed">
+                      <p className="text-[#7E778B] leading-relaxed">
                         • Responsible for managing a team of developers and helped launch the new cloud migration project.
                       </p>
                     </div>
@@ -555,20 +555,20 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                     key={diff.id}
                     className={`rounded-2xl border p-5 transition-all ${
                       isApplied
-                        ? "border-emerald-200 bg-white shadow-2xs"
-                        : "border-slate-200 bg-slate-50/80 opacity-75"
+                        ? "border-[#CBE3D6] bg-[#FFFFFF] shadow-2xs"
+                        : "border-[#E6E1EC] bg-slate-50/80 opacity-75"
                     }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6E1EC]">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-slate-900">{diff.section}</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                        <span className="text-xs font-black text-[#28252D]">{diff.section}</span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC]">
                           {diff.categoryLabel}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        <span className="text-xs font-mono font-bold text-[#287A55] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6]">
                           {diff.scoreImpact}
                         </span>
                         <button
@@ -576,7 +576,7 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                             isApplied
                               ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                              : "bg-slate-200 hover:bg-slate-300 text-slate-700"
+                              : "bg-[#E6E1EC] hover:bg-slate-300 text-[#575163]"
                           }`}
                         >
                           {isApplied ? <Check className="w-3.5 h-3.5" /> : <RotateCcw className="w-3.5 h-3.5" />}
@@ -587,18 +587,18 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-3">
                       <div className="p-3 rounded-xl bg-rose-50/50 border border-rose-100 space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800">Original</span>
-                        <p className="text-slate-600 line-through leading-relaxed">{diff.originalText}</p>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#B74747]">Original</span>
+                        <p className="text-[#7E778B] line-through leading-relaxed">{diff.originalText}</p>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Hyrevix AI Enhanced</span>
-                        <p className="text-slate-900 font-medium leading-relaxed">{diff.enhancedText}</p>
+                      <div className="p-3 rounded-xl bg-emerald-50/60 border border-[#CBE3D6] space-y-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#287A55]">Hirevix. AI Enhanced</span>
+                        <p className="text-[#28252D] font-medium leading-relaxed">{diff.enhancedText}</p>
                       </div>
                     </div>
 
-                    <div className="mt-3 text-[11px] text-[#6B6585] font-medium flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#6941F5]" />
+                    <div className="mt-3 text-[11px] text-[#7E778B] font-medium flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[#5F4A8B]" />
                       <span>{diff.rationale}</span>
                     </div>
                   </div>
@@ -610,8 +610,8 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2 text-xs text-[#6B6585] font-medium">
+        <div className="px-6 py-4 border-t border-[#E6E1EC] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2 text-xs text-[#7E778B] font-medium">
             <ShieldCheck className="w-4 h-4 text-[#10B981]" />
             <span>All enhancements comply with Workday, Greenhouse & Taleo parsing heuristics.</span>
           </div>
@@ -622,10 +622,10 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                 onClose();
                 router.push("/resume/builder");
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-200 hover:bg-[#FAF8FF] rounded-xl text-xs font-bold text-navy-900 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#E6E1EC] hover:bg-[#FFFFFF] rounded-xl text-xs font-bold text-navy-900 transition-colors cursor-pointer"
             >
               <span>Open in Full Builder</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#6B6585]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#7E778B]" />
             </button>
 
             <button
@@ -633,7 +633,7 @@ PyTorch, TensorRT, Kubernetes, Kafka, Distributed Systems, Python/C++, Docker, C
                 toast.success("Applied changes saved to your active resume session!");
                 onClose();
               }}
-              className="px-5 py-2 bg-[#6941F5] hover:bg-[#5B3FD9] text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+              className="px-5 py-2 bg-[#5F4A8B] hover:bg-[#392A59] text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             >
               Save & Apply Enhancements
             </button>

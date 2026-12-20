@@ -2,7 +2,6 @@
 
 import React from "react";
 import { MarketingNavbar } from "./MarketingNavbar";
-import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 
 export interface ProductNavbarProps {
   activeArea?: any;
@@ -10,8 +9,7 @@ export interface ProductNavbarProps {
 }
 
 export function ProductNavbar({ userRole }: ProductNavbarProps = {}) {
-  const { user } = useFirebaseAuth();
-  return <MarketingNavbar isAuthenticated={Boolean(user)} userRole={userRole} />;
+  return <MarketingNavbar userRole={userRole} />;
 }
 
 export default ProductNavbar;

@@ -27,7 +27,7 @@ export function StepIndicator({
     <div className={cn("w-full py-4 select-none", className)}>
       <div className="flex items-center justify-between relative">
         {/* Continuous Connecting Line Behind Steps */}
-        <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-0.5 bg-[#E6E1F6] dark:bg-[#2A2254] -z-0" />
+        <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-0.5 bg-[#E6E1F6] -z-0" />
 
         {steps.map((step, idx) => {
           const isCompleted = idx < currentStep;
@@ -49,9 +49,9 @@ export function StepIndicator({
                   isCompleted &&
                     "bg-[#12A36B] text-white border-[#12A36B] shadow-xs",
                   isCurrent &&
-                    "bg-[#5B3DF5] text-white border-[#5B3DF5] ring-4 ring-[#EFEAFF] dark:ring-[#211B44] shadow-sm",
+                    "bg-[#5B3DF5] text-white border-[#5B3DF5] ring-4 ring-[#E8DFF0] shadow-sm",
                   isUpcoming &&
-                    "bg-white dark:bg-[#15112B] text-[#625D7E] border-[#E6E1F6] dark:border-[#2A2254]"
+                    "bg-[#FFFFFF] text-[#625D7E] border-[#E6E1F6]"
                 )}
               >
                 {isCompleted ? <Check className="w-4 h-4 stroke-[3]" /> : idx + 1}
@@ -61,10 +61,10 @@ export function StepIndicator({
                 className={cn(
                   "text-xs font-semibold mt-2 max-w-[100px] leading-tight transition-colors",
                   isCurrent
-                    ? "text-[#5B3DF5] dark:text-[#A78BFA]"
+                    ? "text-[#5B3DF5]"
                     : isCompleted
-                    ? "text-[#1A1535] dark:text-[#F6F4FF]"
-                    : "text-[#625D7E] dark:text-[#9E98C2]"
+                    ? "text-[#1A1535]"
+                    : "text-[#625D7E]"
                 )}
               >
                 {step.label}

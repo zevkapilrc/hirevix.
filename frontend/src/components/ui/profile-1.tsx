@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -80,7 +80,7 @@ export function Profile1({
     customEmail ||
     user?.email ||
     profile?.personalInfo?.email ||
-    "candidate@hyrevix.ai";
+    "candidate@hirevix.ai";
 
   const displayName =
     customName ||
@@ -168,7 +168,7 @@ export function Profile1({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 6, scale: 0.96 }}
       transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative w-[280px] sm:w-[290px] rounded-2xl bg-white border border-[#E7E1DE] shadow-[0_16px_40px_-8px_rgba(23,20,24,0.14),0_4px_12px_rgba(23,20,24,0.06)] overflow-hidden text-left font-sans select-none ${className}`}
+      className={`relative w-[280px] sm:w-[290px] rounded-2xl bg-[#FFFFFF] border border-[#E7E1DE] shadow-[0_16px_40px_-8px_rgba(23,20,24,0.14),0_4px_12px_rgba(23,20,24,0.06)] overflow-hidden text-left font-sans select-none ${className}`}
     >
       {/* ── 1. COMPACT USER IDENTITY HEADER ── */}
       <div className="p-3.5 bg-[#FAF8F6] border-b border-[#E7E1DE] flex items-center justify-between gap-3">
@@ -179,10 +179,10 @@ export function Profile1({
               <img
                 src={avatarUrl}
                 alt={displayName}
-                className="w-9 h-9 rounded-full object-cover ring-1 ring-[#6941F5]/20 bg-white"
+                className="w-9 h-9 rounded-full object-cover ring-1 ring-[#5F4A8B]/20 bg-[#FFFFFF]"
               />
             ) : (
-              <div className="w-9 h-9 rounded-full bg-[#EEE9E0] text-[#17143F] flex items-center justify-center text-xs font-bold tracking-tight ring-1 ring-[#6941F5]/20">
+              <div className="w-9 h-9 rounded-full bg-[#F7F5F2] text-[#28252D] flex items-center justify-center text-xs font-bold tracking-tight ring-1 ring-[#5F4A8B]/20">
                 {initials}
               </div>
             )}
@@ -200,7 +200,7 @@ export function Profile1({
               <span className="font-bold text-[13.5px] text-[#171418] truncate leading-snug">
                 {displayName}
               </span>
-              <ShieldCheck size={13} className="text-[#17143F] shrink-0" />
+              <ShieldCheck size={13} className="text-[#28252D] shrink-0" />
             </div>
             <p className="text-[11px] text-[#626262] truncate leading-tight mt-0.5 m-0">
               {userEmail}
@@ -209,138 +209,138 @@ export function Profile1({
         </div>
 
         {/* Current Plan Badge */}
-        <span className="px-2 py-0.5 rounded-md bg-[#EEE9E0] text-[#17143F] border border-[#6941F5]/20 text-[9.5px] font-bold font-mono tracking-wider shrink-0 uppercase">
+        <span className="px-2 py-0.5 rounded-md bg-[#F7F5F2] text-[#28252D] border border-[#5F4A8B]/20 text-[9.5px] font-bold font-mono tracking-wider shrink-0 uppercase">
           {tier}
         </span>
       </div>
 
       {/* ── 2. QUICK TELEMETRY STRIP ── */}
-      <div className="px-3.5 py-1.5 bg-[#FCFBF9] border-b border-[#E7E1DE] flex items-center justify-between text-[11px] text-[#626262]">
+      <div className="px-3.5 py-1.5 bg-[#FFFFFF] border-b border-[#E7E1DE] flex items-center justify-between text-[11px] text-[#626262]">
         <div className="flex items-center gap-1 font-medium text-[#171418]">
           <span className="text-[#8A8A8A]">ATS:</span>
-          <span className="font-semibold text-[#17143F] font-mono">
+          <span className="font-semibold text-[#28252D] font-mono">
             {stats?.[0]?.value || "96%"}
           </span>
         </div>
         <div className="h-3 w-[1px] bg-[#E7E1DE]" />
         <div className="flex items-center gap-1 font-medium text-[#171418]">
           <span className="text-[#8A8A8A]">Readiness:</span>
-          <span className="font-semibold text-emerald-700 font-mono">
+          <span className="font-semibold text-[#287A55] font-mono">
             {stats?.[1]?.value || "92%"}
           </span>
         </div>
         <div className="h-3 w-[1px] bg-[#E7E1DE]" />
         <div className="flex items-center gap-1 font-medium text-[#171418]">
           <span className="text-[#8A8A8A]">Rank:</span>
-          <span className="font-semibold text-[#17143F] font-mono">
+          <span className="font-semibold text-[#28252D] font-mono">
             Top 4%
           </span>
         </div>
       </div>
 
       {/* ── 3. EXACT 9 MENU DESTINATIONS ── */}
-      <div className="p-1.5 space-y-0.5 bg-white">
+      <div className="p-1.5 space-y-0.5 bg-[#FFFFFF]">
         <Link
           href="/profile"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <User size={13.5} className="text-[#17143F] shrink-0" />
+          <User size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">Profile</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
         <Link
           href="/career-dna"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <Route size={13.5} className="text-[#17143F] shrink-0" />
+          <Route size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">Career Profile</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
         <Link
           href="/resume/builder"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <FileText size={13.5} className="text-[#17143F] shrink-0" />
+          <FileText size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">My Resumes</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
         <Link
           href="/saved-jobs"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <Bookmark size={13.5} className="text-[#17143F] shrink-0" />
+          <Bookmark size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">Saved Jobs</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
         <Link
           href="/learning-hub"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <GraduationCap size={13.5} className="text-[#17143F] shrink-0" />
+          <GraduationCap size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">Learning</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
         <Link
           href="/settings"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <Settings size={13.5} className="text-[#17143F] shrink-0" />
+          <Settings size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">Settings</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
         <Link
           href="/pricing"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <CreditCard size={13.5} className="text-[#17143F] shrink-0" />
+          <CreditCard size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">Subscription</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
         <Link
           href="/about#faq"
           onClick={onClose}
-          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#6941F5] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
+          className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium text-[#171418] hover:text-[#5F4A8B] hover:bg-[#FAF8F6] transition-colors no-underline group cursor-pointer"
         >
-          <HelpCircle size={13.5} className="text-[#17143F] shrink-0" />
+          <HelpCircle size={13.5} className="text-[#28252D] shrink-0" />
           <span className="flex-1 font-semibold">Help</span>
           <ChevronRight
             size={12}
-            className="text-[#8A8A8A] group-hover:text-[#6941F5] group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A8A8A] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all"
           />
         </Link>
 
@@ -351,7 +351,7 @@ export function Profile1({
         <button
           type="button"
           onClick={handleSignOutClick}
-          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-semibold text-[#DC2626] hover:bg-rose-50 transition-colors cursor-pointer border-none bg-transparent group text-left"
+          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-semibold text-[#DC2626] hover:bg-[#FDF0F0] transition-colors cursor-pointer border-none bg-transparent group text-left"
         >
           <LogOut size={13.5} className="text-[#DC2626] shrink-0" />
           <span className="flex-1 font-semibold">Sign Out</span>

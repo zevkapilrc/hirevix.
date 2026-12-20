@@ -83,56 +83,12 @@ function extractTextFromPdfBuffer(buffer: Buffer): string {
 }
 
 /**
- * Gemini Multimodal Vision Document Extraction for Scanned PDFs and Images
+ * Centralized AI Core Multimodal Vision Document Extraction for Scanned PDFs and Images
  */
 async function extractTextWithGeminiVision(buffer: Buffer, mimeType: string): Promise<string> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return "";
-
-  const model = process.env.GEMINI_MODEL || "gemini-3.6-flash";
-  const base64Data = buffer.toString("base64");
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
-
-  const prompt = `You are a high-precision document OCR and layout extraction engine.
-Extract ALL text from this resume image or document verbatim.
-Preserve complete section headers, full candidate names, contact details, dates, companies, education credentials, skills, project descriptions, and bullet points.
-Never hallucinate or summarize. Return only the verbatim extracted text.`;
-
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: prompt },
-              {
-                inlineData: {
-                  mimeType: mimeType.startsWith("image/") ? mimeType : "application/pdf",
-                  data: base64Data,
-                },
-              },
-            ],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.0,
-          maxOutputTokens: 8192,
-        },
-      }),
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    }
-  } catch (err) {
-    console.warn("[resume/parse] Gemini vision extraction error:", err);
-  }
-
-  return "";
+  const { callBackendAICoreOCR } = await import("@/src/lib/ai/aiCoreClient");
+  const normalizedMime = mimeType.startsWith("image/") ? mimeType : "application/pdf";
+  return await callBackendAICoreOCR(buffer, normalizedMime);
 }
 
 export async function POST(request: Request) {

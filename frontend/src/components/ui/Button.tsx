@@ -1,7 +1,7 @@
 "use client";
 
 import React, { forwardRef } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2, ArrowRight } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -14,10 +14,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 /**
- * Button — Hirevix Royal Lavender (#8064D8) Design System
- * Primary: Royal Lavender (#8064D8, hover #6C4EC7) with crisp white ink
- * Secondary: Pure white with Deep Royal Charcoal (#17132B) hairline
- * Tint: Soft Lavender (#F4F1FC) with high-contrast #583DB2 ink
+ * Button — Hirevix Design System Primitive
+ * Token-backed variants: primary | secondary | ghost | danger (plus outline | tint | icon compat)
+ * Sizes: sm (36px) | md (44px touch-safe) | lg (48px)
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -39,48 +38,49 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || isActuallyLoading;
 
     const baseStyles =
-      "relative overflow-hidden inline-flex items-center justify-center font-semibold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8064D8]/40 active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none whitespace-nowrap shrink-0 rounded-[10px]";
+      "type-button relative overflow-hidden inline-flex items-center justify-center font-sans font-semibold tracking-[-0.01em] transition-all duration-150 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B]/35 focus-visible:ring-offset-2 hover:-translate-y-[0.5px] active:translate-y-0 active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:active:scale-100 cursor-pointer select-none whitespace-nowrap shrink-0 rounded-[12px]";
 
     const sizeStyles = {
-      sm: "text-xs px-3.5 py-1.5 gap-1.5 min-h-[34px] h-[34px]",
-      md: "text-xs sm:text-sm px-5 py-2.5 gap-2 min-h-[42px] h-[42px]",
-      lg: "text-sm sm:text-[15px] px-6 py-3 gap-2.5 min-h-[48px] h-[48px]",
+      sm: "text-xs px-3.5 py-2 gap-1.5 min-h-[36px] h-[36px] rounded-[8px]",
+      md: "text-sm px-5 py-2.5 gap-2 min-h-[44px] h-[44px] rounded-[12px]",
+      lg: "text-[15px] px-6 py-3 gap-2 min-h-[48px] h-[48px] rounded-[12px]",
     }[size];
 
     const variantStyles = {
       primary:
-        "bg-[#8064D8] hover:bg-[#6C4EC7] text-white border border-[#6C4EC7]/25 shadow-[0_6px_20px_rgba(128,100,216,0.28)] hover:shadow-[0_10px_28px_rgba(128,100,216,0.38)]",
+        "bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white border border-transparent shadow-level-2 hover:shadow-level-3",
       tint:
-        "bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] border border-[#CBD5E1]",
+        "bg-primary-100 hover:bg-primary-200/80 text-primary-700 border border-primary-200",
       secondary:
-        "bg-white dark:bg-[#1E293B] hover:bg-[#F8FAFC] dark:hover:bg-[#334155] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-white/15 shadow-[0_1px_2px_rgba(15,23,42,0.04)]",
+        "bg-surface hover:bg-subtle text-ink-950 border border-line hover:border-border-strong shadow-level-1 hover:shadow-level-2",
       outline:
-        "bg-white dark:bg-transparent hover:bg-[#F8FAFC] dark:hover:bg-white/5 text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-white/20",
+        "bg-transparent hover:bg-subtle text-ink-950 border border-line hover:border-primary-300",
       ghost:
-        "bg-transparent hover:bg-[#F1F5F9] dark:hover:bg-white/8 text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-white",
+        "bg-transparent hover:bg-subtle text-ink-700 hover:text-ink-950 border border-transparent",
       danger:
-        "bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-transparent shadow-xs",
+        "bg-danger hover:bg-rose-700 text-white border border-transparent shadow-level-1",
       icon:
-        "bg-white dark:bg-[#1E293B] hover:bg-[#F1F5F9] dark:hover:bg-[#334155] text-[#0F172A] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-white/10 shadow-2xs p-0 w-9 h-9 min-h-0",
+        "bg-surface hover:bg-subtle text-ink-950 border border-line shadow-level-1 p-0 w-10 h-10 min-h-[40px] rounded-[12px]",
     }[variant];
 
     return (
       <button
         ref={ref}
         disabled={isDisabled}
+        aria-busy={isActuallyLoading || undefined}
         className={cn(baseStyles, sizeStyles, variantStyles, className)}
         {...props}
       >
         {isActuallyLoading ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+            <Loader2 className="w-4 h-4 animate-spin shrink-0" strokeWidth={1.5} />
             {children && <span>{children}</span>}
           </>
         ) : (
           <>
-            {leftIcon && <span className="shrink-0 flex items-center">{leftIcon}</span>}
+            {leftIcon && <span className="shrink-0 flex items-center [&_svg]:stroke-[1.5]">{leftIcon}</span>}
             {children}
-            {rightIcon && <span className="shrink-0 flex items-center">{rightIcon}</span>}
+            {rightIcon && <span className="shrink-0 flex items-center [&_svg]:stroke-[1.5]">{rightIcon}</span>}
           </>
         )}
       </button>
@@ -89,4 +89,28 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 );
 
 Button.displayName = "Button";
+
+/**
+ * AnimatedArrowButton — Subtle 21st.dev directional micro-interaction CTA.
+ */
+export const AnimatedArrowButton = forwardRef<
+  HTMLButtonElement,
+  Omit<ButtonProps, "rightIcon">
+>(({ children, className, ...props }, ref) => (
+  <Button
+    ref={ref}
+    className={cn("group", className)}
+    rightIcon={
+      <ArrowRight
+        className="w-4 h-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5 motion-reduce:transform-none"
+        strokeWidth={1.75}
+      />
+    }
+    {...props}
+  >
+    {children}
+  </Button>
+));
+
+AnimatedArrowButton.displayName = "AnimatedArrowButton";
 export default Button;

@@ -13,6 +13,7 @@ import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { getPostLoginRedirect } from "@/src/lib/auth/redirectHelper";
 import { MasterWorkspaceSelector, WorkspaceType } from "./MasterWorkspaceSelector";
 import { adminService } from "@/src/lib/services/adminService";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import {
   Eye,
   EyeOff,
@@ -20,14 +21,13 @@ import {
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
-  Building2,
   Lock,
   CheckCircle2,
   KeyRound,
   Mail,
 } from "lucide-react";
 
-type AuthView = "SELECT_WORKSPACE" | "USER" | "ENTERPRISE" | "ADMIN";
+type AuthView = "SELECT_WORKSPACE" | "USER" | "ADMIN";
 
 const VIEW_CONFIG = {
   USER: {
@@ -35,12 +35,6 @@ const VIEW_CONFIG = {
     subtitle: "Sign in to continue your career workspace",
     showGoogle: true,
     dividerText: "or sign in with email",
-  },
-  ENTERPRISE: {
-    title: "Enterprise sign in",
-    subtitle: "Access your organization talent workspace",
-    showGoogle: true,
-    dividerText: "or sign in with work email",
   },
   ADMIN: {
     title: "Administrator sign in",
@@ -84,7 +78,6 @@ export function ProgressiveAuthGateway() {
       const params = new URLSearchParams(window.location.search);
       const portal = params.get("portal") || params.get("workspace");
       if (portal === "user" || portal === "candidate") setCurrentView("USER");
-      else if (portal === "enterprise") setCurrentView("ENTERPRISE");
       else if (portal === "admin") setCurrentView("ADMIN");
     }
   }, []);
@@ -106,8 +99,7 @@ export function ProgressiveAuthGateway() {
     setAdminStep(1);
     setAdminOtpCode(["", "", "", "", "", ""]);
     if (typeof window !== "undefined") {
-      const portalParam =
-        type === "USER" ? "user" : type === "ENTERPRISE" ? "enterprise" : "admin";
+      const portalParam = type === "USER" ? "user" : "admin";
       window.history.replaceState(null, "", `/login?portal=${portalParam}`);
     }
   };
@@ -123,7 +115,7 @@ export function ProgressiveAuthGateway() {
     }
   };
 
-  const resolveTarget = (role: "user" | "enterprise" | "admin") => {
+  const resolveTarget = (role: "user" | "admin") => {
     let queryRedirect: string | null = null;
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
@@ -154,7 +146,7 @@ export function ProgressiveAuthGateway() {
       return;
     }
 
-    const role = currentView === "ENTERPRISE" ? "enterprise" : "user";
+    const role = "user";
     const target = resolveTarget(role);
 
     setLoading(true);
@@ -186,15 +178,13 @@ export function ProgressiveAuthGateway() {
     setLocalError("");
     setOauthLoading("google");
 
-    const role = currentView === "ENTERPRISE" ? "enterprise" : "user";
+    const role = "user";
     const target = resolveTarget(role);
 
     try {
       await signInWithGoogle();
-      if (auth.currentUser) {
-        setSuccessRedirect(target);
-        setTimeout(() => router.push(target), 400);
-      }
+      // Routing (Admin Portal vs Home) is handled authoritatively by FirebaseAuthContext
+      // after server-side RS256 verification against POST /api/v1/admin/auth/google.
     } catch {
       // Handled in FirebaseAuthContext
     } finally {
@@ -282,12 +272,12 @@ export function ProgressiveAuthGateway() {
       {currentView === "SELECT_WORKSPACE" ? (
         <MasterWorkspaceSelector onSelect={handleSelectWorkspace} />
       ) : (
-        <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-sm p-7 sm:p-9 space-y-6">
+        <div className="w-full bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] shadow-sm p-7 sm:p-9 space-y-6">
           {/* Back button */}
           <button
             type="button"
             onClick={handleBackToSelector}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#51607A] hover:text-[#6941F5] transition-colors cursor-pointer bg-transparent border-none p-0"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#575163] hover:text-[#5F4A8B] transition-colors cursor-pointer bg-transparent border-none p-0"
           >
             <ArrowLeft size={14} />
             <span>All workspaces</span>
@@ -295,20 +285,15 @@ export function ProgressiveAuthGateway() {
 
           {/* Header */}
           <div className="text-center space-y-1.5">
-            {currentView === "ENTERPRISE" && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-[10px] font-semibold uppercase tracking-wider mb-1">
-                <Building2 className="w-3 h-3" /> Enterprise
-              </div>
-            )}
             {currentView === "ADMIN" && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#17143F] text-white text-[10px] font-semibold uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#5F4A8B] text-white text-[10px] font-semibold uppercase tracking-wider mb-1">
                 <KeyRound className="w-3 h-3" /> Administrator
               </div>
             )}
-            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#17143F] m-0 leading-tight">
+            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#28252D] m-0 leading-tight">
               {viewConfig?.title}
             </h1>
-            <p className="text-xs sm:text-sm text-[#51607A] m-0">
+            <p className="text-xs sm:text-sm text-[#575163] m-0">
               {viewConfig?.subtitle}
             </p>
           </div>
@@ -320,14 +305,14 @@ export function ProgressiveAuthGateway() {
                 type="button"
                 onClick={handleGoogleAuth}
                 disabled={Boolean(oauthLoading) || Boolean(successRedirect)}
-                className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/50 hover:bg-[#FAF8FF] text-[#17143F] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/50 hover:bg-[#F7F5F2] text-[#28252D] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
               >
                 {oauthLoading === "google" ? (
-                  <div className="w-4 h-4 rounded-full border-2 border-[#E9E2FF] border-t-[#6941F5] animate-spin" />
+                  <div className="w-4 h-4 rounded-full border-2 border-[#E6E1EC] border-t-[#5F4A8B] animate-spin" />
                 ) : (
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                     <path
-                      fill="#6941F5"
+                      fill="#5F4A8B"
                       d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                     />
                     <path
@@ -352,21 +337,21 @@ export function ProgressiveAuthGateway() {
               </button>
 
               <div className="relative flex items-center justify-center">
-                <div className="border-t border-[#F0ECFF] w-full" />
-                <span className="bg-white px-3 text-[11px] font-medium text-[#51607A] relative whitespace-nowrap">
+                <div className="border-t border-[#E8DFF0] w-full" />
+                <span className="bg-[#FFFFFF] px-3 text-[11px] font-medium text-[#575163] relative whitespace-nowrap">
                   {viewConfig.dividerText}
                 </span>
               </div>
             </>
           )}
 
-          {/* USER & ENTERPRISE EMAIL/PASSWORD FORM */}
-          {(currentView === "USER" || currentView === "ENTERPRISE") && (
+          {/* USER EMAIL/PASSWORD FORM */}
+          {currentView === "USER" && (
             <form onSubmit={handleEmailAuth} className="space-y-4" noValidate>
               <div className="space-y-1.5">
                 <label
                   htmlFor="login-email"
-                  className="text-xs font-semibold text-[#17143F] block"
+                  className="text-xs font-semibold text-[#28252D] block"
                 >
                   Email address
                 </label>
@@ -377,14 +362,14 @@ export function ProgressiveAuthGateway() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder="Enter your email address"
                     autoComplete="email"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs sm:text-sm text-[#17143F] placeholder:text-[#51607A]/60 focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs sm:text-sm text-[#28252D] placeholder:text-[#28252D]/60 focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-colors"
                   />
                   <Mail
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A] pointer-events-none"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#575163] pointer-events-none"
                   />
                 </div>
               </div>
@@ -393,13 +378,13 @@ export function ProgressiveAuthGateway() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="login-password"
-                    className="text-xs font-semibold text-[#17143F]"
+                    className="text-xs font-semibold text-[#28252D]"
                   >
                     Password
                   </label>
                   <Link
                     href="/forgot-password"
-                    className="text-xs text-[#6941F5] font-semibold hover:underline no-underline"
+                    className="text-xs text-[#5F4A8B] font-semibold hover:underline no-underline"
                   >
                     Forgot password?
                   </Link>
@@ -413,16 +398,16 @@ export function ProgressiveAuthGateway() {
                     placeholder="Enter your password"
                     autoComplete="current-password"
                     required
-                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs sm:text-sm text-[#17143F] placeholder:text-[#51607A]/60 focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-colors"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs sm:text-sm text-[#28252D] placeholder:text-[#28252D]/60 focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-colors"
                   />
                   <Lock
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A] pointer-events-none"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#575163] pointer-events-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#51607A] hover:text-[#17143F] transition-colors bg-transparent border-none cursor-pointer p-1 rounded-lg"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#575163] hover:text-[#28252D] transition-colors bg-transparent border-none cursor-pointer p-1 rounded-lg"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -432,15 +417,15 @@ export function ProgressiveAuthGateway() {
 
               {/* Keep me signed in (backed by Firebase persistence) */}
               <div className="flex items-center justify-between">
-                <label className="inline-flex items-center gap-2 text-xs text-[#51607A] cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-3.5 h-3.5 accent-[#6941F5] rounded cursor-pointer"
-                  />
-                  <span>Keep me signed in on this device</span>
-                </label>
+                <Checkbox
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  label={
+                    <span className="text-xs font-normal text-[#575163]">
+                      Keep me signed in on this device
+                    </span>
+                  }
+                />
               </div>
 
               <ErrorBanner error={sanitizedError} />
@@ -449,7 +434,7 @@ export function ProgressiveAuthGateway() {
               <button
                 type="submit"
                 disabled={loading || Boolean(successRedirect)}
-                className="w-full py-3 px-4 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs border-none"
+                className="w-full py-3 px-4 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs border-none"
               >
                 {loading ? (
                   <>
@@ -472,7 +457,7 @@ export function ProgressiveAuthGateway() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="admin-email"
-                  className="text-xs font-semibold text-[#17143F] block"
+                  className="text-xs font-semibold text-[#28252D] block"
                 >
                   Administrator Email
                 </label>
@@ -483,13 +468,13 @@ export function ProgressiveAuthGateway() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@hyrevix.com"
+                    placeholder="admin@company.com"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs sm:text-sm text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs sm:text-sm text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15"
                   />
                   <Mail
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A] pointer-events-none"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#575163] pointer-events-none"
                   />
                 </div>
               </div>
@@ -497,7 +482,7 @@ export function ProgressiveAuthGateway() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="admin-password"
-                  className="text-xs font-semibold text-[#17143F] block"
+                  className="text-xs font-semibold text-[#28252D] block"
                 >
                   Password
                 </label>
@@ -509,16 +494,16 @@ export function ProgressiveAuthGateway() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter administrator password"
                     required
-                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs sm:text-sm text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs sm:text-sm text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15"
                   />
                   <Lock
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A] pointer-events-none"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#575163] pointer-events-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#51607A] hover:text-[#17143F] bg-transparent border-none cursor-pointer p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#575163] hover:text-[#28252D] bg-transparent border-none cursor-pointer p-1"
                   >
                     {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -531,7 +516,7 @@ export function ProgressiveAuthGateway() {
               <button
                 type="submit"
                 disabled={loading || Boolean(successRedirect)}
-                className="w-full py-3 px-4 rounded-full bg-[#17143F] hover:bg-[#1B1535] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50 border-none"
+                className="w-full py-3 px-4 rounded-full bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50 border-none"
               >
                 {loading ? (
                   <>
@@ -552,14 +537,14 @@ export function ProgressiveAuthGateway() {
           {currentView === "ADMIN" && adminStep === 2 && (
             <form onSubmit={handleAdminStep2} className="space-y-5" noValidate>
               <div className="text-center space-y-1">
-                <p className="text-sm font-bold text-[#17143F] m-0">
+                <p className="text-sm font-bold text-[#28252D] m-0">
                   Two-Factor Authentication
                 </p>
-                <p className="text-xs text-[#51607A] m-0">
+                <p className="text-xs text-[#575163] m-0">
                   Enter the 6-digit verification code
                 </p>
                 {adminDevHint && (
-                  <p className="text-[11px] font-mono text-[#6941F5] m-0">
+                  <p className="text-[11px] font-mono text-[#5F4A8B] m-0">
                     Dev code: {adminDevHint}
                   </p>
                 )}
@@ -589,7 +574,7 @@ export function ProgressiveAuthGateway() {
                         document.getElementById(`admin-otp-${i - 1}`)?.focus();
                       }
                     }}
-                    className="w-10 h-12 sm:w-11 text-center font-mono font-bold text-base rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15"
+                    className="w-10 h-12 sm:w-11 text-center font-mono font-bold text-base rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15"
                   />
                 ))}
               </div>
@@ -600,7 +585,7 @@ export function ProgressiveAuthGateway() {
               <button
                 type="submit"
                 disabled={loading || Boolean(successRedirect)}
-                className="w-full py-3 px-4 rounded-full bg-[#17143F] hover:bg-[#1B1535] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer border-none disabled:opacity-50"
+                className="w-full py-3 px-4 rounded-full bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer border-none disabled:opacity-50"
               >
                 {loading ? "Verifying 2FA..." : "Verify & Open Control Center"}
               </button>
@@ -612,7 +597,7 @@ export function ProgressiveAuthGateway() {
                   setLocalError("");
                   clearError();
                 }}
-                className="w-full text-center text-xs text-[#51607A] hover:text-[#17143F] font-medium border-none bg-transparent cursor-pointer py-1"
+                className="w-full text-center text-xs text-[#575163] hover:text-[#28252D] font-medium border-none bg-transparent cursor-pointer py-1"
               >
                 ← Re-enter credentials
               </button>
@@ -620,15 +605,15 @@ export function ProgressiveAuthGateway() {
           )}
 
           {/* Footer links */}
-          <div className="flex items-center justify-between pt-3 border-t border-[#F0ECFF]">
-            <div className="flex items-center gap-1.5 text-[11px] text-[#51607A]">
+          <div className="flex items-center justify-between pt-3 border-t border-[#E8DFF0]">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#575163]">
               <ShieldCheck size={13} className="text-[#10B981]" />
               <span>Encrypted Session</span>
             </div>
             {currentView !== "ADMIN" && (
               <Link
                 href="/signup"
-                className="text-xs font-semibold text-[#6941F5] hover:underline no-underline"
+                className="text-xs font-semibold text-[#5F4A8B] hover:underline no-underline"
               >
                 Create account
               </Link>
@@ -661,7 +646,7 @@ function SuccessBanner({ show, view }: { show: boolean; view: AuthView }) {
     ADMIN: "Verified! Opening control center...",
   };
   return (
-    <div className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#10B981]/25 text-xs font-semibold text-[#10B981] flex items-center gap-2.5">
+    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#10B981]/25 text-xs font-semibold text-[#10B981] flex items-center gap-2.5">
       <CheckCircle2 size={15} className="shrink-0" />
       <span>{messages[view] || "Redirecting..."}</span>
     </div>

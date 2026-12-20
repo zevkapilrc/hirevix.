@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -48,7 +48,7 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
       );
     } else if (q.includes("project")) {
       setAiAdvice(
-        `We recommend building the "Domain-Specific Knowledge RAG Assistant" or the "Command-Line Expense Tracker". These demonstrate end-to-end database integration, robust error handling, and clean code architecture—qualities hiring managers look for.`
+        `We recommend building the "Domain-Specific Knowledge RAG Assistant" or the "Command-Line Expense Tracker". These demonstrate end-to-end database integration, robust error handling, and clean code architecture that hiring managers look for.`
       );
     } else {
       setAiAdvice(
@@ -59,37 +59,37 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#000000]/45 animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl border border-[#E9E2FF] shadow-2xl flex flex-col overflow-hidden animate-scaleUp"
+        className="w-full max-w-3xl max-h-[90vh] bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-2xl flex flex-col overflow-hidden animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-6 border-b border-[#E9E2FF] bg-[#F5F7FC] flex items-start justify-between gap-4">
+        <div className="p-5 sm:p-6 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#120D2B] bg-[#F5F7FC] px-2.5 py-0.5 rounded-full border border-[#120D2B]/20 flex items-center gap-1">
+              <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#5F4A8B] bg-[#E8DFF0] px-2.5 py-0.5 rounded-full border border-[#E6E1EC] flex items-center gap-1">
                 <Sparkles size={11} />
                 <span>Career Intelligence Assistant</span>
               </span>
-              <span className="text-xs text-[#E9E2FF]">•</span>
-              <span className="text-xs text-[#4A5578] font-medium">Study Plan Architect</span>
+              <span className="text-xs text-[#E6E1EC]">•</span>
+              <span className="text-xs text-[#7E778B] font-medium">Study Plan Architect</span>
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1535] tracking-tight m-0">
+            <h2 className="text-xl sm:text-2xl font-bold font-display text-[#28252D] tracking-tight m-0">
               Learning Guidance &amp; Study Plan
             </h2>
 
-            <p className="text-xs text-[#4A5578] leading-relaxed m-0">
-              Generate structured weekly milestones or get contextual learning guidance tailored to your career goal: <strong className="text-[#0B1535]">{targetRole}</strong>.
+            <p className="text-xs text-[#7E778B] leading-relaxed m-0">
+              Generate structured weekly milestones or get contextual learning guidance tailored to your career goal: <strong className="text-[#28252D]">{targetRole}</strong>.
             </p>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-[#F5F7FC] text-[#4A5578] hover:text-[#0B1535] cursor-pointer transition border-none bg-transparent"
+            className="p-2 rounded-full hover:bg-[#E8DFF0] text-[#7E778B] hover:text-[#28252D] cursor-pointer transition border-none bg-transparent"
             aria-label="Close modal"
           >
             <X size={18} />
@@ -97,10 +97,10 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-6 text-xs text-[#0B1535] leading-relaxed flex-1">
+        <div className="p-6 overflow-y-auto space-y-6 text-xs text-[#28252D] leading-relaxed flex-1">
           {/* Quick Questions */}
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A5578] block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#575163] block">
               Quick Career Inquiries
             </span>
             <div className="flex flex-wrap gap-2">
@@ -114,8 +114,8 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
                   onClick={() => handleQuickQuestion(q)}
                   className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer text-left ${
                     activeQuery === q
-                      ? "bg-[#120D2B] text-white border-[#120D2B]"
-                      : "bg-[#F5F7FC] border-[#E9E2FF] hover:bg-[#F5F7FC] text-[#0B1535]"
+                      ? "bg-[#5F4A8B] text-white border-[#000000]"
+                      : "bg-[#F7F5F2] border-[#E6E1EC] hover:bg-[#F7F5F2] text-[#28252D]"
                   }`}
                 >
                   {q}
@@ -126,36 +126,36 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
 
           {/* Advice Card */}
           {aiAdvice && (
-            <div className="p-4 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-1.5 animate-fadeIn">
-              <div className="flex items-center gap-1.5 font-bold text-xs text-[#0B1535]">
-                <Bot size={14} className="text-[#120D2B]" />
-                <span>Hyrevix Career Guidance</span>
+            <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1.5 animate-fadeIn">
+              <div className="flex items-center gap-1.5 font-bold text-xs text-[#28252D]">
+                <Bot size={14} className="text-[#28252D]" />
+                <span>Hirevix. Career Guidance</span>
               </div>
-              <p className="text-xs text-[#4A5578] leading-relaxed m-0">{aiAdvice}</p>
+              <p className="text-xs text-[#575163] leading-relaxed m-0">{aiAdvice}</p>
             </div>
           )}
 
           {/* Study Plan Generator Form */}
-          <div className="p-5 rounded-2xl border border-[#E9E2FF] bg-white space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+          <div className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
               <div className="flex items-center gap-2">
-                <Calendar size={15} className="text-[#120D2B]" />
-                <h4 className="font-bold text-sm text-[#0B1535] m-0">
+                <Calendar size={15} className="text-[#28252D]" />
+                <h4 className="font-bold text-sm text-[#28252D] m-0">
                   Generate Structured Study Plan
                 </h4>
               </div>
-              <span className="text-[10px] text-[#4A5578] font-mono">GOAL-ALIGNED MILESTONES</span>
+              <span className="text-[10px] text-[#575163] font-mono">GOAL-ALIGNED MILESTONES</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="font-bold text-[#0B1535] text-xs">
+                <label className="font-bold text-[#28252D] text-xs">
                   Available Study Commitment:
                 </label>
                 <select
                   value={hoursPerWeek}
                   onChange={(e) => setHoursPerWeek(Number(e.target.value))}
-                  className="w-full py-2 px-3 rounded-xl border border-[#E9E2FF] bg-[#F5F7FC] text-xs text-[#0B1535] font-semibold outline-none focus:border-[#120D2B] focus:bg-white"
+                  className="w-full py-2 px-3 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs text-[#28252D] font-semibold outline-none focus:border-[#000000] focus:bg-[#FFFFFF]"
                 >
                   <option value={5}>5 hours / week (Casual)</option>
                   <option value={10}>10 hours / week (Recommended)</option>
@@ -165,13 +165,13 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-bold text-[#0B1535] text-xs">
+                <label className="font-bold text-[#28252D] text-xs">
                   Target Timeline:
                 </label>
                 <select
                   value={targetWeeks}
                   onChange={(e) => setTargetWeeks(Number(e.target.value))}
-                  className="w-full py-2 px-3 rounded-xl border border-[#E9E2FF] bg-[#F5F7FC] text-xs text-[#0B1535] font-semibold outline-none focus:border-[#120D2B] focus:bg-white"
+                  className="w-full py-2 px-3 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs text-[#28252D] font-semibold outline-none focus:border-[#000000] focus:bg-[#FFFFFF]"
                 >
                   <option value={6}>6 Weeks (Fast Track)</option>
                   <option value={8}>8 Weeks (Standard)</option>
@@ -182,7 +182,7 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
 
             <button
               onClick={handleGeneratePlan}
-              className="w-full py-2.5 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-semibold transition shadow-xs flex items-center justify-center gap-2 cursor-pointer border-none"
+              className="w-full py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold transition flex items-center justify-center gap-2 cursor-pointer border-none"
             >
               <Sparkles size={13} />
               <span>Generate My Study Plan</span>
@@ -192,26 +192,26 @@ export const AILearningAssistantModal: React.FC<AILearningAssistantModalProps> =
           {/* Generated Plan Output */}
           {generatedPlan && (
             <div className="space-y-3 pt-2">
-              <h4 className="font-bold text-[#0B1535] text-xs uppercase tracking-wider flex items-center justify-between m-0">
+              <h4 className="font-bold text-[#28252D] text-xs uppercase tracking-wider flex items-center justify-between m-0">
                 <span>{generatedPlan.targetWeeks}-Week Milestone Breakdown ({generatedPlan.careerGoal})</span>
-                <span className="text-[#4A5578] font-normal font-mono">~{generatedPlan.targetHoursPerWeek} hrs/week</span>
+                <span className="text-[#575163] font-normal font-mono">~{generatedPlan.targetHoursPerWeek} hrs/week</span>
               </h4>
 
               <div className="space-y-2">
                 {generatedPlan.weeks.map((wk) => (
                   <div
                     key={wk.week}
-                    className="p-3.5 rounded-xl border border-[#E9E2FF] bg-white flex items-start gap-3"
+                    className="p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] flex items-start gap-3"
                   >
-                    <span className="w-6 h-6 rounded-lg bg-[#F5F7FC] border border-[#E9E2FF] flex items-center justify-center font-mono font-bold text-[11px] text-[#120D2B] shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#F7F5F2] border border-[#E6E1EC] flex items-center justify-center font-mono font-bold text-[11px] text-[#28252D] shrink-0">
                       W{wk.week}
                     </span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-0.5">
-                        <span className="font-bold text-xs text-[#0B1535]">{wk.focusSkill}</span>
-                        <span className="text-[10px] text-[#4A5578] font-mono">~{wk.estimatedHours}h</span>
+                        <span className="font-bold text-xs text-[#28252D]">{wk.focusSkill}</span>
+                        <span className="text-[10px] text-[#575163] font-mono">~{wk.estimatedHours}h</span>
                       </div>
-                      <p className="text-[11px] text-[#4A5578] leading-snug m-0">{wk.objective}</p>
+                      <p className="text-[11px] text-[#575163] leading-snug m-0">{wk.objective}</p>
                     </div>
                   </div>
                 ))}

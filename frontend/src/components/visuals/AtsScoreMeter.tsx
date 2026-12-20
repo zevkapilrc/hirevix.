@@ -1,21 +1,27 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { ShieldCheck, Award, Zap, CheckCircle2, Target, Eye, Sparkles } from "lucide-react";
-import { getScoreTier } from "./ScoreRing";
+import {
+  VisualizationCard,
+  ChartHeader,
+  ScoreIndicator,
+  ProgressIndicator,
+  getScoreTier,
+  HIREVIX_VIZ_PALETTE,
+} from "@/src/components/visualizations";
 
 interface SubScoreItem {
   key: string;
   label: string;
-  score: number;
+  score: number | null;
   icon?: React.ElementType;
   weight?: string;
   description?: string;
 }
 
 interface AtsScoreMeterProps {
-  score: number; // Overall ATS Score 0 - 100
+  score: number;
   subScores?: {
     ats?: number;
     impact?: number;
@@ -39,229 +45,163 @@ interface AtsScoreMeterProps {
 
 export function AtsScoreMeter({
   score = 88,
-  subScores = {
-    ats: 92,
-    impact: 85,
-    clarity: 90,
-    structure: 88,
-    keywords: 82,
-    repetition: 95,
-    spellingGrammar: 98,
-    hrRedFlags: 94,
-    discrimination: 99,
-    seniority: 86,
-  },
-  detectedRole = "Senior Software Engineer",
-  atsSoftwarePass = {
-    taleo: 96,
-    workday: 94,
-    greenhouse: 91,
-    lever: 95,
-  },
+  subScores,
+  detectedRole = "Target Engineering Role",
+  atsSoftwarePass,
 }: AtsScoreMeterProps) {
-  const tierInfo = getScoreTier(score);
-
-  const getSubColor = (val: number) => {
-    const tier = getScoreTier(val);
-    return {
-      stroke: tier.color,
-      bg: tier.bgTint,
-      text: val >= 90 ? "text-[#15803D]" : val >= 80 ? "text-[#17143F]" : "text-[#111827]",
-      border: tier.borderTint,
-    };
-  };
+  const tierMeta = getScoreTier(score, 100);
 
   const subItems: SubScoreItem[] = [
-    { key: "ats", label: "ATS Keyword Index", score: subScores.ats ?? 90, icon: Target, weight: "25%", description: "Match density against target JD keywords" },
-    { key: "impact", label: "Quantified Impact", score: subScores.impact ?? 85, icon: Zap, weight: "20%", description: "STAR metrics and quantified business values" },
-    { key: "clarity", label: "Clarity & Readability", score: subScores.clarity ?? 88, icon: Eye, weight: "15%", description: "Concise phrasing and bullet length" },
-    { key: "structure", label: "Section Tree Hierarchy", score: subScores.structure ?? 92, icon: ShieldCheck, weight: "10%", description: "Standard ATS headings & section order" },
-    { key: "keywords", label: "Skill DNA Coverage", score: subScores.keywords ?? 84, icon: Sparkles, weight: "10%", description: "Core frameworks and domain tools" },
-    { key: "spellingGrammar", label: "Grammar & Phrasing", score: subScores.spellingGrammar ?? 97, icon: Award, weight: "10%", description: "Action verb tense and zero typos" },
-    { key: "seniority", label: "Seniority & Tone", score: subScores.seniority ?? 86, icon: CheckCircle2, weight: "10%", description: "Leadership verbs and ownership scale" },
+    { key: "ats", label: "ATS Keyword Index", score: subScores?.ats ?? null, icon: Target, weight: "25%", description: "Match density against target JD keywords" },
+    { key: "impact", label: "Quantified Impact", score: subScores?.impact ?? null, icon: Zap, weight: "20%", description: "STAR metrics and quantified business values" },
+    { key: "clarity", label: "Clarity & Readability", score: subScores?.clarity ?? null, icon: Eye, weight: "15%", description: "Concise phrasing and bullet length" },
+    { key: "structure", label: "Section Tree Hierarchy", score: subScores?.structure ?? null, icon: ShieldCheck, weight: "10%", description: "Standard ATS headings & section order" },
+    { key: "keywords", label: "Skill DNA Coverage", score: subScores?.keywords ?? null, icon: Sparkles, weight: "10%", description: "Core frameworks and domain tools" },
+    { key: "spellingGrammar", label: "Grammar & Phrasing", score: subScores?.spellingGrammar ?? null, icon: Award, weight: "10%", description: "Action verb tense and zero typos" },
+    { key: "seniority", label: "Seniority & Tone", score: subScores?.seniority ?? null, icon: CheckCircle2, weight: "10%", description: "Leadership verbs and ownership scale" },
   ];
 
+  const parserItems = atsSoftwarePass
+    ? [
+        { name: "Taleo", val: atsSoftwarePass.taleo },
+        { name: "Workday", val: atsSoftwarePass.workday },
+        { name: "Greenhouse", val: atsSoftwarePass.greenhouse },
+        { name: "Lever", val: atsSoftwarePass.lever },
+      ]
+    : [];
+
   return (
-    <div className="rounded-[14px] border border-[#E7E3F5] bg-[#FFFFFF] p-6 sm:p-8 shadow-xs relative overflow-hidden text-[#111827]">
-      {/* Background subtle radial glow */}
-      <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#6941F5]/5 blur-[100px] pointer-events-none" />
-
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7E3F5] pb-6 mb-8">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F7FF] border border-[#DDD6FE] text-[#6D4AFF] text-xs font-bold uppercase tracking-wider mb-2 shadow-xs">
-            <span className="text-[#6D4AFF]">✦</span>
-            <span>HYREVIX INTELLIGENCE ATS ENGINE</span>
-          </div>
-          <h2 className="font-heading text-2xl font-bold text-[#0B1220] tracking-tight">
-            ATS Compatibility Score Matrix
-          </h2>
-          <p className="text-sm text-[#475569] mt-1">
-            Calibrated against <span className="font-semibold text-[#111827]">{detectedRole}</span> screening indices.
-          </p>
-        </div>
-
-        {/* Verdict Badge */}
-        <div className="flex items-center gap-3">
+    <VisualizationCard ariaLabel="ATS Compatibility Score Matrix">
+      <ChartHeader
+        eyebrow="HIREVIX INTELLIGENCE ATS ENGINE"
+        title="ATS Compatibility Score Matrix"
+        subtitle={`Calibrated against ${detectedRole} screening rubrics.`}
+        provenance="Deterministic Engine"
+        actions={
           <div
-            className="px-4 py-2 rounded-[10px] border flex items-center gap-2.5 shadow-xs"
-            style={{ backgroundColor: tierInfo.bgTint, borderColor: tierInfo.borderTint }}
+            className="inline-flex items-center gap-2 rounded-xl border px-3.5 py-2"
+            style={{ backgroundColor: tierMeta.bg, borderColor: tierMeta.border }}
           >
-            <Sparkles size={16} style={{ color: tierInfo.color }} />
-            <div>
-              <p className="text-[10px] uppercase font-mono tracking-widest text-[#51607A]">Verdict</p>
-              <p className="text-sm font-bold" style={{ color: tierInfo.color }}>
-                {score >= 90 ? "Elite Candidate (Top 5%)" : score >= 80 ? "Strong Competitive Match" : score >= 70 ? "Competitive Profile" : "Optimization Required"}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Meter Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left Column: Animated Speedometer Gauge */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-[14px] bg-[#F8FAFC] border border-[#E7E3F5] relative">
-          <div className="relative w-56 h-36 flex items-center justify-center">
-            <svg className="w-56 h-56 transform -rotate-90" viewBox="0 0 160 160">
-              {/* Background Arc */}
-              <path
-                d="M 20 80 A 60 60 0 0 1 140 80"
-                fill="none"
-                stroke="#E7E3F5"
-                strokeWidth="14"
-                strokeLinecap="round"
-              />
-              {/* Progress Arc */}
-              <motion.path
-                d="M 20 80 A 60 60 0 0 1 140 80"
-                fill="none"
-                stroke={tierInfo.color}
-                strokeWidth="14"
-                strokeLinecap="round"
-                strokeDasharray={`${(score / 100) * 188.5} 188.5`}
-                initial={{ strokeDasharray: "0 188.5" }}
-                animate={{ strokeDasharray: `${(score / 100) * 188.5} 188.5` }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
-              />
-            </svg>
-
-            {/* Centered Score Display */}
-            <div className="absolute top-12 flex flex-col items-center text-center">
-              <motion.span
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="font-heading text-5xl font-bold tracking-tight text-[#0B1220]"
-              >
-                {score}
-              </motion.span>
-              <span
-                className="text-[11px] font-bold uppercase tracking-wider mt-0.5"
-                style={{ color: tierInfo.color }}
-              >
-                {tierInfo.tier}
+            <Sparkles size={14} style={{ color: tierMeta.color }} />
+            <div className="leading-tight">
+              <span className="type-tech-label block font-mono text-[10px] uppercase tracking-wider text-[#7E778B]">
+                Verdict
+              </span>
+              <span className="font-sans text-xs sm:text-sm font-semibold" style={{ color: tierMeta.textColor }}>
+                {tierMeta.label}
               </span>
             </div>
           </div>
+        }
+      />
 
-          {/* Score Hierarchy Scale Bar */}
-          <div className="w-full mt-4 space-y-2">
-            <div className="flex justify-between text-[10px] font-semibold text-[#51607A]">
-              <span className="text-[#DC2626]">&lt;60 Low</span>
-              <span className="text-[#B7791F]">60-69 Mod</span>
-              <span className="text-[#17143F]">70-79 Good</span>
-              <span className="text-[#17143F]">80-89 Strong</span>
-              <span className="text-[#15803D]">90-100 Elite</span>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl border border-[#E5EEEC] bg-[#F7FAF9] p-5 sm:p-6 space-y-5">
+          <ScoreIndicator
+            score={score}
+            maxScore={100}
+            size="xl"
+            variant="semi"
+            label="ATS Compatibility"
+            showTierBadge
+          />
+
+          <div className="w-full space-y-1.5">
+            <div className="type-tech-label flex justify-between font-mono text-[10px] text-[#7E778B]">
+              <span className="text-[#B42318]">0–39 Low</span>
+              <span className="text-[#B45309]">40–59 Dev</span>
+              <span className="text-[#0F766E]">60–79 Comp</span>
+              <span className="text-[#5F4A8B]">80–100 Strong</span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-[#E7E3F5] overflow-hidden flex">
-              <div className="w-[60%] h-full bg-[#FECACA]" />
-              <div className="w-[10%] h-full bg-[#FDE68A]" />
-              <div className="w-[10%] h-full bg-[#C5D3E8]" />
-              <div className="w-[10%] h-full bg-[#E6ECF7]" />
-              <div className="w-[10%] h-full bg-[#BBF7D0]" />
-            </div>
-          </div>
-
-          {/* ATS Software Parsers Simulation */}
-          <div className="w-full mt-6 pt-5 border-t border-[#E7E3F5]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#51607A] mb-3 flex items-center gap-1.5">
-              <ShieldCheck size={13} className="text-[#17143F]" />
-              Enterprise Parser Simulation
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-              {[
-                { name: "Taleo", val: atsSoftwarePass.taleo },
-                { name: "Workday", val: atsSoftwarePass.workday },
-                { name: "Greenhouse", val: atsSoftwarePass.greenhouse },
-                { name: "Lever", val: atsSoftwarePass.lever },
-              ].map((sw) => (
-                <div key={sw.name} className="p-2.5 rounded-[10px] bg-[#FFFFFF] border border-[#E7E3F5] text-center shadow-xs">
-                  <p className="text-[10px] font-semibold text-[#94A3B8] uppercase tracking-wide">{sw.name}</p>
-                  <p className={`text-sm font-bold mt-0.5 ${sw.val >= 90 ? "text-[#15803D]" : "text-[#111827]"}`}>{sw.val}%</p>
-                </div>
-              ))}
+            <div className="h-1.5 w-full rounded-full bg-[#E6E1EC] overflow-hidden flex">
+              <div className="w-[40%] h-full bg-[#B42318]/45" />
+              <div className="w-[20%] h-full bg-[#B45309]/55" />
+              <div className="w-[20%] h-full bg-[#0F766E]/65" />
+              <div className="w-[20%] h-full bg-[#5F4A8B]" />
             </div>
           </div>
+
+          {parserItems.length > 0 && (
+            <div className="w-full pt-4 border-t border-[#E6E1EC]">
+              <p className="type-tech-label font-mono text-[10px] uppercase tracking-[0.1em] text-[#575163] mb-3 flex items-center gap-1.5 m-0">
+                <ShieldCheck size={13} className="text-[#5F4A8B]" />
+                Enterprise Parser Readiness
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {parserItems.map((sw) => (
+                  <div
+                    key={sw.name}
+                    className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-center"
+                  >
+                    <p className="type-tech-label font-mono text-[10px] text-[#7E778B] uppercase tracking-wide m-0">
+                      {sw.name}
+                    </p>
+                    <p
+                      data-numeric="true"
+                      className="type-dashboard-number font-sans text-sm font-semibold tabular-nums mt-0.5 m-0"
+                      style={{
+                        color:
+                          sw.val >= 80
+                            ? HIREVIX_VIZ_PALETTE.primary
+                            : HIREVIX_VIZ_PALETTE.ink,
+                      }}
+                    >
+                      {sw.val}%
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Right Column: Detailed Sub-Score Breakdown */}
-        <div className="lg:col-span-7 space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#51607A] flex items-center gap-2">
-            <Target size={14} className="text-[#17143F]" />
-            Core Competency Breakdown
-          </h3>
+        <div className="lg:col-span-7 space-y-3">
+          <div className="flex items-center gap-2 pb-1">
+            <Target size={14} className="text-[#5F4A8B]" />
+            <span className="type-tech-label font-mono text-[11px] uppercase tracking-[0.1em] text-[#575163]">
+              Deterministic Rubric Breakdown
+            </span>
+          </div>
 
           <div className="space-y-2.5">
-            {subItems.map((item, idx) => {
+            {subItems.map((item) => {
               const Icon = item.icon || CheckCircle2;
-              const subColor = getSubColor(item.score);
-
               return (
-                <motion.div
+                <div
                   key={item.key}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: idx * 0.05 }}
-                  className="p-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#E7E3F5] hover:border-[#E7E3F5] transition-colors duration-200 space-y-2"
+                  className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E5EEEC] hover:border-[#E6E1EC] transition-colors space-y-2"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className="p-1.5 rounded-[8px] flex items-center justify-center"
-                        style={{ backgroundColor: subColor.bg }}
-                      >
-                        <Icon size={14} style={{ color: subColor.stroke }} />
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="p-1.5 rounded-lg bg-[#ECF4F1] text-[#5F4A8B] shrink-0">
+                        <Icon size={14} />
                       </div>
-                      <div>
-                        <span className="text-xs font-bold text-[#111827]">{item.label}</span>
-                        {item.weight && <span className="ml-2 text-[10px] text-[#94A3B8]">({item.weight})</span>}
+                      <div className="min-w-0">
+                        <span className="font-sans text-xs sm:text-[13px] font-medium text-[#28252D]">
+                          {item.label}
+                        </span>
+                        {item.weight && (
+                          <span className="type-tech-label ml-2 font-mono text-[10px] text-[#7E778B]">
+                            Weight {item.weight}
+                          </span>
+                        )}
                       </div>
                     </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className={`text-xs font-bold ${subColor.text}`}>{item.score}/100</span>
-                    </div>
                   </div>
-
-                  {/* Progress Bar */}
-                  <div className="h-1.5 w-full bg-[#E7E3F5] rounded-full overflow-hidden">
-                    <motion.div
-                      className="h-full rounded-full"
-                      style={{ background: subColor.stroke }}
-                      initial={{ width: 0 }}
-                      animate={{ width: `${item.score}%` }}
-                      transition={{ duration: 0.8, delay: 0.2 + idx * 0.05 }}
-                    />
-                  </div>
-                </motion.div>
+                  <ProgressIndicator
+                    value={item.score}
+                    max={100}
+                    size="sm"
+                    valueSuffix="/100"
+                    helperText={item.description}
+                  />
+                </div>
               );
             })}
           </div>
         </div>
       </div>
-    </div>
+    </VisualizationCard>
   );
 }
 

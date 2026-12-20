@@ -21,7 +21,7 @@ import asyncio
 import re
 import uuid
 import hashlib
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Callable
 
 from .parser.triple_parser import triple_parser
 from .analyzer.structured_section_parser import get_structured_sections, parse_experience_entries, parse_project_entries
@@ -38,8 +38,13 @@ from .analyzer.degree_classifier import degree_classifier
 from .analyzer.career_signals_engine import career_signals_engine
 from .analyzer.transferable_skills_engine import transferable_skills_engine
 from .analyzer.improvement_engine import improvement_engine
+from .analyzer.optimization_engine import resume_optimization_engine
 from .analyzer.multi_layer_engine import multi_layer_engine
 from .analyzer.verification_gate import verification_gate
+from .analyzer.dimension_scorer import (
+    compute_six_dimension_estimates,
+    evaluate_job_match_intelligence,
+)
 from .ats.platform_simulator import platform_ats_simulator
 from .ai.gemini_client import gemini_client
 from .ai.candidate_intelligence_engine import candidate_intelligence_engine
@@ -147,19 +152,39 @@ class MultiStageOrchestrator:
         upload_session_id: Optional[str] = None,
         client_text_hash: Optional[str] = None,
         user_id: Optional[str] = None,
+        content_type: Optional[str] = None,
+        stage_callback: Optional[Callable[[str, str, Optional[str]], None]] = None,
     ) -> Dict[str, Any]:
         """Run complete evidence-based analysis pipeline with strict session isolation."""
         start_time = time.time()
 
-        # STEP 1: Text & Section Extraction
-        parsed = triple_parser.parse_with_confidence(file_bytes, filename)
+        def _notify_stage(stage_key: str, status_val: str, detail_msg: Optional[str] = None) -> None:
+            if stage_callback:
+                try:
+                    stage_callback(stage_key, status_val, detail_msg)
+                except Exception:
+                    pass
+
+        _notify_stage("extracting_text", "running", "Extracting document layout & text")
+
+        # STEP 1: Text & Section Extraction (offloaded to thread pool to keep FastAPI async loop responsive)
+        parsed = await asyncio.to_thread(
+            triple_parser.parse_with_confidence,
+            file_bytes,
+            filename,
+            content_type,
+        )
+        resume_profile_obj = parsed.get("resumeProfileObj")
+        resume_profile_dict = parsed.get("resume_profile") or {}
+        _notify_stage("extracting_text", "completed", f"Extracted {len(parsed.get('text', '').split())} words")
+        _notify_stage("detecting_sections", "running", "Detecting headings & structured sections")
         text = parsed.get("text", "")
         normalized_text = " ".join(text.split())
         text_hash = hashlib.sha256(normalized_text.encode("utf-8")).hexdigest()
         contact = parsed.get("contact", {})
         sections = parsed.get("sections", {})
         metadata = parsed.get("metadata", {})
-        word_count = metadata.get("word_count", len(text.split()))
+        word_count = max(len(text.split()), int(metadata.get("word_count") or 0))
         char_count = len(text)
         overall_confidence = parsed.get("overall_confidence", 85.0)
         detected_sections_count = len([
@@ -187,7 +212,17 @@ class MultiStageOrchestrator:
         diagnostic_trace = metadata.get("diagnostic_trace", [])
 
         if not extraction_succeeded:
-            raise ValueError("We couldn't read this file clearly — try a text-based PDF or DOCX")
+            _notify_stage("extracting_text", "failed", "Sparse or unreadable document text")
+            if metadata.get("ocr_used"):
+                raise ValueError(
+                    "OCR_PROCESSING_ERROR: We detected a scanned/image document but OCR extracted fewer than 15 readable words. Upload a higher-resolution scan or editable PDF/DOCX."
+                )
+            raise ValueError(
+                "TEXT_EXTRACTION_ERROR: Only minimal readable text was extracted from this document. Verify the file is not blank or locked."
+            )
+
+        _notify_stage("detecting_sections", "completed", f"Detected {detected_sections_count} resume sections")
+        _notify_stage("extracting_skills_experience", "running", "Analyzing skills taxonomy & timeline intervals")
 
         internal_diagnostics = {
             "file_name": filename,
@@ -269,6 +304,8 @@ class MultiStageOrchestrator:
         }
 
         # ATS Engine Analysis (Layer A: 28-Point Deterministic Engine)
+        _notify_stage("extracting_skills_experience", "completed", f"Verified structured profile entries")
+        _notify_stage("running_ats", "running", "Running 28-point deterministic ATS diagnostics")
         ats_result = ats_engine.analyze(parsed, job_description)
         base_ats_score = ats_result.get("overall_score", 50.0)
 
@@ -421,6 +458,9 @@ class MultiStageOrchestrator:
         )
 
         # STEP 11: Parallel Gemini Multi-Agent Swarm (With Zero-Latency Fallback)
+        _notify_stage("running_ats", "completed", f"Deterministic ATS benchmark complete ({round(base_ats_score)}%)")
+        _notify_stage("generating_ai", "running", "Generating grounded AI recommendations")
+        ai_provider_warning: Optional[str] = None
         ai_result = None
         gemini_strengths_weaknesses = None
         gemini_bullet_rewrites = None
@@ -435,11 +475,19 @@ class MultiStageOrchestrator:
 
         if gemini_client.api_key:
             try:
-                # Prepare focused agent prompts
+                # Prepare focused agent prompts preserving full multi-page section coverage
                 candidate_name = contact.get("name") or "Candidate"
-                skills_str = ", ".join(detected_skills[:12]) if detected_skills else "General technical skills"
-                bullets_text = "\n".join([f"• {b}" for b in raw_candidate_bullets[:8]]) if raw_candidate_bullets else text[:1500]
-
+                skills_str = ", ".join(detected_skills[:18]) if detected_skills else "General technical skills"
+                bullets_text = "\n".join([f"• {b}" for b in raw_candidate_bullets[:15]]) if raw_candidate_bullets else text[:2500]
+                if len(text) <= 14000:
+                    full_resume_context = text
+                else:
+                    sec_chunks = [
+                        f"[{k.upper()}]\n{str(v)[:2400]}"
+                        for k, v in sections.items()
+                        if v and isinstance(v, str)
+                    ]
+                    full_resume_context = "\n\n".join(sec_chunks)[:14000] if sec_chunks else text[:14000]
 
                 exp_summary = f"{len(parsed_exp_entries)} positions detected: " + ", ".join([e.get("title", "") for e in parsed_exp_entries if e.get("title")])
                 proj_summary = f"{len(parsed_proj_entries)} projects detected: " + ", ".join([p.get("name", "") for p in parsed_proj_entries if p.get("name")])
@@ -448,7 +496,7 @@ class MultiStageOrchestrator:
                     {
                         "name": "strengths_weaknesses",
                         "prompt": STRENGTHS_AND_WEAKNESSES_PROMPT.format(
-                            resume_text=text[:8000],
+                            resume_text=full_resume_context,
                             detected_skills=skills_str,
                             target_role=best_role,
                         ),
@@ -506,7 +554,8 @@ class MultiStageOrchestrator:
                     gemini_intel = None
 
             except Exception as e:
-                print(f"[Gemini Parallel Multi-Agent Error]: {e}")
+                print(f"[Gemini Parallel Multi-Agent Error]: {type(e).__name__}")
+                ai_provider_warning = "AI recommendation providers encountered a temporary issue; deterministic ATS and skill analysis remain complete."
                 gemini_intel = None
         else:
             gemini_intel = None
@@ -538,7 +587,16 @@ class MultiStageOrchestrator:
                     timeout=6.0,
                 )
             except Exception as ex:
-                print(f"[AI Gateway Bullet Optimize Error]: {ex}")
+                print(f"[AI Gateway Bullet Optimize Error]: {type(ex).__name__}")
+                if not ai_provider_warning:
+                    ai_provider_warning = "AI bullet optimization timed out or was unavailable; deterministic bullet audits are preserved."
+
+        _notify_stage(
+            "generating_ai",
+            "completed",
+            ai_provider_warning or "Evidence-grounded recommendations compiled",
+        )
+        _notify_stage("saving_report", "running", "Assembling and saving analysis report")
 
 
         # STEP 12: Evidence Verification Layer (Cross-Check AI Claims against Text)
@@ -663,6 +721,32 @@ class MultiStageOrchestrator:
         verification_report = verified_gate_result["verification_report"]
         score_breakdown = verified_gate_result["score_breakdown"]
 
+        # Deterministic Requirement-by-Requirement Job Description Audit
+        jd_requirement_audit = job_match_engine.evaluate_jd_requirements(
+            text=text,
+            detected_skills=detected_skills,
+            job_description=job_description,
+        )
+
+        # Free Resume Intelligence Engine: Evidence-Grounded JD Alignment & 6-Dimension Hirevix Estimates
+        job_match_intelligence = (
+            evaluate_job_match_intelligence(resume_profile_obj, text, job_description)
+            if resume_profile_obj is not None
+            else {}
+        )
+        dimension_scores = (
+            compute_six_dimension_estimates(
+                resume_profile=resume_profile_obj,
+                ats_result=ats_result,
+                scoring_result=scoring_result,
+                grammar_result=grammar_result,
+                formatting_result=formatting_result,
+                job_match_intel=job_match_intelligence,
+            )
+            if resume_profile_obj is not None
+            else {}
+        )
+
         # Dynamic executive summary (Personalized, not template)
         if gemini_career_narrative and gemini_career_narrative.get("executive_summary"):
             dynamic_short_summary = gemini_career_narrative["executive_summary"]
@@ -719,6 +803,8 @@ class MultiStageOrchestrator:
             },
             "careerIntelligence": career_result,
             "jobMatchMatrix": career_result.get("jobMatchMatrix", []),
+            "jdRequirementAudit": jd_requirement_audit,
+            "scoreLimitations": jd_requirement_audit.get("score_limitations"),
             "skillGapAnalysis": gemini_career_narrative.get("skill_gap_analysis") if (gemini_career_narrative and gemini_career_narrative.get("skill_gap_analysis")) else career_result.get("skillGapAnalysis", {}),
             "learningRoadmap": career_result.get("learningRoadmap", {}),
             "resumeImprovements": improvement_result,
@@ -818,8 +904,8 @@ class MultiStageOrchestrator:
             raw_text=text,
             structured_data=validation_candidate_input,
             ai_responses=[gemini_strengths_weaknesses] if gemini_strengths_weaknesses else [],
-            ocr_confidence=metadata.get("ocr_confidence", 1.0),
-            ocr_used=metadata.get("ocr_used", False),
+            ocr_confidence=float(metadata.get("ocr_confidence") if metadata.get("ocr_confidence") is not None else 1.0),
+            ocr_used=bool(metadata.get("ocr_used", False)),
         )
 
         pipeline_id = f"hirevix_pipeline_{int(time.time())}"
@@ -1044,6 +1130,46 @@ class MultiStageOrchestrator:
         candidate_intelligence_profile = candidate_intelligence_engine.build_candidate_profile(candidate_intel_input)
         generated_career_paths = career_path_engine.generate_career_paths(candidate_intelligence_profile)
 
+        # Build verbatim structured original + fact-validated optimized resume + 12 analytical sections
+        original_structured = resume_optimization_engine.build_original_structured(
+            contact=unified_contact,
+            sections=sections,
+            parsed_exp_entries=parsed_exp_entries,
+            parsed_proj_entries=parsed_proj_entries,
+            parsed_edu_entries=parsed_edu_entries,
+            parsed_cert_entries=parsed_cert_entries,
+            parsed_ach_entries=parsed_ach_entries,
+            parsed_pub_entries=parsed_pub_entries,
+            parsed_vol_entries=parsed_vol_entries,
+            parsed_custom_entries=parsed_custom_entries,
+            detected_skills=detected_skills,
+            best_role=best_role,
+        )
+        opt_bundle = await resume_optimization_engine.optimize_and_validate(
+            raw_text=text,
+            original_structured=original_structured,
+            detected_skills=detected_skills,
+            best_role=best_role,
+            ats_result=ats_result,
+            scoring_result=scoring_result,
+            grammar_result=grammar_result,
+            formatting_result=formatting_result,
+            ai_bullet_rewrites=gate_raw_rewrites,
+            optimized_summary_candidate=improvement_result.get("optimizedSummary"),
+            job_description=job_description,
+            experience_metrics=resume_profile_dict.get("experience_metrics", {}),
+        )
+        # Re-emit issues if frontend needs enriched optimization changes alongside ATS gate findings
+        exec_assessment = {
+            "overallAssessment": dynamic_short_summary,
+            "candidatePositioning": f"{career_result.get('career_level', 'Candidate')} · {best_role}",
+            "strongestAreas": [s.get("title", "") for s in verified_strengths[:3] if isinstance(s, dict)],
+            "criticalWeaknesses": [w.get("title", "") for w in verified_weaknesses[:3] if isinstance(w, dict)],
+            "professionalReadiness": career_result.get("careerProfile", {}).get("careerReadiness", "Moderate"),
+            "atsReadiness": ats_result.get("atsGrade", "Standard"),
+            "highestPriorityImprovements": [c["title"] for c in opt_bundle["optimization_changes"][:3]],
+        }
+
         final_result = {
             "analysisId": analysis_id,
             "candidateId": candidate_id,
@@ -1192,6 +1318,28 @@ class MultiStageOrchestrator:
             "grammar": grammar_result,
             "formatting": formatting_result,
             "job_match": job_match_result,
+            "jdRequirementAudit": jd_requirement_audit,
+            "scoreLimitations": jd_requirement_audit.get("score_limitations"),
+            "resumeProfile": resume_profile_dict,
+            "resume_profile": resume_profile_dict,
+            "experienceMetrics": resume_profile_dict.get("experience_metrics", {}),
+            "experience_metrics": resume_profile_dict.get("experience_metrics", {}),
+            "dimensionScores": dimension_scores,
+            "dimension_scores": dimension_scores,
+            "jobMatchIntelligence": job_match_intelligence,
+            "job_match_intelligence": job_match_intelligence,
+            "extractionQuality": resume_profile_dict.get("extraction_metadata", {}),
+            "extraction_quality": resume_profile_dict.get("extraction_metadata", {}),
+            "extractionWarnings": resume_profile_dict.get("validation_warnings", []),
+            "extraction_warnings": resume_profile_dict.get("validation_warnings", []),
+            "aiProviderWarning": ai_provider_warning,
+            "originalResumeStructured": original_structured,
+            "optimizedResume": opt_bundle["optimized_resume"],
+            "optimizationChanges": opt_bundle["optimization_changes"],
+            "optimizationValidation": opt_bundle["optimization_validation"],
+            "comparisonSummary": opt_bundle["comparison_summary"],
+            "detailedSections12": opt_bundle["detailed_sections_12"],
+            "executiveAssessment": exec_assessment,
             "improvements": improvement_result,
             "ai_semantic": gemini_strengths_weaknesses,
 

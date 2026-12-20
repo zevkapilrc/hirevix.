@@ -1,5 +1,5 @@
-/**
- * Unified Resume Data Model & Template Engine Types - HYREVIX V4.0
+﻿/**
+ * Unified Resume Data Model & Template Engine Types - Hirevix. V4.0
  * Fully normalized, data-driven, ATS-compliant structure.
  */
 
@@ -154,44 +154,217 @@ export interface TemplateTheme {
   border: string;
 }
 
+export type FontWeightNumber = 300 | 400 | 500 | 600 | 700 | 800;
+
 export type TemplateFont =
+  // Category A â€” Modern Professional
   | "Inter"
-  | "Rubik"
-  | "Lato"
+  | "Manrope"
   | "Roboto"
   | "Open Sans"
-  | "Plus Jakarta Sans"
-  | "Bitter"
-  | "PT Serif"
-  | "Merriweather"
-  | "Georgia"
-  | "Times New Roman"
-  | "Source Serif"
-  | "Geist"
-  | "Outfit"
+  | "Lato"
+  | "Montserrat"
+  | "Source Sans 3"
   | "DM Sans"
+  | "Plus Jakarta Sans"
+  | "Work Sans"
+  | "Nunito Sans"
+  | "IBM Plex Sans"
+  | "Public Sans"
+  | "Noto Sans"
+  | "Figtree"
+  // Category B â€” Executive & Corporate
+  | "Arial"
+  | "Helvetica"
+  | "Aptos"
+  | "Calibri"
+  | "Libre Franklin"
+  | "Karla"
+  | "Assistant"
+  | "PT Sans"
+  // Category C â€” Elegant & Editorial
+  | "Playfair Display"
+  | "Lora"
+  | "Merriweather"
+  | "Cormorant Garamond"
+  | "Libre Baskerville"
+  | "EB Garamond"
+  | "Spectral"
+  | "Crimson Pro"
+  | "DM Serif Display"
+  | "Source Serif 4"
+  | "Source Serif" // legacy alias
+  // Category D â€” Classic Serif
+  | "Georgia"
+  | "Garamond"
+  | "Times New Roman"
+  | "Noto Serif"
+  | "PT Serif"
+  | "Bitter"
+  | "Vollkorn"
+  | "Literata"
+  | "Charter"
+  // Category E â€” Technical & Modern
   | "Space Grotesk"
-  | "Sora";
+  | "Space Mono"
+  | "IBM Plex Mono"
+  | "JetBrains Mono"
+  | "Roboto Mono"
+  | "Fira Sans"
+  | "Fira Mono"
+  | "Geist"
+  | "Geist Mono"
+  | "Ubuntu"
+  | "Exo 2"
+  // Category F â€” Minimal & Clean
+  | "Urbanist"
+  | "Outfit"
+  | "Onest"
+  | "Sora"
+  | "Rubik"
+  | "Mulish"
+  | "Cabin"
+  | "Albert Sans";
 
 export const TEMPLATE_FONTS: { id: TemplateFont; name: string; category: "Sans-Serif" | "Serif" | "Monospace" }[] = [
   { id: "Inter", name: "Inter (Modern Sans)", category: "Sans-Serif" },
-  { id: "Rubik", name: "Rubik (Geometric Sans)", category: "Sans-Serif" },
-  { id: "Lato", name: "Lato (Warm Sans)", category: "Sans-Serif" },
+  { id: "Manrope", name: "Manrope (Geometric Sans)", category: "Sans-Serif" },
   { id: "Roboto", name: "Roboto (Clean Sans)", category: "Sans-Serif" },
   { id: "Open Sans", name: "Open Sans (Neutral)", category: "Sans-Serif" },
-  { id: "Plus Jakarta Sans", name: "Plus Jakarta Sans", category: "Sans-Serif" },
+  { id: "Lato", name: "Lato (Warm Sans)", category: "Sans-Serif" },
+  { id: "Montserrat", name: "Montserrat (Display Sans)", category: "Sans-Serif" },
+  { id: "Source Sans 3", name: "Source Sans 3 (Corporate)", category: "Sans-Serif" },
   { id: "DM Sans", name: "DM Sans (Clean Interface)", category: "Sans-Serif" },
-  { id: "Sora", name: "Sora (Display Sans)", category: "Sans-Serif" },
-  { id: "Outfit", name: "Outfit (Brand Sans)", category: "Sans-Serif" },
+  { id: "Plus Jakarta Sans", name: "Plus Jakarta Sans", category: "Sans-Serif" },
+  { id: "IBM Plex Sans", name: "IBM Plex Sans", category: "Sans-Serif" },
+  { id: "Work Sans", name: "Work Sans", category: "Sans-Serif" },
+  { id: "Figtree", name: "Figtree", category: "Sans-Serif" },
+  { id: "Arial", name: "Arial (ATS Standard)", category: "Sans-Serif" },
   { id: "Geist", name: "Geist (Technical)", category: "Sans-Serif" },
+  { id: "Space Grotesk", name: "Space Grotesk (Technical)", category: "Sans-Serif" },
+  { id: "Sora", name: "Sora (Brand Sans)", category: "Sans-Serif" },
+  { id: "Outfit", name: "Outfit (Minimal Sans)", category: "Sans-Serif" },
+  { id: "Urbanist", name: "Urbanist (Minimal)", category: "Sans-Serif" },
+  { id: "Rubik", name: "Rubik (Geometric Sans)", category: "Sans-Serif" },
+  { id: "Playfair Display", name: "Playfair Display (Editorial)", category: "Serif" },
+  { id: "Lora", name: "Lora (Calligraphic Serif)", category: "Serif" },
+  { id: "Merriweather", name: "Merriweather (Editorial Serif)", category: "Serif" },
+  { id: "Cormorant Garamond", name: "Cormorant Garamond (Luxury)", category: "Serif" },
+  { id: "Libre Baskerville", name: "Libre Baskerville", category: "Serif" },
+  { id: "EB Garamond", name: "EB Garamond", category: "Serif" },
+  { id: "Source Serif 4", name: "Source Serif 4", category: "Serif" },
   { id: "Bitter", name: "Bitter (Slab Serif)", category: "Serif" },
   { id: "PT Serif", name: "PT Serif (Editorial)", category: "Serif" },
-  { id: "Merriweather", name: "Merriweather (Editorial Serif)", category: "Serif" },
   { id: "Georgia", name: "Georgia (Classic Serif)", category: "Serif" },
-  { id: "Source Serif", name: "Source Serif", category: "Serif" },
   { id: "Times New Roman", name: "Times New Roman (Academic)", category: "Serif" },
-  { id: "Space Grotesk", name: "Space Grotesk (Technical)", category: "Monospace" },
+  { id: "JetBrains Mono", name: "JetBrains Mono", category: "Monospace" },
+  { id: "Geist Mono", name: "Geist Mono", category: "Monospace" },
 ];
+
+export type TypographyMode = "global" | "advanced";
+
+export type TypographyElementKey =
+  | "nameHeader"
+  | "headline"
+  | "sectionHeading"
+  | "body"
+  | "jobTitle"
+  | "companyName"
+  | "skills"
+  | "contact"
+  | "dates";
+
+export interface ElementTypographyConfig {
+  fontFamily?: TemplateFont;
+  fontWeight?: FontWeightNumber;
+  /** Offset in px relative to template default (-2 to +4) */
+  sizeOffsetPx?: number;
+  lineHeight?: number;
+  letterSpacing?: "tight" | "normal" | "wide";
+  textTransform?: "none" | "uppercase" | "capitalize";
+  color?: string;
+}
+
+export type AdvancedTypographyMap = Partial<Record<TypographyElementKey, ElementTypographyConfig>>;
+
+export interface TypographyPreset {
+  id: string;
+  name: string;
+  headingFont: TemplateFont;
+  sectionHeadingFont: TemplateFont;
+  bodyFont: TemplateFont;
+  metaFont: TemplateFont;
+  headingWeight: FontWeightNumber;
+  bodyWeight: FontWeightNumber;
+  fontSize: FontSizeScale;
+  lineHeightLevel: number;
+  letterSpacing: "tight" | "normal" | "wide";
+  headingCase: HeadingCaseVariant;
+  description: string;
+}
+
+export type ATSClassification = "ats_first" | "ats_conscious_visual" | "creative_visual";
+export type ATSValidationStatus =
+  | "ats_validated"
+  | "ats_compatible_with_limitations"
+  | "visual_unvalidated";
+
+export interface TemplateATSValidationSummary {
+  parsingCompatibilityScore: number;
+  contactExtracted: boolean;
+  headingsExtracted: boolean;
+  readingOrderValid: boolean;
+  zeroOverlapClip: boolean;
+  multiPageSafe: boolean;
+  extractedWordCount?: number;
+  verifiedAt?: string;
+  notes?: string;
+}
+
+export interface CanvasFreeElement {
+  id: string;
+  kind: "badge" | "callout" | "divider";
+  text: string;
+  accentColor?: string;
+  bgColor?: string;
+  sectionAnchor?: string;
+  fontSizePx?: number;
+}
+
+export interface CanvasSelection {
+  kind: "section" | "element" | "photo" | "customBlock";
+  id: string;
+  label: string;
+  sectionKey?: string;
+  elementKey?: TypographyElementKey;
+}
+
+export interface CustomBackgroundConfig {
+  pageBg?: string;
+  sidebarBg?: string;
+  headerBg?: string;
+  sectionAccentBg?: string;
+  borderColor?: string;
+  dividerColor?: string;
+  intensity?: number; // 20..100
+  photoSizePx?: number; // 48..120
+  sectionBackgrounds?: Record<string, string>;
+}
+
+export interface DesignPreset {
+  id: string;
+  name: string;
+  headingFont: TemplateFont;
+  bodyFont: TemplateFont;
+  headingWeight: FontWeightNumber;
+  accentColor: string;
+  themeId: string;
+  backgroundPattern: BackgroundPatternId;
+  dividerStyle: DividerStyleVariant;
+  headingCase: HeadingCaseVariant;
+  atsSafeCompatible: boolean;
+  description: string;
+}
 
 export type TemplateSpacing = "compact" | "normal" | "relaxed";
 export type PageMargins = "narrow" | "balanced" | "wide";
@@ -202,29 +375,39 @@ export type HeadingCaseVariant = "uppercase" | "titlecase";
 export type DividerStyleVariant = "left-bar" | "accent" | "subtle" | "solid" | "none";
 export type SkillsStyleVariant = "underline" | "pills" | "compact";
 export type LanguageStyleVariant = "bars" | "dots" | "text";
-export type HeaderAlignVariant = "left" | "center";
+export type HeaderAlignVariant = "left" | "center" | "right";
 export type ColumnRatioVariant = "60-40" | "65-35" | "70-30";
 export type BackgroundPatternId =
+  // Neutral & Paper Tints (Free + Editorial)
   | "plain"
   | "soft-ivory"
-  | "fine-grid"
-  | "minimal-lines"
-  | "hexagon-grid"
-  | "architectural-lines"
-  | "diagonal-geometry"
-  | "abstract-shapes"
+  | "off-white"
+  | "light-grey"
+  | "cool-grey"
+  | "warm-beige"
+  | "sandstone"
+  | "minimal-header"
+  | "academic-classic"
   | "executive-navy"
-  | "corporate-blue"
-  | "slate-structure"
-  | "professional-grey"
-  | "lavender-elegance"
-  | "rose-mist"
-  | "champagne"
-  | "emerald-luxe"
-  | "ocean-flow"
-  | "aurora"
-  | "soft-waves"
-  | "pastel-spectrum";
+  | "slate-blue"
+  // Curated Pro Backgrounds (17)
+  | "charcoal-accent"
+  | "deep-emerald"
+  | "forest-green"
+  | "midnight-blue"
+  | "burgundy-accent"
+  | "muted-teal"
+  | "minimal-grid"
+  | "subtle-geometric"
+  | "elegant-editorial"
+  | "professional-sidebar"
+  | "executive-contrast"
+  | "modern-corporate"
+  | "technical-minimal"
+  | "premium-monochrome"
+  | "emerald-sidebar"
+  | "ivory-ledger"
+  | "slate-corner-frame";
 
 export interface DesignSystemSettings {
   margins: PageMargins;
@@ -265,13 +448,45 @@ export interface TemplateConfig {
 export type TemplateCategory = "all" | "ats" | "modern" | "executive" | "tech" | "creative";
 export type ExperienceLevelFilter = "all" | "student" | "entry" | "mid" | "senior" | "executive";
 
+export interface TemplateRenderPreset {
+  baseRenderer:
+    | "double-column"
+    | "ivy-league"
+    | "elegant"
+    | "crest"
+    | "single-column"
+    | "polished"
+    | "imprint"
+    | "timeline"
+    | "creative"
+    | "stylish"
+    | "modern"
+    | "contemporary"
+    | "timeline-logos"
+    | "classic"
+    | "high-performer";
+  defaultFont: TemplateFont;
+  columnLayout: ColumnLayoutVariant;
+  columnRatio: ColumnRatioVariant;
+  headingCase: HeadingCaseVariant;
+  dividerStyle: DividerStyleVariant;
+  skillsStyle: SkillsStyleVariant;
+  languageStyle: LanguageStyleVariant;
+  headerAlignment: HeaderAlignVariant;
+  spacing: TemplateSpacing;
+  backgroundPattern: BackgroundPatternId;
+}
+
 export interface TemplateMetadata {
   id: string;
+  slug?: string;
   name: string;
   category: "ats" | "modern" | "executive" | "tech" | "creative" | string;
   categoryLabel: string;
   categories?: string[];
   tags?: string[];
+  experienceLevel?: ExperienceLevelFilter | string;
+  designStyle?: string;
   atsScore: number;
   rating: number;
   uses: number;
@@ -287,19 +502,26 @@ export interface TemplateMetadata {
   supportsSidebar: boolean;
   tagline: string;
   previewImage?: string;
+  renderPreset?: TemplateRenderPreset;
+  atsClassification?: ATSClassification;
+  atsValidationStatus?: ATSValidationStatus;
+  atsValidationSummary?: TemplateATSValidationSummary;
+  supportedColumnLayouts?: ColumnLayoutVariant[];
+  preferredLeftSections?: string[];
+  preferredRightSections?: string[];
 }
 
 /** Default Realistic Canonical Data Fixture */
 export const DEFAULT_RESUME_DATA: ResumeData = {
   personalInfo: {
-    fullName: "Alex Morgan",
+    fullName: "Elsa",
     professionalTitle: "Senior Product Engineer",
-    email: "alex.morgan@hirevix.ai",
+    email: "elsa@hirevix.ai",
     phone: "+1 (555) 234-8901",
     location: "Bengaluru, India",
-    linkedin: "linkedin.com/in/alex-morgan",
-    github: "github.com/alexmorgan-dev",
-    portfolio: "alexmorgan.tech",
+    linkedin: "linkedin.com/in/elsa",
+    github: "github.com/elsa-dev",
+    portfolio: "elsa.tech",
     profileImage: "/images/avatars/default-candidate.png",
   },
   summary:
@@ -419,7 +641,7 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
       description: "Lightweight LLM proxy layer with intelligent rate limiting, model routing, and token cost analytics.",
       technologies: ["Python", "Redis", "OpenAI API", "Docker", "Prometheus"],
       url: "https://vectorflow.dev",
-      github: "https://github.com/alexmorgan-dev/vectorflow",
+      github: "https://github.com/elsa-dev/vectorflow",
       achievements: [
         "Reduced multi-tenant LLM inference costs by 31% via semantic prompt caching."
       ]
@@ -480,15 +702,15 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
 
 /** Predefined Curated Theme Palettes (14 Professional ATS Colors) */
 export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
-  // 01. Deep Plum (HYREVIX Signature)
+  // 01. Deep Plum (Hirevix. Signature)
   cobalt: {
     id: "cobalt",
     name: "Deep Plum",
-    primary: "#102844",
-    dark: "#0B1D33",
-    light: "#EEE9E0",
-    text: "#1B1535",
-    textSecondary: "#6B6585",
+    primary: "#000000",
+    dark: "#242124",
+    light: "#F1EFEC",
+    text: "#242124",
+    textSecondary: "#777777",
     surface: "#FFFCF7",
     border: "#E7E3F5",
   },
@@ -496,11 +718,11 @@ export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
   navy: {
     id: "navy",
     name: "Midnight Navy",
-    primary: "#0F172A",
-    dark: "#0B1220",
+    primary: "#000000",
+    dark: "#000000",
     light: "#E7E3F5",
-    text: "#0F172A",
-    textSecondary: "#475569",
+    text: "#000000",
+    textSecondary: "#242124",
     surface: "#FFFFFF",
     border: "#E7E3F5",
   },
@@ -509,8 +731,8 @@ export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
     id: "burgundy",
     name: "Burgundy",
     primary: "#7A1C38",
-    dark: "#0B1D33",
-    light: "#EEE9E0",
+    dark: "#242124",
+    light: "#F1EFEC",
     text: "#171717",
     textSecondary: "#5F5F5F",
     surface: "#FFFFFF",
@@ -628,9 +850,9 @@ export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
   slate: {
     id: "slate",
     name: "Slate",
-    primary: "#475569",
-    dark: "#334155",
-    light: "#F8FAFC",
+    primary: "#242124",
+    dark: "#242124",
+    light: "#F8F7F5",
     text: "#171717",
     textSecondary: "#51607A",
     surface: "#FFFFFF",
@@ -673,7 +895,7 @@ TEMPLATE_THEMES.electric = TEMPLATE_THEMES.cobalt;
 
 /**
  * The 15 canonical colors user can choose in the resume builder:
- * Electric Cobalt · Midnight Navy · Burgundy · Royal Blue · Teal · Emerald · Forest Green · Indigo · Purple · Crimson · Orange · Brown · Slate · Charcoal · Black
+ * Electric Cobalt Â· Midnight Navy Â· Burgundy Â· Royal Blue Â· Teal Â· Emerald Â· Forest Green Â· Indigo Â· Purple Â· Crimson Â· Orange Â· Brown Â· Slate Â· Charcoal Â· Black
  */
 export const RESUME_BUILDER_THEMES: TemplateTheme[] = [
   TEMPLATE_THEMES.cobalt,

@@ -1,16 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import { DollarSign, TrendingUp } from "lucide-react";
 import {
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from "recharts";
-import { DollarSign, Globe, TrendingUp, Sparkles, Building2, Layers, Info } from "lucide-react";
+  VisualizationCard,
+  ChartHeader,
+  PremiumLineChart,
+  HIREVIX_VIZ_PALETTE,
+} from "@/src/components/visualizations";
 
 type CountryKey = "india" | "us" | "uk" | "germany" | "singapore" | "uae";
 
@@ -123,15 +120,15 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     const d = payload[0].payload;
     return (
-      <div className="p-3.5 rounded-xl bg-white border border-rose-200 text-slate-900 font-mono shadow-2xl space-y-1.5 text-xs">
-        <div className="text-[#17143F] font-bold">{d.role} ({d.stage})</div>
-        <div className="text-emerald-700 font-extrabold text-sm">
+      <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#F2D2D2]/50 text-[#28252D] font-mono shadow-2xl space-y-1.5 text-xs">
+        <div className="text-[#28252D] font-bold">{d.role} ({d.stage})</div>
+        <div className="text-[#287A55] font-extrabold text-sm">
           Average: {d.displayAvg}
         </div>
-        <div className="text-slate-600">
+        <div className="text-[#7E778B]">
           Range: {d.displayMin} - {d.displayMax}
         </div>
-        <div className="text-amber-700 font-medium text-[11px] pt-0.5 border-t border-slate-100">
+        <div className="text-[#5F4A8B] font-medium text-[11px] pt-0.5 border-t border-[#E6E1EC]">
           Equity / Bonus: {d.equity}
         </div>
       </div>
@@ -145,29 +142,29 @@ export function CareerSalarySimulator() {
   const currentConfig = COUNTRY_DATA[selectedCountry];
 
   return (
-    <div className="relative rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 text-[#120D2B] overflow-hidden shadow-md space-y-8">
+    <div className="relative rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-10 text-[#28252D] overflow-hidden shadow-md space-y-8">
       
       {/* Glow Effects */}
       <div className="absolute top-0 right-1/4 w-80 h-80 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-rose-100/40 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header & Country Selector */}
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-200 pb-6">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#E6E1EC] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-            <DollarSign size={13} className="text-emerald-700" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <DollarSign size={13} className="text-[#287A55]" />
             <span>GLOBAL COMPENSATION INTELLIGENCE</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#120D2B]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#28252D]">
             Salary Growth Simulator
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
+          <p className="text-xs sm:text-sm text-[#7E778B] mt-1 max-w-xl">
             Real-world verified compensation growth trajectories across global tech markets. Reflects base pay + equity milestones rather than artificial point predictions.
           </p>
         </div>
 
         {/* Multi-Country Selector Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 shrink-0">
+        <div className="flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-[#F7FAF9] border border-[#E6E1EC] shrink-0">
           {(Object.keys(COUNTRY_DATA) as CountryKey[]).map((key) => {
             const c = COUNTRY_DATA[key];
             const active = selectedCountry === key;
@@ -175,10 +172,10 @@ export function CareerSalarySimulator() {
               <button
                 key={key}
                 onClick={() => setSelectedCountry(key)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 border ${
                   active
-                    ? "bg-gradient-to-r from-[#1B1535] to-[#DC2626] text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-white"
+                    ? "bg-[#5F4A8B] border-[#5F4A8B] text-white"
+                    : "border-transparent text-[#7E778B] hover:text-[#28252D] hover:bg-[#FFFFFF]"
                 }`}
               >
                 <span>{c.flag}</span>
@@ -189,49 +186,28 @@ export function CareerSalarySimulator() {
         </div>
       </div>
 
-      {/* Recharts Area Curve */}
-      <div className="relative z-10 w-full h-[320px] sm:h-[360px] pt-4">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={currentConfig.data} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
-            <defs>
-              <linearGradient id="salaryMaxGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#10B981" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
-              </linearGradient>
-              <linearGradient id="salaryAvgGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#DC2626" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#DC2626" stopOpacity={0.02} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" vertical={false} />
-            <XAxis dataKey="role" stroke="#51607A" fontSize={11} tickLine={false} />
-            <YAxis
-              stroke="#51607A"
-              fontSize={11}
-              tickLine={false}
-              tickFormatter={(v) => `${currentConfig.currencySymbol}${v}`}
-            />
-            <Tooltip content={<CustomTooltip />} />
-            <Area
-              type="monotone"
-              dataKey="max"
-              stroke="#10B981"
-              strokeWidth={2}
-              strokeDasharray="4 4"
-              fillOpacity={1}
-              fill="url(#salaryMaxGrad)"
-            />
-            <Area
-              type="monotone"
-              dataKey="avg"
-              stroke="#DC2626"
-              strokeWidth={3}
-              fillOpacity={1}
-              fill="url(#salaryAvgGrad)"
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
+      {/* Unified Compensation Trajectory Curve */}
+      <VisualizationCard className="relative z-10" ariaLabel="Compensation Progression Curve">
+        <ChartHeader
+          eyebrow={`${currentConfig.name.toUpperCase()} MARKET CURVE`}
+          title={`Median vs Upper-Quartile Pay (${currentConfig.unit})`}
+          subtitle="Published benchmark progression by experience band."
+        />
+        <PremiumLineChart
+          data={currentConfig.data.map((d) => ({
+            label: d.stage,
+            value: d.avg,
+            secondary: d.max,
+          }))}
+          primaryLabel={`Median (${currentConfig.currencySymbol})`}
+          secondaryLabel={`Upper Tier (${currentConfig.currencySymbol})`}
+          valuePrefix={currentConfig.currencySymbol}
+          valueSuffix={` ${currentConfig.unit}`}
+          height={260}
+          primaryColor={HIREVIX_VIZ_PALETTE.primary}
+          secondaryColor={HIREVIX_VIZ_PALETTE.cobalt}
+        />
+      </VisualizationCard>
 
       {/* Milestone Breakdown Cards */}
       <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
@@ -240,23 +216,28 @@ export function CareerSalarySimulator() {
             key={idx}
             className={`p-4 rounded-2xl border transition-all text-center space-y-1.5 ${
               idx === 0
-                ? "bg-indigo-50/70 border-indigo-200"
+                ? "bg-[#F7FAF9] border-[#E6E1EC]"
                 : idx === 1
-                ? "bg-rose-50/80 border-rose-300 shadow-xs"
-                : "bg-slate-50 border-slate-200"
+                ? "bg-[#ECF4F1] border-[#C5DBD2]"
+                : "bg-[#FFFFFF] border-[#E6E1EC]"
             }`}
           >
-            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block font-bold">
+            <span className="type-tech-label text-[10px] font-mono text-[#7E778B] uppercase tracking-wider block">
               {item.stage}
             </span>
-            <div className="text-xs font-bold text-slate-900 truncate">{item.role}</div>
-            <div className="text-lg font-extrabold text-emerald-700 font-mono">
+            <div className="font-heading text-xs font-semibold text-[#28252D] truncate">
+              {item.role}
+            </div>
+            <div
+              data-numeric="true"
+              className="type-dashboard-number text-lg font-semibold text-[#5F4A8B] tabular-nums"
+            >
               {item.displayAvg}
             </div>
-            <div className="text-[10px] font-mono text-slate-500">
-              Range: {item.displayMin}-{item.displayMax}
+            <div className="type-tech-label text-[10px] font-mono text-[#7E778B]">
+              Range: {item.displayMin}–{item.displayMax}
             </div>
-            <div className="text-[10px] font-mono text-amber-700 font-medium pt-1 border-t border-slate-200 truncate">
+            <div className="type-tech-label text-[10px] font-mono text-[#575163] pt-1 border-t border-[#E5EEEC] truncate">
               {item.equity}
             </div>
           </div>
@@ -264,9 +245,9 @@ export function CareerSalarySimulator() {
       </div>
 
       {/* Disclaimer */}
-      <div className="relative z-10 flex items-center justify-between text-xs text-slate-500 font-mono pt-2">
-        <span>* Market benchmarks aggregated from JSearch, Adzuna, and verified Tier-1 compensation filings.</span>
-        <span className="text-[#17143F] font-bold">Updated August 2026</span>
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#7E778B] font-mono pt-2">
+        <span>* Reference ranges published for role trajectory modeling; actual offers vary by employer.</span>
+        <span className="text-[#28252D] font-medium">Reference Dataset</span>
       </div>
 
     </div>

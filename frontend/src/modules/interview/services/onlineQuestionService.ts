@@ -13,8 +13,10 @@ export interface OnlineQuestionBankResponse {
   fetchedAt: string;
   role: string;
   company: string;
+  page?: number;
   sources: QuestionSourceStatus[];
   total: number;
+  totalAvailable?: number;
   questions: InterviewQuestion[];
 }
 
@@ -44,6 +46,8 @@ export interface FetchQuestionsOptions {
   category?: string;
   difficulty?: string;
   company?: string;
+  query?: string;
+  page?: number;
   count?: number;
   refresh?: boolean;
 }
@@ -56,6 +60,8 @@ export async function fetchOnlineInterviewQuestions(
   if (options.category) params.set("category", options.category);
   if (options.difficulty) params.set("difficulty", options.difficulty);
   if (options.company) params.set("company", options.company);
+  if (options.query) params.set("query", options.query);
+  if (options.page) params.set("page", String(options.page));
   if (options.count) params.set("count", String(options.count));
   if (options.refresh) params.set("refresh", "1");
 

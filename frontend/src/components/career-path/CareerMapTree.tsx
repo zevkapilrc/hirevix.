@@ -216,10 +216,10 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
         }}
         className={`group relative rounded-2xl p-4 sm:p-5 transition-all duration-300 cursor-pointer border ${
           isCurrent
-            ? "bg-indigo-50/80 border-2 border-indigo-300 shadow-md"
+            ? "bg-indigo-50/80 border-2 border-[#E6E1EC] shadow-md"
             : active
-            ? "bg-rose-50/90 border-2 border-[#6941F5] shadow-lg ring-2 ring-[#6941F5]/20 scale-[1.02]"
-            : "bg-white border-slate-200 hover:border-rose-300 hover:bg-rose-50/30 hover:shadow-md"
+            ? "bg-rose-50/90 border-2 border-[#5F4A8B] shadow-lg ring-2 ring-[#5F4A8B]/20 scale-[1.02]"
+            : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#F2D2D2]/50 hover:bg-rose-50/30 hover:shadow-md"
         }`}
       >
         {/* Glow pill badge */}
@@ -228,56 +228,56 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
             {isCurrent ? (
               <span className="flex h-2.5 w-2.5 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-600"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-forest-900"></span>
               </span>
             ) : active ? (
               <span className="flex h-2.5 w-2.5 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#6941F5]"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#5F4A8B]"></span>
               </span>
             ) : (
               <span className="h-2 w-2 rounded-full bg-slate-300"></span>
             )}
             <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-              isCurrent ? "text-indigo-700 font-extrabold" : active ? "text-[#17143F] font-extrabold" : "text-slate-500"
+              isCurrent ? "text-[#5F4A8B] font-extrabold" : active ? "text-[#28252D] font-extrabold" : "text-[#7E778B]"
             }`}>
               {isCurrent ? "YOU ARE HERE" : node.level}
             </span>
           </div>
 
           <div className="flex items-center gap-1 font-mono text-[11px] font-bold">
-            <span className={active ? "text-[#17143F]" : isCurrent ? "text-indigo-700" : "text-emerald-700"}>
+            <span className={active ? "text-[#28252D]" : isCurrent ? "text-[#5F4A8B]" : "text-[#287A55]"}>
               {node.fitScore}% Fit
             </span>
           </div>
         </div>
 
         {/* Role Title */}
-        <h4 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight group-hover:text-[#6941F5] transition-colors">
+        <h4 className="text-base sm:text-lg font-bold text-[#28252D] tracking-tight group-hover:text-[#5F4A8B] transition-colors">
           {node.role}
         </h4>
-        <p className="text-xs text-slate-600 line-clamp-2 mt-1 leading-relaxed">
+        <p className="text-xs text-[#7E778B] line-clamp-2 mt-1 leading-relaxed">
           {node.description}
         </p>
 
         {/* Compensation & Experience Row */}
-        <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
-          <div className="flex items-center gap-1 text-slate-800 font-bold">
+        <div className="mt-3 pt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs font-mono">
+          <div className="flex items-center gap-1 text-[#575163] font-bold">
             <DollarSign size={13} className="text-emerald-600 shrink-0" />
             <span>{node.salaryIndia}</span>
           </div>
-          <span className="text-slate-500 text-[11px]">{node.experience}</span>
+          <span className="text-[#7E778B] text-[11px]">{node.experience}</span>
         </div>
 
         {/* Skills pill summary */}
         <div className="mt-2.5 flex flex-wrap gap-1">
           {node.skills.slice(0, 3).map((s) => (
-            <span key={s} className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">
+            <span key={s} className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163]">
               {s}
             </span>
           ))}
           {node.skills.length > 3 && (
-            <span className="text-[10px] font-mono px-1.5 py-0.5 text-slate-500">
+            <span className="text-[10px] font-mono px-1.5 py-0.5 text-[#7E778B]">
               +{node.skills.length - 3}
             </span>
           )}
@@ -285,8 +285,8 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
 
         {/* Active Selection Indicator */}
         {active && (
-          <div className="mt-3 py-1.5 px-3 rounded-lg bg-gradient-to-r from-rose-100 to-amber-100 border border-rose-300 text-center text-[11px] font-mono font-bold text-[#17143F] flex items-center justify-center gap-1.5">
-            <Sparkles size={12} className="text-[#17143F]" />
+          <div className="mt-3 py-1.5 px-3 rounded-lg bg-gradient-to-r from-rose-100 to-amber-100 border border-[#F2D2D2]/50 text-center text-[11px] font-mono font-bold text-[#28252D] flex items-center justify-center gap-1.5">
+            <Sparkles size={12} className="text-[#28252D]" />
             <span>ACTIVE PATH TARGET</span>
           </div>
         )}
@@ -295,35 +295,35 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
   };
 
   return (
-    <div className="relative rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 text-[#120D2B] overflow-hidden shadow-md space-y-8">
+    <div className="relative rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-10 text-[#28252D] overflow-hidden shadow-md space-y-8">
       
       {/* Subtle Background Radial Glow */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-rose-100/50 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-indigo-100/50 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Info */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#17143F] text-xs font-mono font-bold uppercase tracking-wider mb-2">
-            <Compass size={13} className="text-[#17143F] animate-spin" style={{ animationDuration: "12s" }} />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#28252D] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <Compass size={13} className="text-[#28252D] animate-spin" style={{ animationDuration: "12s" }} />
             <span>FLAGSHIP CAREER PROGRESSION RADAR</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#120D2B]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#28252D]">
             “You Are Here” Interactive Career Map
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#7E778B] mt-1 max-w-2xl">
             Live interactive tree showing your current verified coordinates and multi-branch trajectories into executive AI leadership. Click any node to recalibrate the entire page.
           </p>
         </div>
 
         {/* Selected target indicator */}
-        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3 shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-rose-100 border border-rose-200 flex items-center justify-center text-[#17143F]">
+        <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center gap-3 shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[#FDF0F0] border border-[#F2D2D2]/50 flex items-center justify-center text-[#28252D]">
             <Target size={18} />
           </div>
           <div>
-            <span className="text-[10px] text-slate-500 uppercase font-mono tracking-wider block">Active Selection</span>
-            <strong className="text-sm font-bold text-[#17143F]">{activeRole}</strong>
+            <span className="text-[10px] text-[#7E778B] uppercase font-mono tracking-wider block">Active Selection</span>
+            <strong className="text-sm font-bold text-[#28252D]">{activeRole}</strong>
           </div>
         </div>
       </div>
@@ -341,13 +341,13 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
           
           {/* Animated Connecting SVG Stem */}
           <div className="flex flex-col items-center my-2">
-            <div className="w-0.5 h-8 bg-gradient-to-b from-indigo-500 via-rose-500 to-[#5B3FD9] relative">
-              <span className="absolute top-1/2 -left-1 w-2.5 h-2.5 rounded-full bg-[#6941F5] animate-ping opacity-75"></span>
+            <div className="w-0.5 h-8 bg-gradient-to-b from-indigo-500 via-rose-500 to-[#5F4A8B] relative">
+              <span className="absolute top-1/2 -left-1 w-2.5 h-2.5 rounded-full bg-[#5F4A8B] animate-ping opacity-75"></span>
             </div>
-            <span className="text-[10px] font-mono text-slate-600 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded border border-slate-200 font-bold">
+            <span className="text-[10px] font-mono text-[#7E778B] uppercase tracking-wider bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E6E1EC] font-bold">
               3 HIGH-GROWTH PATHWAYS AVAILABLE
             </span>
-            <div className="w-0.5 h-6 bg-gradient-to-b from-[#6941F5] to-slate-300"></div>
+            <div className="w-0.5 h-6 bg-gradient-to-b from-[#5F4A8B] to-slate-300"></div>
           </div>
         </div>
 
@@ -358,7 +358,7 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
           </div>
 
           {/* Connecting Branching Grid */}
-          <div className="flex justify-around my-2 text-slate-300">
+          <div className="flex justify-around my-2 text-[#575163]">
             <div className="w-0.5 h-8 bg-slate-300"></div>
             <div className="w-0.5 h-8 bg-slate-300"></div>
             <div className="w-0.5 h-8 bg-slate-300"></div>
@@ -374,11 +374,11 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
           {/* Convergence Stem */}
           <div className="flex flex-col items-center my-4">
             <div className="w-full max-w-md h-0.5 bg-gradient-to-r from-transparent via-slate-300 to-transparent"></div>
-            <div className="w-0.5 h-8 bg-gradient-to-b from-slate-300 to-[#5B3FD9]"></div>
-            <span className="text-[10px] font-mono text-[#17143F] font-bold uppercase tracking-wider bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
+            <div className="w-0.5 h-8 bg-gradient-to-b from-slate-300 to-[#5F4A8B]"></div>
+            <span className="text-[10px] font-mono text-[#28252D] font-bold uppercase tracking-wider bg-[#FDF0F0] px-3 py-1 rounded-full border border-[#F2D2D2]/50">
               CONVERGES TO ARCHITECT LEVEL
             </span>
-            <div className="w-0.5 h-6 bg-gradient-to-b from-[#6941F5] to-rose-400"></div>
+            <div className="w-0.5 h-6 bg-gradient-to-b from-[#5F4A8B] to-rose-400"></div>
           </div>
         </div>
 
@@ -387,7 +387,7 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
           <div className="w-full max-w-lg">
             {renderNodeCard(TREE_NODES.tier3, true)}
           </div>
-          <div className="w-0.5 h-8 bg-gradient-to-b from-[#6941F5] to-amber-500 my-2"></div>
+          <div className="w-0.5 h-8 bg-gradient-to-b from-[#5F4A8B] to-amber-500 my-2"></div>
         </div>
 
         {/* TIER 4: HEAD OF AI / VP OF ENGINEERING */}
@@ -406,15 +406,15 @@ export function CareerMapTree({ activeRole, onSelectRole }: CareerMapTreeProps) 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="fixed bottom-6 right-6 z-50 max-w-sm p-4 rounded-2xl bg-white border border-slate-200 shadow-2xl text-slate-900 backdrop-blur-xl space-y-2 pointer-events-none"
+            className="fixed bottom-6 right-6 z-50 max-w-sm p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xl text-[#28252D]  space-y-2 pointer-events-none"
           >
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#17143F] font-bold">{hoveredNode.title}</span>
-              <span className="text-emerald-700 font-bold">{hoveredNode.fitScore}% Match</span>
+              <span className="text-[#28252D] font-bold">{hoveredNode.title}</span>
+              <span className="text-[#287A55] font-bold">{hoveredNode.fitScore}% Match</span>
             </div>
-            <div className="text-sm font-bold text-slate-900">{hoveredNode.role}</div>
-            <p className="text-xs text-slate-600">{hoveredNode.description}</p>
-            <div className="text-[11px] font-mono text-amber-700 font-semibold pt-1">
+            <div className="text-sm font-bold text-[#28252D]">{hoveredNode.role}</div>
+            <p className="text-xs text-[#7E778B]">{hoveredNode.description}</p>
+            <div className="text-[11px] font-mono text-[#5F4A8B] font-semibold pt-1">
               Key Milestone: {hoveredNode.keyMilestone}
             </div>
           </motion.div>

@@ -168,6 +168,11 @@ export interface InterviewQuestion {
   codeSnippet?: string;
   questionPrompt?: string;
   sourceType?: "online-github" | "online-stackexchange" | "backend-ai" | "curated";
+  provenanceLabel?:
+    | "Verified Interview Experience"
+    | "Publicly Sourced Question"
+    | "Original Hirevix Question"
+    | "AI-Generated Practice Question";
   sourceName?: string;
   sourceUrl?: string;
   fetchedAt?: string;

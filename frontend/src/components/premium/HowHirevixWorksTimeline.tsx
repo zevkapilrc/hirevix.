@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -11,7 +11,7 @@ const NODES = [
     icon: Upload,
     step: "01",
     title: "Upload resume once",
-    desc: "Drop any format. Hyrevix creates a canonical career profile you can reuse everywhere.",
+    desc: "Drop any format. Hirevix. creates a canonical career profile you can reuse everywhere.",
     accent: "from-burgundy/40 to-burgundy-dark/10",
   },
   {
@@ -62,7 +62,7 @@ export function HowHirevixWorksTimeline() {
   return (
     <section className="section-container py-20">
       <div className="max-w-4xl">
-        <Badge variant="burgundy" dot>How Hyrevix works</Badge>
+        <Badge variant="burgundy" dot>How Hirevix. works</Badge>
         <h2
           className="mt-4 font-heading font-black tracking-tight text-text-primary leading-[1.05]"
           style={{ fontSize: "clamp(2rem,4.2vw,3.3rem)" }}

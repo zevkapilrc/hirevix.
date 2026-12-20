@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
   }, []);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("hirevix@proton.me");
+    navigator.clipboard.writeText("hirevixai@gmail.com");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -69,47 +69,47 @@ export default function PrivacyPolicyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5] relative">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] font-sans selection:bg-[#E8DFF0] selection:text-[#5F4A8B] relative">
       
-      {/* ── TOP SCROLL PROGRESS INDICATOR ────────────────────────────────── */}
+      {/* â”€â”€ TOP SCROLL PROGRESS INDICATOR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-[#6941F5] z-50 origin-left"
+        className="fixed top-0 left-0 right-0 h-1 bg-[#5F4A8B] z-50 origin-left"
         style={{ scaleX }}
       />
 
       {/* STICKY NAVBAR */}
       <MarketingNavbar />
 
-      {/* ── HERO SECTION ────────────────────────────────────────────────── */}
-      <header className="relative isolate overflow-hidden pt-16 pb-12 border-b border-[#E9E2FF] bg-white">
+      {/* â”€â”€ HERO SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      <header className="relative isolate overflow-hidden pt-16 pb-12 border-b border-[#E6E1EC] bg-[#FFFFFF]">
         <HomeHeroBackdrop />
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-mono font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] text-xs font-mono font-bold uppercase tracking-widest">
             <Lock size={12} />
             <span>LEGAL</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 font-display">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[#28252D] font-display">
             Privacy Policy
           </h1>
 
-          <p className="text-base text-slate-600 font-normal max-w-2xl leading-relaxed">
-            Your privacy matters. Learn how Hyrevix collects, uses, stores and protects your information.
+          <p className="text-base text-[#7E778B] font-normal max-w-2xl leading-relaxed">
+            Your privacy matters. Learn how Hirevix. collects, uses, stores and protects your information.
           </p>
 
-          <div className="pt-2 text-xs font-mono text-slate-400">
-            Last Updated: <strong className="text-slate-700">November 2026</strong>
+          <div className="pt-2 text-xs font-mono text-[#7E778B]">
+            Last Updated: <strong className="text-[#575163]">November 2026</strong>
           </div>
         </div>
       </header>
 
-      {/* ── MAIN CONTENT CONTAINER (READING WIDTH 800PX) ───────────────────── */}
+      {/* â”€â”€ MAIN CONTENT CONTAINER (READING WIDTH 800PX) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <main id="main-content" className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
         {/* DESKTOP STICKY TABLE OF CONTENTS (4 COLS) */}
-        <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-4 p-6 rounded-3xl bg-slate-50 border border-slate-200 text-xs font-mono">
-          <h3 className="font-extrabold uppercase tracking-wider text-slate-900 text-sm border-b border-slate-200 pb-3 flex items-center gap-2">
-            <FileText size={15} className="text-[#6941F5]" /> Table of Contents
+        <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-4 p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-mono">
+          <h3 className="font-extrabold uppercase tracking-wider text-[#28252D] text-sm border-b border-[#E6E1EC] pb-3 flex items-center gap-2">
+            <FileText size={15} className="text-[#5F4A8B]" /> Table of Contents
           </h3>
 
           <nav className="space-y-1 max-h-[calc(100vh-220px)] overflow-y-auto pr-2">
@@ -121,8 +121,8 @@ export default function PrivacyPolicyPage() {
                   href={`#${sec.id}`}
                   className={`block py-1.5 px-3 rounded-xl transition-colors no-underline text-xs ${
                     active
-                      ? "bg-[#6941F5] text-white font-bold shadow-xs"
-                      : "text-slate-600 hover:text-[#6941F5] hover:bg-slate-100"
+                      ? "bg-[#5F4A8B] text-white font-bold shadow-xs"
+                      : "text-[#7E778B] hover:text-[#5F4A8B] hover:bg-[#FFFFFF]"
                   }`}
                 >
                   {sec.title}
@@ -133,17 +133,17 @@ export default function PrivacyPolicyPage() {
         </aside>
 
         {/* READING CONTENT AREA (8 COLS, MAX 800PX READABILITY) */}
-        <article className="lg:col-span-8 max-w-[800px] space-y-12 text-slate-700 text-base leading-relaxed font-normal">
+        <article className="lg:col-span-8 max-w-[800px] space-y-12 text-[#575163] text-base leading-relaxed font-normal">
           
           {/* SECTION 1 */}
-          <section id="information-we-collect" className="space-y-4 pt-2 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="information-we-collect" className="space-y-4 pt-2 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               1. Information We Collect
             </h2>
             <p>
-              Hyrevix (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) collects information that you provide directly to us when using our platform, creating an account, uploading a resume, or communicating with our team.
+              Hirevix. (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) collects information that you provide directly to us when using our platform, creating an account, uploading a resume, or communicating with our team.
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600">
+            <ul className="list-disc pl-6 space-y-2 text-[#7E778B]">
               <li><strong>Account Credentials:</strong> Name, email address, profile picture, and authentication tokens provided via Firebase / Google OAuth.</li>
               <li><strong>Resume & Career Data:</strong> Uploaded PDF, DOCX, or text files, work history, skill competencies, target roles, and education history.</li>
               <li><strong>Usage Vitals:</strong> IP addresses, browser specifications, operating system details, page interaction events, and time spent on specific modules.</li>
@@ -151,14 +151,14 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* SECTION 2 */}
-          <section id="how-we-use-your-data" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="how-we-use-your-data" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               2. How We Use Your Data
             </h2>
             <p>
               We process your data strictly to deliver, improve, and secure our career intelligence modules:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600">
+            <ul className="list-disc pl-6 space-y-2 text-[#7E778B]">
               <li>To execute 10-category ATS resume audits and generate quantified STAR bullet point rewrites.</li>
               <li>To forecast 5-year promotion trajectory roadmaps and rank live global job matches.</li>
               <li>To deliver tailored mock interview questions inside the Interview Arena.</li>
@@ -167,12 +167,12 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* SECTION 3 */}
-          <section id="resume-file-uploads" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="resume-file-uploads" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               3. Resume & File Uploads
             </h2>
             <p>
-              When you upload a resume or document to Hyrevix, the file is parsed in memory to extract text node metadata.
+              When you upload a resume or document to Hirevix., the file is parsed in memory to extract text node metadata.
             </p>
             <p>
               Your uploaded resumes are never made public, sold to third-party recruiters, or included in public search indexes without your explicit opt-in consent.
@@ -180,12 +180,12 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* SECTION 4 */}
-          <section id="ai-processing" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="ai-processing" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               4. AI Processing & Neural Privacy
             </h2>
             <p>
-              Hyrevix utilizes proprietary AI models and secure neural pipelines to analyze resume structures, score ATS compatibility, and synthesize interview scenarios.
+              Hirevix. utilizes proprietary AI models and secure neural pipelines to analyze resume structures, score ATS compatibility, and synthesize interview scenarios.
             </p>
             <p>
               Text payloads transmitted to AI processing endpoints are encrypted in transit via TLS 1.3 and processed according to enterprise privacy standards. Data passed to AI engines is never retained to train public foundational LLM models.
@@ -193,16 +193,16 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* SECTION 5 */}
-          <section id="cookies" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="cookies" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               5. Cookies &amp; Local Storage
             </h2>
             <p>
-              Hyrevix uses Strictly Necessary cookies (<code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">hirevix_session</code>, <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">hv_admin_jwt</code>, <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">hirevix_cookie_consent</code>, and NextAuth CSRF tokens) alongside workspace <code className="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> to keep sessions secure and isolate resume workspace state.
+              Hirevix. uses Strictly Necessary cookies (<code className="text-xs font-mono bg-[#FFFFFF] px-1.5 py-0.5 rounded">hirevix_session</code>, <code className="text-xs font-mono bg-[#FFFFFF] px-1.5 py-0.5 rounded">hv_admin_jwt</code>, <code className="text-xs font-mono bg-[#FFFFFF] px-1.5 py-0.5 rounded">hirevix_cookie_consent</code>, and NextAuth CSRF tokens) alongside workspace <code className="text-xs font-mono bg-[#FFFFFF] px-1.5 py-0.5 rounded">localStorage</code> to keep sessions secure and isolate resume workspace state.
             </p>
             <p>
               Optional Functional, Analytics, Performance, and Marketing cookies remain disabled by default until you explicitly grant consent via our Cookie Preference Center. You may review the exact cookie inventory in our{" "}
-              <Link href="/cookies" className="text-[#8064D8] font-semibold underline">
+              <Link href="/cookies" className="text-[#5F4A8B] font-semibold underline">
                 Cookie Policy
               </Link>{" "}
               or withdraw consent anytime.
@@ -210,21 +210,21 @@ export default function PrivacyPolicyPage() {
             <button
               type="button"
               onClick={openPreferences}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-semibold cursor-pointer border-none transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-semibold cursor-pointer border-none transition-colors"
             >
               Manage Cookie Preferences
             </button>
           </section>
 
           {/* SECTION 6 */}
-          <section id="third-party-services" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="third-party-services" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               6. Third-Party Services
             </h2>
             <p>
-              We integrate with trusted infrastructure and billing providers to operate Hyrevix reliably:
+              We integrate with trusted infrastructure and billing providers to operate Hirevix. reliably:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600">
+            <ul className="list-disc pl-6 space-y-2 text-[#7E778B]">
               <li><strong>Firebase Authentication &amp; NextAuth:</strong> Secure user identity verification and OAuth sign-in.</li>
               <li><strong>Cashfree Checkout &amp; UPI Verification:</strong> Encrypted transaction execution and verification when upgrading plans.</li>
               <li><strong>AI Inference Providers:</strong> Configured LLM endpoints (Gemini, Groq, OpenAI, OpenRouter) used strictly on demand for resume parsing and career simulations.</li>
@@ -234,21 +234,21 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* SECTION 7 */}
-          <section id="data-security" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="data-security" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               7. Data Security
             </h2>
             <p>
               We implement industry-standard administrative, physical, and technical safeguards to protect your personal information against unauthorized access, destruction, or disclosure.
             </p>
             <p>
-              All traffic between your browser and Hyrevix servers is encrypted using HTTPS and TLS 1.3 encryption protocols.
+              All traffic between your browser and Hirevix. servers is encrypted using HTTPS and TLS 1.3 encryption protocols.
             </p>
           </section>
 
           {/* SECTION 8 */}
-          <section id="data-retention" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="data-retention" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               8. Data Retention
             </h2>
             <p>
@@ -257,14 +257,14 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* SECTION 9 */}
-          <section id="user-rights" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="user-rights" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               9. User Rights & Data Control
             </h2>
             <p>
               Regardless of your location, you hold full ownership of your data:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600">
+            <ul className="list-disc pl-6 space-y-2 text-[#7E778B]">
               <li>Right to withdraw or update optional cookie and telemetry consent at any time without impacting core access.</li>
               <li>Right to access, correct, or request erasure of your personal data under applicable frameworks including India DPDPA 2023 and GDPR.</li>
               <li>Right to export stored resume files and candidate workspace records in standard formats.</li>
@@ -272,28 +272,28 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* SECTION 10 */}
-          <section id="childrens-privacy" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="childrens-privacy" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               10. Children&apos;s Privacy
             </h2>
             <p>
-              Hyrevix is designed for working professionals and job seekers over the age of 16. We do not knowingly collect personal data from individuals under 16 years of age.
+              Hirevix. is designed for working professionals and job seekers over the age of 16. We do not knowingly collect personal data from individuals under 16 years of age.
             </p>
           </section>
 
           {/* SECTION 11 */}
-          <section id="international-users" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="international-users" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               11. International Data Transfers
             </h2>
             <p>
-              If you access Hyrevix outside the United States, your information may be transferred to and processed in servers located in the US and global cloud regions in compliance with GDPR and CCPA frameworks.
+              If you access Hirevix. outside the United States, your information may be transferred to and processed in servers located in the US and global cloud regions in compliance with GDPR and CCPA frameworks.
             </p>
           </section>
 
           {/* SECTION 12 */}
-          <section id="changes-to-policy" className="space-y-4 border-b border-slate-100 pb-10">
-            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight font-display">
+          <section id="changes-to-policy" className="space-y-4 border-b border-[#E6E1EC] pb-10">
+            <h2 className="text-2xl font-extrabold text-[#28252D] tracking-tight font-display">
               12. Changes to This Policy
             </h2>
             <p>
@@ -303,23 +303,23 @@ export default function PrivacyPolicyPage() {
 
           {/* SECTION 13 */}
           <section id="contact-us" className="space-y-6 pt-4">
-            <div className="p-8 rounded-3xl bg-[#17143F] text-white space-y-4 shadow-xl border border-[#E9E2FF]/20">
-              <h2 className="text-2xl font-black tracking-tight font-display">
-                13. Contact Us & Data Requests
+            <div className="p-8 rounded-3xl bg-[#5F4A8B] text-white space-y-4 shadow-xl border border-[#7966A0]/30">
+              <h2 className="text-2xl font-black tracking-tight font-display text-white">
+                13. Contact Us &amp; Data Requests
               </h2>
-              <p className="text-xs font-mono text-slate-300">
+              <p className="text-xs font-mono text-[#E6E1EC]/90">
                 Questions about this Privacy Policy or need to submit a data erasure request?
               </p>
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
-                <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-black/30 border border-white/15 font-mono text-sm font-bold text-white">
-                  <Mail size={16} className="text-[#F0ECFF]" />
-                  <span>hirevix@proton.me</span>
+                <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#392A59] border border-[#7966A0]/35 font-mono text-sm font-bold text-white">
+                  <Mail size={16} className="text-[#7966A0]" />
+                  <span>hirevixai@gmail.com</span>
                 </div>
 
                 <button
                   onClick={handleCopyEmail}
-                  className="px-5 py-3 rounded-2xl font-bold text-xs bg-[#6941F5] hover:bg-[#5427D9] text-white border-none shadow-md cursor-pointer flex items-center gap-2 transition-all"
+                  className="px-5 py-3 rounded-2xl font-bold text-xs bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#5F4A8B] border-none shadow-md cursor-pointer flex items-center gap-2 transition-all"
                 >
                   {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedEmail ? "Email Copied!" : "Copy Email Address"}</span>
@@ -331,13 +331,13 @@ export default function PrivacyPolicyPage() {
         </article>
       </main>
 
-      {/* ── FLOATING BACK TO TOP BUTTON ─────────────────────────────────── */}
+      {/* â”€â”€ FLOATING BACK TO TOP BUTTON â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {showBackToTop && (
         <motion.button
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-40 p-3.5 rounded-full bg-[#17143F] text-white shadow-2xl hover:bg-[#6941F5] transition-colors border border-[#E9E2FF]/30 cursor-pointer"
+          className="fixed bottom-8 right-8 z-40 p-3.5 rounded-full bg-[#5F4A8B] text-white shadow-2xl hover:bg-[#392A59] transition-colors border border-[#E6E1EC]/30 cursor-pointer"
           title="Back to Top"
         >
           <ArrowUp size={18} />

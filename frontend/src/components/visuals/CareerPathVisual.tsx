@@ -11,10 +11,10 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
   const h = compact ? 220 : 320;
 
   const steps = [
-    { year: "'24", label: "Current", cx: 0.08, color: "#102844" },
+    { year: "'24", label: "Current", cx: 0.08, color: "#000000" },
     { year: "'25", label: "Jr", cx: 0.25, color: "#A22C5A" },
-    { year: "'26", label: "Mid", cx: 0.42, color: "#3D66A8" },
-    { year: "'28", label: "Sr", cx: 0.59, color: "#8B5CF6" },
+    { year: "'26", label: "Mid", cx: 0.42, color: "#5F4A8B" },
+    { year: "'28", label: "Sr", cx: 0.59, color: "#5F4A8B" },
     { year: "'30", label: "Lead", cx: 0.76, color: "#F59E0B" },
     { year: "'32", label: "Arch", cx: 0.92, color: "#22C55E" },
   ];
@@ -29,12 +29,12 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
     >
       <defs>
         <linearGradient id="cGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#102844" />
-          <stop offset="50%" stopColor="#3D66A8" />
+          <stop offset="0%" stopColor="#000000" />
+          <stop offset="50%" stopColor="#5F4A8B" />
           <stop offset="100%" stopColor="#F59E0B" />
         </linearGradient>
         <linearGradient id="cGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#102844" stopOpacity="0.15" />
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.15" />
           <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.05" />
         </linearGradient>
         <filter id="cShadow">
@@ -54,7 +54,7 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
       <circle cx="25" cy="16" r="3.5" fill="#F59E0B" />
       <circle cx="36" cy="16" r="3.5" fill="#28C840" />
 
-      <text x="48" y="20" fill="#6E6E78" fontSize="7" fontFamily="var(--font-general-sans), sans-serif">10-Year Trajectory</text>
+      <text x="48" y="20" fill="#6E6E78" fontSize="7" fontFamily="var(--font-body-text)">10-Year Trajectory</text>
 
       {/* Growth curve */}
       <path
@@ -75,7 +75,7 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
       {/* Dashed forecast line */}
       <path
         d={`M ${w * 0.92} ${h * 0.20} Q ${w * 0.97} ${h * 0.16} ${w} ${h * 0.14}`}
-        stroke="#3D66A8"
+        stroke="#5F4A8B"
         strokeWidth="1.5"
         strokeDasharray="4 3"
         strokeLinecap="round"
@@ -90,20 +90,20 @@ export default function CareerPathVisual({ className = "", compact = false }: Ca
           <g key={i}>
             <circle cx={x} cy={y} r="6" fill="#0E0E12" stroke={step.color} strokeWidth="2" />
             <circle cx={x} cy={y} r="2.5" fill={step.color} />
-            <text x={x} y={y + 20} textAnchor="middle" fill={step.color} fontSize="8" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">{step.label}</text>
-            <text x={x} y={y + 30} textAnchor="middle" fill="#6E6E78" fontSize="7" fontFamily="var(--font-general-sans), sans-serif">{step.year}</text>
+            <text x={x} y={y + 20} textAnchor="middle" fill={step.color} fontSize="8" fontWeight="bold" fontFamily="var(--font-body-text)">{step.label}</text>
+            <text x={x} y={y + 30} textAnchor="middle" fill="#6E6E78" fontSize="7" fontFamily="var(--font-body-text)">{step.year}</text>
           </g>
         );
       })}
 
       {/* Salary brackets */}
-      <text x={w * 0.08} y={h * 0.82 - 8} textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">$95K</text>
-      <text x={w * 0.42} y="132" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">$145K</text>
-      <text x={w * 0.92} y="68" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">$300K+</text>
+      <text x={w * 0.08} y={h * 0.82 - 8} textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-body-text)">$95K</text>
+      <text x={w * 0.42} y="132" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-body-text)">$145K</text>
+      <text x={w * 0.92} y="68" textAnchor="middle" fill="#6E6E78" fontSize="6" fontFamily="var(--font-body-text)">$300K+</text>
 
       {/* Bottom bar */}
       <line x1="12" y1={h - 20} x2={w - 12} y2={h - 20} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">AI-Powered Career Prediction • Salary adjusted for inflation</text>
+      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="var(--font-body-text)">AI-Powered Career Prediction • Salary adjusted for inflation</text>
     </svg>
   );
 }

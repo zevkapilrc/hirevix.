@@ -25,10 +25,10 @@ export const EnterpriseButton: React.FC<EnterpriseButtonProps> = ({
     "inline-flex items-center justify-center font-bold tracking-tight rounded-xl transition-all duration-150 cursor-pointer select-none outline-none disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]";
 
   const variantStyles = {
-    primary: "bg-[#6941F5] hover:bg-[#5E0C1C] text-white shadow-xs",
-    secondary: "bg-[#FAF0F2] hover:bg-[#F3DEE3] text-[#17143F] border border-[#6941F5]/20",
-    outline: "bg-white hover:bg-[#FAF8F8] text-[#171717] border border-[#E5D5D8] shadow-2xs",
-    ghost: "bg-transparent hover:bg-[#FAF0F2] text-[#4A3E42] hover:text-[#6941F5]",
+    primary: "bg-[#5F4A8B] hover:bg-[#5E0C1C] text-white shadow-xs",
+    secondary: "bg-[#FAF0F2] hover:bg-[#F3DEE3] text-[#28252D] border border-[#5F4A8B]/20",
+    outline: "bg-[#FFFFFF] hover:bg-[#FAF8F8] text-[#171717] border border-[#E5D5D8] shadow-2xs",
+    ghost: "bg-transparent hover:bg-[#FAF0F2] text-[#4A3E42] hover:text-[#5F4A8B]",
     danger: "bg-[#DC2626] hover:bg-[#9F1239] text-white shadow-xs",
   };
 

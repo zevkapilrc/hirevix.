@@ -4,11 +4,11 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasSummary
+  hasSummary, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function CrestTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function CrestTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "subtle" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -34,6 +34,7 @@ export function CrestTemplate({ data, theme, font, spacing }: TemplateProps) {
             {info.phone && <span>• {info.phone}</span>}
             {info.email && <span>• {info.email}</span>}
             {info.linkedin && <span>• {info.linkedin}</span>}
+            {info.github && <span>• {info.github}</span>}
             {info.portfolio && <span>• {info.portfolio}</span>}
           </div>
         </div>
@@ -141,6 +142,14 @@ export function CrestTemplate({ data, theme, font, spacing }: TemplateProps) {
             </div>
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={["summary", "experience", "achievements", "education", "skills"]}
+          headingCase={headingCase}
+          dividerStyle={dividerStyle}
+        />
       </div>
     </div>
   );

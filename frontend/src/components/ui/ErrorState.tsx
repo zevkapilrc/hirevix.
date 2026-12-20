@@ -31,10 +31,10 @@ export function ErrorState({
       <div className="w-12 h-12 rounded-full bg-[#FEF2F2] border border-[#DC2626]/25 text-[#DC2626] flex items-center justify-center mb-3">
         <AlertCircle className="w-6 h-6 stroke-[1.75]" />
       </div>
-      <h3 className="font-display font-bold text-lg text-[#1B1535]">{title}</h3>
+      <h3 className="font-display font-bold text-lg text-[#28252D]">{title}</h3>
       <p className="text-sm text-[#3B3558] max-w-md mt-1.5 leading-relaxed">{message}</p>
       {remedy && (
-        <p className="text-xs text-[#6B6585] max-w-sm mt-1 mb-5">{remedy}</p>
+        <p className="text-xs text-[#7E778B] max-w-sm mt-1 mb-5">{remedy}</p>
       )}
       {onRetry && (
         <Button

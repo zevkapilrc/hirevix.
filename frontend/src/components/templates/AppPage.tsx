@@ -39,7 +39,7 @@ export function AppPage({
     titleNode = (
       <>
         {parts[0]}
-        <span className="font-editorial italic font-normal text-violet-600 dark:text-violet-400">
+        <span className="text-[#5F4A8B]">
           {accentWord}
         </span>
         {parts[1]}
@@ -55,9 +55,9 @@ export function AppPage({
       : "max-w-7xl";
 
   return (
-    <div className={cn("min-h-screen bg-lavender-50/50 dark:bg-ink-950 text-ink-950 dark:text-white pb-20", className)}>
+    <div className={cn("min-h-screen bg-lavender-50/50 text-ink-950 pb-20", className)}>
       {/* ── Compact Header ── */}
-      <header className="border-b border-border-light dark:border-border-dark bg-white/80 dark:bg-ink-950/80 backdrop-blur-sm sticky top-[72px] z-20">
+      <header className="border-b border-border-light bg-[#FFFFFF]/80/80 backdrop-blur-sm sticky top-[72px] z-20">
         <div className={cn("mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5", maxWidthClass)}>
           {/* Breadcrumbs */}
           {breadcrumbs && breadcrumbs.length > 0 && (
@@ -72,7 +72,7 @@ export function AppPage({
                         {crumb.label}
                       </Link>
                     ) : (
-                      <span className={isLast ? "text-ink-950 dark:text-white font-semibold truncate" : ""}>
+                      <span className={isLast ? "text-ink-950 font-semibold truncate" : ""}>
                         {crumb.label}
                       </span>
                     )}
@@ -85,11 +85,11 @@ export function AppPage({
           {/* Title Row & Actions */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-tight m-0">
+              <h1 className="type-page-heading text-xl sm:text-2xl lg:text-3xl font-heading font-bold text-ink-950 tracking-tight leading-tight m-0">
                 {titleNode}
               </h1>
               {description && (
-                <p className="text-xs sm:text-sm text-ink-500 dark:text-ink-400 mt-1 leading-relaxed m-0">
+                <p className="text-xs sm:text-sm text-ink-500 mt-1 leading-relaxed m-0">
                   {description}
                 </p>
               )}

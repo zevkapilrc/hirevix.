@@ -1,12 +1,24 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import {
   ResumeData, TemplateFont, TemplateSpacing,
   TEMPLATE_THEMES, TemplateTheme
 } from "../types/template-types";
+import {
+  ensureFontsLoaded,
+  normalizeTemplateFont,
+  resolveFontCssStack,
+} from "../registry/font-library";
+import { findResumeTemplateById } from "../registry/template-registry";
+import { sanitizeBackgroundForEntitlement } from "../registry/background-library";
 import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
 import { BackgroundSvgLayer } from "./BackgroundSvgLayer";
+import {
+  useStudioEntitlement,
+  computeEffectiveShowWatermark,
+  HIREVIX_STUDIO_WATERMARK_TEXT,
+} from "@/src/modules/builder/hooks/useStudioEntitlement";
 
 // ── 15 DEDICATED TEMPLATE RENDERERS ──
 import { DoubleColumnTemplate } from "../engine/templates/DoubleColumnTemplate";
@@ -40,43 +52,7 @@ export interface ResumeTemplateRendererProps {
 }
 
 export function getFontFamilyCSS(font?: TemplateFont): string {
-  switch (font) {
-    case "Rubik":
-      return "'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    case "Bitter":
-      return "'Bitter', Georgia, Cambria, serif";
-    case "PT Serif":
-      return "'PT Serif', Georgia, Cambria, serif";
-    case "Times New Roman":
-      return "'Times New Roman', Times, 'Liberation Serif', Georgia, serif";
-    case "Georgia":
-      return "Georgia, Cambria, 'Times New Roman', Times, serif";
-    case "Merriweather":
-      return "'Merriweather', Georgia, Cambria, serif";
-    case "Source Serif":
-      return "'Source Serif 4', 'Source Serif Pro', Georgia, Cambria, serif";
-    case "Roboto":
-      return "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    case "Open Sans":
-      return "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    case "Lato":
-      return "'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    case "Plus Jakarta Sans":
-      return "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-    case "Geist":
-      return "'Geist', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif";
-    case "Outfit":
-      return "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    case "DM Sans":
-      return "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    case "Space Grotesk":
-      return "'Space Grotesk', -apple-system, BlinkMacSystemFont, monospace, sans-serif";
-    case "Sora":
-      return "'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    case "Inter":
-    default:
-      return "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-  }
+  return resolveFontCssStack(font);
 }
 
 export function getSpacingConfig(spacing: TemplateSpacing = "normal") {
@@ -117,8 +93,15 @@ export function ResumeTemplateRenderer({
     margins = "balanced",
     marginLevel = 3,
     fontSize = "standard",
+    fontWeight = 400,
     lineHeight = "normal",
     lineHeightLevel,
+    letterSpacing = "normal",
+    paragraphSpacing = "normal",
+    typographyMode = "global",
+    elementTypography = {},
+    atsSafeMode = false,
+    customBackgroundConfig = {},
     columnLayout = "two-col-left",
     columnRatio = "60-40",
     headingCase = "uppercase",
@@ -131,15 +114,80 @@ export function ResumeTemplateRenderer({
     leftSections,
     rightSections,
     customColor,
-    showWatermark = false,
+    showWatermark = true,
     signatureUrl,
     signatureType = "none",
+    selectedCanvasItem,
+    setSelectedCanvasItem,
+    customCanvasElements = [],
   } = useTemplateEngineStore();
+
+  const { isPro, watermarkText } = useStudioEntitlement();
+  const effectiveShowWatermark =
+    !isThumbnail && computeEffectiveShowWatermark(isPro, showWatermark);
+  const resolvedWatermarkText = watermarkText || HIREVIX_STUDIO_WATERMARK_TEXT;
+
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  const matchedTemplate = useMemo(() => findResumeTemplateById(templateId), [templateId]);
+
+  useEffect(() => {
+    if (isThumbnail || !rootRef.current) return;
+    const SECTION_TEXT_MAP: [RegExp, string][] = [
+      [/summary|profile|about/i, "summary"],
+      [/objective/i, "objective"],
+      [/experience|employment|work history|career/i, "experience"],
+      [/project/i, "projects"],
+      [/skill|competenc|stack|technolog/i, "skills"],
+      [/education|academic|degree/i, "education"],
+      [/certif|license/i, "certifications"],
+      [/achiev|award|honor/i, "achievements"],
+      [/language/i, "languages"],
+      [/train|course/i, "training"],
+      [/publicat|research/i, "publications"],
+      [/volunteer|communit/i, "volunteer"],
+    ];
+    const sections = rootRef.current.querySelectorAll("section");
+    sections.forEach((sec) => {
+      const explicit = sec.getAttribute("data-rearrange-section");
+      if (explicit) {
+        sec.setAttribute("data-canvas-section", explicit);
+        return;
+      }
+      const h = sec.querySelector("h2, h3");
+      const heading = (h?.textContent || "").trim();
+      if (!heading) return;
+      for (const [regex, key] of SECTION_TEXT_MAP) {
+        if (regex.test(heading)) {
+          sec.setAttribute("data-canvas-section", key);
+          break;
+        }
+      }
+    });
+  });
+  const preset = matchedTemplate?.renderPreset;
+
+  const effectiveThemeId = isThumbnail || ignoreTransientPreview
+    ? themeId || matchedTemplate?.defaultTheme || "burgundy"
+    : themeId || matchedTemplate?.defaultTheme || "burgundy";
+  const effectiveFont = normalizeTemplateFont(
+    isThumbnail && preset ? preset.defaultFont : font
+  );
+  const effectiveSpacing = isThumbnail && preset ? preset.spacing : spacing;
+  const effectiveColumnLayout = isThumbnail && preset ? preset.columnLayout : columnLayout;
+  const effectiveColumnRatio = isThumbnail && preset ? preset.columnRatio : columnRatio;
+  const effectiveHeadingCase = isThumbnail && preset ? preset.headingCase : headingCase;
+  const effectiveDividerStyle = isThumbnail && preset ? preset.dividerStyle : dividerStyle;
+  const effectiveSkillsStyle = isThumbnail && preset ? preset.skillsStyle : skillsStyle;
+  const effectiveLanguageStyle = isThumbnail && preset ? preset.languageStyle : languageStyle;
+  const effectiveHeaderAlignment = isThumbnail && preset ? preset.headerAlignment : headerAlignment;
+  const effectiveThumbnailBg =
+    isThumbnail && preset?.backgroundPattern ? preset.backgroundPattern : "plain";
 
   // Theme Resolver with robust fallbacks & customColor override
   const theme: TemplateTheme = useMemo(() => {
-    const baseTheme = TEMPLATE_THEMES[themeId] || TEMPLATE_THEMES.burgundy;
-    if (customColor) {
+    const baseTheme = TEMPLATE_THEMES[effectiveThemeId] || TEMPLATE_THEMES.burgundy;
+    if (customColor && !isThumbnail) {
       return {
         ...baseTheme,
         primary: customColor,
@@ -147,10 +195,20 @@ export function ResumeTemplateRenderer({
       };
     }
     return baseTheme;
-  }, [themeId, customColor]);
+  }, [effectiveThemeId, customColor, isThumbnail]);
 
-  const fontFamilyStyle = useMemo(() => getFontFamilyCSS(font), [font]);
-  const spc = useMemo(() => getSpacingConfig(spacing), [spacing]);
+  const fontFamilyStyle = useMemo(() => getFontFamilyCSS(effectiveFont), [effectiveFont]);
+  const spc = useMemo(() => getSpacingConfig(effectiveSpacing), [effectiveSpacing]);
+
+  useEffect(() => {
+    const fontsToEnsure: TemplateFont[] = [effectiveFont];
+    if (!isThumbnail && typographyMode === "advanced" && elementTypography) {
+      Object.values(elementTypography).forEach((cfg) => {
+        if (cfg?.fontFamily) fontsToEnsure.push(cfg.fontFamily);
+      });
+    }
+    ensureFontsLoaded(fontsToEnsure);
+  }, [effectiveFont, isThumbnail, typographyMode, elementTypography]);
 
   // Dynamic font sizing multiplier (applied cleanly across px & Tailwind classes via --rf)
   const rfScale = useMemo(() => {
@@ -186,26 +244,28 @@ export function ResumeTemplateRenderer({
     return map[marginLevel] || (margins === "narrow" ? "20px" : margins === "wide" ? "42px" : "30px");
   }, [marginLevel, margins]);
 
-  // Render Component Mapping for all 15 Templates
+  // Render Component Mapping for all 55+ Templates (15 Base Engines + 40 Preset Templates)
   const renderTemplateComponent = () => {
     const props = {
       data,
       theme,
-      font,
-      spacing,
+      font: effectiveFont,
+      spacing: effectiveSpacing,
       pageNumber,
-      columnLayout,
-      columnRatio,
-      headingCase,
-      dividerStyle,
-      skillsStyle,
-      languageStyle,
-      headerAlignment,
+      columnLayout: effectiveColumnLayout,
+      columnRatio: effectiveColumnRatio,
+      headingCase: effectiveHeadingCase,
+      dividerStyle: effectiveDividerStyle,
+      skillsStyle: effectiveSkillsStyle,
+      languageStyle: effectiveLanguageStyle,
+      headerAlignment: effectiveHeaderAlignment,
       leftSections,
       rightSections,
     };
 
-    switch (templateId) {
+    const resolvedKey = preset?.baseRenderer || templateId;
+
+    switch (resolvedKey) {
       // 01. Double Column / Professional / Two-Column
       case "double-column":
       case "hirevix-two-column":
@@ -321,9 +381,10 @@ export function ResumeTemplateRenderer({
             transformOrigin: "top left",
             fontFamily: fontFamilyStyle,
           }}
-          className={`bg-white text-[#171717] ${spc.fontSizeClass}`}
+          className={`relative overflow-hidden bg-white text-[#171717] ${spc.fontSizeClass}`}
         >
-          {renderTemplateComponent()}
+          <BackgroundSvgLayer pattern={effectiveThumbnailBg} primaryColor={theme.primary} />
+          <div className="relative z-10">{renderTemplateComponent()}</div>
         </div>
       </div>
     );
@@ -332,31 +393,80 @@ export function ResumeTemplateRenderer({
   const isContinuationPage = pageNumber > 1;
   const isLastPage = pageNumber === totalPages;
 
+  const rawBackground =
+    atsSafeMode
+      ? "plain"
+      : !ignoreTransientPreview && previewBackgroundPattern
+        ? previewBackgroundPattern
+        : backgroundPattern;
   const effectiveBackground =
-    !ignoreTransientPreview && previewBackgroundPattern
-      ? previewBackgroundPattern
-      : backgroundPattern;
+    !isThumbnail && previewBackgroundPattern
+      ? sanitizeBackgroundForEntitlement(rawBackground, true) // Transient locked preview allowed strictly on canvas preview
+      : atsSafeMode
+      ? "plain"
+      : sanitizeBackgroundForEntitlement(rawBackground, isPro);
+
+  const letterSpacingCss =
+    letterSpacing === "tight" ? "-0.015em" : letterSpacing === "wide" ? "0.025em" : "0em";
+  const paragraphGapPx =
+    paragraphSpacing === "compact" ? 4 : paragraphSpacing === "relaxed" ? 10 : 6;
+
+  const isAdv = !isThumbnail && typographyMode === "advanced";
+  const nameCfg = isAdv ? elementTypography?.nameHeader : undefined;
+  const headlineCfg = isAdv ? elementTypography?.headline : undefined;
+  const secCfg = isAdv ? elementTypography?.sectionHeading : undefined;
+  const bodyCfg = isAdv ? elementTypography?.body : undefined;
+  const jobCfg = isAdv ? elementTypography?.jobTitle : undefined;
+  const companyCfg = isAdv ? elementTypography?.companyName : undefined;
+  const skillsCfg = isAdv ? elementTypography?.skills : undefined;
+  const contactCfg = isAdv ? elementTypography?.contact : undefined;
+  const datesCfg = isAdv ? elementTypography?.dates : undefined;
+
+  const activeBodyFont = bodyCfg?.fontFamily ? resolveFontCssStack(bodyCfg.fontFamily) : fontFamilyStyle;
+  const activeBodyWeight = bodyCfg?.fontWeight ?? fontWeight ?? 400;
+  const activeNameFont = nameCfg?.fontFamily ? resolveFontCssStack(nameCfg.fontFamily) : fontFamilyStyle;
+  const activeHeadlineFont = headlineCfg?.fontFamily ? resolveFontCssStack(headlineCfg.fontFamily) : fontFamilyStyle;
+  const activeSectionFont = secCfg?.fontFamily ? resolveFontCssStack(secCfg.fontFamily) : fontFamilyStyle;
+  const activeJobFont = jobCfg?.fontFamily ? resolveFontCssStack(jobCfg.fontFamily) : activeBodyFont;
+  const activeCompanyFont = companyCfg?.fontFamily ? resolveFontCssStack(companyCfg.fontFamily) : activeBodyFont;
+  const activeSkillsFont = skillsCfg?.fontFamily ? resolveFontCssStack(skillsCfg.fontFamily) : activeBodyFont;
+  const activeContactFont = contactCfg?.fontFamily ? resolveFontCssStack(contactCfg.fontFamily) : activeBodyFont;
+  const activeDatesFont = datesCfg?.fontFamily ? resolveFontCssStack(datesCfg.fontFamily) : activeBodyFont;
 
   return (
     <div
+      ref={rootRef}
       id={pageNumber === 1 ? "hirevix-resume-print-canvas" : `hirevix-resume-print-canvas-p${pageNumber}`}
       data-col-layout={columnLayout}
+      data-header-align={effectiveHeaderAlignment}
+      data-resume-paper="true"
       data-has-bg={effectiveBackground !== "plain" ? "true" : "false"}
-      className={`resume-print-page bg-white mx-auto transition-all relative overflow-hidden flex flex-col justify-between ${
+      data-watermark-visible={effectiveShowWatermark ? "true" : "false"}
+      className={`resume-print-page hirevix-paper-preserve bg-white mx-auto transition-all relative overflow-hidden flex flex-col justify-between ${
         isContinuationPage ? "resume-page-continuation" : ""
       } ${className}`}
       style={{
         width: "794px",
         maxWidth: "794px",
         minHeight: "1123px",
-        padding: marginPaddingPx,
-        fontFamily: fontFamilyStyle,
+        paddingTop: marginPaddingPx,
+        paddingLeft: marginPaddingPx,
+        paddingRight: marginPaddingPx,
+        paddingBottom: effectiveShowWatermark ? "16px" : marginPaddingPx,
+        fontFamily: activeBodyFont,
+        fontWeight: activeBodyWeight,
         fontSize: fontSizeStyle,
-        lineHeight: lineHeightVal,
+        lineHeight: bodyCfg?.lineHeight || lineHeightVal,
+        letterSpacing: letterSpacingCss,
       }}
     >
-      {/* Dedicated 50% opacity background SVG/pattern strictly inside the A4 sheet */}
-      <BackgroundSvgLayer pattern={effectiveBackground} primaryColor={theme.primary} />
+      {/* Dedicated background artwork strictly inside the A4 sheet */}
+      <BackgroundSvgLayer
+        pattern={effectiveBackground}
+        primaryColor={theme.primary}
+        customConfig={isThumbnail ? undefined : customBackgroundConfig}
+        atsSafeMode={atsSafeMode}
+      />
 
       <style
         dangerouslySetInnerHTML={{
@@ -365,18 +475,97 @@ export function ResumeTemplateRenderer({
           --rf: ${rfScale};
           --resume-accent: ${theme.primary};
         }
-        .resume-print-page h1,
-        .resume-print-page h2,
+        .resume-print-page p,
+        .resume-print-page li {
+          font-family: ${activeBodyFont};
+          font-weight: ${activeBodyWeight};
+          margin-bottom: ${paragraphGapPx}px;
+        }
+        .resume-print-page h1 {
+          font-family: ${activeNameFont} !important;
+          ${nameCfg?.fontWeight ? `font-weight: ${nameCfg.fontWeight} !important;` : ""}
+          ${nameCfg?.sizeOffsetPx ? `font-size: calc((26px + ${nameCfg.sizeOffsetPx}px) * ${rfScale}) !important;` : ""}
+          ${nameCfg?.color ? `color: ${nameCfg.color} !important;` : ""}
+          ${nameCfg?.textTransform ? `text-transform: ${nameCfg.textTransform} !important;` : ""}
+        }
+        .resume-print-page header p:first-of-type {
+          font-family: ${activeHeadlineFont} !important;
+          ${headlineCfg?.fontWeight ? `font-weight: ${headlineCfg.fontWeight} !important;` : ""}
+          ${headlineCfg?.color ? `color: ${headlineCfg.color} !important;` : ""}
+        }
+        .resume-print-page h2 {
+          font-family: ${activeSectionFont} !important;
+          ${secCfg?.fontWeight ? `font-weight: ${secCfg.fontWeight} !important;` : ""}
+          ${secCfg?.textTransform ? `text-transform: ${secCfg.textTransform} !important;` : ""}
+          ${secCfg?.color ? `color: ${secCfg.color} !important;` : ""}
+        }
         .resume-print-page h3 {
-          font-family: ${fontFamilyStyle} !important;
+          font-family: ${activeJobFont} !important;
+          ${jobCfg?.fontWeight ? `font-weight: ${jobCfg.fontWeight} !important;` : ""}
+          ${jobCfg?.color ? `color: ${jobCfg.color} !important;` : ""}
+        }
+        .resume-print-page [data-resume-company="true"],
+        .resume-print-page .font-semibold.text-slate-700,
+        .resume-print-page .font-medium.text-gray-600 {
+          font-family: ${activeCompanyFont};
+          ${companyCfg?.fontWeight ? `font-weight: ${companyCfg.fontWeight};` : ""}
+        }
+        .resume-print-page [data-resume-skills="true"],
+        .resume-print-page .skill-pill,
+        .resume-print-page .badge-skill {
+          font-family: ${activeSkillsFont};
+          ${skillsCfg?.fontWeight ? `font-weight: ${skillsCfg.fontWeight};` : ""}
+        }
+        .resume-print-page header a,
+        .resume-print-page header [data-resume-contact="true"] {
+          font-family: ${activeContactFont};
+          ${contactCfg?.fontWeight ? `font-weight: ${contactCfg.fontWeight};` : ""}
+        }
+        .resume-print-page .font-mono,
+        .resume-print-page time,
+        .resume-print-page [data-resume-dates="true"] {
+          font-family: ${activeDatesFont};
+          ${datesCfg?.fontWeight ? `font-weight: ${datesCfg.fontWeight};` : ""}
         }
         .resume-print-page h2:not(.text-white):not(.text-amber-300) {
-          color: ${theme.primary} !important;
+          color: ${secCfg?.color || theme.primary} !important;
+        }
+        ${
+          customBackgroundConfig?.dividerColor && !atsSafeMode
+            ? `.resume-print-page h2, .resume-print-page hr, .resume-print-page [data-resume-divider="true"] { border-color: ${customBackgroundConfig.dividerColor} !important; }`
+            : ""
+        }
+        ${Object.entries(customBackgroundConfig?.sectionBackgrounds || {})
+          .filter(([, bg]) => bg && bg !== "transparent")
+          .map(
+            ([secKey, bg]) => `
+        .resume-print-page [data-canvas-section="${secKey}"] {
+          background-color: ${bg} !important;
+          border-radius: 6px;
+          padding: 6px 8px;
+        }`
+          )
+          .join("\n")}
+        @media screen {
+          .resume-print-page section[data-canvas-section]:hover {
+            outline: 1px dashed rgba(95, 74, 139, 0.35);
+            outline-offset: 2px;
+            border-radius: 4px;
+          }
+          ${
+            !isThumbnail && selectedCanvasItem?.sectionKey
+              ? `.resume-print-page [data-canvas-section="${selectedCanvasItem.sectionKey}"] {
+                  outline: 1.5px solid #5F4A8B !important;
+                  outline-offset: 3px;
+                  border-radius: 4px;
+                }`
+              : ""
+          }
         }
         .resume-print-page[data-has-bg="true"] .bg-white,
         .resume-print-page[data-has-bg="true"] .bg-\\[\\#FAF9F7\\],
         .resume-print-page[data-has-bg="true"] .bg-\\[\\#F8FAFC\\] {
-          background-color: rgba(255, 255, 255, 0.65) !important;
+          background-color: rgba(255, 255, 255, 0.72) !important;
         }
         .resume-print-page .text-xs { font-size: calc(11.5px * ${rfScale}) !important; }
         .resume-print-page .text-sm { font-size: calc(13.5px * ${rfScale}) !important; }
@@ -401,36 +590,46 @@ export function ResumeTemplateRenderer({
           grid-column: 1 / -1 !important;
           order: 0 !important;
         }
-        .resume-print-page[data-col-layout="two-col-left"] .md\\:grid-cols-12 {
+        .resume-print-page:not([data-col-layout="single"]) .md\\:grid-cols-12 {
           display: grid !important;
-          grid-template-columns: 6.2fr 3.8fr !important;
+          grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
         }
-        .resume-print-page[data-col-layout="two-col-left"] .md\\:grid-cols-12 > :first-child {
-          grid-column: auto !important;
-          order: 1 !important;
+        .resume-print-page:not([data-col-layout="single"]) .md\\:col-span-4 { grid-column: span 4 / span 4 !important; }
+        .resume-print-page:not([data-col-layout="single"]) .md\\:col-span-5 { grid-column: span 5 / span 5 !important; }
+        .resume-print-page:not([data-col-layout="single"]) .md\\:col-span-7 { grid-column: span 7 / span 7 !important; }
+        .resume-print-page:not([data-col-layout="single"]) .md\\:col-span-8 { grid-column: span 8 / span 8 !important; }
+        .resume-print-page[data-header-align="center"] header:not(.resume-continuation-header) {
+          text-align: center !important;
+          flex-direction: column !important;
+          align-items: center !important;
         }
-        .resume-print-page[data-col-layout="two-col-left"] .md\\:grid-cols-12 > :last-child {
-          grid-column: auto !important;
-          order: 2 !important;
+        .resume-print-page[data-header-align="center"] header:not(.resume-continuation-header) > div,
+        .resume-print-page[data-header-align="center"] header:not(.resume-continuation-header) .flex {
+          justify-content: center !important;
+          text-align: center !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
         }
-        .resume-print-page[data-col-layout="two-col-balanced"] .md\\:grid-cols-12 {
-          display: grid !important;
-          grid-template-columns: 1fr 1fr !important;
+        .resume-print-page[data-header-align="right"] header:not(.resume-continuation-header) {
+          text-align: right !important;
+          align-items: flex-end !important;
         }
-        .resume-print-page[data-col-layout="two-col-balanced"] .md\\:grid-cols-12 > * {
-          grid-column: auto !important;
+        .resume-print-page[data-header-align="right"] header:not(.resume-continuation-header).flex {
+          flex-direction: row-reverse !important;
         }
-        .resume-print-page[data-col-layout="two-col-right"] .md\\:grid-cols-12 {
-          display: grid !important;
-          grid-template-columns: 3.8fr 6.2fr !important;
+        .resume-print-page[data-header-align="right"] header:not(.resume-continuation-header) > div,
+        .resume-print-page[data-header-align="right"] header:not(.resume-continuation-header) .flex {
+          justify-content: flex-end !important;
+          text-align: right !important;
         }
-        .resume-print-page[data-col-layout="two-col-right"] .md\\:grid-cols-12 > :first-child {
-          grid-column: auto !important;
-          order: 2 !important;
+        .resume-print-page[data-header-align="left"] header:not(.resume-continuation-header) {
+          text-align: left !important;
+          align-items: flex-start !important;
         }
-        .resume-print-page[data-col-layout="two-col-right"] .md\\:grid-cols-12 > :last-child {
-          grid-column: auto !important;
-          order: 1 !important;
+        .resume-print-page[data-header-align="left"] header:not(.resume-continuation-header) > div:not(.justify-between),
+        .resume-print-page[data-header-align="left"] header:not(.resume-continuation-header) .flex:not(.justify-between) {
+          justify-content: flex-start !important;
+          text-align: left !important;
         }
         .resume-page-continuation header:not(.resume-continuation-header) {
           display: none !important;
@@ -470,7 +669,11 @@ export function ResumeTemplateRenderer({
             page-break-after: avoid !important;
             break-after: avoid !important;
           }
-          section, .break-inside-avoid {
+          .resume-print-page h2, .resume-print-page h3 {
+            break-after: avoid !important;
+            page-break-after: avoid !important;
+          }
+          .break-inside-avoid, .resume-print-page li {
             break-inside: avoid !important;
             page-break-inside: avoid !important;
           }
@@ -506,6 +709,40 @@ export function ResumeTemplateRenderer({
 
         {renderTemplateComponent()}
 
+        {/* Free-form Decorative Callout Badges (Automatically omitted in ATS-Safe mode & thumbnails) */}
+        {!isThumbnail && !atsSafeMode && pageNumber === 1 && customCanvasElements.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2 items-center" data-canvas-free-group="true">
+            {customCanvasElements.map((blk) => {
+              const isSelected = selectedCanvasItem?.kind === "customBlock" && selectedCanvasItem.id === blk.id;
+              return (
+                <div
+                  key={blk.id}
+                  data-canvas-block={blk.id}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedCanvasItem({
+                      kind: "customBlock",
+                      id: blk.id,
+                      label: blk.text || "Callout Badge",
+                    });
+                  }}
+                  style={{
+                    backgroundColor: blk.bgColor || "#F4F0FA",
+                    color: blk.accentColor || theme.primary,
+                    fontSize: `${blk.fontSizePx || 11}px`,
+                    borderColor: isSelected ? "#5F4A8B" : `${blk.accentColor || theme.primary}35`,
+                  }}
+                  className={`px-2.5 py-1 rounded-md border font-semibold cursor-pointer transition-all ${
+                    isSelected ? "ring-2 ring-[#5F4A8B]/40 print:ring-0" : ""
+                  }`}
+                >
+                  {blk.text}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
         {/* Page 1 Continuation Hint (When multi-page) */}
         {!isLastPage && (
           <div className="mt-6 pt-3 border-t border-dashed border-gray-200 flex items-center justify-between text-[10px] text-gray-400 font-medium select-none print:hidden">
@@ -528,18 +765,28 @@ export function ResumeTemplateRenderer({
             </span>
           </div>
         )}
-
-        {/* Hyrevix Studio Subtle Branding Footer */}
-        {isLastPage && showWatermark && (
-          <div
-            data-testid="resume-branding-footer"
-            className="mt-8 pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"
-          >
-            <span>Made in Hyrevix Studio</span>
-            <span>Page {pageNumber} of {totalPages}</span>
-          </div>
-        )}
       </div>
+
+      {/* Authoritative Bottom Page Footer & Hirevix Studio Watermark */}
+      {(effectiveShowWatermark || totalPages > 1) && (
+        <footer
+          data-testid={effectiveShowWatermark ? "resume-watermark-footer" : "resume-page-number-footer"}
+          data-watermark-locked={!isPro ? "true" : "false"}
+          className="relative z-10 mt-4 pt-2 border-t border-[#E5E7EB]/85 flex items-center justify-between text-[9.5px] tracking-[0.06em] text-[#64748B] select-none shrink-0"
+        >
+          <span className="font-medium text-[#64748B]">
+            {totalPages > 1 ? `Page ${pageNumber} of ${totalPages}` : ""}
+          </span>
+          {effectiveShowWatermark && (
+            <span
+              data-testid="resume-watermark-text"
+              className="font-semibold text-[#475569] tracking-[0.05em]"
+            >
+              {resolvedWatermarkText}
+            </span>
+          )}
+        </footer>
+      )}
     </div>
   );
 }

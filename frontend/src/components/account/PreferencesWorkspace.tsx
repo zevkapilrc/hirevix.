@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -17,6 +17,7 @@ import {
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
 import { AccountHubNav } from "./AccountHubNav";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
@@ -177,22 +178,22 @@ export function PreferencesWorkspace() {
 
         <div className="space-y-8">
           {/* Header */}
-          <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs">
+          <section className="relative isolate overflow-hidden rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-8 shadow-2xs">
             <HomeHeroBackdrop />
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                <h1 className="text-2xl sm:text-3xl font-bold text-[#28252D] tracking-tight m-0">
                   Career &amp; Job Search Preferences
                 </h1>
-                <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
-                  Calibrate your target roles, preferred locations, work mode, and alert frequency across Hyrevix matching engines.
+                <p className="text-xs sm:text-sm text-[#575163] mt-1 m-0 max-w-2xl">
+                  Calibrate your target roles, preferred locations, work mode, and alert frequency across Hirevix. matching engines.
                 </p>
               </div>
               <Link
                 href="/notifications"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] hover:text-[#6941F5] no-underline shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:text-[#5F4A8B] no-underline shrink-0"
               >
-                <Bell className="w-3.5 h-3.5 text-[#6941F5]" />
+                <Bell className="w-3.5 h-3.5 text-[#5F4A8B]" />
                 <span>Notification Channels</span>
               </Link>
             </div>
@@ -202,17 +203,17 @@ export function PreferencesWorkspace() {
             {/* Left Form (7 cols): Career & Workplace Targeting */}
             <form
               onSubmit={handleSaveCareerPreferences}
-              className="lg:col-span-7 p-6 sm:p-8 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-6 text-xs"
+              className="lg:col-span-7 p-6 sm:p-8 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-6 text-xs"
             >
-              <div className="flex items-center gap-2.5 pb-3 border-b border-[#F0ECFF]">
-                <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center">
+              <div className="flex items-center gap-2.5 pb-3 border-b border-[#E8DFF0]">
+                <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center">
                   <Briefcase className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#17143F] m-0">
+                  <h2 className="text-base font-bold text-[#28252D] m-0">
                     Role, Industry &amp; Workplace Preferences
                   </h2>
-                  <p className="text-[11px] text-[#51607A] m-0">
+                  <p className="text-[11px] text-[#575163] m-0">
                     Stored in your career profile to rank job openings and roadmaps.
                   </p>
                 </div>
@@ -220,7 +221,7 @@ export function PreferencesWorkspace() {
 
               {/* Target Roles */}
               <div className="space-y-2">
-                <label className="font-semibold text-[#17143F] block">
+                <label className="font-semibold text-[#28252D] block">
                   Target Roles
                 </label>
                 <div className="flex gap-2">
@@ -237,7 +238,7 @@ export function PreferencesWorkspace() {
                       }
                     }}
                     placeholder="e.g. Full-Stack Engineer, Platform Architect"
-                    className="flex-1 p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    className="flex-1 p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                   <button
                     type="button"
@@ -246,7 +247,7 @@ export function PreferencesWorkspace() {
                         setNewRole("")
                       )
                     }
-                    className="px-4 py-2 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] font-semibold cursor-pointer"
                   >
                     Add
                   </button>
@@ -256,7 +257,7 @@ export function PreferencesWorkspace() {
                     {targetRoles.map((r) => (
                       <span
                         key={r}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F] font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] font-medium"
                       >
                         <span>{r}</span>
                         <button
@@ -264,7 +265,7 @@ export function PreferencesWorkspace() {
                           onClick={() =>
                             removeItem(r, targetRoles, setTargetRoles)
                           }
-                          className="text-[#51607A] hover:text-[#DC2626] bg-transparent border-none cursor-pointer p-0"
+                          className="text-[#575163] hover:text-[#DC2626] bg-transparent border-none cursor-pointer p-0"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -276,7 +277,7 @@ export function PreferencesWorkspace() {
 
               {/* Preferred Industries */}
               <div className="space-y-2">
-                <label className="font-semibold text-[#17143F] block">
+                <label className="font-semibold text-[#28252D] block">
                   Preferred Industries
                 </label>
                 <div className="flex gap-2">
@@ -293,7 +294,7 @@ export function PreferencesWorkspace() {
                       }
                     }}
                     placeholder="e.g. FinTech, Cloud Infrastructure, Healthcare Tech"
-                    className="flex-1 p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    className="flex-1 p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                   <button
                     type="button"
@@ -302,7 +303,7 @@ export function PreferencesWorkspace() {
                         setNewIndustry("")
                       )
                     }
-                    className="px-4 py-2 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] font-semibold cursor-pointer"
                   >
                     Add
                   </button>
@@ -312,7 +313,7 @@ export function PreferencesWorkspace() {
                     {industries.map((ind) => (
                       <span
                         key={ind}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F] font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] font-medium"
                       >
                         <span>{ind}</span>
                         <button
@@ -320,7 +321,7 @@ export function PreferencesWorkspace() {
                           onClick={() =>
                             removeItem(ind, industries, setIndustries)
                           }
-                          className="text-[#51607A] hover:text-[#DC2626] bg-transparent border-none cursor-pointer p-0"
+                          className="text-[#575163] hover:text-[#DC2626] bg-transparent border-none cursor-pointer p-0"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -332,7 +333,7 @@ export function PreferencesWorkspace() {
 
               {/* Work Mode */}
               <div className="space-y-2">
-                <label className="font-semibold text-[#17143F] block">
+                <label className="font-semibold text-[#28252D] block">
                   Preferred Work Arrangement
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -344,8 +345,8 @@ export function PreferencesWorkspace() {
                         onClick={() => setPreferredWorkMode(mode)}
                         className={`py-2.5 px-3 rounded-xl font-semibold transition-all cursor-pointer ${
                           preferredWorkMode === mode
-                            ? "bg-[#6941F5] text-white border border-[#6941F5] shadow-xs"
-                            : "bg-[#FAF8FF] text-[#51607A] hover:text-[#17143F] border border-[#E9E2FF]"
+                            ? "bg-[#5F4A8B] text-white border border-[#5F4A8B] shadow-xs"
+                            : "bg-[#FFFFFF] text-[#575163] hover:text-[#28252D] border border-[#E6E1EC]"
                         }`}
                       >
                         {mode}
@@ -357,7 +358,7 @@ export function PreferencesWorkspace() {
 
               {/* Preferred Locations */}
               <div className="space-y-2">
-                <label className="font-semibold text-[#17143F] block">
+                <label className="font-semibold text-[#28252D] block">
                   Preferred Job Locations
                 </label>
                 <div className="flex gap-2">
@@ -377,7 +378,7 @@ export function PreferencesWorkspace() {
                       }
                     }}
                     placeholder="e.g. Bengaluru, Mumbai, Remote"
-                    className="flex-1 p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    className="flex-1 p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                   <button
                     type="button"
@@ -389,7 +390,7 @@ export function PreferencesWorkspace() {
                         () => setNewLocation("")
                       )
                     }
-                    className="px-4 py-2 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] font-semibold cursor-pointer"
                   >
                     Add
                   </button>
@@ -399,9 +400,9 @@ export function PreferencesWorkspace() {
                     {preferredLocations.map((loc) => (
                       <span
                         key={loc}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F] font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] font-medium"
                       >
-                        <MapPin className="w-3 h-3 text-[#6941F5]" />
+                        <MapPin className="w-3 h-3 text-[#5F4A8B]" />
                         <span>{loc}</span>
                         <button
                           type="button"
@@ -412,7 +413,7 @@ export function PreferencesWorkspace() {
                               setPreferredLocations
                             )
                           }
-                          className="text-[#51607A] hover:text-[#DC2626] bg-transparent border-none cursor-pointer p-0"
+                          className="text-[#575163] hover:text-[#DC2626] bg-transparent border-none cursor-pointer p-0"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -425,14 +426,14 @@ export function PreferencesWorkspace() {
               {/* Target Compensation & Relocation */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-[#17143F] block">
+                  <label className="font-semibold text-[#28252D] block">
                     Target Compensation Range
                   </label>
                   <div className="flex gap-2">
                     <select
                       value={salaryCurrency}
                       onChange={(e) => setSalaryCurrency(e.target.value)}
-                      className="p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F]"
+                      className="p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
                     >
                       <option value="INR">INR (₹)</option>
                       <option value="USD">USD ($)</option>
@@ -444,31 +445,30 @@ export function PreferencesWorkspace() {
                       value={targetSalary}
                       onChange={(e) => setTargetSalary(e.target.value)}
                       placeholder="e.g. 18 – 24 LPA or 140k"
-                      className="flex-1 p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F]"
+                      className="flex-1 p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-end">
-                  <label className="w-full p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between cursor-pointer">
-                    <span className="font-semibold text-[#17143F]">
+                  <div className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between">
+                    <span className="font-semibold text-[#28252D]">
                       Open to Relocation
                     </span>
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={openToRelocation}
                       onChange={(e) => setOpenToRelocation(e.target.checked)}
-                      className="w-4 h-4 accent-[#6941F5] cursor-pointer"
+                      aria-label="Open to Relocation"
                     />
-                  </label>
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end border-t border-[#F0ECFF]">
+              <div className="pt-2 flex justify-end border-t border-[#E8DFF0]">
                 <button
                   type="submit"
                   disabled={savingWork}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white font-semibold shadow-xs cursor-pointer border-none disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-semibold shadow-xs cursor-pointer border-none disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>
@@ -481,30 +481,30 @@ export function PreferencesWorkspace() {
             {/* Right Form (5 cols): Alert & Delivery Thresholds */}
             <form
               onSubmit={handleSaveDeliveryPreferences}
-              className="lg:col-span-5 p-6 sm:p-8 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-5 text-xs"
+              className="lg:col-span-5 p-6 sm:p-8 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-5 text-xs"
             >
-              <div className="flex items-center gap-2.5 pb-3 border-b border-[#F0ECFF]">
-                <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center">
+              <div className="flex items-center gap-2.5 pb-3 border-b border-[#E8DFF0]">
+                <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center">
                   <Sliders className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#17143F] m-0">
+                  <h2 className="text-base font-bold text-[#28252D] m-0">
                     Alert Thresholds &amp; Quiet Hours
                   </h2>
-                  <p className="text-[11px] text-[#51607A] m-0">
+                  <p className="text-[11px] text-[#575163] m-0">
                     Controls how job digests and alerts are dispatched.
                   </p>
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#17143F] block">
+                <label className="font-semibold text-[#28252D] block">
                   Job Digest Cadence
                 </label>
                 <select
                   value={digestFreq}
                   onChange={(e) => setDigestFreq(e.target.value as any)}
-                  className="w-full p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F]"
+                  className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
                 >
                   <option value="Instant">Instant (As matches appear)</option>
                   <option value="Daily">Daily Summary</option>
@@ -514,9 +514,9 @@ export function PreferencesWorkspace() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#17143F] flex justify-between">
+                <label className="font-semibold text-[#28252D] flex justify-between">
                   <span>Minimum Match Threshold</span>
-                  <span className="font-mono text-[#6941F5]">
+                  <span className="font-mono text-[#5F4A8B]">
                     {minMatchThreshold}%
                   </span>
                 </label>
@@ -529,15 +529,15 @@ export function PreferencesWorkspace() {
                   onChange={(e) =>
                     setMinMatchThreshold(Number(e.target.value))
                   }
-                  className="w-full accent-[#6941F5] cursor-pointer"
+                  className="w-full accent-[#5F4A8B] cursor-pointer"
                 />
-                <span className="text-[11px] text-[#51607A] block">
+                <span className="text-[11px] text-[#575163] block">
                   Only notify when role overlap exceeds {minMatchThreshold}%.
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#17143F] block">
+                <label className="font-semibold text-[#28252D] block">
                   Maximum Daily Job Alerts
                 </label>
                 <input
@@ -546,43 +546,43 @@ export function PreferencesWorkspace() {
                   max={20}
                   value={maxDailyAlerts}
                   onChange={(e) => setMaxDailyAlerts(Number(e.target.value) || 1)}
-                  className="w-full p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F]"
+                  className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-semibold text-[#17143F] block">
+                  <label className="font-semibold text-[#28252D] block">
                     Quiet Hours Start
                   </label>
                   <input
                     type="time"
                     value={quietStart}
                     onChange={(e) => setQuietStart(e.target.value)}
-                    className="w-full p-2 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F]"
+                    className="w-full p-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-semibold text-[#17143F] block">
+                  <label className="font-semibold text-[#28252D] block">
                     Quiet Hours End
                   </label>
                   <input
                     type="time"
                     value={quietEnd}
                     onChange={(e) => setQuietEnd(e.target.value)}
-                    className="w-full p-2 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F]"
+                    className="w-full p-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#17143F] block">
+                <label className="font-semibold text-[#28252D] block">
                   Timezone
                 </label>
                 <select
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F]"
+                  className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
                 >
                   <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
                   <option value="America/New_York">America/New_York (EST/EDT)</option>
@@ -592,11 +592,11 @@ export function PreferencesWorkspace() {
                 </select>
               </div>
 
-              <div className="pt-2 flex justify-end border-t border-[#F0ECFF]">
+              <div className="pt-2 flex justify-end border-t border-[#E8DFF0]">
                 <button
                   type="submit"
                   disabled={savingNotifPrefs}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white font-semibold shadow-xs cursor-pointer border-none disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-semibold shadow-xs cursor-pointer border-none disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>

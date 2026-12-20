@@ -1,4 +1,4 @@
-import fs from "fs";
+﻿import fs from "fs";
 import path from "path";
 import {
   AppNotification,
@@ -35,7 +35,7 @@ function readJsonFile<T>(filePath: string, fallback: T): T {
     const raw = fs.readFileSync(filePath, "utf8");
     return JSON.parse(raw) as T;
   } catch (err) {
-    console.error(`[Hyrevix Repository] Error reading ${filePath}:`, err);
+    console.error(`[Hirevix. Repository] Error reading ${filePath}:`, err);
     return fallback;
   }
 }
@@ -45,7 +45,7 @@ function writeJsonFile<T>(filePath: string, data: T): void {
   try {
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf8");
   } catch (err) {
-    console.error(`[Hyrevix Repository] Error writing ${filePath}:`, err);
+    console.error(`[Hirevix. Repository] Error writing ${filePath}:`, err);
   }
 }
 
@@ -81,7 +81,7 @@ const SEED_NOTIFICATIONS: AppNotification[] = [
     userId: "default_user",
     type: "RESUME_ANALYSIS_COMPLETE",
     title: "Resume Analysis Completed",
-    message: "Your Hyrevix 28-point ATS compliance audit is ready. Overall ATS score: 96%.",
+    message: "Your Hirevix. 28-point ATS compliance audit is ready. Overall ATS score: 96%.",
     actionUrl: "/resume-ai",
     priority: "NORMAL",
     channels: ["IN_APP", "PUSH"],
@@ -107,7 +107,7 @@ const SEED_NOTIFICATIONS: AppNotification[] = [
     userId: "default_user",
     type: "CAREER_RECOMMENDATION",
     title: "Career Trajectory Blueprint Updated",
-    message: "Hyrevix detected a strong career growth track for MLOps and Cloud Systems.",
+    message: "Hirevix. detected a strong career growth track for MLOps and Cloud Systems.",
     actionUrl: "/career-path",
     priority: "NORMAL",
     channels: ["IN_APP"],
@@ -321,7 +321,7 @@ export const NotificationRepository = {
     return readJsonFile<NotificationCampaign[]>(CAMPAIGNS_FILE, [
       {
         id: "camp_1",
-        title: "🚀 Hyrevix Interview Arena is Live",
+        title: "🚀 Hirevix. Interview Arena is Live",
         message: "Practice role-specific technical and behavioral interviews with real-time AI voice feedback.",
         actionUrl: "/interview",
         targetAudience: "ALL",
@@ -333,7 +333,7 @@ export const NotificationRepository = {
         openedCount: 2680,
         clickedCount: 1420,
         status: "COMPLETED",
-        createdBy: "Hyrevix Admin",
+        createdBy: "Hirevix. Admin",
         createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
       },
     ]);

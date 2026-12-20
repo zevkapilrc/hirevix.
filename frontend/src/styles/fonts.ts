@@ -1,69 +1,47 @@
-import localFont from "next/font/local";
-import { Caveat } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Manrope, Sora } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
 
 /**
  * ═══════════════════════════════════════════════════════════════
- * HYREVIX CANONICAL TYPOGRAPHY SYSTEM
- * - Satoshi: Primary brand & display typeface (Fontshare / ITF)
- * - General Sans: Primary product interface & body (Fontshare / ITF)
- * - Geist Mono: Monospaced technical typography (Vercel)
- * - Caveat: Handwritten annotations (Google)
+ * HIREVIX PERMANENT GLOBAL TYPOGRAPHY SYSTEM
+ * Official & Non-Negotiable 3-Family Typography Identity:
+ * - Manrope:    Hero headings (750), Page headings (700), Section headings (600)
+ * - Inter:      Body text (400), Navigation (500), Buttons (600), Dashboard numbers (600)
+ * - Geist Mono: Technical labels (400)
  * ═══════════════════════════════════════════════════════════════
  */
 
-export const fontSatoshi = localFont({
-  src: [
-    {
-      path: "../../public/fonts/satoshi/Satoshi-Variable.woff2",
-      style: "normal",
-      weight: "300 900",
-    },
-    {
-      path: "../../public/fonts/satoshi/Satoshi-VariableItalic.woff2",
-      style: "italic",
-      weight: "300 900",
-    },
-  ],
-  variable: "--font-satoshi",
-  display: "swap",
-  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
-});
-
-export const fontGeneralSans = localFont({
-  src: [
-    {
-      path: "../../public/fonts/general-sans/GeneralSans-Variable.woff2",
-      style: "normal",
-      weight: "200 700",
-    },
-    {
-      path: "../../public/fonts/general-sans/GeneralSans-VariableItalic.woff2",
-      style: "italic",
-      weight: "200 700",
-    },
-  ],
-  variable: "--font-general-sans",
-  display: "swap",
-  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
-});
-
-export const fontGeistMono = localFont({
-  src: [
-    {
-      path: "../../public/fonts/geist-mono/GeistMono-Variable.woff2",
-      style: "normal",
-      weight: "100 900",
-    },
-  ],
-  variable: "--font-geist-mono",
-  display: "swap",
-  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
-});
-
-export const fontHand = Caveat({
+export const fontBricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-caveat",
+  weight: ["600", "700", "800"],
+  variable: "--font-bricolage-grotesque",
   display: "swap",
   adjustFontFallback: false,
+  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+});
+
+export const fontManrope = Manrope({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-manrope",
+  display: "swap",
+  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+});
+
+export const fontInter = Inter({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-inter",
+  display: "swap",
+  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+});
+
+export const fontGeistMono = GeistMono;
+
+export const fontSora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sora",
+  display: "swap",
+  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });

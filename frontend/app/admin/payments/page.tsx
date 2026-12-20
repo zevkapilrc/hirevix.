@@ -57,7 +57,7 @@ export default function AdminPaymentsPage() {
     currency: "INR",
     instructions:
       "Scan using PhonePe, Google Pay, Paytm, or BHIM. Enter your UTR reference to verify.",
-    support_email: "support@hyrevix.com",
+    support_email: "support@hirevix.ai",
     qr_image_url: "/images/phonepe_qr_card.png",
   });
   const [savingConfig, setSavingConfig] = useState<boolean>(false);
@@ -94,7 +94,10 @@ export default function AdminPaymentsPage() {
     }
   };
 
+  const isSuperAdmin = adminService.isSuperAdmin();
+
   const fetchConfig = async () => {
+    if (!isSuperAdmin) return;
     try {
       const res = await adminService.getPaymentConfig();
       if (res) setConfig(res);
@@ -105,8 +108,10 @@ export default function AdminPaymentsPage() {
 
   useEffect(() => {
     fetchPayments();
-    fetchConfig();
-  }, [statusFilter]);
+    if (isSuperAdmin) {
+      fetchConfig();
+    }
+  }, [statusFilter, isSuperAdmin]);
 
   // Load authenticated proof image blob when an order is opened for review
   useEffect(() => {
@@ -261,22 +266,24 @@ export default function AdminPaymentsPage() {
         description="Inspect submitted UPI transaction proofs, validate UTR references, approve or reject orders, and manage merchant QR configuration."
         actions={
           <>
-            <button
-              type="button"
-              onClick={() => setShowConfigModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#6941F5] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#5427D9] cursor-pointer"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Gateway Settings
-            </button>
+            {isSuperAdmin && (
+              <button
+                type="button"
+                onClick={() => setShowConfigModal(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#5F4A8B] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#49376F] cursor-pointer"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Gateway Settings
+              </button>
+            )}
             <button
               type="button"
               onClick={fetchPayments}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer disabled:opacity-50"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-[#6941F5] ${
+                className={`h-3.5 w-3.5 text-[#5F4A8B] ${
                   loading ? "animate-spin" : ""
                 }`}
               />
@@ -334,8 +341,8 @@ export default function AdminPaymentsPage() {
             onClick={() => setStatusFilter(tab.value)}
             className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
               statusFilter === tab.value
-                ? "border-[#6941F5] bg-[#6941F5] text-white shadow-xs"
-                : "border-[#E9E2FF] bg-white text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                ? "border-[#5F4A8B] bg-[#5F4A8B] text-white shadow-xs"
+                : "border-[#E6E1EC] bg-[#FFFFFF] text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
             }`}
           >
             {tab.label}
@@ -359,11 +366,10 @@ export default function AdminPaymentsPage() {
             setPage(1);
           }}
           aria-label="Filter by plan"
-          className="h-10 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
         >
           <option value="ALL">All Plans</option>
           <option value="99">Pro ₹99</option>
-          <option value="ENTERPRISE">Enterprise ₹149</option>
           <option value="199">Pro+ ₹199</option>
         </select>
       </ConsoleSearchBar>
@@ -384,11 +390,11 @@ export default function AdminPaymentsPage() {
           description="Switch status tabs or clear your search query to view additional submissions."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#E9E2FF] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E9E2FF] bg-[#FAF8FF] text-[#51607A]">
+                <tr className="border-b border-[#E6E1EC] bg-[#FFFFFF] text-[#575163]">
                   <th className="py-3.5 px-4 font-semibold">Payment ID</th>
                   <th className="py-3.5 px-4 font-semibold">Candidate</th>
                   <th className="py-3.5 px-4 font-semibold">Email</th>
@@ -400,10 +406,10 @@ export default function AdminPaymentsPage() {
                   <th className="py-3.5 px-4 font-semibold text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FAF8FF]">
+              <tbody className="divide-y divide-[#F7F5F2]">
                 {paginatedPayments.map((p) => {
                   const paymentId = p.payment_id || p.id;
-                  const utr = p.transaction_reference || p.utr || "—";
+                  const utr = p.transaction_reference || p.utr || "-";
                   const planName = p.selected_plan || p.plan || "PRO";
                   const rawStatus = (
                     p.payment_status ||
@@ -415,27 +421,27 @@ export default function AdminPaymentsPage() {
                     <tr
                       key={paymentId}
                       onClick={() => setSelectedPayment(p)}
-                      className="cursor-pointer transition-colors hover:bg-[#FAF8FF]"
+                      className="cursor-pointer transition-colors hover:bg-[#F7F5F2]"
                     >
-                      <td className="py-3.5 px-4 font-mono font-semibold text-[#17143F]">
+                      <td className="py-3.5 px-4 font-mono font-semibold text-[#28252D]">
                         {paymentId}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-[#17143F]">
+                      <td className="py-3.5 px-4 font-semibold text-[#28252D]">
                         {p.user_name}
                       </td>
-                      <td className="py-3.5 px-4 text-[#51607A]">
+                      <td className="py-3.5 px-4 text-[#575163]">
                         {p.user_email}
                       </td>
                       <td className="py-3.5 px-4">
                         <ConsoleStatusBadge label={planName} tone="purple" />
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#17143F]">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#28252D]">
                         ₹{p.amount}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-[#17143F]">
+                      <td className="py-3.5 px-4 font-mono text-[11px] text-[#28252D]">
                         {utr}
                       </td>
-                      <td className="py-3.5 px-4 text-[#51607A]">
+                      <td className="py-3.5 px-4 text-[#575163]">
                         {p.submitted_at || p.payment_date
                           ? new Date(
                               p.submitted_at || p.payment_date
@@ -444,7 +450,7 @@ export default function AdminPaymentsPage() {
                               month: "short",
                               year: "numeric",
                             })
-                          : "—"}
+                          : "-"}
                       </td>
                       <td className="py-3.5 px-4">
                         <ConsoleStatusBadge
@@ -460,7 +466,7 @@ export default function AdminPaymentsPage() {
                             e.stopPropagation();
                             setSelectedPayment(p);
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#6941F5] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#5427D9] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#5F4A8B] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#49376F] cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Inspect
@@ -485,17 +491,17 @@ export default function AdminPaymentsPage() {
       {/* Payment Detail Modal */}
       {selectedPayment && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center overflow-y-auto bg-[#17143F]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 flex items-center justify-center overflow-y-auto bg-[#000000]/45 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="my-6 w-full max-w-xl rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between border-b border-[#E9E2FF] pb-3">
+          <div className="my-6 w-full max-w-xl rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6941F5]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E8DFF0] text-[#5F4A8B]">
                   <CreditCard className="h-4 w-4" />
                 </div>
-                <h3 className="text-base font-bold text-[#17143F] m-0">
+                <h3 className="text-base font-bold text-[#28252D] m-0">
                   Payment Proof Audit
                 </h3>
               </div>
@@ -503,75 +509,75 @@ export default function AdminPaymentsPage() {
                 type="button"
                 onClick={() => setSelectedPayment(null)}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-4 space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
-                <span className="text-[#51607A]">Candidate:</span>
-                <strong className="text-[#17143F]">
+            <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 space-y-2 text-xs">
+              <div className="flex justify-between py-1 border-b border-[#E6E1EC]/70">
+                <span className="text-[#575163]">Candidate:</span>
+                <strong className="text-[#28252D]">
                   {selectedPayment.user_name} ({selectedPayment.user_email})
                 </strong>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
-                <span className="text-[#51607A]">Selected Plan:</span>
-                <strong className="text-[#5427D9]">
+              <div className="flex justify-between py-1 border-b border-[#E6E1EC]/70">
+                <span className="text-[#575163]">Selected Plan:</span>
+                <strong className="text-[#28252D]">
                   {selectedPayment.selected_plan || selectedPayment.plan}
                 </strong>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
-                <span className="text-[#51607A]">Amount:</span>
-                <strong className="font-mono text-sm font-bold text-[#17143F]">
+              <div className="flex justify-between py-1 border-b border-[#E6E1EC]/70">
+                <span className="text-[#575163]">Amount:</span>
+                <strong className="font-mono text-sm font-bold text-[#28252D]">
                   ₹{selectedPayment.amount}
                 </strong>
               </div>
               {selectedPayment.seats && selectedPayment.seats > 1 ? (
-                <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
-                  <span className="text-[#51607A]">Team Member Seats:</span>
-                  <strong className="text-[#6941F5] font-mono">
+                <div className="flex justify-between py-1 border-b border-[#E6E1EC]/70">
+                  <span className="text-[#575163]">Team Member Seats:</span>
+                  <strong className="text-[#5F4A8B] font-mono">
                     {selectedPayment.seats} Seats (₹149/seat)
                   </strong>
                 </div>
               ) : null}
               {selectedPayment.action_required_note ? (
-                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                <div className="p-2.5 rounded-xl bg-[#FEF8D4] border border-[#E6E1EC]/35 text-[#5F4A8B] text-xs">
                   <span className="font-bold block text-amber-950">Clarification Request:</span>
                   <span>&ldquo;{selectedPayment.action_required_note}&rdquo;</span>
                 </div>
               ) : null}
-              <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
-                <span className="text-[#51607A]">Payment / Order ID:</span>
-                <strong className="font-mono text-[#17143F]">
+              <div className="flex justify-between py-1 border-b border-[#E6E1EC]/70">
+                <span className="text-[#575163]">Payment / Order ID:</span>
+                <strong className="font-mono text-[#28252D]">
                   {selectedPayment.payment_id || selectedPayment.id}
                   {selectedPayment.order_id
                     ? ` · ${selectedPayment.order_id}`
                     : ""}
                 </strong>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
-                <span className="text-[#51607A]">UTR Reference:</span>
-                <strong className="rounded border border-[#E9E2FF] bg-white px-2 py-0.5 font-mono text-[#17143F]">
+              <div className="flex justify-between py-1 border-b border-[#E6E1EC]/70">
+                <span className="text-[#575163]">UTR Reference:</span>
+                <strong className="rounded border border-[#E6E1EC] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[#28252D]">
                   {selectedPayment.transaction_reference ||
                     selectedPayment.utr ||
                     "Not provided"}
                 </strong>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#E9E2FF]/70">
-                <span className="text-[#51607A]">Submitted Date:</span>
-                <span className="text-[#17143F]">
+              <div className="flex justify-between py-1 border-b border-[#E6E1EC]/70">
+                <span className="text-[#575163]">Submitted Date:</span>
+                <span className="text-[#28252D]">
                   {selectedPayment.submitted_at || selectedPayment.payment_date
                     ? new Date(
                         selectedPayment.submitted_at ||
                           selectedPayment.payment_date
                       ).toLocaleString("en-IN")
-                    : "—"}
+                    : "-"}
                 </span>
               </div>
               <div className="flex justify-between items-center pt-1">
-                <span className="text-[#51607A]">Current Status:</span>
+                <span className="text-[#575163]">Current Status:</span>
                 <ConsoleStatusBadge
                   label={
                     selectedPayment.payment_status || selectedPayment.status
@@ -586,14 +592,14 @@ export default function AdminPaymentsPage() {
 
             {/* Proof Viewer */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#51607A]">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#575163]">
                 <span>Payment Screenshot Evidence</span>
                 {proofBlobUrl && (
                   <a
                     href={proofBlobUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6941F5] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5F4A8B] hover:underline"
                   >
                     <ExternalLink className="h-3 w-3" />
                     Open full image
@@ -602,12 +608,12 @@ export default function AdminPaymentsPage() {
               </div>
 
               {loadingProof ? (
-                <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-8 text-xs text-[#51607A]">
-                  <RefreshCw className="h-4 w-4 animate-spin text-[#6941F5]" />
+                <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-8 text-xs text-[#575163]">
+                  <RefreshCw className="h-4 w-4 animate-spin text-[#5F4A8B]" />
                   <span>Loading authenticated screenshot...</span>
                 </div>
               ) : proofBlobUrl ? (
-                <div className="flex max-h-60 items-center justify-center overflow-hidden rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-2">
+                <div className="flex max-h-60 items-center justify-center overflow-hidden rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-2">
                   <img
                     src={proofBlobUrl}
                     alt="Payment screenshot proof"
@@ -616,7 +622,7 @@ export default function AdminPaymentsPage() {
                 </div>
               ) : selectedPayment.screenshot_url ||
                 (selectedPayment as any).screenshot_path ? (
-                <div className="flex max-h-60 items-center justify-center overflow-hidden rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-2">
+                <div className="flex max-h-60 items-center justify-center overflow-hidden rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-2">
                   <img
                     src={paymentService.getProofUrl(
                       selectedPayment.payment_id || (selectedPayment as any).id
@@ -626,17 +632,17 @@ export default function AdminPaymentsPage() {
                   />
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-[#E9E2FF] bg-[#FAF8FF] p-4 text-center text-xs text-[#51607A]">
+                <div className="rounded-xl border border-dashed border-[#E6E1EC] bg-[#FFFFFF] p-4 text-center text-xs text-[#575163]">
                   No payment screenshot uploaded. Review via UTR bank ledger match.
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#E9E2FF] pt-4">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#E6E1EC] pt-4">
               <button
                 type="button"
                 onClick={() => setSelectedPayment(null)}
-                className="rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#51607A] hover:bg-[#FAF8FF] cursor-pointer"
+                className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#575163] hover:bg-[#F7F5F2] cursor-pointer"
               >
                 Close
               </button>
@@ -648,7 +654,7 @@ export default function AdminPaymentsPage() {
                     payment: selectedPayment,
                   })
                 }
-                className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100 cursor-pointer"
+                className="rounded-xl border border-[#E6E1EC]/35 bg-[#FEF8D4] px-4 py-2 text-xs font-semibold text-[#5F4A8B] hover:bg-[#FEF8D4] cursor-pointer"
               >
                 Request Clarification
               </button>
@@ -660,7 +666,7 @@ export default function AdminPaymentsPage() {
                     payment: selectedPayment,
                   })
                 }
-                className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                className="rounded-xl border border-[#F2D2D2]/50 bg-[#FDF0F0] px-4 py-2 text-xs font-semibold text-[#B74747] hover:bg-[#FDF0F0] cursor-pointer"
               >
                 Reject Payment
               </button>
@@ -672,7 +678,7 @@ export default function AdminPaymentsPage() {
                     payment: selectedPayment,
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#6941F5] px-5 py-2 text-xs font-semibold text-white hover:bg-[#5427D9] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#5F4A8B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#49376F] cursor-pointer"
               >
                 <Check className="h-3.5 w-3.5" />
                 Approve Payment
@@ -735,36 +741,36 @@ export default function AdminPaymentsPage() {
       {/* Payment Gateway Settings Modal */}
       {showConfigModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#17143F]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#000000]/45 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="my-8 w-full max-w-lg rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between border-b border-[#E9E2FF] pb-3">
+          <div className="my-8 w-full max-w-lg rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6941F5]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E8DFF0] text-[#5F4A8B]">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
-                <h3 className="text-base font-bold text-[#17143F] m-0">
+                <h3 className="text-base font-bold text-[#28252D] m-0">
                   Official UPI Gateway Configuration
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowConfigModal(false)}
-                className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF]"
+                className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <form onSubmit={handleSaveConfig} className="space-y-4 text-xs">
-              <div className="flex items-center justify-between rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-3.5">
+              <div className="flex items-center justify-between rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-3.5">
                 <div>
-                  <div className="font-semibold text-[#17143F]">
+                  <div className="font-semibold text-[#28252D]">
                     Accept Manual UPI Payments
                   </div>
-                  <div className="text-[11px] text-[#51607A]">
+                  <div className="text-[11px] text-[#575163]">
                     {config.is_active
                       ? "Gateway is live and accepting candidate checkout orders."
                       : "Gateway is paused across candidate checkout."}
@@ -778,7 +784,7 @@ export default function AdminPaymentsPage() {
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                     config.is_active
                       ? "border-emerald-600 bg-emerald-600 text-white"
-                      : "border-rose-200 bg-rose-50 text-rose-700"
+                      : "border-[#F2D2D2]/50 bg-[#FDF0F0] text-[#B74747]"
                   }`}
                 >
                   {config.is_active ? "LIVE" : "PAUSED"}
@@ -786,7 +792,7 @@ export default function AdminPaymentsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#17143F]">
+                <label className="font-semibold text-[#28252D]">
                   Merchant Payee Name *
                 </label>
                 <input
@@ -796,12 +802,12 @@ export default function AdminPaymentsPage() {
                   onChange={(e) =>
                     setConfig({ ...config, payee_name: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#17143F]">
+                <label className="font-semibold text-[#28252D]">
                   Official Merchant UPI ID *
                 </label>
                 <input
@@ -811,12 +817,12 @@ export default function AdminPaymentsPage() {
                   onChange={(e) =>
                     setConfig({ ...config, upi_id: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 font-mono text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 font-mono text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="flex items-center justify-between font-semibold text-[#17143F]">
+                <label className="flex items-center justify-between font-semibold text-[#28252D]">
                   <span>Official QR Code Asset</span>
                   {config.qr_image_url && (
                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
@@ -825,8 +831,8 @@ export default function AdminPaymentsPage() {
                   )}
                 </label>
 
-                <div className="flex items-center gap-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E9E2FF] bg-white p-1">
+                <div className="flex items-center gap-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] p-1">
                     {config.qr_image_url ? (
                       <img
                         src={config.qr_image_url}
@@ -834,11 +840,11 @@ export default function AdminPaymentsPage() {
                         className="h-full w-full rounded object-contain"
                       />
                     ) : (
-                      <span className="text-[9px] text-[#51607A]">No QR</span>
+                      <span className="text-[9px] text-[#575163]">No QR</span>
                     )}
                   </div>
                   <div className="flex-1 space-y-1">
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#6941F5] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5427D9]">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#5F4A8B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#49376F]">
                       {uploadingQr ? (
                         <>
                           <RefreshCw className="h-3 w-3 animate-spin" />
@@ -858,7 +864,7 @@ export default function AdminPaymentsPage() {
                         className="hidden"
                       />
                     </label>
-                    <p className="m-0 text-[10px] text-[#51607A]">
+                    <p className="m-0 text-[10px] text-[#575163]">
                       PNG, JPG, or WEBP (Max 5MB)
                     </p>
                   </div>
@@ -871,12 +877,12 @@ export default function AdminPaymentsPage() {
                     setConfig({ ...config, qr_image_url: e.target.value })
                   }
                   placeholder="/images/phonepe_qr_card.png"
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 font-mono text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 font-mono text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#17143F]">
+                <label className="font-semibold text-[#28252D]">
                   Support Contact Email
                 </label>
                 <input
@@ -885,12 +891,12 @@ export default function AdminPaymentsPage() {
                   onChange={(e) =>
                     setConfig({ ...config, support_email: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#17143F]">
+                <label className="font-semibold text-[#28252D]">
                   Candidate Checkout Instructions
                 </label>
                 <textarea
@@ -899,22 +905,22 @@ export default function AdminPaymentsPage() {
                   onChange={(e) =>
                     setConfig({ ...config, instructions: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 border-t border-[#E9E2FF] pt-3">
+              <div className="flex items-center justify-end gap-2.5 border-t border-[#E6E1EC] pt-3">
                 <button
                   type="button"
                   onClick={() => setShowConfigModal(false)}
-                  className="rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#51607A] hover:bg-[#FAF8FF]"
+                  className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#575163] hover:bg-[#F7F5F2]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingConfig}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#6941F5] px-5 py-2 text-xs font-semibold text-white hover:bg-[#5427D9] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#5F4A8B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#49376F] disabled:opacity-50"
                 >
                   {savingConfig ? (
                     <>

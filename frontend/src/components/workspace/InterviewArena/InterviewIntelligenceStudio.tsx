@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -210,22 +210,22 @@ export function InterviewIntelligenceStudio() {
   };
 
   return (
-    <div className="bg-[#FFFCF7] text-[#172B45] min-h-screen pb-20 selection:bg-[#EEE9E0] selection:text-[#6941F5]">
+    <div className="bg-[#FFFFFF] text-[#28252D] min-h-screen pb-20 selection:bg-[#F7F5F2] selection:text-[#5F4A8B]">
       
       {/* ── HEADER CONTAINER (Max width 1280px / 12-column grid) ── */}
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pt-8 pb-6">
         
         {/* Header Block */}
-        <section className="bg-white rounded-2xl border border-[#E7E3E3] p-6 sm:p-7 shadow-xs">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#17143F] bg-[#EEE9E0] px-2.5 py-0.5 rounded-full border border-[#E7E3E3]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#28252D] bg-[#F7F5F2] px-2.5 py-0.5 rounded-full border border-[#E6E1EC]">
               AI Interview Intelligence
             </span>
             <span className="text-xs text-[#536174]">·</span>
             <span className="text-xs text-[#536174] font-mono">STAR EVALUATION RUBRIC</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#172B45] tracking-tight mb-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#28252D] tracking-tight mb-2">
             Interview Intelligence
           </h1>
           <p className="text-xs sm:text-sm text-[#536174] leading-relaxed max-w-2xl">
@@ -256,11 +256,11 @@ export function InterviewIntelligenceStudio() {
                   className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "text-white font-bold shadow-xs border-transparent"
-                      : "bg-white border-[#E7E3E3] text-[#536174] hover:bg-[#EEE9E0]/50"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] text-[#536174] hover:bg-[#F7F5F2]/50"
                   }`}
                   style={
                     isActive
-                      ? { background: "linear-gradient(135deg, #291B23 0%, #102844 100%)" }
+                      ? { background: "linear-gradient(135deg, #291B23 0%, #000000 100%)" }
                       : {}
                   }
                 >
@@ -275,23 +275,23 @@ export function InterviewIntelligenceStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
           
           {/* LEFT: AI Interviewer Persona Card (3 Cols) */}
-          <div className="lg:col-span-3 bg-white rounded-2xl border border-[#E7E3E3] p-5 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-3 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-5 shadow-xs flex flex-col justify-between">
             <div className="space-y-4">
               <div className="text-center pt-2">
                 <div
                   className="relative w-20 h-20 mx-auto rounded-2xl text-white flex items-center justify-center font-bold text-2xl shadow-md border-2 border-white"
                   style={{
-                    background: "linear-gradient(135deg, #291B23 0%, #102844 100%)",
+                    background: "linear-gradient(135deg, #291B23 0%, #000000 100%)",
                   }}
                 >
                   <Bot size={36} />
                   <span className="w-3.5 h-3.5 bg-[#2F6B57] rounded-full ring-2 ring-white absolute -bottom-1 -right-1" />
                 </div>
-                <h3 className="text-sm font-bold text-[#172B45] mt-3">Dr. Elena Vance</h3>
+                <h3 className="text-sm font-bold text-[#28252D] mt-3">Dr. Elena Vance</h3>
                 <span className="text-[11px] text-[#536174]">Lead AI Staff Interviewer</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#FFFCF7] border border-[#E7E3E3] space-y-2 text-xs">
+              <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 text-xs">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="text-[#536174]">Interviewer State:</span>
                   <span className="text-[#2F6B57] font-semibold flex items-center gap-1">
@@ -301,16 +301,16 @@ export function InterviewIntelligenceStudio() {
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="text-[#536174]">Evaluation Rubric:</span>
-                  <span className="text-[#172B45] font-mono font-bold">STAR + Tech Depth</span>
+                  <span className="text-[#28252D] font-mono font-bold">STAR + Tech Depth</span>
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="text-[#536174]">Target Role:</span>
-                  <span className="text-[#172B45] font-semibold">AI / ML Engineer</span>
+                  <span className="text-[#28252D] font-semibold">AI / ML Engineer</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#EEE9E0]/60 border border-[#E7E3E3] text-[11px] text-[#17143F] leading-snug">
+            <div className="p-3 rounded-xl bg-[#F7F5F2]/60 border border-[#E6E1EC] text-[11px] text-[#28252D] leading-snug">
               Elena evaluates structured problem-solving, architectural tradeoffs, and quantifiable impact.
             </div>
           </div>
@@ -319,9 +319,9 @@ export function InterviewIntelligenceStudio() {
           <div className="lg:col-span-6 space-y-4">
             
             {/* Center: Question Card */}
-            <div className="bg-white rounded-2xl border border-[#E7E3E3] p-6 shadow-xs space-y-3">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#17143F] bg-[#EEE9E0] px-2.5 py-0.5 rounded-full border border-[#E7E3E3]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#28252D] bg-[#F7F5F2] px-2.5 py-0.5 rounded-full border border-[#E6E1EC]">
                   {currentQuestion.category}
                 </span>
                 <span className="text-xs text-[#536174] font-mono">
@@ -329,7 +329,7 @@ export function InterviewIntelligenceStudio() {
                 </span>
               </div>
 
-              <h2 className="text-base sm:text-lg font-bold text-[#172B45] leading-snug">
+              <h2 className="text-base sm:text-lg font-bold text-[#28252D] leading-snug">
                 {currentQuestion.question}
               </h2>
 
@@ -339,7 +339,7 @@ export function InterviewIntelligenceStudio() {
             </div>
 
             {/* Bottom: Answer Controls */}
-            <div className="bg-white rounded-2xl border border-[#E7E3E3] p-5 shadow-xs space-y-4">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <button
@@ -347,7 +347,7 @@ export function InterviewIntelligenceStudio() {
                     className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                       isRecording
                         ? "bg-[#B42318] border-[#B42318] text-white animate-pulse"
-                        : "bg-[#FFFCF7] border-[#E7E3E3] text-[#172B45] hover:bg-[#EEE9E0]"
+                        : "bg-[#FFFFFF] border-[#E6E1EC] text-[#28252D] hover:bg-[#F7F5F2]"
                     }`}
                   >
                     {isRecording ? <MicOff size={13} /> : <Mic size={13} />}
@@ -367,7 +367,7 @@ export function InterviewIntelligenceStudio() {
                       "In my previous project, we decoupled the ingestion layer using Kafka queues and used dynamic batching with TensorRT inside a Dockerized FastAPI service. This allowed us to drop p99 latency to 38ms while handling sustained traffic spikes."
                     )
                   }
-                  className="text-[11px] text-[#17143F] hover:underline bg-transparent border-none cursor-pointer font-medium"
+                  className="text-[11px] text-[#28252D] hover:underline bg-transparent border-none cursor-pointer font-medium"
                 >
                   Paste Sample Answer
                 </button>
@@ -378,13 +378,13 @@ export function InterviewIntelligenceStudio() {
                 onChange={(e) => setUserAnswer(e.target.value)}
                 rows={5}
                 placeholder="Type or dictate your answer using the STAR format (Situation, Task, Action, Result)..."
-                className="w-full p-3 rounded-xl border border-[#E7E3E3] bg-[#FFFCF7] text-xs text-[#172B45] placeholder:text-[#536174] outline-none focus:border-[#6941F5] focus:ring-1 focus:ring-[#6941F5]/20/20 resize-none font-sans"
+                className="w-full p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs text-[#28252D] placeholder:text-[#536174] outline-none focus:border-[#5F4A8B] focus:ring-1 focus:ring-[#5F4A8B]/20/20 resize-none font-sans"
               />
 
               <div className="flex items-center justify-between pt-1">
                 <button
                   onClick={() => setUserAnswer("")}
-                  className="px-3 py-1.5 rounded-lg border border-[#E7E3E3] text-[#536174] hover:bg-[#EEE9E0] text-xs cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-[#E6E1EC] text-[#536174] hover:bg-[#F7F5F2] text-xs cursor-pointer"
                 >
                   Clear
                 </button>
@@ -394,7 +394,7 @@ export function InterviewIntelligenceStudio() {
                   disabled={isEvaluating}
                   className="px-5 py-2.5 rounded-xl text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs transition-all cursor-pointer border-none disabled:opacity-75"
                   style={{
-                    background: "linear-gradient(135deg, #291B23 0%, #102844 100%)",
+                    background: "linear-gradient(135deg, #291B23 0%, #000000 100%)",
                   }}
                 >
                   {isEvaluating ? (
@@ -412,27 +412,27 @@ export function InterviewIntelligenceStudio() {
           </div>
 
           {/* RIGHT: Live Performance Metrics Panel (3 Cols) */}
-          <div className="lg:col-span-3 bg-white rounded-2xl border border-[#E7E3E3] p-5 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-3 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-5 shadow-xs flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-[#E7E3E3]">
-                <span className="text-xs font-bold text-[#172B45]">Live Performance</span>
+              <div className="flex items-center justify-between pb-2 border-b border-[#E6E1EC]">
+                <span className="text-xs font-bold text-[#28252D]">Live Performance</span>
                 <span className="text-[10px] text-[#536174] font-mono">5 Rubrics</span>
               </div>
 
               <div className="space-y-3.5">
                 {[
-                  { label: "Technical Accuracy", score: evaluationResult?.metrics?.technicalAccuracy || 84, color: "bg-[#6941F5]" },
+                  { label: "Technical Accuracy", score: evaluationResult?.metrics?.technicalAccuracy || 84, color: "bg-[#5F4A8B]" },
                   { label: "Communication", score: evaluationResult?.metrics?.communication || 88, color: "bg-[#2F6B57]" },
-                  { label: "Confidence", score: evaluationResult?.metrics?.confidence || 82, color: "bg-[#1B1535]" },
+                  { label: "Confidence", score: evaluationResult?.metrics?.confidence || 82, color: "bg-[#49376F]" },
                   { label: "Structure (STAR)", score: evaluationResult?.metrics?.structure || 79, color: "bg-[#B7791F]" },
-                  { label: "Relevance", score: evaluationResult?.metrics?.relevance || 91, color: "bg-[#6941F5]" },
+                  { label: "Relevance", score: evaluationResult?.metrics?.relevance || 91, color: "bg-[#5F4A8B]" },
                 ].map((metric) => (
                   <div key={metric.label}>
-                    <div className="flex items-center justify-between text-xs font-semibold text-[#172B45] mb-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#28252D] mb-1">
                       <span>{metric.label}</span>
-                      <span className="font-mono text-[#172B45]">{metric.score}%</span>
+                      <span className="font-mono text-[#28252D]">{metric.score}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#EEE9E0] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#F7F5F2] rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full ${metric.color}`}
                         style={{ width: `${metric.score}%` }}
@@ -443,9 +443,9 @@ export function InterviewIntelligenceStudio() {
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#FFFCF7] border border-[#E7E3E3] text-[11px] text-[#536174] space-y-1">
-              <strong className="text-[#172B45] block font-semibold">Zero Fabrication Guarantee</strong>
-              <span>Hyrevix evaluates against real, verifiable experiences without inventing facts.</span>
+            <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] text-[#536174] space-y-1">
+              <strong className="text-[#28252D] block font-semibold">Zero Fabrication Guarantee</strong>
+              <span>Hirevix. evaluates against real, verifiable experiences without inventing facts.</span>
             </div>
           </div>
 
@@ -456,21 +456,21 @@ export function InterviewIntelligenceStudio() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-8 bg-white rounded-2xl border border-[#E7E3E3] p-6 sm:p-8 shadow-xs space-y-6"
+            className="mt-8 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E7E3E3]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#17143F] bg-[#EEE9E0] px-2.5 py-0.5 rounded-full border border-[#E7E3E3]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#28252D] bg-[#F7F5F2] px-2.5 py-0.5 rounded-full border border-[#E6E1EC]">
                   Detailed Answer Analysis
                 </span>
-                <h3 className="text-xl font-bold text-[#172B45] mt-2">
+                <h3 className="text-xl font-bold text-[#28252D] mt-2">
                   Performance Diagnostic Verdict
                 </h3>
               </div>
 
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <span className="text-2xl font-black text-[#172B45] font-mono">
+                  <span className="text-2xl font-black text-[#28252D] font-mono">
                     {evaluationResult.overallScore}
                   </span>
                   <span className="text-xs text-[#536174]">/100</span>
@@ -488,7 +488,7 @@ export function InterviewIntelligenceStudio() {
                   <CheckCircle2 size={14} className="text-[#2F6B57]" />
                   What Worked
                 </span>
-                <ul className="space-y-1.5 text-xs text-[#172B45]">
+                <ul className="space-y-1.5 text-xs text-[#28252D]">
                   {evaluationResult.strengths.map((str: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-[#2F6B57] font-bold">•</span>
@@ -504,7 +504,7 @@ export function InterviewIntelligenceStudio() {
                   <AlertTriangle size={14} className="text-[#B7791F]" />
                   What Could Improve
                 </span>
-                <ul className="space-y-1.5 text-xs text-[#172B45]">
+                <ul className="space-y-1.5 text-xs text-[#28252D]">
                   {evaluationResult.improvementAreas.map((imp: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-[#B7791F] font-bold">•</span>
@@ -516,18 +516,18 @@ export function InterviewIntelligenceStudio() {
             </div>
 
             {/* Better Structure */}
-            <div className="p-4 rounded-xl bg-[#FFFCF7] border border-[#E7E3E3] text-xs space-y-1.5">
-              <strong className="text-[#172B45] block font-semibold">Recommended Response Structure:</strong>
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs space-y-1.5">
+              <strong className="text-[#28252D] block font-semibold">Recommended Response Structure:</strong>
               <p className="text-[#536174] leading-relaxed">{evaluationResult.betterStructure}</p>
             </div>
 
             {/* Example Improved Answer */}
-            <div className="p-5 rounded-xl bg-[#EEE9E0]/50 border border-[#E7E3E3] text-xs space-y-2">
-              <div className="flex items-center gap-2 text-[#17143F] font-bold">
-                <Sparkles size={14} className="text-[#17143F]" />
+            <div className="p-5 rounded-xl bg-[#F7F5F2]/50 border border-[#E6E1EC] text-xs space-y-2">
+              <div className="flex items-center gap-2 text-[#28252D] font-bold">
+                <Sparkles size={14} className="text-[#28252D]" />
                 <span>Example Improved Answer (Production Grade):</span>
               </div>
-              <p className="text-[#172B45] leading-relaxed font-sans bg-white p-3.5 rounded-lg border border-[#E7E3E3]">
+              <p className="text-[#28252D] leading-relaxed font-sans bg-[#FFFFFF] p-3.5 rounded-lg border border-[#E6E1EC]">
                 &ldquo;{evaluationResult.exampleAnswer}&rdquo;
               </p>
             </div>
@@ -539,15 +539,15 @@ export function InterviewIntelligenceStudio() {
               </span>
               <div className="space-y-2">
                 {evaluationResult.recommendedQuestions.map((rq: string, i: number) => (
-                  <div key={i} className="p-3 rounded-lg border border-[#E7E3E3] bg-white flex items-center justify-between text-xs">
-                    <span className="text-[#172B45] font-medium">{rq}</span>
+                  <div key={i} className="p-3 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between text-xs">
+                    <span className="text-[#28252D] font-medium">{rq}</span>
                     <button
                       onClick={() => {
                         toast("Loaded follow-up question!");
                         setUserAnswer("");
                         setEvaluationResult(null);
                       }}
-                      className="px-2.5 py-1 rounded bg-[#EEE9E0] hover:bg-[#6941F5] hover:text-white text-[#17143F] text-xs font-semibold cursor-pointer border-none transition-colors"
+                      className="px-2.5 py-1 rounded bg-[#F7F5F2] hover:bg-[#392A59] hover:text-white text-white text-xs font-semibold cursor-pointer border-none transition-colors"
                     >
                       Practice This →
                     </button>

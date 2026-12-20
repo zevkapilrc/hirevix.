@@ -77,7 +77,7 @@ export function DropdownItem({
       href={href}
       onClick={onClick}
       role="menuitem"
-      className={`group relative flex items-start gap-3 rounded-xl transition-all duration-150 no-underline select-none outline-none focus-visible:ring-2 focus-visible:ring-navy-400/40 hover:bg-navy-50 dark:hover:bg-navy-950/40 ${
+      className={`group relative flex items-start gap-3 rounded-xl transition-all duration-150 no-underline select-none outline-none focus-visible:ring-2 focus-visible:ring-navy-400/40 hover:bg-navy-50 ${
         compact ? "p-2" : "py-2 px-2.5"
       }`}
     >
@@ -98,7 +98,7 @@ export function DropdownItem({
         </div>
       ) : Icon ? (
         <div
-          className={`shrink-0 rounded-xl bg-navy-50 dark:bg-navy-950/40 border border-navy-100 dark:border-navy-900/40 flex items-center justify-center transition-all duration-150 text-navy-900 dark:text-navy-300 ${
+          className={`shrink-0 rounded-xl bg-navy-50 border border-navy-100 flex items-center justify-center transition-all duration-150 text-navy-900 ${
             compact ? "w-8 h-8 min-w-[32px] mt-0.5" : "w-[34px] h-[34px] min-w-[34px] mt-0.5"
           }`}
           aria-hidden="true"
@@ -114,11 +114,11 @@ export function DropdownItem({
       {/* ── Text Content ── */}
       <div className="flex-1 min-w-0 pr-1">
         <div className="flex items-center gap-1.5">
-          <span className="text-[13.5px] font-semibold text-[var(--text)] tracking-[-0.01em] transition-colors duration-150 group-hover:text-navy-900 dark:group-hover:text-navy-400 truncate">
+          <span className="text-[13.5px] font-semibold text-[var(--text)] tracking-[-0.01em] transition-colors duration-150 group-hover:text-navy-900 truncate">
             {title}
           </span>
           {badge && (
-            <span className="text-[9.5px] font-mono font-medium px-2 py-0.5 rounded-full bg-navy-50 text-navy-800 border border-navy-100 dark:bg-navy-950/40 dark:text-navy-300 dark:border-navy-900/30 tracking-tight leading-none shrink-0">
+            <span className="text-[9.5px] font-mono font-medium px-2 py-0.5 rounded-full bg-navy-50 text-navy-800 border border-navy-100 tracking-tight leading-none shrink-0">
               {badge}
             </span>
           )}
@@ -132,7 +132,7 @@ export function DropdownItem({
       </div>
 
       {/* ── Subtle Micro Chevron ── */}
-      <div className="self-center shrink-0 text-[var(--text-3)] group-hover:text-navy-900 dark:group-hover:text-navy-400 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-150">
+      <div className="self-center shrink-0 text-[var(--text-3)] group-hover:text-navy-900 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-150">
         <ChevronRight size={13} strokeWidth={1.5} />
       </div>
     </Link>
@@ -203,15 +203,15 @@ function ResumeAIDropdownContent({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Subtle bottom meta */}
-        <div className="pt-2 border-t border-[#E7E3F5] flex items-center justify-between text-[11.5px] text-[#6B6585]">
+        <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between text-[11.5px] text-[#7E778B]">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck size={13} className="text-[#17143F]" />
+            <ShieldCheck size={13} className="text-[#28252D]" />
             Enterprise ATS verified (Workday, Taleo, Greenhouse)
           </span>
           <Link
             href="/resume-ai"
             onClick={onClose}
-            className="font-semibold text-[#17143F] hover:underline"
+            className="font-semibold text-[#28252D] hover:underline"
           >
             Overview →
           </Link>
@@ -219,53 +219,53 @@ function ResumeAIDropdownContent({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* ── SUBTLE VERTICAL DIVIDER ── */}
-      <div className="w-[1px] bg-[#E7E3F5] self-stretch" />
+      <div className="w-[1px] bg-[#E8DFF0] self-stretch" />
 
       {/* ── RIGHT COLUMN: INTEGRATED FEATURE PANEL ── */}
       <div className="flex-1 h-full">
-        <div className="h-full rounded-[10px] bg-[#EEE9E0] border border-[#E7E3F5] p-5 flex flex-col justify-between transition-colors">
+        <div className="h-full rounded-[10px] bg-[#F7F5F2] border border-[#E6E1EC] p-5 flex flex-col justify-between transition-colors">
           {/* Top Section */}
           <div className="space-y-2.5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFFCF7] border border-[#E7E3F5] text-[10.5px] font-bold text-[#17143F] tracking-[0.06em] uppercase shadow-2xs">
-              <Sparkles size={11} strokeWidth={2.2} className="text-[#E7E3F5]" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10.5px] font-bold text-[#28252D] tracking-[0.06em] uppercase shadow-2xs">
+              <Sparkles size={11} strokeWidth={2.2} className="text-[#E6E1EC]" />
               AI Resume Intelligence
             </div>
 
             <div className="space-y-1.5">
-              <h3 className="text-[17px] font-bold text-[#1B1535] tracking-[-0.02em] leading-snug">
+              <h3 className="text-[17px] font-bold text-[#28252D] tracking-[-0.02em] leading-snug">
                 Build a resume that gets interviews.
               </h3>
-              <p className="text-[12px] text-[#6B6585] leading-relaxed">
+              <p className="text-[12px] text-[#7E778B] leading-relaxed">
                 Engineered for tech, product, and executive roles with verified 99%+ ATS parser compliance across Workday, Taleo, and Greenhouse.
               </p>
             </div>
           </div>
 
           {/* Middle Metric Badge Strip */}
-          <div className="p-3 rounded-[8px] bg-[#FFFCF7] border border-[#E7E3F5] space-y-1.5 shadow-2xs">
+          <div className="p-3 rounded-[8px] bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5 shadow-2xs">
             <div className="flex items-center justify-between">
-              <span className="text-[11.5px] font-semibold text-[#1B1535] flex items-center gap-1.5">
+              <span className="text-[11.5px] font-semibold text-[#28252D] flex items-center gap-1.5">
                 <CheckCircle2 size={13} className="text-[#16A34A]" />
                 ATS Parser Benchmark
               </span>
-              <span className="text-[11px] font-bold text-[#16A34A] bg-[#FAF8FF] px-1.5 py-0.5 rounded">
+              <span className="text-[11px] font-bold text-[#16A34A] bg-[#FFFFFF] px-1.5 py-0.5 rounded">
                 99% Pass Rate
               </span>
             </div>
-            <p className="text-[11px] text-[#6B6585] leading-tight">
+            <p className="text-[11px] text-[#7E778B] leading-tight">
               Single-column hierarchy, standard typography, and clean metadata syntax.
             </p>
           </div>
 
           {/* Bottom Action */}
           <div className="flex items-center justify-between pt-1">
-            <span className="text-[11.5px] text-[#6B6585]">
+            <span className="text-[11.5px] text-[#7E778B]">
               Ready in under 5 minutes
             </span>
             <Link
               href="/resume/builder"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#6941F5] hover:bg-[#1B1535] text-white text-[12.5px] font-semibold tracking-tight transition-all duration-150 shadow-2xs no-underline group/btn"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-[12.5px] font-semibold tracking-tight transition-all duration-150 shadow-2xs no-underline group/btn"
             >
               <span>Create Resume</span>
               <ArrowRight
@@ -360,12 +360,12 @@ function TemplatesDropdownContent({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Bottom subtle link */}
-        <div className="pt-2 border-t border-[#E7E3F5] flex items-center justify-between text-[11.5px] text-[#6B6585]">
+        <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between text-[11.5px] text-[#7E778B]">
           <span>Single & double-column layouts available</span>
           <Link
             href="/templates"
             onClick={onClose}
-            className="font-semibold text-[#17143F] hover:underline"
+            className="font-semibold text-[#28252D] hover:underline"
           >
             All 30+ Templates →
           </Link>
@@ -373,7 +373,7 @@ function TemplatesDropdownContent({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* ── SUBTLE VERTICAL DIVIDER ── */}
-      <div className="w-[1px] bg-[#E7E3F5] self-stretch" />
+      <div className="w-[1px] bg-[#E8DFF0] self-stretch" />
 
       {/* ── RIGHT COLUMN: ADDITIONAL FORMATS (FLEX-1) ── */}
       <div className="flex-1 h-full flex flex-col justify-between py-0.5">
@@ -408,19 +408,19 @@ function TemplatesDropdownContent({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Bottom integrated note card */}
-        <div className="p-3 rounded-[8px] bg-[#EEE9E0] border border-[#E7E3F5] flex items-center justify-between">
+        <div className="p-3 rounded-[8px] bg-[#F7F5F2] border border-[#E6E1EC] flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[12px] font-semibold text-[#1B1535]">
+            <div className="text-[12px] font-semibold text-[#28252D]">
               Recruiter-Approved Formats
             </div>
-            <p className="text-[11px] text-[#6B6585]">
+            <p className="text-[11px] text-[#7E778B]">
               Formats tested across Fortune 500 ATS platforms.
             </p>
           </div>
           <Link
             href="/templates"
             onClick={onClose}
-            className="text-[11.5px] font-bold text-[#17143F] hover:underline shrink-0 ml-2"
+            className="text-[11.5px] font-bold text-[#28252D] hover:underline shrink-0 ml-2"
           >
             Browse Suite →
           </Link>
@@ -441,7 +441,7 @@ function JobsDropdownContent({ onClose }: { onClose: () => void }) {
     <div className="flex h-full flex-col justify-between py-0.5">
       <div className="grid grid-cols-2 gap-8 h-full">
         {/* COLUMN 1: DISCOVER & MATCH */}
-        <div className="flex flex-col border-r border-[#E7E3F5] pr-6">
+        <div className="flex flex-col border-r border-[#E6E1EC] pr-6">
           <DropdownSectionLabel>Discover &amp; Match</DropdownSectionLabel>
           <div className="space-y-1 mt-2 flex-1">
             <DropdownItem
@@ -515,12 +515,12 @@ function JobsDropdownContent({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* ── SHARED FOOTER STRIP ── */}
-      <div className="pt-2 border-t border-[#E7E3F5] flex items-center justify-between text-[11.5px] text-[#6B6585] mt-2">
+      <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between text-[11.5px] text-[#7E778B] mt-2">
         <span>Verified live job pipeline calibrated to your career credentials</span>
         <Link
           href="/jobs"
           onClick={onClose}
-          className="font-semibold text-[#17143F] hover:underline"
+          className="font-semibold text-[#28252D] hover:underline"
         >
           Explore All Jobs →
         </Link>
@@ -537,7 +537,7 @@ function InterviewDropdownContent({ onClose }: { onClose: () => void }) {
     <div className="flex h-full flex-col justify-between py-0.5">
       <div className="grid grid-cols-2 gap-8 h-full">
         {/* COLUMN 1: SIMULATION & PRACTICE */}
-        <div className="flex flex-col border-r border-[#E7E3F5] pr-6">
+        <div className="flex flex-col border-r border-[#E6E1EC] pr-6">
           <DropdownSectionLabel>Simulation &amp; Practice</DropdownSectionLabel>
           <div className="space-y-1 mt-2 flex-1">
             <DropdownItem
@@ -610,12 +610,12 @@ function InterviewDropdownContent({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* ── SHARED FOOTER STRIP ── */}
-      <div className="pt-2 border-t border-[#E7E3F5] flex items-center justify-between text-[11.5px] text-[#6B6585] mt-2">
+      <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between text-[11.5px] text-[#7E778B] mt-2">
         <span>Simulate real hiring loops with voice, code, and behavioral AI</span>
         <Link
           href="/interview"
           onClick={onClose}
-          className="font-semibold text-[#17143F] hover:underline"
+          className="font-semibold text-[#28252D] hover:underline"
         >
           Launch Interview Arena →
         </Link>
@@ -632,7 +632,7 @@ function CareerDropdownContent({ onClose }: { onClose: () => void }) {
     <div className="flex h-full flex-col justify-between py-0.5">
       <div className="grid grid-cols-2 gap-8 h-full">
         {/* COLUMN 1: TRAJECTORY & MILESTONES */}
-        <div className="flex flex-col border-r border-[#E7E3F5] pr-6">
+        <div className="flex flex-col border-r border-[#E6E1EC] pr-6">
           <DropdownSectionLabel>Trajectory &amp; Direction</DropdownSectionLabel>
           <div className="space-y-1 mt-2 flex-1">
             <DropdownItem
@@ -705,12 +705,12 @@ function CareerDropdownContent({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* ── SHARED FOOTER STRIP ── */}
-      <div className="pt-2 border-t border-[#E7E3F5] flex items-center justify-between text-[11.5px] text-[#6B6585] mt-2">
+      <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between text-[11.5px] text-[#7E778B] mt-2">
         <span>Calibrate your trajectory, bridge skill gaps, and track milestones</span>
         <Link
           href="/career-path"
           onClick={onClose}
-          className="font-semibold text-[#17143F] hover:underline"
+          className="font-semibold text-[#28252D] hover:underline"
         >
           Explore Career Path →
         </Link>
@@ -728,7 +728,7 @@ function ToolsDropdownContent({ onClose }: { onClose: () => void }) {
       {/* ── 3 EQUAL VISUAL WEIGHT COLUMNS ── */}
       <div className="grid grid-cols-3 gap-6 h-full">
         {/* COLUMN 1: CAREER INTELLIGENCE */}
-        <div className="flex flex-col border-r border-[#E7E3F5] pr-5">
+        <div className="flex flex-col border-r border-[#E6E1EC] pr-5">
           <DropdownSectionLabel>Career Intelligence</DropdownSectionLabel>
           <div className="space-y-1 mt-2 flex-1">
             <DropdownItem
@@ -759,7 +759,7 @@ function ToolsDropdownContent({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* COLUMN 2: RESUME & DOCUMENTS */}
-        <div className="flex flex-col border-r border-[#E7E3F5] pr-5">
+        <div className="flex flex-col border-r border-[#E6E1EC] pr-5">
           <DropdownSectionLabel>Resume &amp; Documents</DropdownSectionLabel>
           <div className="space-y-1 mt-2 flex-1">
             <DropdownItem
@@ -832,12 +832,12 @@ function ToolsDropdownContent({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* ── SHARED FOOTER STRIP ── */}
-      <div className="pt-2 border-t border-[#E7E3F5] flex items-center justify-between text-[11.5px] text-[#6B6585] mt-2">
+      <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between text-[11.5px] text-[#7E778B] mt-2">
         <span>Complete suite of evidence-backed career intelligence and acceleration tools</span>
         <Link
           href="/tools"
           onClick={onClose}
-          className="font-semibold text-[#17143F] hover:underline"
+          className="font-semibold text-[#28252D] hover:underline"
         >
           View All Tools →
         </Link>
@@ -850,7 +850,7 @@ function ToolsDropdownContent({ onClose }: { onClose: () => void }) {
    MASTER PREMIUM DROPDOWN WRAPPER
    - Width: 760px, Height: 390px (Desktop)
    - Border radius: 14px
-   - Border: 1px solid #E7E3F5
+   - Border: 1px solid #E6E1EC
    - Surface: Warm Ivory / Surface Primary (#FFFCF7)
    ───────────────────────────────────────────────────────────── */
 export function PremiumNavDropdown({

@@ -5,12 +5,13 @@ import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
   hasTraining, hasSummary, hasPublications, hasAwards,
-  hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge
+  hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge,
+  UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 import { useTemplateEngineStore } from "../../store/useTemplateEngineStore";
 
-export function SingleColumnTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function SingleColumnTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "solid" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -254,6 +255,26 @@ export function SingleColumnTemplate({ data, theme, font, spacing }: TemplatePro
             </div>
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={[
+            "summary",
+            "achievements",
+            "experience",
+            "education",
+            "languages",
+            "skills",
+            "certifications",
+            "publications",
+            "volunteer",
+            "customSections",
+            "references",
+          ]}
+          headingCase={headingCase}
+          dividerStyle={dividerStyle}
+        />
 
         <WatermarkBadge isPro={Boolean(data.preferences?.isPro)} />
       </div>

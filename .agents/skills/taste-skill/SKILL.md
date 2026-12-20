@@ -163,6 +163,19 @@ Before importing ANY 3rd-party library, check `package.json`. If the package is 
 LLMs default to clichés. Override these defaults proactively. Each rule has a context-aware override path.
 
 ### 4.1 Typography
+
+> **HIREVIX PERMANENT OVERRIDE (NON-NEGOTIABLE):** In this repository (`CareerIQ-v3` / Hirevix), never replace or override the permanent global typography system defined in `AGENTS.md` and `docs/HIREVIX_DESIGN_SYSTEM.md`:
+> - **Hero headings:** `Manrope` (`750`)
+> - **Page headings:** `Manrope` (`700`)
+> - **Section headings:** `Manrope` (`600`)
+> - **Body text:** `Inter` (`400`)
+> - **Buttons:** `Inter` (`600`)
+> - **Navigation:** `Inter` (`500`)
+> - **Dashboard numbers:** `Inter` (`600`)
+> - **Technical labels:** `Geist Mono` (`400`)
+>
+> You may adjust font sizes, line heights, letter spacing, responsive scales, alignment, and visual hierarchy, but **never** swap these font families or weights when applying Taste Skill.
+
 * **Display / Headlines:** Default `text-4xl md:text-6xl tracking-tighter leading-none`.
 * **Body / Paragraphs:** Default `text-base text-gray-600 leading-relaxed max-w-[65ch]`.
 * **Sans font choice:**

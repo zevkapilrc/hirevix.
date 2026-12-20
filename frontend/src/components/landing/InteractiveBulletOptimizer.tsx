@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -126,7 +126,7 @@ export default function InteractiveBulletOptimizer() {
   const activeExample = ROLE_EXAMPLES[selectedRoleIndex];
 
   return (
-    <section className="py-20 sm:py-28 bg-[#FAFBFD] border-b border-[#E5E7EB] relative overflow-hidden">
+    <section className="py-20 sm:py-28 bg-[#FAFBFD] border-b border-[#E6E1EC] relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-gradient-to-r from-rose-500/5 via-amber-500/5 to-emerald-500/5 blur-[120px] pointer-events-none -z-10" />
 
@@ -134,19 +134,19 @@ export default function InteractiveBulletOptimizer() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold font-mono uppercase tracking-wider shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF8D4] border border-[#E6E1EC]/35 text-amber-950 text-xs font-bold font-mono uppercase tracking-wider shadow-xs">
             <Sparkles size={13} className="text-amber-600" />
             <span>The Grounded XYZ Impact Engine</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-[#1B1535]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-[#28252D]">
             Turn weak task descriptions into{" "}
-            <span className="text-[#17143F] italic font-serif">interview-winning bullets.</span>
+            <span className="text-[#28252D] italic font-serif">interview-winning bullets.</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-[#6B6585] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#7E778B] leading-relaxed">
             Recruiters don&apos;t want a list of your daily chores. They look for Google&apos;s proven XYZ formula: 
-            <strong className="text-[#1B1535] font-semibold"> Accomplished [X], as measured by [Y], by doing [Z]</strong>.
+            <strong className="text-[#28252D] font-semibold"> Accomplished [X], as measured by [Y], by doing [Z]</strong>.
           </p>
         </div>
 
@@ -156,9 +156,9 @@ export default function InteractiveBulletOptimizer() {
             const isSelected = idx === selectedRoleIndex;
             const roleColor =
               idx === 0
-                ? "#2563EB" // SWE: Royal Blue
+                ? "#5F4A8B" // SWE: Royal Blue
                 : idx === 1
-                ? "#7C3AED" // PM: Violet
+                ? "#5F4A8B" // PM: Violet
                 : idx === 2
                 ? "#10B981" // Finance: Emerald
                 : "#D97706"; // Marketing: Amber
@@ -173,7 +173,7 @@ export default function InteractiveBulletOptimizer() {
                 className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap border ${
                   isSelected
                     ? "text-white shadow-md"
-                    : "bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:bg-slate-50"
+                    : "bg-[#FFFFFF] text-[#7E778B] hover:text-[#28252D] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                 }`}
                 style={isSelected ? { backgroundColor: roleColor, borderColor: roleColor } : {}}
               >
@@ -192,15 +192,15 @@ export default function InteractiveBulletOptimizer() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:col-span-5 rounded-2xl bg-white border border-[#E5E7EB] p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6"
+            className="lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
-                <div className="flex items-center gap-2 text-xs font-bold font-mono text-rose-600 uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-xs font-bold font-mono text-[#B74747] uppercase tracking-wider">
                   <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
                   <span>Before: Generic Task Bullet</span>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-xs font-mono font-bold border border-rose-200">
+                <span className="px-2 py-0.5 rounded bg-[#FDF0F0] text-[#B74747] text-xs font-mono font-bold border border-[#F2D2D2]/50">
                   ATS Score: {activeExample.before.score}%
                 </span>
               </div>
@@ -212,12 +212,12 @@ export default function InteractiveBulletOptimizer() {
 
               {/* Identified Red Flags */}
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block">
                   Why Recruiters Reject This:
                 </span>
                 <ul className="space-y-1.5">
                   {activeExample.before.flaws.map((flaw, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs text-rose-700 font-medium">
+                    <li key={i} className="flex items-center gap-2 text-xs text-[#B74747] font-medium">
                       <AlertTriangle size={13} className="text-rose-500 shrink-0" />
                       <span>{flaw}</span>
                     </li>
@@ -227,7 +227,7 @@ export default function InteractiveBulletOptimizer() {
             </div>
 
             {/* Verdict Box */}
-            <div className="p-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-xs text-[#6B7280]">
+            <div className="p-3 rounded-xl bg-[#F9FAFB] border border-[#E6E1EC] text-xs text-[#7E778B]">
               <span className="font-bold text-[#374151]">Outcome: </span>
               {activeExample.before.verdict}
             </div>
@@ -239,63 +239,63 @@ export default function InteractiveBulletOptimizer() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsOptimized(!isOptimized)}
-              className="px-5 py-3 rounded-2xl bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-[#FFFCF7] text-xs font-bold transition-all shadow-md inline-flex items-center gap-2 cursor-pointer group"
+              className="px-5 py-3 rounded-2xl bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#28252D] text-white text-xs font-bold transition-all shadow-md inline-flex items-center gap-2 cursor-pointer group"
             >
               <Sparkles size={15} className="text-[#B39A72] group-hover:rotate-12 transition-transform" />
               <span>{isOptimized ? "Reset Comparison" : "Re-Optimize Bullet"}</span>
             </motion.button>
-            <span className="text-[11px] text-[#6B6585] font-mono text-center">
+            <span className="text-[11px] text-[#7E778B] font-mono text-center">
               Click to toggle XYZ transformation
             </span>
           </div>
 
-          {/* Right Column: The Calibrated Hyrevix Impact Bullet */}
+          {/* Right Column: The Calibrated Hirevix. Impact Bullet */}
           <motion.div
             key={`after-${activeExample.id}-${isOptimized}`}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:col-span-5 rounded-2xl bg-white border-2 border-emerald-500/40 p-6 sm:p-7 shadow-xl flex flex-col justify-between space-y-6 relative overflow-hidden"
+            className="lg:col-span-5 rounded-2xl bg-[#FFFFFF] border-2 border-emerald-500/40 p-6 sm:p-7 shadow-xl flex flex-col justify-between space-y-6 relative overflow-hidden"
           >
             {/* Top Accent Line */}
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
 
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
-                <div className="flex items-center gap-2 text-xs font-bold font-mono text-emerald-700 uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-xs font-bold font-mono text-[#287A55] uppercase tracking-wider">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span>After: Hyrevix XYZ Impact Bullet</span>
+                  <span>After: Hirevix. XYZ Impact Bullet</span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-mono font-bold border border-emerald-300">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] text-xs font-mono font-bold border border-[#CBE3D6]">
                   ATS Score: {activeExample.after.score}%
                 </span>
               </div>
 
               {/* The Enhanced Bullet */}
-              <div className="p-4 rounded-xl bg-[#F0FDF4] border border-emerald-200 text-sm sm:text-base text-[#065F46] font-sans font-medium leading-relaxed">
+              <div className="p-4 rounded-xl bg-[#F0FDF4] border border-[#CBE3D6] text-sm sm:text-base text-[#065F46] font-sans font-medium leading-relaxed">
                 &ldquo;{activeExample.after.bullet}&rdquo;
               </div>
 
               {/* Verified Breakthrough Tags */}
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block">
                   Calibrated Breakdown:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                  <div className="p-2.5 rounded-lg bg-sky-50/80 border border-sky-200">
+                  <div className="p-2.5 rounded-lg bg-sky-50/80 border border-[#E6E1EC]">
                     <span className="text-[10px] font-bold text-sky-800 block uppercase font-mono">
                       Power Action Verb
                     </span>
                     <span className="font-bold text-sky-950">{activeExample.after.actionVerb}</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-amber-50/80 border border-amber-200">
-                    <span className="text-[10px] font-bold text-amber-800 block uppercase font-mono">
+                  <div className="p-2.5 rounded-lg bg-amber-50/80 border border-[#E6E1EC]/35">
+                    <span className="text-[10px] font-bold text-[#5F4A8B] block uppercase font-mono">
                       Quantified Impact [Y]
                     </span>
                     <span className="font-bold text-amber-950">{activeExample.after.metric}</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-emerald-50/80 border border-emerald-200">
-                    <span className="text-[10px] font-bold text-emerald-800 block uppercase font-mono">
+                  <div className="p-2.5 rounded-lg bg-emerald-50/80 border border-[#CBE3D6]">
+                    <span className="text-[10px] font-bold text-[#287A55] block uppercase font-mono">
                       Strategic Result [Z]
                     </span>
                     <span className="font-semibold text-emerald-950 truncate block" title={activeExample.after.outcome}>
@@ -307,14 +307,14 @@ export default function InteractiveBulletOptimizer() {
             </div>
 
             {/* Recruiter Verdict Box */}
-            <div className="p-3.5 rounded-xl bg-[#F0FDF4] border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-[#F0FDF4] border border-[#CBE3D6] text-xs text-[#287A55] flex items-center justify-between">
               <div className="flex items-center gap-2 font-medium">
                 <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
                 <span>{activeExample.after.verdict}</span>
               </div>
               <Link
                 href="/resume-ai"
-                className="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1"
+                className="text-[11px] font-bold text-[#287A55] hover:text-[#287A55] inline-flex items-center gap-1"
               >
                 <span>Try Free</span>
                 <ArrowRight size={11} />
@@ -327,10 +327,10 @@ export default function InteractiveBulletOptimizer() {
         <div className="text-center pt-2">
           <Link
             href="/resume-ai"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFFCF7] hover:bg-[#EEE9E0] border border-[#E7E3F5] text-sm font-semibold text-[#1B1535] shadow-xs hover:border-[#E7E3F5] transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-sm font-semibold text-[#28252D] shadow-xs hover:border-[#E6E1EC] transition-all"
           >
-            <FileCheck size={16} className="text-[#17143F]" />
-            <span>Optimize your own resume bullets with Hyrevix AI for free →</span>
+            <FileCheck size={16} className="text-[#28252D]" />
+            <span>Optimize your own resume bullets with Hirevix. AI for free →</span>
           </Link>
         </div>
       </div>

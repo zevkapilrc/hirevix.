@@ -1,32 +1,28 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback } from "react";
-import Link from "next/link";
+import React, { useState, useMemo, useEffect, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Search,
-  ArrowRight,
-  Eye,
-  CheckCircle2,
-  ShieldCheck,
-  Maximize2,
-  X,
-  ChevronRight,
-  Star,
-  FileText,
-  RotateCcw,
-  Briefcase,
-  Building2,
-} from "lucide-react";
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Cancel01Icon,
+  EyeIcon,
+  Search01Icon,
+  Shield01Icon,
+} from "@hugeicons/core-free-icons";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
+import { TemplatesHubNav } from "@/app/(marketing)/templates/components/TemplatesHubNav";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
-import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   COVER_LETTER_TEMPLATES_REGISTRY,
   CoverLetterTemplateMetadata,
 } from "@/src/modules/templates/registry/cover-letter-registry";
-import { CoverLetterTemplateRenderer } from "@/src/modules/templates/components/CoverLetterTemplateRenderer";
-import { cn } from "@/lib/utils";
+import {
+  CoverLetterTemplateRenderer,
+  DEFAULT_COVER_LETTER_DATA,
+} from "@/src/modules/templates/components/CoverLetterTemplateRenderer";
 
 type CoverLetterCategory =
   | "all"
@@ -37,48 +33,49 @@ type CoverLetterCategory =
   | "academic"
   | "creative";
 
-type SortOption = "popular" | "ats" | "rating" | "name";
-
-interface CategoryDefinition {
-  id: CoverLetterCategory;
-  label: string;
-  description: string;
-}
-
-const CATEGORIES: CategoryDefinition[] = [
-  { id: "all", label: "All Templates", description: "All 8 production-tested cover letter layouts" },
-  { id: "corporate", label: "Corporate & Finance", description: "Conservative, highly structured formats for Fortune 500, banking, and consulting" },
-  { id: "tech", label: "Tech & Engineering", description: "Metric-driven, systems-focused formats highlighting quantifiable wins" },
-  { id: "executive", label: "Executive Leadership", description: "High-contrast, authoritative formats for VPs, Directors, and C-Suite leaders" },
-  { id: "startup", label: "Startup & Scale-up", description: "High-velocity, value-first formats for fast-moving tech startups" },
-  { id: "academic", label: "Academic & Research", description: "Dignified serif hierarchies for research scientists, fellows, and faculty" },
-  { id: "creative", label: "Design & Product", description: "Expressive personal branding formats for UX leads, product designers, and creatives" },
+const CATEGORIES: { id: CoverLetterCategory; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "corporate", label: "Corporate" },
+  { id: "tech", label: "Tech" },
+  { id: "executive", label: "Executive" },
+  { id: "startup", label: "Startup" },
+  { id: "academic", label: "Academic" },
+  { id: "creative", label: "Design" },
 ];
 
-export default function CoverLetterTemplatesPage() {
+const THEME_SWATCHES = [
+  { id: "default", label: "Original", color: "#28252D" },
+  { id: "forest-green", label: "Forest", color: "#5F4A8B" },
+  { id: "teal", label: "Teal", color: "#0F766E" },
+  { id: "royal-blue", label: "Cobalt", color: "#1D4ED8" },
+  { id: "brown", label: "Bronze", color: "#9A6B2F" },
+] as const;
+
+function CoverLetterTemplatesContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialCategory = (searchParams.get("category") || "all") as CoverLetterCategory;
+  const initialSelected = searchParams.get("selected");
 
   const [activeCategory, setActiveCategory] = useState<CoverLetterCategory>(
     CATEGORIES.some((c) => c.id === initialCategory) ? initialCategory : "all"
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState<SortOption>("popular");
-  const [previewTemplate, setPreviewTemplate] = useState<CoverLetterTemplateMetadata | null>(null);
+  const [themeOverride, setThemeOverride] = useState<string>("default");
+  const [previewTemplate, setPreviewTemplate] = useState<CoverLetterTemplateMetadata | null>(() => {
+    if (!initialSelected) return null;
+    return COVER_LETTER_TEMPLATES_REGISTRY.find((t) => t.id === initialSelected) || null;
+  });
 
-  // Close modal on Escape
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && previewTemplate) {
-        setPreviewTemplate(null);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [previewTemplate]);
+  const resolveTheme = useCallback(
+    (defaultTheme?: string) => {
+      if (themeOverride !== "default") return themeOverride;
+      if (!defaultTheme || defaultTheme === "burgundy") return "forest-green";
+      return defaultTheme;
+    },
+    [themeOverride]
+  );
 
-  // Route to the Cover Letter Builder with template selection
   const handleUseTemplate = useCallback(
     (templateId: string) => {
       router.push(`/cover-letter?template=${encodeURIComponent(templateId)}`);
@@ -86,458 +83,393 @@ export default function CoverLetterTemplatesPage() {
     [router]
   );
 
-  // Filter and sort templates
   const filteredTemplates = useMemo(() => {
-    const list = COVER_LETTER_TEMPLATES_REGISTRY.filter((tmpl) => {
-      const inCategory = activeCategory === "all" || tmpl.category === activeCategory;
-      const query = searchQuery.trim().toLowerCase();
-      if (!query) return inCategory;
-
-      const matchesQuery =
+    const query = searchQuery.trim().toLowerCase();
+    return COVER_LETTER_TEMPLATES_REGISTRY.filter((tmpl) => {
+      if (activeCategory !== "all" && tmpl.category !== activeCategory) return false;
+      if (!query) return true;
+      return (
         tmpl.name.toLowerCase().includes(query) ||
         tmpl.layoutType.toLowerCase().includes(query) ||
         tmpl.recommendedFor.toLowerCase().includes(query) ||
-        tmpl.industry.toLowerCase().includes(query) ||
-        tmpl.tagline.toLowerCase().includes(query) ||
-        tmpl.description.toLowerCase().includes(query);
+        tmpl.industry.toLowerCase().includes(query)
+      );
+    }).sort((a, b) => (b.uses || 0) - (a.uses || 0));
+  }, [activeCategory, searchQuery]);
 
-      return inCategory && matchesQuery;
-    });
+  const previewIndex = useMemo(() => {
+    if (!previewTemplate) return -1;
+    return filteredTemplates.findIndex((t) => t.id === previewTemplate.id);
+  }, [filteredTemplates, previewTemplate]);
 
-    return list.sort((a, b) => {
-      if (sortBy === "popular") return (b.uses || 0) - (a.uses || 0);
-      if (sortBy === "ats") return (b.atsScore || 0) - (a.atsScore || 0);
-      if (sortBy === "rating") return (b.rating || 0) - (a.rating || 0);
-      if (sortBy === "name") return a.name.localeCompare(b.name);
-      return 0;
-    });
-  }, [activeCategory, searchQuery, sortBy]);
-
-  const activeCategoryInfo = CATEGORIES.find((c) => c.id === activeCategory) || CATEGORIES[0];
+  useEffect(() => {
+    if (!previewTemplate) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPreviewTemplate(null);
+      } else if (e.key === "ArrowRight" && previewIndex >= 0 && previewIndex < filteredTemplates.length - 1) {
+        setPreviewTemplate(filteredTemplates[previewIndex + 1]);
+      } else if (e.key === "ArrowLeft" && previewIndex > 0) {
+        setPreviewTemplate(filteredTemplates[previewIndex - 1]);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "unset";
+    };
+  }, [previewTemplate, previewIndex, filteredTemplates]);
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F7F5F2] text-[#28252D] font-sans flex flex-col justify-between">
       <MarketingNavbar />
+      <TemplatesHubNav activeTab="cover-letter" />
 
-      <main id="main-content" className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-12">
-        {/* ── Breadcrumb Navigation ── */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#51607A] mb-8 font-medium">
-          <Link href="/" className="hover:text-[#6941F5] transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#51607A]/50" />
-          <Link href="/templates" className="hover:text-[#6941F5] transition-colors">Templates</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#51607A]/50" />
-          <span className="text-[#6941F5] font-semibold">Cover Letter Templates</span>
-        </nav>
+      <main id="main-content" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div className="space-y-2 max-w-xl">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#28252D] tracking-[-0.025em] leading-[1.08] m-0">
+              Cover Letter Templates
+            </h1>
+            <p className="text-sm sm:text-base text-[#43564B] leading-relaxed m-0">
+              Clean, well-structured cover letters designed to pair smoothly with your resume.
+            </p>
+          </div>
 
-        {/* ── SECTION 3: TEMPLATE GALLERY HEADER ── */}
-        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-10 text-left">
-          <HomeHeroBackdrop />
-          <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold uppercase tracking-wider mb-3">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>8 Enterprise Cover Letter Layouts</span>
-            </div>
+          <button
+            type="button"
+            onClick={() => handleUseTemplate("cl-modern-executive")}
+            className="h-11 px-5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-[#FFFFFF] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span>Open Letter Builder</span>
+            <HugeiconsIcon icon={ArrowRight01Icon} size={15} />
+          </button>
+        </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="max-w-3xl">
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-tight m-0">
-                  Make your introduction count.
-                </h1>
-                <p className="font-sans text-sm sm:text-base text-[#51607A] mt-3 leading-relaxed m-0">
-                  Choose a professional cover letter design that helps communicate your experience, motivation and strengths. Structured for linear ATS parsing and human recruiter engagement, with zero generic filler.
-                </p>
-              </div>
+        <div className="pt-5 pb-8 border-t border-[#E6E1EC] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
+            {CATEGORIES.map((cat) => {
+              const active = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-3.5 h-9 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                    active
+                      ? "bg-[#5F4A8B] text-[#FFFFFF]"
+                      : "bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 hover:text-[#28252D]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
 
-              <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative flex-1 sm:flex-initial sm:w-48">
+              <HugeiconsIcon icon={Search01Icon} size={14} className="text-[#7E778B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                placeholder="Search layout..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search cover letter templates"
+                className="w-full h-9 pl-9 pr-7 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] placeholder:text-[#6B7E74] focus:outline-none focus:border-[#5F4A8B]"
+              />
+              {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => handleUseTemplate("cl-modern-executive")}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-soft-sm cursor-pointer"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7E778B] hover:text-[#28252D] cursor-pointer"
                 >
-                  <span>Open Cover Letter Builder</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <HugeiconsIcon icon={Cancel01Icon} size={12} />
                 </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SECTION 4: CATEGORY NAVIGATION & CONTROLS ── */}
-        <div className="space-y-4 mb-8 text-left">
-          {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveCategory(cat.id)}
-                className={cn(
-                  "px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border",
-                  activeCategory === cat.id
-                    ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                    : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40 hover:bg-[#FAF8FF]"
-                )}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Search, Sort & Counter Bar */}
-          <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-[#51607A]">
-                Showing <strong className="text-[#17143F] font-semibold">{filteredTemplates.length}</strong> of 8 cover letter designs
-              </span>
-              <span className="text-xs text-[#51607A]">·</span>
-              <span className="text-xs text-[#6941F5] font-medium">{activeCategoryInfo.description}</span>
+              )}
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              {/* Search Input */}
-              <div className="relative w-full sm:w-64">
-                <Search className="w-3.5 h-3.5 text-[#51607A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  placeholder="Search by role, style, or industry..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full h-9 pl-9 pr-3 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] placeholder:text-[#51607A] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/10 transition-all"
-                />
-                {searchQuery && (
+            <div className="flex items-center gap-1.5 bg-[#FFFFFF] px-2.5 h-9 rounded-full border border-[#E6E1EC]">
+              {THEME_SWATCHES.map((sw) => {
+                const active = themeOverride === sw.id;
+                return (
                   <button
+                    key={sw.id}
                     type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#51607A] hover:text-[#17143F]"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-
-              {/* Sort Selector */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-xs text-[#51607A] whitespace-nowrap font-medium hidden sm:inline">Sort:</span>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="h-9 px-3 rounded-xl bg-white border border-[#E9E2FF] text-xs font-semibold text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
-                >
-                  <option value="popular">Most Popular</option>
-                  <option value="ats">Highest ATS Score</option>
-                  <option value="rating">Top Candidate Rating</option>
-                  <option value="name">Alphabetical (A-Z)</option>
-                </select>
-              </div>
+                    onClick={() => setThemeOverride(sw.id)}
+                    title={sw.label}
+                    aria-label={`Color ${sw.label}`}
+                    className={`w-4 h-4 rounded-full cursor-pointer transition-transform ${
+                      active
+                        ? "scale-125 ring-2 ring-[#5F4A8B] ring-offset-1"
+                        : "hover:scale-110 opacity-85 hover:opacity-100"
+                    }`}
+                    style={{ backgroundColor: sw.color }}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* ── SECTION 5: COVER LETTER TEMPLATE GALLERY GRID ── */}
         {filteredTemplates.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7 text-left">
-            {filteredTemplates.map((tmpl) => (
-              <div
-                key={tmpl.id}
-                className="group rounded-2xl bg-white border border-[#E9E2FF] overflow-hidden shadow-2xs hover:shadow-soft-md transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between"
-              >
-                {/* Document Sheet Canvas Container (Standard A4 Ratio 1:1.414) */}
-                <div className="relative aspect-[1/1.414] bg-[#FAF8FF] overflow-hidden border-b border-[#E9E2FF] select-none">
-                  {/* Scaled Live Render of the Cover Letter */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-7 text-left">
+            {filteredTemplates.map((tmpl) => {
+              const activeTheme = resolveTheme(tmpl.defaultTheme);
+              return (
+                <article
+                  key={tmpl.id}
+                  className="group rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] shadow-[0_4px_20px_rgba(40, 37, 45,0.04)] hover:shadow-[0_16px_36px_rgba(49,71,58,0.12)] overflow-hidden transition-all duration-200 flex flex-col justify-between"
+                >
                   <div
-                    className="absolute top-0 left-0 origin-top-left pointer-events-none"
-                    style={{
-                      width: "794px",
-                      minHeight: "1123px",
-                      transform: "scale(0.38)",
-                      transformOrigin: "top left",
+                    onClick={() => setPreviewTemplate(tmpl)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setPreviewTemplate(tmpl);
+                      }
                     }}
+                    className="relative aspect-[1/1.32] bg-[#FAF8F5] overflow-hidden border-b border-[#E5EEEC] select-none cursor-pointer"
                   >
-                    <CoverLetterTemplateRenderer
-                      templateId={tmpl.id}
-                      themeId={tmpl.defaultTheme}
-                      isThumbnail={true}
-                    />
-                  </div>
+                    <div
+                      data-resume-paper="true"
+                      className="w-[794px] h-[1123px] origin-top-left pointer-events-none bg-[#FFFFFF] scale-[0.218] sm:scale-[0.38] lg:scale-[0.445]"
+                    >
+                      <CoverLetterTemplateRenderer
+                        templateId={tmpl.id}
+                        themeId={activeTheme}
+                        data={{
+                          ...DEFAULT_COVER_LETTER_DATA,
+                          ...tmpl.sampleLetter,
+                        }}
+                        isThumbnail={true}
+                      />
+                    </div>
 
-                  {/* Status Pills */}
-                  <div className="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none z-10">
-                    <div className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[#E9E2FF] shadow-2xs flex items-center gap-1.5 text-[11px] font-bold text-[#17143F]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-                      <span>ATS {tmpl.atsScore}%</span>
+                    <div className="hidden sm:flex absolute inset-0 bg-[#28252D]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 items-center justify-center">
+                      <span className="px-4 py-2 rounded-full bg-[#FFFFFF] text-[#28252D] text-xs font-bold shadow-md inline-flex items-center gap-1.5">
+                        <HugeiconsIcon icon={EyeIcon} size={14} className="text-[#5F4A8B]" />
+                        <span>Preview</span>
+                      </span>
                     </div>
                   </div>
 
-                  <div className="absolute top-3 right-3 pointer-events-none z-10">
-                    <span
-                      className={cn(
-                        "px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border",
-                        tmpl.isPremium
-                          ? "bg-[#17143F] text-white border-[#17143F]"
-                          : "bg-white/95 backdrop-blur-xs text-[#6941F5] border-[#E9E2FF]"
-                      )}
-                    >
-                      {tmpl.isPremium ? "Pro Tier" : "Free Plan"}
-                    </span>
-                  </div>
+                  <div className="p-2.5 sm:p-4 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <h2 className="text-xs sm:text-sm font-bold text-[#28252D] truncate m-0">
+                        {tmpl.name}
+                      </h2>
+                      <p className="text-[10px] sm:text-xs text-[#7E778B] truncate mt-0.5 m-0">
+                        {tmpl.isPremium ? "Pro" : "Free"} · {tmpl.atsScore}% ATS
+                      </p>
+                    </div>
 
-                  {/* Hover Floating Actions Overlay */}
-                  <div className="absolute inset-0 bg-[#17143F]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px] p-3">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewTemplate(tmpl)}
-                      className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] text-xs font-semibold shadow-soft-sm flex items-center gap-1.5 transition-transform hover:scale-105 cursor-pointer"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5 text-[#6941F5]" />
-                      <span>Preview</span>
-                    </button>
                     <button
                       type="button"
                       onClick={() => handleUseTemplate(tmpl.id)}
-                      className="px-3.5 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-soft-sm flex items-center gap-1.5 transition-transform hover:scale-105 cursor-pointer"
+                      className="h-7 sm:h-8 px-2.5 sm:px-3.5 rounded-full bg-[#5F4A8B] hover:bg-[#49376F] text-[#FFFFFF] text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <span>Use</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <HugeiconsIcon icon={ArrowRight01Icon} size={12} />
                     </button>
                   </div>
-                </div>
-
-                {/* Card Body & Metadata */}
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
-                        {tmpl.layoutType}
-                      </span>
-                      <div className="flex items-center gap-1 text-[11px] text-[#51607A]">
-                        <Star className="w-3 h-3 text-[#F59E0B] fill-[#F59E0B]" />
-                        <span className="font-semibold text-[#17143F]">{tmpl.rating}</span>
-                        <span className="text-[10px] text-[#51607A]">({(tmpl.uses / 1000).toFixed(1)}k)</span>
-                      </div>
-                    </div>
-
-                    <h3 className="font-display font-bold text-base text-[#17143F] m-0 group-hover:text-[#6941F5] transition-colors">
-                      {tmpl.name}
-                    </h3>
-
-                    <p className="text-xs text-[#51607A] mt-1 leading-relaxed line-clamp-2">
-                      {tmpl.tagline || tmpl.description}
-                    </p>
-
-                    <div className="mt-3 p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] space-y-1">
-                      <div className="flex justify-between items-baseline text-[#51607A]">
-                        <span className="font-mono text-[10px] uppercase">Best For:</span>
-                        <span className="font-semibold text-[#17143F] truncate max-w-[140px]">{tmpl.recommendedFor}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Actions */}
-                  <div className="flex items-center gap-2 pt-3 mt-3 border-t border-[#E9E2FF]">
-                    <button
-                      type="button"
-                      onClick={() => handleUseTemplate(tmpl.id)}
-                      className="flex-1 py-2 px-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-2xs cursor-pointer"
-                    >
-                      <span>Use in Builder</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setPreviewTemplate(tmpl)}
-                      className="py-2 px-2.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#17143F] border border-[#E9E2FF] hover:border-[#6941F5] text-xs font-semibold flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
-                      title={`Inspect ${tmpl.name}`}
-                      aria-label={`Inspect ${tmpl.name}`}
-                    >
-                      <Eye className="w-3.5 h-3.5 text-[#6941F5]" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
+                </article>
+              );
+            })}
           </div>
         ) : (
-          /* Empty State */
-          <div className="p-12 text-center rounded-2xl bg-[#FAF8FF] border border-dashed border-[#E9E2FF] max-w-xl mx-auto my-12 space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-white border border-[#E9E2FF] text-[#51607A] flex items-center justify-center mx-auto">
-              <Search className="w-6 h-6" />
-            </div>
-            <h3 className="font-display font-bold text-lg text-[#17143F] m-0">No matching templates found</h3>
-            <p className="text-xs text-[#51607A] max-w-md mx-auto leading-relaxed">
-              We couldn&apos;t find any cover letter templates matching &ldquo;{searchQuery}&rdquo; in the {activeCategoryInfo.label} category.
-            </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveCategory("all");
-                  setSearchQuery("");
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold transition-all cursor-pointer shadow-2xs"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset all filters</span>
-              </button>
-            </div>
+          <div className="p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] max-w-md mx-auto my-8 space-y-3">
+            <p className="text-sm font-bold text-[#28252D] m-0">No matching cover letters</p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory("all");
+                setSearchQuery("");
+                setThemeOverride("default");
+              }}
+              className="px-4 h-9 rounded-full bg-[#5F4A8B] text-[#FFFFFF] text-xs font-semibold cursor-pointer"
+            >
+              Show All Templates
+            </button>
           </div>
         )}
-
-        {/* ── ATS INTEGRITY ASSURANCE ── */}
-        <div className="mt-16 p-8 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-left">
-          <div className="flex items-center gap-2 mb-2">
-            <ShieldCheck className="w-5 h-5 text-[#10B981]" />
-            <span className="text-xs font-mono uppercase text-[#6941F5] tracking-wider font-bold">
-              LETTER PARSER INTEGRITY STANDARD
-            </span>
-          </div>
-          <h3 className="font-display font-bold text-lg text-[#17143F] mb-2">
-            Metric-Anchored Introduction Without Text Parser Collisions
-          </h3>
-          <p className="text-xs text-[#51607A] leading-relaxed max-w-4xl m-0">
-            Cover letters submitted to applicant tracking portals undergo optical character reading and entity extraction alongside resumes. Many third-party templates use complex sidebars or multi-column greeting grids that cause applicant contact records to corrupt. Every Hyrevix cover letter layout uses pure semantic text streams, verified typography margins, and standard contact anchoring.
-          </p>
-        </div>
       </main>
 
-      {/* ── SECTION 4: TEMPLATE DETAIL & PREVIEW MODAL ── */}
-      {previewTemplate && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cover-letter-preview-title"
-          className="fixed inset-0 z-50 bg-[#17143F]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-          onClick={() => setPreviewTemplate(null)}
-        >
-          <div
-            className="bg-white rounded-3xl border border-[#E9E2FF] max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {previewTemplate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={previewTemplate.name}
+            className="fixed inset-0 z-50 bg-[#28252D]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+            onClick={() => setPreviewTemplate(null)}
           >
-            {/* Modal Header */}
-            <div className="p-5 sm:p-6 border-b border-[#E9E2FF] flex items-center justify-between text-left">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#F0ECFF] px-2.5 py-0.5 rounded-full border border-[#E9E2FF]">
-                    {previewTemplate.categoryLabel}
-                  </span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#10B981] bg-[#F0FAF4] px-2.5 py-0.5 rounded-full border border-[#D0F0DE]">
-                    ATS {previewTemplate.atsScore}%
-                  </span>
-                  <span className="text-xs text-[#51607A]">
-                    · {previewTemplate.isPremium ? "Pro Tier" : "Free Plan"}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.18 }}
+              className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="px-6 py-4 border-b border-[#E5EEEC] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <h2 className="text-base sm:text-lg font-bold text-[#28252D] m-0 truncate">
+                    {previewTemplate.name}
+                  </h2>
+                  <span className="text-xs font-semibold text-[#1E7A55] bg-[#E3F4EC] px-2.5 py-0.5 rounded-full shrink-0">
+                    {previewTemplate.atsScore}% ATS
                   </span>
                 </div>
-                <h2 id="cover-letter-preview-title" className="font-display font-bold text-xl text-[#17143F] m-0">
-                  {previewTemplate.name}
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setPreviewTemplate(null)}
-                className="w-9 h-9 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#51607A] hover:text-[#17143F] flex items-center justify-center transition-colors border border-[#E9E2FF] cursor-pointer"
-                aria-label="Close cover letter preview"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Modal Body: Left 55% Preview, Right 45% Specifications */}
-            <div className="flex-1 overflow-y-auto p-6 bg-[#FAF8FF] grid grid-cols-1 md:grid-cols-12 gap-6 items-start text-left">
-              {/* Left Column: Live Rendered Document Sheet */}
-              <div className="md:col-span-7 bg-white rounded-2xl border border-[#E9E2FF] shadow-soft-sm overflow-hidden relative aspect-[1/1.414]">
-                <div
-                  className="absolute top-0 left-0 origin-top-left pointer-events-none"
-                  style={{
-                    width: "794px",
-                    minHeight: "1123px",
-                    transform: "scale(0.55)",
-                    transformOrigin: "top left",
-                  }}
+                <button
+                  type="button"
+                  onClick={() => setPreviewTemplate(null)}
+                  className="w-8 h-8 rounded-full bg-[#FAF8F5] text-[#7E778B] hover:text-[#28252D] flex items-center justify-center border border-[#E6E1EC] cursor-pointer"
+                  aria-label="Close preview"
                 >
-                  <CoverLetterTemplateRenderer
-                    templateId={previewTemplate.id}
-                    themeId={previewTemplate.defaultTheme}
-                    isThumbnail={false}
-                  />
-                </div>
+                  <HugeiconsIcon icon={Cancel01Icon} size={15} />
+                </button>
               </div>
 
-              {/* Right Column: Specifications & Actions */}
-              <div className="md:col-span-5 space-y-4">
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#6941F5] font-bold mb-1">
-                    Design Characteristics
-                  </h4>
-                  <p className="text-xs text-[#51607A] leading-relaxed m-0">
-                    {previewTemplate.description}
-                  </p>
-                </div>
+              <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 text-left">
+                <div className="lg:col-span-7 bg-[#F7F5F2] p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E5EEEC]">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="flex items-center gap-1.5 bg-[#FFFFFF] px-3 py-1.5 rounded-full border border-[#E6E1EC]">
+                      <span className="text-[11px] font-semibold text-[#7E778B] mr-1">Color:</span>
+                      {THEME_SWATCHES.map((sw) => {
+                        const active = themeOverride === sw.id;
+                        return (
+                          <button
+                            key={sw.id}
+                            type="button"
+                            onClick={() => setThemeOverride(sw.id)}
+                            title={sw.label}
+                            aria-label={`Color ${sw.label}`}
+                            className={`w-4 h-4 rounded-full cursor-pointer transition-transform ${
+                              active
+                                ? "scale-125 ring-2 ring-[#5F4A8B] ring-offset-1"
+                                : "hover:scale-110"
+                            }`}
+                            style={{ backgroundColor: sw.color }}
+                          />
+                        );
+                      })}
+                    </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] text-xs space-y-2.5">
-                  <div className="flex justify-between text-[#51607A]">
-                    <span>Page Count:</span>
-                    <strong className="text-[#17143F]">1 Page (Standard A4)</strong>
-                  </div>
-                  <div className="flex justify-between text-[#51607A]">
-                    <span>Layout Type:</span>
-                    <strong className="text-[#17143F]">{previewTemplate.layoutType}</strong>
-                  </div>
-                  <div className="flex justify-between text-[#51607A]">
-                    <span>Recommended For:</span>
-                    <span className="font-semibold text-[#17143F] text-right truncate max-w-[170px]">
-                      {previewTemplate.recommendedFor}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-[#51607A]">
-                    <span>Industry Scope:</span>
-                    <strong className="text-[#17143F]">{previewTemplate.industry}</strong>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#51607A] font-bold">
-                    Parser Compliance Checklist
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {["Workday", "Greenhouse", "Taleo", "Lever", "iCIMS"].map((engine) => (
-                      <span
-                        key={engine}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-[11px] font-mono text-[#17143F]"
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={previewIndex <= 0}
+                        onClick={() => {
+                          if (previewIndex > 0) setPreviewTemplate(filteredTemplates[previewIndex - 1]);
+                        }}
+                        aria-label="Previous cover letter"
+                        className="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center text-[#28252D] disabled:opacity-40 cursor-pointer"
                       >
-                        <CheckCircle2 className="w-3 h-3 text-[#10B981]" />
-                        <span>{engine}</span>
-                      </span>
-                    ))}
+                        <HugeiconsIcon icon={ArrowLeft01Icon} size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={previewIndex < 0 || previewIndex >= filteredTemplates.length - 1}
+                        onClick={() => {
+                          if (previewIndex >= 0 && previewIndex < filteredTemplates.length - 1) {
+                            setPreviewTemplate(filteredTemplates[previewIndex + 1]);
+                          }
+                        }}
+                        aria-label="Next cover letter"
+                        className="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center text-[#28252D] disabled:opacity-40 cursor-pointer"
+                      >
+                        <HugeiconsIcon icon={ArrowRight01Icon} size={14} />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 flex items-center justify-center overflow-auto">
+                    <div
+                      data-resume-paper="true"
+                      className="relative bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] shadow-lg overflow-hidden shrink-0"
+                      style={{ width: 430, height: 608 }}
+                    >
+                      <div
+                        className="w-[794px] h-[1123px] origin-top-left pointer-events-none select-none bg-[#FFFFFF]"
+                        style={{ transform: `scale(${430 / 794})` }}
+                      >
+                        <CoverLetterTemplateRenderer
+                          templateId={previewTemplate.id}
+                          themeId={resolveTheme(previewTemplate.defaultTheme)}
+                          data={{
+                            ...DEFAULT_COVER_LETTER_DATA,
+                            ...previewTemplate.sampleLetter,
+                          }}
+                          isThumbnail={false}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Primary Action Button */}
-                <div className="pt-4 border-t border-[#E9E2FF] space-y-2">
+                <div className="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6 bg-[#FFFFFF]">
+                  <div className="space-y-4">
+                    <div>
+                      <span className="text-xs font-semibold text-[#7E778B]">
+                        {previewTemplate.layoutType}
+                      </span>
+                      <h3 className="text-2xl font-bold text-[#28252D] mt-1 mb-2">
+                        {previewTemplate.name}
+                      </h3>
+                      <p className="text-sm text-[#43564B] leading-relaxed m-0">
+                        {previewTemplate.description}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-[#FAF8F5] border border-[#E8DFF0] p-4 space-y-1.5">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#1E7A55]">
+                        <HugeiconsIcon icon={Shield01Icon} size={15} />
+                        <span>Verified for ATS Text Parsing</span>
+                      </div>
+                      <p className="text-xs text-[#7E778B] m-0">
+                        Best for: {previewTemplate.recommendedFor}
+                      </p>
+                    </div>
+                  </div>
+
                   <button
                     type="button"
                     onClick={() => handleUseTemplate(previewTemplate.id)}
-                    className="w-full py-3 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-soft-sm cursor-pointer"
+                    className="w-full h-12 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-[#FFFFFF] text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <span>Use {previewTemplate.name} in Builder</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setPreviewTemplate(null)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#51607A] text-xs font-semibold border border-[#E9E2FF] transition-colors cursor-pointer"
-                  >
-                    Return to Gallery
+                    <span>Use This Template</span>
+                    <HugeiconsIcon icon={ArrowRight01Icon} size={15} />
                   </button>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <HirevixFooter />
     </div>
+  );
+}
+
+export default function CoverLetterTemplatesPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F7F5F2] flex items-center justify-center text-sm font-semibold text-[#5F4A8B]">
+          Loading Cover Letters...
+        </div>
+      }
+    >
+      <CoverLetterTemplatesContent />
+    </Suspense>
   );
 }

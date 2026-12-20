@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -11,10 +11,10 @@ const COMPANIES = [
 ];
 
 const STATS = [
-  { label: "Resumes Built & Audited", value: "450,000+", icon: Briefcase, color: "#102844" },
+  { label: "Resumes Built & Audited", value: "450,000+", icon: Briefcase, color: "#000000" },
   { label: "ATS Pass Rate", value: "98.4%", icon: ShieldCheck, color: "#10B981" },
   { label: "Recruiter Callback Uplift", value: "3.4×", icon: TrendingUp, color: "#D97706" },
-  { label: "Avg Salary Increase", value: "+$32K / +₹6.5L", icon: Award, color: "#102844" },
+  { label: "Avg Salary Increase", value: "+$32K / +₹6.5L", icon: Award, color: "#000000" },
 ];
 
 const TRUST_BADGES = [
@@ -25,7 +25,7 @@ const TRUST_BADGES = [
 
 export default function LogoCloudSection() {
   return (
-    <section className="py-14 sm:py-20 bg-white border-b border-[#E5E7EB] relative overflow-hidden">
+    <section className="py-14 sm:py-20 bg-[#FFFFFF] border-b border-[#E6E1EC] relative overflow-hidden">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 space-y-10">
         
         {/* Header */}
@@ -36,8 +36,8 @@ export default function LogoCloudSection() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#6B7280]">
-            Hyrevix-prepared candidates land offers at
+          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#7E778B]">
+            Hirevix.-prepared candidates land offers at
           </p>
         </motion.div>
 
@@ -73,7 +73,7 @@ export default function LogoCloudSection() {
             return (
               <div
                 key={idx}
-                className="p-5 bg-white rounded-xl border border-[#E5E7EB] hover:border-[#D1D5DB] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm flex flex-col gap-3"
+                className="p-5 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] hover:border-[#D1D5DB] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm flex flex-col gap-3"
               >
                 <div
                   className="w-9 h-9 rounded-lg flex items-center justify-center"
@@ -82,10 +82,10 @@ export default function LogoCloudSection() {
                   <Icon size={17} strokeWidth={1.5} />
                 </div>
                 <div>
-                  <div className="font-serif text-2xl font-semibold text-[#111827] tracking-tight">
+                  <div className="font-serif text-2xl font-semibold text-[#28252D] tracking-tight">
                     {stat.value}
                   </div>
-                  <div className="text-xs text-[#6B7280] font-medium mt-0.5">
+                  <div className="text-xs text-[#7E778B] font-medium mt-0.5">
                     {stat.label}
                   </div>
                 </div>
@@ -106,7 +106,7 @@ export default function LogoCloudSection() {
             const Icon = badge.icon;
             return (
               <div key={idx} className="flex items-center gap-2 text-xs text-[#9CA3AF] font-medium">
-                <Icon size={14} className="text-[#6B7280]" />
+                <Icon size={14} className="text-[#7E778B]" />
                 <span>{badge.text}</span>
               </div>
             );

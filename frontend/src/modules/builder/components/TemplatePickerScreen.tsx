@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
@@ -41,9 +41,9 @@ const CATEGORY_CHIPS = [
 ];
 
 const COLOR_DOTS = [
-  { id: "cobalt", name: "Electric Cobalt", hex: "#6941F5" },
-  { id: "navy", name: "Midnight Navy", hex: "#0B1220" },
-  { id: "black", name: "Classic Slate", hex: "#1E293B" },
+  { id: "cobalt", name: "Electric Cobalt", hex: "#5F4A8B" },
+  { id: "navy", name: "Midnight Navy", hex: "#000000" },
+  { id: "black", name: "Classic Slate", hex: "#28252D" },
   { id: "emerald", name: "Forest Green", hex: "#065F46" },
   { id: "amber", name: "Warm Amber", hex: "#D97706" },
   { id: "plum", name: "Royal Plum", hex: "#581C87" },
@@ -148,14 +148,14 @@ export function TemplatePickerScreen({
 
       const parsedSample = {
         personalInfo: {
-          fullName: candidateName.length > 2 ? candidateName : "Alex Morgan",
+          fullName: candidateName.length > 2 ? candidateName : "Elsa",
           professionalTitle: "Software Engineer",
-          email: "alex.morgan@example.com",
+          email: "elsa@example.com",
           phone: "+91 98765 43210",
           location: "Bengaluru, India",
-          linkedin: "https://linkedin.com/in/alexmorgan",
-          github: "https://github.com/alexmorgan",
-          portfolio: "https://alexmorgan.dev",
+          linkedin: "https://linkedin.com/in/elsa",
+          github: "https://github.com/elsa",
+          portfolio: "https://elsa.dev",
         },
         summary:
           "High-impact Software Engineer with 4+ years of experience architecting scalable distributed systems and cloud services. Proven track record increasing platform throughput by 42% and reducing latency across high-concurrency microservices.",
@@ -200,7 +200,7 @@ export function TemplatePickerScreen({
             name: "CloudScale Metrics Engine",
             description: "Distributed telemetry tracking dashboard with real-time alerting",
             technologies: ["Next.js", "TypeScript", "ClickHouse", "Docker"],
-            url: "https://github.com/alexmorgan/cloudscale",
+            url: "https://github.com/elsa/cloudscale",
             achievements: [
               "Designed telemetry stream ingestion supporting 50k events/sec with sub-second dashboard rendering.",
             ],
@@ -209,7 +209,7 @@ export function TemplatePickerScreen({
         certifications: [
           {
             id: "cert_1",
-            name: "AWS Certified Solutions Architect – Associate",
+            name: "AWS Certified Solutions Architect â€“ Associate",
             issuer: "Amazon Web Services",
             date: "2023",
             credentialUrl: "https://aws.amazon.com/certification",
@@ -297,61 +297,60 @@ export function TemplatePickerScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFCF7] text-[#171717] pb-24">
-      {/* ── TOP HEADER / BREADCRUMB ── */}
-      <div className="border-b border-[#E7E3F5] bg-white sticky top-0 z-30 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-          {/* Breadcrumb: Home › Resume AI › Create */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#626262]">
-            <Link href="/" className="hover:text-[#6941F5] transition-colors font-medium">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] pb-20">
+      {/* â”€â”€ TOP HEADER / BREADCRUMB â”€â”€ */}
+      <div className="border-b border-[#E6E1EC] bg-[#FFFFFF] sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between">
+          {/* Breadcrumb: Home â€º Resume â€º Create */}
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#7E778B]">
+            <Link href="/" className="hover:text-[#5F4A8B] transition-colors font-medium no-underline">
               Home
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#B5B0B1]" />
-            <Link href="/resume-ai" className="hover:text-[#6941F5] transition-colors font-medium">
-              Resume AI
+            <ChevronRight className="w-3.5 h-3.5 text-[#A1A1B5]" />
+            <Link href="/resume" className="hover:text-[#5F4A8B] transition-colors font-medium no-underline">
+              Resume
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#B5B0B1]" />
-            <span className="text-[#171717] font-semibold">Create</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#A1A1B5]" />
+            <span className="text-[#28252D] font-semibold">Create</span>
           </nav>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEE9E0] text-[#6941F5] font-semibold border border-[#6941F5]/15">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] font-semibold border border-[#E6E1EC]">
               <Sparkles className="w-3.5 h-3.5" />
-              15 ATS-Optimized Templates
+              15 ATS-Tested Templates
             </span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        {/* ── HERO BANNER ── */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEE9E0] text-[#6941F5] text-xs font-bold uppercase tracking-wider mb-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        {/* â”€â”€ COMPACT HEADER â”€â”€ */}
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] text-[11px] font-semibold uppercase tracking-wider mb-2.5">
             <ShieldCheck className="w-3.5 h-3.5" />
-            Guaranteed ATS Pass Rate
+            ATS-Compatible Layouts
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight">
-            Choose a template to start
+          <h1 className="text-2xl sm:text-3xl font-bold font-display text-[#28252D] tracking-tight m-0">
+            Choose a resume template
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-[#626262] leading-relaxed">
-            Select a professional layout tested against Workday, Taleo, Greenhouse, and BrassRing.
-            You can change your template anytime without losing a single word.
+          <p className="mt-2 text-xs sm:text-sm text-[#7E778B] leading-relaxed m-0">
+            Tested against modern enterprise ATS parsers. Switch layouts anytime without retyping your content.
           </p>
         </div>
 
-        {/* ── OPTIONS ROW: Start from scratch | Import existing resume | Import from LinkedIn ── */}
+        {/* â”€â”€ OPTIONS ROW: Start from scratch | Import existing resume | Import from LinkedIn â”€â”€ */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl mx-auto mb-10">
           {/* Option 1: Start from scratch */}
           <button
             type="button"
             onClick={onStartFromScratch}
-            className="group flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#E7E3F5] hover:border-[#6941F5] hover:shadow-md transition-all text-left cursor-pointer"
+            className="group flex items-center gap-3.5 p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] hover:shadow-md transition-all text-left cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-lg bg-[#EEE9E0] flex items-center justify-center text-[#6941F5] shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-[#F7F5F2] flex items-center justify-center text-[#5F4A8B] shrink-0 group-hover:scale-105 transition-transform">
               <Plus className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-[#171717] group-hover:text-[#6941F5] transition-colors flex items-center gap-1">
+              <div className="text-sm font-bold text-[#171717] group-hover:text-[#5F4A8B] transition-colors flex items-center gap-1">
                 Start from scratch
                 <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
@@ -365,13 +364,13 @@ export function TemplatePickerScreen({
           <button
             type="button"
             onClick={() => setIsImportModalOpen(true)}
-            className="group flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#E7E3F5] hover:border-[#6941F5] hover:shadow-md transition-all text-left cursor-pointer"
+            className="group flex items-center gap-3.5 p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] hover:shadow-md transition-all text-left cursor-pointer"
           >
             <div className="w-10 h-10 rounded-lg bg-[#EAF3EE] flex items-center justify-center text-[#16A34A] shrink-0 group-hover:scale-105 transition-transform">
               <UploadCloud className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-[#171717] group-hover:text-[#6941F5] transition-colors flex items-center gap-1">
+              <div className="text-sm font-bold text-[#171717] group-hover:text-[#5F4A8B] transition-colors flex items-center gap-1">
                 Import existing resume
                 <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
@@ -385,13 +384,13 @@ export function TemplatePickerScreen({
           <button
             type="button"
             onClick={() => setIsLinkedInModalOpen(true)}
-            className="group flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#E7E3F5] hover:border-[#6941F5] hover:shadow-md transition-all text-left cursor-pointer"
+            className="group flex items-center gap-3.5 p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] hover:shadow-md transition-all text-left cursor-pointer"
           >
             <div className="w-10 h-10 rounded-lg bg-[#EEF3FF] flex items-center justify-center text-[#2563EB] shrink-0 group-hover:scale-105 transition-transform">
               <LinkedInIcon className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-[#171717] group-hover:text-[#6941F5] transition-colors flex items-center gap-1">
+              <div className="text-sm font-bold text-[#171717] group-hover:text-[#5F4A8B] transition-colors flex items-center gap-1">
                 Import from LinkedIn text
                 <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
@@ -402,8 +401,8 @@ export function TemplatePickerScreen({
           </button>
         </div>
 
-        {/* ── FILTER BAR: Filter Chips + Color Dots + ATS-Safe Toggle ── */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E7E3F5] shadow-xs mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* â”€â”€ FILTER BAR: Filter Chips + Color Dots + ATS-Safe Toggle â”€â”€ */}
+        <div className="bg-[#FFFFFF] rounded-2xl p-4 sm:p-5 border border-[#E6E1EC] shadow-xs mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Category Chips */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             {CATEGORY_CHIPS.map((chip) => (
@@ -413,7 +412,7 @@ export function TemplatePickerScreen({
                 onClick={() => setActiveCategory(chip.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   activeCategory === chip.id
-                    ? "bg-[#6941F5] text-white shadow-xs"
+                    ? "bg-[#5F4A8B] text-white shadow-xs"
                     : "bg-[#F5F2F0] text-[#626262] hover:bg-[#EAE5E3] hover:text-[#171717]"
                 }`}
               >
@@ -434,7 +433,7 @@ export function TemplatePickerScreen({
                     title={col.name}
                     onClick={() => setSelectedColor(col.id)}
                     className={`w-5 h-5 rounded-full transition-transform flex items-center justify-center cursor-pointer ${
-                      selectedColor === col.id ? "scale-115 ring-2 ring-offset-2 ring-[#6941F5]" : "hover:scale-110"
+                      selectedColor === col.id ? "scale-115 ring-2 ring-offset-2 ring-[#5F4A8B]" : "hover:scale-110"
                     }`}
                     style={{ backgroundColor: col.hex }}
                   >
@@ -444,18 +443,18 @@ export function TemplatePickerScreen({
               </div>
             </div>
 
-            <div className="h-5 w-px bg-[#E7E3F5] hidden sm:block" />
+            <div className="h-5 w-px bg-[#E8DFF0] hidden sm:block" />
 
             {/* ATS-Safe Only Toggle */}
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <div
                 onClick={() => setAtsSafeOnly((prev) => !prev)}
                 className={`w-9 h-5 rounded-full transition-colors relative flex items-center p-0.5 ${
-                  atsSafeOnly ? "bg-[#16A34A]" : "bg-[#E7E3F5]"
+                  atsSafeOnly ? "bg-[#16A34A]" : "bg-[#E8DFF0]"
                 }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full bg-white shadow-xs transform transition-transform ${
+                  className={`w-4 h-4 rounded-full bg-[#FFFFFF] shadow-xs transform transition-transform ${
                     atsSafeOnly ? "translate-x-4" : "translate-x-0"
                   }`}
                 />
@@ -468,21 +467,21 @@ export function TemplatePickerScreen({
           </div>
         </div>
 
-        {/* ── CARD GRID: 4 Columns ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* â”€â”€ CARD GRID: 2 cols mobile, 4 cols desktop â”€â”€ */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {filteredTemplates.map((template) => {
             const isSelected = currentTemplateId === template.id;
 
             return (
               <div
                 key={template.id}
-                className={`group relative rounded-2xl bg-white border transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 ${
-                  isSelected ? "border-[#6941F5] ring-2 ring-[#6941F5]/20" : "border-[#E7E3F5] hover:border-[#6941F5]/40"
+                className={`group relative rounded-2xl bg-[#FFFFFF] border transition-all duration-200 flex flex-col justify-between overflow-hidden hover:border-[#5F4A8B]/50 ${
+                  isSelected ? "border-[#5F4A8B] ring-2 ring-[#5F4A8B]/20" : "border-[#E6E1EC]"
                 }`}
               >
                 {/* Preview Thumbnail Container */}
-                <div className="relative w-full aspect-[1/1.38] bg-[#F7F5F4] overflow-hidden border-b border-[#E7E3F5] p-3 flex items-center justify-center">
-                  <div className="w-full h-full rounded-lg overflow-hidden shadow-xs pointer-events-none">
+                <div className="relative w-full aspect-[1/1.38] bg-[#FFFFFF] overflow-hidden border-b border-[#E6E1EC] p-2 sm:p-3 flex items-center justify-center">
+                  <div className="w-full h-full rounded-lg overflow-hidden shadow-2xs pointer-events-none">
                     <TemplatePreview
                       id={template.id}
                       name={template.name}
@@ -492,7 +491,7 @@ export function TemplatePickerScreen({
                   </div>
 
                   {/* Badges on top */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
+                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10">
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF3EE] text-[#16A34A] border border-[#16A34A]/20 flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3" />
                       ATS {template.atsScore}%
@@ -502,23 +501,23 @@ export function TemplatePickerScreen({
                       <span
                         title="Pro Template"
                         aria-label="Pro"
-                        className="w-6 h-6 rounded-full bg-white/95 border border-[#FDE68A] shadow-xs inline-flex items-center justify-center"
+                        className="w-6 h-6 rounded-full bg-[#FFFFFF] border border-[#E6E1EC]/35 inline-flex items-center justify-center"
                       >
                         <Crown className="w-3.5 h-3.5 text-[#F59E0B] fill-[#F59E0B]/30" />
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#626262] border border-[#E7E3F5]">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFFFFF] text-[#7E778B] border border-[#E6E1EC]">
                         Free
                       </span>
                     )}
                   </div>
 
                   {/* Hover Overlay with Buttons */}
-                  <div className="absolute inset-0 bg-[#0B1220]/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2.5 p-4 z-20 backdrop-blur-[2px]">
+                  <div className="absolute inset-0 bg-[#000000]/75 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 p-3 z-20">
                     <button
                       type="button"
                       onClick={() => onSelectTemplate(template.id, selectedColor)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Use this template
@@ -527,7 +526,7 @@ export function TemplatePickerScreen({
                     <button
                       type="button"
                       onClick={() => setPreviewModalTemplate(template)}
-                      className="w-full py-2 px-4 rounded-xl bg-white/90 hover:bg-white text-[#171717] text-xs font-semibold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2 px-4 rounded-xl bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#171717] text-xs font-semibold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       Quick Preview
@@ -539,7 +538,7 @@ export function TemplatePickerScreen({
                 <div className="p-4 flex flex-col justify-between flex-1">
                   <div>
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-[#171717] group-hover:text-[#6941F5] transition-colors">
+                      <h3 className="text-sm font-bold text-[#171717] group-hover:text-[#5F4A8B] transition-colors">
                         {template.name}
                       </h3>
                       <div className="flex items-center gap-1 text-[11px] font-semibold text-[#CA8A04]">
@@ -560,7 +559,7 @@ export function TemplatePickerScreen({
                     <button
                       type="button"
                       onClick={() => onSelectTemplate(template.id, selectedColor)}
-                      className="font-bold text-[#6941F5] hover:underline flex items-center gap-0.5 cursor-pointer"
+                      className="font-bold text-[#5F4A8B] hover:underline flex items-center gap-0.5 cursor-pointer"
                     >
                       Select
                       <ChevronRight className="w-3 h-3" />
@@ -572,20 +571,20 @@ export function TemplatePickerScreen({
           })}
         </div>
 
-        {/* ── TEMPLATE SWITCH NOTE BANNER ── */}
-        <div className="mt-12 p-4 rounded-2xl bg-[#EEE9E0]/60 border border-[#6941F5]/20 max-w-3xl mx-auto flex items-start gap-3">
-          <Info className="w-5 h-5 text-[#6941F5] shrink-0 mt-0.5" />
-          <div className="text-xs text-slate-700 leading-relaxed">
-            <strong className="font-bold text-[#0B1220]">Your content stays when you switch:</strong>{" "}
+        {/* â”€â”€ TEMPLATE SWITCH NOTE BANNER â”€â”€ */}
+        <div className="mt-12 p-4 rounded-2xl bg-[#F7F5F2]/60 border border-[#5F4A8B]/20 max-w-3xl mx-auto flex items-start gap-3">
+          <Info className="w-5 h-5 text-[#5F4A8B] shrink-0 mt-0.5" />
+          <div className="text-xs text-[#575163] leading-relaxed">
+            <strong className="font-bold text-[#28252D]">Your content stays when you switch:</strong>{" "}
             Templates only govern visual presentation, layout ratios, and typography. You can change your template at any time in the editor without losing any work experience, education, or skills you have already entered.
           </div>
         </div>
       </div>
 
-      {/* ── MODAL: IMPORT RESUME (PDF/DOCX/TXT) ── */}
+      {/* â”€â”€ MODAL: IMPORT RESUME (PDF/DOCX/TXT) â”€â”€ */}
       {isImportModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-[#E7E3F5] shadow-2xl p-6 relative">
+        <div className="fixed inset-0 bg-black/50  z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-lg w-full border border-[#E6E1EC] shadow-2xl p-6 relative">
             <button
               type="button"
               onClick={() => setIsImportModalOpen(false)}
@@ -619,10 +618,10 @@ export function TemplatePickerScreen({
                 }
               }}
               className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
-                dragOver ? "border-[#6941F5] bg-[#EEE9E0]/40" : "border-[#E7E3F5] bg-[#FFFCF7] hover:border-[#6941F5]"
+                dragOver ? "border-[#5F4A8B] bg-[#F7F5F2]/40" : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#5F4A8B]"
               }`}
             >
-              <UploadCloud className="w-10 h-10 text-[#6941F5] mx-auto mb-2" />
+              <UploadCloud className="w-10 h-10 text-[#5F4A8B] mx-auto mb-2" />
               <p className="text-sm font-semibold text-[#171717]">
                 {dragOver ? "Drop your resume file here" : "Drag & drop your resume file"}
               </p>
@@ -639,7 +638,7 @@ export function TemplatePickerScreen({
                     }
                   }}
                 />
-                <span className="px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] cursor-pointer transition-colors shadow-xs inline-block">
+                <span className="px-4 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] cursor-pointer transition-colors shadow-xs inline-block">
                   Browse Files
                 </span>
               </label>
@@ -654,7 +653,7 @@ export function TemplatePickerScreen({
             )}
 
             {importError && (
-              <div className="mt-4 p-3 rounded-xl bg-[#FFF1F2] border border-[#DC2626]/20 text-[#DC2626] text-xs flex items-start gap-2">
+              <div className="mt-4 p-3 rounded-xl bg-[#FDF0F0] border border-[#DC2626]/20 text-[#DC2626] text-xs flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold">{importError}</p>
@@ -673,7 +672,7 @@ export function TemplatePickerScreen({
               <button
                 type="button"
                 onClick={() => setIsImportModalOpen(false)}
-                className="px-4 py-2 rounded-xl border border-[#E7E3F5] text-xs font-semibold text-[#626262] hover:bg-black/5"
+                className="px-4 py-2 rounded-xl border border-[#E6E1EC] text-xs font-semibold text-[#626262] hover:bg-black/5"
               >
                 Cancel
               </button>
@@ -682,10 +681,10 @@ export function TemplatePickerScreen({
         </div>
       )}
 
-      {/* ── MODAL: IMPORT FROM LINKEDIN TEXT ── */}
+      {/* â”€â”€ MODAL: IMPORT FROM LINKEDIN TEXT â”€â”€ */}
       {isLinkedInModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-[#E7E3F5] shadow-2xl p-6 relative">
+        <div className="fixed inset-0 bg-black/50  z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-lg w-full border border-[#E6E1EC] shadow-2xl p-6 relative">
             <button
               type="button"
               onClick={() => setIsLinkedInModalOpen(false)}
@@ -708,8 +707,8 @@ export function TemplatePickerScreen({
               rows={6}
               value={linkedInText}
               onChange={(e) => setLinkedInText(e.target.value)}
-              placeholder="Paste your LinkedIn summary, experience entries, or education text here. Example:&#10;&#10;Alex Morgan&#10;Senior Full Stack Engineer at TechCorp&#10;Experienced building cloud services..."
-              className="w-full p-3 text-xs leading-relaxed rounded-xl bg-[#FFFCF7] border border-[#E7E3F5] focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 outline-none resize-none"
+              placeholder="Paste your LinkedIn summary, experience entries, or education text here. Example:&#10;&#10;Elsa&#10;Senior Full Stack Engineer at TechCorp&#10;Experienced building cloud services..."
+              className="w-full p-3 text-xs leading-relaxed rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 outline-none resize-none"
             />
 
             <div className="mt-4 flex items-center justify-between">
@@ -721,7 +720,7 @@ export function TemplatePickerScreen({
                 <button
                   type="button"
                   onClick={() => setIsLinkedInModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#E7E3F5] text-xs font-semibold text-[#626262] hover:bg-black/5"
+                  className="px-4 py-2 rounded-xl border border-[#E6E1EC] text-xs font-semibold text-[#626262] hover:bg-black/5"
                 >
                   Cancel
                 </button>
@@ -729,7 +728,7 @@ export function TemplatePickerScreen({
                   type="button"
                   onClick={handleLinkedInImport}
                   disabled={!linkedInText.trim() || isParsing}
-                  className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] disabled:opacity-50 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] disabled:opacity-50 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   {isParsing ? "Extracting..." : "Auto-Fill Resume"}
                 </button>
@@ -739,11 +738,11 @@ export function TemplatePickerScreen({
         </div>
       )}
 
-      {/* ── MODAL: QUICK PREVIEW ── */}
+      {/* â”€â”€ MODAL: QUICK PREVIEW â”€â”€ */}
       {previewModalTemplate && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl max-w-3xl w-full border border-[#E7E3F5] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="px-6 py-4 border-b border-[#E7E3F5] flex items-center justify-between bg-[#FFFCF7]">
+        <div className="fixed inset-0 bg-black/60  z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-3xl w-full border border-[#E6E1EC] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="px-6 py-4 border-b border-[#E6E1EC] flex items-center justify-between bg-[#FFFFFF]">
               <div>
                 <h3 className="text-base font-bold text-[#171717]">{previewModalTemplate.name}</h3>
                 <p className="text-xs text-[#626262]">{previewModalTemplate.tagline}</p>
@@ -758,7 +757,7 @@ export function TemplatePickerScreen({
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 flex flex-col md:flex-row gap-6 items-center justify-center bg-[#F3F1F0]">
-              <div className="w-[320px] aspect-[1/1.414] bg-white rounded-lg shadow-lg overflow-hidden border border-[#E7E3F5]">
+              <div className="w-[320px] aspect-[1/1.414] bg-[#FFFFFF] rounded-lg shadow-lg overflow-hidden border border-[#E6E1EC]">
                 <TemplatePreview
                   id={previewModalTemplate.id}
                   name={previewModalTemplate.name}
@@ -768,8 +767,8 @@ export function TemplatePickerScreen({
               </div>
 
               <div className="flex-1 max-w-sm space-y-4">
-                <div className="p-4 rounded-xl bg-white border border-[#E7E3F5] space-y-2">
-                  <div className="text-xs font-bold text-[#6941F5] uppercase tracking-wider">
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
+                  <div className="text-xs font-bold text-[#5F4A8B] uppercase tracking-wider">
                     ATS Audit Highlights
                   </div>
                   <div className="flex items-center justify-between text-xs">
@@ -799,7 +798,7 @@ export function TemplatePickerScreen({
                     setPreviewModalTemplate(null);
                     onSelectTemplate(id, selectedColor);
                   }}
-                  className="w-full py-3 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
                   Use {previewModalTemplate.name} Template

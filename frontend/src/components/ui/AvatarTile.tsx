@@ -37,7 +37,7 @@ export function AvatarTile({
   return (
     <div
       className={cn(
-        "inline-flex items-center justify-center rounded-full bg-[#F3EFFF] text-[#5B3FD9] border border-[#E9E2FF] font-sans font-bold select-none shrink-0 shadow-2xs",
+        "inline-flex items-center justify-center rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] font-sans font-bold select-none shrink-0 shadow-2xs",
         SIZE_MAP[size],
         className
       )}

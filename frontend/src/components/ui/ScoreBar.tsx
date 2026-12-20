@@ -32,15 +32,15 @@ export function ScoreBar({
 
   const textColor =
     percentage >= 75
-      ? "text-[#059669]"
+      ? "text-[#287A55]"
       : percentage >= 50
-      ? "text-[#D97706]"
+      ? "text-[#5F4A8B]"
       : "text-[#DC2626]";
 
   return (
     <div className={cn("w-full select-none text-left", className)} {...props}>
       <div className="flex items-center justify-between text-xs mb-1.5">
-        <span className="font-semibold text-[#09090B] dark:text-white truncate">{label}</span>
+        <span className="font-semibold text-[#28252D] truncate">{label}</span>
         {showPercent && (
           <span className={cn("font-mono font-bold tabular-nums", textColor)}>
             {percentage}%
@@ -49,7 +49,7 @@ export function ScoreBar({
       </div>
 
       {/* Progress Track */}
-      <div className="w-full h-1.5 rounded-full bg-[#F4F4F7] dark:bg-white/10 overflow-hidden">
+      <div className="w-full h-1.5 rounded-full bg-[#F4F4F7] overflow-hidden">
         <div
           className={cn("h-full rounded-full transition-all duration-700", barColor)}
           style={{

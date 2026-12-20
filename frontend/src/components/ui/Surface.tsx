@@ -50,7 +50,7 @@ export const Surface = React.forwardRef<HTMLDivElement, SurfaceProps>(
       return (
         <div
           ref={ref}
-          className={cn("relative min-h-screen bg-[#FAF8FF] text-[#1B1535]", className)}
+          className={cn("relative min-h-screen bg-[#FFFFFF] text-[#28252D]", className)}
           {...props}
         >
           {/* Noise Grain Overlay */}
@@ -68,7 +68,7 @@ export const Surface = React.forwardRef<HTMLDivElement, SurfaceProps>(
       return (
         <div
           ref={ref}
-          className={cn("relative overflow-hidden bg-[#FAF8FF]", className)}
+          className={cn("relative overflow-hidden bg-[#FFFFFF]", className)}
           {...props}
         >
           <div
@@ -91,7 +91,7 @@ export const Surface = React.forwardRef<HTMLDivElement, SurfaceProps>(
       return (
         <div
           ref={ref}
-          className={cn("relative overflow-hidden bg-[#FAF8FF]", className)}
+          className={cn("relative overflow-hidden bg-[#FFFFFF]", className)}
           {...props}
         >
           <div
@@ -108,7 +108,7 @@ export const Surface = React.forwardRef<HTMLDivElement, SurfaceProps>(
       return (
         <div
           ref={ref}
-          className={cn("relative overflow-hidden bg-[#FAF8FF]", className)}
+          className={cn("relative overflow-hidden bg-[#FFFFFF]", className)}
           {...props}
         >
           <div className="mesh-blobs-container" aria-hidden="true">

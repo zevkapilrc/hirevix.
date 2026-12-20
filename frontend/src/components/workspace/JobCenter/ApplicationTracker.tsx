@@ -28,11 +28,11 @@ interface AppCard {
 type Column = "saved" | "applied" | "assessment" | "interview" | "offer" | "accepted";
 
 const COLUMNS: { id: Column; label: string; icon: React.ElementType; color: string; bg: string }[] = [
-  { id: "saved",      label: "Saved",       icon: Bookmark,      color: "#818CF8", bg: "#4F46E5" },
+  { id: "saved",      label: "Saved",       icon: Bookmark,      color: "#818CF8", bg: "#5F4A8B" },
   { id: "applied",    label: "Applied",     icon: Send,          color: "#38BDF8", bg: "#0891B2" },
   { id: "assessment", label: "Assessment",  icon: ClipboardList, color: "#FBBF24", bg: "#D97706" },
   { id: "interview",  label: "Interview",   icon: Video,         color: "#34D399", bg: "#10B981" },
-  { id: "offer",      label: "Offer",       icon: Trophy,        color: "#F472B6", bg: "#3D66A8" },
+  { id: "offer",      label: "Offer",       icon: Trophy,        color: "#F472B6", bg: "#5F4A8B" },
   { id: "accepted",   label: "Accepted",    icon: CheckCircle2,  color: "#86EFAC", bg: "#16A34A" },
 ];
 
@@ -41,7 +41,7 @@ const INITIAL_CARDS: AppCard[] = [
   { id: "2", company: "Vercel",    role: "Backend Engineer - Platform", logo: "linear-gradient(135deg,#1a1a1a,#404040)", appliedDate: "Jul 12", salary: "$130k-$175k", status: "interview",  recruiter: "Alex K.",    nextAction: "System design round tomorrow" },
   { id: "3", company: "Linear",    role: "Product Engineer",            logo: "linear-gradient(135deg,#5E6AD2,#3E4EB8)", appliedDate: "Jul 10", salary: "$140k-$180k", status: "assessment", nextAction: "Complete take-home by Jul 18" },
   { id: "4", company: "Anthropic", role: "AI/ML Engineer",              logo: "linear-gradient(135deg,#D97706,#F59E0B)", appliedDate: "Jul 8",  salary: "$200k-$280k", status: "saved",      nextAction: "Tailor resume for ML roles" },
-  { id: "5", company: "Google",    role: "Software Engineer II",        logo: "linear-gradient(135deg,#6941F5,#10B981)", appliedDate: "Jul 6",  salary: "₹32L-₹55L",  status: "applied",    nextAction: "Waiting for recruiter response" },
+  { id: "5", company: "Google",    role: "Software Engineer II",        logo: "linear-gradient(135deg,#5F4A8B,#10B981)", appliedDate: "Jul 6",  salary: "₹32L-₹55L",  status: "applied",    nextAction: "Waiting for recruiter response" },
 ];
 
 export function ApplicationTracker() {
@@ -108,11 +108,11 @@ export function ApplicationTracker() {
     }
 
     const gradients = [
-      "linear-gradient(135deg,#5B3FD9,#8B70F8)",
+      "linear-gradient(135deg,#5F4A8B,#8B70F8)",
       "linear-gradient(135deg,#0891B2,#06B6D4)",
       "linear-gradient(135deg,#16A34A,#22C55E)",
       "linear-gradient(135deg,#D97706,#F59E0B)",
-      "linear-gradient(135deg,#4F46E5,#6366F1)",
+      "linear-gradient(135deg,#5F4A8B,#5F4A8B)",
     ];
     const randomGrad = gradients[Math.floor(Math.random() * gradients.length)];
 
@@ -305,47 +305,47 @@ export function ApplicationTracker() {
           )}
 
           <div>
-            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Company Name *</label>
+            <label className="text-xs font-semibold text-[#28252D] block mb-1">Company Name *</label>
             <input
               type="text"
               required
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="e.g. Microsoft, Razorpay, Swiggy"
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Role Title *</label>
+            <label className="text-xs font-semibold text-[#28252D] block mb-1">Role Title *</label>
             <input
               type="text"
               required
               value={role}
               onChange={(e) => setRole(e.target.value)}
               placeholder="e.g. Senior Software Engineer"
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-[#1B1535] block mb-1">Salary / Compensation</label>
+              <label className="text-xs font-semibold text-[#28252D] block mb-1">Salary / Compensation</label>
               <input
                 type="text"
                 value={salary}
                 onChange={(e) => setSalary(e.target.value)}
                 placeholder="e.g. ₹24L-₹32L or $150k"
-                className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+                className="w-full h-10 px-3.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-[#1B1535] block mb-1">Pipeline Stage</label>
+              <label className="text-xs font-semibold text-[#28252D] block mb-1">Pipeline Stage</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as Column)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9] bg-white cursor-pointer"
+                className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B] bg-[#FFFFFF] cursor-pointer"
               >
                 {COLUMNS.map(col => (
                   <option key={col.id} value={col.id}>{col.label}</option>
@@ -355,17 +355,17 @@ export function ApplicationTracker() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Next Action / Milestone</label>
+            <label className="text-xs font-semibold text-[#28252D] block mb-1">Next Action / Milestone</label>
             <input
               type="text"
               value={nextAction}
               onChange={(e) => setNextAction(e.target.value)}
               placeholder="e.g. Follow up with recruiter on Thursday"
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              className="w-full h-10 px-3.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E7E3F5]">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E6E1EC]">
             <Button
               type="button"
               variant="secondary"

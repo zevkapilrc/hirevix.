@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Surface } from "@/src/components/ui/Surface";
-import { HeroPatternOverlay } from "@/src/components/ui/HeroPatternOverlay";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { StarBorder } from "@/src/components/ui/StarBorder";
 import { cn } from "@/lib/utils";
 
 export interface PageHeroProps {
@@ -38,14 +39,14 @@ export function PageHero({
   className = "",
   children,
 }: PageHeroProps) {
-  // If accentWord is present in title, format with Instrument Serif Italic
+  // If accentWord is present in title, highlight in Forest Green using Manrope
   let titleNode: React.ReactNode = title;
   if (accentWord && title.includes(accentWord)) {
     const parts = title.split(accentWord);
     titleNode = (
       <>
         {parts[0]}
-        <span className="font-editorial italic font-normal text-violet-600 dark:text-violet-400">
+        <span className="text-[#5F4A8B]">
           {accentWord}
         </span>
         {parts[1]}
@@ -56,12 +57,12 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative pt-12 pb-16 sm:pt-16 sm:pb-24 overflow-hidden text-center",
+        "relative pt-8 pb-10 sm:pt-10 sm:pb-12 overflow-hidden text-center",
         className
       )}
     >
-      {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
-      <HeroPatternOverlay opacity={0.18} />
+      {/* Interactive Hirevix Mist & Deep Emerald Grainient Backdrop */}
+      <HomeHeroBackdrop mode="mesh" />
 
       <Surface variant="dot-grid" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {eyebrow && (
@@ -70,20 +71,35 @@ export function PageHero({
           </div>
         )}
 
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.1] max-w-4xl mx-auto">
+        <h1
+          data-typography-role="hero"
+          className="type-hero font-hero text-2xl sm:text-4xl lg:text-[42px] text-ink-950 tracking-tight leading-[1.12] max-w-4xl mx-auto"
+        >
           {titleNode}
         </h1>
 
-        <p className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg text-ink-500 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg text-ink-500 max-w-2xl mx-auto leading-relaxed">
           {description}
         </p>
 
         {(primaryCta || secondaryCta) && (
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             {primaryCta && (
-              <Link
+              <StarBorder
+                as={Link}
                 href={primaryCta.href}
-                className="btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-semibold text-sm shadow-xs transition-all no-underline"
+                data-typography-role="button"
+                theme="dark"
+                backgroundColor="#5F4A8B"
+                textColor="#FFFFFF"
+                borderColor="rgba(255, 255, 255, 0.22)"
+                color="#A7F3D0"
+                trailColor="#E6C280"
+                radius={12}
+                thickness={1.25}
+                glow={0.6}
+                duration={4.2}
+                className="type-button inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl hover:bg-[#49376F] active:scale-[0.98] text-white font-semibold text-sm shadow-xs transition-all no-underline"
               >
                 <span>{primaryCta.label}</span>
                 {primaryCta.icon ? (
@@ -91,13 +107,14 @@ export function PageHero({
                 ) : (
                   <ArrowRight className="w-4 h-4" />
                 )}
-              </Link>
+              </StarBorder>
             )}
 
             {secondaryCta && (
               <Link
                 href={secondaryCta.href}
-                className="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-border-light dark:border-border-dark text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900 font-semibold text-sm transition-all no-underline"
+                data-typography-role="button"
+                className="type-button inline-flex items-center justify-center px-6 py-3 rounded-xl border border-border-light text-ink-950 hover:bg-lavender-50 font-semibold text-sm transition-all no-underline"
               >
                 {secondaryCta.label}
               </Link>

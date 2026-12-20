@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   History,
 } from "lucide-react";
-import { uploadAndAnalyze } from "@/src/modules/resume-ai/api/resume-api";
+import { uploadAndAnalyze, classifyResumeError } from "@/src/modules/resume-ai/api/resume-api";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
 
 interface MobileUploadSheetProps {
@@ -119,11 +119,11 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
     if (candidate.size > 15 * 1024 * 1024) {
       return "File exceeds 15 MB. Please upload a smaller PDF, DOCX, or TXT file.";
     }
-    const valid = [".pdf", ".docx", ".doc", ".txt"].some((ext) =>
+    const valid = [".pdf", ".docx", ".doc", ".txt", ".png", ".jpg", ".jpeg", ".webp"].some((ext) =>
       candidate.name.toLowerCase().endsWith(ext)
     );
     if (!valid) {
-      return "Please select a PDF, DOCX, DOC, or TXT resume document.";
+      return "Please select a PDF, DOCX, DOC, TXT, PNG, JPG, or WEBP resume document.";
     }
     return null;
   };
@@ -214,13 +214,12 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
         })
         .catch(() => {});
     } catch (err: any) {
-      if (err?.message?.includes("aborted")) {
+      const classified = classifyResumeError(err);
+      if (classified.cancelled) {
         setStatus("idle");
         return;
       }
-      setErrorMsg(
-        err?.message || "Upload failed. Ensure your resume contains selectable text."
-      );
+      setErrorMsg(classified.message);
       setStatus("error");
     }
   };
@@ -233,7 +232,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
   };
 
   const handleCancel = () => {
-    abortRef.current?.abort();
+    abortRef.current?.abort("USER_CANCELLED");
     setStatus("idle");
   };
 
@@ -260,26 +259,26 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Quick Resume Upload and ATS Scan"
-      className="lg:hidden fixed inset-0 z-[1000] bg-[#0F172A]/55 backdrop-blur-xs flex flex-col justify-end animate-in fade-in duration-150"
+      className="lg:hidden fixed inset-0 z-[1000] bg-[#000000]/55  flex flex-col justify-end animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="bg-white dark:bg-[#0F172A] rounded-t-3xl border-t border-[#E2E8F0] dark:border-white/10 p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[88vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom duration-200"
+        className="bg-[#FFFFFF] rounded-t-3xl border-t border-[#E6E1EC] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[88vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-12 h-1.5 bg-[#CBD5E1] rounded-full mx-auto mb-4" />
 
         {/* Sheet Header */}
-        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E2E8F0]">
+        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E6E1EC]">
           <div className="flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-[#0F172A] text-white inline-flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-xl bg-[#5F4A8B] text-white inline-flex items-center justify-center shrink-0">
               <UploadCloud className="w-4 h-4 text-[#38BDF8]" />
             </span>
             <div>
-              <h3 className="text-sm font-bold text-[#0F172A] dark:text-white m-0">
+              <h3 className="text-sm font-bold text-[#28252D] m-0">
                 Upload &amp; Analyze Resume
               </h3>
-              <p className="text-[11px] text-[#64748B] m-0">
+              <p className="text-[11px] text-[#7E778B] m-0">
                 28-point ATS check + Studio auto-sync
               </p>
             </div>
@@ -288,7 +287,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
             type="button"
             onClick={onClose}
             aria-label="Close resume upload sheet"
-            className="min-w-[44px] min-h-[44px] rounded-full hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] inline-flex items-center justify-center cursor-pointer"
+            className="min-w-[44px] min-h-[44px] rounded-full hover:bg-[#F7F5F2] text-[#7E778B] hover:text-[#28252D] inline-flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -297,7 +296,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
         <input
           ref={fileInputRef}
           type="file"
-          accept=".pdf,.docx,.doc,.txt"
+          accept=".pdf,.docx,.doc,.txt,.png,.jpg,.jpeg,.webp"
           onChange={handleFileInput}
           className="hidden"
           data-testid="mobile-upload-input"
@@ -307,16 +306,16 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
         {status === "idle" && (
           <div className="space-y-4">
             {recentScan && (
-              <div className="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
+              <div className="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-8 h-8 rounded-xl bg-[#ECFDF5] text-[#059669] flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-[#ECF5F0] text-[#287A55] flex items-center justify-center shrink-0">
                     <History className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-[#0F172A] truncate">
+                    <div className="text-xs font-bold text-[#28252D] truncate">
                       {recentScan.fileName}
                     </div>
-                    <div className="text-[11px] text-[#059669] font-semibold">
+                    <div className="text-[11px] text-[#287A55] font-semibold">
                       Last ATS Score: {recentScan.score}%
                     </div>
                   </div>
@@ -327,7 +326,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
                     onClose();
                     router.push(`/resume/report/${recentScan.analysisId}`);
                   }}
-                  className="px-3 py-2 min-h-[38px] rounded-xl bg-white border border-[#CBD5E1] text-xs font-bold text-[#0F172A] shrink-0 cursor-pointer hover:bg-[#F1F5F9]"
+                  className="px-3 py-2 min-h-[38px] rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#28252D] shrink-0 cursor-pointer hover:bg-[#F7F5F2]"
                 >
                   Open Report
                 </button>
@@ -339,37 +338,37 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               data-testid="mobile-upload-dropzone"
-              className="w-full p-6 rounded-2xl border-2 border-dashed border-[#CBD5E1] hover:border-[#8064D8] bg-[#F8FAFC] hover:bg-white transition-all flex flex-col items-center text-center gap-2.5 cursor-pointer"
+              className="w-full p-6 rounded-2xl border-2 border-dashed border-[#E6E1EC] hover:border-[#5F4A8B] bg-[#FFFFFF] hover:bg-[#FFFFFF] transition-all flex flex-col items-center text-center gap-2.5 cursor-pointer"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center">
                 <UploadCloud className="w-6 h-6" />
               </div>
               <div>
-                <div className="text-sm font-bold text-[#0F172A]">
+                <div className="text-sm font-bold text-[#28252D]">
                   Tap to choose PDF, DOCX, or TXT
                 </div>
-                <div className="text-xs text-[#64748B] mt-0.5">
+                <div className="text-xs text-[#7E778B] mt-0.5">
                   Max 15 MB · Runs 28 deterministic parser checks
                 </div>
               </div>
-              <span className="mt-1 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#8064D8] text-white text-xs font-bold shadow-[0_6px_18px_rgba(128,100,216,0.28)]">
+              <span className="mt-1 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold shadow-[0_6px_18px_rgba(16,46,39,0.28)]">
                 <span>Select Resume File</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </button>
 
             {/* Optional Target Role / JD Match */}
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3">
               <button
                 type="button"
                 onClick={() => setShowRoleField((v) => !v)}
-                className="w-full flex items-center justify-between text-xs font-semibold text-[#0F172A] cursor-pointer"
+                className="w-full flex items-center justify-between text-xs font-semibold text-[#28252D] cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <Target className="w-4 h-4 text-[#0D9488]" />
                   <span>Target a specific role? (Optional)</span>
                 </span>
-                <span className="text-[11px] font-bold text-[#2563EB]">
+                <span className="text-[11px] font-bold text-[#5F4A8B]">
                   {showRoleField ? "Hide" : "Add Role"}
                 </span>
               </button>
@@ -380,7 +379,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
                     value={targetRole}
                     onChange={(e) => setTargetRole(e.target.value)}
                     placeholder="e.g., Full-Stack Engineer, Data Analyst..."
-                    className="w-full h-11 px-3 rounded-xl border border-[#CBD5E1] text-xs text-[#0F172A] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full h-11 px-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               )}
@@ -391,15 +390,15 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
               <Link
                 href="/resume/builder"
                 onClick={onClose}
-                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-xs font-bold text-[#0F172A] flex items-center justify-center gap-1.5 no-underline"
+                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:bg-[#FFFFFF] text-xs font-bold text-[#28252D] flex items-center justify-center gap-1.5 no-underline"
               >
-                <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
+                <FileText className="w-3.5 h-3.5 text-[#5F4A8B]" />
                 <span>Blank Studio</span>
               </Link>
               <Link
                 href="/resume/analyzer"
                 onClick={onClose}
-                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-xs font-bold text-[#0F172A] flex items-center justify-center gap-1.5 no-underline"
+                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:bg-[#FFFFFF] text-xs font-bold text-[#28252D] flex items-center justify-center gap-1.5 no-underline"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
                 <span>Full ATS Page</span>
@@ -411,28 +410,28 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
         {/* UPLOADING / ANALYZING STATE */}
         {status === "uploading" && (
           <div className="py-6 space-y-5 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-2xl bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center mx-auto">
               <Loader2 className="w-7 h-7 animate-spin" />
             </div>
             <div>
-              <div className="text-sm font-bold text-[#0F172A]">
+              <div className="text-sm font-bold text-[#28252D]">
                 {selectedFile?.name || "Analyzing document..."}
               </div>
-              <p className="text-xs text-[#475569] mt-1 m-0">
+              <p className="text-xs text-[#575163] mt-1 m-0">
                 {UPLOAD_STEPS[stepIdx]}
               </p>
             </div>
-            <div className="space-y-2 text-left bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-3.5">
+            <div className="space-y-2 text-left bg-[#FFFFFF] border border-[#E6E1EC] rounded-2xl p-3.5">
               {UPLOAD_STEPS.map((label, i) => (
                 <div key={label} className="flex items-center gap-2.5 text-xs">
                   <CheckCircle2
                     className={`w-4 h-4 shrink-0 ${
-                      i <= stepIdx ? "text-[#059669]" : "text-[#CBD5E1]"
+                      i <= stepIdx ? "text-[#287A55]" : "text-[#CBD5E1]"
                     }`}
                   />
                   <span
                     className={
-                      i <= stepIdx ? "font-semibold text-[#0F172A]" : "text-[#64748B]"
+                      i <= stepIdx ? "font-semibold text-[#28252D]" : "text-[#7E778B]"
                     }
                   >
                     {label}
@@ -443,7 +442,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
             <button
               type="button"
               onClick={handleCancel}
-              className="px-4 py-2.5 min-h-[42px] rounded-xl border border-[#CBD5E1] text-xs font-bold text-[#475569] cursor-pointer hover:bg-[#F8FAFC]"
+              className="px-4 py-2.5 min-h-[42px] rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#575163] cursor-pointer hover:bg-[#FFFFFF]"
             >
               Cancel Scan
             </button>
@@ -453,7 +452,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
         {/* ERROR STATE */}
         {status === "error" && (
           <div className="py-4 space-y-4">
-            <div className="p-4 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] flex items-start gap-3 text-left">
+            <div className="p-4 rounded-2xl bg-[#FDF0F0] border border-[#F2D2D2]/60 flex items-start gap-3 text-left">
               <AlertCircle className="w-5 h-5 text-[#E11D48] shrink-0 mt-0.5" />
               <div>
                 <div className="text-xs font-bold text-[#9F1239]">Upload Could Not Complete</div>
@@ -465,7 +464,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="w-full min-h-[46px] py-3 rounded-xl bg-[#0F172A] text-white text-xs font-bold cursor-pointer"
+              className="w-full min-h-[46px] py-3 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold cursor-pointer"
             >
               Try Another File
             </button>
@@ -475,9 +474,9 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
         {/* COMPLETED STATE */}
         {status === "done" && result && (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-[#0F172A] text-white flex items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-[#5F4A8B] text-white flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-[#34D399] text-[10px] font-bold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-[#287A55] text-[10px] font-bold">
                   <ShieldCheck className="w-3 h-3" />
                   <span>ATS Audit Complete</span>
                 </span>
@@ -503,14 +502,14 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
 
             {topSkills.length > 0 && (
               <div className="space-y-1.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#7E778B]">
                   Extracted Verified Skills
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {topSkills.map((sk) => (
                     <span
                       key={sk}
-                      className="px-2.5 py-1 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold"
+                      className="px-2.5 py-1 rounded-lg bg-[#E8DFF0] border border-[#E6E1EC] text-[#28252D] text-xs font-semibold"
                     >
                       {sk}
                     </span>
@@ -523,7 +522,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
               <Link
                 href={`/resume/report/${result.analysisId}`}
                 onClick={onClose}
-                className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold flex items-center justify-center gap-2 no-underline shadow-[0_8px_22px_rgba(128,100,216,0.34)]"
+                className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-bold flex items-center justify-center gap-2 no-underline shadow-[0_8px_22px_rgba(16,46,39,0.34)]"
               >
                 <span>View Full 28-Point ATS Report</span>
                 <ArrowRight className="w-4 h-4" />
@@ -533,15 +532,15 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
                 <Link
                   href="/resume/builder"
                   onClick={onClose}
-                  className="min-h-[44px] px-2 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-bold text-[#0F172A] flex flex-col items-center justify-center gap-1 no-underline text-center"
+                  className="min-h-[44px] px-2 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-bold text-[#28252D] flex flex-col items-center justify-center gap-1 no-underline text-center"
                 >
-                  <FileText className="w-4 h-4 text-[#2563EB]" />
+                  <FileText className="w-4 h-4 text-[#5F4A8B]" />
                   <span>Edit Studio</span>
                 </Link>
                 <Link
                   href={`/jobs?q=${encodeURIComponent(detectedRole)}`}
                   onClick={onClose}
-                  className="min-h-[44px] px-2 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-bold text-[#0F172A] flex flex-col items-center justify-center gap-1 no-underline text-center"
+                  className="min-h-[44px] px-2 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-bold text-[#28252D] flex flex-col items-center justify-center gap-1 no-underline text-center"
                 >
                   <Briefcase className="w-4 h-4 text-[#0D9488]" />
                   <span>
@@ -551,7 +550,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
                 <Link
                   href="/interview"
                   onClick={onClose}
-                  className="min-h-[44px] px-2 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-bold text-[#0F172A] flex flex-col items-center justify-center gap-1 no-underline text-center"
+                  className="min-h-[44px] px-2 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-bold text-[#28252D] flex flex-col items-center justify-center gap-1 no-underline text-center"
                 >
                   <Video className="w-4 h-4 text-[#E11D48]" />
                   <span>HR Mock</span>
@@ -562,7 +561,7 @@ export function MobileUploadSheet({ isOpen, onClose }: MobileUploadSheetProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="w-full py-2 text-xs font-semibold text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+              className="w-full py-2 text-xs font-semibold text-[#7E778B] hover:text-[#28252D] cursor-pointer"
             >
               Upload another resume
             </button>

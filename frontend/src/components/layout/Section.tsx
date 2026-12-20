@@ -49,7 +49,7 @@ export default function Section({
           >
             <span
               className="font-mono text-xs font-bold tracking-widest uppercase"
-              style={{ color: "var(--brand-primary, #102844)" }}
+              style={{ color: "var(--brand-primary, #000000)" }}
             >
               {label}
             </span>

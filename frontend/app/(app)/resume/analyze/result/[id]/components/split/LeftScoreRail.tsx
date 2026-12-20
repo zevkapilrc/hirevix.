@@ -20,6 +20,7 @@ import {
   Sliders,
   Check,
 } from "lucide-react";
+import { ScoreIndicator, ProgressIndicator } from "@/src/components/visualizations";
 
 export interface CategoryScore {
   id: string;
@@ -130,63 +131,30 @@ export function LeftScoreRail({
           </div>
         </div>
 
-        {/* Circular SVG Ring */}
-        <div className="relative w-32 h-32 mx-auto flex items-center justify-center">
-          <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-            {/* Background track */}
-            <circle
-              cx="50"
-              cy="50"
-              r={radius}
-              className="text-[var(--bg-alt)]"
-              strokeWidth="8"
-              stroke="currentColor"
-              fill="transparent"
-            />
-            {/* Animated wine stroke */}
-            <circle
-              cx="50"
-              cy="50"
-              r={radius}
-              className="text-[var(--wine-600)] transition-all duration-700 ease-out"
-              strokeWidth="8"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
-              strokeLinecap="round"
-              stroke="currentColor"
-              fill="transparent"
-            />
-          </svg>
-
-          {/* Centered Readout with Tabular Nums */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-3xl font-extrabold text-[var(--text)] font-mono tabular-nums tracking-tight">
-              {displayScore}
-            </span>
-            <span className={`text-[11px] font-bold ${grade.color}`}>
-              {grade.label}
-            </span>
-          </div>
-        </div>
-
-        {/* Score Delta Pill */}
-        <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[var(--wine-50)] text-[var(--wine-800)] border border-[var(--wine-200)] text-xs font-semibold tabular-nums">
-          <span className="text-[var(--wine-600)] font-bold">
-            {score >= baseScore ? `+${score - baseScore}` : `${score - baseScore}`} pts
-          </span>
-          <span className="text-[var(--text-2)] font-normal">since baseline</span>
+        {/* Unified ScoreIndicator Ring */}
+        <div className="flex flex-col items-center">
+          <ScoreIndicator
+            score={score}
+            maxScore={100}
+            previousScore={baseScore}
+            size={128}
+            variant="ring"
+            label="Readiness"
+            showTierBadge
+            provenanceLabel="28-Pt Deterministic Engine"
+          />
         </div>
       </div>
 
-      {/* ── 2. Category List with Mini Progress Bars (Clickable to Filter) ── */}
+      {/* ── 2. Category List with ProgressIndicator Bars (Clickable to Filter) ── */}
       <div className="space-y-3 pb-4 border-b border-[var(--hairline)]">
-        <div className="flex items-center justify-between text-xs font-bold text-[var(--text)]">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#28252D]">
           <span>Category Breakdown</span>
           {activeCategory && (
             <button
               type="button"
               onClick={() => onSelectCategory(null)}
-              className="text-[11px] text-[var(--wine-600)] hover:underline font-semibold cursor-pointer bg-transparent border-0 p-0"
+              className="text-[11px] text-[#5F4A8B] hover:underline font-semibold cursor-pointer bg-transparent border-0 p-0"
             >
               Reset filter
             </button>
@@ -203,25 +171,17 @@ export function LeftScoreRail({
                 onClick={() => onSelectCategory(isSelected ? null : cat.id)}
                 className={`w-full text-left p-2.5 rounded-xl transition-all cursor-pointer border ${
                   isSelected
-                    ? "bg-[var(--wine-50)] border-[var(--wine-400)] shadow-xs"
-                    : "bg-transparent border-transparent hover:bg-[var(--surface-2)]"
+                    ? "bg-[#ECF4F1] border-[#5F4A8B]/40"
+                    : "bg-transparent border-transparent hover:bg-[#FAF8F5]"
                 }`}
               >
-                <div className="flex justify-between items-center text-xs mb-1">
-                  <span className={`font-semibold ${isSelected ? "text-[var(--wine-800)]" : "text-[var(--text)]"}`}>
-                    {cat.name}
-                  </span>
-                  <span className="font-mono text-[11px] text-[var(--text-2)] tabular-nums font-bold">
-                    {cat.score}%
-                  </span>
-                </div>
-                {/* Mini bar */}
-                <div className="w-full h-1.5 rounded-full bg-[var(--bg-alt)] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-[var(--wine-600)] transition-all duration-500"
-                    style={{ width: `${cat.score}%` }}
-                  />
-                </div>
+                <ProgressIndicator
+                  label={cat.name}
+                  value={cat.score}
+                  max={100}
+                  size="sm"
+                  tone="auto"
+                />
               </button>
             );
           })}
@@ -265,21 +225,21 @@ export function LeftScoreRail({
         {/* Issue Counter Badges */}
         <div className="grid grid-cols-3 gap-2 pt-2 text-center text-xs">
           <div className="p-2 rounded-xl bg-[var(--danger-bg)] border border-[var(--danger)]/20">
-            <div className="text-base font-black text-[var(--danger)] font-mono tabular-nums">
+            <div data-numeric="true" className="type-dashboard-number text-base font-semibold text-[var(--danger)] font-sans tabular-nums">
               {criticalCount}
             </div>
             <div className="text-[10px] font-medium text-[var(--text-2)] mt-0.5">Critical</div>
           </div>
 
           <div className="p-2 rounded-xl bg-[var(--warning-bg)] border border-[var(--warning)]/20">
-            <div className="text-base font-black text-[var(--warning)] font-mono tabular-nums">
+            <div data-numeric="true" className="type-dashboard-number text-base font-semibold text-[var(--warning)] font-sans tabular-nums">
               {importantCount}
             </div>
             <div className="text-[10px] font-medium text-[var(--text-2)] mt-0.5">Important</div>
           </div>
 
           <div className="p-2 rounded-xl bg-[var(--info-bg)] border border-[var(--info)]/20">
-            <div className="text-base font-black text-[var(--info)] font-mono tabular-nums">
+            <div data-numeric="true" className="type-dashboard-number text-base font-semibold text-[var(--info)] font-sans tabular-nums">
               {niceToHaveCount}
             </div>
             <div className="text-[10px] font-medium text-[var(--text-2)] mt-0.5">Suggestions</div>

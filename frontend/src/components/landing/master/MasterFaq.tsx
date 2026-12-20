@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
@@ -26,7 +26,7 @@ const FAQS: FAQItem[] = [
     a: "We support text-based PDF, Microsoft Word (.docx, .doc), and plain text (.txt) documents up to 5 MB. Text-based PDFs preserve the cleanest layout geometry across enterprise applicant parsers.",
   },
   {
-    q: "How does Hyrevix ensure it doesn't hallucinate fake achievements?",
+    q: "How does Hirevix. ensure it doesn't hallucinate fake achievements?",
     a: "We enforce an Evidence Verification Layer. Every bullet rewrite and suggested metric must cite the exact line in your resume that supports it. If a metric is missing, our system prompts you to supply real numbers rather than inventing fictional percentages.",
   },
   {
@@ -55,23 +55,22 @@ export function MasterFaq() {
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-[#E9E2FF]">
+    <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-[#E6E1EC]">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="max-w-3xl mx-auto">
         
           {/* Centered Section Header */}
           <div className="mb-14 text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8EEFF] border border-[#2F5BFF]/20 text-[#2F5BFF] font-mono text-[11px] font-bold tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2F5BFF]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8EEFF] border border-[#5F4A8B]/20 text-[#5F4A8B] font-mono text-[11px] font-bold tracking-wider uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
               <span>Plain-Language Answers</span>
             </div>
             <h2
-              className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0B1535] tracking-tight leading-[1.1] m-0 text-balance"
-              style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+              className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#28252D] tracking-tight leading-[1.1] m-0 text-balance"
             >
-              Frequently asked <span className="text-[#2F5BFF] underline decoration-[#2F5BFF]/30 underline-offset-8">questions.</span>
+              Frequently asked <span className="text-[#5F4A8B] underline decoration-[#5F4A8B]/30 underline-offset-8">questions.</span>
             </h2>
-            <p className="font-sans text-sm sm:text-base text-[#4A5578] leading-relaxed max-w-2xl mx-auto m-0 text-balance">
+            <p className="font-sans text-sm sm:text-base text-[#575163] leading-relaxed max-w-2xl mx-auto m-0 text-balance">
               Straightforward explanations of parser rules, data retention, UPI billing, and campus placements.
             </p>
           </div>
@@ -86,8 +85,8 @@ export function MasterFaq() {
                   key={idx}
                   className={`rounded-[16px] border transition-all overflow-hidden ${
                     isOpen
-                      ? "bg-[#F5F7FC] border-[#2F5BFF]/30 shadow-soft-sm"
-                      : "bg-white border-[#E9E2FF] hover:border-[#2F5BFF]/20"
+                      ? "bg-[#F7F5F2] border-[#5F4A8B]/30 shadow-soft-sm"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#5F4A8B]/20"
                   }`}
                 >
                   <button
@@ -97,14 +96,13 @@ export function MasterFaq() {
                     className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-hidden"
                   >
                     <span
-                      className="font-display text-base sm:text-lg font-bold text-[#0B1535] leading-snug"
-                      style={{ fontWeight: 700, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+                      className="font-display text-base sm:text-lg font-bold text-[#28252D] leading-snug"
                     >
                       {faq.q}
                     </span>
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 bg-[#E8EEFF] text-[#2F5BFF]" : "bg-[#F5F7FC] text-[#4A5578]"
+                        isOpen ? "rotate-180 bg-[#E8EEFF] text-[#5F4A8B]" : "bg-[#F7F5F2] text-[#575163]"
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -112,7 +110,7 @@ export function MasterFaq() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 font-sans text-xs sm:text-sm text-[#4A5578] leading-relaxed border-t border-[#E9E2FF]/60 mt-1">
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 font-sans text-xs sm:text-sm text-[#575163] leading-relaxed border-t border-[#E6E1EC]/60 mt-1">
                       <p className="m-0 pt-3">{faq.a}</p>
                     </div>
                   )}

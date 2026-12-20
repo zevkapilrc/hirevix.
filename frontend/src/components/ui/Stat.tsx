@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
@@ -13,7 +13,7 @@ export interface StatProps {
 }
 
 /**
- * Hyrevix Stat Component
+ * Hirevix. Stat Component
  * Tabular numerals with serif or clean display figures and muted captions.
  */
 export function Stat({
@@ -27,22 +27,23 @@ export function Stat({
   const isPositive = deltaType === "increase";
 
   return (
-    <div className={`p-5 rounded-2xl bg-white border border-[#E5EAF1] shadow-xs ${className}`}>
-      <span className="font-sans text-xs font-semibold text-[#536174] uppercase tracking-wider block">
+    <div className={`p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs ${className}`}>
+      <span className="type-tech-label font-mono text-xs font-normal text-[#575163] uppercase tracking-wider block">
         {label}
       </span>
 
       <div className="flex items-baseline gap-2.5 mt-2">
         <span
-          className="font-mono text-3xl font-extrabold text-[#172B45] tabular-nums tracking-tight"
-          style={{ fontWeight: 800, fontFamily: 'var(--font-general-sans), var(--font-sans), sans-serif' }}
+          data-numeric="true"
+          data-typography-role="dashboard-number"
+          className="type-dashboard-number font-sans text-3xl font-semibold text-[#28252D] tabular-nums tracking-tight"
         >
           {value}
         </span>
 
         {delta && (
           <span
-            className={`inline-flex items-center text-xs font-mono font-medium px-2 py-0.5 rounded-full tabular-nums ${
+            className={`type-tech-label inline-flex items-center text-xs font-mono font-normal px-2 py-0.5 rounded-full tabular-nums ${
               isPositive
                 ? "bg-[#E8F6EF] text-[#1F8A5B]"
                 : "bg-[#FCEAEB] text-[#C2272D]"
@@ -55,7 +56,7 @@ export function Stat({
       </div>
 
       {caption && (
-        <span className="font-sans text-xs text-[#536174] mt-1 block">
+        <span className="type-body font-sans text-xs font-normal text-[#575163] mt-1 block">
           {caption}
         </span>
       )}

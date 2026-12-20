@@ -24,6 +24,7 @@ class JSearchService(BaseJobProvider):
     def __init__(self):
         self.host = "jsearch.p.rapidapi.com"
         self.base_url = "https://jsearch.p.rapidapi.com/search"
+        self.last_error: Optional[str] = None
 
     @property
     def name(self) -> str:
@@ -110,7 +111,7 @@ class JSearchService(BaseJobProvider):
             elif months <= 36:
                 return "Junior"
             elif months <= 72:
-                return "Mid-Level"
+                return "Not specified"
             else:
                 return "Senior"
 
@@ -119,7 +120,7 @@ class JSearchService(BaseJobProvider):
             return "Senior"
         if any(k in title for k in ["junior", "jr.", "intern", "entry", "fresher", "graduate"]):
             return "Entry-Level"
-        return "Mid-Level"
+        return "Not specified"
 
     def _extract_skills(self, raw_job: Dict[str, Any]) -> Tuple[List[str], List[str]]:
         extracted = []
@@ -160,7 +161,7 @@ class JSearchService(BaseJobProvider):
             if curr.upper() == "INR":
                 return f"{symbol}{min_val/100000:.1f}L+ / yr"
             return f"{symbol}{int(min_val):,} / yr"
-        return "Competitive Salary"
+        return "Not disclosed"
 
     def normalize(self, raw: Dict[str, Any], idx: int = 0) -> NormalizedJob:
         job_id = str(raw.get("job_id") or f"jsearch-{idx}")
@@ -170,15 +171,26 @@ class JSearchService(BaseJobProvider):
         
         city = raw.get("job_city")
         state = raw.get("job_state")
-        country = raw.get("job_country") or "India"
+        raw_country = (raw.get("job_country") or "IN").strip()
+        iso_country_map = {
+            "IN": "India", "US": "United States", "GB": "United Kingdom",
+            "UK": "United Kingdom", "CA": "Canada", "AU": "Australia",
+            "DE": "Germany", "FR": "France", "SG": "Singapore",
+            "NL": "Netherlands", "NZ": "New Zealand", "ZA": "South Africa",
+            "AE": "United Arab Emirates", "IE": "Ireland",
+        }
+        country = iso_country_map.get(raw_country.upper(), raw_country)
         
         desc = raw.get("job_description") or ""
         summary = desc[:240] + ("..." if len(desc) > 240 else "")
 
-        raw_loc = ", ".join([p for p in [city, state, country] if p]) or "India"
-        resolved_city, resolved_state, normalized_loc = india_geography_resolver.resolve_city_and_state(
-            raw_loc, f"{title} {desc}"
-        )
+        raw_loc = ", ".join([p for p in [city, state, country] if p]) or country
+        if country.lower() == "india":
+            resolved_city, resolved_state, normalized_loc = india_geography_resolver.resolve_city_and_state(
+                raw_loc, title
+            )
+        else:
+            resolved_city, resolved_state, normalized_loc = city, state, raw_loc
 
         work_mode = self._determine_work_mode(raw)
         emp_type_raw = (raw.get("job_employment_type") or "FULLTIME").upper()
@@ -284,7 +296,19 @@ class JSearchService(BaseJobProvider):
             print("[JSEARCH] Request skipped: Missing API Key")
             return []
 
-        search_query = f"{query} in {location}" if location and location.lower() not in ["all", "all india", "india"] else f"{query} in India"
+        # Cooldown guard: avoid hammering RapidAPI after 401/403/429
+        cooldown_until = getattr(self, "_cooldown_until", 0.0)
+        import time as _time
+        if _time.time() < cooldown_until:
+            return []
+
+        target_country = (country or "India").strip()
+        if target_country.lower() in ("all", "worldwide", "global", ""):
+            target_country = "India"
+        if location and location.lower() not in ["all", "all india", "all locations", "india", "worldwide"]:
+            search_query = f"{query} in {location}"
+        else:
+            search_query = f"{query} in {target_country}"
         if remote_only:
             search_query += " remote"
 
@@ -304,11 +328,17 @@ class JSearchService(BaseJobProvider):
         try:
             status_code, data, err = await asyncio.to_thread(self._fetch_sync, self.base_url, headers, params)
             if status_code == 200:
+                self.last_error = None
                 raw_jobs = data.get("data", [])
                 print(f"[JSEARCH] Raw result count: {len(raw_jobs)}")
                 normalized = [self.normalize(j, idx) for idx, j in enumerate(raw_jobs)]
                 return normalized
             else:
+                self.last_error = f"HTTP {status_code}: API subscription or quota required" if status_code in (401, 403, 429) else f"HTTP {status_code}"
+                if status_code in (401, 403):
+                    self._cooldown_until = _time.time() + 1800  # 30 min cooldown
+                elif status_code == 429:
+                    self._cooldown_until = _time.time() + 300   # 5 min cooldown
                 print(f"[JSEARCH] Warning: Status {status_code}, error={err}")
                 return []
         except Exception as e:

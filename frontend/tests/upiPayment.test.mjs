@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 const PLANS = {
   FREE: { id: "FREE", name: "Free", price: 0, currency: "INR", durationDays: 0, isPaid: false },
   PRO_99: { id: "PRO_99", name: "Pro", price: 99, currency: "INR", durationDays: 30, isPaid: true },
-  PRO_199: { id: "PRO_199", name: "Enterprise", price: 199, currency: "INR", durationDays: 30, isPaid: true },
+  PRO_199: { id: "PRO_199", name: "Pro Annual", price: 199, currency: "INR", durationDays: 365, isPaid: true },
 };
 
 function resolvePlanConfig(planId) {

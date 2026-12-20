@@ -36,22 +36,21 @@ export function MasterFiveQuestions() {
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-[#E5EAF1]">
+    <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-[#E6E1EC]">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         
         {/* Section Header — Left-Aligned Editorial Style */}
         <div className="max-w-2xl mb-12 text-left">
-          <span className="font-mono text-xs font-bold text-[#17143F] uppercase tracking-wider block mb-2">
+          <span className="font-mono text-xs font-bold text-[#28252D] uppercase tracking-wider block mb-2">
             02 / Five Questions Every Candidate Asks
           </span>
           <h2
-            className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#120D2B] tracking-tight leading-[1.12] m-0"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+            className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#28252D] tracking-tight leading-[1.12] m-0"
           >
             Five questions every candidate asks. <br />
-            Answered with <span className="text-[#17143F]">receipts.</span>
+            Answered with <span className="text-[#28252D]">receipts.</span>
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#6B6585] mt-2.5 leading-relaxed m-0">
+          <p className="font-sans text-sm sm:text-base text-[#7E778B] mt-2.5 leading-relaxed m-0">
             No vague AI platitudes or generic 1-to-10 ratings. Every answer links back to a line in your resume or a parser check.
           </p>
         </div>
@@ -68,8 +67,8 @@ export function MasterFiveQuestions() {
                 onClick={() => setActiveQuestion(q.id)}
                 className={`px-4 py-2.5 rounded-full font-sans text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-wine-sm"
-                    : "bg-white text-[#6B6585] hover:text-[#120D2B] hover:bg-[#FAF8FF] border border-[#E5EAF1]"
+                    ? "bg-[#5F4A8B] text-white shadow-wine-sm"
+                    : "bg-[#FFFFFF] text-[#7E778B] hover:text-[#28252D] hover:bg-[#FFFFFF] border border-[#E6E1EC]"
                 }`}
               >
                 {q.label}
@@ -79,17 +78,17 @@ export function MasterFiveQuestions() {
         </div>
 
         {/* Product Panels corresponding to the 5 questions */}
-        <div className="max-w-4xl mx-auto p-6 sm:p-8 rounded-[24px] bg-white border border-[#E5EAF1] shadow-wine-sm text-left">
+        <div className="max-w-4xl mx-auto p-6 sm:p-8 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-wine-sm text-left">
           
           {/* Panel 1: Where do I stand? */}
           {activeQuestion === "stand" && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EAF1]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-[#120D2B]">
+                  <h3 className="font-serif text-xl font-bold text-[#28252D]">
                     ATS Diagnostic Audit: 88 / 100
                   </h3>
-                  <p className="font-sans text-xs text-[#6B6585] mt-0.5">
+                  <p className="font-sans text-xs text-[#7E778B] mt-0.5">
                     Tested against 28 deterministic heuristics: active verbs, single-column parsing, and XYZ metrics.
                   </p>
                 </div>
@@ -110,13 +109,13 @@ export function MasterFiveQuestions() {
                     { name: "Skills Alignment", score: 82, status: "Good" },
                     { name: "Readability (6s)", score: 85, status: "Passed" },
                   ].map((cat, i) => (
-                    <div key={i} className="p-3.5 rounded-xl bg-white border border-[#E5EAF1]">
-                      <div className="flex justify-between text-xs font-semibold text-[#120D2B]">
+                    <div key={i} className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                      <div className="flex justify-between text-xs font-semibold text-[#28252D]">
                         <span>{cat.name}</span>
-                        <span className="font-mono text-[#17143F]">{cat.score}%</span>
+                        <span className="font-mono text-[#28252D]">{cat.score}%</span>
                       </div>
-                      <div className="w-full h-1.5 rounded-full bg-[#E5EAF1] mt-2 overflow-hidden">
-                        <div className="h-full bg-[#6941F5] rounded-full" style={{ width: `${cat.score}%` }} />
+                      <div className="w-full h-1.5 rounded-full bg-[#E8DFF0] mt-2 overflow-hidden">
+                        <div className="h-full bg-[#5F4A8B] rounded-full" style={{ width: `${cat.score}%` }} />
                       </div>
                     </div>
                   ))}
@@ -128,16 +127,16 @@ export function MasterFiveQuestions() {
           {/* Panel 2: Where should I go? */}
           {activeQuestion === "go" && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EAF1]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-[#120D2B]">
+                  <h3 className="font-serif text-xl font-bold text-[#28252D]">
                     Career Radar: Target Role Compatibility
                   </h3>
-                  <p className="font-sans text-xs text-[#6B6585] mt-0.5">
+                  <p className="font-sans text-xs text-[#7E778B] mt-0.5">
                     Evaluates current engineering experience against 1,200+ industry job requisitions.
                   </p>
                 </div>
-                <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-[#F2F4FD] text-[#6941F5]">
+                <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-[#F2F4FD] text-[#5F4A8B]">
                   Primary: Full Stack Engineer
                 </span>
               </div>
@@ -148,12 +147,12 @@ export function MasterFiveQuestions() {
                   { role: "Frontend Developer", match: 88, demand: "High", missing: "Next.js SSR" },
                   { role: "DevOps Engineer", match: 64, demand: "Moderate", missing: "Kubernetes, CI/CD" },
                 ].map((r, i) => (
-                  <div key={i} className="p-4 rounded-xl bg-white border border-[#E5EAF1] space-y-3">
+                  <div key={i} className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-sans text-xs font-bold text-[#120D2B]">{r.role}</span>
-                      <span className="font-mono text-xs font-bold text-[#6941F5]">{r.match}%</span>
+                      <span className="font-sans text-xs font-bold text-[#28252D]">{r.role}</span>
+                      <span className="font-mono text-xs font-bold text-[#5F4A8B]">{r.match}%</span>
                     </div>
-                    <div className="text-[11px] text-[#6B6585]">
+                    <div className="text-[11px] text-[#7E778B]">
                       Missing: <strong className="text-[#C2272D] font-medium">{r.missing}</strong>
                     </div>
                     <div className="text-[10px] font-mono text-[#1F8A5B]">Market Demand: {r.demand}</div>
@@ -166,12 +165,12 @@ export function MasterFiveQuestions() {
           {/* Panel 3: What am I missing? */}
           {activeQuestion === "missing" && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EAF1]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-[#120D2B]">
+                  <h3 className="font-serif text-xl font-bold text-[#28252D]">
                     Skill Gap Decomposition
                   </h3>
-                  <p className="font-sans text-xs text-[#6B6585] mt-0.5">
+                  <p className="font-sans text-xs text-[#7E778B] mt-0.5">
                     Specific high-frequency keywords missing from your experience bullets.
                   </p>
                 </div>
@@ -185,21 +184,21 @@ export function MasterFiveQuestions() {
                   { skill: "Docker Containerization", importance: "Critical", reason: "Found in 78% of Full Stack requisitions in Bengaluru", action: "Add to learning plan" },
                   { skill: "Redis In-Memory Cache", importance: "Important", reason: "Found in 64% of scalable backend requisitions", action: "Add to learning plan" },
                 ].map((gap, i) => (
-                  <div key={i} className="p-3.5 rounded-xl bg-white border border-[#E5EAF1] flex items-center justify-between gap-4">
+                  <div key={i} className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-sans text-xs font-bold text-[#120D2B]">{gap.skill}</span>
+                        <span className="font-sans text-xs font-bold text-[#28252D]">{gap.skill}</span>
                         <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-[#FCEAEB] text-[#C2272D] font-semibold">{gap.importance}</span>
                       </div>
-                      <p className="text-[11px] text-[#6B6585] mt-1">{gap.reason}</p>
+                      <p className="text-[11px] text-[#7E778B] mt-1">{gap.reason}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleAddGap(i)}
                       className={`shrink-0 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                         addedGaps[i]
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                          : "bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#17143F] border-[#CFD7E2]"
+                          ? "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]"
+                          : "bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC]"
                       }`}
                     >
                       {addedGaps[i] ? "Added to plan ✓" : gap.action}
@@ -213,12 +212,12 @@ export function MasterFiveQuestions() {
           {/* Panel 4: How do I improve? */}
           {activeQuestion === "improve" && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EAF1]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-[#120D2B]">
+                  <h3 className="font-serif text-xl font-bold text-[#28252D]">
                     Evidence-Backed Bullet Improvement
                   </h3>
-                  <p className="font-sans text-xs text-[#6B6585] mt-0.5">
+                  <p className="font-sans text-xs text-[#7E778B] mt-0.5">
                     We never invent numbers. We format your verified accomplishments using the Google XYZ structure.
                   </p>
                 </div>
@@ -226,17 +225,17 @@ export function MasterFiveQuestions() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-white border border-[#E5EAF1]">
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                   <span className="text-[11px] font-mono font-bold uppercase text-[#C2272D] block mb-2">Original Bullet</span>
-                  <p className="text-xs text-[#6B6585] leading-relaxed font-sans">
+                  <p className="text-xs text-[#7E778B] leading-relaxed font-sans">
                     &ldquo;Built microservice for recommendation system handling user requests in Node.js.&rdquo;
                   </p>
-                  <span className="text-[10px] text-[#6B6585] mt-2 block">&times; Lacks scale metrics and latency outcome</span>
+                  <span className="text-[10px] text-[#7E778B] mt-2 block">&times; Lacks scale metrics and latency outcome</span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#F4F6F9] border border-[#CFD7E2]">
+                <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC]">
                   <span className="text-[11px] font-mono font-bold uppercase text-[#1F8A5B] block mb-2">&check; Verified STAR Fix</span>
-                  <p className="text-xs text-[#120D2B] font-semibold leading-relaxed font-sans">
+                  <p className="text-xs text-[#28252D] font-semibold leading-relaxed font-sans">
                     &ldquo;Architected recommendation microservice handling 50,000+ daily queries, reducing turnaround latency by 35%.&rdquo;
                   </p>
                   <span className="text-[10px] text-[#1F8A5B] mt-2 block font-medium">&bull; Quantified throughput & latency</span>
@@ -248,12 +247,12 @@ export function MasterFiveQuestions() {
           {/* Panel 5: What next? */}
           {activeQuestion === "next" && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EAF1]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-[#120D2B]">
+                  <h3 className="font-serif text-xl font-bold text-[#28252D]">
                     Next Best Action Engine
                   </h3>
-                  <p className="font-sans text-xs text-[#6B6585] mt-0.5">
+                  <p className="font-sans text-xs text-[#7E778B] mt-0.5">
                     Always one clear, high-leverage step. No overwhelming 20-item to-do lists.
                   </p>
                 </div>

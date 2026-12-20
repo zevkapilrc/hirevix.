@@ -151,21 +151,21 @@ export function InteractiveQASession({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0F0B0C] text-[#FFFCF7] flex flex-col overflow-hidden font-sans">
+    <div className="fixed inset-0 z-50 bg-[#F7F5F2] text-[#28252D] flex flex-col overflow-hidden font-sans">
       {/* ── HEADER ─────────────────────────────────────────────────── */}
-      <div className="h-16 px-6 border-b border-white/10 bg-[#0F0B0C]/95 backdrop-blur-md flex items-center justify-between shrink-0">
+      <div className="h-16 px-6 border-b border-[#E6E1EC] bg-[#FFFFFF]/95 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <span className="w-8 h-8 rounded-[8px] bg-[#291B23] border border-[#6941F5] flex items-center justify-center text-xs font-mono font-bold text-[#FFFCF7] shadow-[0_0_12px_rgba(53,37,47,0.4)]">
+          <span className="w-8 h-8 rounded-[8px] bg-[#5F4A8B] flex items-center justify-center text-xs font-mono font-bold text-white shadow-xs">
             ✦ Q&amp;A
           </span>
           <div>
-            <div className="text-xs font-bold text-[#FFFCF7] flex items-center gap-2">
+            <div className="text-xs font-bold text-[#28252D] flex items-center gap-2">
               <span className="font-heading">{formatTitle}</span>
-              <span className="text-[10px] font-mono text-[#E7E3F5] bg-[#6941F5]/20 border border-[#6941F5]/40 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-mono text-[#5F4A8B] bg-[#E8DFF0] border border-[#E6E1EC] px-2 py-0.5 rounded-full">
                 {targetRole}
               </span>
             </div>
-            <div className="text-[11px] text-[#E7E3F5] font-mono">
+            <div className="text-[11px] text-[#575163] font-mono">
               Question {currentIndex + 1} of {questions.length}
             </div>
           </div>
@@ -173,19 +173,19 @@ export function InteractiveQASession({
 
         <div className="flex items-center gap-3">
           {/* Progress bar */}
-          <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-[#E7E3F5]">
-            <div className="w-32 h-2 rounded-full bg-[#1B1535] border border-white/10 overflow-hidden">
+          <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-[#575163]">
+            <div className="w-32 h-2 rounded-full bg-[#EEE7E9] border border-[#E6E1EC] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#291B23] to-[#5B3FD9] transition-all duration-300"
+                className="h-full bg-[#5F4A8B] transition-all duration-300"
                 style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }}
               />
             </div>
-            <span>{Math.round(((currentIndex + 1) / questions.length) * 100)}%</span>
+            <span className="text-[#28252D] font-semibold">{Math.round(((currentIndex + 1) / questions.length) * 100)}%</span>
           </div>
 
           <button
             onClick={onExit}
-            className="w-8 h-8 rounded-[8px] bg-[#1B1535] hover:bg-[#291B23] border border-white/10 flex items-center justify-center text-[#E7E3F5] hover:text-[#FFFCF7] transition-all cursor-pointer"
+            className="w-8 h-8 rounded-[8px] bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] flex items-center justify-center text-[#575163] hover:text-[#28252D] transition-all cursor-pointer"
           >
             <X size={15} />
           </button>
@@ -200,25 +200,25 @@ export function InteractiveQASession({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="p-6 sm:p-8 rounded-[16px] bg-[#1B1535]/80 border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.4)] space-y-4 relative overflow-hidden"
+          className="p-6 sm:p-8 rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-sm space-y-4 relative overflow-hidden"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#291B23] text-[#FFFCF7] border border-[#6941F5]">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#5F4A8B] text-white">
                 {currentQ.category}
               </span>
               {currentQ.sourceContext && (
-                <span className="text-[11px] font-mono text-[#E7E3F5] bg-[#0F0B0C] px-2.5 py-0.5 rounded-full border border-white/10">
+                <span className="text-[11px] font-mono text-[#575163] bg-[#F7F5F2] px-2.5 py-0.5 rounded-full border border-[#E6E1EC]">
                   {currentQ.sourceContext}
                 </span>
               )}
             </div>
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#0F0B0C] text-[#E7E3F5] border border-white/10">
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]">
               Difficulty: {currentQ.difficulty}
             </span>
           </div>
 
-          <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#FFFCF7] leading-snug">
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#28252D] leading-snug">
             &ldquo;{currentQ.question}&rdquo;
           </h2>
 
@@ -226,7 +226,7 @@ export function InteractiveQASession({
           <div className="pt-2">
             <button
               onClick={() => setShowBenchmark((p) => !p)}
-              className="flex items-center gap-2 text-xs font-mono text-[#E7E3F5] hover:text-white transition-colors cursor-pointer border-none bg-transparent"
+              className="flex items-center gap-2 text-xs font-mono text-[#5F4A8B] hover:text-[#49376F] transition-colors cursor-pointer border-none bg-transparent font-semibold"
             >
               <HelpCircle size={14} />
               <span>{showBenchmark ? "Hide Ideal Answer Benchmark" : "View Ideal Answer Benchmark & STAR Tips"}</span>
@@ -241,8 +241,8 @@ export function InteractiveQASession({
                   transition={{ duration: 0.2 }}
                   className="overflow-hidden mt-3"
                 >
-                  <div className="p-4 rounded-[12px] bg-[#0F0B0C] border border-white/10 text-xs text-[#FFFCF7]/80 space-y-2 font-sans">
-                    <span className="font-bold text-[#E7E3F5] block font-mono text-[10px] uppercase">
+                  <div className="p-4 rounded-[12px] bg-[#F7F5F2] border border-[#E6E1EC] text-xs text-[#575163] space-y-2 font-sans">
+                    <span className="font-bold text-[#5F4A8B] block font-mono text-[10px] uppercase">
                       Recruiter Benchmark Criteria:
                     </span>
                     <p className="leading-relaxed">{currentQ.idealAnswerHint}</p>
@@ -254,10 +254,10 @@ export function InteractiveQASession({
         </motion.div>
 
         {/* CANDIDATE RESPONSE INPUT */}
-        <div className="p-6 sm:p-8 rounded-[16px] bg-[#1B1535]/80 border border-white/10 space-y-4">
+        <div className="p-6 sm:p-8 rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold font-mono text-[#FFFCF7] uppercase tracking-wider flex items-center gap-2">
-              <MessageSquare size={14} className="text-[#E7E3F5]" />
+            <label className="text-xs font-bold font-mono text-[#28252D] uppercase tracking-wider flex items-center gap-2">
+              <MessageSquare size={14} className="text-[#5F4A8B]" />
               Your Response Workspace
             </label>
 
@@ -266,14 +266,14 @@ export function InteractiveQASession({
                 onClick={() => setIsMicActive((p) => !p)}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono transition-all cursor-pointer border ${
                   isMicActive
-                    ? "bg-[#291B23] text-white border-[#6941F5] shadow-[0_0_15px_rgba(53,37,47,0.4)]"
-                    : "bg-[#0F0B0C] text-[#E7E3F5] border-white/10 hover:text-[#FFFCF7]"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                    : "bg-[#F7F5F2] text-[#28252D] border-[#E6E1EC] hover:border-[#5F4A8B]"
                 }`}
               >
-                {isMicActive ? <Mic size={13} className="animate-pulse text-[#B42318]" /> : <MicOff size={13} />}
+                {isMicActive ? <Mic size={13} className="animate-pulse text-[#E8DFF0]" /> : <MicOff size={13} />}
                 <span>{isMicActive ? "Dictating..." : "Voice Input"}</span>
               </button>
-              <span className="text-[11px] font-mono text-[#E7E3F5]/70">
+              <span className="text-[11px] font-mono text-[#7E778B]">
                 {userAnswer.trim() ? userAnswer.trim().split(/\s+/).length : 0} words
               </span>
             </div>
@@ -284,25 +284,22 @@ export function InteractiveQASession({
             value={userAnswer}
             onChange={(e) => setUserAnswer(e.target.value)}
             placeholder="Type your response using the STAR method (Situation, Task, Action, Result) or click Voice Input to dictate..."
-            className="w-full p-4 rounded-[12px] bg-[#0F0B0C] border border-white/10 text-xs sm:text-sm text-[#FFFCF7] placeholder:text-[#E7E3F5]/50 focus:outline-none focus:border-[#6941F5] transition-all resize-none font-sans leading-relaxed"
+            className="w-full p-4 rounded-[12px] bg-[#F7F5F2] border border-[#E6E1EC] text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] focus:outline-none focus:border-[#5F4A8B] transition-all resize-none font-sans leading-relaxed"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <span className="text-[11px] text-[#E7E3F5]/70 font-mono">
+            <span className="text-[11px] text-[#575163] font-mono">
               Press Evaluate to score your STAR framework quality.
             </span>
 
             <button
               onClick={handleEvaluate}
               disabled={!userAnswer.trim() || isEvaluating}
-              className={`px-5 py-2.5 rounded-xl font-bold text-xs text-white transition-all shadow-md shadow-[#0F0B0C]/80 flex items-center gap-2 cursor-pointer border border-white/15 ${
+              className={`px-5 py-2.5 rounded-xl font-bold text-xs text-white transition-all shadow-xs flex items-center gap-2 cursor-pointer border-none ${
                 !userAnswer.trim() || isEvaluating
-                  ? "opacity-50 cursor-not-allowed bg-[#291B23]"
-                  : "hover:brightness-110 active:scale-[0.98]"
+                  ? "opacity-50 cursor-not-allowed bg-[#575163]"
+                  : "bg-[#5F4A8B] hover:bg-[#49376F] active:scale-[0.98]"
               }`}
-              style={{
-                background: "linear-gradient(135deg, #291B23 0%, #102844 100%)",
-              }}
             >
               {isEvaluating ? (
                 <>
@@ -326,21 +323,16 @@ export function InteractiveQASession({
               initial={{ opacity: 0, scale: 0.98, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: 10 }}
-              className="p-6 sm:p-8 rounded-[16px] bg-[#1B1535] border border-[#6941F5]/40 shadow-[0_0_30px_rgba(53,37,47,0.35)] space-y-6"
+              className="p-6 sm:p-8 rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-sm space-y-6"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
                 <div className="flex items-center gap-3">
-                  <div
-                    className="w-12 h-12 rounded-[12px] text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-lg border border-white/15"
-                    style={{
-                      background: "linear-gradient(135deg, #291B23 0%, #102844 100%)",
-                    }}
-                  >
+                  <div className="w-12 h-12 rounded-[12px] bg-[#5F4A8B] text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-xs">
                     {evaluation.score}
                   </div>
                   <div>
-                    <h3 className="font-heading font-bold text-sm text-[#FFFCF7]">AI Evaluation Score</h3>
-                    <p className="text-xs text-[#E7E3F5]">{evaluation.feedback}</p>
+                    <h3 className="font-heading font-bold text-sm text-[#28252D]">AI Evaluation Score</h3>
+                    <p className="text-xs text-[#575163]">{evaluation.feedback}</p>
                   </div>
                 </div>
 
@@ -351,8 +343,8 @@ export function InteractiveQASession({
                       key={step}
                       className={`px-2.5 py-1 rounded-full font-bold uppercase ${
                         evaluation.starAnalysis[step]
-                          ? "bg-[#2F6B57]/20 text-[#2F6B57] border border-[#2F6B57]/40"
-                          : "bg-[#0F0B0C] text-[#E7E3F5]/60 border border-white/10"
+                          ? "bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]"
+                          : "bg-[#F7F5F2] text-[#7E778B] border border-[#E6E1EC]"
                       }`}
                     >
                       {step[0].toUpperCase()}: {evaluation.starAnalysis[step] ? "✓" : "-"}
@@ -362,22 +354,22 @@ export function InteractiveQASession({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded-[12px] bg-[#0F0B0C] border border-[#2F6B57]/30 space-y-2">
-                  <span className="font-bold text-[#2F6B57] flex items-center gap-1.5 font-mono uppercase text-[10px]">
+                <div className="p-4 rounded-[12px] bg-[#ECF5F0]/60 border border-[#CBE3D6] space-y-2">
+                  <span className="font-bold text-[#287A55] flex items-center gap-1.5 font-mono uppercase text-[10px]">
                     <CheckCircle2 size={13} /> Key Strengths
                   </span>
-                  <ul className="space-y-1 text-[#FFFCF7] list-disc list-inside">
+                  <ul className="space-y-1 text-[#28252D] list-disc list-inside">
                     {evaluation.strengths.map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-[12px] bg-[#0F0B0C] border border-[#B7791F]/30 space-y-2">
-                  <span className="font-bold text-[#B7791F] flex items-center gap-1.5 font-mono uppercase text-[10px]">
+                <div className="p-4 rounded-[12px] bg-[#FBF4E8]/60 border border-[#E8D5B7] space-y-2">
+                  <span className="font-bold text-[#B77928] flex items-center gap-1.5 font-mono uppercase text-[10px]">
                     <AlertCircle size={13} /> Recommended Improvement
                   </span>
-                  <p className="text-[#FFFCF7]/80 leading-relaxed">{evaluation.improvement}</p>
+                  <p className="text-[#28252D] leading-relaxed">{evaluation.improvement}</p>
                 </div>
               </div>
             </motion.div>
@@ -385,11 +377,11 @@ export function InteractiveQASession({
         </AnimatePresence>
 
         {/* FOOTER NAVIGATION */}
-        <div className="flex items-center justify-between pt-4 pb-8 border-t border-white/10">
+        <div className="flex items-center justify-between pt-4 pb-8 border-t border-[#E6E1EC]">
           <button
             onClick={handlePrev}
             disabled={currentIndex === 0}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold bg-[#1B1535] border border-white/10 text-[#E7E3F5] hover:text-[#FFFCF7] hover:border-white/25 flex items-center gap-1.5 transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-semibold bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] hover:border-[#5F4A8B] flex items-center gap-1.5 transition-all ${
               currentIndex === 0 ? "opacity-30 cursor-not-allowed" : "cursor-pointer"
             }`}
           >
@@ -399,10 +391,7 @@ export function InteractiveQASession({
 
           <button
             onClick={handleNext}
-            className="px-6 py-2.5 rounded-xl text-xs font-bold text-white transition-all shadow-md shadow-[#0F0B0C]/80 hover:brightness-110 flex items-center gap-1.5 cursor-pointer border border-white/15"
-            style={{
-              background: "linear-gradient(135deg, #291B23 0%, #102844 100%)",
-            }}
+            className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#49376F] transition-all shadow-xs flex items-center gap-1.5 cursor-pointer border-none"
           >
             <span>{currentIndex === questions.length - 1 ? "Finish Practice" : "Next Question"}</span>
             <ArrowRight size={14} />

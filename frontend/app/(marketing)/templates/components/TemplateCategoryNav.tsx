@@ -39,12 +39,12 @@ export const TemplateCategoryNav: React.FC<TemplateCategoryNavProps> = ({
   };
 
   return (
-    <div className="sticky top-[64px] z-30 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-slate-200 transition-all">
+    <div className="sticky top-[64px] z-30 w-full bg-[#FFFFFF]/95  border-b border-[#E6E1EC] transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center">
         {/* Left Scroll Arrow (Mobile/Tablet) */}
         <button
           onClick={() => scroll("left")}
-          className="hidden sm:flex md:hidden items-center justify-center w-7 h-7 rounded-full bg-[#FFFFFF] border border-slate-200 text-[#6B6585] hover:text-navy-900 shrink-0 mr-1 shadow-xs"
+          className="hidden sm:flex md:hidden items-center justify-center w-7 h-7 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#7E778B] hover:text-navy-900 shrink-0 mr-1 shadow-xs"
           aria-label="Scroll categories left"
         >
           <ChevronLeft size={14} />
@@ -65,8 +65,8 @@ export const TemplateCategoryNav: React.FC<TemplateCategoryNavProps> = ({
                 onClick={() => onSelectCategory(cat.id)}
                 className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-xs"
-                    : "text-[#6B6585] hover:text-navy-900 hover:bg-navy-50"
+                    ? "bg-[#5F4A8B] text-white shadow-xs"
+                    : "text-[#7E778B] hover:text-navy-900 hover:bg-navy-50"
                 }`}
               >
                 {cat.label}
@@ -78,7 +78,7 @@ export const TemplateCategoryNav: React.FC<TemplateCategoryNavProps> = ({
         {/* Right Scroll Arrow (Mobile/Tablet) */}
         <button
           onClick={() => scroll("right")}
-          className="hidden sm:flex md:hidden items-center justify-center w-7 h-7 rounded-full bg-[#FFFFFF] border border-slate-200 text-[#6B6585] hover:text-navy-900 shrink-0 ml-1 shadow-xs"
+          className="hidden sm:flex md:hidden items-center justify-center w-7 h-7 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#7E778B] hover:text-navy-900 shrink-0 ml-1 shadow-xs"
           aria-label="Scroll categories right"
         >
           <ChevronRight size={14} />

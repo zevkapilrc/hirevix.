@@ -27,6 +27,7 @@ import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
 import { AccountHubNav } from "./AccountHubNav";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { NotificationSettingsPanel } from "@/src/components/notifications/NotificationSettingsPanel";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { AppNotification, NotificationType } from "@/src/types/notifications";
@@ -46,24 +47,24 @@ type NotificationCategoryFilter =
 
 function getCategoryMeta(type: NotificationType) {
   if (type.startsWith("JOB_") || type === "NEW_JOB_MATCH" || type === "URGENT_JOB_MATCH" || type === "DAILY_JOB_DIGEST") {
-    return { label: "Jobs", icon: Briefcase, badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200" };
+    return { label: "Jobs", icon: Briefcase, badgeClass: "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]" };
   }
   if (type.startsWith("RESUME_")) {
-    return { label: "Resume", icon: FileText, badgeClass: "bg-violet-50 text-violet-700 border-violet-200" };
+    return { label: "Resume", icon: FileText, badgeClass: "bg-[#E8DFF0] text-forest-700 border-sage-200" };
   }
   if (type.includes("CAREER") || type.includes("GROWTH")) {
-    return { label: "Career", icon: Compass, badgeClass: "bg-amber-50 text-amber-700 border-amber-200" };
+    return { label: "Career", icon: Compass, badgeClass: "bg-[#FEF8D4] text-[#5F4A8B] border-[#E6E1EC]/35" };
   }
   if (type.includes("LEARNING") || type.includes("SKILL")) {
-    return { label: "Learning", icon: GraduationCap, badgeClass: "bg-blue-50 text-blue-700 border-blue-200" };
+    return { label: "Learning", icon: GraduationCap, badgeClass: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]" };
   }
   if (type.startsWith("INTERVIEW_")) {
-    return { label: "Interview", icon: Mic, badgeClass: "bg-purple-50 text-purple-700 border-purple-200" };
+    return { label: "Interview", icon: Mic, badgeClass: "bg-[#E8DFF0] text-forest-700 border-sage-200" };
   }
   if (type.startsWith("PAYMENT_") || type.startsWith("SUBSCRIPTION_")) {
-    return { label: "Billing", icon: CreditCard, badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200" };
+    return { label: "Billing", icon: CreditCard, badgeClass: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]" };
   }
-  return { label: "System", icon: Bell, badgeClass: "bg-slate-50 text-slate-700 border-slate-200" };
+  return { label: "System", icon: Bell, badgeClass: "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC]" };
 }
 
 function formatTime(isoString: string): string {
@@ -116,7 +117,7 @@ function groupNotificationsByPeriod(notifs: AppNotification[]): [string, AppNoti
 
 export function NotificationsWorkspace() {
   const { user } = useFirebaseAuth();
-  const userId = user?.uid || "default_user";
+  const userId = user?.uid || "";
 
   const {
     notifications,
@@ -222,21 +223,21 @@ export function NotificationsWorkspace() {
 
         <div className="space-y-8">
           {/* Header */}
-          <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs">
+          <section className="relative isolate overflow-hidden rounded-[24px] bg-surface border border-line p-6 sm:p-8 shadow-level-1">
             <HomeHeroBackdrop />
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                  <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
                     Notification Center
                   </h1>
                   {unreadCount > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] text-xs font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-primary-50 border border-primary-200 text-primary-700 text-xs font-bold tabular-nums">
                       {unreadCount} unread
                     </span>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
+                <p className="text-xs sm:text-sm text-ink-600 mt-1 m-0 max-w-2xl">
                   Unified career intelligence: resume audits, matched jobs, mock interview feedback, and milestone reminders.
                 </p>
               </div>
@@ -245,16 +246,16 @@ export function NotificationsWorkspace() {
                 <button
                   type="button"
                   onClick={() => fetchNotifications(userId)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface hover:bg-subtle border border-line text-xs font-semibold text-ink-950 cursor-pointer"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#6941F5]" : "text-[#51607A]"}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-primary-600" : "text-ink-500"}`} />
                   <span>Refresh</span>
                 </button>
                 {unreadCount > 0 && (
                   <button
                     type="button"
                     onClick={handleMarkAllRead}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold border-none cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold border-none cursor-pointer shadow-xs"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Mark all read</span>
@@ -265,7 +266,7 @@ export function NotificationsWorkspace() {
           </section>
 
           {/* Master View Tabs: All, Unread, Important, Preferences & Devices */}
-          <div className="flex items-center gap-2 border-b border-[#E9E2FF] pb-2 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-2 border-b border-line pb-2 overflow-x-auto scrollbar-none">
             {[
               { id: "ALL" as const, label: `All (${notifications.length})`, icon: Bell },
               { id: "UNREAD" as const, label: `Unread (${unreadCount})`, icon: Sparkles },
@@ -281,8 +282,8 @@ export function NotificationsWorkspace() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all border-none ${
                     isActive
-                      ? "bg-[#6941F5] text-white shadow-xs"
-                      : "bg-[#FAF8FF] text-[#51607A] hover:text-[#17143F] hover:bg-[#F0ECFF]"
+                      ? "bg-primary-600 text-white shadow-xs"
+                      : "bg-subtle text-ink-600 hover:text-ink-950 hover:bg-primary-50"
                   }`}
                 >
                   <TabIcon className="w-3.5 h-3.5" />
@@ -319,8 +320,8 @@ export function NotificationsWorkspace() {
                       onClick={() => setCategoryFilter(cat.id)}
                       className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all ${
                         categoryFilter === cat.id
-                          ? "bg-[#F0ECFF] text-[#6941F5] border border-[#6941F5]/40"
-                          : "bg-white text-[#51607A] hover:text-[#17143F] border border-[#E9E2FF]"
+                          ? "bg-[#E8DFF0] text-[#5F4A8B] border border-[#5F4A8B]/40"
+                          : "bg-[#FFFFFF] text-[#575163] hover:text-[#28252D] border border-[#E6E1EC]"
                       }`}
                     >
                       {cat.label}
@@ -331,18 +332,18 @@ export function NotificationsWorkspace() {
                 {/* Feed Content */}
                 {loading && notifications.length === 0 ? (
                   <div className="space-y-3 animate-pulse">
-                    <div className="h-20 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]" />
-                    <div className="h-20 bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF]" />
+                    <div className="h-20 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC]" />
+                    <div className="h-20 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC]" />
                   </div>
                 ) : groupedNotifications.length === 0 ? (
-                  <div className="p-8 rounded-[20px] bg-[#FAF8FF] border border-[#E9E2FF] text-center space-y-2.5">
-                    <Bell className="w-8 h-8 text-[#6941F5] mx-auto opacity-70" />
-                    <h3 className="text-sm font-bold text-[#17143F] m-0">
+                  <div className="p-8 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] text-center space-y-2.5">
+                    <Bell className="w-8 h-8 text-[#5F4A8B] mx-auto opacity-70" />
+                    <h3 className="text-sm font-bold text-[#28252D] m-0">
                       {activeTab === "UNREAD"
                         ? "You are all caught up"
                         : "No notifications match this filter"}
                     </h3>
-                    <p className="text-xs text-[#51607A] max-w-sm mx-auto m-0 leading-relaxed">
+                    <p className="text-xs text-[#575163] max-w-sm mx-auto m-0 leading-relaxed">
                       Notifications appear here automatically when resume audits finish, high-match jobs open, or milestone goals advance.
                     </p>
                     {categoryFilter !== "ALL" || activeTab !== "ALL" ? (
@@ -352,7 +353,7 @@ export function NotificationsWorkspace() {
                           setActiveTab("ALL");
                           setCategoryFilter("ALL");
                         }}
-                        className="mt-1 px-4 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] cursor-pointer"
+                        className="mt-1 px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] cursor-pointer"
                       >
                         Reset filters
                       </button>
@@ -362,7 +363,7 @@ export function NotificationsWorkspace() {
                   <div className="space-y-6">
                     {groupedNotifications.map(([period, items]) => (
                       <div key={period} className="space-y-2.5">
-                        <div className="text-[11px] font-bold text-[#51607A] tracking-wider uppercase px-1">
+                        <div className="text-[11px] font-bold text-[#575163] tracking-wider uppercase px-1">
                           {period} ({items.length})
                         </div>
 
@@ -377,12 +378,12 @@ export function NotificationsWorkspace() {
                                 key={notif.id}
                                 className={`p-4 sm:p-5 rounded-[18px] border transition-all flex items-start justify-between gap-4 ${
                                   notif.isRead
-                                    ? "bg-white border-[#E9E2FF]"
-                                    : "bg-[#FAF8FF] border-[#6941F5]/35 shadow-2xs"
+                                    ? "bg-[#FFFFFF] border-[#E6E1EC]"
+                                    : "bg-[#FFFFFF] border-[#5F4A8B]/35 shadow-2xs"
                                 }`}
                               >
                                 <div className="flex items-start gap-3.5 min-w-0">
-                                  <div className="w-9 h-9 rounded-xl bg-white border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5">
+                                  <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center shrink-0 mt-0.5">
                                     <CatIcon className="w-4 h-4" />
                                   </div>
 
@@ -394,22 +395,22 @@ export function NotificationsWorkspace() {
                                         {meta.label}
                                       </span>
                                       {isImportant && (
-                                        <span className="px-2 py-0.2 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                        <span className="px-2 py-0.2 rounded-full text-[10px] font-bold bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50">
                                           Priority
                                         </span>
                                       )}
-                                      <span className="text-[11px] text-[#51607A]">
+                                      <span className="text-[11px] text-[#575163]">
                                         {formatTime(notif.createdAt)}
                                       </span>
                                       {!notif.isRead && (
-                                        <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+                                        <span className="w-2 h-2 rounded-full bg-[#5F4A8B]" />
                                       )}
                                     </div>
 
-                                    <h3 className="text-sm font-bold text-[#17143F] m-0">
+                                    <h3 className="text-sm font-bold text-[#28252D] m-0">
                                       {notif.title}
                                     </h3>
-                                    <p className="text-xs text-[#51607A] m-0 leading-relaxed">
+                                    <p className="text-xs text-[#575163] m-0 leading-relaxed">
                                       {notif.message}
                                     </p>
 
@@ -420,7 +421,7 @@ export function NotificationsWorkspace() {
                                           onClick={() => {
                                             if (!notif.isRead) markAsRead(notif.id, userId);
                                           }}
-                                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:underline no-underline"
+                                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#5F4A8B] hover:underline no-underline"
                                         >
                                           <span>Open details</span>
                                           <ExternalLink className="w-3 h-3" />
@@ -435,7 +436,7 @@ export function NotificationsWorkspace() {
                                     <button
                                       type="button"
                                       onClick={() => markAsRead(notif.id, userId)}
-                                      className="p-1.5 rounded-lg text-[#6941F5] hover:bg-[#F0ECFF] bg-transparent border-none cursor-pointer"
+                                      className="p-1.5 rounded-lg text-[#5F4A8B] hover:bg-[#E8DFF0] bg-transparent border-none cursor-pointer"
                                       title="Mark as read"
                                     >
                                       <Check className="w-4 h-4" />
@@ -444,7 +445,7 @@ export function NotificationsWorkspace() {
                                   <button
                                     type="button"
                                     onClick={() => deleteNotification(notif.id, userId)}
-                                    className="p-1.5 rounded-lg text-[#51607A] hover:text-[#DC2626] hover:bg-[#FEF2F2] bg-transparent border-none cursor-pointer"
+                                    className="p-1.5 rounded-lg text-[#575163] hover:text-[#DC2626] hover:bg-[#FEF2F2] bg-transparent border-none cursor-pointer"
                                     title="Delete notification"
                                   >
                                     <Trash2 className="w-4 h-4" />
@@ -463,20 +464,20 @@ export function NotificationsWorkspace() {
               {/* Right Controls (5 cols): Channels & Devices Quick Card */}
               <div className="lg:col-span-5 space-y-6">
                 {/* Delivery Channels Quick Card */}
-                <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4 text-xs">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#F0ECFF]">
+                <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4 text-xs">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E8DFF0]">
                     <div>
-                      <h2 className="text-base font-bold text-[#17143F] m-0">
+                      <h2 className="text-base font-bold text-[#28252D] m-0">
                         Delivery Channels
                       </h2>
-                      <p className="text-[11px] text-[#51607A] m-0 mt-0.5">
+                      <p className="text-[11px] text-[#575163] m-0 mt-0.5">
                         Control push alerts, email digests, and preferences.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setActiveTab("PREFERENCES")}
-                      className="text-xs font-semibold text-[#6941F5] hover:underline no-underline flex items-center gap-1 bg-transparent border-none cursor-pointer"
+                      className="text-xs font-semibold text-[#5F4A8B] hover:underline no-underline flex items-center gap-1 bg-transparent border-none cursor-pointer"
                     >
                       <Settings className="w-3 h-3" />
                       <span>Full Settings</span>
@@ -484,14 +485,14 @@ export function NotificationsWorkspace() {
                   </div>
 
                   {/* Browser Push Master Switch */}
-                  <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3">
                     <div>
-                      <div className="font-bold text-[#17143F]">
+                      <div className="font-bold text-[#28252D]">
                         Browser Push Notifications
                       </div>
-                      <div className="text-[11px] text-[#51607A] mt-0.5">
+                      <div className="text-[11px] text-[#575163] mt-0.5">
                         Status:{" "}
-                        <strong className="text-[#17143F]">
+                        <strong className="text-[#28252D]">
                           {preferences?.pushEnabled ? "Active" : "Off"}
                         </strong>{" "}
                         ({permissionState})
@@ -503,8 +504,8 @@ export function NotificationsWorkspace() {
                       onClick={handleTogglePush}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer border-none transition-colors ${
                         preferences?.pushEnabled
-                          ? "bg-white text-[#51607A] border border-[#E9E2FF] hover:text-[#17143F]"
-                          : "bg-[#6941F5] text-white hover:bg-[#5427D9]"
+                          ? "bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] hover:text-[#28252D]"
+                          : "bg-[#5F4A8B] text-white hover:bg-[#49376F]"
                       }`}
                     >
                       {togglingPush
@@ -550,47 +551,46 @@ export function NotificationsWorkspace() {
                           val: Boolean(preferences.subscriptionUpdates),
                         },
                       ].map((pref) => (
-                        <label
+                        <div
                           key={pref.key}
-                          className="p-3 rounded-xl bg-white border border-[#E9E2FF] flex items-center justify-between gap-3 cursor-pointer hover:border-[#6941F5]/30 transition-colors"
+                          className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3 hover:border-[#5F4A8B]/30 transition-colors"
                         >
                           <div>
-                            <div className="font-semibold text-[#17143F]">
+                            <div className="font-semibold text-[#28252D]">
                               {pref.label}
                             </div>
-                            <div className="text-[11px] text-[#51607A]">
+                            <div className="text-[11px] text-[#575163]">
                               {pref.desc}
                             </div>
                           </div>
-                          <input
-                            type="checkbox"
+                          <Checkbox
                             checked={pref.val}
                             onChange={() => handleTogglePref(pref.key, pref.val)}
-                            className="w-4 h-4 accent-[#6941F5] cursor-pointer shrink-0"
+                            aria-label={pref.label}
                           />
-                        </label>
+                        </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] text-[#51607A]">
+                    <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] text-[#575163]">
                       Sign in to load and persist notification topic preferences.
                     </div>
                   )}
                 </div>
 
                 {/* Registered Push Devices */}
-                <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3 text-xs">
-                  <div className="pb-2 border-b border-[#F0ECFF]">
-                    <h3 className="text-sm font-bold text-[#17143F] m-0">
+                <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3 text-xs">
+                  <div className="pb-2 border-b border-[#E8DFF0]">
+                    <h3 className="text-sm font-bold text-[#28252D] m-0">
                       Registered Push Devices ({registeredDevices.length})
                     </h3>
-                    <p className="text-[11px] text-[#51607A] m-0 mt-0.5">
+                    <p className="text-[11px] text-[#575163] m-0 mt-0.5">
                       Browsers actively subscribed to web push notifications.
                     </p>
                   </div>
 
                   {registeredDevices.length === 0 ? (
-                    <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] text-[#51607A]">
+                    <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] text-[#575163]">
                       No browser push endpoints registered for this account yet. Click &quot;Enable&quot; above to connect this device.
                     </div>
                   ) : (
@@ -600,15 +600,15 @@ export function NotificationsWorkspace() {
                         return (
                           <div
                             key={dev.id || dev.endpoint}
-                            className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3"
+                            className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <DevIcon className="w-4 h-4 text-[#6941F5] shrink-0" />
+                              <DevIcon className="w-4 h-4 text-[#5F4A8B] shrink-0" />
                               <div className="min-w-0">
-                                <div className="font-semibold text-[#17143F] truncate">
+                                <div className="font-semibold text-[#28252D] truncate">
                                   {dev.browser} on {dev.os}
                                 </div>
-                                <div className="text-[10px] text-[#51607A]">
+                                <div className="text-[10px] text-[#575163]">
                                   {dev.deviceType} · Active{" "}
                                   {formatTime(dev.lastActiveAt)}
                                 </div>

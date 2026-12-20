@@ -1,4 +1,14 @@
-import { ResumeData, SectionId, TemplateFont, TemplateSpacing } from "@/src/modules/templates/types/template-types";
+import {
+  AdvancedTypographyMap,
+  BackgroundPatternId,
+  CustomBackgroundConfig,
+  FontWeightNumber,
+  ResumeData,
+  SectionId,
+  TemplateFont,
+  TemplateSpacing,
+  TypographyMode,
+} from "@/src/modules/templates/types/template-types";
 
 export type BuilderTab = "content" | "design" | "layout" | "ai";
 
@@ -52,6 +62,23 @@ export interface HistorySnapshot {
   font: TemplateFont;
   spacing: TemplateSpacing;
   sectionOrder: SectionId[];
+  fontWeight?: FontWeightNumber;
+  typographyMode?: TypographyMode;
+  elementTypography?: AdvancedTypographyMap;
+  backgroundPattern?: BackgroundPatternId;
+  customBackgroundConfig?: CustomBackgroundConfig;
+  customColor?: string;
+  atsSafeMode?: boolean;
+  layoutSnapshot?: {
+    spacingLevel: number;
+    marginLevel: number;
+    lineHeightLevel: number;
+    paragraphSpacing: "compact" | "normal" | "relaxed";
+    fontSize: string;
+    columnLayout: string;
+    leftSections: string[];
+    rightSections: string[];
+  };
   timestamp: number;
 }
 

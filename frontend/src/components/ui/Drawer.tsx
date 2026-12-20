@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,8 +18,8 @@ export interface DrawerProps {
 }
 
 /**
- * Hyrevix Drawer Primitive — Locked System v3.0
- * Pure white surface, 1px #E5EAF1 border, wine-tinted shadow.
+ * Hirevix. Drawer Primitive — Locked System v3.0
+ * Pure white surface, 1px #E6E1EC border, wine-tinted shadow.
  * Motion: 200ms backdrop fade, spring slide-in with focus containment.
  */
 export const Drawer: React.FC<DrawerProps> = ({
@@ -94,7 +94,7 @@ export const Drawer: React.FC<DrawerProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0B1D33]/30 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#28252D]/30 "
             aria-hidden="true"
           />
 
@@ -106,22 +106,22 @@ export const Drawer: React.FC<DrawerProps> = ({
             transition={SPRINGS.snappy}
             className={`fixed ${positionClasses[position]} z-10 flex flex-col w-full ${
               position !== "bottom" ? widthClasses[width] : ""
-            } bg-white shadow-navy-lg border-[#E5EAF1] ${className}`}
+            } bg-[#FFFFFF] shadow-navy-lg border-[#E6E1EC] ${className}`}
           >
             {/* Header */}
             {(title || description) && (
-              <div className="flex items-start justify-between p-5 sm:p-6 border-b border-[#E5EAF1] shrink-0">
+              <div className="flex items-start justify-between p-5 sm:p-6 border-b border-[#E6E1EC] shrink-0">
                 <div>
                   {title && (
                     <h3
                       id="drawer-title"
-                      className="font-display font-bold text-lg sm:text-xl text-[#120D2B] tracking-tight"
+                      className="font-display font-bold text-lg sm:text-xl text-[#28252D] tracking-tight"
                     >
                       {title}
                     </h3>
                   )}
                   {description && (
-                    <p className="font-sans text-xs text-[#6B6585] mt-1 leading-relaxed">
+                    <p className="font-sans text-xs text-[#7E778B] mt-1 leading-relaxed">
                       {description}
                     </p>
                   )}
@@ -130,7 +130,7 @@ export const Drawer: React.FC<DrawerProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-[#6B6585] hover:text-[#120D2B] hover:bg-[#F4F6F9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D66A8] cursor-pointer"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-[#7E778B] hover:text-[#28252D] hover:bg-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B] cursor-pointer"
                   aria-label="Close drawer"
                 >
                   <X className="w-4 h-4 stroke-[1.75]" />
@@ -139,13 +139,13 @@ export const Drawer: React.FC<DrawerProps> = ({
             )}
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6 text-xs sm:text-sm text-[#6B6585] leading-relaxed">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6 text-xs sm:text-sm text-[#7E778B] leading-relaxed">
               {children}
             </div>
 
             {/* Footer */}
             {footer && (
-              <div className="p-4 sm:p-5 border-t border-[#E5EAF1] bg-[#F4F6F9] shrink-0">
+              <div className="p-4 sm:p-5 border-t border-[#E6E1EC] bg-[#FFFFFF] shrink-0">
                 {footer}
               </div>
             )}

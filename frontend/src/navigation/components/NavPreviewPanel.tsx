@@ -2,382 +2,237 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Flame, Sparkles, TrendingUp } from "lucide-react";
-import { ScoreRing } from "@/src/components/ui/ScoreRing";
-import { ScoreBar } from "@/src/components/ui/ScoreBar";
+import { ArrowRight, Check, CheckCircle2, Mic, TrendingUp } from "lucide-react";
 
 interface NavPreviewPanelProps {
   pillarId: string;
   onNavigate?: () => void;
 }
 
-export function NavPreviewPanel({ pillarId, onNavigate }: NavPreviewPanelProps) {
+const PANEL_DATA: Record<
+  string,
+  {
+    eyebrow: string;
+    title: string;
+    description: string;
+    ctaLabel: string;
+    ctaHref: string;
+  }
+> = {
+  resume: {
+    eyebrow: "28-Point ATS Engine",
+    title: "See parser readiness before you apply",
+    description: "Audit reading order, metric density, and keyword gaps in seconds.",
+    ctaLabel: "Analyze resume",
+    ctaHref: "/resume/analyzer",
+  },
+  templates: {
+    eyebrow: "A4 Vector Layouts",
+    title: "15 recruiter-tested templates",
+    description: "Clean single and dual-column systems built for Workday and Greenhouse.",
+    ctaLabel: "Browse templates",
+    ctaHref: "/templates/resume",
+  },
+  career: {
+    eyebrow: "Career Twin OS",
+    title: "Map milestones to your next level",
+    description: "Benchmark role readiness and verify skills with concrete artifacts.",
+    ctaLabel: "Open roadmap",
+    ctaHref: "/career/roadmap",
+  },
+  interview: {
+    eyebrow: "Interview Arena",
+    title: "Rehearse STAR loops with live debriefs",
+    description: "Practice technical and behavioral questions tailored to your resume.",
+    ctaLabel: "Start mock round",
+    ctaHref: "/interview/mock",
+  },
+  jobs: {
+    eyebrow: "Application Pipeline",
+    title: "Track matches from saved to offer",
+    description: "Compare skill fit transparently and manage every active application.",
+    ctaLabel: "Open tracker",
+    ctaHref: "/jobs/tracker",
+  },
+  learning: {
+    eyebrow: "Targeted Upskilling",
+    title: "Close verified skill gaps faster",
+    description: "Follow role-specific learning tracks tied directly to your ATS audit.",
+    ctaLabel: "View learning paths",
+    ctaHref: "/learning/paths",
+  },
+  tools: {
+    eyebrow: "STAR Bullet Optimizer",
+    title: "Turn passive notes into measurable impact",
+    description: "Upgrade phrasing with strict zero-fabrication guardrails.",
+    ctaLabel: "Launch tools",
+    ctaHref: "/tools/resume",
+  },
+};
+
+function PanelVisual({ pillarId }: { pillarId: string }) {
   switch (pillarId) {
     case "resume":
       return (
-        <div className="h-full flex flex-col justify-between p-4 bg-lavender-50/70 dark:bg-ink-900/60 rounded-2xl border border-border-light dark:border-border-dark text-left">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 bg-white dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                ATS Diagnostics
-              </span>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-lavender-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300 border border-lavender-200 dark:border-violet-800">
-                Sample
-              </span>
-            </div>
-
-            {/* Mini Code-Rendered Resume Audit Card */}
-            <div className="bg-white dark:bg-ink-950 rounded-xl p-3 border border-border-light dark:border-border-dark shadow-xs space-y-2.5">
-              <div className="flex items-center gap-3">
-                <ScoreRing score={88} size="sm" showBandLabel={false} />
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-ink-950 dark:text-white">
-                    Strong ATS Match
-                  </div>
-                  <div className="text-[11px] text-ink-500 dark:text-ink-400">
-                    28-point evidence audit
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-1.5 pt-1 border-t border-border-light dark:border-border-dark text-[11px]">
-                <div className="flex items-center justify-between text-ink-700 dark:text-ink-300">
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                    Keywords Verified
-                  </span>
-                  <span className="font-mono text-ink-950 dark:text-white font-medium">94%</span>
-                </div>
-                <div className="flex items-center justify-between text-ink-700 dark:text-ink-300">
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                    Quantified Metrics
-                  </span>
-                  <span className="font-mono text-ink-950 dark:text-white font-medium">10/12</span>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-xs text-ink-500 dark:text-ink-400 mt-3 leading-relaxed">
-              Scan your resume against any target job description with deterministic scoring.
-            </p>
+        <div className="rounded-[10px] bg-white border border-[#E6E1EC] p-3.5 space-y-2.5 shadow-level-1">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-medium text-[#575163]">ATS Readability</span>
+            <span className="font-mono text-xs font-semibold text-[#0F766E] tabular-nums">
+              94 / 100
+            </span>
           </div>
-
-          <div className="pt-3 mt-3 border-t border-border-light dark:border-border-dark">
-            <Link
-              href="/resume/analyzer"
-              onClick={onNavigate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <span>Analyze Resume Free</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
+          <div className="h-1.5 w-full rounded-full bg-[#E8DFF0] overflow-hidden">
+            <div className="h-full w-[94%] rounded-full bg-[#0F766E]" />
+          </div>
+          <div className="pt-1.5 border-t border-[#E6E1EC] flex items-center justify-between text-[11px] text-[#575163]">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A55]" strokeWidth={1.6} />
+              Linear order verified
+            </span>
+            <span className="font-mono text-[#9A6B2F] font-semibold">28/28</span>
           </div>
         </div>
       );
 
     case "templates":
       return (
-        <div className="h-full flex flex-col justify-between p-4 bg-lavender-50/70 dark:bg-ink-900/60 rounded-2xl border border-border-light dark:border-border-dark text-left">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 bg-white dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                Production Layouts
-              </span>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-lavender-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300 border border-lavender-200 dark:border-violet-800">
-                Sample
-              </span>
+        <div className="rounded-[10px] bg-white border border-[#E6E1EC] p-3.5 flex items-center gap-3 shadow-level-1">
+          <div className="w-12 h-16 rounded-[6px] bg-white border border-[#E5D2B0] p-1.5 shrink-0 space-y-1 shadow-level-1">
+            <div className="w-6 h-1 rounded-full bg-[#B07D3C]" />
+            <div className="w-full h-0.5 rounded-full bg-[#E6E1EC]" />
+            <div className="w-8 h-0.5 rounded-full bg-[#E6E1EC]" />
+            <div className="pt-1 space-y-0.5">
+              <div className="w-full h-0.5 rounded-full bg-[#E6E1EC]" />
+              <div className="w-7 h-0.5 rounded-full bg-[#E6E1EC]" />
+              <div className="w-full h-0.5 rounded-full bg-[#E6E1EC]" />
             </div>
-
-            {/* Code-Rendered Stacked Document Sheets */}
-            <div className="relative h-28 my-1 flex items-center justify-center">
-              {/* Sheet 1 (back tilted) */}
-              <div className="absolute w-36 h-24 bg-white dark:bg-ink-950 rounded-lg border border-border-light dark:border-border-dark -rotate-6 translate-x-3 shadow-xs p-2 space-y-1 opacity-70">
-                <div className="w-12 h-1.5 bg-violet-300 dark:bg-violet-700 rounded-full" />
-                <div className="w-24 h-1 bg-ink-200 dark:bg-ink-700 rounded-full" />
-                <div className="w-20 h-1 bg-ink-100 dark:bg-ink-800 rounded-full" />
-              </div>
-              {/* Sheet 2 (front active) */}
-              <div className="relative w-40 h-26 bg-white dark:bg-ink-950 rounded-xl border border-violet-200 dark:border-violet-800 rotate-1 shadow-md p-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="w-16 h-2 bg-violet-600 rounded-full" />
-                  <div className="w-3 h-3 rounded-full bg-violet-100 dark:bg-violet-900/60 text-[8px] font-bold text-violet-600 flex items-center justify-center">
-                    A4
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="w-28 h-1 bg-ink-300 dark:bg-ink-700 rounded-full" />
-                  <div className="w-24 h-1 bg-ink-200 dark:bg-ink-800 rounded-full" />
-                  <div className="w-32 h-1 bg-ink-100 dark:bg-ink-800 rounded-full" />
-                </div>
-                <div className="pt-1 border-t border-border-light dark:border-border-dark flex items-center gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="text-[9px] font-semibold text-ink-700 dark:text-ink-300">Executive Serif</span>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-xs text-ink-500 dark:text-ink-400 mt-2 leading-relaxed">
-              Handcrafted typography hierarchies designed to pass enterprise ATS scanners.
-            </p>
           </div>
-
-          <div className="pt-3 mt-3 border-t border-border-light dark:border-border-dark">
-            <Link
-              href="/templates/resume"
-              onClick={onNavigate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <span>Explore All Templates</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
+          <div className="space-y-1 text-left">
+            <div className="text-xs font-semibold text-[#28252D]">Executive Single-Column</div>
+            <div className="text-[11px] text-[#575163]">Selectable A4 &amp; Letter PDF</div>
+            <div className="inline-flex items-center gap-1 text-[10px] font-mono text-[#9A6B2F] font-semibold">
+              <Check className="w-3 h-3" strokeWidth={1.6} />
+              Workday safe
+            </div>
           </div>
         </div>
       );
 
     case "career":
       return (
-        <div className="h-full flex flex-col justify-between p-4 bg-lavender-50/70 dark:bg-ink-900/60 rounded-2xl border border-border-light dark:border-border-dark text-left">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-white dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                Milestone Roadmap
-              </span>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-lavender-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-lavender-200 dark:border-indigo-800">
-                Sample
-              </span>
-            </div>
-
-            {/* Code-Rendered Milestone Node Chain */}
-            <div className="bg-white dark:bg-ink-950 rounded-xl p-3 border border-border-light dark:border-border-dark shadow-xs space-y-2">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-[10px] font-bold shrink-0">
-                  ✓
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-bold text-ink-950 dark:text-white truncate">Frontend Engineer II</div>
-                  <div className="text-[10px] text-ink-500 dark:text-ink-400">Current Level Verified</div>
-                </div>
-              </div>
-              <div className="ml-3 pl-3 border-l-2 border-dashed border-indigo-300 dark:border-indigo-700 py-0.5">
-                <div className="text-[9px] font-mono text-indigo-600">3 milestones remaining</div>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
-                  →
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-bold text-ink-950 dark:text-white truncate">Senior Full-Stack Architect</div>
-                  <div className="text-[10px] text-indigo-600 font-semibold">Sample Target Goal · ₹18L - ₹24L LPA</div>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-xs text-ink-500 dark:text-ink-400 mt-3 leading-relaxed">
-              Step-by-step career navigation backed by your verified Skill Passport.
-            </p>
+        <div className="rounded-[10px] bg-white border border-[#E6E1EC] p-3.5 space-y-2 shadow-level-1">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="text-[#575163]">Frontend Engineer II</span>
+            <span className="text-[#1E7A55] font-mono font-medium">Verified</span>
           </div>
-
-          <div className="pt-3 mt-3 border-t border-border-light dark:border-border-dark">
-            <Link
-              href="/career/roadmap"
-              onClick={onNavigate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <span>Build Career Roadmap</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
+          <div className="h-3 ml-2 border-l border-dashed border-[#BED4EB]" />
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="text-[#28252D] font-semibold inline-flex items-center gap-1.5">
+              <TrendingUp className="w-3.5 h-3.5 text-[#2B5B84]" strokeWidth={1.6} />
+              Staff Frontend Architect
+            </span>
+            <span className="text-[#2B5B84] font-mono font-semibold">3 steps</span>
           </div>
         </div>
       );
 
     case "interview":
       return (
-        <div className="h-full flex flex-col justify-between p-4 bg-lavender-50/70 dark:bg-ink-900/60 rounded-2xl border border-border-light dark:border-border-dark text-left">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 bg-white dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                STAR Studio
-              </span>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-lavender-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-lavender-200 dark:border-rose-800">
-                Sample
-              </span>
-            </div>
-
-            {/* Code-Rendered Question Card */}
-            <div className="bg-white dark:bg-ink-950 rounded-xl p-3 border border-border-light dark:border-border-dark shadow-xs space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-[9px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 bg-lavender-100 dark:bg-ink-900 px-2 py-0.5 rounded">
-                  System Design
-                </span>
-                <span className="text-[10px] font-bold text-rose-600">Sample Prompt</span>
-              </div>
-              <p className="text-xs font-semibold text-ink-950 dark:text-white leading-snug">
-                &ldquo;Describe how you scaled an API under sudden 10x traffic spikes.&rdquo;
-              </p>
-              <div className="grid grid-cols-4 gap-1 pt-1 text-center text-[9px] font-mono font-bold">
-                <div className="py-1 rounded bg-rose-50 text-rose-700 border border-rose-200">S</div>
-                <div className="py-1 rounded bg-rose-50 text-rose-700 border border-rose-200">T</div>
-                <div className="py-1 rounded bg-rose-50 text-rose-700 border border-rose-200">A</div>
-                <div className="py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">R ✓</div>
-              </div>
-            </div>
-
-            <p className="text-xs text-ink-500 dark:text-ink-400 mt-3 leading-relaxed">
-              Formulate structured STAR responses with quantified outcomes.
-            </p>
+        <div className="rounded-[10px] bg-white border border-[#E6E1EC] p-3.5 space-y-2.5 shadow-level-1">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="inline-flex items-center gap-1.5 text-[#B8563A] font-medium">
+              <Mic className="w-3.5 h-3.5" strokeWidth={1.6} />
+              System Design Loop
+            </span>
+            <span className="font-mono text-[#9A6B2F] font-semibold">STAR</span>
           </div>
-
-          <div className="pt-3 mt-3 border-t border-border-light dark:border-border-dark">
-            <Link
-              href="/interview/mock"
-              onClick={onNavigate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <span>Start Mock Interview</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
+          <p className="text-[11.5px] text-[#575163] leading-snug m-0">
+            &ldquo;Walk through how you cut checkout p95 latency under peak load.&rdquo;
+          </p>
         </div>
       );
 
     case "jobs":
       return (
-        <div className="h-full flex flex-col justify-between p-4 bg-lavender-50/70 dark:bg-ink-900/60 rounded-2xl border border-border-light dark:border-border-dark text-left">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-teal-600 bg-white dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                Application Pipeline
-              </span>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-lavender-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-lavender-200 dark:border-teal-800">
-                Sample
-              </span>
-            </div>
-
-            {/* Code-Rendered Kanban Preview Card */}
-            <div className="bg-white dark:bg-ink-950 rounded-xl p-3 border border-border-light dark:border-border-dark shadow-xs space-y-2">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="text-xs font-bold text-ink-950 dark:text-white">
-                    Senior Frontend Eng
-                  </div>
-                  <div className="text-[10px] text-ink-500 dark:text-ink-400">
-                    Sample Listing · Remote (₹22L - ₹28L LPA)
-                  </div>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200">
-                  94% Match
-                </span>
-              </div>
-
-              <div className="pt-2 border-t border-border-light dark:border-border-dark flex items-center justify-between text-[10px]">
-                <span className="text-ink-500 dark:text-ink-400">Next Step:</span>
-                <span className="font-semibold text-teal-700 dark:text-teal-400">
-                  Technical Screening
-                </span>
-              </div>
-            </div>
-
-            <p className="text-xs text-ink-500 dark:text-ink-400 mt-3 leading-relaxed">
-              Track applications through every stage with real-time matching telemetry.
-            </p>
+        <div className="rounded-[10px] bg-white border border-[#E6E1EC] p-3.5 space-y-2 shadow-level-1">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#28252D]">Staff Product Engineer</span>
+            <span className="text-[11px] font-mono text-[#0F766E] font-semibold">92% fit</span>
           </div>
-
-          <div className="pt-3 mt-3 border-t border-border-light dark:border-border-dark">
-            <Link
-              href="/jobs/tracker"
-              onClick={onNavigate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <span>Open Application Tracker</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
+          <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono pt-1">
+            <div className="py-1 rounded bg-[#EAF1F8] text-[#2B5B84] border border-[#BED4EB]">Saved · 6</div>
+            <div className="py-1 rounded bg-[#FEF8D4] text-[#9A6B2F] border border-[#E5D2B0] font-semibold">
+              Interview · 2
+            </div>
+            <div className="py-1 rounded bg-[#E3F4EC] text-[#1E7A55] border border-[#B8DFCD]">Offer · 1</div>
           </div>
         </div>
       );
 
     case "learning":
       return (
-        <div className="h-full flex flex-col justify-between p-4 bg-lavender-50/70 dark:bg-ink-900/60 rounded-2xl border border-border-light dark:border-border-dark text-left">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-white dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                Skill Gap Closer
-              </span>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-lavender-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-lavender-200 dark:border-amber-800">
-                Sample
-              </span>
-            </div>
-
-            {/* Code-Rendered Learning Progress Card */}
-            <div className="bg-white dark:bg-ink-950 rounded-xl p-3 border border-border-light dark:border-border-dark shadow-xs space-y-2">
-              <ScoreBar label="Distributed Systems" score={64} />
-              <div className="pt-1 flex items-center justify-between text-[10px] text-ink-500 dark:text-ink-400">
-                <span>Next: Consensus Algorithms</span>
-                <span>~25m</span>
-              </div>
-            </div>
-
-            <p className="text-xs text-ink-500 dark:text-ink-400 mt-3 leading-relaxed">
-              Curated tracks that directly address missing requirements flagged in your ATS scans.
-            </p>
+        <div className="rounded-[10px] bg-white border border-[#E6E1EC] p-3.5 space-y-2 shadow-level-1">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="text-[#28252D] font-medium">Distributed Tracing</span>
+            <span className="font-mono text-[#1E7A55] font-semibold tabular-nums">64%</span>
           </div>
-
-          <div className="pt-3 mt-3 border-t border-border-light dark:border-border-dark">
-            <Link
-              href="/learning/paths"
-              onClick={onNavigate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <span>Explore Learning Paths</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
+          <div className="h-1.5 w-full rounded-full bg-[#E8DFF0] overflow-hidden">
+            <div className="h-full w-[64%] rounded-full bg-[#1E7A55]" />
           </div>
+          <div className="text-[10.5px] text-[#575163]">2 modules left to close JD gap</div>
         </div>
       );
 
     case "tools":
     default:
       return (
-        <div className="h-full flex flex-col justify-between p-4 bg-lavender-50/70 dark:bg-ink-900/60 rounded-2xl border border-border-light dark:border-border-dark text-left">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 bg-white dark:bg-ink-950 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                STAR Bullet Optimizer
-              </span>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-lavender-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-lavender-200 dark:border-sky-800">
-                Sample
-              </span>
-            </div>
-
-            {/* Code-Rendered Before/After Tool Box */}
-            <div className="bg-white dark:bg-ink-950 rounded-xl p-3 border border-border-light dark:border-border-dark shadow-xs space-y-2">
-              <div className="text-[10px] text-rose-600 font-mono line-through">
-                Responsible for improving web app performance and fixing bugs.
-              </div>
-              <div className="pt-1.5 border-t border-border-light dark:border-border-dark text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                &rarr; Architected client-side caching reducing P99 latency by 42% across 80K MAUs.
-              </div>
-            </div>
-
-            <p className="text-xs text-ink-500 dark:text-ink-400 mt-3 leading-relaxed">
-              Transform generic job descriptions into quantifiable executive achievements.
-            </p>
+        <div className="rounded-[10px] bg-white border border-[#E6E1EC] p-3.5 space-y-1.5 text-[11px] shadow-level-1">
+          <div className="text-[#B8563A] line-through font-mono text-[10.5px]">
+            Worked on caching and fixed API bugs.
           </div>
-
-          <div className="pt-3 mt-3 border-t border-border-light dark:border-border-dark">
-            <Link
-              href="/tools/resume"
-              onClick={onNavigate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
-            >
-              <span>Launch Tool Free</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
+          <div className="text-[#1E7A55] font-medium leading-snug">
+            Cut API p99 latency by 42% via Redis read-through caching.
           </div>
         </div>
       );
   }
+}
+
+export function NavPreviewPanel({ pillarId, onNavigate }: NavPreviewPanelProps) {
+  const meta = PANEL_DATA[pillarId] || PANEL_DATA.tools;
+
+  return (
+    <div className="h-full rounded-[12px] bg-[#F7F5F2] border border-[#E6E1EC] p-4 flex flex-col justify-between gap-4 text-left text-[#28252D]">
+      <div className="space-y-3">
+        <div className="text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#5F4A8B] font-semibold">
+          {meta.eyebrow}
+        </div>
+
+        <PanelVisual pillarId={pillarId} />
+
+        <div className="space-y-1">
+          <div className="font-display text-sm font-bold text-[#28252D] leading-snug">
+            {meta.title}
+          </div>
+          <p className="text-xs text-[#575163] leading-relaxed m-0">
+            {meta.description}
+          </p>
+        </div>
+      </div>
+
+      <Link
+        href={meta.ctaHref}
+        onClick={onNavigate}
+        className="inline-flex items-center justify-between w-full h-9 px-3.5 rounded-[8px] bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold transition-colors no-underline group"
+      >
+        <span>{meta.ctaLabel}</span>
+        <ArrowRight
+          className="w-3.5 h-3.5 text-white transition-transform duration-150 group-hover:translate-x-0.5"
+          strokeWidth={1.6}
+        />
+      </Link>
+    </div>
+  );
 }
 
 export default NavPreviewPanel;

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -80,31 +80,31 @@ export default function AtsScannerSimulator() {
     AUDIT_CATEGORIES.find((c) => c.id === activeCategoryId) || AUDIT_CATEGORIES[0];
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-[#E5E7EB] relative">
+    <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-[#E6E1EC] relative">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FAF8FF] border border-[#E5E7EB] text-[#17143F] text-xs font-bold font-mono uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-bold font-mono uppercase tracking-wider">
             <ShieldCheck size={14} className="text-[#10B981]" />
             <span>28-Point Verifiable ATS Engine</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111827] font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#28252D] font-display">
             The difference between getting filtered out{" "}
-            <span className="text-[#17143F]">and booking recruiter screens.</span>
+            <span className="text-[#28252D]">and booking recruiter screens.</span>
           </h2>
 
           <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed">
-            Generic resume builders produce flashy multi-column cards that choke enterprise parsers. Hyrevix runs 28 deterministic mathematical checks to ensure complete parsing fidelity.
+            Generic resume builders produce flashy multi-column cards that choke enterprise parsers. Hirevix. runs 28 deterministic mathematical checks to ensure complete parsing fidelity.
           </p>
         </div>
 
         {/* Interactive Diagnostics Console */}
-        <div className="rounded-3xl border border-[#E5E7EB] bg-[#FAFBFD] p-6 sm:p-10 shadow-lg space-y-8">
+        <div className="rounded-3xl border border-[#E6E1EC] bg-[#FAFBFD] p-6 sm:p-10 shadow-lg space-y-8">
           
           {/* Top Score Banner */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-[#E5E7EB]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-[#E6E1EC]">
             <div className="flex items-center gap-4 text-center sm:text-left">
               <div className="w-16 h-16 rounded-2xl bg-[#111827] text-white flex flex-col items-center justify-center font-mono shadow-md">
                 <span className="text-2xl font-black text-emerald-400">98</span>
@@ -112,14 +112,14 @@ export default function AtsScannerSimulator() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-lg font-black text-[#111827]">
-                    Hyrevix ATS Composite Score
+                  <h3 className="text-lg font-black text-[#28252D]">
+                    Hirevix. ATS Composite Score
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold font-mono">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] text-[11px] font-bold font-mono">
                     Top 2% Candidate
                   </span>
                 </div>
-                <p className="text-xs text-[#6B7280]">
+                <p className="text-xs text-[#7E778B]">
                   Document verified across Workday, Greenhouse, Taleo, and Lever parsing standards.
                 </p>
               </div>
@@ -127,7 +127,7 @@ export default function AtsScannerSimulator() {
 
             <Link
               href="/resume-ai?tab=audit"
-              className="px-6 py-3 rounded-xl bg-[#6941F5] hover:bg-[#8B1E3F] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 shadow-sm whitespace-nowrap"
+              className="px-6 py-3 rounded-xl bg-[#5F4A8B] hover:bg-[#8B1E3F] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 shadow-sm whitespace-nowrap"
             >
               <FileSearch size={15} />
               <span>Scan Your Resume Free</span>
@@ -145,23 +145,23 @@ export default function AtsScannerSimulator() {
                   onClick={() => setActiveCategoryId(cat.id)}
                   className={`p-4 rounded-2xl text-left transition-all cursor-pointer border ${
                     isSelected
-                      ? "bg-white border-[#6941F5] shadow-md ring-2 ring-[#6941F5]/10"
-                      : "bg-[#F3F4F6]/60 hover:bg-white border-[#E5E7EB] hover:border-[#D1D5DB]"
+                      ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-md ring-2 ring-[#5F4A8B]/10"
+                      : "bg-[#F3F4F6]/60 hover:bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#D1D5DB]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[#111827]">{cat.name}</span>
+                    <span className="text-xs font-bold text-[#28252D]">{cat.name}</span>
                     <span
                       className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
                         cat.score >= 98
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-amber-50 text-amber-700"
+                          ? "bg-[#ECF5F0] text-[#287A55]"
+                          : "bg-[#FEF8D4] text-[#5F4A8B]"
                       }`}
                     >
                       {cat.score}%
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#6B7280] line-clamp-2">
+                  <p className="text-[11px] text-[#7E778B] line-clamp-2">
                     {cat.description}
                   </p>
                 </button>
@@ -170,17 +170,17 @@ export default function AtsScannerSimulator() {
           </div>
 
           {/* Active Category Detailed Checklist View */}
-          <div className="rounded-2xl bg-white border border-[#E5E7EB] p-6 space-y-4">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#F3F4F6]">
               <div>
-                <h4 className="text-sm font-bold text-[#111827]">
+                <h4 className="text-sm font-bold text-[#28252D]">
                   Detailed Verification: {activeCategory.name}
                 </h4>
-                <p className="text-xs text-[#6B7280]">
+                <p className="text-xs text-[#7E778B]">
                   {activeCategory.description}
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              <span className="text-xs font-mono font-bold text-[#287A55] bg-[#ECF5F0] px-3 py-1 rounded-full border border-[#CBE3D6]">
                 All 4 Checks Verified
               </span>
             </div>
@@ -189,12 +189,12 @@ export default function AtsScannerSimulator() {
               {activeCategory.checks.map((chk, i) => (
                 <div
                   key={i}
-                  className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E5E7EB] flex items-start gap-3"
+                  className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E6E1EC] flex items-start gap-3"
                 >
                   <CheckCircle2 size={16} className="text-[#10B981] shrink-0 mt-0.5" />
                   <div className="space-y-0.5 text-left">
-                    <div className="text-xs font-bold text-[#111827]">{chk.name}</div>
-                    <div className="text-[11px] text-[#6B7280] font-mono">{chk.note}</div>
+                    <div className="text-xs font-bold text-[#28252D]">{chk.name}</div>
+                    <div className="text-[11px] text-[#7E778B] font-mono">{chk.note}</div>
                   </div>
                 </div>
               ))}

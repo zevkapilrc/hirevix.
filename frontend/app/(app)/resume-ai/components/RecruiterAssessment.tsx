@@ -24,7 +24,7 @@ export const RecruiterAssessment: React.FC<RecruiterAssessmentProps> = ({ recrui
             <UserCheck className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-bold text-white">6-Second Recruiter Visual Audit</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Simulates a senior technical recruiter scanning your resume during initial triage.
           </p>
         </div>
@@ -32,7 +32,7 @@ export const RecruiterAssessment: React.FC<RecruiterAssessmentProps> = ({ recrui
         <div className="flex items-center gap-3">
           <div className="text-right">
             <span className="text-sm font-bold text-white font-mono">{rating} Rating</span>
-            <span className="text-[10px] text-slate-400 block font-mono">Screening Result</span>
+            <span className="text-[10px] text-[#7E778B] block font-mono">Screening Result</span>
           </div>
           <span
             className={`px-3 py-1 rounded-xl text-xs font-bold border ${
@@ -54,7 +54,7 @@ export const RecruiterAssessment: React.FC<RecruiterAssessmentProps> = ({ recrui
           <span className="text-[10px] font-bold text-rose-300 uppercase tracking-wider block">
             Recruiter Rationale
           </span>
-          <p className="text-xs text-slate-200 leading-relaxed font-medium">{decision.reason}</p>
+          <p className="text-xs text-[#28252D] leading-relaxed font-medium">{decision.reason}</p>
         </div>
       )}
 
@@ -77,11 +77,11 @@ export const RecruiterAssessment: React.FC<RecruiterAssessmentProps> = ({ recrui
                     {zone.gaze_intensity}% Dwell Time
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 italic bg-black/40 p-2 rounded-lg border border-white/5">
+                <p className="text-[11px] text-[#7E778B] italic bg-black/40 p-2 rounded-lg border border-white/5">
                   &quot;{zone.snippet}&quot;
                 </p>
-                <p className="text-[10px] text-slate-400">
-                  <strong className="text-slate-200">Recruiter Focus:</strong> {zone.recruiter_focus}
+                <p className="text-[10px] text-[#7E778B]">
+                  <strong className="text-[#28252D]">Recruiter Focus:</strong> {zone.recruiter_focus}
                 </p>
               </div>
             ))}

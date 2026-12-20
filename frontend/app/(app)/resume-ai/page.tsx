@@ -169,7 +169,7 @@ export default function ResumeAIPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBF9] text-[#171717] font-sans selection:bg-[#EEE9E0] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#171717] font-sans selection:bg-[#F7F5F2] selection:text-[#5F4A8B]">
       
       {/* ── Top Executive Master Global Navbar ── */}
       <GlobalNavbar />

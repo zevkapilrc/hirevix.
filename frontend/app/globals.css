@@ -1,4 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════
+    /* ═══════════════════════════════════════════════════════════════
    HIREVIX GLOBAL STYLES — v3.0
    Imports tokens (single source of truth), then Tailwind, then
    minimal base resets, typography, and component utilities.
@@ -44,25 +44,60 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    font-family: var(--font-general-sans), var(--font-body), var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-body-text);
+    font-weight: var(--font-weight-body);
     font-size: var(--text-body);
     line-height: var(--leading-body);
-    background-color: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
+    background-color: #F7F5F2;
+    color: #28252D;
+    overflow-x: clip;
+    max-width: 100%;
     min-height: 100vh;
     -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
-    background: var(--selection);
-    color: var(--primary-navy);
+    background: #EEE8FA;
+    color: #5B34A3;
   }
 
-  /* ── Typography (Satoshi Headings · General Sans Body) ─────── */
+  :focus-visible {
+    outline: 2px solid rgba(109, 68, 184, 0.55);
+    outline-offset: 2px;
+  }
+
+  /* Refined slim scrollbars across desktop browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F7F5F2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #CFC7DC;
+    border-radius: 9999px;
+    border: 2px solid #F7F5F2;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6D44B8;
+  }
+
+  /* ── Global Typography Base (Bricolage Grotesque + Inter + Geist Mono) ── */
   h1, h2, h3, h4, h5, h6,
   header h1, header h2, header h3,
   main h1, main h2, main h3,
@@ -71,80 +106,112 @@
   .font-title,
   .heading-bold,
   .title-bold {
-    font-family: var(--font-satoshi), var(--font-heading), var(--font-display), "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    color: var(--text);
-    font-weight: 700 !important;
-    letter-spacing: -0.015em;
+    font-family: var(--font-heading);
+    color: #28252D;
+    letter-spacing: -0.02em;
   }
 
   h1 {
+    font-family: var(--font-page-heading);
     font-size: var(--text-h1);
-    font-weight: 700 !important;
+    font-weight: var(--font-weight-page-heading);
     letter-spacing: var(--tracking-display);
     line-height: var(--leading-heading);
   }
 
   h2 {
+    font-family: var(--font-section-heading);
     font-size: var(--text-h2);
-    font-weight: 700 !important;
+    font-weight: var(--font-weight-section-heading);
     letter-spacing: var(--tracking-heading);
     line-height: var(--leading-heading);
   }
 
   h3 {
+    font-family: var(--font-section-heading);
     font-size: var(--text-h3);
-    font-weight: 700 !important;
+    font-weight: var(--font-weight-section-heading);
     letter-spacing: var(--tracking-subhead);
     line-height: var(--leading-subhead);
   }
 
   h4 {
+    font-family: var(--font-section-heading);
     font-size: var(--text-h4);
-    font-weight: 700 !important;
+    font-weight: var(--font-weight-section-heading);
     letter-spacing: -0.01em;
     line-height: 1.3;
   }
 
   h5 {
+    font-family: var(--font-section-heading);
     font-size: var(--text-h5);
-    font-weight: 700 !important;
+    font-weight: var(--font-weight-section-heading);
     letter-spacing: -0.005em;
     line-height: 1.35;
   }
 
   h6 {
+    font-family: var(--font-section-heading);
     font-size: var(--text-h6);
-    font-weight: 700 !important;
+    font-weight: var(--font-weight-section-heading);
     letter-spacing: 0;
     line-height: 1.4;
   }
 
   p {
-    font-family: var(--font-general-sans), var(--font-sans);
+    font-family: var(--font-body-text);
+    font-weight: var(--font-weight-body);
     max-width: var(--max-text);
     line-height: var(--leading-body);
   }
 
-  /* Tabular nums on all numbers and metrics (General Sans) */
+  /* Tabular nums on all dashboard numbers and metrics */
   [data-numeric="true"],
   .tabular-nums,
-  .font-numeric {
-    font-family: var(--font-general-sans), var(--font-numbers);
+  .font-numeric,
+  .font-numbers {
+    font-family: var(--font-dashboard-number);
+    font-weight: var(--font-weight-dashboard-number);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
   }
 
   /* Currency symbol alignment */
   .currency-symbol {
-    font-family: var(--font-general-sans), var(--font-numbers);
+    font-family: var(--font-dashboard-number);
+    font-weight: var(--font-weight-dashboard-number);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
   }
 
-  /* ── Forms (General Sans) ─────────────────────────────────── */
-  button, input, select, textarea, optgroup {
-    font-family: var(--font-general-sans), var(--font-sans);
+  /* ── Forms & Controls ──────────────────────────────────────── */
+  input, select, textarea, optgroup {
+    font-family: var(--font-body-text);
+    font-weight: var(--font-weight-body);
     font-size: inherit;
+  }
+
+  button,
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  [role="button"] {
+    font-family: var(--font-button);
+    font-weight: var(--font-weight-button);
+    font-size: inherit;
+  }
+
+  nav,
+  nav a,
+  [role="navigation"] a {
+    font-family: var(--font-navigation);
+    font-weight: var(--font-weight-navigation);
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-technical-label);
+    font-weight: var(--font-weight-technical-label);
   }
 
   /* ── Focus ────────────────────────────────────────────────── */
@@ -202,14 +269,14 @@
     cursor: pointer;
   }
 
-  /* ── Primary Button (Guaranteed Crisp White Text On All States) ─ */
+  /* ── Primary Button (Deep Forest Green #31473A) ─────────────── */
   .hirevix-btn-primary {
-    background: var(--btn-primary-bg, #102844);
+    background: var(--btn-primary-bg, #31473A);
     color: #FFFFFF !important;
     border: none;
     border-radius: var(--radius-button);
-    height: 48px;
-    padding: 0 28px;
+    height: 44px;
+    padding: 0 24px;
     font-size: var(--text-body);
     font-weight: var(--weight-semibold);
     letter-spacing: -0.01em;
@@ -219,48 +286,43 @@
     gap: var(--space-2);
     cursor: pointer;
     transition: background var(--duration-micro) var(--ease),
-                transform var(--duration-micro) var(--ease);
+                transform var(--duration-micro) var(--ease),
+                box-shadow var(--duration-micro) var(--ease);
     text-decoration: none !important;
   }
   .hirevix-btn-primary:hover,
   .hirevix-btn-primary:focus,
   .hirevix-btn-primary:active {
-    background: var(--btn-primary-hover, #1B1535);
+    background: var(--btn-primary-hover, #26382E);
     text-decoration: none !important;
     color: #FFFFFF !important;
   }
   .hirevix-btn-primary:active {
-    background: var(--btn-primary-active, #0B1D33);
+    background: var(--btn-primary-active, #1D2D24);
     transform: scale(0.98);
   }
   .hirevix-btn-primary:disabled,
   .hirevix-btn-primary[aria-disabled="true"] {
     background: var(--btn-primary-disabled);
+    color: #5E7166 !important;
     cursor: not-allowed;
     transform: none;
   }
 
-  /* ── Universal Protection: Navy & Blue buttons ALWAYS keep white text ── */
-  button[class*="bg-[#102844]"],
-  button[class*="bg-[#1B1535]"],
-  a[class*="bg-[#102844]"],
-  a[class*="bg-[#1B1535]"],
+  /* ── Universal Protection: Primary Forest buttons keep crisp white text ── */
+  button:is([class^="bg-[#31473A]"], [class*=" bg-[#31473A]"], [class^="bg-[#26382E]"], [class*=" bg-[#26382E]"], [class^="bg-[#1D2D24]"], [class*=" bg-[#1D2D24]"]):not([class*="bg-[#FFFFFF]"]):not([class*="bg-white"]):not([class*="bg-[#F7FAF9]"]):not([class*="bg-[#EDF4F2]"]):not([class*="bg-[#E1ECE8]"]),
+  a:is([class^="bg-[#31473A]"], [class*=" bg-[#31473A]"], [class^="bg-[#26382E]"], [class*=" bg-[#26382E]"], [class^="bg-[#1D2D24]"], [class*=" bg-[#1D2D24]"]):not([class*="bg-[#FFFFFF]"]):not([class*="bg-white"]):not([class*="bg-[#F7FAF9]"]):not([class*="bg-[#EDF4F2]"]):not([class*="bg-[#E1ECE8]"]),
   [data-variant="primary"] {
     color: #FFFFFF !important;
   }
 
-  button[class*="bg-[#102844]"]:hover,
-  button[class*="bg-[#102844]"]:focus,
-  button[class*="bg-[#102844]"]:active,
-  button[class*="bg-[#1B1535]"]:hover,
-  button[class*="bg-[#1B1535]"]:focus,
-  button[class*="bg-[#1B1535]"]:active,
-  a[class*="bg-[#102844]"]:hover,
-  a[class*="bg-[#102844]"]:focus,
-  a[class*="bg-[#102844]"]:active,
-  a[class*="bg-[#1B1535]"]:hover,
-  a[class*="bg-[#1B1535]"]:focus,
-  a[class*="bg-[#1B1535]"]:active,
+  button:is([class^="bg-[#31473A]"], [class*=" bg-[#31473A]"], [class^="bg-[#26382E]"], [class*=" bg-[#26382E]"], [class^="bg-[#1D2D24]"], [class*=" bg-[#1D2D24]"]):hover,
+  button[class*="hover:bg-[#1D2D24]"]:hover,
+  button[class*="hover:bg-[#31473A]"]:hover,
+  button[class*="hover:bg-[#26382E]"]:hover,
+  a:is([class^="bg-[#31473A]"], [class*=" bg-[#31473A]"], [class^="bg-[#26382E]"], [class*=" bg-[#26382E]"], [class^="bg-[#1D2D24]"], [class*=" bg-[#1D2D24]"]):hover,
+  a[class*="hover:bg-[#1D2D24]"]:hover,
+  a[class*="hover:bg-[#31473A]"]:hover,
   [data-variant="primary"]:hover,
   [data-variant="primary"]:focus,
   [data-variant="primary"]:active {
@@ -268,10 +330,8 @@
     text-decoration: none !important;
   }
 
-  button[class*="bg-[#102844]"] *,
-  button[class*="bg-[#1B1535]"] *,
-  a[class*="bg-[#102844]"] *,
-  a[class*="bg-[#1B1535]"] *,
+  button:is([class^="bg-[#31473A]"], [class*=" bg-[#31473A]"], [class^="bg-[#26382E]"], [class*=" bg-[#26382E]"], [class^="bg-[#1D2D24]"], [class*=" bg-[#1D2D24]"]):not([class*="bg-[#FFFFFF]"]):not([class*="bg-white"]):not([class*="bg-[#F7FAF9]"]):not([class*="bg-[#EDF4F2]"]):not([class*="bg-[#E1ECE8]"]) *,
+  a:is([class^="bg-[#31473A]"], [class*=" bg-[#31473A]"], [class^="bg-[#26382E]"], [class*=" bg-[#26382E]"], [class^="bg-[#1D2D24]"], [class*=" bg-[#1D2D24]"]):not([class*="bg-[#FFFFFF]"]):not([class*="bg-white"]):not([class*="bg-[#F7FAF9]"]):not([class*="bg-[#EDF4F2]"]):not([class*="bg-[#E1ECE8]"]) *,
   [data-variant="primary"] * {
     color: inherit;
   }
@@ -459,24 +519,23 @@
     padding: var(--space-6);
   }
 
-  /* ── Gradients (minimal set) ────────────────────────────────── */
+  /* ── Gradients & Section Bands (Forest & Mist Surfaces) ───────── */
   .bg-gradient-cta-band {
-    background: radial-gradient(ellipse at 50% 50%, var(--wine-900), var(--wine-950));
+    background: linear-gradient(180deg, #EDF4F2 0%, #E1ECE8 100%);
   }
   .bg-gradient-hero-glow {
-    background: radial-gradient(60% 50% at 50% 0%, rgba(16, 40, 68, 0.08), transparent 75%);
+    background: radial-gradient(65% 55% at 50% 0%, rgba(49, 71, 58, 0.06), transparent 72%);
   }
-  /* Legacy gradient aliases */
   .bg-gradient-burgundy-primary,
   .bg-gradient-dark-wine,
   .bg-gradient-burgundy-glow,
   .bg-gradient-burgundy-wine,
   .bg-gradient-burgundy-navy,
   .bg-gradient-hero-dark {
-    background: radial-gradient(ellipse at 50% 50%, var(--wine-900), var(--wine-950));
+    background: linear-gradient(180deg, #EDF4F2 0%, #E1ECE8 100%);
   }
   .bg-gradient-soft-burgundy {
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-alt) 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #EDF4F2 100%);
   }
 
   /* ── Dropdown animation ─────────────────────────────────────── */
@@ -503,29 +562,73 @@
    ═══════════════════════════════════════════════════════════════ */
 
 @layer utilities {
-  /* Typography utilities */
+  /* Typography utilities (Families only; weights strictly governed by role) */
   .font-display,
   .font-heading,
   .font-title,
   .heading-bold,
   .title-bold {
-    font-family: var(--font-satoshi), var(--font-heading), var(--font-display), "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-weight: 700;
+    font-family: var(--font-heading);
     letter-spacing: var(--tracking-heading);
   }
 
   .font-ui,
   .font-body,
   .font-sans {
-    font-family: var(--font-sans);
+    font-family: var(--font-body-text);
     line-height: var(--leading-body);
   }
 
   .font-mono,
-  .font-data,
-  .data-number {
-    font-family: var(--font-mono);
+  .font-data {
+    font-family: var(--font-technical-label);
+    font-weight: var(--font-weight-technical-label);
     font-feature-settings: "tnum" 1;
+  }
+
+  .data-number,
+  .font-numeric,
+  .font-numbers {
+    font-family: var(--font-dashboard-number);
+    font-weight: var(--font-weight-dashboard-number);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Explicit Semantic Role Classes */
+  .type-hero {
+    font-family: var(--font-hero-heading);
+    font-weight: var(--font-weight-hero);
+  }
+  .type-page-heading {
+    font-family: var(--font-page-heading);
+    font-weight: var(--font-weight-page-heading);
+  }
+  .type-section-heading {
+    font-family: var(--font-section-heading);
+    font-weight: var(--font-weight-section-heading);
+  }
+  .type-body {
+    font-family: var(--font-body-text);
+    font-weight: var(--font-weight-body);
+  }
+  .type-button {
+    font-family: var(--font-button);
+    font-weight: var(--font-weight-button);
+  }
+  .type-nav {
+    font-family: var(--font-navigation);
+    font-weight: var(--font-weight-navigation);
+  }
+  .type-dashboard-number {
+    font-family: var(--font-dashboard-number);
+    font-weight: var(--font-weight-dashboard-number);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .type-tech-label {
+    font-family: var(--font-technical-label);
+    font-weight: var(--font-weight-technical-label);
   }
 
   /* Fluid type scale */
@@ -636,10 +739,10 @@
   --brand-charcoal:            var(--text);
   --brand-muted:               var(--text-3);
   --brand-border:              var(--border);
-  --brand-border-hover:        #6B6585;
+  --brand-border-hover:        #31473A;
   --brand-border-btn-secondary: var(--border);
   --brand-green:               var(--success);
-  --brand-navy:                var(--wine-600);
+  --brand-navy:                #000000;
 
   /* Surface aliases */
   --surface:                   var(--card-bg);
@@ -661,16 +764,16 @@
   --text-tertiary:             var(--text-3);
   --text-muted:                var(--text-3);
   --text-disabled:             var(--disabled);
-  --text-inverse:              #FFFFFF;
+  --text-inverse:              #F8F5F5;
   --text-faint:                var(--text-3);
 
   /* Border aliases */
-  --border-main:               var(--border);
-  --border-card:               var(--card-border);
-  --border-subtle:             var(--hairline);
-  --border-hover:              var(--wine-600);
-  --border-strong:             #6B6585;
-  --border-burgundy:           var(--wine-200);
+  --border-main:               #CFDCD7;
+  --border-card:               #CFDCD7;
+  --border-subtle:             #E3ECE8;
+  --border-hover:              #31473A;
+  --border-strong:             #B4C7C0;
+  --border-burgundy:           #CFDCD7;
 
   /* Color aliases */
   --primary:                   var(--wine-600);
@@ -690,49 +793,45 @@
   --color-burgundy-light:      var(--wine-50);
   --color-burgundy-subtle:     var(--wine-50);
   --color-burgundy-border:     var(--wine-200);
-  --color-burgundy-glow:       rgba(16, 40, 68, 0.12);
+  --color-burgundy-glow:       rgba(49, 71, 58, 0.12);
 
   --color-navy:                var(--text);
   --color-blue:                var(--info);
-  --color-blue-dark:           #5B3FD9;
+  --color-blue-dark:           #26382E;
   --color-blue-light:          var(--info-bg);
   --color-blue-soft:           var(--info-bg);
-  --color-blue-border:         rgba(10, 108, 255, 0.20);
+  --color-blue-border:         rgba(49, 71, 58, 0.20);
 
   --color-green:               var(--success);
-  --color-green-dark:          #16A34A;
+  --color-green-dark:          #1F6E4A;
   --color-green-light:         var(--success-bg);
   --color-green-soft:          var(--success-bg);
-  --color-green-border:        rgba(31, 138, 76, 0.20);
+  --color-green-border:        rgba(31, 110, 74, 0.20);
 
   --color-amber:               var(--warning);
-  --color-amber-dark:          #D97706;
+  --color-amber-dark:          #A15C07;
   --color-amber-light:         var(--warning-bg);
   --color-amber-soft:          var(--warning-bg);
-  --color-amber-border:        rgba(199, 119, 0, 0.20);
+  --color-amber-border:        rgba(161, 92, 7, 0.20);
 
   --color-red:                 var(--danger);
   --color-red-dark:            #B42318;
   --color-red-light:           var(--danger-bg);
   --color-red-soft:            var(--danger-bg);
-  --color-red-border:          rgba(209, 36, 47, 0.20);
+  --color-red-border:          rgba(180, 35, 24, 0.20);
 
-  --color-indigo:              var(--wine-700);
-  --color-indigo-dark:         var(--wine-800);
+  --color-indigo:              var(--wine-600);
+  --color-indigo-dark:         var(--wine-700);
   --color-indigo-light:        var(--wine-50);
   --color-indigo-soft:         var(--wine-50);
   --color-indigo-border:       var(--wine-200);
   --color-ai:                  var(--wine-600);
 
-  /* Radii aliases (multiple naming conventions used) */
+  /* Radii aliases */
   --radius-container:          var(--radius-card);
   --border-radius-pill:        var(--radius-button);
   --border-radius-card:        var(--radius-card);
   --border-radius-btn:         var(--radius-button);
-
-  /* Shadow aliases */
-  --shadow-soft:           var(--shadow-soft);
-  --shadow-ai:                 var(--shadow-soft);
 
   /* Footer aliases */
   --footer-bg:                 var(--bg-alt);
@@ -741,50 +840,50 @@
   --footer-muted:              var(--text-3);
 
   /* Glass aliases */
-  --glass:                     var(--nav-bg);
+  --glass:                     var(--surface);
   --glass-border:              var(--hairline);
 
   /* Transition */
   --transition-standard:       var(--duration-ui) var(--ease);
 
-  /* Legacy burgundy scale mapped strictly to deep navy */
-  --burgundy:                  var(--navy-900);
-  --burgundy-hover:            var(--navy-800);
-  --burgundy-active:           var(--navy-950);
-  --burgundy-dark:             var(--navy-950);
-  --burgundy-deep:             var(--navy-950);
-  --burgundy-medium:           var(--navy-700);
-  --burgundy-light:            var(--navy-50);
-  --burgundy-subtle:           var(--navy-50);
-  --soft-burgundy:             var(--navy-50);
-  --burgundy-950:              var(--navy-950);
-  --burgundy-900:              var(--navy-900);
-  --burgundy-800:              var(--navy-800);
-  --burgundy-700:              var(--navy-700);
-  --burgundy-600:              var(--navy-600);
-  --burgundy-500:              var(--navy-500);
-  --burgundy-400:              var(--navy-400);
-  --burgundy-300:              var(--navy-300);
-  --burgundy-200:              var(--navy-200);
-  --burgundy-100:              var(--navy-100);
-  --burgundy-50:               var(--navy-50);
+  /* Official Forest Green Aliases */
+  --burgundy:                  #31473A;
+  --burgundy-hover:            #26382E;
+  --burgundy-active:           #1D2D24;
+  --burgundy-dark:             #141F19;
+  --burgundy-deep:             #1D2D24;
+  --burgundy-medium:           #3D5848;
+  --burgundy-light:            #E1ECE8;
+  --burgundy-subtle:           #EDF4F2;
+  --soft-burgundy:             #E1ECE8;
+  --burgundy-950:              #142019;
+  --burgundy-900:              #31473A;
+  --burgundy-800:              #26382E;
+  --burgundy-700:              #31473A;
+  --burgundy-600:              #31473A;
+  --burgundy-500:              #3D5848;
+  --burgundy-400:              #5E7C6B;
+  --burgundy-300:              #8BA697;
+  --burgundy-200:              #CFDCD7;
+  --burgundy-100:              #E1ECE8;
+  --burgundy-50:               #EDF4F2;
 
-  /* Hirevix named burgundy aliases */
-  --hirevix-burgundy-950:      var(--navy-950);
-  --hirevix-burgundy-900:      var(--navy-900);
-  --hirevix-burgundy-800:      var(--navy-800);
-  --hirevix-burgundy-700:      var(--navy-700);
-  --hirevix-burgundy-600:      var(--navy-600);
-  --hirevix-burgundy-500:      var(--navy-500);
-  --hirevix-burgundy-400:      var(--navy-400);
-  --hirevix-burgundy-300:      var(--navy-300);
-  --hirevix-burgundy-200:      var(--navy-200);
-  --hirevix-burgundy-100:      var(--navy-100);
-  --hirevix-burgundy-50:       var(--navy-50);
-  --hirevix-wine-950:          var(--navy-950);
-  --hirevix-wine-900:          var(--navy-900);
-  --hirevix-navy-900:          var(--navy-900);
-  --hirevix-navy-800:          var(--navy-800);
+  /* Hirevix named forest & mist surface aliases */
+  --hirevix-burgundy-950:      #142019;
+  --hirevix-burgundy-900:      #31473A;
+  --hirevix-burgundy-800:      #26382E;
+  --hirevix-burgundy-700:      #31473A;
+  --hirevix-burgundy-600:      #31473A;
+  --hirevix-burgundy-500:      #3D5848;
+  --hirevix-burgundy-400:      #5E7C6B;
+  --hirevix-burgundy-300:      #8BA697;
+  --hirevix-burgundy-200:      #CFDCD7;
+  --hirevix-burgundy-100:      #E1ECE8;
+  --hirevix-burgundy-50:       #EDF4F2;
+  --hirevix-wine-950:          #142019;
+  --hirevix-wine-900:          #31473A;
+  --hirevix-navy-900:          #141F19;
+  --hirevix-navy-800:          #31473A;
   --hirevix-success:           var(--success);
   --hirevix-warning:           var(--warning);
   --hirevix-danger:            var(--danger);
@@ -908,18 +1007,18 @@
    PRINT STYLESHEET (Reports, Invoices, A4 Resumes)
    ═══════════════════════════════════════════════════════════════ */
 @media print {
-  /* Hide non-printable UI chrome */
-  nav,
-  header:not(.print-header),
-  footer,
-  aside,
+  /* Hide non-printable UI chrome while preserving document headers, sidebars, and sections inside [data-resume-paper="true"] */
+  nav:not([data-resume-paper="true"] nav),
+  header:not(.print-header):not([data-resume-paper="true"] header),
+  footer:not([data-resume-paper="true"] footer),
+  aside:not([data-resume-paper="true"] aside),
   .mobile-bottom-nav,
   [data-helix-panel],
   [role="dialog"]:not(.print-dialog),
   .no-print,
   #command-palette,
   .sr-only,
-  button:not(.print-keep) {
+  button:not(.print-keep):not([data-resume-paper="true"] button) {
     display: none !important;
   }
 
@@ -1010,13 +1109,14 @@
     z-index: 0;
   }
 
-  /* 5. Obsidian Showcase Panel */
+  /* 5. Forest & Mist Showcase Panel */
   .dark-hero-panel {
-    background: linear-gradient(155deg, #09090B 0%, #14141B 65%, #1A1829 100%);
-    border-radius: 24px;
+    background: linear-gradient(155deg, #FFFFFF 0%, #F5F9F8 68%, #E1ECE8 100%);
+    border: 1px solid #CFDCD7;
+    border-radius: 16px;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 24px 48px -14px rgba(9, 9, 11, 0.38);
+    box-shadow: 0 12px 32px -10px rgba(49, 71, 58, 0.12);
   }
   .dark-hero-panel::before {
     content: "";
@@ -1025,47 +1125,45 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16) 50%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(49, 71, 58, 0.18) 50%, transparent);
     z-index: 2;
   }
   .dark-hero-panel::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle at 85% 15%, rgba(91, 63, 217, 0.18) 0%, transparent 50%),
-                      radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: auto, 24px 24px;
+    background-image: radial-gradient(circle at 85% 15%, rgba(49, 71, 58, 0.04) 0%, transparent 50%);
     pointer-events: none;
     z-index: 1;
   }
 
-  /* 6. Architectural Cards */
+  /* 6. Architectural Light Cards */
   .card-crafted {
     background: #FFFFFF;
-    border: 1px solid #E4E4EA;
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid #CFDCD7;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(49, 71, 58, 0.05);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .card-crafted:hover {
     transform: translateY(-2px);
-    border-color: #D4D4DD;
-    box-shadow: 0 12px 28px -10px rgba(9, 9, 11, 0.09);
+    border-color: #B4C7C0;
+    box-shadow: 0 10px 24px -8px rgba(49, 71, 58, 0.10);
   }
 
-  /* Atelier Card with Top Hairline Refraction */
+  /* Atelier Card */
   .card-premium {
     position: relative;
     background: #FFFFFF;
-    border: 1px solid #E4E4EA;
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 10px 28px -12px rgba(9, 9, 11, 0.08);
+    border: 1px solid #CFDCD7;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(49, 71, 58, 0.05), 0 8px 20px -10px rgba(49, 71, 58, 0.07);
     overflow: hidden;
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .card-premium::before {
     content: "";
@@ -1073,23 +1171,22 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 1.5px;
-    background: linear-gradient(90deg, transparent, rgba(91, 63, 217, 0.45), transparent);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(49, 71, 58, 0.16), transparent);
     z-index: 2;
   }
   .card-premium:hover {
     transform: translateY(-2px);
-    border-color: #D4D4DD;
-    box-shadow: 0 14px 34px -12px rgba(9, 9, 11, 0.12);
+    border-color: #B4C7C0;
+    box-shadow: 0 12px 28px -8px rgba(49, 71, 58, 0.12);
   }
 
-  /* 7. Glass Pill & Chips */
+  /* 7. Compact Surface Pill */
   .glass-pill {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 4px 16px -2px rgba(91, 63, 217, 0.08);
+    background: #E1ECE8;
+    border: 1px solid #CFDCD7;
+    color: #31473A;
+    box-shadow: 0 1px 2px rgba(49, 71, 58, 0.05);
   }
 
   /* 8. Button Sheen & Press Scale */
@@ -1124,22 +1221,22 @@
     transform: scale(0.98);
   }
 
-  /* 9. Editorial Headline Font Accent */
+  /* 9. Editorial Accent — locked to Manrope per Permanent Typography Policy */
   .font-editorial {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-style: italic;
+    font-family: inherit;
+    font-weight: inherit;
   }
 
   /* ═══════════════════════════════════════════════════════════════
      ADVANCED LUXURY SAAS UTILITIES & BACKGROUNDS
      ═══════════════════════════════════════════════════════════════ */
 
-  /* 10. Quiet Architectural Mineral Glow */
+  /* 10. Quiet Architectural Forest Mineral Glow */
   .bg-aurora-glow {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 50% -15%, rgba(91, 63, 217, 0.055) 0%, transparent 65%);
+      radial-gradient(circle at 50% -15%, rgba(49, 71, 58, 0.14) 0%, transparent 65%);
     pointer-events: none;
     z-index: 0;
   }
@@ -1173,33 +1270,25 @@
     opacity: 0.35 !important;
   }
 
-  /* 12. Glass Cockpit & Floating Elements */
+  /* 12. Solid Compact Panel Chrome (Clean White + Hairline Border) */
   .glass-cockpit {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid #E4E4EA;
+    background: #FFFFFF;
+    border: 1px solid #CFDCD7;
     box-shadow:
-      0 1px 2px rgba(9, 9, 11, 0.04),
-      0 12px 28px -10px rgba(9, 9, 11, 0.06);
-  }
-  .dark .glass-cockpit {
-    background: rgba(17, 17, 21, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.2),
-      0 16px 40px -10px rgba(0, 0, 0, 0.5);
+      0 2px 6px rgba(49, 71, 58, 0.05),
+      0 12px 28px -10px rgba(49, 71, 58, 0.10);
   }
 
-  /* 13. Crisp Obsidian Tactile Primary CTA */
+  /* 13. Deep Forest Green Primary CTA */
   .btn-glow-primary {
-    background: #09090B;
-    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.18), 0 8px 20px -6px rgba(9, 9, 11, 0.25);
+    background: #31473A;
+    color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(49, 71, 58, 0.12), 0 6px 16px -4px rgba(49, 71, 58, 0.22);
     transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn-glow-primary:hover {
-    background: #1F1F26;
-    box-shadow: 0 2px 4px rgba(9, 9, 11, 0.2), 0 12px 24px -6px rgba(9, 9, 11, 0.32);
+    background: #26382E;
+    box-shadow: 0 2px 4px rgba(49, 71, 58, 0.18), 0 10px 22px -6px rgba(49, 71, 58, 0.26);
     transform: translateY(-1px);
   }
   .btn-glow-primary:active {
@@ -1243,26 +1332,21 @@
     animation: pulseRing 2.4s infinite;
   }
 
-  /* 16. Hairline Shimmer Border Card */
+  /* 16. Hairline Subtle Border Card */
   .card-shimmer-border {
     position: relative;
-    border-radius: 20px;
+    border-radius: 12px;
     background: #FFFFFF;
+    border: 1px solid #CFDCD7;
   }
   .card-shimmer-border::before {
     content: '';
     position: absolute;
     inset: -1px;
-    border-radius: 21px;
-    background: linear-gradient(135deg, rgba(115, 85, 234, 0.4) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 184, 138, 0.3) 100%);
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(49, 71, 58, 0.18) 0%, rgba(207, 220, 215, 0.5) 50%, rgba(49, 71, 58, 0.08) 100%);
     z-index: -1;
     pointer-events: none;
-  }
-  .dark .card-shimmer-border {
-    background: #120D2B;
-  }
-  .dark .card-shimmer-border::before {
-    background: linear-gradient(135deg, rgba(115, 85, 234, 0.35) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 184, 138, 0.2) 100%);
   }
 
   /* 17. Hardware-Accelerated Zero-Lag Compositor Float Animations */
@@ -1306,107 +1390,62 @@
   /* 18. Clean Architectural Surface Card */
   .card-luxury {
     background: #FFFFFF;
-    border: 1px solid #E4E4EA;
-    border-radius: 16px;
+    border: 1px solid #CFDCD7;
+    border-radius: 12px;
     box-shadow:
-      0 1px 2px rgba(9, 9, 11, 0.04),
-      0 10px 28px -12px rgba(9, 9, 11, 0.07);
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      0 1px 3px rgba(49, 71, 58, 0.05),
+      0 8px 20px -10px rgba(49, 71, 58, 0.08);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .card-luxury:hover {
     transform: translateY(-2px);
-    border-color: #D4D4DD;
+    border-color: #B4C7C0;
     box-shadow:
-      0 2px 4px rgba(9, 9, 11, 0.05),
-      0 16px 36px -12px rgba(9, 9, 11, 0.11);
-  }
-  .dark .card-luxury {
-    background: #111115;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
-  }
-  .dark .card-luxury:hover {
-    border-color: rgba(255, 255, 255, 0.18);
+      0 4px 10px rgba(49, 71, 58, 0.08),
+      0 14px 32px -12px rgba(49, 71, 58, 0.12);
   }
 }
 
-
-/* ═══════════════════════════════════════════════════════════════════════
-   HIREVIX — ARCHITECTURAL SAPPHIRE-SLATE HERO GRADIENTS & DARK DOTTED CONTAINERS
-   Airy Sapphire & Cool Periwinkle Mist for Light Heroes (Zero Green) · Dots on Dark Surfaces Only
-   ═══════════════════════════════════════════════════════════════════════ */
 .bg-enhancv-hero-mesh {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(ellipse 68% 58% at 78% 26%, rgba(37, 99, 235, 0.11) 0%, rgba(59, 130, 246, 0.045) 48%, transparent 76%),
-    radial-gradient(ellipse 56% 50% at 18% 18%, rgba(99, 102, 241, 0.085) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 44% at 50% 88%, rgba(56, 189, 248, 0.075) 0%, transparent 74%),
-    linear-gradient(155deg, #ffffff 0%, #f5f8fd 50%, #eef3fb 100%);
+  background-color: #EDF4F2;
+  background-image: none;
 }
 
 .bg-enhancv-checker-mesh {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(ellipse 62% 54% at 30% 24%, rgba(37, 99, 235, 0.105) 0%, transparent 72%),
-    radial-gradient(ellipse 60% 56% at 78% 72%, rgba(99, 102, 241, 0.09) 0%, transparent 74%),
-    radial-gradient(ellipse 46% 42% at 16% 80%, rgba(56, 189, 248, 0.07) 0%, transparent 72%),
-    linear-gradient(148deg, #ffffff 0%, #f4f7fc 54%, #eef2fa 100%);
+  background-color: #F5F9F8;
+  background-image: none;
 }
 
 .bg-enhancv-blueprint {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(ellipse 64% 56% at 72% 36%, rgba(37, 99, 235, 0.105) 0%, rgba(79, 70, 229, 0.05) 46%, transparent 76%),
-    radial-gradient(ellipse 50% 46% at 22% 24%, rgba(56, 189, 248, 0.09) 0%, transparent 72%),
-    linear-gradient(160deg, #ffffff 0%, #f4f7fc 52%, #f8fafc 100%);
+  background-color: #FFFFFF;
+  background-image: none;
 }
 
-/* ── Light Sections: Clean Flat Surfaces (Dots Removed Per Design Directive) ── */
+/* ── Forest & Mist Section Surfaces ── */
 .bg-hirevix-dotted {
-  background-color: #f8fafc;
+  background-color: #EDF4F2;
   background-image: none;
 }
 
 .bg-hirevix-dotted-soft {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   background-image: none;
 }
 
-/* ── Dark Containers Only: Crisp Architectural White Dot Matrices ── */
+.bg-dark-dotted,
 .bg-hirevix-dotted-dark {
-  background-color: #0b1120;
-  background-image:
-    radial-gradient(rgba(226, 232, 240, 0.16) 1.2px, transparent 1.2px),
-    radial-gradient(ellipse 56% 52% at 50% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 42% at 86% 85%, rgba(128, 100, 216, 0.12) 0%, transparent 70%);
-  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-color: #0B120E;
+  background-image: radial-gradient(rgba(167, 243, 208, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.bg-enhancv-charcoal-band {
-  background-color: #0b1120;
-  background-image:
-    radial-gradient(rgba(226, 232, 240, 0.16) 1.2px, transparent 1.2px),
-    radial-gradient(ellipse 52% 62% at 76% 50%, rgba(37, 99, 235, 0.18) 0%, transparent 70%),
-    radial-gradient(circle at 20% 25%, rgba(128, 100, 216, 0.12) 0%, transparent 55%);
-  background-size: 24px 24px, 100% 100%, 100% 100%;
-}
-
-.bg-enhancv-ai-gradient {
-  background-color: #0b1120;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
-    linear-gradient(108deg, #090d16 0%, #111c33 48%, #162344 82%, #1b284d 100%);
-  background-size: 24px 24px, 100% 100%;
-}
-
+.bg-enhancv-charcoal-band,
+.bg-enhancv-ai-gradient,
 .bg-enhancv-cta-band {
-  background-color: #0b1120;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
-    linear-gradient(114deg, #0b1120 0%, #152347 54%, #1e244d 100%);
-  background-size: 24px 24px, 100% 100%;
+  background-color: #EDF4F2;
+  background-image: none;
 }
 
 .hero-3d-stage {
@@ -1436,4 +1475,267 @@
 
 .animate-float-slow {
   animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+/* ── SPATIAL DEPTH & ELEVATION UTILITIES (FOREST & MIST) ── */
+.spatial-card-elevated {
+  background-color: #FFFFFF;
+  border: 1px solid #CFDCD7;
+  box-shadow:
+    0 1px 3px rgba(49, 71, 58, 0.05),
+    0 10px 24px -10px rgba(49, 71, 58, 0.09);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spatial-card-elevated:hover {
+  border-color: #B4C7C0;
+  box-shadow:
+    0 4px 10px rgba(49, 71, 58, 0.07),
+    0 18px 36px -12px rgba(49, 71, 58, 0.14);
+}
+
+.spatial-folio-shadow {
+  box-shadow:
+    0 2px 6px rgba(49, 71, 58, 0.07),
+    0 16px 36px -10px rgba(49, 71, 58, 0.14),
+    0 28px 56px -18px rgba(20, 31, 25, 0.10);
+}
+
+.forest-stage-panel,
+.editorial-black-panel {
+  background-color: #EDF4F2;
+  border: 1px solid #CFDCD7;
+  box-shadow: 0 12px 32px -12px rgba(49, 71, 58, 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .hero-3d-sheet,
+  .spatial-card-elevated {
+    animation: none !important;
+    transform: none !important;
+    transition: border-color 150ms ease !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PERMANENT GLOBAL TYPOGRAPHY ENFORCEMENT (NON-NEGOTIABLE)
+   Preserves Manrope (750 / 700 / 600), Inter (400 / 500 / 600),
+   and Geist Mono (400) globally across all UI surfaces, excluding
+   user-styled A4 resume document paper ([data-resume-paper="true"]).
+   ═══════════════════════════════════════════════════════════════ */
+
+body {
+  font-family: var(--font-body-text);
+  font-weight: var(--font-weight-body);
+}
+
+/* Body paragraphs */
+p:not([data-resume-paper="true"] *):not(.hirevix-paper-preserve *):not(.font-mono):not([data-typography-role]) {
+  font-family: var(--font-body-text);
+  font-weight: var(--font-weight-body);
+}
+
+/* Page Headings: Bricolage Grotesque 700 */
+h1:not([data-resume-paper="true"] *):not(.hirevix-paper-preserve *),
+[data-typography-role="page-heading"],
+.type-page-heading {
+  font-family: var(--font-page-heading);
+  font-weight: var(--font-weight-page-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Hero Headings: Bricolage Grotesque 750 */
+#hero h1:not([data-resume-paper="true"] *),
+section[id*="hero"] h1:not([data-resume-paper="true"] *),
+[data-typography-role="hero"],
+.type-hero,
+.text-fluid-hero {
+  font-family: var(--font-hero-heading);
+  font-weight: var(--font-weight-hero);
+  letter-spacing: -0.02em;
+}
+
+/* Section Headings (h2-h6): Bricolage Grotesque 600 */
+:is(h2, h3, h4, h5, h6):not([data-resume-paper="true"] *):not(.hirevix-paper-preserve *),
+[data-typography-role="section-heading"],
+.type-section-heading {
+  font-family: var(--font-section-heading);
+  font-weight: var(--font-weight-section-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Ensure inline accent spans inside headings preserve official heading family & weight */
+:is(h1, h2, h3, h4, h5, h6):not([data-resume-paper="true"] *):not(.hirevix-paper-preserve *) > span:not(.font-mono):not([data-typography-role]):not([class*="rounded-full"]) {
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+/* Navigation: Inter 500 */
+nav a:not([data-resume-paper="true"] *):not([data-typography-role="button"]):not([class*="hirevix-btn"]):not(.btn-sheen),
+nav button:not([data-resume-paper="true"] *):not([data-typography-role="button"]):not([class*="hirevix-btn"]),
+[role="navigation"] a:not([data-resume-paper="true"] *):not([data-typography-role="button"]):not([class*="hirevix-btn"]),
+[role="navigation"] button:not([data-resume-paper="true"] *):not([data-typography-role="button"]):not([class*="hirevix-btn"]),
+[data-typography-role="navigation"],
+.type-nav {
+  font-family: var(--font-navigation);
+  font-weight: var(--font-weight-navigation);
+}
+
+/* Buttons: Inter 600 */
+button:not([data-resume-paper="true"] *):not(.hirevix-paper-preserve *):not(nav button):not([role="navigation"] button):not([data-typography-role="navigation"]),
+[type="button"]:not([data-resume-paper="true"] *):not(nav *),
+[type="submit"]:not([data-resume-paper="true"] *),
+[type="reset"]:not([data-resume-paper="true"] *),
+[role="button"]:not([data-resume-paper="true"] *):not(nav [role="button"]):not([data-typography-role="navigation"]),
+.hirevix-btn-primary,
+.hirevix-btn-secondary,
+.hirevix-btn-ghost,
+.hirevix-btn-danger,
+.hirevix-btn-outline,
+.btn-glow-primary,
+.btn-sheen,
+[data-typography-role="button"],
+.type-button {
+  font-family: var(--font-button);
+  font-weight: var(--font-weight-button);
+}
+
+/* Dashboard Numbers: Inter 600 (Tabular Numerals) */
+[data-numeric="true"],
+.tabular-nums:not(.font-mono):not([data-typography-role="technical-label"]):not([data-resume-paper="true"] *),
+.font-numeric:not([data-resume-paper="true"] *),
+.font-numbers:not([data-resume-paper="true"] *),
+.data-number:not([data-resume-paper="true"] *),
+[data-typography-role="dashboard-number"],
+.type-dashboard-number {
+  font-family: var(--font-dashboard-number);
+  font-weight: var(--font-weight-dashboard-number);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Technical Labels: Geist Mono 400 */
+.font-mono:not([data-resume-paper="true"] *):not(.hirevix-paper-preserve *),
+code:not([data-resume-paper="true"] *),
+pre:not([data-resume-paper="true"] *),
+kbd:not([data-resume-paper="true"] *),
+samp:not([data-resume-paper="true"] *),
+[data-typography-role="technical-label"],
+.type-tech-label {
+  font-family: var(--font-technical-label);
+  font-weight: var(--font-weight-technical-label);
+}
+
+/* ── Global Scroll Reveal System (All Routes, GPU-safe opacity + Y rise) ── */
+.hv-sr-pending {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.hv-sr-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-sr-pending,
+  .hv-sr-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/*
+From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/massive-moose-26
+MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+*/
+.hirevix-uiverse-btn,
+.hirevix-btn-primary,
+.btn-glow-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--brand-purple, #6d44b8);
+  border: none;
+  box-shadow: 0 0.7em 1.5em -0.5em rgba(59, 48, 78, 0.527);
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: visible;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.hirevix-uiverse-btn:hover,
+.hirevix-btn-primary:hover,
+.btn-glow-primary:hover {
+  background: var(--brand-purple-deep, #5b34a3);
+  box-shadow: 0 0.5em 1.5em -0.5em rgba(88, 71, 116, 0.627);
+}
+
+.hirevix-uiverse-btn:active,
+.hirevix-btn-primary:active,
+.btn-glow-primary:active {
+  box-shadow: 0 0.3em 1em -0.5em rgba(88, 71, 116, 0.627);
+}
+
+.hirevix-uiverse-btn::before,
+.hirevix-btn-primary::before,
+.btn-glow-primary::before {
+  content: "";
+  width: 4px;
+  height: 40%;
+  background-color: #ffffff;
+  position: absolute;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: height 0.2s ease;
+  pointer-events: none;
+}
+
+.hirevix-uiverse-btn::after,
+.hirevix-btn-primary::after,
+.btn-glow-primary::after {
+  content: "";
+  width: 4px;
+  height: 40%;
+  background-color: #ffffff;
+  position: absolute;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: height 0.2s ease;
+  pointer-events: none;
+}
+
+.hirevix-uiverse-btn:hover::before,
+.hirevix-uiverse-btn:hover::after,
+.hirevix-btn-primary:hover::before,
+.hirevix-btn-primary:hover::after,
+.btn-glow-primary:hover::before,
+.btn-glow-primary:hover::after {
+  height: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hirevix-uiverse-btn::before,
+  .hirevix-uiverse-btn::after,
+  .hirevix-btn-primary::before,
+  .hirevix-btn-primary::after,
+  .btn-glow-primary::before,
+  .btn-glow-primary::after {
+    transition: none;
+  }
 }

@@ -79,23 +79,23 @@ export const BehavioralStarSection: React.FC = () => {
   };
 
   return (
-    <section className="bg-[#FFFCF7] rounded-3xl border border-[#E7E3F5] p-6 sm:p-8 shadow-xs space-y-6">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] p-6 sm:p-8 shadow-xs space-y-6">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7E3F5] pb-5">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#120D2B] bg-[#120D2B]/8 px-2 py-0.5 rounded-full border border-[#120D2B]/20">
+            <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#28252D] bg-[#5F4A8B]/8 px-2 py-0.5 rounded-full border border-[#28252D]/20">
               Behavioral Mastery
             </span>
-            <span className="text-xs text-[#6B6585]">•</span>
-            <span className="text-xs text-[#6B6585] font-semibold">STAR Method Story Builder</span>
+            <span className="text-xs text-[#7E778B]">•</span>
+            <span className="text-xs text-[#7E778B] font-semibold">STAR Method Story Builder</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1B1535] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#575163] tracking-tight">
             Behavioral Interview & Leadership Story Builder
           </h2>
-          <p className="text-xs text-[#6B6585] mt-0.5">
+          <p className="text-xs text-[#7E778B] mt-0.5">
             Structure your engineering experience using Situation, Task, Action, and Result to articulate high-impact business outcomes.
           </p>
         </div>
@@ -109,100 +109,100 @@ export const BehavioralStarSection: React.FC = () => {
             onClick={() => handleSelectQuestion(idx)}
             className={`p-3 rounded-2xl text-left border transition cursor-pointer min-w-[280px] flex-1 ${
               selectedQuestionIdx === idx
-                ? "bg-[#EEE9E0]/50 border-[#120D2B] shadow-2xs ring-1 ring-[#120D2B]/20"
-                : "bg-[#FFFCF7] border-[#E7E3F5] hover:bg-[#EEE9E0]/30"
+                ? "bg-[#F7F5F2]/50 border-[#28252D] shadow-2xs ring-1 ring-[#28252D]/20"
+                : "bg-[#FFFFFF] border-[#E7E3F5] hover:bg-[#F7F5F2]/30"
             }`}
           >
             <span className={`text-[10px] font-bold uppercase tracking-wider block mb-0.5 ${
-              selectedQuestionIdx === idx ? "text-[#120D2B]" : "text-[#6B6585]"
+              selectedQuestionIdx === idx ? "text-[#28252D]" : "text-[#7E778B]"
             }`}>
               {q.competency}
             </span>
-            <h4 className="text-xs font-extrabold text-[#1B1535] truncate">{q.question}</h4>
+            <h4 className="text-xs font-extrabold text-[#575163] truncate">{q.question}</h4>
           </button>
         ))}
       </div>
 
       {/* Main STAR Form */}
-      <div className="bg-[#EEE9E0]/40 rounded-2xl border border-[#E7E3F5] p-6 space-y-6">
+      <div className="bg-[#F7F5F2]/40 rounded-2xl border border-[#E7E3F5] p-6 space-y-6">
         
         {/* Why Interviewers Ask */}
-        <div className="bg-[#FFFCF7] p-4 rounded-xl border border-[#E7E3F5] space-y-1 text-xs">
-          <div className="flex items-center gap-1.5 text-[#1B1535] font-extrabold">
-            <HelpCircle size={13} className="text-[#120D2B]" />
+        <div className="bg-[#FFFFFF] p-4 rounded-xl border border-[#E7E3F5] space-y-1 text-xs">
+          <div className="flex items-center gap-1.5 text-[#575163] font-extrabold">
+            <HelpCircle size={13} className="text-[#28252D]" />
             <span>Why Interviewers Ask This:</span>
           </div>
-          <p className="text-[#6B6585] leading-relaxed">{currentQ.whyAsked}</p>
+          <p className="text-[#7E778B] leading-relaxed">{currentQ.whyAsked}</p>
         </div>
 
         {/* 4 STAR Textareas */}
         <div className="space-y-4 text-xs">
           
           {/* Situation */}
-          <div className="bg-[#FFFCF7] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
+          <div className="bg-[#FFFFFF] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="font-extrabold text-[#1B1535] flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1B1535] text-[#FFFCF7] font-mono text-[10px] flex items-center justify-center font-bold">S</span>
+              <label className="font-extrabold text-[#575163] flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#28252D] text-white font-mono text-[10px] flex items-center justify-center font-bold">S</span>
                 <span>Situation — Context & Scale</span>
               </label>
-              <span className="text-[10px] text-[#6B6585]">Set the scene and technical stakes</span>
+              <span className="text-[10px] text-[#7E778B]">Set the scene and technical stakes</span>
             </div>
             <textarea
               value={starAnswer.s}
               onChange={(e) => setStarAnswer({ ...starAnswer, s: e.target.value })}
               rows={2}
-              className="w-full bg-[#EEE9E0]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#1B1535] outline-none focus:border-[#120D2B]"
+              className="w-full bg-[#F7F5F2]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#575163] outline-none focus:border-[#28252D]"
             />
           </div>
 
           {/* Task */}
-          <div className="bg-[#FFFCF7] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
+          <div className="bg-[#FFFFFF] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="font-extrabold text-[#1B1535] flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#1B1535] text-[#FFFCF7] font-mono text-[10px] flex items-center justify-center font-bold">T</span>
+              <label className="font-extrabold text-[#575163] flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#28252D] text-white font-mono text-[10px] flex items-center justify-center font-bold">T</span>
                 <span>Task — Your Specific Responsibility</span>
               </label>
-              <span className="text-[10px] text-[#6B6585]">What were YOU specifically accountable for?</span>
+              <span className="text-[10px] text-[#7E778B]">What were YOU specifically accountable for?</span>
             </div>
             <textarea
               value={starAnswer.t}
               onChange={(e) => setStarAnswer({ ...starAnswer, t: e.target.value })}
               rows={2}
-              className="w-full bg-[#EEE9E0]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#1B1535] outline-none focus:border-[#120D2B]"
+              className="w-full bg-[#F7F5F2]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#575163] outline-none focus:border-[#28252D]"
             />
           </div>
 
           {/* Action */}
-          <div className="bg-[#FFFCF7] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
+          <div className="bg-[#FFFFFF] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="font-extrabold text-[#1B1535] flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#120D2B] text-[#FFFCF7] font-mono text-[10px] flex items-center justify-center font-bold">A</span>
+              <label className="font-extrabold text-[#575163] flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#5F4A8B] text-white font-mono text-[10px] flex items-center justify-center font-bold">A</span>
                 <span>Action — Concrete Steps & Decisions</span>
               </label>
-              <span className="text-[10px] text-[#6B6585]">Highlight your technical rationale</span>
+              <span className="text-[10px] text-[#7E778B]">Highlight your technical rationale</span>
             </div>
             <textarea
               value={starAnswer.a}
               onChange={(e) => setStarAnswer({ ...starAnswer, a: e.target.value })}
               rows={3}
-              className="w-full bg-[#EEE9E0]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#1B1535] outline-none focus:border-[#120D2B]"
+              className="w-full bg-[#F7F5F2]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#575163] outline-none focus:border-[#28252D]"
             />
           </div>
 
           {/* Result */}
-          <div className="bg-[#FFFCF7] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
+          <div className="bg-[#FFFFFF] p-4 rounded-xl border border-[#E7E3F5] space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="font-extrabold text-[#1B1535] flex items-center gap-2">
+              <label className="font-extrabold text-[#575163] flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-[#16A34A] text-white font-mono text-[10px] flex items-center justify-center font-bold">R</span>
                 <span>Result — Quantifiable Impact & Learnings</span>
               </label>
-              <span className="text-[10px] text-[#6B6585]">Metrics, latency reductions, business impact</span>
+              <span className="text-[10px] text-[#7E778B]">Metrics, latency reductions, business impact</span>
             </div>
             <textarea
               value={starAnswer.r}
               onChange={(e) => setStarAnswer({ ...starAnswer, r: e.target.value })}
               rows={2}
-              className="w-full bg-[#EEE9E0]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#1B1535] outline-none focus:border-[#120D2B]"
+              className="w-full bg-[#F7F5F2]/30 p-2.5 rounded-lg border border-[#E7E3F5] text-xs font-medium text-[#575163] outline-none focus:border-[#28252D]"
             />
           </div>
 
@@ -215,7 +215,7 @@ export const BehavioralStarSection: React.FC = () => {
               setIsSaved(true);
               setTimeout(() => setIsSaved(false), 2000);
             }}
-            className="px-4 py-2 rounded-xl bg-[#FFFCF7] hover:bg-[#EEE9E0] text-[#1B1535] font-bold text-xs border border-[#E7E3F5] transition flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#575163] font-bold text-xs border border-[#E7E3F5] transition flex items-center gap-1.5 cursor-pointer"
           >
             {isSaved ? <Check size={13} className="text-[#16A34A]" /> : <Save size={13} />}
             <span>{isSaved ? "Saved to Story Bank" : "Save to Story Bank"}</span>
@@ -224,7 +224,7 @@ export const BehavioralStarSection: React.FC = () => {
           <button
             onClick={handleEvaluateAnswer}
             disabled={isEvaluating}
-            className="px-5 py-2.5 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-[#FFFCF7] font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
           >
             {isEvaluating ? (
               <>
@@ -242,18 +242,18 @@ export const BehavioralStarSection: React.FC = () => {
 
         {/* AI Evaluation Output */}
         {feedback && (
-          <div className="bg-[#FFFCF7] rounded-2xl p-5 border border-[#16A34A]/30 shadow-xs space-y-4 animate-in fade-in text-xs">
+          <div className="bg-[#FFFFFF] rounded-2xl p-5 border border-[#16A34A]/30 shadow-xs space-y-4 animate-in fade-in text-xs">
             <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={16} className="text-[#16A34A]" />
-                <span className="font-extrabold text-[#1B1535] text-sm">STAR Evaluation: {feedback.score}/100</span>
+                <span className="font-extrabold text-[#575163] text-sm">STAR Evaluation: {feedback.score}/100</span>
               </div>
-              <span className="text-[11px] font-bold text-[#16A34A] bg-[#FAF8FF] px-2 py-0.5 rounded border border-[#16A34A]/30">
+              <span className="text-[11px] font-bold text-[#16A34A] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#16A34A]/30">
                 Interview Ready
               </span>
             </div>
 
-            <p className="text-[#1B1535] font-medium">{feedback.verdict}</p>
+            <p className="text-[#575163] font-medium">{feedback.verdict}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="bg-[#FAF8FF]/60 p-3 rounded-xl border border-[#16A34A]/20 space-y-1">
@@ -266,8 +266,8 @@ export const BehavioralStarSection: React.FC = () => {
               </div>
 
               <div className="bg-[#FAF8FF]/60 p-3 rounded-xl border border-[#D97706]/20 space-y-1">
-                <span className="font-bold text-[#D97706] block">Suggested Polish:</span>
-                <ul className="list-disc pl-4 space-y-0.5 text-[#D97706] text-[11px]">
+                <span className="font-bold text-[#5F4A8B] block">Suggested Polish:</span>
+                <ul className="list-disc pl-4 space-y-0.5 text-[#5F4A8B] text-[11px]">
                   {feedback.improvements.map((imp, i) => (
                     <li key={i}>{imp}</li>
                   ))}
@@ -277,8 +277,8 @@ export const BehavioralStarSection: React.FC = () => {
 
             {/* Potential Follow-ups */}
             <div className="pt-2 border-t border-[#E7E3F5] space-y-1.5">
-              <span className="font-bold text-[#1B1535] block">Anticipate These Follow-Up Questions:</span>
-              <ul className="list-disc pl-4 space-y-1 text-[#6B6585] text-[11px]">
+              <span className="font-bold text-[#575163] block">Anticipate These Follow-Up Questions:</span>
+              <ul className="list-disc pl-4 space-y-1 text-[#7E778B] text-[11px]">
                 {currentQ.followUps.map((f, i) => (
                   <li key={i}>{f}</li>
                 ))}

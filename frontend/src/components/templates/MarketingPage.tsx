@@ -18,7 +18,7 @@ export function MarketingPage({
   className = "",
 }: MarketingPageProps) {
   return (
-    <div className={cn("min-h-screen flex flex-col bg-lavender-50/60 dark:bg-ink-950 text-ink-950 dark:text-white bg-noise-grain", className)}>
+    <div className={cn("min-h-screen flex flex-col bg-lavender-50/60 text-ink-950 bg-noise-grain", className)}>
       <main className="flex-1 w-full">
         {children}
 

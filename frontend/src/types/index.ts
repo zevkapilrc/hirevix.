@@ -1,5 +1,5 @@
-// ═══════════════════════════════════════════════════════════════
-// Hyrevix - Shared TypeScript Types
+﻿// ═══════════════════════════════════════════════════════════════
+// Hirevix. - Shared TypeScript Types
 // Central type definitions consumed by all modules
 // ═══════════════════════════════════════════════════════════════
 

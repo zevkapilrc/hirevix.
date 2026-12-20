@@ -81,7 +81,7 @@ export default function AdminSecurityPage() {
           () => (
             <div className="text-xs">
               <span className="font-bold block">Temporary Password:</span>
-              <code className="mt-1 block rounded bg-slate-100 p-1 font-mono text-[11px]">
+              <code className="mt-1 block rounded bg-[#FFFFFF] p-1 font-mono text-[11px]">
                 {res.temporary_password}
               </code>
             </div>
@@ -90,7 +90,7 @@ export default function AdminSecurityPage() {
         );
       }
       setShowInviteModal(false);
-      setInviteForm({ email: "", name: "", role: "ADMIN" });
+      setInviteForm({ email: "", name: "", role: "FINANCE_ADMIN" });
       fetchData();
     } catch (err: any) {
       toast.error(err?.message || "Failed to invite admin");
@@ -137,10 +137,10 @@ export default function AdminSecurityPage() {
               type="button"
               onClick={fetchData}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer disabled:opacity-50"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-[#6941F5] ${
+                className={`h-3.5 w-3.5 text-[#5F4A8B] ${
                   loading ? "animate-spin" : ""
                 }`}
               />
@@ -149,7 +149,7 @@ export default function AdminSecurityPage() {
             <button
               type="button"
               onClick={() => setShowInviteModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#6941F5] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5427D9] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#5F4A8B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#49376F] cursor-pointer"
             >
               <UserPlus className="h-3.5 w-3.5" />
               Provision Administrator
@@ -159,11 +159,11 @@ export default function AdminSecurityPage() {
       />
 
       {/* Authorized Operators */}
-      <div className="rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E9E2FF] pb-3">
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1EC] pb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#6941F5]" />
-            <h2 className="m-0 text-base font-bold text-[#17143F]">
+            <ShieldCheck className="h-4 w-4 text-[#5F4A8B]" />
+            <h2 className="m-0 text-base font-bold text-[#28252D]">
               Authorized Platform Operators
             </h2>
           </div>
@@ -174,7 +174,7 @@ export default function AdminSecurityPage() {
           {admins.map((adm) => (
             <div
               key={adm.id}
-              className="flex flex-col justify-between space-y-3 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-4"
+              className="flex flex-col justify-between space-y-3 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
@@ -186,14 +186,14 @@ export default function AdminSecurityPage() {
                   />
                 </div>
                 <div>
-                  <h4 className="m-0 text-xs font-bold text-[#17143F]">
+                  <h4 className="m-0 text-xs font-bold text-[#28252D]">
                     {adm.name}
                   </h4>
-                  <p className="m-0 mt-0.5 font-mono text-[11px] text-[#51607A]">
+                  <p className="m-0 mt-0.5 font-mono text-[11px] text-[#575163]">
                     {adm.email}
                   </p>
                 </div>
-                <div className="text-[11px] text-[#51607A]">
+                <div className="text-[11px] text-[#575163]">
                   Last login:{" "}
                   {adm.last_login_at
                     ? new Date(adm.last_login_at).toLocaleString()
@@ -201,14 +201,14 @@ export default function AdminSecurityPage() {
                 </div>
               </div>
 
-              <div className="flex justify-end border-t border-[#E9E2FF] pt-2.5">
+              <div className="flex justify-end border-t border-[#E6E1EC] pt-2.5">
                 <button
                   type="button"
                   onClick={() => setStatusTarget(adm)}
                   className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1 text-[11px] font-semibold cursor-pointer ${
                     adm.is_active
-                      ? "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
-                      : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                      ? "border-[#F2D2D2]/50 bg-[#FDF0F0] text-[#B74747] hover:bg-[#FDF0F0]"
+                      : "border-[#CBE3D6] bg-[#ECF5F0] text-[#287A55] hover:bg-[#ECF5F0]"
                   }`}
                 >
                   {adm.is_active ? (
@@ -234,7 +234,7 @@ export default function AdminSecurityPage() {
           value={actionFilter}
           onChange={(e) => setActionFilter(e.target.value)}
           aria-label="Filter action type"
-          className="h-10 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
         >
           <option value="">All Action Types</option>
           <option value="ADMIN_LOGIN_SUCCESS">Admin Login Success</option>
@@ -253,17 +253,17 @@ export default function AdminSecurityPage() {
         </select>
       </ConsoleSearchBar>
 
-      <div className="overflow-hidden rounded-2xl border border-[#E9E2FF] bg-white shadow-sm">
-        <div className="flex items-center gap-2 border-b border-[#E9E2FF] px-5 py-3.5">
-          <Clock className="h-4 w-4 text-[#6941F5]" />
-          <h3 className="m-0 text-sm font-bold text-[#17143F]">
+      <div className="overflow-hidden rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] shadow-sm">
+        <div className="flex items-center gap-2 border-b border-[#E6E1EC] px-5 py-3.5">
+          <Clock className="h-4 w-4 text-[#5F4A8B]" />
+          <h3 className="m-0 text-sm font-bold text-[#28252D]">
             Immutable Administrative Audit Trail
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E9E2FF] bg-[#FAF8FF] text-[#51607A]">
+              <tr className="border-b border-[#E6E1EC] bg-[#FFFFFF] text-[#575163]">
                 <th className="py-3 px-4 font-semibold">Timestamp</th>
                 <th className="py-3 px-4 font-semibold">Operator</th>
                 <th className="py-3 px-4 font-semibold">Event</th>
@@ -273,7 +273,7 @@ export default function AdminSecurityPage() {
                 <th className="py-3 px-4 font-semibold text-right">State Diff</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#FAF8FF]">
+            <tbody className="divide-y divide-[#F7F5F2]">
               {filteredLogs.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="p-8">
@@ -288,14 +288,14 @@ export default function AdminSecurityPage() {
                 filteredLogs.map((log) => (
                   <tr
                     key={log.id}
-                    className="transition-colors hover:bg-[#FAF8FF]"
+                    className="transition-colors hover:bg-[#F7F5F2]"
                   >
-                    <td className="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-[#51607A]">
+                    <td className="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-[#575163]">
                       {log.timestamp
                         ? new Date(log.timestamp).toLocaleString()
-                        : "—"}
+                        : "-"}
                     </td>
-                    <td className="py-3 px-4 font-mono text-[11px] font-semibold text-[#17143F]">
+                    <td className="py-3 px-4 font-mono text-[11px] font-semibold text-[#28252D]">
                       {log.admin}
                     </td>
                     <td className="py-3 px-4">
@@ -304,7 +304,7 @@ export default function AdminSecurityPage() {
                         tone="purple"
                       />
                     </td>
-                    <td className="py-3 px-4 whitespace-nowrap font-semibold text-[#17143F]">
+                    <td className="py-3 px-4 whitespace-nowrap font-semibold text-[#28252D]">
                       {log.target_type}{" "}
                       {log.target_id ? `(${log.target_id})` : ""}
                     </td>
@@ -315,24 +315,24 @@ export default function AdminSecurityPage() {
                       />
                     </td>
                     <td
-                      className="py-3 px-4 max-w-xs truncate text-[#51607A]"
+                      className="py-3 px-4 max-w-xs truncate text-[#575163]"
                       title={log.details}
                     >
-                      {log.details || "—"}
+                      {log.details || "-"}
                     </td>
                     <td className="py-3 px-4 text-right">
                       {log.before_state || log.after_state ? (
                         <button
                           type="button"
                           onClick={() => setSelectedLog(log)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#E9E2FF] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#6941F5] hover:bg-[#F0ECFF] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-[#5F4A8B] hover:bg-[#E8DFF0] cursor-pointer"
                         >
                           <Eye className="h-3 w-3" />
                           Diff
                         </button>
                       ) : (
-                        <span className="font-mono text-[10px] text-[#51607A]/60">
-                          —
+                        <span className="font-mono text-[10px] text-[#28252D]/60">
+: 
                         </span>
                       )}
                     </td>
@@ -347,19 +347,19 @@ export default function AdminSecurityPage() {
       {/* State Diff Inspector */}
       {selectedLog && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17143F]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/45 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E9E2FF] pb-3">
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
               <div className="flex items-center gap-2.5">
-                <Terminal className="h-4 w-4 text-[#6941F5]" />
+                <Terminal className="h-4 w-4 text-[#5F4A8B]" />
                 <div>
-                  <h3 className="m-0 text-base font-bold text-[#17143F]">
+                  <h3 className="m-0 text-base font-bold text-[#28252D]">
                     Audit Payload & State Delta
                   </h3>
-                  <p className="m-0 font-mono text-xs text-[#51607A]">
+                  <p className="m-0 font-mono text-xs text-[#575163]">
                     Event ID: {selectedLog.id} · {selectedLog.action}
                   </p>
                 </div>
@@ -367,63 +367,63 @@ export default function AdminSecurityPage() {
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF]"
+                className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3.5 text-xs">
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3.5 text-xs">
               <div>
-                <span className="text-[#51607A]">Operator:</span>{" "}
-                <strong className="font-mono text-[#17143F]">
+                <span className="text-[#575163]">Operator:</span>{" "}
+                <strong className="font-mono text-[#28252D]">
                   {selectedLog.admin}
                 </strong>
               </div>
               <div>
-                <span className="text-[#51607A]">Client IP:</span>{" "}
-                <strong className="font-mono text-[#17143F]">
+                <span className="text-[#575163]">Client IP:</span>{" "}
+                <strong className="font-mono text-[#28252D]">
                   {selectedLog.ip_address || "unknown"}
                 </strong>
               </div>
               <div>
-                <span className="text-[#51607A]">Target:</span>{" "}
-                <strong className="text-[#17143F]">
+                <span className="text-[#575163]">Target:</span>{" "}
+                <strong className="text-[#28252D]">
                   {selectedLog.target_type} ({selectedLog.target_id || "GLOBAL"})
                 </strong>
               </div>
               <div>
-                <span className="text-[#51607A]">Timestamp:</span>{" "}
-                <strong className="text-[#17143F]">
+                <span className="text-[#575163]">Timestamp:</span>{" "}
+                <strong className="text-[#28252D]">
                   {selectedLog.timestamp
                     ? new Date(selectedLog.timestamp).toLocaleString()
-                    : "—"}
+                    : "-"}
                 </strong>
               </div>
               <div className="col-span-2">
-                <span className="text-[#51607A]">Audit Note:</span>{" "}
-                <strong className="text-[#17143F]">
-                  {selectedLog.details || "—"}
+                <span className="text-[#575163]">Audit Note:</span>{" "}
+                <strong className="text-[#28252D]">
+                  {selectedLog.details || "-"}
                 </strong>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-rose-700">
+                <span className="text-xs font-semibold text-[#B74747]">
                   State Before Mutation
                 </span>
-                <pre className="max-h-60 overflow-x-auto rounded-xl border border-[#E9E2FF] bg-[#17143F] p-3 font-mono text-[11px] text-rose-200">
+                <pre className="max-h-60 overflow-x-auto rounded-xl border border-[#E6E1EC] bg-[#FDF2F2] p-3 font-mono text-[11px] text-[#B74747]">
                   {selectedLog.before_state
                     ? JSON.stringify(selectedLog.before_state, null, 2)
                     : "None (New Resource)"}
                 </pre>
               </div>
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-emerald-700">
+                <span className="text-xs font-semibold text-[#287A55]">
                   State After Mutation
                 </span>
-                <pre className="max-h-60 overflow-x-auto rounded-xl border border-[#E9E2FF] bg-[#17143F] p-3 font-mono text-[11px] text-emerald-200">
+                <pre className="max-h-60 overflow-x-auto rounded-xl border border-[#E6E1EC] bg-[#ECF5F0] p-3 font-mono text-[11px] text-[#287A55]">
                   {selectedLog.after_state
                     ? JSON.stringify(selectedLog.after_state, null, 2)
                     : "None (Removed)"}
@@ -435,7 +435,7 @@ export default function AdminSecurityPage() {
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="rounded-xl bg-[#6941F5] px-5 py-2 text-xs font-semibold text-white hover:bg-[#5427D9]"
+                className="rounded-xl bg-[#5F4A8B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#49376F]"
               >
                 Close Inspector
               </button>
@@ -467,25 +467,25 @@ export default function AdminSecurityPage() {
 
       {showInviteModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17143F]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/45 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleInviteSubmit}
-            className="w-full max-w-md rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-2xl space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[#E9E2FF] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
               <div className="flex items-center gap-2">
-                <UserPlus className="h-4 w-4 text-[#6941F5]" />
-                <h3 className="m-0 text-base font-bold text-[#17143F]">
+                <UserPlus className="h-4 w-4 text-[#5F4A8B]" />
+                <h3 className="m-0 text-base font-bold text-[#28252D]">
                   Provision Platform Administrator
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowInviteModal(false)}
-                className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF]"
+                className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -493,7 +493,7 @@ export default function AdminSecurityPage() {
 
             <div className="space-y-3 text-xs">
               <div className="space-y-1">
-                <label className="font-semibold text-[#17143F]">
+                <label className="font-semibold text-[#28252D]">
                   Operator Full Name
                 </label>
                 <input
@@ -504,12 +504,12 @@ export default function AdminSecurityPage() {
                     setInviteForm({ ...inviteForm, name: e.target.value })
                   }
                   placeholder="e.g. Finance Operations Officer"
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 py-2 text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-2 text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#17143F]">
+                <label className="font-semibold text-[#28252D]">
                   Official Email
                 </label>
                 <input
@@ -519,13 +519,13 @@ export default function AdminSecurityPage() {
                   onChange={(e) =>
                     setInviteForm({ ...inviteForm, email: e.target.value })
                   }
-                  placeholder="ops@hyrevix.com"
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 py-2 text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  placeholder="ops@hirevix.ai"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-2 text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#17143F]">
+                <label className="font-semibold text-[#28252D]">
                   RBAC Access Tier
                 </label>
                 <select
@@ -533,13 +533,13 @@ export default function AdminSecurityPage() {
                   onChange={(e) =>
                     setInviteForm({ ...inviteForm, role: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 py-2 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
                 >
                   <option value="FINANCE_ADMIN">
-                    FINANCE_ADMIN — Financial Operations & Ledger Exclusively
+                    FINANCE_ADMIN-Financial Operations & Ledger Exclusively
                   </option>
                   <option value="SUPER_ADMIN">
-                    SUPER_ADMIN — Full Platform Governance & Admin Lifecycle
+                    SUPER_ADMIN-Full Platform Governance & Admin Lifecycle
                   </option>
                 </select>
               </div>
@@ -549,14 +549,14 @@ export default function AdminSecurityPage() {
               <button
                 type="button"
                 onClick={() => setShowInviteModal(false)}
-                className="rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#51607A] hover:bg-[#FAF8FF]"
+                className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#575163] hover:bg-[#F7F5F2]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={inviting}
-                className="rounded-xl bg-[#6941F5] px-5 py-2 text-xs font-semibold text-white hover:bg-[#5427D9] disabled:opacity-50"
+                className="rounded-xl bg-[#5F4A8B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#49376F] disabled:opacity-50"
               >
                 {inviting ? "Provisioning..." : "Provision Account"}
               </button>

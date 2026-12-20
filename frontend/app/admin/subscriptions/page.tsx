@@ -111,10 +111,10 @@ export default function AdminSubscriptionsPage() {
             type="button"
             onClick={fetchSubscriptions}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer disabled:opacity-50"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 text-[#6941F5] ${
+              className={`h-3.5 w-3.5 text-[#5F4A8B] ${
                 loading ? "animate-spin" : ""
               }`}
             />
@@ -162,7 +162,7 @@ export default function AdminSubscriptionsPage() {
             setPage(1);
           }}
           aria-label="Filter subscription status"
-          className="h-10 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
         >
           <option value="ALL">All Statuses</option>
           <option value="ACTIVE">Active</option>
@@ -186,11 +186,11 @@ export default function AdminSubscriptionsPage() {
           description="No subscription licenses match your active search or status filter."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#E9E2FF] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E9E2FF] bg-[#FAF8FF] text-[#51607A]">
+                <tr className="border-b border-[#E6E1EC] bg-[#FFFFFF] text-[#575163]">
                   <th className="py-3.5 px-4 font-semibold">Subscription ID</th>
                   <th className="py-3.5 px-4 font-semibold">Candidate</th>
                   <th className="py-3.5 px-4 font-semibold">Plan</th>
@@ -200,20 +200,20 @@ export default function AdminSubscriptionsPage() {
                   <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FAF8FF]">
+              <tbody className="divide-y divide-[#F7F5F2]">
                 {paginatedSubs.map((s) => (
                   <tr
                     key={s.id}
-                    className="transition-colors hover:bg-[#FAF8FF]"
+                    className="transition-colors hover:bg-[#F7F5F2]"
                   >
-                    <td className="py-3.5 px-4 font-mono font-semibold text-[#17143F]">
+                    <td className="py-3.5 px-4 font-mono font-semibold text-[#28252D]">
                       {s.id}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[#17143F]">
+                      <div className="font-semibold text-[#28252D]">
                         {s.user_name}
                       </div>
-                      <div className="font-mono text-[11px] text-[#51607A]">
+                      <div className="font-mono text-[11px] text-[#575163]">
                         {s.user_email}
                       </div>
                     </td>
@@ -223,10 +223,10 @@ export default function AdminSubscriptionsPage() {
                         tone={resolveStatusTone(s.plan)}
                       />
                     </td>
-                    <td className="py-3.5 px-4 text-[#51607A]">
+                    <td className="py-3.5 px-4 text-[#575163]">
                       {new Date(s.start_date).toLocaleDateString("en-IN")}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-[#17143F]">
+                    <td className="py-3.5 px-4 font-semibold text-[#28252D]">
                       {new Date(s.end_date).toLocaleDateString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4">
@@ -243,7 +243,7 @@ export default function AdminSubscriptionsPage() {
                           onClick={() =>
                             setPendingAction({ mode: "extend", sub: s })
                           }
-                          className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                          className="rounded-lg border border-[#CBE3D6] bg-[#ECF5F0] px-2.5 py-1 text-xs font-semibold text-[#287A55] hover:bg-[#ECF5F0] cursor-pointer"
                         >
                           +30 Days
                         </button>
@@ -252,7 +252,7 @@ export default function AdminSubscriptionsPage() {
                           onClick={() =>
                             setPendingAction({ mode: "cancel", sub: s })
                           }
-                          className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                          className="rounded-lg border border-[#F2D2D2]/50 bg-[#FDF0F0] px-2.5 py-1 text-xs font-semibold text-[#B74747] hover:bg-[#FDF0F0] cursor-pointer"
                         >
                           Cancel
                         </button>

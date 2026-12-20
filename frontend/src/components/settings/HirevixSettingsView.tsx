@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -196,12 +196,12 @@ export function HirevixSettingsView() {
 
         <div className="space-y-8">
           {/* Header */}
-          <div className="pb-4 border-b border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pb-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
                 Account Settings
               </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
+              <p className="text-xs sm:text-sm text-ink-600 mt-1 m-0 max-w-2xl">
                 Manage general account information, connected login methods, password recovery, and personal data exports.
               </p>
             </div>
@@ -210,7 +210,7 @@ export function HirevixSettingsView() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Sidebar Navigation (3 cols) */}
             <aside className="lg:col-span-3 space-y-4">
-              <div className="bg-white rounded-[20px] border border-[#E9E2FF] p-3 shadow-2xs space-y-1">
+              <div className="bg-surface rounded-[20px] border border-line p-3 shadow-2xs space-y-1">
                 {sections.map((sec) => {
                   const Icon = sec.icon;
                   const active = activeSection === sec.id;
@@ -221,11 +221,11 @@ export function HirevixSettingsView() {
                       onClick={() => setActiveSection(sec.id)}
                       className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer border-none ${
                         active
-                          ? "bg-[#6941F5] text-white shadow-xs"
-                          : "bg-transparent text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                          ? "bg-primary-600 text-white shadow-xs"
+                          : "bg-transparent text-ink-600 hover:bg-subtle hover:text-ink-950"
                       }`}
                     >
-                      <Icon className={`w-4 h-4 ${active ? "text-white" : "text-[#6941F5]"}`} />
+                      <Icon className={`w-4 h-4 ${active ? "text-white" : "text-primary-600"}`} />
                       <span>{sec.label}</span>
                     </button>
                   );
@@ -233,8 +233,8 @@ export function HirevixSettingsView() {
               </div>
 
               {/* Dedicated Companion Account Links */}
-              <div className="p-4 rounded-[20px] bg-[#FAF8FF] border border-[#E9E2FF] space-y-2 text-xs">
-                <span className="font-bold text-[#17143F] block pb-1">
+              <div className="p-4 rounded-[20px] bg-subtle border border-line space-y-2 text-xs">
+                <span className="font-bold text-ink-950 block pb-1">
                   Related Account Modules
                 </span>
                 {[
@@ -248,9 +248,9 @@ export function HirevixSettingsView() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="flex items-center gap-2 p-2 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 text-[#17143F] hover:text-[#6941F5] font-medium no-underline transition-colors"
+                      className="flex items-center gap-2 p-2 rounded-xl bg-surface border border-line hover:border-primary-400 text-ink-950 hover:text-primary-600 font-medium no-underline transition-colors"
                     >
-                      <LIcon className="w-3.5 h-3.5 text-[#6941F5]" />
+                      <LIcon className="w-3.5 h-3.5 text-primary-600" />
                       <span>{link.label}</span>
                     </Link>
                   );
@@ -259,22 +259,22 @@ export function HirevixSettingsView() {
             </aside>
 
             {/* Right Active Panel (9 cols) */}
-            <div className="lg:col-span-9 bg-white rounded-[20px] border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs space-y-6 text-xs">
+            <div className="lg:col-span-9 bg-surface rounded-[20px] border border-line p-6 sm:p-8 shadow-level-1 space-y-6 text-xs">
               {/* 1. GENERAL ACCOUNT */}
               {activeSection === "general" && (
                 <form onSubmit={handleSaveGeneral} className="space-y-6">
-                  <div className="pb-3 border-b border-[#F0ECFF]">
-                    <h2 className="text-lg font-bold text-[#17143F] m-0">
+                  <div className="pb-3 border-b border-[#E8DFF0]">
+                    <h2 className="text-lg font-bold text-[#28252D] m-0">
                       General Account Information
                     </h2>
-                    <p className="text-xs text-[#51607A] m-0 mt-0.5">
-                      Primary contact identity associated with your Hyrevix session.
+                    <p className="text-xs text-[#575163] m-0 mt-0.5">
+                      Primary contact identity associated with your Hirevix. session.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="font-semibold text-[#17143F]">
+                      <label className="font-semibold text-[#28252D]">
                         Account Display Name
                       </label>
                       <input
@@ -283,12 +283,12 @@ export function HirevixSettingsView() {
                         value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)}
                         placeholder="Enter your name"
-                        className="w-full p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                        className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-semibold text-[#17143F]">
+                      <label className="font-semibold text-[#28252D]">
                         Primary Contact Phone
                       </label>
                       <input
@@ -296,21 +296,21 @@ export function HirevixSettingsView() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Optional contact number"
-                        className="w-full p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                        className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-semibold text-[#17143F]">
+                      <label className="font-semibold text-[#28252D]">
                         Account Email Address
                       </label>
-                      <div className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-[#51607A]">
-                        <Mail className="w-3.5 h-3.5 text-[#6941F5] shrink-0" />
+                      <div className="flex items-center gap-2 p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#575163]">
+                        <Mail className="w-3.5 h-3.5 text-[#5F4A8B] shrink-0" />
                         <span className="truncate flex-1">
                           {userEmail || "Not signed in"}
                         </span>
                         {user?.emailVerified && (
-                          <span className="px-2 py-0.2 rounded-full bg-[#FAF8FF] text-[#10B981] text-[10px] font-bold shrink-0">
+                          <span className="px-2 py-0.2 rounded-full bg-[#FFFFFF] text-[#10B981] text-[10px] font-bold shrink-0">
                             Verified
                           </span>
                         )}
@@ -318,20 +318,20 @@ export function HirevixSettingsView() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-semibold text-[#17143F]">
+                      <label className="font-semibold text-[#28252D]">
                         Account Identifier
                       </label>
-                      <div className="p-2.5 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] font-mono text-[11px] text-[#51607A] truncate">
+                      <div className="p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-mono text-[11px] text-[#575163] truncate">
                         {user?.uid || "Local guest session"}
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-2 flex justify-end border-t border-[#F0ECFF]">
+                  <div className="pt-2 flex justify-end border-t border-[#E8DFF0]">
                     <button
                       type="submit"
                       disabled={savingGeneral}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white font-semibold shadow-xs cursor-pointer border-none disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-semibold shadow-xs cursor-pointer border-none disabled:opacity-50"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>{savingGeneral ? "Saving..." : "Save Account Info"}</span>
@@ -343,18 +343,18 @@ export function HirevixSettingsView() {
               {/* 2. LOGIN & SECURITY */}
               {activeSection === "security" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-[#F0ECFF]">
-                    <h2 className="text-lg font-bold text-[#17143F] m-0">
+                  <div className="pb-3 border-b border-[#E8DFF0]">
+                    <h2 className="text-lg font-bold text-[#28252D] m-0">
                       Login, Authentication &amp; Password
                     </h2>
-                    <p className="text-xs text-[#51607A] m-0 mt-0.5">
+                    <p className="text-xs text-[#575163] m-0 mt-0.5">
                       Connected identity providers and password recovery backed by Firebase Authentication.
                     </p>
                   </div>
 
                   {/* Connected Auth Providers */}
                   <div className="space-y-3">
-                    <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                    <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                       Connected Sign-In Methods
                     </h3>
 
@@ -363,17 +363,17 @@ export function HirevixSettingsView() {
                         {linkedProviders.map((provider, idx) => (
                           <div
                             key={`${provider.providerId}-${idx}`}
-                            className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3"
+                            className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3"
                           >
                             <div>
-                              <div className="font-bold text-[#17143F]">
+                              <div className="font-bold text-[#28252D]">
                                 {formatProviderName(provider.providerId)}
                               </div>
-                              <div className="text-[11px] text-[#51607A]">
+                              <div className="text-[11px] text-[#575163]">
                                 {provider.email || userEmail || "Connected account"}
                               </div>
                             </div>
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF8FF] text-[#10B981] text-[10px] font-bold">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFFFFF] text-[#10B981] text-[10px] font-bold">
                               <CheckCircle2 className="w-3 h-3" />
                               <span>Connected</span>
                             </span>
@@ -381,18 +381,18 @@ export function HirevixSettingsView() {
                         ))}
                       </div>
                     ) : (
-                      <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3">
+                      <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3">
                         <div>
-                          <div className="font-bold text-[#17143F]">
+                          <div className="font-bold text-[#28252D]">
                             No active authenticated provider detected
                           </div>
-                          <div className="text-[11px] text-[#51607A]">
+                          <div className="text-[11px] text-[#575163]">
                             Sign in to link Google, GitHub, Microsoft, or Email credentials.
                           </div>
                         </div>
                         <Link
                           href="/login"
-                          className="px-4 py-1.5 rounded-full bg-[#6941F5] text-white font-semibold no-underline"
+                          className="px-4 py-1.5 rounded-full bg-[#5F4A8B] text-white font-semibold no-underline"
                         >
                           Sign In
                         </Link>
@@ -401,13 +401,13 @@ export function HirevixSettingsView() {
                   </div>
 
                   {/* Password Recovery */}
-                  <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-0.5">
-                      <div className="font-bold text-[#17143F] flex items-center gap-1.5">
-                        <KeyRound className="w-3.5 h-3.5 text-[#6941F5]" />
+                      <div className="font-bold text-[#28252D] flex items-center gap-1.5">
+                        <KeyRound className="w-3.5 h-3.5 text-[#5F4A8B]" />
                         <span>Password Reset &amp; Recovery</span>
                       </div>
-                      <p className="text-[11px] text-[#51607A] m-0">
+                      <p className="text-[11px] text-[#575163] m-0">
                         {userEmail
                           ? `Send an encrypted password reset link to ${userEmail}.`
                           : "Sign in with an email account to request password resets."}
@@ -423,17 +423,17 @@ export function HirevixSettingsView() {
                       type="button"
                       disabled={!userEmail || sendingReset}
                       onClick={handleSendPasswordReset}
-                      className="px-4 py-2 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-semibold cursor-pointer shrink-0 disabled:opacity-50"
+                      className="px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] font-semibold cursor-pointer shrink-0 disabled:opacity-50"
                     >
                       {sendingReset ? "Sending..." : "Send Reset Email"}
                     </button>
                   </div>
 
                   {/* Session Sign Out */}
-                  <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <div className="font-bold text-[#17143F]">Current Session</div>
-                      <div className="text-[11px] text-[#51607A]">
+                      <div className="font-bold text-[#28252D]">Current Session</div>
+                      <div className="text-[11px] text-[#575163]">
                         Sign out of this browser and clear active client tokens.
                       </div>
                     </div>
@@ -443,7 +443,7 @@ export function HirevixSettingsView() {
                         await signOut?.();
                         router.push("/");
                       }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FEF2F2] border border-[#E9E2FF] hover:border-[#DC2626]/30 text-[#DC2626] font-semibold cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#FEF2F2] border border-[#E6E1EC] hover:border-[#DC2626]/30 text-[#DC2626] font-semibold cursor-pointer shrink-0"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       <span>Sign Out</span>
@@ -455,38 +455,38 @@ export function HirevixSettingsView() {
               {/* 3. PRIVACY & DATA CONTROL */}
               {activeSection === "privacy" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-[#F0ECFF]">
-                    <h2 className="text-lg font-bold text-[#17143F] m-0">
+                  <div className="pb-3 border-b border-[#E8DFF0]">
+                    <h2 className="text-lg font-bold text-[#28252D] m-0">
                       Privacy &amp; Data Ownership
                     </h2>
-                    <p className="text-xs text-[#51607A] m-0 mt-0.5">
+                    <p className="text-xs text-[#575163] m-0 mt-0.5">
                       Control passport visibility, export candidate records, or reset local workspace state.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#10B981]/25 space-y-1">
+                  <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#10B981]/25 space-y-1">
                     <div className="font-bold text-[#10B981] flex items-center gap-1.5">
                       <Shield className="w-4 h-4" />
                       <span>Data Protection Standard</span>
                     </div>
-                    <p className="text-[11px] text-[#17143F] m-0 leading-relaxed">
+                    <p className="text-[11px] text-[#28252D] m-0 leading-relaxed">
                       Uploaded resumes and profile attributes are used solely for ATS scoring, job alignment, and career roadmap calculations. Your records are never sold to third-party data brokers.
                     </p>
                   </div>
 
                   {/* Skill Passport Visibility */}
-                  <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <div className="font-bold text-[#17143F]">
+                      <div className="font-bold text-[#28252D]">
                         Skill Passport Public Visibility
                       </div>
-                      <div className="text-[11px] text-[#51607A] mt-0.5">
+                      <div className="text-[11px] text-[#575163] mt-0.5">
                         Manage which projects, credentials, and verified skills appear on your shareable link.
                       </div>
                     </div>
                     <Link
                       href="/career/skill-passport"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white font-semibold no-underline shrink-0"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-semibold no-underline shrink-0"
                     >
                       <span>Manage Passport</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -494,19 +494,19 @@ export function HirevixSettingsView() {
                   </div>
 
                   {/* Cookie & Telemetry Consent Preferences */}
-                  <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold text-[#0F172A]">
+                        <span className="font-bold text-[#28252D]">
                           Cookie &amp; Telemetry Preferences
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[10px] font-mono text-[#475569]">
+                        <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-mono text-[#575163]">
                           Policy v{policyConfig.policyVersion}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#51607A]">
+                      <div className="text-[11px] text-[#575163]">
                         Status:{" "}
-                        <strong className="text-[#0F172A] capitalize">
+                        <strong className="text-[#28252D] capitalize">
                           {consent?.status ? consent.status.replace(/_/g, " ") : "Essential Only"}
                         </strong>{" "}
                         &middot; Functional: {categories.functional ? "On" : "Off"} &middot; Analytics:{" "}
@@ -518,7 +518,7 @@ export function HirevixSettingsView() {
                     <div className="flex items-center gap-2 shrink-0">
                       <Link
                         href="/cookies"
-                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-semibold no-underline"
+                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] font-semibold no-underline"
                       >
                         <span>Policy</span>
                       </Link>
@@ -526,7 +526,7 @@ export function HirevixSettingsView() {
                         type="button"
                         onClick={openPreferences}
                         data-testid="settings-manage-cookies"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white font-semibold cursor-pointer border-none"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white font-semibold cursor-pointer border-none"
                       >
                         <Sliders className="w-3.5 h-3.5" />
                         <span>Manage Cookies</span>
@@ -535,19 +535,19 @@ export function HirevixSettingsView() {
                   </div>
 
                   {/* Export JSON */}
-                  <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <div className="font-bold text-[#17143F]">
+                      <div className="font-bold text-[#28252D]">
                         Export Candidate Workspace Archive
                       </div>
-                      <div className="text-[11px] text-[#51607A] mt-0.5">
+                      <div className="text-[11px] text-[#575163] mt-0.5">
                         Download your career profile, saved jobs, and learning progress as structured JSON.
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={handleExportData}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-semibold cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] font-semibold cursor-pointer shrink-0"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download JSON</span>
@@ -561,7 +561,7 @@ export function HirevixSettingsView() {
                         <div className="font-bold text-[#DC2626]">
                           Clear Local Workspace Caches
                         </div>
-                        <div className="text-[11px] text-[#51607A] mt-0.5">
+                        <div className="text-[11px] text-[#575163] mt-0.5">
                           Clears saved resume drafts, local analysis caches, and saved jobs stored in this browser.
                         </div>
                       </div>
@@ -578,8 +578,8 @@ export function HirevixSettingsView() {
                     </div>
 
                     {confirmClearOpen && (
-                      <div className="p-3.5 rounded-xl bg-white border border-[#DC2626]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div className="flex items-start gap-2 text-[#17143F]">
+                      <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#DC2626]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-start gap-2 text-[#28252D]">
                           <AlertCircle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
                           <span>
                             Confirm clearing local browser drafts and saved jobs? This cannot be undone locally.
@@ -589,7 +589,7 @@ export function HirevixSettingsView() {
                           <button
                             type="button"
                             onClick={() => setConfirmClearOpen(false)}
-                            className="px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-[#51607A] font-semibold cursor-pointer"
+                            className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-semibold cursor-pointer"
                           >
                             Cancel
                           </button>

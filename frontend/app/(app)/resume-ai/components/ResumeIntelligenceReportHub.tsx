@@ -1,9 +1,10 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import {
   FileText,
   CheckCircle2,
@@ -442,34 +443,34 @@ export function ResumeIntelligenceReportHub({
   }, [notDetectedSkills, activeDomain]);
 
   return (
-    <div className="bg-[#FCFBF9] text-[#171717] min-h-screen pb-20 selection:bg-[#EEE9E0] selection:text-[#6941F5]">
+    <div className="bg-[#FFFFFF] text-[#171717] min-h-screen pb-20 selection:bg-[#F7F5F2] selection:text-[#5F4A8B]">
       
       {/* ── HEADER CONTAINER (Expansive Full-Width Luxury Grid) ── */}
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pt-8 pb-6">
         
         {/* ── A. HEADER (ENTERPRISE-GRADE CLEAN WHITE SURFACE) ── */}
-        <section className="rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs bg-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section className="rounded-2xl border border-[#E6E1EC] p-6 sm:p-8 shadow-xs bg-[#FFFFFF] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#17143F] bg-navy-50 px-3 py-1 rounded-full border border-slate-200">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#28252D] bg-[#E8DFF0] px-3 py-1 rounded-full border border-[#E6E1EC]/35">
                 Resume Intelligence Report
               </span>
-              <span className="text-[#6B6585]">·</span>
-              <span className="text-xs text-[#6B6585] font-mono">CONFIDENTIAL ANALYSIS</span>
+              <span className="text-[#7E778B]">·</span>
+              <span className="text-xs text-[#7E778B] font-mono">CONFIDENTIAL ANALYSIS</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold font-serif text-navy-900 tracking-tight mb-2">
               Resume Analysis
             </h1>
-            <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#6B6585] font-medium">
-              <span className="font-semibold text-navy-900 bg-[#FAF8FF] px-2.5 py-1 rounded-md border border-slate-200">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#7E778B] font-medium">
+              <span className="font-semibold text-navy-900 bg-[#FFFFFF] px-2.5 py-1 rounded-md border border-[#E6E1EC]">
                 📄 {fileName}
               </span>
               <span>•</span>
-              <span className="font-semibold text-[#5B3FD9] bg-[#FAF8FF] px-2.5 py-1 rounded-md border border-[#DDD6FE]">
+              <span className="font-semibold text-[#5F4A8B] bg-[#FFFFFF] px-2.5 py-1 rounded-md border border-[#E6E1EC]">
                 🏷️ Domain: <strong>{activeDomain.name}</strong>
               </span>
               <span>•</span>
-              <span className="text-navy-900 bg-[#FAF8FF] px-2.5 py-1 rounded-md border border-slate-200">
+              <span className="text-navy-900 bg-[#FFFFFF] px-2.5 py-1 rounded-md border border-[#E6E1EC]">
                 🎯 Track: <strong>{activeDomain.targetRoles.bestFit}</strong>
               </span>
               <span>•</span>
@@ -483,14 +484,14 @@ export function ResumeIntelligenceReportHub({
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={() => window.print()}
-              className="px-4 py-2 rounded-lg border border-[#E7E3F5] bg-white hover:bg-[#FAF8FF] text-navy-900 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+              className="px-4 py-2 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-navy-900 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
             >
               <Download size={14} />
               <span>Download Report</span>
             </button>
             <button
               onClick={onReUpload}
-              className="px-4 py-2 rounded-lg border border-[#E7E3F5] bg-white hover:bg-[#FAF8FF] text-navy-900 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+              className="px-4 py-2 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-navy-900 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
             >
               <RotateCcw size={14} />
               <span>Re-analyze</span>
@@ -501,80 +502,80 @@ export function ResumeIntelligenceReportHub({
         {/* ── FIVE CORE BENCHMARK METRICS STRIP ── */}
         <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 mt-6">
           {/* 1. Resume Health */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E7E3F5] transition-colors">
-            <div className="flex items-center justify-between text-[11px] text-[#6B6585] font-bold tracking-wider mb-2">
+          <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E6E1EC] transition-colors">
+            <div className="flex items-center justify-between text-[11px] text-[#7E778B] font-bold tracking-wider mb-2">
               <span>RESUME HEALTH</span>
               <span className={`w-2.5 h-2.5 rounded-full ${overallHealth >= 80 ? 'bg-[#10B981]' : overallHealth >= 60 ? 'bg-[#0D9488]' : overallHealth >= 40 ? 'bg-[#F59E0B]' : 'bg-[#DC2626]'}`} />
             </div>
             <div className="flex items-baseline gap-1 my-1">
               <span className={`text-3xl font-black font-mono tracking-tight ${overallHealth >= 80 ? 'text-[#10B981]' : overallHealth >= 60 ? 'text-[#0D9488]' : overallHealth >= 40 ? 'text-[#F59E0B]' : 'text-[#DC2626]'}`}>{overallHealth}</span>
-              <span className="text-xs text-[#6B6585] font-bold">/ 100</span>
+              <span className="text-xs text-[#7E778B] font-bold">/ 100</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] font-semibold pt-2 border-t border-slate-200">
-              <span className="text-[#6B6585]">Overall Standing</span>
-              <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold ${overallHealth >= 80 ? 'bg-[#FAF8FF] border-[#ECFDF5] text-[#16A34A]' : overallHealth >= 60 ? 'bg-[#FAF8FF] border-[#ECFDF5] text-[#0D9488]' : 'bg-[#FAF8FF] border-[#FDE68A] text-[#D97706]'}`}>
+            <div className="mt-2 flex items-center justify-between text-[11px] font-semibold pt-2 border-t border-[#E6E1EC]">
+              <span className="text-[#7E778B]">Overall Standing</span>
+              <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold ${overallHealth >= 80 ? 'bg-[#FFFFFF] border-[#ECFDF5] text-[#16A34A]' : overallHealth >= 60 ? 'bg-[#FFFFFF] border-[#ECFDF5] text-[#0D9488]' : 'bg-[#FFFFFF] border-[#E6E1EC]/35 text-[#5F4A8B]'}`}>
                 {overallHealth >= 80 ? 'Strong' : overallHealth >= 60 ? 'Good' : 'Needs Work'}
               </span>
             </div>
           </div>
 
           {/* 2. Information Preservation */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E7E3F5] transition-colors">
-            <div className="flex items-center justify-between text-[11px] text-[#6B6585] font-bold tracking-wider mb-2">
+          <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E6E1EC] transition-colors">
+            <div className="flex items-center justify-between text-[11px] text-[#7E778B] font-bold tracking-wider mb-2">
               <span>INFO PRESERVATION</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4F46E5]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#5F4A8B]" />
             </div>
             <div className="flex items-baseline gap-1 my-1">
               <span className="text-3xl font-black text-navy-900 font-mono tracking-tight">{informationPreservationRate}%</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-[#5B3FD9] font-semibold pt-2 border-t border-slate-200">
-              <span className="text-[#6B6585]">Provenance Intact</span>
-              <span className="bg-[#FAF8FF] px-2 py-0.5 rounded-md border border-[#DDD6FE] text-[10px] font-bold text-[#5B3FD9]">Zero Loss</span>
+            <div className="mt-2 flex items-center justify-between text-[11px] text-[#5F4A8B] font-semibold pt-2 border-t border-[#E6E1EC]">
+              <span className="text-[#7E778B]">Provenance Intact</span>
+              <span className="bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#E6E1EC] text-[10px] font-bold text-[#5F4A8B]">Zero Loss</span>
             </div>
           </div>
 
           {/* 3. Parsing Confidence */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E7E3F5] transition-colors">
-            <div className="flex items-center justify-between text-[11px] text-[#6B6585] font-bold tracking-wider mb-2">
+          <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E6E1EC] transition-colors">
+            <div className="flex items-center justify-between text-[11px] text-[#7E778B] font-bold tracking-wider mb-2">
               <span>PARSING CONFIDENCE</span>
               <span className="w-2.5 h-2.5 rounded-full bg-[#0D9488]" />
             </div>
             <div className="flex items-baseline gap-1 my-1">
               <span className="text-3xl font-black text-navy-900 font-mono tracking-tight">{parsingConfidence}%</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-[#0D9488] font-semibold pt-2 border-t border-slate-200">
-              <span className="text-[#6B6585]">Layout & OCR</span>
-              <span className="bg-[#FAF8FF] px-2 py-0.5 rounded-md border border-[#ECFDF5] text-[10px] font-bold text-[#0D9488]">High Quality</span>
+            <div className="mt-2 flex items-center justify-between text-[11px] text-[#0D9488] font-semibold pt-2 border-t border-[#E6E1EC]">
+              <span className="text-[#7E778B]">Layout & OCR</span>
+              <span className="bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#ECFDF5] text-[10px] font-bold text-[#0D9488]">High Quality</span>
             </div>
           </div>
 
           {/* 4. ATS Compatibility */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E7E3F5] transition-colors">
-            <div className="flex items-center justify-between text-[11px] text-[#6B6585] font-bold tracking-wider mb-2">
+          <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E6E1EC] transition-colors">
+            <div className="flex items-center justify-between text-[11px] text-[#7E778B] font-bold tracking-wider mb-2">
               <span>ATS COMPATIBILITY</span>
               <span className={`w-2.5 h-2.5 rounded-full ${atsScore >= 80 ? 'bg-[#10B981]' : atsScore >= 60 ? 'bg-[#0D9488]' : 'bg-[#F59E0B]'}`} />
             </div>
             <div className="flex items-baseline gap-1 my-1">
               <span className={`text-3xl font-black font-mono tracking-tight ${atsScore >= 80 ? 'text-[#10B981]' : atsScore >= 60 ? 'text-[#0D9488]' : 'text-[#F59E0B]'}`}>{atsScore}%</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] font-semibold pt-2 border-t border-slate-200">
-              <span className="text-[#6B6585]">Standard Naming</span>
-              <span className="bg-[#FAF8FF] px-2 py-0.5 rounded-md border border-[#ECFDF5] text-[10px] font-bold text-[#16A34A]">Low Risk</span>
+            <div className="mt-2 flex items-center justify-between text-[11px] font-semibold pt-2 border-t border-[#E6E1EC]">
+              <span className="text-[#7E778B]">Standard Naming</span>
+              <span className="bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#ECFDF5] text-[10px] font-bold text-[#16A34A]">Low Risk</span>
             </div>
           </div>
 
           {/* 5. Content Quality */}
-          <div className="col-span-2 sm:col-span-1 bg-white rounded-2xl border border-slate-200 p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E7E3F5] transition-colors">
-            <div className="flex items-center justify-between text-[11px] text-[#6B6585] font-bold tracking-wider mb-2">
+          <div className="col-span-2 sm:col-span-1 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4.5 shadow-xs flex flex-col justify-between hover:border-[#E6E1EC] transition-colors">
+            <div className="flex items-center justify-between text-[11px] text-[#7E778B] font-bold tracking-wider mb-2">
               <span>CONTENT QUALITY</span>
               <span className={`w-2.5 h-2.5 rounded-full ${contentScore >= 80 ? 'bg-[#10B981]' : contentScore >= 60 ? 'bg-[#0D9488]' : 'bg-[#F59E0B]'}`} />
             </div>
             <div className="flex items-baseline gap-1 my-1">
               <span className={`text-3xl font-black font-mono tracking-tight ${contentScore >= 80 ? 'text-[#10B981]' : contentScore >= 60 ? 'text-[#0D9488]' : 'text-[#F59E0B]'}`}>{contentScore}%</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] font-semibold pt-2 border-t border-slate-200">
-              <span className="text-[#6B6585]">Scope Impact</span>
-              <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold ${contentScore >= 80 ? 'bg-[#FAF8FF] border-[#ECFDF5] text-[#16A34A]' : contentScore >= 60 ? 'bg-[#FAF8FF] border-[#ECFDF5] text-[#0D9488]' : 'bg-[#FAF8FF] border-[#FDE68A] text-[#D97706]'}`}>
+            <div className="mt-2 flex items-center justify-between text-[11px] font-semibold pt-2 border-t border-[#E6E1EC]">
+              <span className="text-[#7E778B]">Scope Impact</span>
+              <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold ${contentScore >= 80 ? 'bg-[#FFFFFF] border-[#ECFDF5] text-[#16A34A]' : contentScore >= 60 ? 'bg-[#FFFFFF] border-[#ECFDF5] text-[#0D9488]' : 'bg-[#FFFFFF] border-[#E6E1EC]/35 text-[#5F4A8B]'}`}>
                 {contentScore >= 80 ? 'Strong' : contentScore >= 60 ? 'Refining' : 'Actionable'}
               </span>
             </div>
@@ -585,7 +586,7 @@ export function ResumeIntelligenceReportHub({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
           
           {/* Hero Score (7 Cols) */}
-          <section className="lg:col-span-7 bg-white rounded-2xl border border-[#E7E3E3] p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+          <section className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs flex flex-col justify-between">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-[#E7E3E3]/60">
               {/* Circular Progress & Overall Score */}
               <div className="flex items-center gap-5">
@@ -623,12 +624,12 @@ export function ResumeIntelligenceReportHub({
 
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-bold text-slate-900">Resume Health Score</span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="text-sm font-bold text-[#28252D]">Resume Health Score</span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                       Good Foundation
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed max-w-md">
+                  <p className="text-xs text-[#7E778B] leading-relaxed max-w-md">
                     &ldquo;Your resume has a strong foundation with opportunities to improve measurable impact, keyword coverage, and professional positioning.&rdquo;
                   </p>
                 </div>
@@ -638,25 +639,25 @@ export function ResumeIntelligenceReportHub({
             {/* 4 Score Breakdown Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5">
               <div>
-                <span className="text-[11px] font-semibold text-slate-500 block mb-1">ATS Compatibility</span>
-                <span className="text-xl font-bold text-slate-900 font-mono">{atsScore}%</span>
+                <span className="text-[11px] font-semibold text-[#7E778B] block mb-1">ATS Compatibility</span>
+                <span className="text-xl font-bold text-[#28252D] font-mono">{atsScore}%</span>
               </div>
               <div>
-                <span className="text-[11px] font-semibold text-slate-500 block mb-1">Content Quality</span>
-                <span className="text-xl font-bold text-slate-900 font-mono">{contentScore}%</span>
+                <span className="text-[11px] font-semibold text-[#7E778B] block mb-1">Content Quality</span>
+                <span className="text-xl font-bold text-[#28252D] font-mono">{contentScore}%</span>
               </div>
               <div>
-                <span className="text-[11px] font-semibold text-slate-500 block mb-1">Job Readiness</span>
-                <span className="text-xl font-bold text-slate-900 font-mono">{jobReadiness}%</span>
+                <span className="text-[11px] font-semibold text-[#7E778B] block mb-1">Job Readiness</span>
+                <span className="text-xl font-bold text-[#28252D] font-mono">{jobReadiness}%</span>
               </div>
               <div>
-                <span className="text-[11px] font-semibold text-slate-500 block mb-1">Job Match</span>
+                <span className="text-[11px] font-semibold text-[#7E778B] block mb-1">Job Match</span>
                 {targetJobTitle ? (
-                  <span className="text-xl font-bold text-blue-600 font-mono">82%</span>
+                  <span className="text-xl font-bold text-[#5F4A8B] font-mono">82%</span>
                 ) : (
                   <Link
                     href="/jobs"
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-800 underline block leading-tight mt-1"
+                    className="text-xs font-semibold text-[#5F4A8B] hover:text-[#5F4A8B] underline block leading-tight mt-1"
                   >
                     Select a job to compare
                   </Link>
@@ -666,43 +667,43 @@ export function ResumeIntelligenceReportHub({
           </section>
 
           {/* Quick Insights (5 Cols) */}
-          <section className="lg:col-span-5 bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs flex flex-col justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+          <section className="lg:col-span-5 bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#7E778B] mb-4">
               Quick Insights
             </h2>
             <div className="grid grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-100">
-                <span className="text-2xl font-black text-amber-700 block font-mono">
+                <span className="text-2xl font-black text-[#5F4A8B] block font-mono">
                   {priorityCount}
                 </span>
-                <span className="text-xs font-semibold text-amber-900 mt-1 block">
+                <span className="text-xs font-semibold text-[#5F4A8B] mt-1 block">
                   Priority Improvements
                 </span>
               </div>
 
               <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                <span className="text-2xl font-black text-emerald-700 block font-mono">
+                <span className="text-2xl font-black text-[#287A55] block font-mono">
                   {strengthsCount}
                 </span>
-                <span className="text-xs font-semibold text-emerald-900 mt-1 block">
+                <span className="text-xs font-semibold text-[#287A55] mt-1 block">
                   Strengths Detected
                 </span>
               </div>
 
               <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
-                <span className="text-2xl font-black text-blue-700 block font-mono">
+                <span className="text-2xl font-black text-[#5F4A8B] block font-mono">
                   {parsingConfidence}%
                 </span>
-                <span className="text-xs font-semibold text-blue-900 mt-1 block">
+                <span className="text-xs font-semibold text-[#5F4A8B] mt-1 block">
                   Parsing Confidence
                 </span>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-2xl font-black text-slate-800 block font-mono">
+              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                <span className="text-2xl font-black text-[#575163] block font-mono">
                   {detectedSkills.length}
                 </span>
-                <span className="text-xs font-semibold text-slate-700 mt-1 block">
+                <span className="text-xs font-semibold text-[#575163] mt-1 block">
                   Relevant Keywords
                 </span>
               </div>
@@ -711,10 +712,10 @@ export function ResumeIntelligenceReportHub({
         </div>
 
         {/* ── D. TOP IMPROVEMENTS ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
           <div className="mb-5">
-            <h2 className="text-lg font-bold text-slate-900 tracking-tight">Priority Improvements</h2>
-            <p className="text-xs text-slate-500 mt-0.5">Focus on these changes first.</p>
+            <h2 className="text-lg font-bold text-[#28252D] tracking-tight">Priority Improvements</h2>
+            <p className="text-xs text-[#7E778B] mt-0.5">Focus on these changes first.</p>
           </div>
 
           <div className="space-y-3">
@@ -723,28 +724,28 @@ export function ResumeIntelligenceReportHub({
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-slate-200 overflow-hidden transition-colors hover:border-slate-300"
+                  className="rounded-xl border border-[#E6E1EC] overflow-hidden transition-colors hover:border-[#E6E1EC]"
                 >
                   <div
                     onClick={() => setExpandedImprovement(isExpanded ? null : idx)}
-                    className="p-4 flex items-center justify-between cursor-pointer bg-slate-50/50 hover:bg-slate-50 transition-colors"
+                    className="p-4 flex items-center justify-between cursor-pointer bg-slate-50/50 hover:bg-[#FFFFFF] transition-colors"
                   >
                     <div className="flex items-center gap-3.5">
-                      <span className="text-xs font-mono font-bold text-slate-400">{item.id}</span>
+                      <span className="text-xs font-mono font-bold text-[#7E778B]">{item.id}</span>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-slate-900">{item.title}</span>
+                          <span className="text-xs font-bold text-[#28252D]">{item.title}</span>
                           <span
                             className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
                               item.impact === "HIGH"
-                                ? "bg-red-50 text-red-700 border border-red-200"
-                                : "bg-amber-50 text-amber-700 border border-amber-200"
+                                ? "bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50"
+                                : "bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35"
                             }`}
                           >
                             {item.impact}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-500 mt-0.5">{item.description}</p>
+                        <p className="text-xs text-[#7E778B] mt-0.5">{item.description}</p>
                       </div>
                     </div>
 
@@ -754,7 +755,7 @@ export function ResumeIntelligenceReportHub({
                           e.stopPropagation();
                           handleSelectFinding(item.sectionKey);
                         }}
-                        className="px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold border border-blue-200 cursor-pointer"
+                        className="px-3 py-1 rounded-lg bg-[#E8DFF0] hover:bg-[#E8DFF0] text-[#5F4A8B] text-xs font-semibold border border-[#E6E1EC] cursor-pointer"
                       >
                         {item.action}
                       </button>
@@ -763,7 +764,7 @@ export function ResumeIntelligenceReportHub({
                   </div>
 
                   {isExpanded && (
-                    <div className="p-4 bg-white border-t border-slate-100 text-xs text-slate-600 leading-relaxed space-y-2">
+                    <div className="p-4 bg-[#FFFFFF] border-t border-[#E6E1EC] text-xs text-[#7E778B] leading-relaxed space-y-2">
                       <p>{item.detail}</p>
                       <div className="pt-2 flex items-center justify-end">
                         <button
@@ -771,7 +772,7 @@ export function ResumeIntelligenceReportHub({
                             syncAnalysisToResumeBuilder(data, rawResumeText);
                             router.push("/resume/builder");
                           }}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-transparent border-none cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5F4A8B] hover:text-[#5F4A8B] bg-transparent border-none cursor-pointer"
                         >
                           <span>Open in Resume Forge Editor</span>
                           <ArrowRight size={12} />
@@ -789,29 +790,29 @@ export function ResumeIntelligenceReportHub({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
           
           {/* E. ATS Report (5 Cols) */}
-          <section className="lg:col-span-5 bg-white rounded-2xl border border-[#E5E2DC] p-6 shadow-xs flex flex-col justify-between">
+          <section className="lg:col-span-5 bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 shadow-xs flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">ATS Compatibility</h2>
-                  <p className="text-xs text-slate-400">Deterministic parser simulation</p>
+                  <h2 className="text-base font-bold text-[#28252D]">ATS Compatibility</h2>
+                  <p className="text-xs text-[#7E778B]">Deterministic parser simulation</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-xl font-black text-slate-900 font-mono">{atsScore}</span>
-                  <span className="text-xs text-slate-400"> / 100</span>
+                  <span className="text-xl font-black text-[#28252D] font-mono">{atsScore}</span>
+                  <span className="text-xs text-[#7E778B]"> / 100</span>
                 </div>
               </div>
 
-              <div className="space-y-2 border-t border-slate-100 pt-3">
+              <div className="space-y-2 border-t border-[#E6E1EC] pt-3">
                 {atsChecks.map((chk) => (
                   <div
                     key={chk.label}
                     className="flex items-center justify-between py-1.5 border-b border-slate-50 text-xs"
                   >
-                    <span className="text-slate-600 font-medium">{chk.label}</span>
+                    <span className="text-[#7E778B] font-medium">{chk.label}</span>
                     <span
                       className={`font-semibold ${
-                        chk.safe ? "text-emerald-700" : "text-amber-700 font-bold"
+                        chk.safe ? "text-[#287A55]" : "text-[#5F4A8B] font-bold"
                       }`}
                     >
                       {chk.status}
@@ -821,16 +822,16 @@ export function ResumeIntelligenceReportHub({
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400 leading-normal pt-4 mt-4 border-t border-slate-100 italic">
+            <p className="text-[11px] text-[#7E778B] leading-normal pt-4 mt-4 border-t border-[#E6E1EC] italic">
               &ldquo;ATS compatibility measures how reliably resume content can be parsed and interpreted. It does not guarantee hiring outcomes.&rdquo;
             </p>
           </section>
 
           {/* F. Content Quality (7 Cols) */}
-          <section className="lg:col-span-7 bg-white rounded-2xl border border-[#E5E2DC] p-6 shadow-xs">
+          <section className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 shadow-xs">
             <div className="mb-4">
-              <h2 className="text-base font-bold text-slate-900">Content Quality</h2>
-              <p className="text-xs text-slate-400">Deep structural breakdown across key sections</p>
+              <h2 className="text-base font-bold text-[#28252D]">Content Quality</h2>
+              <p className="text-xs text-[#7E778B]">Deep structural breakdown across key sections</p>
             </div>
 
             <div className="space-y-3">
@@ -839,45 +840,45 @@ export function ResumeIntelligenceReportHub({
                 return (
                   <div
                     key={row.id}
-                    className="rounded-xl border border-slate-200 overflow-hidden transition-colors"
+                    className="rounded-xl border border-[#E6E1EC] overflow-hidden transition-colors"
                   >
                     <div
                       onClick={() => setExpandedContentRow(isExpanded ? null : row.id)}
-                      className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-50"
+                      className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-[#FFFFFF]"
                     >
                       <div className="flex-1 pr-4">
-                        <div className="flex items-center justify-between text-xs font-bold text-slate-900 mb-1.5">
+                        <div className="flex items-center justify-between text-xs font-bold text-[#28252D] mb-1.5">
                           <span>{row.name}</span>
-                          <span className="font-mono text-slate-700">{row.score}%</span>
+                          <span className="font-mono text-[#575163]">{row.score}%</span>
                         </div>
-                        <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-[#FFFFFF] rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               row.score >= 85
                                 ? "bg-emerald-600"
                                 : row.score >= 70
-                                ? "bg-blue-600"
+                                ? "bg-forest-900"
                                 : "bg-amber-500"
                             }`}
                             style={{ width: `${row.score}%` }}
                           />
                         </div>
                       </div>
-                      <div className="text-slate-400 shrink-0">
+                      <div className="text-[#7E778B] shrink-0">
                         {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                       </div>
                     </div>
 
                     {isExpanded && (
-                      <div className="p-3.5 bg-slate-50 border-t border-slate-100 text-xs space-y-2">
+                      <div className="p-3.5 bg-[#FFFFFF] border-t border-[#E6E1EC] text-xs space-y-2">
                         {row.strengths.map((str, i) => (
-                          <div key={i} className="flex items-center gap-2 text-emerald-800 font-medium">
+                          <div key={i} className="flex items-center gap-2 text-[#287A55] font-medium">
                             <CheckCircle2 size={13} className="text-emerald-600 shrink-0" />
                             <span>{str}</span>
                           </div>
                         ))}
                         {row.warning && (
-                          <div className="flex items-center gap-2 text-amber-800 font-medium">
+                          <div className="flex items-center gap-2 text-[#5F4A8B] font-medium">
                             <AlertTriangle size={13} className="text-amber-600 shrink-0" />
                             <span>{row.warning}</span>
                           </div>
@@ -888,7 +889,7 @@ export function ResumeIntelligenceReportHub({
                               syncAnalysisToResumeBuilder(data, rawResumeText);
                               router.push(`/resume/builder?tool=${row.id}`);
                             }}
-                            className="px-3 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-1 border-none cursor-pointer"
+                            className="px-3 py-1 rounded-md bg-forest-900 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-1 border-none cursor-pointer"
                           >
                             <Sparkles size={12} />
                             <span>Improve with AI</span>
@@ -904,17 +905,17 @@ export function ResumeIntelligenceReportHub({
         </div>
 
         {/* ── G. KEYWORD INTELLIGENCE ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Keyword Intelligence</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-bold text-[#28252D]">Keyword Intelligence</h2>
+              <p className="text-xs text-[#7E778B] mt-0.5">
                 Exact match calibration against target engineering & industry roles
               </p>
             </div>
             <button
               onClick={() => setConfirmModalOpen(true)}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-xs cursor-pointer border-none"
+              className="px-4 py-2 rounded-xl bg-forest-900 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-xs cursor-pointer border-none"
             >
               <Check size={14} />
               <span>Review & Confirm</span>
@@ -924,7 +925,7 @@ export function ResumeIntelligenceReportHub({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Detected */}
             <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100">
-              <span className="text-xs font-bold text-emerald-900 uppercase tracking-wider block mb-3 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-[#287A55] uppercase tracking-wider block mb-3 flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-emerald-600" />
                 Detected in Resume
               </span>
@@ -934,7 +935,7 @@ export function ResumeIntelligenceReportHub({
                   return (
                     <span
                       key={`${label}-${idx}`}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-950 font-semibold text-xs shadow-2xs"
+                      className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#CBE3D6] text-emerald-950 font-semibold text-xs shadow-2xs"
                     >
                       ✓ {label}
                     </span>
@@ -944,8 +945,8 @@ export function ResumeIntelligenceReportHub({
             </div>
 
             {/* Not Detected */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-3 flex items-center gap-1.5">
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+              <span className="text-xs font-bold text-[#575163] uppercase tracking-wider block mb-3 flex items-center gap-1.5">
                 <AlertTriangle size={14} className="text-amber-500" />
                 Not Detected in Resume
               </span>
@@ -955,14 +956,14 @@ export function ResumeIntelligenceReportHub({
                   return (
                     <span
                       key={`${label}-${idx}`}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-medium"
+                      className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] text-xs font-medium"
                     >
                       {label}
                     </span>
                   );
                 })}
               </div>
-              <p className="text-[11.5px] text-slate-500 italic leading-relaxed">
+              <p className="text-[11.5px] text-[#7E778B] italic leading-relaxed">
                 &ldquo;Docker was not detected in the resume. Not detected does not necessarily mean you do not have this skill.&rdquo;
               </p>
             </div>
@@ -970,31 +971,31 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── H. RESUME SECTION ANALYSIS ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
           <div className="mb-4">
-            <h2 className="text-base font-bold text-slate-900">Resume Section Analysis</h2>
-            <p className="text-xs text-slate-500 mt-0.5">Comprehensive audit per standard resume section</p>
+            <h2 className="text-base font-bold text-[#28252D]">Resume Section Analysis</h2>
+            <p className="text-xs text-[#7E778B] mt-0.5">Comprehensive audit per standard resume section</p>
           </div>
 
-          <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+          <div className="divide-y divide-[#E6E1EC] border border-[#E6E1EC] rounded-xl overflow-hidden">
             {sectionAnalysisRows.map((sec) => {
               const isExpanded = expandedSectionRow === sec.id;
               return (
-                <div key={sec.id} className="bg-white">
+                <div key={sec.id} className="bg-[#FFFFFF]">
                   <div
                     onClick={() => setExpandedSectionRow(isExpanded ? null : sec.id)}
-                    className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors"
+                    className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-[#FFFFFF] transition-colors"
                   >
                     <div className="flex items-center gap-4">
-                      <span className="text-xs font-bold text-slate-900 w-28">{sec.name}</span>
-                      <span className="text-xs font-mono font-bold text-slate-700 w-12">{sec.score}%</span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">
+                      <span className="text-xs font-bold text-[#28252D] w-28">{sec.name}</span>
+                      <span className="text-xs font-mono font-bold text-[#575163] w-12">{sec.score}%</span>
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFFFFF] text-[#575163]">
                         {sec.status}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-[#7E778B]">
                         {sec.issues === 0 ? "0 issues" : `${sec.issues} finding`}
                       </span>
                       {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -1002,14 +1003,14 @@ export function ResumeIntelligenceReportHub({
                   </div>
 
                   {isExpanded && (
-                    <div className="p-4 bg-slate-50 border-t border-slate-100 text-xs text-slate-600 leading-relaxed flex items-center justify-between">
+                    <div className="p-4 bg-[#FFFFFF] border-t border-[#E6E1EC] text-xs text-[#7E778B] leading-relaxed flex items-center justify-between">
                       <p className="max-w-2xl">{sec.text}</p>
                       <button
                         onClick={() => {
                           syncAnalysisToResumeBuilder(data, rawResumeText);
                           router.push("/resume/builder");
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold cursor-pointer shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] text-xs font-semibold cursor-pointer shrink-0"
                       >
                         Edit in Builder
                       </button>
@@ -1021,7 +1022,7 @@ export function ResumeIntelligenceReportHub({
           </div>
         </section>
 
-        {/* ── LIVE ORIGINAL VS HYREVIX COMPARISON WORKSPACE (KEY DIFFERENTIATOR) ── */}
+        {/* ── LIVE ORIGINAL VS Hirevix. COMPARISON WORKSPACE (KEY DIFFERENTIATOR) ── */}
         <section className="mt-8">
           <LiveOriginalVsHirevixWorkspace
             candidateName={candidateName}
@@ -1036,11 +1037,11 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── I. RESUME PREVIEW + AI REVIEW (Two-Column Workspace) ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Resume Preview & AI Review</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-bold text-[#28252D]">Resume Preview & AI Review</h2>
+              <p className="text-xs text-[#7E778B] mt-0.5">
                 Click any finding to inspect and highlight the location on the live document
               </p>
             </div>
@@ -1048,26 +1049,26 @@ export function ResumeIntelligenceReportHub({
             {/* Toolbar for Zoom & Search */}
             <div className="flex items-center gap-2">
               <div className="relative">
-                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#7E778B]" />
                 <input
                   type="text"
                   value={previewSearch}
                   onChange={(e) => setPreviewSearch(e.target.value)}
                   placeholder="Find in text..."
-                  className="pl-7 pr-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-800 outline-none w-32 focus:w-44 transition-all"
+                  className="pl-7 pr-2.5 py-1 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-[#575163] outline-none w-32 focus:w-44 transition-all"
                 />
               </div>
               <button
                 onClick={() => setPreviewZoom((z) => Math.max(z - 10, 70))}
-                className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#E6E1EC] hover:bg-[#FFFFFF] text-[#7E778B] cursor-pointer"
                 title="Zoom Out"
               >
                 <ZoomOut size={14} />
               </button>
-              <span className="text-xs font-mono text-slate-500 w-10 text-center">{previewZoom}%</span>
+              <span className="text-xs font-mono text-[#7E778B] w-10 text-center">{previewZoom}%</span>
               <button
                 onClick={() => setPreviewZoom((z) => Math.min(z + 10, 140))}
-                className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#E6E1EC] hover:bg-[#FFFFFF] text-[#7E778B] cursor-pointer"
                 title="Zoom In"
               >
                 <ZoomIn size={14} />
@@ -1080,16 +1081,16 @@ export function ResumeIntelligenceReportHub({
             {/* LEFT: Actual Resume Rendering Canvas (7 Cols) */}
             <div
               ref={previewCanvasRef}
-              className="lg:col-span-7 bg-[#E7E3F5] rounded-xl border border-slate-200 p-4 sm:p-6 overflow-y-auto max-h-[600px] flex justify-center shadow-inner"
+              className="lg:col-span-7 bg-[#E8DFF0] rounded-xl border border-[#E6E1EC] p-4 sm:p-6 overflow-y-auto max-h-[600px] flex justify-center shadow-inner"
             >
               <div
                 style={{ transform: `scale(${previewZoom / 100})`, transformOrigin: "top center" }}
-                className="w-full max-w-[560px] bg-white rounded-lg shadow-lg border border-slate-200 p-8 text-[#0F172A] font-sans text-xs space-y-5 transition-transform"
+                className="w-full max-w-[560px] bg-[#FFFFFF] rounded-lg shadow-lg border border-[#E6E1EC] p-8 text-[#28252D] font-sans text-xs space-y-5 transition-transform"
               >
                 {/* Header */}
-                <div className="text-center pb-4 border-b border-slate-200">
-                  <h3 className="text-lg font-black tracking-tight text-slate-900">{candidateName}</h3>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                <div className="text-center pb-4 border-b border-[#E6E1EC]">
+                  <h3 className="text-lg font-black tracking-tight text-[#28252D]">{candidateName}</h3>
+                  <p className="text-[11px] text-[#7E778B] mt-1">
                     {candidateEmail} · {candidatePhone} · {candidateLocation}
                   </p>
                 </div>
@@ -1099,14 +1100,14 @@ export function ResumeIntelligenceReportHub({
                   id="preview-section-summary"
                   className={`p-2 rounded transition-colors ${
                     activeHighlightSection === "summary"
-                      ? "bg-amber-100/70 border border-amber-300 ring-2 ring-amber-400"
+                      ? "bg-amber-100/70 border border-[#E6E1EC]/35 ring-2 ring-amber-400"
                       : ""
                   }`}
                 >
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-blue-700 border-b border-blue-100 pb-1 mb-1.5">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#5F4A8B] border-b border-blue-100 pb-1 mb-1.5">
                     Professional Summary
                   </h4>
-                  <p className="text-[11px] text-slate-700 leading-relaxed">
+                  <p className="text-[11px] text-[#575163] leading-relaxed">
                     Innovative AI & Software Engineer with verified experience building scalable machine learning pipelines, RESTful APIs, and full-stack distributed systems. Demonstrated history designing high-throughput data models with Python and SQL.
                   </p>
                 </div>
@@ -1116,20 +1117,20 @@ export function ResumeIntelligenceReportHub({
                   id="preview-section-experience"
                   className={`p-2 rounded transition-colors ${
                     activeHighlightSection === "experience"
-                      ? "bg-blue-100/70 border border-blue-300 ring-2 ring-blue-400"
+                      ? "bg-blue-100/70 border border-[#E6E1EC] ring-2 ring-blue-400"
                       : ""
                   }`}
                 >
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-blue-700 border-b border-blue-100 pb-1 mb-1.5">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#5F4A8B] border-b border-blue-100 pb-1 mb-1.5">
                     Work Experience
                   </h4>
                   <div className="space-y-3">
                     <div>
                       <div className="flex justify-between text-[11px] font-bold">
                         <span>AI Software Engineer - TechCorp</span>
-                        <span className="text-slate-400 font-normal">2023 - Present</span>
+                        <span className="text-[#7E778B] font-normal">2023 - Present</span>
                       </div>
-                      <ul className="list-disc pl-4 mt-1 space-y-1 text-[10.5px] text-slate-600">
+                      <ul className="list-disc pl-4 mt-1 space-y-1 text-[10.5px] text-[#7E778B]">
                         <li>Architected backend microservices in FastAPI delivering 99.9% uptime.</li>
                         <li>Automated model training pipelines using Python and SQL database views.</li>
                         <li>Collaborated with product teams to ship generative intelligence features.</li>
@@ -1143,14 +1144,14 @@ export function ResumeIntelligenceReportHub({
                   id="preview-section-skills"
                   className={`p-2 rounded transition-colors ${
                     activeHighlightSection === "skills"
-                      ? "bg-amber-100/70 border border-amber-300 ring-2 ring-amber-400"
+                      ? "bg-amber-100/70 border border-[#E6E1EC]/35 ring-2 ring-amber-400"
                       : ""
                   }`}
                 >
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-blue-700 border-b border-blue-100 pb-1 mb-1.5">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#5F4A8B] border-b border-blue-100 pb-1 mb-1.5">
                     Technical Skills
                   </h4>
-                  <p className="text-[10.5px] text-slate-700">
+                  <p className="text-[10.5px] text-[#575163]">
                     <strong>Languages & Frameworks:</strong> Python, SQL, FastAPI, React, REST APIs, Git.
                   </p>
                 </div>
@@ -1160,15 +1161,15 @@ export function ResumeIntelligenceReportHub({
                   id="preview-section-projects"
                   className={`p-2 rounded transition-colors ${
                     activeHighlightSection === "projects"
-                      ? "bg-emerald-100/70 border border-emerald-300 ring-2 ring-emerald-400"
+                      ? "bg-emerald-100/70 border border-[#CBE3D6] ring-2 ring-emerald-400"
                       : ""
                   }`}
                 >
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-blue-700 border-b border-blue-100 pb-1 mb-1.5">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#5F4A8B] border-b border-blue-100 pb-1 mb-1.5">
                     Engineering Projects
                   </h4>
-                  <div className="space-y-1.5 text-[10.5px] text-slate-600">
-                    <p className="font-bold text-slate-800">Autonomous Career Engine</p>
+                  <div className="space-y-1.5 text-[10.5px] text-[#7E778B]">
+                    <p className="font-bold text-[#575163]">Autonomous Career Engine</p>
                     <p>Built semantic matching vector search index processing 50,000+ job applications.</p>
                   </div>
                 </div>
@@ -1178,7 +1179,7 @@ export function ResumeIntelligenceReportHub({
             {/* RIGHT: AI Review Interactive Findings (5 Cols) */}
             <div className="lg:col-span-5 flex flex-col justify-between space-y-3">
               <div className="space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7E778B] block mb-1">
                   AI Review Findings
                 </span>
 
@@ -1186,17 +1187,17 @@ export function ResumeIntelligenceReportHub({
                   onClick={() => handleSelectFinding("summary")}
                   className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                     activeHighlightSection === "summary"
-                      ? "bg-amber-50 border-amber-300 shadow-xs"
-                      : "bg-white border-slate-200 hover:border-slate-300"
+                      ? "bg-[#FEF8D4] border-[#E6E1EC]/35 shadow-xs"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">Summary</span>
+                    <span className="text-xs font-bold text-[#28252D]">Summary</span>
                     <span className="text-xs font-bold text-amber-600 flex items-center gap-1">
                       <AlertTriangle size={13} /> Needs improvement
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[11px] text-[#7E778B] mt-1">
                     Click to highlight summary on canvas. Add specialization and measurable impact.
                   </p>
                 </div>
@@ -1205,17 +1206,17 @@ export function ResumeIntelligenceReportHub({
                   onClick={() => handleSelectFinding("experience")}
                   className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                     activeHighlightSection === "experience"
-                      ? "bg-blue-50 border-blue-300 shadow-xs"
-                      : "bg-white border-slate-200 hover:border-slate-300"
+                      ? "bg-[#E8DFF0] border-[#E6E1EC] shadow-xs"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">Experience</span>
+                    <span className="text-xs font-bold text-[#28252D]">Experience</span>
                     <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
                       <CheckCircle2 size={13} /> Strong
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[11px] text-[#7E778B] mt-1">
                     Good action verbs. Highlighted bullet points can be strengthened with metrics.
                   </p>
                 </div>
@@ -1224,17 +1225,17 @@ export function ResumeIntelligenceReportHub({
                   onClick={() => handleSelectFinding("skills")}
                   className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                     activeHighlightSection === "skills"
-                      ? "bg-amber-50 border-amber-300 shadow-xs"
-                      : "bg-white border-slate-200 hover:border-slate-300"
+                      ? "bg-[#FEF8D4] border-[#E6E1EC]/35 shadow-xs"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">Skills</span>
+                    <span className="text-xs font-bold text-[#28252D]">Skills</span>
                     <span className="text-xs font-bold text-amber-600 flex items-center gap-1">
                       <AlertTriangle size={13} /> Review
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[11px] text-[#7E778B] mt-1">
                     Missing Docker, MLOps, or AWS signals. Click to jump to Skills section.
                   </p>
                 </div>
@@ -1243,24 +1244,24 @@ export function ResumeIntelligenceReportHub({
                   onClick={() => handleSelectFinding("projects")}
                   className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                     activeHighlightSection === "projects"
-                      ? "bg-emerald-50 border-emerald-300 shadow-xs"
-                      : "bg-white border-slate-200 hover:border-slate-300"
+                      ? "bg-[#ECF5F0] border-[#CBE3D6] shadow-xs"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">Projects</span>
+                    <span className="text-xs font-bold text-[#28252D]">Projects</span>
                     <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
                       <CheckCircle2 size={13} /> Good
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[11px] text-[#7E778B] mt-1">
                     Concrete technical stack mentioned. Add outcome and latency metrics.
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                <span className="font-bold text-slate-900 block mb-1">Interactive Verification</span>
+              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#7E778B]">
+                <span className="font-bold text-[#28252D] block mb-1">Interactive Verification</span>
                 Selecting any finding synchronizes the preview canvas to provide transparent, trustworthy explainability.
               </div>
             </div>
@@ -1269,12 +1270,12 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── J. CAREER INTELLIGENCE ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
           <div className="mb-5">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-[#28252D]">
               Your Resume Suggests These Career Directions
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#7E778B] mt-0.5">
               Alignment is based on the skills, experience, education, and projects detected in your resume. These are calculated estimations, not guaranteed outcomes.
             </p>
           </div>
@@ -1283,34 +1284,34 @@ export function ResumeIntelligenceReportHub({
             {careerDirections.map((cd) => (
               <div
                 key={cd.title}
-                className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-blue-200 transition-all flex flex-col justify-between"
+                className="p-5 rounded-xl border border-[#E6E1EC] bg-slate-50/50 hover:bg-[#FFFFFF] hover:border-[#E6E1EC] transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-bold text-slate-900">{cd.title}</span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-100">
+                    <span className="text-sm font-bold text-[#28252D]">{cd.title}</span>
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-[#E8DFF0] text-[#5F4A8B] border border-blue-100">
                       {cd.alignment}%
                     </span>
                   </div>
                   <div className="space-y-2 text-xs mt-3">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B] block mb-1">
                         Key Strengths:
                       </span>
-                      <p className="text-slate-700 font-medium">{cd.strengths.join(", ")}</p>
+                      <p className="text-[#575163] font-medium">{cd.strengths.join(", ")}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B] block mb-1">
                         Skill Gaps:
                       </span>
-                      <p className="text-slate-500">{cd.gaps.join(", ")}</p>
+                      <p className="text-[#7E778B]">{cd.gaps.join(", ")}</p>
                     </div>
                   </div>
                 </div>
 
                 <button
                   onClick={() => router.push(`/career-path?target=${encodeURIComponent(cd.title)}`)}
-                  className="mt-4 w-full py-2 rounded-lg bg-white hover:bg-blue-600 hover:text-white border border-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="mt-4 w-full py-2 rounded-lg bg-[#FFFFFF] hover:bg-forest-900 hover:text-white border border-[#E6E1EC] text-[#575163] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Explore Career</span>
                   <ArrowRight size={12} />
@@ -1321,17 +1322,17 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── K. JOB MATCHING ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Jobs You May Match</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-bold text-[#28252D]">Jobs You May Match</h2>
+              <p className="text-xs text-[#7E778B] mt-0.5">
                 Real opportunities from verified employers calibrated against your detected skills
               </p>
             </div>
             <Link
               href="/jobs"
-              className="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors no-underline"
+              className="px-3.5 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#575163] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors no-underline"
             >
               <span>View All Matching Jobs</span>
               <ArrowRight size={12} />
@@ -1342,30 +1343,30 @@ export function ResumeIntelligenceReportHub({
             {matchingJobs.map((job) => (
               <div
                 key={job.id}
-                className="p-5 rounded-xl border border-slate-200 bg-white hover:border-blue-200 transition-colors flex flex-col justify-between"
+                className="p-5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900">{job.title}</h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <h3 className="text-sm font-bold text-[#28252D]">{job.title}</h3>
+                      <p className="text-xs text-[#7E778B] mt-0.5">
                         {job.company} · {job.location}
                       </p>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                       {job.overallMatchScore || 84}% Match
                     </span>
                   </div>
 
                   <div className="mt-3">
-                    <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                    <span className="text-[10.5px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1">
                       Top Matching Skills:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {(job.matchedSkills?.length ? job.matchedSkills : detectedSkills.slice(0, 3)).map((sk) => (
                         <span
                           key={sk}
-                          className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-100"
+                          className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#E8DFF0] text-[#5F4A8B] border border-blue-100"
                         >
                           {sk}
                         </span>
@@ -1374,18 +1375,18 @@ export function ResumeIntelligenceReportHub({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 mt-4 pt-3 border-t border-slate-100">
+                <div className="flex items-center gap-2 mt-4 pt-3 border-t border-[#E6E1EC]">
                   <a
                     href={job.applyUrl || "/jobs"}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold text-center no-underline transition-colors"
+                    className="flex-1 py-1.5 rounded-lg bg-forest-900 hover:bg-blue-700 text-white text-xs font-semibold text-center no-underline transition-colors"
                   >
                     View Job
                   </a>
                   <Link
                     href={`/jobs?compare=${encodeURIComponent(job.id)}`}
-                    className="flex-1 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold text-center no-underline transition-colors"
+                    className="flex-1 py-1.5 rounded-lg border border-[#E6E1EC] hover:bg-[#FFFFFF] text-[#575163] text-xs font-semibold text-center no-underline transition-colors"
                   >
                     Compare Resume
                   </Link>
@@ -1396,12 +1397,12 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── L. SKILL GAP ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
           <div className="mb-5">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-[#28252D]">
               Skills That Could Strengthen Your Profile
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#7E778B] mt-0.5">
               Target competencies identified for production AI & software roles. Review and learn on your own schedule.
             </p>
           </div>
@@ -1410,38 +1411,38 @@ export function ResumeIntelligenceReportHub({
             {skillGapsList.map((sg) => (
               <div
                 key={sg.skill}
-                className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white transition-colors space-y-3"
+                className="p-5 rounded-xl border border-[#E6E1EC] bg-slate-50/50 hover:bg-[#FFFFFF] transition-colors space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-900">{sg.skill}</span>
+                  <span className="text-sm font-bold text-[#28252D]">{sg.skill}</span>
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                       sg.priority === "High Priority"
-                        ? "bg-red-50 text-red-700 border border-red-200"
+                        ? "bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50"
                         : sg.priority === "Medium Priority"
-                        ? "bg-amber-50 text-amber-700 border border-amber-200"
-                        : "bg-slate-100 text-slate-600"
+                        ? "bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35"
+                        : "bg-[#FFFFFF] text-[#7E778B]"
                     }`}
                   >
                     {sg.priority}
                   </span>
                 </div>
 
-                <div className="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                <div className="text-xs text-[#7E778B] space-y-1.5 leading-relaxed">
                   <p>
-                    <strong className="text-slate-800">Why:</strong> {sg.why}
+                    <strong className="text-[#575163]">Why:</strong> {sg.why}
                   </p>
                   <p>
-                    <strong className="text-slate-800">Related:</strong> {sg.related.join(", ")}
+                    <strong className="text-[#575163]">Related:</strong> {sg.related.join(", ")}
                   </p>
                   <p>
-                    <strong className="text-slate-800">Learning Path:</strong> {sg.learningPath}
+                    <strong className="text-[#575163]">Learning Path:</strong> {sg.learningPath}
                   </p>
                 </div>
 
                 <button
                   onClick={() => router.push(`/skill-gap?skill=${encodeURIComponent(sg.skill)}`)}
-                  className="pt-2 text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 bg-transparent border-none cursor-pointer"
+                  className="pt-2 text-xs font-bold text-[#5F4A8B] hover:text-[#5F4A8B] inline-flex items-center gap-1 bg-transparent border-none cursor-pointer"
                 >
                   <span>Explore Skill</span>
                   <ArrowRight size={12} />
@@ -1452,30 +1453,30 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── 33. CAREER PATH CONNECTION ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6E1EC]">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#E8DFF0] px-2.5 py-0.5 rounded-full border border-blue-100">
                   Career Progression Blueprint
                 </span>
-                <span className="text-xs text-slate-400">·</span>
-                <span className="text-xs text-slate-500 font-medium">Domain: {activeDomain.name}</span>
+                <span className="text-xs text-[#7E778B]">·</span>
+                <span className="text-xs text-[#7E778B] font-medium">Domain: {activeDomain.name}</span>
               </div>
-              <h2 className="text-lg font-bold text-slate-900 tracking-tight">Career Path & Milestone Roadmap</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-lg font-bold text-[#28252D] tracking-tight">Career Path & Milestone Roadmap</h2>
+              <p className="text-xs text-[#7E778B] mt-0.5">
                 Calibrated against your verified competencies and target career trajectory.
               </p>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               <div className="text-right">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Readiness Index</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B] block">Readiness Index</span>
                 <span className="text-xl font-bold font-mono text-emerald-600">{jobReadiness}%</span>
               </div>
               <button
                 onClick={() => router.push(`/career-path?domain=${encodeURIComponent(activeDomain.id)}&target=${encodeURIComponent(activeDomain.targetRoles.bestFit)}`)}
-                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs inline-flex items-center gap-2 transition-colors cursor-pointer border-none"
+                className="px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-blue-700 text-white text-xs font-bold shadow-xs inline-flex items-center gap-2 transition-colors cursor-pointer border-none"
               >
                 <Compass size={14} />
                 <span>Explore Career Path</span>
@@ -1485,15 +1486,15 @@ export function ResumeIntelligenceReportHub({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
             {/* Current Verified Skills */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-2">
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#7E778B] block mb-2">
                 1. Verified Skills Detected ({detectedSkills.length})
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {detectedSkills.map((sk) => (
                   <span
                     key={sk}
-                    className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 text-[11px] font-medium"
+                    className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] text-[11px] font-medium"
                   >
                     ✓ {sk}
                   </span>
@@ -1503,18 +1504,18 @@ export function ResumeIntelligenceReportHub({
 
             {/* Target Role & Specialization */}
             <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 block mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5F4A8B] block mb-2">
                 2. Target Trajectory & Alternatives
               </span>
               <div className="space-y-2 text-xs">
-                <div className="flex items-center justify-between bg-white p-2 rounded-lg border border-blue-200">
-                  <span className="font-bold text-slate-900">{activeDomain.targetRoles.bestFit}</span>
-                  <span className="text-[10px] font-bold bg-blue-600 text-white px-2 py-0.5 rounded">Primary</span>
+                <div className="flex items-center justify-between bg-[#FFFFFF] p-2 rounded-lg border border-[#E6E1EC]">
+                  <span className="font-bold text-[#28252D]">{activeDomain.targetRoles.bestFit}</span>
+                  <span className="text-[10px] font-bold bg-forest-900 text-white px-2 py-0.5 rounded">Primary</span>
                 </div>
-                <div className="flex flex-wrap gap-1 text-[11px] text-slate-600 pt-1">
-                  <span className="font-medium text-slate-400">Next:</span>
+                <div className="flex flex-wrap gap-1 text-[11px] text-[#7E778B] pt-1">
+                  <span className="font-medium text-[#7E778B]">Next:</span>
                   {activeDomain.targetRoles.alternatives.slice(0, 2).map((alt) => (
-                    <span key={alt} className="bg-white/80 px-2 py-0.5 rounded border border-slate-200">
+                    <span key={alt} className="bg-[#FFFFFF]/80 px-2 py-0.5 rounded border border-[#E6E1EC]">
                       {alt}
                     </span>
                   ))}
@@ -1524,13 +1525,13 @@ export function ResumeIntelligenceReportHub({
 
             {/* Bridge Gaps & Milestone Project */}
             <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-100">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5F4A8B] block mb-2">
                 3. Milestone Project Recommendation
               </span>
-              <p className="text-xs text-slate-700 leading-relaxed">
+              <p className="text-xs text-[#575163] leading-relaxed">
                 Build a verified portfolio project demonstrating <strong>{notDetectedSkills.slice(0, 2).join(" & ")}</strong> within real-world {activeDomain.name} constraints.
               </p>
-              <div className="mt-3 flex items-center gap-1.5 text-[11px] text-amber-900 font-semibold">
+              <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#5F4A8B] font-semibold">
                 <ShieldCheck size={13} className="text-amber-600" />
                 <span>Unlocks top 15% recruiter discovery</span>
               </div>
@@ -1539,18 +1540,18 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── 32. INTERVIEW PREPARATION CONNECTION (ZERO HALLUCINATION) ── */}
-        <section className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <section className="bg-[#FFFFFF] rounded-2xl border border-[#E5E2DC] p-6 sm:p-7 shadow-xs mt-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6E1EC]">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#287A55] bg-[#ECF5F0] px-2.5 py-0.5 rounded-full border border-emerald-100">
                   Evidence-Grounded AI Interview
                 </span>
-                <span className="text-xs text-slate-400">·</span>
-                <span className="text-xs text-slate-500 font-medium">Strict Fact Preservation</span>
+                <span className="text-xs text-[#7E778B]">·</span>
+                <span className="text-xs text-[#7E778B] font-medium">Strict Fact Preservation</span>
               </div>
-              <h2 className="text-lg font-bold text-slate-900 tracking-tight">Interactive AI Mock Interview</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-lg font-bold text-[#28252D] tracking-tight">Interactive AI Mock Interview</h2>
+              <p className="text-xs text-[#7E778B] mt-0.5">
                 Questions are synthesized strictly from your verified experience, projects, and skills. Never simulated with fictional achievements.
               </p>
             </div>
@@ -1565,39 +1566,39 @@ export function ResumeIntelligenceReportHub({
           </div>
 
           <div className="space-y-3 mt-5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#7E778B] block">
               Sample In-Depth Questions Tailored to Your Verified Claims:
             </span>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-              <span className="text-xs font-mono font-bold bg-white text-slate-700 border border-slate-200 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">
+            <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-start gap-3">
+              <span className="text-xs font-mono font-bold bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">
                 Q1
               </span>
               <div>
-                <p className="text-xs font-semibold text-slate-800">
+                <p className="text-xs font-semibold text-[#575163]">
                   Project Architecture & Implementation Challenge
                 </p>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                <p className="text-xs text-[#7E778B] mt-1 leading-relaxed">
                   &ldquo;In your highlighted projects utilizing {detectedSkills.slice(0, 2).join(" and ")}, what was the most difficult bottleneck you encountered, and what specific trade-offs guided your architecture?&rdquo;
                 </p>
-                <span className="text-[10.5px] text-slate-400 mt-1.5 block">
+                <span className="text-[10.5px] text-[#7E778B] mt-1.5 block">
                   Grounding: Verified against Projects & Technical Skills section
                 </span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-              <span className="text-xs font-mono font-bold bg-white text-slate-700 border border-slate-200 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">
+            <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-start gap-3">
+              <span className="text-xs font-mono font-bold bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5">
                 Q2
               </span>
               <div>
-                <p className="text-xs font-semibold text-slate-800">
+                <p className="text-xs font-semibold text-[#575163]">
                   Professional Methodology & Quality Assurance
                 </p>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                <p className="text-xs text-[#7E778B] mt-1 leading-relaxed">
                   &ldquo;How did you establish rigorous testing and quality validation standards during your work experience in {activeDomain.name}? Can you walk through a concrete production incident you resolved?&rdquo;
                 </p>
-                <span className="text-[10.5px] text-slate-400 mt-1.5 block">
+                <span className="text-[10.5px] text-[#7E778B] mt-1.5 block">
                   Grounding: Verified against Work Experience chronology
                 </span>
               </div>
@@ -1606,7 +1607,7 @@ export function ResumeIntelligenceReportHub({
         </section>
 
         {/* ── M. FINAL CTA ── */}
-        <section className="bg-gradient-to-br from-slate-900 via-[#120D2B] to-blue-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl mt-8 text-center space-y-5">
+        <section className="bg-gradient-to-br from-slate-900 via-[#000000] to-blue-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl mt-8 text-center space-y-5">
           <div className="max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-300">
               Next Step In Your Career Journey
@@ -1614,8 +1615,8 @@ export function ResumeIntelligenceReportHub({
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
               Ready to strengthen your resume?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              &ldquo;Improve the highest-impact areas, tailor your profile to your target role, and continue your career journey with Hyrevix.&rdquo;
+            <p className="text-xs sm:text-sm text-[#575163] leading-relaxed">
+              &ldquo;Improve the highest-impact areas, tailor your profile to your target role, and continue your career journey with Hirevix.&rdquo;
             </p>
           </div>
 
@@ -1625,7 +1626,7 @@ export function ResumeIntelligenceReportHub({
                 syncAnalysisToResumeBuilder(data, rawResumeText);
                 router.push("/resume/builder");
               }}
-              className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-500/25 transition-all cursor-pointer border-none"
+              className="px-6 py-3 rounded-xl bg-forest-900 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-500/25 transition-all cursor-pointer border-none"
             >
               ✨ Optimize Resume
             </button>
@@ -1641,7 +1642,7 @@ export function ResumeIntelligenceReportHub({
           </div>
 
           {/* Explore your career links */}
-          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs text-[#7E778B]">
             <span>Explore your career:</span>
             <Link href="/jobs" className="text-blue-300 hover:text-white font-medium no-underline">
               Jobs →
@@ -1665,57 +1666,56 @@ export function ResumeIntelligenceReportHub({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#28252D]/40 "
               onClick={() => setConfirmModalOpen(false)}
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 z-10 space-y-4"
+              className="relative w-full max-w-lg bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-2xl p-6 z-10 space-y-4"
             >
-              <div className="border-b border-slate-100 pb-3">
-                <h3 className="text-base font-bold text-slate-900">Review & Confirm Skills</h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+              <div className="border-b border-[#E6E1EC] pb-3">
+                <h3 className="text-base font-bold text-[#28252D]">Review & Confirm Skills</h3>
+                <p className="text-xs text-[#7E778B] mt-0.5">
                   Confirm the skills you actively possess to reflect them in your verified profile.
                 </p>
               </div>
 
               <div className="space-y-2 max-h-[300px] overflow-y-auto">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#7E778B] block mb-1">
                   Skills Not Detected in Resume:
                 </span>
                 {notDetectedSkills.map((sk) => {
                   const checked = confirmedSkills[sk] || false;
                   return (
-                    <label
+                    <div
                       key={sk}
-                      className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-colors ${
-                        checked ? "bg-blue-50/80 border-blue-200" : "bg-white border-slate-200 hover:bg-slate-50"
+                      className={`flex items-center justify-between p-3 rounded-xl border transition-colors ${
+                        checked ? "bg-blue-50/80 border-[#E6E1EC]" : "bg-[#FFFFFF] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                       }`}
                     >
-                      <span className="text-xs font-semibold text-slate-800">{sk}</span>
-                      <input
-                        type="checkbox"
+                      <span className="text-xs font-semibold text-[#575163]">{sk}</span>
+                      <Checkbox
                         checked={checked}
                         onChange={() => handleToggleConfirmSkill(sk)}
-                        className="w-4 h-4 text-blue-600 rounded border-slate-300"
+                        aria-label={sk}
                       />
-                    </label>
+                    </div>
                   );
                 })}
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-end gap-2">
                 <button
                   onClick={() => setConfirmModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E6E1EC] text-xs font-semibold text-[#7E778B] hover:bg-[#FFFFFF] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveConfirmedSkills}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer border-none"
+                  className="px-4 py-2 rounded-xl bg-forest-900 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer border-none"
                 >
                   Save to Verified Profile
                 </button>

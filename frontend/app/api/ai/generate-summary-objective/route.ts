@@ -1,120 +1,26 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
+import { callBackendAICore } from "@/src/lib/ai/aiCoreClient";
 
 export const dynamic = "force-dynamic";
 
-const GEMINI_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-pro",
-  "gemini-2.5-flash-lite",
-];
+async function queryAI(prompt: string, systemInstruction: string, resumeText?: string): Promise<string> {
+  const res = await callBackendAICore({
+    task_id: "summary_objective_generate",
+    prompt,
+    system_instruction: systemInstruction,
+    mode: "fast",
+    expect_json: true,
+    expected_keys: ["generatedText"],
+    source_evidence_text: resumeText || prompt,
+    temperature: 0.45,
+    max_tokens: 2048,
+    timeout_seconds: 12,
+  });
 
-const GROQ_MODELS = [
-  "openai/gpt-oss-120b",
-  "openai/gpt-oss-20b",
-  "qwen/qwen3.8-27b",
-];
-
-async function callGeminiRaw(prompt: string, systemInstruction?: string): Promise<string> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("GEMINI_API_KEY not configured");
-
-  const body: Record<string, unknown> = {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: {
-      temperature: 0.7,
-      topP: 0.95,
-      maxOutputTokens: 2048,
-    },
-  };
-
-  if (systemInstruction) {
-    body.systemInstruction = {
-      parts: [{ text: systemInstruction }],
-    };
+  if (!res.success || !res.data) {
+    throw new Error(res.error || "Centralized AI Core returned empty response");
   }
-
-  let lastError: any = null;
-  for (const model of GEMINI_MODELS) {
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) return text;
-      } else {
-        const errText = await res.text();
-        lastError = new Error(`Gemini ${model} returned ${res.status}: ${errText}`);
-      }
-    } catch (e: any) {
-      lastError = e;
-    }
-  }
-
-  throw lastError || new Error("All Gemini models failed");
-}
-
-async function callGroqRaw(prompt: string, systemInstruction?: string): Promise<string> {
-  const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey) throw new Error("GROQ_API_KEY not configured");
-
-  const messages: any[] = [];
-  if (systemInstruction) {
-    messages.push({ role: "system", content: systemInstruction });
-  }
-  messages.push({ role: "user", content: prompt });
-
-  let lastError: any = null;
-  for (const model of GROQ_MODELS) {
-    try {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model,
-          messages,
-          temperature: 0.6,
-          max_tokens: 2048,
-        }),
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        const content = data?.choices?.[0]?.message?.content;
-        if (content) return content;
-      } else {
-        const err = await res.text();
-        lastError = new Error(`Groq ${model} error ${res.status}: ${err}`);
-      }
-    } catch (e: any) {
-      lastError = e;
-    }
-  }
-
-  throw lastError || new Error("All Groq models failed");
-}
-
-async function queryAI(prompt: string, systemInstruction: string): Promise<string> {
-  // Try Groq high-speed engine first, fallback to Gemini
-  try {
-    return await callGroqRaw(prompt, systemInstruction);
-  } catch (groqErr) {
-    console.warn("[Summary/Objective API] Groq attempt failed, falling back to Gemini...", groqErr);
-    try {
-      return await callGeminiRaw(prompt, systemInstruction);
-    } catch (geminiErr) {
-      console.warn("[Summary/Objective API] Both AI engines failed, triggering heuristic synthesizer...", geminiErr);
-      throw geminiErr;
-    }
-  }
+  return typeof res.data === "string" ? res.data : JSON.stringify(res.data);
 }
 
 // Heuristic fallback generator when AI APIs are unreachable
@@ -217,7 +123,7 @@ export async function POST(req: NextRequest) {
     const skillsStr = Array.isArray(skills) ? skills.join(", ") : String(skills || "");
     const projectsStr = Array.isArray(projects) ? projects.join(", ") : String(projects || "");
 
-    const systemPrompt = `You are Hyrevix's World-Class AI Career & Resume Intelligence Engine.
+    const systemPrompt = `You are Hirevix.'s World-Class AI Career & Resume Intelligence Engine.
 You specialize in writing Fortune 500-grade, ATS-optimized Professional Summaries and Targeted Career Objectives.
 Rules:
 1. Output ONLY a clean, valid JSON object with the requested fields.

@@ -1,5 +1,5 @@
-/**
- * Hyrevix Job Tailoring Client Service
+﻿/**
+ * Hirevix. Job Tailoring Client Service
  * Calls /api/v1/tailor and /api/v1/tailor/session for truth-preserved resume optimization,
  * structured requirement extraction, transparent rubric scoring, and version preservation.
  */

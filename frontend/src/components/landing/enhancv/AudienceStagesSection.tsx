@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -35,23 +35,11 @@ const AUDIENCE_CARDS: AudienceCardData[] = [
     title: "Early Pros & Switchers",
     headline: "Translate your existing background into your new target discipline.",
     description:
-      "Pivoting disciplines or stepping into mid-level engineering? Hyrevix translates transferable accomplishments and fills prerequisite keyword blindspots without hallucinations.",
+      "Pivoting disciplines or stepping into mid-level engineering? Hirevix. translates transferable accomplishments and fills prerequisite keyword blindspots without hallucinations.",
     chips: ["Career Switcher", "QA to Dev", "Mid SDE", "Data Engineer", "Cloud Associate"],
     ctaLabel: "Audit your trajectory",
     ctaHref: "/resume-ai",
     icon: Briefcase,
-  },
-  {
-    id: "institutions",
-    badge: "Colleges & Bootcamps",
-    title: "Institutions & Placement Cells",
-    headline: "Cohort-wide ATS readiness analytics for placement directors.",
-    description:
-      "Empower training and placement officers to track batch-level compliance, automate bulk PDF exports for visiting companies, and close gaps before recruitment season.",
-    chips: ["University Portal", "Batch Analytics", "Bulk PDF Export", "TPO Alerts"],
-    ctaLabel: "Explore university portal",
-    ctaHref: "/organizations",
-    icon: School,
   },
 ];
 
@@ -74,8 +62,8 @@ export function AudienceStagesSection() {
           </p>
         </div>
 
-        {/* 3 Audience Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        {/* Audience Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 sm:gap-8 items-stretch">
           {AUDIENCE_CARDS.map((card) => {
             const Icon = card.icon;
             return (

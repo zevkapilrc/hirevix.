@@ -25,10 +25,10 @@ export function DirectionalConnector({
 }: DirectionalConnectorProps) {
   const strokeClass =
     variant === "dashed"
-      ? "border-dashed border-[#CFD7E2]"
+      ? "border-dashed border-[#E6E1EC]"
       : variant === "subtle"
-      ? "border-[#E5EAF1]"
-      : "border-[#6941F5]";
+      ? "border-[#E6E1EC]"
+      : "border-[#5F4A8B]";
 
   if (direction === "inline") {
     return (
@@ -90,7 +90,7 @@ export function DirectionalConnector({
       className={`hidden lg:flex items-center justify-center px-1.5 select-none ${className}`}
     >
       <div className="flex items-center gap-1">
-        <div className="w-8 xl:w-12 h-px bg-[#CFD7E2]" />
+        <div className="w-8 xl:w-12 h-px bg-[#E8DFF0]" />
         <ArrowRight className="w-3.5 h-3.5 text-[#17143F] -ml-1 shrink-0" />
       </div>
       {label && (

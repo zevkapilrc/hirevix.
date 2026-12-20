@@ -22,6 +22,7 @@ import {
   hasLanguages,
   hasTraining,
   hasSummary,
+  hasObjective,
   hasPublications,
   hasAwards,
   hasVolunteer,
@@ -209,6 +210,12 @@ export function DoubleColumnTemplate({
               onCommit={(val) => updateResumeData((prev) => ({ ...prev, summary: val }))}
               className="text-[11px] leading-relaxed text-[#334155] block"
             />
+            {hasObjective(data.objective) && (
+              <p className="text-[10.5px] leading-relaxed text-[#475569] mt-1.5 italic">
+                <strong className="not-italic text-[#334155]">Objective: </strong>
+                {data.objective}
+              </p>
+            )}
           </section>
         );
 
@@ -1097,7 +1104,15 @@ export function DoubleColumnTemplate({
     >
       {/* ── CLEAN WHITE EDITORIAL HEADER ── */}
       {isFirstPage && (
-        <header className={headerAlignment === "center" ? "pb-4 mb-4 text-center" : "pb-4 mb-4 text-left"}>
+        <header
+          className={
+            headerAlignment === "center"
+              ? "pb-4 mb-4 text-center"
+              : headerAlignment === "right"
+              ? "pb-4 mb-4 text-right"
+              : "pb-4 mb-4 text-left"
+          }
+        >
           <InlineEditableText
             as="h1"
             value={info.fullName || ""}
@@ -1122,7 +1137,11 @@ export function DoubleColumnTemplate({
 
           <div
             className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-[#475569] pt-2 ${
-              headerAlignment === "center" ? "justify-center" : "justify-start"
+              headerAlignment === "center"
+                ? "justify-center"
+                : headerAlignment === "right"
+                ? "justify-end"
+                : "justify-start"
             }`}
           >
             {(info.phone || showEmpty) && (
@@ -1157,6 +1176,17 @@ export function DoubleColumnTemplate({
                   onCommit={(val) =>
                     updatePersonalField(info.linkedin ? "linkedin" : "portfolio", val)
                   }
+                />
+              </span>
+            )}
+            {(info.github || showEmpty) && (
+              <span className="inline-flex items-center gap-1">
+                <LinkIcon className="w-3 h-3 shrink-0" style={{ color: accentColor }} />
+                <InlineEditableText
+                  value={(info.github || "").replace(/^https?:\/\//, "")}
+                  placeholder="GitHub"
+                  sectionKey="personalInfo"
+                  onCommit={(val) => updatePersonalField("github", val)}
                 />
               </span>
             )}

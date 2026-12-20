@@ -164,15 +164,15 @@ export function CommandPalette({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-ink-950/60 backdrop-blur-sm select-none"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-[#28252D]/30 backdrop-blur-sm select-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl rounded-2xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark shadow-2xl overflow-hidden text-left"
+        className="w-full max-w-xl rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-[0_24px_60px_-12px_rgba(49, 71, 58,0.22)] overflow-hidden text-left"
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border-light dark:border-border-dark">
-          <Search className="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E6E1EC] bg-[#F7F5F2]">
+          <Search className="w-5 h-5 text-[#5F4A8B] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -183,24 +183,24 @@ export function CommandPalette({
             }}
             onKeyDown={handleInputKeyDown}
             placeholder="Type a command, tool or page name..."
-            className="w-full bg-transparent border-none outline-none text-sm text-ink-950 dark:text-white placeholder:text-ink-400"
+            className="w-full bg-transparent border-none outline-none text-sm text-[#28252D] placeholder:text-[#7E778B]"
           />
-          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold text-ink-500 bg-lavender-50 dark:bg-ink-900 border border-border-light dark:border-border-dark rounded-md">
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold text-[#575163] bg-white border border-[#E6E1EC] rounded-md">
             ESC
           </kbd>
           <button
             type="button"
             onClick={onClose}
-            className="sm:hidden text-ink-400 hover:text-ink-950 bg-transparent border-none cursor-pointer"
+            className="sm:hidden text-[#7E778B] hover:text-[#28252D] bg-transparent border-none cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Results List */}
-        <div className="max-h-[380px] overflow-y-auto p-2 divide-y divide-border-light/40 dark:divide-border-dark/40">
+        <div className="max-h-[380px] overflow-y-auto p-2 divide-y divide-[#E6E1EC]">
           {filteredItems.length === 0 ? (
-            <div className="p-8 text-center text-xs text-ink-400">
+            <div className="p-8 text-center text-xs text-[#7E778B]">
               No pages or tools matching &ldquo;{query}&rdquo;
             </div>
           ) : (
@@ -216,34 +216,34 @@ export function CommandPalette({
                   className={cn(
                     "flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all",
                     isSelected
-                      ? "bg-lavender-100 dark:bg-ink-900 text-violet-700 dark:text-violet-300"
-                      : "text-ink-950 dark:text-white hover:bg-lavender-50 dark:hover:bg-ink-900/60"
+                      ? "bg-[#E8DFF0] text-[#5F4A8B]"
+                      : "text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={cn(
-                        "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs",
+                        "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs border",
                         isSelected
-                          ? "bg-violet-600 text-white"
-                          : "bg-lavender-100 dark:bg-ink-900 text-violet-600 dark:text-violet-400"
+                          ? "bg-[#5F4A8B] border-[#5F4A8B] text-white"
+                          : "bg-[#F7F5F2] border-[#E6E1EC] text-[#5F4A8B]"
                       )}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold leading-tight truncate">{item.title}</div>
-                      <div className="text-[11px] text-ink-500 leading-tight mt-0.5 line-clamp-1">
+                      <div className="text-xs font-bold leading-tight truncate text-[#28252D]">{item.title}</div>
+                      <div className="text-[11px] text-[#575163] leading-tight mt-0.5 line-clamp-1">
                         {item.description}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0 ml-3">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark text-ink-500">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F7F5F2] border border-[#E6E1EC] text-[#575163]">
                       {item.category}
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-violet-400" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#5F4A8B]" />
                   </div>
                 </div>
               );
@@ -252,9 +252,9 @@ export function CommandPalette({
         </div>
 
         {/* Footer info bar */}
-        <div className="px-4 py-2.5 bg-lavender-50/60 dark:bg-ink-900 border-t border-border-light dark:border-border-dark flex items-center justify-between text-[11px] text-ink-500">
+        <div className="px-4 py-2.5 bg-[#F7F5F2] border-t border-[#E6E1EC] flex items-center justify-between text-[11px] text-[#575163]">
           <span>Use ↑↓ arrows to navigate, Enter to select</span>
-          <span className="font-mono text-violet-600 font-semibold">⌘K Quick Command</span>
+          <span className="font-mono text-[#5F4A8B] font-semibold">⌘K Quick Command</span>
         </div>
       </div>
     </div>

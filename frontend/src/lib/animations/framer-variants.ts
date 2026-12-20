@@ -1,5 +1,5 @@
-/* ═══════════════════════════════════════════════════════════════
-   HYREVIX PREMIUM ANIMATION VARIANTS
+﻿/* ═══════════════════════════════════════════════════════════════
+   Hirevix. PREMIUM ANIMATION VARIANTS
    Framer Motion Variants for World-Class Animations
    ═══════════════════════════════════════════════════════════════ */
 

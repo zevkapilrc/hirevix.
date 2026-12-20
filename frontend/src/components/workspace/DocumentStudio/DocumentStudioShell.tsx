@@ -286,50 +286,50 @@ export function DocumentStudioShell() {
   ];
 
   return (
-    <div className="h-screen w-screen bg-[#FAF9F7] text-[#171717] font-sans selection:bg-[#6941F5] selection:text-white flex flex-col overflow-hidden">
+    <div className="h-screen w-screen bg-[#FFFFFF] text-[#171717] font-sans selection:bg-[#5F4A8B] selection:text-white flex flex-col overflow-hidden">
       
       {/* ── 1. STUDIO HEADER NAVIGATION BAR ── */}
-      <header className="shrink-0 z-40 w-full bg-[#FFFFFF] border-b border-[#E7E3F5] px-4 sm:px-6 py-2.5 shadow-2xs transition-all">
+      <header className="shrink-0 z-40 w-full bg-[#FFFFFF] border-b border-[#E6E1EC] px-4 sm:px-6 py-2.5 shadow-2xs transition-all">
         <div className="w-full max-w-[1920px] mx-auto flex items-center justify-between gap-4">
           
           {/* Left Cluster: Brand, Back, Divider & Editable Title */}
           <div className="flex items-center gap-3 min-w-0">
             <div className="shrink-0 flex items-center">
-              <HirevixLogo size="sm" showText={true} showBadge={false} isDark={false} iconColor="#102844" href="/" />
+              <HirevixLogo size="sm" showText={true} showBadge={false} isDark={false} href="/" />
             </div>
 
             <button
               onClick={() => router.push("/templates")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#475569] hover:text-[#0B1220] hover:bg-[#F8FAFC] border border-[#E7E3F5] shadow-2xs transition-colors cursor-pointer bg-white shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs transition-colors cursor-pointer bg-[#FFFFFF] shrink-0"
               title="Return to Templates Gallery"
             >
-              <ArrowLeft size={14} strokeWidth={2} className="text-[#17143F]" />
+              <ArrowLeft size={14} strokeWidth={2} className="text-[#28252D]" />
               <span className="hidden sm:inline">Templates</span>
             </button>
 
-            <div className="w-px h-6 bg-[#E7E3F5] shrink-0" />
+            <div className="w-px h-6 bg-[#E8DFF0] shrink-0" />
 
             {/* Document File Name / Title Editor */}
-            <div className="flex items-center gap-1.5 px-2.5 py-1 sm:py-1.5 rounded-xl bg-[#F8FAFC] hover:bg-white border border-[#E7E3F5] hover:border-[#E7E3F5] focus-within:border-[#6941F5] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#6941F5]/15 shadow-2xs transition-all group min-w-0 max-w-[150px] sm:max-w-[220px] md:max-w-[290px] lg:max-w-[340px]">
-              <FileText size={13} className="text-[#17143F] shrink-0" />
+            <div className="flex items-center gap-1.5 px-2.5 py-1 sm:py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#E6E1EC] focus-within:border-[#5F4A8B] focus-within:bg-[#FFFFFF] focus-within:ring-2 focus-within:ring-[#5F4A8B]/15 shadow-2xs transition-all group min-w-0 max-w-[150px] sm:max-w-[220px] md:max-w-[290px] lg:max-w-[340px]">
+              <FileText size={13} className="text-[#28252D] shrink-0" />
               <input
                 type="text"
                 value={docTitle}
                 onChange={(e) => setDocTitle(e.target.value)}
-                className="w-full font-heading font-extrabold text-xs sm:text-sm text-[#0B1220] bg-transparent outline-none border-none p-0 truncate cursor-text"
+                className="w-full font-heading font-extrabold text-xs sm:text-sm text-[#28252D] bg-transparent outline-none border-none p-0 truncate cursor-text"
                 placeholder="Document Title"
                 title="Click to rename document"
               />
-              <Edit3 size={11} className="text-[#94A3B8] group-hover:text-[#6941F5] opacity-60 group-hover:opacity-100 transition-all shrink-0 pointer-events-none" />
+              <Edit3 size={11} className="text-[#94A3B8] group-hover:text-[#5F4A8B] opacity-60 group-hover:opacity-100 transition-all shrink-0 pointer-events-none" />
             </div>
           </div>
 
           {/* Mode Selector Toggle: ✨ AI Generate vs ✏️ Manual Edit */}
-          <div className="flex items-center p-1 rounded-xl bg-[#E7E3F5] border border-[#E7E3F5] text-xs font-semibold shrink-0">
+          <div className="flex items-center p-1 rounded-xl bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold shrink-0">
             <button
               onClick={() => setMode("manual")}
               className={`px-3 py-1.5 rounded-lg cursor-pointer border-none transition-all flex items-center gap-1.5 ${
-                mode === "manual" ? "bg-white text-[#17143F] shadow-xs font-bold" : "text-[#51607A] bg-transparent hover:text-[#0B1220]"
+                mode === "manual" ? "bg-[#FFFFFF] text-[#28252D] shadow-xs font-bold" : "text-[#575163] bg-transparent hover:text-[#28252D]"
               }`}
             >
               <Edit3 size={13} />
@@ -338,7 +338,7 @@ export function DocumentStudioShell() {
             <button
               onClick={() => setMode("ai")}
               className={`px-3 py-1.5 rounded-lg cursor-pointer border-none transition-all flex items-center gap-1.5 ${
-                mode === "ai" ? "bg-white text-[#17143F] shadow-xs font-bold" : "text-[#51607A] bg-transparent hover:text-[#0B1220]"
+                mode === "ai" ? "bg-[#FFFFFF] text-[#28252D] shadow-xs font-bold" : "text-[#575163] bg-transparent hover:text-[#28252D]"
               }`}
             >
               <Sparkles size={13} />
@@ -350,15 +350,15 @@ export function DocumentStudioShell() {
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap">
             
             {/* Color Theme Selector */}
-            <div className="hidden md:flex items-center gap-1.5 bg-[#F8FAFC] hover:bg-[#E7E3F5] px-2.5 py-1.5 rounded-xl border border-[#E7E3F5] transition-colors shadow-2xs">
+            <div className="hidden md:flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#E8DFF0] px-2.5 py-1.5 rounded-xl border border-[#E6E1EC] transition-colors shadow-2xs">
               <span
                 className="w-3.5 h-3.5 rounded-full shrink-0 shadow-2xs border border-white"
-                style={{ backgroundColor: TEMPLATE_THEMES[themeId]?.primary || "#102844" }}
+                style={{ backgroundColor: TEMPLATE_THEMES[themeId]?.primary || "#000000" }}
               />
               <select
                 value={themeId}
                 onChange={(e) => setThemeId(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-[#0B1220] outline-none cursor-pointer border-none pr-1"
+                className="bg-transparent text-xs font-semibold text-[#28252D] outline-none cursor-pointer border-none pr-1"
               >
                 {RESUME_BUILDER_THEMES.map((thm) => (
                   <option key={thm.id} value={thm.id}>
@@ -369,12 +369,12 @@ export function DocumentStudioShell() {
             </div>
 
             {/* Typography Font Selector */}
-            <div className="hidden lg:flex items-center gap-1.5 bg-[#F8FAFC] hover:bg-[#E7E3F5] px-2.5 py-1.5 rounded-xl border border-[#E7E3F5] transition-colors shadow-2xs">
-              <Type size={13} className="text-[#475569] shrink-0" />
+            <div className="hidden lg:flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#E8DFF0] px-2.5 py-1.5 rounded-xl border border-[#E6E1EC] transition-colors shadow-2xs">
+              <Type size={13} className="text-[#575163] shrink-0" />
               <select
                 value={font}
                 onChange={(e) => setFont(e.target.value as TemplateFont)}
-                className="bg-transparent text-xs font-semibold text-[#0B1220] outline-none cursor-pointer border-none pr-1"
+                className="bg-transparent text-xs font-semibold text-[#28252D] outline-none cursor-pointer border-none pr-1"
               >
                 {availableFonts.map((fnt) => (
                   <option key={fnt} value={fnt}>
@@ -387,7 +387,7 @@ export function DocumentStudioShell() {
             {/* Copy Button */}
             <button
               onClick={handleCopy}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E7E3F5] bg-white text-xs font-semibold text-[#475569] hover:text-[#0B1220] hover:bg-[#F8FAFC] transition-colors cursor-pointer shadow-2xs"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF] transition-colors cursor-pointer shadow-2xs"
             >
               {isCopied ? <CheckCircle2 size={13} className="text-[#15803D]" /> : <Copy size={13} />}
               <span>{isCopied ? "Copied!" : "Copy Text"}</span>
@@ -398,8 +398,8 @@ export function DocumentStudioShell() {
               onClick={() => setIsFullscreenPreview(!isFullscreenPreview)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
                 isFullscreenPreview
-                  ? "bg-[#EEE9E0] border-[#C5D3E8] text-[#17143F] shadow-2xs font-bold"
-                  : "bg-white border-[#E7E3F5] text-[#475569] hover:text-[#0B1220] hover:bg-[#F8FAFC]"
+                  ? "bg-[#F7F5F2] border-[#C5D3E8] text-[#28252D] shadow-2xs font-bold"
+                  : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF]"
               }`}
             >
               {isFullscreenPreview ? <Minimize2 size={13} /> : <Eye size={13} />}
@@ -410,7 +410,7 @@ export function DocumentStudioShell() {
             <button
               onClick={handleDownloadPDF}
               disabled={isExporting}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#6941F5] via-[#8C1B3B] to-[#5E1227] hover:from-[#6A122A] hover:to-[#4E0E20] border-none shadow-[0_2px_8px_rgba(127,23,52,0.25)] cursor-pointer transition-all active:scale-98 disabled:opacity-75"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#5F4A8B] via-[#8C1B3B] to-[#5E1227] hover:from-[#6A122A] hover:to-[#4E0E20] border-none shadow-[0_2px_8px_rgba(127,23,52,0.25)] cursor-pointer transition-all active:scale-98 disabled:opacity-75"
             >
               {isExporting ? <RefreshCw size={14} className="animate-spin" /> : <Download size={14} />}
               <span>{isExporting ? "Generating PDF..." : "Download PDF"}</span>
@@ -425,21 +425,21 @@ export function DocumentStudioShell() {
         
         {/* ── LEFT PANEL: COMPOSER (5 Columns) ── */}
         <aside
-          className={`lg:col-span-5 bg-[#FFFFFF] border-r border-[#E7E3F5] flex flex-col min-h-0 ${
+          className={`lg:col-span-5 bg-[#FFFFFF] border-r border-[#E6E1EC] flex flex-col min-h-0 ${
             isFullscreenPreview ? "hidden" : mobileView === "editor" ? "flex" : "hidden lg:flex"
           }`}
         >
           {/* Subheader: Prominent & Clean Heading */}
-          <div className="py-3 px-5 bg-[#FAF9F7] border-b border-[#E7E3F5] flex items-center justify-between gap-3 shrink-0">
+          <div className="py-3 px-5 bg-[#FFFFFF] border-b border-[#E6E1EC] flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-[#EEE9E0] border border-[#C5D3E8] flex items-center justify-center text-[#17143F] shadow-2xs shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-[#F7F5F2] border border-[#C5D3E8] flex items-center justify-center text-[#28252D] shadow-2xs shrink-0">
                 <Briefcase size={16} />
               </div>
               <div>
-                <h2 className="text-sm sm:text-base font-bold text-[#0B1220] tracking-tight leading-none">
+                <h2 className="text-sm sm:text-base font-bold text-[#28252D] tracking-tight leading-none">
                   Document Studio Composer
                 </h2>
-                <p className="text-[11px] text-[#51607A] mt-1 font-medium">
+                <p className="text-[11px] text-[#575163] mt-1 font-medium">
                   Dynamic variables & smart synthesis
                 </p>
               </div>
@@ -450,15 +450,15 @@ export function DocumentStudioShell() {
           </div>
 
           {/* Subheader Toolbar with AI Rewrite & Variables */}
-          <div className="bg-[#FAF9F7] border-b border-[#E7E3F5] px-4 py-2 flex items-center justify-between gap-2 shrink-0 flex-wrap">
+          <div className="bg-[#FFFFFF] border-b border-[#E6E1EC] px-4 py-2 flex items-center justify-between gap-2 shrink-0 flex-wrap">
             
             {/* Tone Selector */}
             <div className="flex items-center gap-1 text-xs">
-              <span className="text-[11px] font-bold text-[#51607A] uppercase">Tone:</span>
+              <span className="text-[11px] font-bold text-[#575163] uppercase">Tone:</span>
               <select
                 value={tone}
                 onChange={(e) => setTone(e.target.value as StudioTone)}
-                className="bg-white border border-[#E7E3F5] px-2 py-1 rounded-md text-xs font-semibold text-[#0B1220] outline-none capitalize cursor-pointer"
+                className="bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-1 rounded-md text-xs font-semibold text-[#28252D] outline-none capitalize cursor-pointer"
               >
                 <option value="professional">Professional</option>
                 <option value="confident">Confident</option>
@@ -472,11 +472,11 @@ export function DocumentStudioShell() {
 
             {/* Length Selector */}
             <div className="flex items-center gap-1 text-xs">
-              <span className="text-[11px] font-bold text-[#51607A] uppercase">Length:</span>
+              <span className="text-[11px] font-bold text-[#575163] uppercase">Length:</span>
               <select
                 value={length}
                 onChange={(e) => setLength(e.target.value as StudioLength)}
-                className="bg-white border border-[#E7E3F5] px-2 py-1 rounded-md text-xs font-semibold text-[#0B1220] outline-none capitalize cursor-pointer"
+                className="bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-1 rounded-md text-xs font-semibold text-[#28252D] outline-none capitalize cursor-pointer"
               >
                 <option value="short">Short (40w)</option>
                 <option value="standard">Standard (100w)</option>
@@ -489,7 +489,7 @@ export function DocumentStudioShell() {
               <button
                 onClick={() => setRewriteMenuOpen(!rewriteMenuOpen)}
                 disabled={isGenerating}
-                className="px-2.5 py-1 rounded-md bg-[#EEE9E0] border border-[#C5D3E8] text-[#17143F] text-xs font-bold hover:bg-[#EEE9E0] flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-md bg-[#F7F5F2] border border-[#C5D3E8] text-[#28252D] text-xs font-bold hover:bg-[#F7F5F2] flex items-center gap-1 cursor-pointer"
               >
                 <Sparkles size={12} />
                 <span>AI Rewrite</span>
@@ -497,38 +497,38 @@ export function DocumentStudioShell() {
               </button>
 
               {rewriteMenuOpen && (
-                <div className="absolute right-0 top-8 w-48 bg-white border border-[#E7E3F5] rounded-xl shadow-lg p-1.5 z-30 space-y-0.5 text-xs font-medium">
+                <div className="absolute right-0 top-8 w-48 bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl shadow-lg p-1.5 z-30 space-y-0.5 text-xs font-medium">
                   <button
                     onClick={() => handleAIRewrite("professional")}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#EEE9E0] hover:text-[#6941F5] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#F7F5F2] hover:text-[#5F4A8B] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
                   >
-                    <Briefcase size={12} className="text-[#17143F]" />
+                    <Briefcase size={12} className="text-[#28252D]" />
                     <span>Make Professional</span>
                   </button>
                   <button
                     onClick={() => handleAIRewrite("concise")}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#EEE9E0] hover:text-[#6941F5] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#F7F5F2] hover:text-[#5F4A8B] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
                   >
-                    <Minimize2 size={12} className="text-[#17143F]" />
+                    <Minimize2 size={12} className="text-[#28252D]" />
                     <span>Make Concise</span>
                   </button>
                   <button
                     onClick={() => handleAIRewrite("confident")}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#EEE9E0] hover:text-[#6941F5] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#F7F5F2] hover:text-[#5F4A8B] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
                   >
-                    <Award size={12} className="text-[#17143F]" />
+                    <Award size={12} className="text-[#28252D]" />
                     <span>Make Confident</span>
                   </button>
                   <button
                     onClick={() => handleAIRewrite("technical")}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#EEE9E0] hover:text-[#6941F5] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#F7F5F2] hover:text-[#5F4A8B] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
                   >
-                    <Code size={12} className="text-[#17143F]" />
+                    <Code size={12} className="text-[#28252D]" />
                     <span>Make Technical</span>
                   </button>
                   <button
                     onClick={() => handleAIRewrite("grammar")}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#EEE9E0] hover:text-[#6941F5] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#F7F5F2] hover:text-[#5F4A8B] border-none bg-transparent cursor-pointer flex items-center gap-1.5"
                   >
                     <CheckCircle2 size={12} className="text-[#15803D]" />
                     <span>Fix Grammar & Flow</span>
@@ -549,22 +549,22 @@ export function DocumentStudioShell() {
                 {/* Subject Line if relevant */}
                 {subject !== undefined && (
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-[#0B1220]">Email Subject Line</label>
+                    <label className="text-xs font-bold text-[#28252D]">Email Subject Line</label>
                     <input
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="e.g. Application for {{target.role}} - {{candidate.name}}"
-                      className="w-full px-3 py-2 rounded-lg border border-[#E7E3F5] bg-[#FAF9F7] text-xs font-mono text-[#0B1220] outline-none focus:border-[#6941F5]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-mono text-[#28252D] outline-none focus:border-[#5F4A8B]"
                     />
                   </div>
                 )}
 
                 {/* Smart Variable Insertion Chips */}
-                <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E7E3F5] space-y-2">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-[#51607A]">
+                <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-[#575163]">
                     <span className="flex items-center gap-1">
-                      <Variable size={12} className="text-[#17143F]" /> Smart Insert Tokens
+                      <Variable size={12} className="text-[#28252D]" /> Smart Insert Tokens
                     </span>
                     <span className="text-[10px] text-[#94A3B8]">Click to insert token</span>
                   </div>
@@ -574,7 +574,7 @@ export function DocumentStudioShell() {
                       <button
                         key={v.key}
                         onClick={() => setRawContent((prev) => prev + " " + v.key)}
-                        className="px-2 py-0.5 rounded-md bg-white hover:bg-[#EEE9E0] border border-[#E7E3F5] hover:border-[#C5D3E8] text-[10.5px] font-mono text-[#475569] hover:text-[#6941F5] transition-colors cursor-pointer"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] hover:border-[#C5D3E8] text-[10.5px] font-mono text-[#575163] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                         title={v.label}
                       >
                         {v.key}
@@ -586,8 +586,8 @@ export function DocumentStudioShell() {
                 {/* Main Body Textarea with Real-Time Reflection */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#0B1220]">Document Body</label>
-                    <span className="text-[10.5px] font-mono text-[#51607A]">
+                    <label className="text-xs font-bold text-[#28252D]">Document Body</label>
+                    <span className="text-[10.5px] font-mono text-[#575163]">
                       {rawContent.split(/\s+/).filter(Boolean).length} words
                     </span>
                   </div>
@@ -595,7 +595,7 @@ export function DocumentStudioShell() {
                     value={rawContent}
                     onChange={(e) => setRawContent(e.target.value)}
                     rows={16}
-                    className="w-full p-3.5 rounded-xl border border-[#E7E3F5] bg-[#FFFFFF] text-xs leading-relaxed text-[#0B1220] font-sans outline-none focus:border-[#6941F5] focus:ring-1 focus:ring-[#6941F5]/20 shadow-xs"
+                    className="w-full p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs leading-relaxed text-[#28252D] font-sans outline-none focus:border-[#5F4A8B] focus:ring-1 focus:ring-[#5F4A8B]/20 shadow-xs"
                     placeholder="Type or customize your document content here..."
                   />
                 </div>
@@ -606,94 +606,94 @@ export function DocumentStudioShell() {
               <div className="space-y-4">
                 
                 {/* Target Company & Role Card */}
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E7E3F5] space-y-3">
-                  <span className="text-xs font-bold text-[#0B1220] flex items-center gap-1.5">
-                    <Building2 size={14} className="text-[#17143F]" />
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
+                  <span className="text-xs font-bold text-[#28252D] flex items-center gap-1.5">
+                    <Building2 size={14} className="text-[#28252D]" />
                     <span>Target Opportunity</span>
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="text-[10.5px] font-semibold text-[#51607A] block mb-1">Target Company</label>
+                      <label className="text-[10.5px] font-semibold text-[#575163] block mb-1">Target Company</label>
                       <input
                         type="text"
                         value={context.target.company}
                         onChange={(e) => setContext({ ...context, target: { ...context.target, company: e.target.value } })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10.5px] font-semibold text-[#51607A] block mb-1">Target Role</label>
+                      <label className="text-[10.5px] font-semibold text-[#575163] block mb-1">Target Role</label>
                       <input
                         type="text"
                         value={context.target.role}
                         onChange={(e) => setContext({ ...context, target: { ...context.target, role: e.target.value } })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10.5px] font-semibold text-[#51607A] block mb-1">Recruiter Name</label>
+                      <label className="text-[10.5px] font-semibold text-[#575163] block mb-1">Recruiter Name</label>
                       <input
                         type="text"
                         value={context.target.recruiterName}
                         onChange={(e) => setContext({ ...context, target: { ...context.target, recruiterName: e.target.value } })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10.5px] font-semibold text-[#51607A] block mb-1">Referral / Contact Name</label>
+                      <label className="text-[10.5px] font-semibold text-[#575163] block mb-1">Referral / Contact Name</label>
                       <input
                         type="text"
                         value={context.target.referralContactName || ""}
                         onChange={(e) => setContext({ ...context, target: { ...context.target, referralContactName: e.target.value } })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Candidate Profile Details */}
-                <div className="p-4 rounded-xl bg-white border border-[#E7E3F5] space-y-3">
-                  <span className="text-xs font-bold text-[#0B1220] flex items-center gap-1.5">
-                    <Briefcase size={14} className="text-[#17143F]" />
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
+                  <span className="text-xs font-bold text-[#28252D] flex items-center gap-1.5">
+                    <Briefcase size={14} className="text-[#28252D]" />
                     <span>Candidate Profile & Project</span>
                   </span>
 
                   <div className="grid grid-cols-1 gap-2.5">
                     <div>
-                      <label className="text-[10.5px] font-semibold text-[#51607A] block mb-1">Primary Core Skill</label>
+                      <label className="text-[10.5px] font-semibold text-[#575163] block mb-1">Primary Core Skill</label>
                       <input
                         type="text"
                         value={context.candidate.primarySkill}
                         onChange={(e) => setContext({ ...context, candidate: { ...context.candidate, primarySkill: e.target.value } })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10.5px] font-semibold text-[#51607A] block mb-1">Top Quantifiable Project / Win</label>
+                      <label className="text-[10.5px] font-semibold text-[#575163] block mb-1">Top Quantifiable Project / Win</label>
                       <input
                         type="text"
                         value={context.candidate.topProject}
                         onChange={(e) => setContext({ ...context, candidate: { ...context.candidate, topProject: e.target.value } })}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10.5px] font-semibold text-[#51607A] block mb-1">Degree & University</label>
+                      <label className="text-[10.5px] font-semibold text-[#575163] block mb-1">Degree & University</label>
                       <div className="grid grid-cols-2 gap-2">
                         <input
                           type="text"
                           value={context.candidate.degree}
                           onChange={(e) => setContext({ ...context, candidate: { ...context.candidate, degree: e.target.value } })}
                           placeholder="Degree"
-                          className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                          className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                         />
                         <input
                           type="text"
                           value={context.candidate.college}
                           onChange={(e) => setContext({ ...context, candidate: { ...context.candidate, college: e.target.value } })}
                           placeholder="College / University"
-                          className="w-full px-3 py-1.5 rounded-lg border border-[#E7E3F5] bg-white text-xs font-semibold text-[#0B1220] outline-none focus:border-[#6941F5]"
+                          className="w-full px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#28252D] outline-none focus:border-[#5F4A8B]"
                         />
                       </div>
                     </div>
@@ -704,7 +704,7 @@ export function DocumentStudioShell() {
                 <button
                   onClick={handleAIGenerate}
                   disabled={isGenerating}
-                  className="w-full py-3 rounded-xl font-bold text-white text-xs bg-gradient-to-r from-[#6941F5] via-[#8C1B3B] to-[#5E1227] hover:from-[#6A122A] hover:to-[#4E0E20] border-none shadow-[0_2px_8px_rgba(127,23,52,0.2)] cursor-pointer flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-3 rounded-xl font-bold text-white text-xs bg-gradient-to-r from-[#5F4A8B] via-[#8C1B3B] to-[#5E1227] hover:from-[#6A122A] hover:to-[#4E0E20] border-none shadow-[0_2px_8px_rgba(127,23,52,0.2)] cursor-pointer flex items-center justify-center gap-2 transition-all"
                 >
                   <Wand2 size={14} />
                   <span>{isGenerating ? "Synthesizing Document..." : "Generate Tailored Draft with AI"}</span>
@@ -723,7 +723,7 @@ export function DocumentStudioShell() {
           }`}
         >
           {/* Floating Zoom Toolbar */}
-          <div className="sticky top-2 z-20 mb-4 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-[#E7E3F5] shadow-sm flex items-center gap-3.5 text-xs">
+          <div className="sticky top-2 z-20 mb-4 px-4 py-1.5 rounded-full bg-[#FFFFFF]/95  border border-[#E6E1EC] shadow-sm flex items-center gap-3.5 text-xs">
             <button
               onClick={() => setZoom((z) => Math.max(0.6, z - 0.1))}
               className="p-1 text-[#5F5F5F] hover:text-[#171717] border-none bg-transparent cursor-pointer"
@@ -741,10 +741,10 @@ export function DocumentStudioShell() {
             >
               <ZoomIn size={15} />
             </button>
-            <div className="w-[1px] h-4 bg-[#E7E3F5]" />
+            <div className="w-[1px] h-4 bg-[#E8DFF0]" />
             <button
               onClick={() => setZoom(1)}
-              className="text-[11px] font-bold text-[#17143F] hover:underline border-none bg-transparent cursor-pointer"
+              className="text-[11px] font-bold text-[#28252D] hover:underline border-none bg-transparent cursor-pointer"
             >
               100% Fit
             </button>

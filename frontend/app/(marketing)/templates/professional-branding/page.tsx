@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -42,6 +42,7 @@ function GithubIcon({ className }: { className?: string }) {
   );
 }
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
+import { TemplatesHubNav } from "@/app/(marketing)/templates/components/TemplatesHubNav";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
@@ -49,6 +50,7 @@ import {
   PROFESSIONAL_SUMMARIES_REGISTRY,
   PersonalBrandingTemplate,
 } from "@/src/modules/templates/registry/personal-branding-registry";
+import { LinkedInBannerAndSignatureStudio } from "@/src/modules/templates/components/LinkedInBannerAndSignatureStudio";
 
 type BrandTab = "linkedin" | "github" | "portfolio" | "summary";
 
@@ -166,12 +168,12 @@ export default function ProfessionalBrandingWorkspacePage() {
 
     // 2. LinkedIn About
     setLinkedinAbout(
-      `I build scalable, high-throughput software systems that move fast without compromising reliability.\n\nOver the past ${profile.experienceYears}, I've specialized in ${profile.primarySkill} and cloud infrastructure—architecting distributed microservices, optimizing database transactions, and eliminating systemic bottlenecks.\n\nKey Achievements & Production Wins:\n• Spearheaded engineering for our ${profile.topProject}, where we ${profile.keyMetric}.\n• Refactored database query execution plans and caching topologies to cut operational cloud expenditure.\n• Authored comprehensive RFC documentation and mentored junior engineers across multiple cross-functional squads.\n\nCore Technical Competencies:\n${profile.skills.join(" • ")}\n\nOpen to discussions regarding Senior Systems, Backend Architecture, and Technical Leadership roles.`
+      `I build scalable, high-throughput software systems that move fast without compromising reliability.\n\nOver the past ${profile.experienceYears}, I've specialized in ${profile.primarySkill} and cloud infrastructure-architecting distributed microservices, optimizing database transactions, and eliminating systemic bottlenecks.\n\nKey Achievements & Production Wins:\n• Spearheaded engineering for our ${profile.topProject}, where we ${profile.keyMetric}.\n• Refactored database query execution plans and caching topologies to cut operational cloud expenditure.\n• Authored comprehensive RFC documentation and mentored junior engineers across multiple cross-functional squads.\n\nCore Technical Competencies:\n${profile.skills.join(" • ")}\n\nOpen to discussions regarding Senior Systems, Backend Architecture, and Technical Leadership roles.`
     );
 
     // 3. GitHub README (Markdown)
     setGithubReadme(
-      `## Hey, I'm ${profile.name} 👋\n\n${profile.role} based in ${profile.location}. Currently architecting high-throughput distributed systems and cloud infrastructure.\n\n### 🔭 What I Work On\n- **Core Focus:** Low-latency API gateways, relational database query optimization, and distributed consensus.\n- **Production Scale:** Engineered ${profile.topProject}—${profile.keyMetric}.\n- **Architecture Philosophy:** Strict semantic boundaries, zero single-points-of-failure, and blameless incident post-mortems.\n\n### 🛠 Technical Arsenal\n- **Languages & Frameworks:** ${profile.skills.slice(0, 4).join(", ")}\n- **Storage & Caching:** PostgreSQL, Redis, Apache Kafka\n- **Cloud & Orchestration:** Docker, Kubernetes (EKS), Terraform, AWS, Prometheus\n\n### 📌 Pinned Architectural Repositories\n- **distributed-lock-manager:** Atomic Redis lease locking with proactive TTL lease renewals.\n- **pg-query-analyzer:** Automated EXPLAIN ANALYZE regression detection tool for composite indexes.\n\n📫 **Reach Me:** [LinkedIn Profile](https://linkedin.com) • [Engineering Blog](https://hyrevix.com)`
+      `## Hey, I'm ${profile.name} 👋\n\n${profile.role} based in ${profile.location}. Currently architecting high-throughput distributed systems and cloud infrastructure.\n\n### 🔭 What I Work On\n- **Core Focus:** Low-latency API gateways, relational database query optimization, and distributed consensus.\n- **Production Scale:** Engineered ${profile.topProject}-${profile.keyMetric}.\n- **Architecture Philosophy:** Strict semantic boundaries, zero single-points-of-failure, and blameless incident post-mortems.\n\n### 🛠 Technical Arsenal\n- **Languages & Frameworks:** ${profile.skills.slice(0, 4).join(", ")}\n- **Storage & Caching:** PostgreSQL, Redis, Apache Kafka\n- **Cloud & Orchestration:** Docker, Kubernetes (EKS), Terraform, AWS, Prometheus\n\n### 📌 Pinned Architectural Repositories\n- **distributed-lock-manager:** Atomic Redis lease locking with proactive TTL lease renewals.\n- **pg-query-analyzer:** Automated EXPLAIN ANALYZE regression detection tool for composite indexes.\n\n📫 **Reach Me:** [LinkedIn Profile](https://linkedin.com) • [Engineering Blog](https://hirevix.com)`
     );
 
     // 4. Portfolio Bio
@@ -269,7 +271,7 @@ export default function ProfessionalBrandingWorkspacePage() {
       }
     } else if (field === "portfolio") {
       original = portfolioBio;
-      proposed = `Hi, I'm ${profile.name}—a ${profile.role} building systems that scale.\n\nAt Razorpay, I architected our ${profile.topProject}, sustaining 14,000 requests/sec with 99.99% uptime and slashing p99 latency by 42%.\n\nCS graduate from ${profile.college}. Focused on single-column accessibility, distributed consistency, and zero-bullshit engineering.\n\n[Inspect GitHub Proofs →]  [Review Technical Architecture →]  [Read Resume →]`;
+      proposed = `Hi, I'm ${profile.name}-a ${profile.role} building systems that scale.\n\nAt Razorpay, I architected our ${profile.topProject}, sustaining 14,000 requests/sec with 99.99% uptime and slashing p99 latency by 42%.\n\nCS graduate from ${profile.college}. Focused on single-column accessibility, distributed consistency, and zero-bullshit engineering.\n\n[Inspect GitHub Proofs →]  [Review Technical Architecture →]  [Read Resume →]`;
       explanation = "Streamlined personal website bio into a punchy, confident 65-word hook with direct proof links.";
     } else {
       original = githubReadme;
@@ -305,37 +307,35 @@ export default function ProfessionalBrandingWorkspacePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] font-sans antialiased selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] font-sans antialiased selection:bg-[#E8DFF0] selection:text-[#5F4A8B]">
       <MarketingNavbar />
+      <TemplatesHubNav activeTab="branding" />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         
         {/* ── 01. HEADER SECTION ── */}
-        <section className="relative isolate overflow-hidden rounded-[28px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-xs mb-10 text-left">
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs mb-8 text-left">
           <HomeHeroBackdrop />
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold tracking-wider uppercase mb-4">
-                <Share2 className="w-3.5 h-3.5 text-[#6941F5]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF8D4] border border-[#EDE3AE] text-[#49376F] font-mono text-[11px] font-bold tracking-wider uppercase mb-3">
+                <Share2 className="w-3.5 h-3.5 text-[#5F4A8B]" />
                 <span>Professional Identity &amp; Multi-Channel Career Branding</span>
               </div>
 
-              <h1
-                className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#17143F] tracking-tight leading-[1.15] mb-4 text-balance"
-                style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
-              >
+              <h1 className="type-page-heading font-heading text-2xl sm:text-4xl lg:text-[40px] font-bold text-[#28252D] tracking-tight leading-[1.12] mb-3 text-balance">
                 Build a professional identity that speaks for you.
               </h1>
 
-              <p className="font-sans text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl text-balance m-0">
-                Create consistent, recruiter-calibrated professional narratives across LinkedIn, GitHub, portfolios, and executive bios.
+              <p className="font-sans text-sm sm:text-base text-[#575163] leading-relaxed max-w-2xl text-balance m-0">
+                Create consistent, recruiter-calibrated banners, HTML email signatures, and narratives across LinkedIn, GitHub, portfolios, and executive bios.
               </p>
             </div>
 
             {/* Quick Profile Synchronizer Button */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
               {syncedFromStorage && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECFDF5] border border-[#ECFDF5] text-[#10B981] text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ECF5F0] border border-[#ECFDF5] text-[#10B981] text-xs font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Synced from Resume Data</span>
                 </span>
@@ -343,17 +343,25 @@ export default function ProfessionalBrandingWorkspacePage() {
               <button
                 type="button"
                 onClick={() => setIsProfileDrawerOpen(true)}
-                className="px-4 py-2.5 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] hover:bg-white text-xs font-semibold text-[#17143F] hover:border-[#6941F5] flex items-center gap-2 transition-all cursor-pointer shadow-xs"
+                className="px-4 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] hover:bg-[#F7F5F2] text-xs font-semibold text-[#28252D] hover:border-[#5F4A8B] flex items-center gap-2 transition-all cursor-pointer shadow-xs"
               >
-                <User className="w-3.5 h-3.5 text-[#6941F5]" />
+                <User className="w-3.5 h-3.5 text-[#5F4A8B]" />
                 <span>Customize Profile Variables ({profile.name.split(" ")[0]})</span>
               </button>
             </div>
           </div>
         </section>
 
+        {/* ── INTERACTIVE LINKEDIN BANNER (1584×396) & EMAIL SIGNATURE STUDIO ── */}
+        <LinkedInBannerAndSignatureStudio
+          defaultName={profile.name}
+          defaultRole={profile.role}
+          defaultLocation={profile.location}
+          skills={profile.skills}
+        />
+
         {/* ── 02. PRIMARY WORKSPACE NAVIGATION TABS ── */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 border-b border-[#E9E2FF]">
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 border-b border-[#E6E1EC]">
           {[
             { id: "linkedin", label: "LinkedIn Narrative & Headline", icon: LinkedinIcon, badge: "Recruiter-First" },
             { id: "github", label: "GitHub Profile README", icon: GithubIcon, badge: "Developer Portfolio" },
@@ -370,15 +378,15 @@ export default function ProfessionalBrandingWorkspacePage() {
                 onClick={() => setActiveTab(tab.id as BrandTab)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-sm"
-                    : "bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF] hover:border-[#6941F5]/40 hover:text-[#17143F]"
+                    ? "bg-[#5F4A8B] text-white shadow-sm"
+                    : "bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 hover:text-[#28252D]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-[#6941F5]"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-[#5F4A8B]"}`} />
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
-                    isActive ? "bg-white/20 text-white" : "bg-[#E9E2FF] text-[#6941F5]"
+                    isActive ? "bg-[#5F4A8B] text-white" : "bg-[#E8DFF0] text-[#5F4A8B]"
                   }`}
                 >
                   {tab.badge}
@@ -396,21 +404,21 @@ export default function ProfessionalBrandingWorkspacePage() {
             {/* Left: Interactive Editor (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
               {/* Headline Block */}
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF] mb-3">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC] mb-3">
                   <div>
-                    <h3 className="font-bold text-sm text-[#17143F] m-0">
+                    <h3 className="font-bold text-sm text-[#28252D] m-0">
                       Recruiter Headline
                     </h3>
-                    <p className="text-[11px] text-[#51607A] m-0">
+                    <p className="text-[11px] text-[#575163] m-0">
                       Appears under your name in search results and comments. Max 220 characters.
                     </p>
                   </div>
                   <span
                     className={`font-mono text-xs px-2 py-0.5 rounded ${
                       linkedinHeadline.length > 220
-                        ? "bg-red-50 text-red-600 border border-red-200"
-                        : "bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF]"
+                        ? "bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50"
+                        : "bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]"
                     }`}
                   >
                     {linkedinHeadline.length} / 220
@@ -421,17 +429,17 @@ export default function ProfessionalBrandingWorkspacePage() {
                   type="text"
                   value={linkedinHeadline}
                   onChange={(e) => setLinkedinHeadline(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] text-xs text-[#17143F] font-mono focus:bg-white focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/10"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs text-[#28252D] font-mono focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10"
                 />
 
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-[10.5px] font-mono text-[#51607A]">
+                  <span className="text-[10.5px] font-mono text-[#575163]">
                     Tip: Formula = Role + Core Technical Stack + High-QPS Metric
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCopy("li-headline", linkedinHeadline)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#5F4A8B] hover:underline cursor-pointer"
                   >
                     {copiedId === "li-headline" ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedId === "li-headline" ? "Copied!" : "Copy Headline"}</span>
@@ -440,17 +448,17 @@ export default function ProfessionalBrandingWorkspacePage() {
               </div>
 
               {/* About Narrative Block */}
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF] mb-3">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC] mb-3">
                   <div>
-                    <h3 className="font-bold text-sm text-[#17143F] m-0">
+                    <h3 className="font-bold text-sm text-[#28252D] m-0">
                       LinkedIn &apos;About&apos; Narrative
                     </h3>
-                    <p className="text-[11px] text-[#51607A] m-0">
+                    <p className="text-[11px] text-[#575163] m-0">
                       Hook in first 3 lines before the &ldquo;see more&rdquo; cutoff. Grounded in your engineering receipts.
                     </p>
                   </div>
-                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF]">
+                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]">
                     {linkedinAbout.length} / 2,600 chars
                   </span>
                 </div>
@@ -459,40 +467,40 @@ export default function ProfessionalBrandingWorkspacePage() {
                   rows={14}
                   value={linkedinAbout}
                   onChange={(e) => setLinkedinAbout(e.target.value)}
-                  className="w-full p-4 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] text-xs text-[#17143F] font-mono leading-relaxed focus:bg-white focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/10"
+                  className="w-full p-4 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs text-[#28252D] font-mono leading-relaxed focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10"
                 />
 
                 {/* Contextual Refinement Toolbar */}
-                <div className="mt-4 pt-4 border-t border-[#E9E2FF] flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 pt-4 border-t border-[#E6E1EC] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase mr-1">
+                    <span className="text-[10px] font-mono font-bold text-[#575163] uppercase mr-1">
                       ASSISTANCE:
                     </span>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("linkedin", "tighten")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Tighten & Condense
                     </button>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("linkedin", "metrics")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Front-load Metrics
                     </button>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("linkedin", "keywords")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Add Search Keywords
                     </button>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("linkedin", "executive")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Executive Tone
                     </button>
@@ -501,7 +509,7 @@ export default function ProfessionalBrandingWorkspacePage() {
                   <button
                     type="button"
                     onClick={() => handleCopy("li-about", linkedinAbout)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6941F5] text-white text-xs font-semibold hover:bg-[#5427D9] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold hover:bg-[#49376F] transition-all cursor-pointer"
                   >
                     {copiedId === "li-about" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedId === "li-about" ? "Copied!" : "Copy About Narrative"}</span>
@@ -512,51 +520,51 @@ export default function ProfessionalBrandingWorkspacePage() {
 
             {/* Right: Live Simulated Preview (5 cols) */}
             <div className="lg:col-span-5 space-y-6 sticky top-24">
-              <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-[0_4px_20px_rgba(23,20,63,0.04)]">
-                <div className="flex items-center justify-between pb-4 border-b border-[#E9E2FF] mb-4">
+              <div className="p-6 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-[0_4px_20px_rgba(23,20,63,0.04)]">
+                <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC] mb-4">
                   <div className="flex items-center gap-2">
-                    <LinkedinIcon className="w-4 h-4 text-[#2563EB]" />
-                    <span className="text-xs font-bold text-[#17143F]">LinkedIn Preview</span>
+                    <LinkedinIcon className="w-4 h-4 text-[#5F4A8B]" />
+                    <span className="text-xs font-bold text-[#28252D]">LinkedIn Preview</span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#10B981] bg-[#ECFDF5] px-2 py-0.5 rounded-full border border-[#ECFDF5]">
+                  <span className="text-[10px] font-mono text-[#10B981] bg-[#ECF5F0] px-2 py-0.5 rounded-full border border-[#ECFDF5]">
                     Recruiter Calibrated
                   </span>
                 </div>
 
                 {/* Profile Header Card */}
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#6941F5] to-[#5427D9] text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#5F4A8B] to-[#000000] text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
                     {profile.name.split(" ").map((n) => n[0]).join("")}
                   </div>
                   <div>
-                    <h4 className="font-bold text-base text-[#17143F] leading-tight m-0">
+                    <h4 className="font-bold text-base text-[#28252D] leading-tight m-0">
                       {profile.name}
                     </h4>
-                    <p className="text-xs text-[#51607A] leading-normal mt-1 m-0">
+                    <p className="text-xs text-[#575163] leading-normal mt-1 m-0">
                       {linkedinHeadline}
                     </p>
-                    <span className="text-[11px] text-[#51607A] mt-1 block">
+                    <span className="text-[11px] text-[#575163] mt-1 block">
                       {profile.location} &bull; 500+ connections
                     </span>
                   </div>
                 </div>
 
                 {/* About Section Simulation */}
-                <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF]">
-                  <span className="text-[11px] font-bold text-[#17143F] uppercase block mb-2">
+                <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC]">
+                  <span className="text-[11px] font-bold text-[#28252D] uppercase block mb-2">
                     About
                   </span>
-                  <div className="text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap max-h-80 overflow-y-auto select-text font-sans">
+                  <div className="text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap max-h-80 overflow-y-auto select-text font-sans">
                     {linkedinAbout}
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="mt-4 pt-4 border-t border-[#E9E2FF] flex items-center justify-between">
+                <div className="mt-4 pt-4 border-t border-[#E6E1EC] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => handleDownloadMarkdown("linkedin-narrative", `# LinkedIn Headline\n${linkedinHeadline}\n\n# LinkedIn About\n${linkedinAbout}`)}
-                    className="text-xs text-[#51607A] hover:text-[#17143F] inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-[#575163] hover:text-[#28252D] inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download .md</span>
@@ -565,14 +573,14 @@ export default function ProfessionalBrandingWorkspacePage() {
                   <button
                     type="button"
                     onClick={handleTransferToResume}
-                    className="text-xs text-[#6941F5] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-[#5F4A8B] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Use in Resume Builder</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <Link
                     href="/templates/studio?type=professional-branding"
-                    className="text-xs text-[#0F172A] hover:text-[#6941F5] font-bold inline-flex items-center gap-1 no-underline"
+                    className="text-xs text-[#28252D] hover:text-[#5F4A8B] font-bold inline-flex items-center gap-1 no-underline"
                   >
                     <span>Open in Studio</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -588,17 +596,17 @@ export default function ProfessionalBrandingWorkspacePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
             {/* Editor (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF] mb-3">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC] mb-3">
                   <div>
-                    <h3 className="font-bold text-sm text-[#17143F] m-0">
+                    <h3 className="font-bold text-sm text-[#28252D] m-0">
                       GitHub Profile README Markdown
                     </h3>
-                    <p className="text-[11px] text-[#51607A] m-0">
+                    <p className="text-[11px] text-[#575163] m-0">
                       Replaces empty commit graphs with pinned architectural proofs and production scale metrics.
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-[#51607A]">
+                  <span className="font-mono text-xs text-[#575163]">
                     Markdown
                   </span>
                 </div>
@@ -607,14 +615,14 @@ export default function ProfessionalBrandingWorkspacePage() {
                   rows={20}
                   value={githubReadme}
                   onChange={(e) => setGithubReadme(e.target.value)}
-                  className="w-full p-4 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] text-xs text-[#17143F] font-mono leading-relaxed focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                  className="w-full p-4 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs text-[#28252D] font-mono leading-relaxed focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                 />
 
-                <div className="mt-4 pt-4 border-t border-[#E9E2FF] flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 pt-4 border-t border-[#E6E1EC] flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => triggerRefinement("github", "metrics")}
-                    className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                   >
                     Add System Benchmarks Table
                   </button>
@@ -623,7 +631,7 @@ export default function ProfessionalBrandingWorkspacePage() {
                     <button
                       type="button"
                       onClick={() => handleDownloadMarkdown("README", githubReadme)}
-                      className="px-3 py-1.5 rounded-lg border border-[#E9E2FF] bg-white text-xs font-semibold text-[#51607A] hover:text-[#17143F] flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#575163] hover:text-[#28252D] flex items-center gap-1 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download README.md</span>
@@ -632,7 +640,7 @@ export default function ProfessionalBrandingWorkspacePage() {
                     <button
                       type="button"
                       onClick={() => handleCopy("github-readme", githubReadme)}
-                      className="px-3 py-1.5 rounded-lg bg-[#6941F5] text-white text-xs font-semibold hover:bg-[#5427D9] flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold hover:bg-[#49376F] flex items-center gap-1 cursor-pointer"
                     >
                       {copiedId === "github-readme" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedId === "github-readme" ? "Copied!" : "Copy Markdown"}</span>
@@ -644,20 +652,20 @@ export default function ProfessionalBrandingWorkspacePage() {
 
             {/* Live Preview (6 cols) */}
             <div className="lg:col-span-6 space-y-6 sticky top-24">
-              <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-xs">
-                <div className="flex items-center justify-between pb-4 border-b border-[#E9E2FF] mb-4">
+              <div className="p-6 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
+                <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC] mb-4">
                   <div className="flex items-center gap-2">
-                    <GithubIcon className="w-4 h-4 text-[#17143F]" />
-                    <span className="text-xs font-bold text-[#17143F]">
+                    <GithubIcon className="w-4 h-4 text-[#28252D]" />
+                    <span className="text-xs font-bold text-[#28252D]">
                       README.md Rendered Preview
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#51607A] bg-[#F8F7FF] px-2 py-0.5 rounded border border-[#E9E2FF]">
+                  <span className="text-[10px] font-mono text-[#575163] bg-[#F7F5F2] px-2 py-0.5 rounded border border-[#E6E1EC]">
                     github.com/{profile.name.toLowerCase().replace(/\s+/g, "")}
                   </span>
                 </div>
 
-                <div className="p-6 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap font-sans max-h-[560px] overflow-y-auto select-text">
+                <div className="p-6 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap font-sans max-h-[560px] overflow-y-auto select-text">
                   {githubReadme}
                 </div>
               </div>
@@ -670,17 +678,17 @@ export default function ProfessionalBrandingWorkspacePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
             {/* Editor (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF] mb-3">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC] mb-3">
                   <div>
-                    <h3 className="font-bold text-sm text-[#17143F] m-0">
+                    <h3 className="font-bold text-sm text-[#28252D] m-0">
                       Website & Case Study Introduction
                     </h3>
-                    <p className="text-[11px] text-[#51607A] m-0">
+                    <p className="text-[11px] text-[#575163] m-0">
                       Under 100 words. Hooks hiring managers and engineering leads landing on your portfolio.
                     </p>
                   </div>
-                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF]">
+                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]">
                     {portfolioBio.trim().split(/\s+/).filter(Boolean).length} words
                   </span>
                 </div>
@@ -689,14 +697,14 @@ export default function ProfessionalBrandingWorkspacePage() {
                   rows={10}
                   value={portfolioBio}
                   onChange={(e) => setPortfolioBio(e.target.value)}
-                  className="w-full p-4 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] text-xs text-[#17143F] font-mono leading-relaxed focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                  className="w-full p-4 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs text-[#28252D] font-mono leading-relaxed focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                 />
 
-                <div className="mt-4 pt-4 border-t border-[#E9E2FF] flex items-center justify-between">
+                <div className="mt-4 pt-4 border-t border-[#E6E1EC] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => triggerRefinement("portfolio", "tighten")}
-                    className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                   >
                     Polish & Make Punchy
                   </button>
@@ -704,7 +712,7 @@ export default function ProfessionalBrandingWorkspacePage() {
                   <button
                     type="button"
                     onClick={() => handleCopy("portfolio-bio", portfolioBio)}
-                    className="px-3.5 py-1.5 rounded-lg bg-[#6941F5] text-white text-xs font-semibold hover:bg-[#5427D9] flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold hover:bg-[#49376F] flex items-center gap-1 cursor-pointer"
                   >
                     {copiedId === "portfolio-bio" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedId === "portfolio-bio" ? "Copied!" : "Copy Bio"}</span>
@@ -715,21 +723,21 @@ export default function ProfessionalBrandingWorkspacePage() {
 
             {/* Preview (6 cols) */}
             <div className="lg:col-span-6 space-y-6 sticky top-24">
-              <div className="p-8 rounded-[24px] bg-white border border-[#E9E2FF] shadow-sm">
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider block mb-3">
+              <div className="p-8 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-sm">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider block mb-3">
                   PORTFOLIO HERO PREVIEW
                 </span>
-                <div className="p-6 rounded-2xl bg-[#F8F7FF] border border-[#E9E2FF] space-y-4">
+                <div className="p-6 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#6941F5] text-white flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center font-bold">
                       {profile.name[0]}
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm text-[#17143F] m-0">{profile.name}</h4>
-                      <span className="text-xs text-[#51607A]">{profile.role} &bull; {profile.location}</span>
+                      <h4 className="font-bold text-sm text-[#28252D] m-0">{profile.name}</h4>
+                      <span className="text-xs text-[#575163]">{profile.role} &bull; {profile.location}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap font-sans m-0">
+                  <p className="text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap font-sans m-0">
                     {portfolioBio}
                   </p>
                 </div>
@@ -743,17 +751,17 @@ export default function ProfessionalBrandingWorkspacePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
             {/* Editor (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF] mb-3">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC] mb-3">
                   <div>
-                    <h3 className="font-bold text-sm text-[#17143F] m-0">
+                    <h3 className="font-bold text-sm text-[#28252D] m-0">
                       ATS-Calibrated Executive Resume Summary
                     </h3>
-                    <p className="text-[11px] text-[#51607A] m-0">
+                    <p className="text-[11px] text-[#575163] m-0">
                       Strict single-paragraph format. Grounded in facts; zero empty self-praise.
                     </p>
                   </div>
-                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF]">
+                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]">
                     {resumeSummary.trim().split(/\s+/).filter(Boolean).length} words
                   </span>
                 </div>
@@ -762,40 +770,40 @@ export default function ProfessionalBrandingWorkspacePage() {
                   rows={8}
                   value={resumeSummary}
                   onChange={(e) => setResumeSummary(e.target.value)}
-                  className="w-full p-4 rounded-xl border border-[#E9E2FF] bg-[#F8F7FF] text-xs text-[#17143F] font-mono leading-relaxed focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                  className="w-full p-4 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs text-[#28252D] font-mono leading-relaxed focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                 />
 
                 {/* Refinement Toolbar */}
-                <div className="mt-4 pt-4 border-t border-[#E9E2FF] flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 pt-4 border-t border-[#E6E1EC] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase mr-1">
+                    <span className="text-[10px] font-mono font-bold text-[#575163] uppercase mr-1">
                       CALIBRATE:
                     </span>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("summary", "tighten")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Tighten (40 Words)
                     </button>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("summary", "metrics")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Front-load Metrics
                     </button>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("summary", "keywords")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Inject ATS Keywords
                     </button>
                     <button
                       type="button"
                       onClick={() => triggerRefinement("summary", "executive")}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8F7FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] hover:border-[#6941F5] text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] transition-colors cursor-pointer"
                     >
                       Leadership Tone
                     </button>
@@ -804,7 +812,7 @@ export default function ProfessionalBrandingWorkspacePage() {
                   <button
                     type="button"
                     onClick={() => handleCopy("resume-summary", resumeSummary)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#6941F5] text-white text-xs font-semibold hover:bg-[#5427D9] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold hover:bg-[#49376F] transition-all cursor-pointer"
                   >
                     {copiedId === "resume-summary" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedId === "resume-summary" ? "Copied!" : "Copy Summary"}</span>
@@ -812,20 +820,20 @@ export default function ProfessionalBrandingWorkspacePage() {
                 </div>
               </div>
 
-              {/* Direct Bridges to Other Hyrevix Products */}
-              <div className="p-6 rounded-[20px] bg-[#F8F7FF] border border-[#E9E2FF] flex flex-col sm:flex-row items-center justify-between gap-4">
+              {/* Direct Bridges to Other Hirevix. Products */}
+              <div className="p-6 rounded-[20px] bg-[#F7F5F2] border border-[#E6E1EC] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <h4 className="font-bold text-sm text-[#17143F] m-0">
+                  <h4 className="font-bold text-sm text-[#28252D] m-0">
                     Transfer Summary Directly into Resume Builder
                   </h4>
-                  <p className="text-xs text-[#51607A] mt-1 m-0">
+                  <p className="text-xs text-[#575163] mt-1 m-0">
                     Saves this executive narrative to your active resume state and opens the Enhancv-level editor.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleTransferToResume}
-                  className="px-4 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold flex items-center gap-2 shrink-0 transition-all shadow-sm cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center gap-2 shrink-0 transition-all shadow-sm cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Open in Resume Builder</span>
@@ -836,7 +844,7 @@ export default function ProfessionalBrandingWorkspacePage() {
 
             {/* Right: Presets Gallery from Registry (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider block mb-2">
+              <span className="text-[10px] font-mono font-bold text-[#575163] uppercase tracking-wider block mb-2">
                 REFINED REGISTRY PRESETS (CLICK TO LOAD)
               </span>
 
@@ -857,17 +865,17 @@ export default function ProfessionalBrandingWorkspacePage() {
                         .replace(/{{target\.company}}/g, profile.targetCompany)
                     );
                   }}
-                  className="p-4 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5] shadow-xs cursor-pointer transition-all group"
+                  className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] shadow-xs cursor-pointer transition-all group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-[#17143F] group-hover:text-[#6941F5] transition-colors">
+                    <span className="text-xs font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition-colors">
                       {preset.name}
                     </span>
-                    <span className="text-[10px] font-mono text-[#51607A] px-2 py-0.5 rounded bg-[#F8F7FF] border border-[#E9E2FF]">
+                    <span className="text-[10px] font-mono text-[#575163] px-2 py-0.5 rounded bg-[#F7F5F2] border border-[#E6E1EC]">
                       {preset.defaultTone}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#51607A] leading-relaxed m-0">
+                  <p className="text-[11px] text-[#575163] leading-relaxed m-0">
                     {preset.tagline}
                   </p>
                 </div>
@@ -880,22 +888,22 @@ export default function ProfessionalBrandingWorkspacePage() {
 
       {/* ── 04. DRAWER: CUSTOMIZE PROFILE VARIABLES ── */}
       {isProfileDrawerOpen && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/60 backdrop-blur-sm flex justify-end animate-in fade-in duration-150">
-          <div className="w-full max-w-md bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto text-left">
+        <div className="fixed inset-0 z-50 bg-[#000000]/60  flex justify-end animate-in fade-in duration-150">
+          <div className="w-full max-w-md bg-[#FFFFFF] h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto text-left">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#E9E2FF] mb-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC] mb-6">
                 <div>
-                  <h3 className="font-bold text-lg text-[#17143F] m-0">
+                  <h3 className="font-bold text-lg text-[#28252D] m-0">
                     Customize Profile Variables
                   </h3>
-                  <p className="text-xs text-[#51607A] mt-1 m-0">
+                  <p className="text-xs text-[#575163] mt-1 m-0">
                     Updates interpolate live across all four branding channels.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsProfileDrawerOpen(false)}
-                  className="p-2 rounded-full hover:bg-[#F8F7FF] text-[#51607A] hover:text-[#17143F] transition-colors cursor-pointer"
+                  className="p-2 rounded-full hover:bg-[#F7F5F2] text-[#575163] hover:text-[#28252D] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -903,104 +911,104 @@ export default function ProfessionalBrandingWorkspacePage() {
 
               <div className="space-y-4 text-xs">
                 <div>
-                  <label className="font-semibold text-[#17143F] block mb-1">Full Name</label>
+                  <label className="font-semibold text-[#28252D] block mb-1">Full Name</label>
                   <input
                     type="text"
                     value={profile.name}
                     onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-semibold text-[#17143F] block mb-1">Target Professional Role</label>
+                  <label className="font-semibold text-[#28252D] block mb-1">Target Professional Role</label>
                   <input
                     type="text"
                     value={profile.role}
                     onChange={(e) => setProfile({ ...profile, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-[#17143F] block mb-1">Location</label>
+                    <label className="font-semibold text-[#28252D] block mb-1">Location</label>
                     <input
                       type="text"
                       value={profile.location}
                       onChange={(e) => setProfile({ ...profile, location: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                     />
                   </div>
 
                   <div>
-                    <label className="font-semibold text-[#17143F] block mb-1">Years of Experience</label>
+                    <label className="font-semibold text-[#28252D] block mb-1">Years of Experience</label>
                     <input
                       type="text"
                       value={profile.experienceYears}
                       onChange={(e) => setProfile({ ...profile, experienceYears: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="font-semibold text-[#17143F] block mb-1">Primary Skill Domain</label>
+                  <label className="font-semibold text-[#28252D] block mb-1">Primary Skill Domain</label>
                   <input
                     type="text"
                     value={profile.primarySkill}
                     onChange={(e) => setProfile({ ...profile, primarySkill: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-semibold text-[#17143F] block mb-1">Top Engineering Project</label>
+                  <label className="font-semibold text-[#28252D] block mb-1">Top Engineering Project</label>
                   <input
                     type="text"
                     value={profile.topProject}
                     onChange={(e) => setProfile({ ...profile, topProject: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-semibold text-[#17143F] block mb-1">Key Quantifiable Metric</label>
+                  <label className="font-semibold text-[#28252D] block mb-1">Key Quantifiable Metric</label>
                   <textarea
                     rows={2}
                     value={profile.keyMetric}
                     onChange={(e) => setProfile({ ...profile, keyMetric: e.target.value })}
-                    className="w-full p-2.5 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5] font-mono text-[11px]"
+                    className="w-full p-2.5 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] font-mono text-[11px]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-semibold text-[#17143F] block mb-1">Alma Mater / Degree</label>
+                  <label className="font-semibold text-[#28252D] block mb-1">Alma Mater / Degree</label>
                   <div className="grid grid-cols-2 gap-2">
                     <input
                       type="text"
                       value={profile.college}
                       onChange={(e) => setProfile({ ...profile, college: e.target.value })}
                       placeholder="University"
-                      className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                     />
                     <input
                       type="text"
                       value={profile.degree}
                       onChange={(e) => setProfile({ ...profile, degree: e.target.value })}
                       placeholder="Degree"
-                      className="w-full px-3 py-2 rounded-lg border border-[#E9E2FF] bg-[#F8F7FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#E9E2FF]">
+            <div className="pt-6 border-t border-[#E6E1EC]">
               <button
                 type="button"
                 onClick={() => setIsProfileDrawerOpen(false)}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold transition-all shadow-sm cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold transition-all shadow-sm cursor-pointer"
               >
                 Apply Variables to Workspace
               </button>
@@ -1011,18 +1019,18 @@ export default function ProfessionalBrandingWorkspacePage() {
 
       {/* ── 05. MODAL: SIDE-BY-SIDE REFINEMENT REVIEW (Explicit Approval) ── */}
       {refinementModal && refinementModal.isOpen && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          <div className="bg-white rounded-[24px] border border-[#E9E2FF] shadow-2xl max-w-4xl w-full flex flex-col overflow-hidden text-left animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 bg-[#000000]/60  flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          <div className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] shadow-2xl max-w-4xl w-full flex flex-col overflow-hidden text-left animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="p-6 border-b border-[#E9E2FF] flex items-start justify-between gap-4 bg-[#F8F7FF]">
+            <div className="p-6 border-b border-[#E6E1EC] flex items-start justify-between gap-4 bg-[#F7F5F2]">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF] mb-1.5 inline-block">
+                <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] mb-1.5 inline-block">
                   CONTEXTUAL WRITING ASSISTANCE &bull; EXPLICIT APPROVAL
                 </span>
-                <h3 className="text-xl font-bold text-[#17143F] m-0">
+                <h3 className="text-xl font-bold text-[#28252D] m-0">
                   Review Proposed Refinement
                 </h3>
-                <p className="text-xs text-[#51607A] mt-1 m-0">
+                <p className="text-xs text-[#575163] mt-1 m-0">
                   {refinementModal.explanation}
                 </p>
               </div>
@@ -1030,7 +1038,7 @@ export default function ProfessionalBrandingWorkspacePage() {
               <button
                 type="button"
                 onClick={() => setRefinementModal(null)}
-                className="p-2 rounded-full hover:bg-white text-[#51607A] hover:text-[#17143F] transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:bg-[#F7F5F2] text-[#575163] hover:text-[#28252D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1040,32 +1048,32 @@ export default function ProfessionalBrandingWorkspacePage() {
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
               {/* Current Version */}
               <div className="space-y-2">
-                <span className="font-mono text-[11px] font-bold text-[#51607A] uppercase block">
+                <span className="font-mono text-[11px] font-bold text-[#575163] uppercase block">
                   CURRENT VERSION IN WORKSPACE:
                 </span>
-                <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] leading-relaxed whitespace-pre-wrap font-mono text-[11px] text-[#17143F] max-h-80 overflow-y-auto select-text">
+                <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] leading-relaxed whitespace-pre-wrap font-mono text-[11px] text-[#28252D] max-h-80 overflow-y-auto select-text">
                   {refinementModal.originalText}
                 </div>
               </div>
 
               {/* Proposed Refinement */}
               <div className="space-y-2">
-                <span className="font-mono text-[11px] font-bold text-[#6941F5] uppercase block flex items-center gap-1.5">
+                <span className="font-mono text-[11px] font-bold text-[#5F4A8B] uppercase block flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
                   <span>PROPOSED CALIBRATION (ZERO HALLUCINATIONS):</span>
                 </span>
-                <div className="p-4 rounded-xl bg-[#F0ECFF]/40 border border-[#6941F5]/30 leading-relaxed whitespace-pre-wrap font-mono text-[11px] text-[#17143F] max-h-80 overflow-y-auto select-text">
+                <div className="p-4 rounded-xl bg-[#E8DFF0]/40 border border-[#5F4A8B]/30 leading-relaxed whitespace-pre-wrap font-mono text-[11px] text-[#28252D] max-h-80 overflow-y-auto select-text">
                   {refinementModal.proposedText}
                 </div>
               </div>
             </div>
 
             {/* Modal Actions */}
-            <div className="p-4 sm:p-6 border-t border-[#E9E2FF] bg-[#F8F7FF] flex items-center justify-between gap-3">
+            <div className="p-4 sm:p-6 border-t border-[#E6E1EC] bg-[#F7F5F2] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setRefinementModal(null)}
-                className="px-4 py-2 rounded-lg border border-[#E9E2FF] bg-white text-xs font-semibold text-[#51607A] hover:text-[#17143F] cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#575163] hover:text-[#28252D] cursor-pointer"
               >
                 Keep Current Draft
               </button>
@@ -1073,7 +1081,7 @@ export default function ProfessionalBrandingWorkspacePage() {
               <button
                 type="button"
                 onClick={handleApplyRefinement}
-                className="px-4 py-2 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Apply Refinement to Workspace</span>

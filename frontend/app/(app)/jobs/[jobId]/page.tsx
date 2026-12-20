@@ -67,15 +67,24 @@ export default function JobDetailPage() {
       setIsLoading(true);
       try {
         const cleanId = decodeURIComponent(jobId);
-        const res = await universalJobService.searchMarketplaceJobs({
-          q: cleanId.replace(/^(adzuna-|jsearch-)/, "").split("-")[0] || "software",
-          limit: 20,
-        });
-        const found = res.jobs.find((j) => j.id === cleanId || j.sourceJobId === cleanId);
+        // Prefer direct DB lookup endpoint GET /api/v1/jobs/{jobId}
+        let found: any | undefined;
+        try {
+          const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+          const directRes = await fetch(`${apiBase}/api/v1/jobs/${encodeURIComponent(cleanId)}`);
+          if (directRes.ok) {
+            const directData = await directRes.json();
+            if (directData?.job) found = directData.job;
+          }
+        } catch {
+          // fallback to search below
+        }
+        if (!found) {
+          const res = await universalJobService.searchMarketplaceJobs({ q: "", limit: 50 });
+          found = res.jobs.find((j) => j.id === cleanId || j.sourceJobId === cleanId);
+        }
         if (found) {
           setJob(found);
-        } else if (res.jobs.length > 0) {
-          setJob(res.jobs[0]);
         }
       } catch (err) {
         console.error("Error loading job details:", err);
@@ -118,26 +127,61 @@ export default function JobDetailPage() {
 
   const handleApplyRedirect = async () => {
     if (!job) return;
+    const rawUrl = (job as any).applyUrl || job.applicationUrl || "";
+    let targetUrl = rawUrl;
+    let isDirect = Boolean((job as any).isDirectApply);
+    try {
+      const resolved = await universalJobService.resolveApplyUrl(
+        rawUrl,
+        job.company || "",
+        job.source || "adzuna"
+      );
+      targetUrl =
+        resolved.directApplyUrl ||
+        resolved.employerUrl ||
+        resolved.applyUrl ||
+        rawUrl;
+      isDirect = Boolean(resolved.isDirectApply);
+    } catch {}
+
+    let isSafeHttp = false;
+    try {
+      const parsed = new URL(targetUrl);
+      isSafeHttp = parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      isSafeHttp = false;
+    }
+
+    if (!isSafeHttp) {
+      toast.error("No valid external application link is available for this job.");
+      setShowApplyModal(false);
+      return;
+    }
+
     try {
       await universalJobService.trackApplyClick(
         job.id,
-        job.applicationUrl,
+        targetUrl,
         job.title,
         job.company,
         job.source
       );
-      updateJobStatus(job.id, "Applied");
+      toast.success(
+        isDirect
+          ? "Opened employer application page in a new tab."
+          : `Opened original job listing (${job.source || "provider"}) in a new tab.`
+      );
     } catch {}
-    window.open(job.applicationUrl, "_blank", "noopener,noreferrer");
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
     setShowApplyModal(false);
   };
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAF9F7] flex items-center justify-center">
+      <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-[#6941F5] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-semibold text-slate-500">Loading Job Intelligence...</p>
+          <div className="w-10 h-10 border-4 border-[#5F4A8B] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs font-semibold text-[#7E778B]">Loading Job Intelligence...</p>
         </div>
       </div>
     );
@@ -145,18 +189,18 @@ export default function JobDetailPage() {
 
   if (!job || !matchDetail) {
     return (
-      <div className="min-h-screen bg-[#FAF9F7] p-8">
-        <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E5E2DC] p-10 text-center space-y-4 shadow-2xs">
-          <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#FFFFFF] p-8">
+        <div className="max-w-2xl mx-auto bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-10 text-center space-y-4 shadow-2xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#FEF8D4] border border-[#E6E1EC]/35 text-amber-600 flex items-center justify-center mx-auto">
             <AlertCircle className="w-7 h-7" />
           </div>
-          <h2 className="text-xl font-bold text-slate-900">Job Opportunity Not Found</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-xl font-bold text-[#28252D]">Job Opportunity Not Found</h2>
+          <p className="text-xs text-[#7E778B]">
             This job listing may have expired or is temporarily unavailable from the provider.
           </p>
           <Link
             href="/jobs"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold shadow-xs hover:bg-[#1B1535] transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold shadow-xs hover:bg-[#49376F] transition"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Job Intelligence OS</span>
@@ -181,32 +225,32 @@ export default function JobDetailPage() {
 
         <main className="flex-1">
         {/* ── TOP HEADER & BREADCRUMB ─────────────────────────────────── */}
-        <div className="border-b border-[#E7E3E3] bg-white shadow-2xs">
+        <div className="border-b border-[#E6E1EC] bg-[#FFFFFF] shadow-2xs">
           <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-3.5 flex items-center justify-between">
             <Link
               href="/jobs"
-              className="text-xs font-bold text-slate-600 hover:text-[#6941F5] flex items-center gap-1.5 transition"
+              className="text-xs font-bold text-[#7E778B] hover:text-[#5F4A8B] flex items-center gap-1.5 transition"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Job Intelligence OS</span>
             </Link>
 
             <div className="flex items-center gap-2">
-              <button
+                  <button
                 onClick={handleToggleSave}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${
                   saved
-                    ? "bg-[#6941F5]/10 border-[#6941F5]/30 text-[#17143F]"
-                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                    ? "bg-[#E8DFF0] border-[#5F4A8B]/40 text-[#5F4A8B]"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:bg-[#F7F5F2]"
                 }`}
               >
-                <Heart className={`w-3.5 h-3.5 ${saved ? "fill-[#102844]" : ""}`} />
+                <Heart className={`w-3.5 h-3.5 ${saved ? "fill-[#5F4A8B] text-[#5F4A8B]" : ""}`} />
                 <span>{saved ? "Saved" : "Save"}</span>
               </button>
 
               <button
                 onClick={() => setShowApplyModal(true)}
-                className="px-4 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+                className="px-4 py-1.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
               >
                 <span>Apply on Company Site</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -220,7 +264,7 @@ export default function JobDetailPage() {
             {/* ── LEFT COLUMN: JOB INTELLIGENCE & REQUIREMENTS (8 cols) ── */}
             <div className="lg:col-span-8 space-y-6">
               {/* Header Hero Card */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-8 shadow-2xs space-y-6">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 sm:p-8 shadow-2xs space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
                   <div className="flex items-start gap-4">
                     <CompanyLogo
@@ -230,20 +274,20 @@ export default function JobDetailPage() {
                     />
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#7E778B] bg-[#FFFFFF] px-2 py-0.5 rounded-md">
                           {job.source.toUpperCase()} VERIFIED
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400">
+                        <span className="text-[10px] font-bold text-[#7E778B]">
                           ID: {job.id}
                         </span>
                       </div>
                       <h1 className="text-2xl sm:text-3xl font-extrabold text-[#171717] tracking-tight">
                         {job.title}
                       </h1>
-                      <div className="text-sm font-bold text-slate-700">{job.company}</div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 pt-1">
+                      <div className="text-sm font-bold text-[#575163]">{job.company}</div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#7E778B] pt-1">
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                          <MapPin className="w-3.5 h-3.5 text-[#7E778B]" />
                           <span>{job.location}</span>
                         </span>
                         <span>·</span>
@@ -257,10 +301,10 @@ export default function JobDetailPage() {
                   </div>
 
                   <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
-                    <div className="text-base font-black text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                    <div className="text-base font-black text-[#287A55] bg-[#ECF5F0] px-3 py-1.5 rounded-xl border border-[#CBE3D6]">
                       {job.salaryDisplay || "Salary not disclosed"}
                     </div>
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <div className="text-[11px] text-[#7E778B] flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       <span>Posted {job.postedDateFormatted}</span>
                     </div>
@@ -271,7 +315,7 @@ export default function JobDetailPage() {
                 <div className="pt-4 border-t border-[#E5E2DC] flex flex-wrap items-center gap-2.5">
                   <button
                     onClick={() => setIsResumeOptimizerOpen(true)}
-                    className="px-3.5 py-2 rounded-xl bg-[#6941F5]/10 hover:bg-[#6941F5]/20 border border-[#6941F5]/30 text-[#17143F] text-xs font-bold transition flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-[#5F4A8B]/10 hover:bg-[#392A59]/20 border border-[#5F4A8B]/30 text-white text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>Optimize Resume for this Role</span>
@@ -279,7 +323,7 @@ export default function JobDetailPage() {
 
                   <button
                     onClick={() => setIsInterviewPrepOpen(true)}
-                    className="px-3.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-800 text-xs font-bold transition flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-[#E8DFF0] hover:bg-[#E8DFF0] border border-sage-200 text-[#5F4A8B] text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <Mic className="w-3.5 h-3.5" />
                     <span>Practice Job Interview</span>
@@ -287,7 +331,7 @@ export default function JobDetailPage() {
 
                   <button
                     onClick={() => setIsApplicationPackOpen(true)}
-                    className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold transition flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-[#FEF8D4] hover:bg-[#FEF8D4] border border-[#E6E1EC]/35 text-[#5F4A8B] text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <Briefcase className="w-3.5 h-3.5" />
                     <span>Create Application Pack</span>
@@ -295,7 +339,7 @@ export default function JobDetailPage() {
 
                   <Link
                     href="/career-path"
-                    className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-[#ECF5F0] hover:bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <Compass className="w-3.5 h-3.5" />
                     <span>Add to Career Path</span>
@@ -304,27 +348,27 @@ export default function JobDetailPage() {
               </div>
 
               {/* TWO-COLUMN COMPARISON: Job Requirement vs Your Profile (Req 9) */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <h3 className="text-sm font-extrabold text-[#171717] flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-[#6941F5]" />
+                      <ShieldCheck className="w-4 h-4 text-[#5F4A8B]" />
                       <span>JOB REQUIREMENT VS YOUR PROFILE</span>
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#7E778B]">
                       Transparent 1-to-1 comparison against your verified profile and resume evidence.
                     </p>
                   </div>
                   <button
                     onClick={() => setIsExplainModalOpen(true)}
-                    className="text-xs font-bold text-[#17143F] hover:underline"
+                    className="text-xs font-bold text-[#28252D] hover:underline"
                   >
                     View Calibration Breakdown →
                   </button>
                 </div>
 
                 <div className="overflow-hidden border border-[#E5E2DC] rounded-2xl divide-y divide-[#E5E2DC]">
-                  <div className="grid grid-cols-2 bg-slate-50 px-4 py-2.5 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                  <div className="grid grid-cols-2 bg-[#FFFFFF] px-4 py-2.5 text-[11px] font-bold text-[#7E778B] uppercase tracking-wider">
                     <div>Job Requirement</div>
                     <div>Your Profile Evidence</div>
                   </div>
@@ -332,15 +376,15 @@ export default function JobDetailPage() {
                   {matchDetail.requirementsMatrix.map((item, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-2 px-4 py-3 text-xs items-center hover:bg-[#FAF9F7] transition"
+                      className="grid grid-cols-2 px-4 py-3 text-xs items-center hover:bg-[#FFFFFF] transition"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-900">{item.skill}</span>
+                        <span className="font-semibold text-[#28252D]">{item.skill}</span>
                         <span
                           className={`text-[10px] px-1.5 py-0.5 rounded-sm font-medium ${
                             item.requirementType === "Required"
-                              ? "bg-rose-50 text-rose-700 border border-rose-200"
-                              : "bg-slate-100 text-slate-600"
+                              ? "bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50"
+                              : "bg-[#FFFFFF] text-[#7E778B]"
                           }`}
                         >
                           {item.requirementType}
@@ -349,12 +393,12 @@ export default function JobDetailPage() {
 
                       <div className="flex items-center gap-2">
                         {item.isMatch ? (
-                          <span className="flex items-center gap-1.5 text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 text-[11px]">
-                            <Check className="w-3.5 h-3.5 text-emerald-700" />
+                          <span className="flex items-center gap-1.5 text-[#287A55] font-bold bg-[#ECF5F0] px-2 py-0.5 rounded-md border border-[#CBE3D6] text-[11px]">
+                            <Check className="w-3.5 h-3.5 text-[#287A55]" />
                             <span>{item.userStatus}</span>
                           </span>
                         ) : (
-                          <span className="flex items-center gap-1.5 text-amber-800 font-medium bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[11px]">
+                          <span className="flex items-center gap-1.5 text-[#5F4A8B] font-medium bg-[#FEF8D4] px-2 py-0.5 rounded-md border border-[#E6E1EC]/35 text-[11px]">
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                             <span>Not detected in resume</span>
                           </span>
@@ -366,19 +410,19 @@ export default function JobDetailPage() {
               </div>
 
               {/* REQUIREMENTS SUMMARY (Req 8) */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
                 <h3 className="text-sm font-extrabold text-[#171717] flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#17143F]" />
+                  <Layers className="w-4 h-4 text-[#28252D]" />
                   <span>PARSED REQUIREMENTS SUMMARY</span>
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#FAF9F7] border border-[#E5E2DC] space-y-2">
-                    <div className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E2DC] space-y-2">
+                    <div className="text-xs font-bold text-[#575163] flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       <span>Must Have Competencies</span>
                     </div>
-                    <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                    <ul className="text-xs text-[#7E778B] space-y-1.5 list-disc pl-4">
                       {job.requiredSkills && job.requiredSkills.length > 0 ? (
                         job.requiredSkills.map((sk, i) => <li key={i}>{sk}</li>)
                       ) : (
@@ -387,12 +431,12 @@ export default function JobDetailPage() {
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAF9F7] border border-[#E5E2DC] space-y-2">
-                    <div className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E2DC] space-y-2">
+                    <div className="text-xs font-bold text-[#575163] flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-blue-500" />
                       <span>Nice to Have / Bonus</span>
                     </div>
-                    <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                    <ul className="text-xs text-[#7E778B] space-y-1.5 list-disc pl-4">
                       <li>Modern CI/CD, Containerization, and Cloud Deployment</li>
                       <li>Cross-functional collaboration and clear documentation</li>
                       <li>Proven project portfolio or production experience</li>
@@ -402,45 +446,45 @@ export default function JobDetailPage() {
               </div>
 
               {/* BEFORE YOU APPLY: Job Application Readiness Check (Req 36, 37) */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
                 <h3 className="text-sm font-extrabold text-[#171717] flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#17143F]" />
+                  <ShieldCheck className="w-4 h-4 text-[#28252D]" />
                   <span>JOB APPLICATION CHECK - BEFORE YOU APPLY</span>
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                  <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
+                    <div className="text-[10px] font-bold text-[#7E778B] uppercase tracking-wider">
                       Resume Status
                     </div>
-                    <div className="text-xs font-extrabold text-emerald-800 flex items-center gap-1">
+                    <div className="text-xs font-extrabold text-[#287A55] flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       <span>Current v3</span>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                  <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
+                    <div className="text-[10px] font-bold text-[#7E778B] uppercase tracking-wider">
                       Required Skills
                     </div>
-                    <div className="text-xs font-extrabold text-slate-900">
+                    <div className="text-xs font-extrabold text-[#28252D]">
                       {matchDetail.jobReadiness.matchingSkillsCount} / {matchDetail.jobReadiness.totalRequiredSkillsCount} detected
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                  <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
+                    <div className="text-[10px] font-bold text-[#7E778B] uppercase tracking-wider">
                       Projects Fit
                     </div>
-                    <div className="text-xs font-extrabold text-slate-900">
+                    <div className="text-xs font-extrabold text-[#28252D]">
                       {matchDetail.jobReadiness.relevantProjectsCount} relevant projects
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                  <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
+                    <div className="text-[10px] font-bold text-[#7E778B] uppercase tracking-wider">
                       Interview Readiness
                     </div>
-                    <div className="text-xs font-extrabold text-amber-700">
+                    <div className="text-xs font-extrabold text-[#5F4A8B]">
                       {matchDetail.jobReadiness.interviewStatus}
                     </div>
                   </div>
@@ -449,14 +493,14 @@ export default function JobDetailPage() {
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     onClick={() => setIsResumeOptimizerOpen(true)}
-                    className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold transition flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>Optimize Resume</span>
                   </button>
                   <button
                     onClick={() => setIsInterviewPrepOpen(true)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#575163] text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <Mic className="w-3.5 h-3.5" />
                     <span>Practice Interview</span>
@@ -465,20 +509,20 @@ export default function JobDetailPage() {
               </div>
 
               {/* FULL JOB DESCRIPTION (Req 8) */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-8 shadow-2xs space-y-5">
-                <h2 className="text-lg font-bold text-slate-900">Complete Job Description</h2>
-                <div className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 sm:p-8 shadow-2xs space-y-5">
+                <h2 className="text-lg font-bold text-[#28252D]">Complete Job Description</h2>
+                <div className="prose prose-slate max-w-none text-xs sm:text-sm text-[#575163] leading-relaxed whitespace-pre-line">
                   {job.description || "Detailed role overview provided upon external application redirect."}
                 </div>
 
                 {job.sources.includes("adzuna") && (
-                  <div className="pt-4 border-t border-[#E5E2DC] text-[11px] text-slate-400 flex items-center justify-between">
+                  <div className="pt-4 border-t border-[#E5E2DC] text-[11px] text-[#7E778B] flex items-center justify-between">
                     <span>Attribution: Verified listing provided via Adzuna API</span>
                     <a
                       href="https://www.adzuna.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#17143F] hover:underline"
+                      className="text-[#28252D] hover:underline"
                     >
                       Jobs by Adzuna
                     </a>
@@ -487,23 +531,23 @@ export default function JobDetailPage() {
               </div>
 
               {/* COMPANY INTELLIGENCE (Req 51) */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 sm:p-7 shadow-2xs space-y-4">
                 <h3 className="text-sm font-extrabold text-[#171717] flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#17143F]" />
+                  <Building2 className="w-4 h-4 text-[#28252D]" />
                   <span>COMPANY INTELLIGENCE</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                  <div className="p-3.5 rounded-2xl bg-[#FAF9F7] border border-[#E5E2DC] space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Entity</span>
-                    <div className="font-bold text-slate-900">{job.company}</div>
+                  <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E5E2DC] space-y-1">
+                    <span className="text-[10px] font-bold text-[#7E778B] uppercase">Entity</span>
+                    <div className="font-bold text-[#28252D]">{job.company}</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAF9F7] border border-[#E5E2DC] space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Headquarters</span>
-                    <div className="font-bold text-slate-900">{job.location}</div>
+                  <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E5E2DC] space-y-1">
+                    <span className="text-[10px] font-bold text-[#7E778B] uppercase">Headquarters</span>
+                    <div className="font-bold text-[#28252D]">{job.location}</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAF9F7] border border-[#E5E2DC] space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Verification</span>
-                    <div className="font-bold text-emerald-800 flex items-center gap-1">
+                  <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E5E2DC] space-y-1">
+                    <span className="text-[10px] font-bold text-[#7E778B] uppercase">Verification</span>
+                    <div className="font-bold text-[#287A55] flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                       <span>Legitimate Source</span>
                     </div>
@@ -515,13 +559,13 @@ export default function JobDetailPage() {
             {/* ── RIGHT COLUMN: STICKY INTELLIGENCE PANEL (4 cols) ─────── */}
             <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
               {/* Profile Alignment Card */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 shadow-2xs space-y-5">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 shadow-2xs space-y-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#7E778B] uppercase tracking-wider">
                     Profile Alignment
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#6941F5]/10 text-[#17143F]">
-                    Explainable AI
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-[#E8DFF0] text-[#5F4A8B]">
+                    Explainable Match
                   </span>
                 </div>
 
@@ -529,14 +573,14 @@ export default function JobDetailPage() {
                   <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
                     <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                       <path
-                        className="text-slate-100"
+                        className="text-[#E6E1EC]"
                         strokeWidth="3.5"
                         stroke="currentColor"
                         fill="none"
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-[#17143F] transition-all duration-700"
+                        className="text-[#5F4A8B] transition-all duration-700"
                         strokeDasharray={`${matchDetail.overallAlignment}, 100`}
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -551,14 +595,14 @@ export default function JobDetailPage() {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="text-xs font-extrabold text-slate-900">
+                    <div className="text-xs font-extrabold text-[#28252D]">
                       {matchDetail.overallAlignment >= 75
                         ? "Strong Profile Alignment"
                         : matchDetail.overallAlignment >= 55
                         ? "Moderate Profile Fit"
                         : "Growth Opportunity"}
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-snug">
+                    <p className="text-[11px] text-[#7E778B] leading-snug">
                       Calibrated against verified skills, project history, and target trajectory.
                     </p>
                   </div>
@@ -567,39 +611,39 @@ export default function JobDetailPage() {
                 {/* 6-Dimension Score Breakdown Mini */}
                 <div className="space-y-2 pt-2 border-t border-[#E5E2DC]">
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-slate-600">Skills Overlap (35%)</span>
-                    <span className="font-bold text-slate-900">{matchDetail.skillsScore}%</span>
+                    <span className="text-[#7E778B]">Skills Overlap (35%)</span>
+                    <span className="font-bold text-[#28252D]">{matchDetail.skillsScore}%</span>
                   </div>
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-slate-600">Role Alignment (15%)</span>
-                    <span className="font-bold text-slate-900">{matchDetail.roleScore}%</span>
+                    <span className="text-[#7E778B]">Role Alignment (15%)</span>
+                    <span className="font-bold text-[#28252D]">{matchDetail.roleScore}%</span>
                   </div>
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-slate-600">Experience Compatibility (20%)</span>
-                    <span className="font-bold text-slate-900">{matchDetail.experienceScore}%</span>
+                    <span className="text-[#7E778B]">Experience Compatibility (20%)</span>
+                    <span className="font-bold text-[#28252D]">{matchDetail.experienceScore}%</span>
                   </div>
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-slate-600">Project Evidence (15%)</span>
-                    <span className="font-bold text-slate-900">{matchDetail.projectScore}%</span>
+                    <span className="text-[#7E778B]">Project Evidence (15%)</span>
+                    <span className="font-bold text-[#28252D]">{matchDetail.projectScore}%</span>
                   </div>
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-slate-600">Location Compatibility (5%)</span>
-                    <span className="font-bold text-slate-900">{matchDetail.locationScore}%</span>
+                    <span className="text-[#7E778B]">Location Compatibility (5%)</span>
+                    <span className="font-bold text-[#28252D]">{matchDetail.locationScore}%</span>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setIsExplainModalOpen(true)}
-                  className="w-full py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 transition text-center"
+                  className="w-full py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#575163] transition text-center"
                 >
                   View Complete Matching Evidence →
                 </button>
               </div>
 
               {/* Matching Skills & Missing Skills */}
-              <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 shadow-2xs space-y-4">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 shadow-2xs space-y-4">
                 <div className="space-y-2">
-                  <div className="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-[#287A55] flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Verified Matching Skills ({matchDetail.matchedEvidence.filter((e) => e.status !== "gap").length})</span>
                   </div>
@@ -609,7 +653,7 @@ export default function JobDetailPage() {
                       .map((ev, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold"
+                          className="px-2.5 py-1 rounded-lg bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] text-[11px] font-semibold"
                         >
                           ✓ {ev.skill}
                         </span>
@@ -619,18 +663,19 @@ export default function JobDetailPage() {
 
                 {matchDetail.missingSkills.length > 0 && (
                   <div className="space-y-2 pt-3 border-t border-[#E5E2DC]">
-                    <div className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-[#5F4A8B] flex items-center gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                       <span>Skill Gaps ({matchDetail.missingSkills.length})</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {matchDetail.missingSkills.map((sk, i) => (
-                        <span
+                        <Link
                           key={i}
-                          className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium"
+                          href={`/learning/courses?q=${encodeURIComponent(sk)}`}
+                          className="px-2.5 py-1 rounded-lg bg-[#FEF8D4] border border-[#E6E1EC] text-[#5F4A8B] text-[11px] font-semibold no-underline hover:bg-[#5F4A8B] hover:text-white transition-colors"
                         >
-                          ○ {sk}
-                        </span>
+                          ○ {sk} → Learn
+                        </Link>
                       ))}
                     </div>
                   </div>
@@ -638,21 +683,21 @@ export default function JobDetailPage() {
               </div>
 
               {/* Career Path Impact (Req 15, 52) */}
-              <div className="bg-[#FAF9F7] rounded-3xl border border-[#E5E2DC] p-6 space-y-3">
-                <div className="flex items-center gap-2 text-[#17143F]">
+              <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E2DC] p-6 space-y-3">
+                <div className="flex items-center gap-2 text-[#28252D]">
                   <Compass className="w-4 h-4" />
                   <h4 className="text-xs font-extrabold uppercase tracking-wider">
                     HOW THIS FITS YOUR CAREER PATH
                   </h4>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Target: <strong className="text-slate-900">{profile.targetRole || "AI Engineer"}</strong>.
+                <p className="text-xs text-[#7E778B] leading-relaxed">
+                  Target: <strong className="text-[#28252D]">{profile.targetRole || "AI Engineer"}</strong>.
                   Strengthening {matchDetail.missingSkills.slice(0, 2).join(" & ") || "system deployment skills"}{" "}
                   will directly advance you along your Production Readiness milestone.
                 </p>
                 <Link
                   href="/career-path"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#17143F] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#28252D] hover:underline"
                 >
                   <span>Explore Career Growth Path</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -663,17 +708,25 @@ export default function JobDetailPage() {
               <div className="space-y-2.5">
                 <button
                   onClick={() => setShowApplyModal(true)}
-                  className="w-full py-3.5 rounded-2xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-2xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-2"
                 >
                   <span>Apply on Company Website</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
 
+                <Link
+                  href={`/interview?role=${encodeURIComponent(job.title)}&company=${encodeURIComponent(job.company)}`}
+                  className="w-full py-2.5 rounded-xl border border-[#5F4A8B]/30 bg-[#E8DFF0]/50 hover:bg-[#E8DFF0] text-[#49376F] text-xs font-bold transition flex items-center justify-center gap-2 no-underline"
+                >
+                  <Mic className="w-3.5 h-3.5" />
+                  <span>Prepare Interview for This Role</span>
+                </Link>
+
                 <button
                   onClick={handleToggleSave}
-                  className="w-full py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#575163] text-xs font-bold transition flex items-center justify-center gap-2"
                 >
-                  <Heart className={`w-3.5 h-3.5 ${saved ? "fill-[#102844] text-[#17143F]" : ""}`} />
+                  <Heart className={`w-3.5 h-3.5 ${saved ? "fill-[#000000] text-[#28252D]" : ""}`} />
                   <span>{saved ? "Saved to Application Tracker" : "Save Job for Later"}</span>
                 </button>
               </div>
@@ -684,31 +737,31 @@ export default function JobDetailPage() {
         {/* ── EXTERNAL APPLICATION DISCLAIMER MODAL ───────────────────── */}
         <AnimatePresence>
           {showApplyModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 ">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E5E2DC] space-y-4"
+                className="bg-[#FFFFFF] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E5E2DC] space-y-4"
               >
-                <div className="flex items-center gap-3 text-[#17143F]">
-                  <div className="w-10 h-10 rounded-xl bg-[#6941F5]/10 flex items-center justify-center">
+                <div className="flex items-center gap-3 text-[#28252D]">
+                  <div className="w-10 h-10 rounded-xl bg-[#5F4A8B]/10 flex items-center justify-center">
                     <ExternalLink className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-[#28252D]">
                     Redirecting to Official Application
                   </h3>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  You are opening the application page for <strong className="text-slate-900">{job.title}</strong> at{" "}
-                  <strong className="text-slate-900">{job.company}</strong>.
+                <p className="text-xs text-[#7E778B] leading-relaxed">
+                  You are opening the application page for <strong className="text-[#28252D]">{job.title}</strong> at{" "}
+                  <strong className="text-[#28252D]">{job.company}</strong>.
                 </p>
 
-                <div className="p-3 bg-[#FAF9F7] rounded-xl border border-[#E5E2DC] text-[11px] text-slate-500 flex items-start gap-2">
+                <div className="p-3 bg-[#FFFFFF] rounded-xl border border-[#E5E2DC] text-[11px] text-[#7E778B] flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>
-                    Hyrevix will automatically log this application under your <strong>Application Tracker</strong> as{" "}
+                    Hirevix. will automatically log this application under your <strong>Application Tracker</strong> as{" "}
                     <strong>&quot;Applied&quot;</strong>.
                   </span>
                 </div>
@@ -716,15 +769,19 @@ export default function JobDetailPage() {
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <button
                     onClick={() => setShowApplyModal(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#7E778B] hover:bg-[#FFFFFF] transition"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleApplyRedirect}
-                    className="px-5 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+                    className="px-5 py-2 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
                   >
-                    <span>Continue to Application</span>
+                    <span>
+                      {(job as any)?.isDirectApply
+                        ? "Apply Directly"
+                        : "Continue on Original Listing"}
+                    </span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </div>

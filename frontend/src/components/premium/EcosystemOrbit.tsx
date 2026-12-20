@@ -8,8 +8,8 @@ import {
 } from "lucide-react";
 
 const MODULES = [
-  { id: "resume",    label: "Resume Intelligence", icon: FileText,   color: "#3D66A8", desc: "ATS scoring, keyword analysis, inline optimization",          angle: -90,  radius: 190 },
-  { id: "career",    label: "Career Intelligence",  icon: TrendingUp, color: "#8B5CF6", desc: "Promotion timelines, salary milestones, role projections",    angle: -30,  radius: 190 },
+  { id: "resume",    label: "Resume Intelligence", icon: FileText,   color: "#5F4A8B", desc: "ATS scoring, keyword analysis, inline optimization",          angle: -90,  radius: 190 },
+  { id: "career",    label: "Career Intelligence",  icon: TrendingUp, color: "#5F4A8B", desc: "Promotion timelines, salary milestones, role projections",    angle: -30,  radius: 190 },
   { id: "interview", label: "Interview Arena",      icon: Mic,        color: "#0EA5E9", desc: "Voice mock interviews, keyword scoring, feedback loops",      angle:  30,  radius: 190 },
   { id: "jobs",      label: "Job Center",           icon: Briefcase,  color: "#10B981", desc: "AI-curated matches, ATS-compatibility scoring",              angle:  90,  radius: 190 },
   { id: "learning",  label: "Learning Hub",         icon: BookOpen,   color: "#F59E0B", desc: "Personalized weekly learning plans targeting skill gaps",     angle: 150,  radius: 190 },

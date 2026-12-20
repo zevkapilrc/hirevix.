@@ -1,4 +1,4 @@
-import { NotificationRepository } from "./notificationRepository";
+﻿import { NotificationRepository } from "./notificationRepository";
 import { NotificationService } from "./notificationService";
 import { InactivityState, UserActivityRecord } from "@/src/types/notifications";
 
@@ -65,7 +65,7 @@ export const ReEngagementEngine = {
     // ── 3. DORMANT (30+ DAYS) ───────────────────────────────────────────────
     return {
       tier: "DORMANT",
-      title: `📈 Your Hyrevix Career Radar Has Fresh Insights`,
+      title: `📈 Your Hirevix. Career Radar Has Fresh Insights`,
       message: `Explore recent shifts in employer requirements and interview prep modules tailored to your background.`,
       actionUrl: "/dashboard",
     };

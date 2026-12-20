@@ -27,7 +27,7 @@ const FEATURES = [
     ],
     href: "/resume-ai",
     cta: "Launch Resume Forge",
-    accent: "#102844",
+    accent: "#000000",
     accentBg: "#F4F7FC",
   },
   {
@@ -78,7 +78,7 @@ const FEATURES = [
     ],
     href: "/job-matches",
     cta: "Explore Job Matches",
-    accent: "#102844",
+    accent: "#000000",
     accentBg: "#F4F7FC",
   },
 ];
@@ -104,12 +104,12 @@ export default function FeaturesBentoSection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto flex flex-col gap-4"
         >
-          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#111827] leading-tight">
+          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#28252D] leading-tight">
             One platform for{" "}
-            <span className="italic text-[#17143F]">every stage</span>{" "}
+            <span className="italic text-[#28252D]">every stage</span>{" "}
             of your career.
           </h2>
-          <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#7E778B] leading-relaxed">
             Deterministic parsing, adaptive AI interviews, and targeted career roadmaps - all working together.
           </p>
         </motion.div>
@@ -126,7 +126,7 @@ export default function FeaturesBentoSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-60px" }}
-                className="group p-7 sm:p-8 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] transition-all duration-500 hover:shadow-lg hover:shadow-black/[0.03] hover:-translate-y-1 flex flex-col justify-between gap-6"
+                className="group p-7 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#D1D5DB] transition-all duration-500 hover:shadow-lg hover:shadow-black/[0.03] hover:-translate-y-1 flex flex-col justify-between gap-6"
               >
                 <div className="flex flex-col gap-4">
                   {/* Icon + Tagline Row */}
@@ -151,10 +151,10 @@ export default function FeaturesBentoSection() {
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#111827] tracking-tight leading-snug">
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#28252D] tracking-tight leading-snug">
                       {feature.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#7E778B] mt-2 leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -162,7 +162,7 @@ export default function FeaturesBentoSection() {
                   {/* Capabilities */}
                   <div className="flex flex-col gap-2 pt-1">
                     {feature.capabilities.map((cap, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-xs text-[#111827]">
+                      <div key={i} className="flex items-start gap-2.5 text-xs text-[#28252D]">
                         <CheckCircle2
                           size={14}
                           className="shrink-0 mt-0.5"

@@ -53,7 +53,7 @@ export function ResumeInterviewAuditor() {
           skills: profile.skills
         };
 
-        const res = await fetch("http://localhost:8000/interview/resume-questions", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/resume-questions`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
@@ -77,7 +77,7 @@ export function ResumeInterviewAuditor() {
 
     setIsEvaluating(true);
     try {
-      const res = await fetch("http://localhost:8000/interview/evaluate-advanced", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/evaluate-advanced`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -111,25 +111,25 @@ export function ResumeInterviewAuditor() {
 
   if (questions.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto p-8 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] text-center flex flex-col items-center gap-3">
-        <div className="w-6 h-6 border-2 border-[#6941F5] border-t-transparent rounded-full animate-spin" />
-        <h3 className="text-[14px] font-bold text-[#172B45]">Auditing verified resume data...</h3>
+      <div className="max-w-2xl mx-auto p-8 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] text-center flex flex-col items-center gap-3">
+        <div className="w-6 h-6 border-2 border-[#5F4A8B] border-t-transparent rounded-full animate-spin" />
+        <h3 className="text-[14px] font-bold text-[#28252D]">Auditing verified resume data...</h3>
         <p className="text-[12px] text-[#536174]">Extracting projects, skills, and metrics for tailored interrogation.</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#172B45]">
+    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#28252D]">
       {/* Top Header Card */}
-      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E5EAF1] shadow-sm flex items-center justify-between">
+      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E6E1EC] shadow-sm flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center shadow-sm">
             <FileText size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-[16px] font-extrabold text-[#172B45]">Resume-Grounding Audit</h2>
+              <h2 className="text-[16px] font-extrabold text-[#28252D]">Resume-Grounding Audit</h2>
               <span className="text-[10px] font-bold bg-[#18794E]/10 text-[#18794E] px-2 py-0.5 rounded-full border border-[#18794E]/20">
                 Verified Claims
               </span>
@@ -141,14 +141,14 @@ export function ResumeInterviewAuditor() {
         </div>
 
         <div className="text-[12px] font-bold text-[#536174]">
-          Question <strong className="text-[#172B45]">{currentIdx + 1}</strong> of {questions.length}
+          Question <strong className="text-[#28252D]">{currentIdx + 1}</strong> of {questions.length}
         </div>
       </div>
 
       {/* Provenance Box ("Why was I asked this?") */}
       {currentQ && (
-        <div className="bg-[#F4F6F9] p-4 sm:p-5 rounded-2xl border border-[#E5EAF1] flex flex-col gap-2.5">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#17143F]">
+        <div className="bg-[#F7F5F2] p-4 sm:p-5 rounded-2xl border border-[#E6E1EC] flex flex-col gap-2.5">
+          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#28252D]">
             <div className="flex items-center gap-1.5">
               <ShieldCheck size={15} />
               <span>Question Provenance - Why Was I Asked This?</span>
@@ -156,7 +156,7 @@ export function ResumeInterviewAuditor() {
             <span className="text-[#536174]">Section: {currentQ.sourceSection}</span>
           </div>
 
-          <p className="text-[13px] text-[#172B45] font-medium leading-relaxed bg-white p-3 rounded-xl border border-[#E5EAF1]">
+          <p className="text-[13px] text-[#28252D] font-medium leading-relaxed bg-[#FFFFFF] p-3 rounded-xl border border-[#E6E1EC]">
             &ldquo;{currentQ.sourceText}&rdquo;
           </p>
 
@@ -168,15 +168,15 @@ export function ResumeInterviewAuditor() {
 
       {/* Question Card */}
       {currentQ && (
-        <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+        <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider bg-[#6941F5]/10 text-[#17143F] px-2.5 py-0.5 rounded-md">
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-[#5F4A8B]/10 text-white px-2.5 py-0.5 rounded-md">
               {currentQ.category}
             </span>
             <span className="text-[12px] text-[#536174]">Difficulty: {currentQ.difficulty}</span>
           </div>
 
-          <h3 className="text-[17px] font-extrabold text-[#172B45] leading-relaxed">
+          <h3 className="text-[17px] font-extrabold text-[#28252D] leading-relaxed">
             {currentQ.question}
           </h3>
         </div>
@@ -192,7 +192,7 @@ export function ResumeInterviewAuditor() {
           onRetry={() => setEvaluation(null)}
         />
       ) : (
-        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
           <label className="text-[12px] font-bold uppercase tracking-wider text-[#536174]">
             Your Evidence-Based Response
           </label>
@@ -202,7 +202,7 @@ export function ResumeInterviewAuditor() {
             value={userAnswer}
             onChange={(e) => setUserAnswer(e.target.value)}
             placeholder="Explain the architectural choices, tools utilized, root causes, and quantifiable outcomes achieved in this project..."
-            className="w-full p-4 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] leading-relaxed resize-none"
+            className="w-full p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] leading-relaxed resize-none"
           />
 
           <div className="flex items-center justify-between pt-2">
@@ -213,7 +213,7 @@ export function ResumeInterviewAuditor() {
             <button
               onClick={handleSubmitAnswer}
               disabled={!userAnswer.trim() || isEvaluating}
-              className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] disabled:opacity-50 text-white text-[13px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] disabled:opacity-50 text-white text-[13px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
             >
               {isEvaluating ? (
                 <span>Auditing Answer...</span>

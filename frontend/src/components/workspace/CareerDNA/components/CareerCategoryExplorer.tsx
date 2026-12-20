@@ -149,24 +149,24 @@ export function CareerCategoryExplorer({
   const activeCategory = CAREER_CATEGORIES.find((c) => c.id === selectedCatId) || CAREER_CATEGORIES[0];
 
   return (
-    <section className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-xs space-y-6">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#17143F] mb-1">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#28252D] mb-1">
             <Compass size={13} />
             <span>Universal Domain Directory</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#090D16] tracking-tight m-0">
             Explore Career Directions by Category
           </h2>
-          <p className="text-xs text-slate-500 mt-1 m-0">
+          <p className="text-xs text-[#7E778B] mt-1 m-0">
             Comprehensive career paths mapped across all academic disciplines.
           </p>
         </div>
 
-        <span className="text-xs font-bold text-slate-500 bg-[#F4F6F9] px-3 py-1.5 rounded-xl border border-slate-200 self-start sm:self-auto">
+        <span className="text-xs font-bold text-[#7E778B] bg-[#F7F5F2] px-3 py-1.5 rounded-xl border border-[#E6E1EC] self-start sm:self-auto">
           {CAREER_CATEGORIES.length} Specialized Domains
         </span>
       </div>
@@ -184,11 +184,11 @@ export function CareerCategoryExplorer({
               onClick={() => setSelectedCatId(cat.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
                 isSelected
-                  ? "bg-[#6941F5] text-white shadow-2xs border border-[#6941F5]"
-                  : "bg-[#F4F6F9] text-slate-700 hover:bg-slate-100 border border-slate-200"
+                  ? "bg-[#5F4A8B] text-white shadow-2xs border border-[#5F4A8B]"
+                  : "bg-[#F7F5F2] text-[#575163] hover:bg-[#FFFFFF] border border-[#E6E1EC]"
               }`}
             >
-              <Icon size={14} className={isSelected ? "text-white" : "text-[#17143F]"} />
+              <Icon size={14} className={isSelected ? "text-white" : "text-[#28252D]"} />
               <span>{cat.name}</span>
             </button>
           );
@@ -196,12 +196,12 @@ export function CareerCategoryExplorer({
       </div>
 
       {/* Active Category Information Banner */}
-      <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div className="p-4 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div>
-          <strong className="text-slate-900 font-bold">{activeCategory.name}:</strong>{" "}
-          <span className="text-slate-600">{activeCategory.description}</span>
+          <strong className="text-[#28252D] font-bold">{activeCategory.name}:</strong>{" "}
+          <span className="text-[#7E778B]">{activeCategory.description}</span>
         </div>
-        <span className="text-[11px] font-bold text-[#17143F] shrink-0">
+        <span className="text-[11px] font-bold text-[#28252D] shrink-0">
           {activeCategory.directions.length} Verified Pathways
         </span>
       </div>
@@ -211,34 +211,34 @@ export function CareerCategoryExplorer({
         {activeCategory.directions.map((dir, idx) => (
           <div
             key={idx}
-            className="p-5 rounded-3xl bg-white border border-[#E5E7EB] hover:border-[#6941F5]/40 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4"
+            className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[10px] font-black uppercase border border-purple-200">
+                <span className="px-2 py-0.5 rounded-md bg-[#E8DFF0] text-forest-700 text-[10px] font-black uppercase border border-sage-200">
                   {dir.fitTier}
                 </span>
 
-                <span className="text-xs font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="text-xs font-black text-[#287A55] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6]">
                   {dir.fitScore}% Fit
                 </span>
               </div>
 
               <div>
-                <h3 className="text-base font-black text-slate-900 m-0 leading-snug">
+                <h3 className="text-base font-black text-[#28252D] m-0 leading-snug">
                   {dir.title}
                 </h3>
-                <div className="text-xs font-bold text-emerald-700 mt-1">
+                <div className="text-xs font-bold text-[#287A55] mt-1">
                   {dir.salaryRange} (Market Est.)
                 </div>
               </div>
 
               {/* Skills */}
-              <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                <div className="text-[10.5px] font-bold text-slate-500 uppercase">Core Competencies:</div>
+              <div className="space-y-1.5 pt-2 border-t border-[#E6E1EC]">
+                <div className="text-[10.5px] font-bold text-[#7E778B] uppercase">Core Competencies:</div>
                 <div className="flex flex-wrap gap-1">
                   {dir.primarySkills.map((sk, i) => (
-                    <span key={i} className="text-[11px] font-semibold bg-[#F4F6F9] text-slate-700 px-2 py-0.5 rounded border border-slate-200">
+                    <span key={i} className="text-[11px] font-semibold bg-[#F7F5F2] text-[#575163] px-2 py-0.5 rounded border border-[#E6E1EC]">
                       {sk}
                     </span>
                   ))}
@@ -247,15 +247,15 @@ export function CareerCategoryExplorer({
             </div>
 
             {/* Action */}
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[11px] text-slate-500">
-                Entry: <strong className="text-slate-800">{dir.entryDifficulty}</strong>
+            <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between">
+              <span className="text-[11px] text-[#7E778B]">
+                Entry: <strong className="text-[#575163]">{dir.entryDifficulty}</strong>
               </span>
 
               <button
                 type="button"
                 onClick={() => onSelectCareer(dir.title)}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#6941F5]/30 text-[#17143F] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#5F4A8B]/30 text-[#28252D] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
               >
                 <span>Select Direction</span>
                 <ArrowRight size={12} />

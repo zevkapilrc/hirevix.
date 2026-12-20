@@ -14,12 +14,20 @@ import {
   Lock,
   User as UserIcon,
 } from "lucide-react";
+import {
+  OAuthProviderButtons,
+  type OAuthProviderId,
+} from "./OAuthProviderButtons";
+import { StarBorder } from "@/src/components/ui/StarBorder";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 
 export function UnifiedSignUpForm() {
   const router = useRouter();
   const {
     signUpWithEmail,
     signInWithGoogle,
+    signInWithGithub,
+    signInWithMicrosoft,
     authError,
     clearError,
   } = useFirebaseAuth();
@@ -33,7 +41,7 @@ export function UnifiedSignUpForm() {
   const [acceptTerms, setAcceptTerms] = useState(true);
 
   const [loading, setLoading] = useState(false);
-  const [oauthLoading, setOauthLoading] = useState<"google" | null>(null);
+  const [oauthLoading, setOauthLoading] = useState<OAuthProviderId | null>(null);
   const [localError, setLocalError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{
     name?: string;
@@ -64,10 +72,10 @@ export function UnifiedSignUpForm() {
   const strength = getPasswordStrength(password);
   const strengthLabels = ["Too Short", "Minimum", "Fair", "Good", "Strong"];
   const strengthColors = [
-    "bg-[#E9E2FF]",
+    "bg-[#E8DFF0]",
     "bg-[#DC2626]",
     "bg-[#F59E0B]",
-    "bg-[#6941F5]",
+    "bg-[#5F4A8B]",
     "bg-[#10B981]",
   ];
 
@@ -106,22 +114,30 @@ export function UnifiedSignUpForm() {
     return Object.keys(errors).length === 0;
   };
 
-  const handleGoogleSignUp = async () => {
+  const handleOAuthSignUp = async (provider: OAuthProviderId) => {
     clearError();
     setLocalError("");
     setFieldErrors({});
-    setOauthLoading("google");
+    setOauthLoading(provider);
 
     try {
-      await signInWithGoogle();
+      if (provider === "google") {
+        await signInWithGoogle();
+      } else if (provider === "github") {
+        await signInWithGithub();
+      } else {
+        await signInWithMicrosoft();
+      }
     } catch (err: any) {
       const code = err?.code || "";
+      const label =
+        provider === "google" ? "Google" : provider === "github" ? "GitHub" : "Microsoft";
       if (code === "auth/popup-closed-by-user") {
-        setLocalError("Google sign-in popup was closed before completing.");
+        setLocalError(`${label} sign-in popup was closed before completing.`);
       } else if (code === "auth/popup-blocked") {
-        setLocalError("Popup was blocked by your browser. Please allow popups for Hyrevix.");
+        setLocalError("Popup was blocked by your browser. Please allow popups for Hirevix.");
       } else {
-        setLocalError(err?.message || "Google sign-up could not be completed. Please retry.");
+        setLocalError(err?.message || `${label} sign-up could not be completed. Please retry.`);
       }
     } finally {
       setOauthLoading(null);
@@ -148,13 +164,13 @@ export function UnifiedSignUpForm() {
   const activeError = localError || authError;
 
   return (
-    <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-xs p-6 sm:p-8 space-y-5 text-left">
+    <div className="w-full bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] shadow-xs p-6 sm:p-8 space-y-5 text-left">
       {/* ── HEADER ── */}
       <div className="space-y-1.5 text-center sm:text-left">
-        <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#17143F] m-0 font-satoshi">
-          Create Your Future with Hyrevix.
+        <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#28252D] m-0 font-satoshi">
+          Create your Hirevix account
         </h2>
-        <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed font-sans">
+        <p className="text-xs sm:text-sm text-[#575163] m-0 leading-relaxed font-sans">
           Start building your career with a connected set of intelligent tools.
         </p>
       </div>
@@ -173,50 +189,20 @@ export function UnifiedSignUpForm() {
         </div>
       )}
 
-      {/* ── PRIMARY GOOGLE OAUTH CTA ── */}
-      <div>
-        <button
-          type="button"
-          onClick={handleGoogleSignUp}
-          disabled={loading || Boolean(oauthLoading)}
-          className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] hover:border-[#6941F5]/40 text-[#17143F] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs group focus:outline-hidden focus:ring-2 focus:ring-[#6941F5]/30"
-          aria-label="Continue with Google"
-        >
-          {oauthLoading === "google" ? (
-            <div className="w-4 h-4 rounded-full border-2 border-[#E9E2FF] border-t-[#6941F5] animate-spin" />
-          ) : (
-            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-              />
-            </svg>
-          )}
-          <span>
-            {oauthLoading === "google" ? "Connecting to Google..." : "Continue with Google"}
-          </span>
-        </button>
-      </div>
+      {/* ── PRIMARY OAUTH PROVIDERS (AUTH 2) ── */}
+      <OAuthProviderButtons
+        activeProvider={oauthLoading}
+        disabled={loading}
+        onSelect={handleOAuthSignUp}
+      />
 
       {/* ── SUBTLE DIVIDER ── */}
       <div className="relative flex items-center justify-center my-3">
-        <div className="border-t border-[#F0ECFF] w-full" />
-        <span className="bg-white px-3 text-[10px] sm:text-[11px] font-bold text-[#8E9CB2] tracking-wider uppercase shrink-0 font-mono">
+        <div className="border-t border-[#E8DFF0] w-full" />
+        <span className="bg-[#FFFFFF] px-3 text-[10px] sm:text-[11px] font-bold text-[#7E778B] tracking-wider uppercase shrink-0 font-mono">
           OR CREATE ACCOUNT WITH EMAIL
         </span>
-        <div className="border-t border-[#F0ECFF] w-full" />
+        <div className="border-t border-[#E8DFF0] w-full" />
       </div>
 
       {/* ── REGISTRATION FORM ── */}
@@ -225,32 +211,32 @@ export function UnifiedSignUpForm() {
         <div className="space-y-1">
           <label
             htmlFor="register-name"
-            className="block text-xs font-semibold text-[#17143F]"
+            className="block text-xs font-semibold text-[#28252D]"
           >
             Full Name
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
-              <UserIcon className="w-4 h-4 text-[#8E9CB2]" />
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#575163]">
+              <UserIcon className="w-4 h-4 text-[#7E778B]" />
             </div>
             <input
               ref={nameInputRef}
               id="register-name"
               name="name"
               type="text"
-              autoComplete="name"
+              autoComplete="off"
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
                 if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
               }}
-              placeholder="Alex Rivera"
+              placeholder="Enter your full name"
               disabled={loading || Boolean(oauthLoading)}
-              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border ${
+              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FFFFFF] border ${
                 fieldErrors.name
                   ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
-                  : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
-              } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+                  : "border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-[#5F4A8B]/20"
+              } text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] transition-all outline-hidden focus:ring-3`}
             />
           </div>
           {fieldErrors.name && (
@@ -262,32 +248,32 @@ export function UnifiedSignUpForm() {
         <div className="space-y-1">
           <label
             htmlFor="register-email"
-            className="block text-xs font-semibold text-[#17143F]"
+            className="block text-xs font-semibold text-[#28252D]"
           >
             Email Address
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
-              <Mail className="w-4 h-4 text-[#8E9CB2]" />
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#575163]">
+              <Mail className="w-4 h-4 text-[#7E778B]" />
             </div>
             <input
               id="register-email"
               name="email"
               type="email"
-              autoComplete="email"
+              autoComplete="off"
               inputMode="email"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
                 if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
               }}
-              placeholder="alex.rivera@example.com"
+              placeholder="Enter your email"
               disabled={loading || Boolean(oauthLoading)}
-              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border ${
+              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FFFFFF] border ${
                 fieldErrors.email
                   ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
-                  : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
-              } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+                  : "border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-[#5F4A8B]/20"
+              } text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] transition-all outline-hidden focus:ring-3`}
             />
           </div>
           {fieldErrors.email && (
@@ -299,13 +285,13 @@ export function UnifiedSignUpForm() {
         <div className="space-y-1">
           <label
             htmlFor="register-password"
-            className="block text-xs font-semibold text-[#17143F]"
+            className="block text-xs font-semibold text-[#28252D]"
           >
             Password
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
-              <Lock className="w-4 h-4 text-[#8E9CB2]" />
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#575163]">
+              <Lock className="w-4 h-4 text-[#7E778B]" />
             </div>
             <input
               id="register-password"
@@ -317,18 +303,18 @@ export function UnifiedSignUpForm() {
                 setPassword(e.target.value);
                 if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: undefined }));
               }}
-              placeholder="••••••••••••"
+              placeholder="Create a password"
               disabled={loading || Boolean(oauthLoading)}
-              className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-white border ${
+              className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#FFFFFF] border ${
                 fieldErrors.password
                   ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
-                  : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
-              } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+                  : "border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-[#5F4A8B]/20"
+              } text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] transition-all outline-hidden focus:ring-3`}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#8E9CB2] hover:text-[#17143F] transition-colors"
+              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#7E778B] hover:text-[#28252D] transition-colors"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -339,15 +325,15 @@ export function UnifiedSignUpForm() {
           {password && (
             <div className="pt-1.5 space-y-1">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="text-[#51607A]">Strength</span>
-                <span className="font-semibold text-[#17143F]">{strengthLabels[strength]}</span>
+                <span className="text-[#575163]">Strength</span>
+                <span className="font-semibold text-[#28252D]">{strengthLabels[strength]}</span>
               </div>
               <div className="grid grid-cols-4 gap-1.5 h-1">
                 {[1, 2, 3, 4].map((step) => (
                   <div
                     key={step}
                     className={`h-full rounded-full transition-all duration-300 ${
-                      strength >= step ? strengthColors[strength] : "bg-[#F0ECFF]"
+                      strength >= step ? strengthColors[strength] : "bg-[#E8DFF0]"
                     }`}
                   />
                 ))}
@@ -364,13 +350,13 @@ export function UnifiedSignUpForm() {
         <div className="space-y-1">
           <label
             htmlFor="register-confirm-password"
-            className="block text-xs font-semibold text-[#17143F]"
+            className="block text-xs font-semibold text-[#28252D]"
           >
             Confirm Password
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
-              <Lock className="w-4 h-4 text-[#8E9CB2]" />
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#575163]">
+              <Lock className="w-4 h-4 text-[#7E778B]" />
             </div>
             <input
               id="register-confirm-password"
@@ -384,16 +370,16 @@ export function UnifiedSignUpForm() {
               }}
               placeholder="••••••••••••"
               disabled={loading || Boolean(oauthLoading)}
-              className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-white border ${
+              className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#FFFFFF] border ${
                 fieldErrors.confirmPassword
                   ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
-                  : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
-              } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+                  : "border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-[#5F4A8B]/20"
+              } text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] transition-all outline-hidden focus:ring-3`}
             />
             <button
               type="button"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#8E9CB2] hover:text-[#17143F] transition-colors"
+              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#7E778B] hover:text-[#28252D] transition-colors"
               aria-label={showConfirmPassword ? "Hide password" : "Show password"}
             >
               {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -406,39 +392,48 @@ export function UnifiedSignUpForm() {
 
         {/* Terms of Service Checkbox */}
         <div className="pt-1">
-          <div className="flex items-start gap-2">
-            <input
-              id="register-terms"
-              name="terms"
-              type="checkbox"
-              checked={acceptTerms}
-              onChange={(e) => {
-                setAcceptTerms(e.target.checked);
-                if (fieldErrors.terms) setFieldErrors((prev) => ({ ...prev, terms: undefined }));
-              }}
-              className="w-4 h-4 mt-0.5 rounded-md border-[#E9E2FF] text-[#6941F5] focus:ring-[#6941F5]/30 cursor-pointer accent-[#6941F5]"
-            />
-            <label htmlFor="register-terms" className="text-[11px] text-[#51607A] leading-relaxed cursor-pointer select-none">
-              I agree to the{" "}
-              <Link href="/terms" target="_blank" className="font-semibold text-[#6941F5] hover:underline">
-                Terms of Service
-              </Link>{" "}
-              and{" "}
-              <Link href="/privacy" target="_blank" className="font-semibold text-[#6941F5] hover:underline">
-                Privacy Policy
-              </Link>.
-            </label>
-          </div>
+          <Checkbox
+            id="register-terms"
+            name="terms"
+            checked={acceptTerms}
+            onChange={(e) => {
+              setAcceptTerms(e.target.checked);
+              if (fieldErrors.terms) setFieldErrors((prev) => ({ ...prev, terms: undefined }));
+            }}
+            label={
+              <span className="text-[11px] font-normal text-[#575163] leading-relaxed">
+                I agree to the{" "}
+                <Link href="/terms" target="_blank" className="font-semibold text-[#5F4A8B] hover:underline">
+                  Terms of Service
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" target="_blank" className="font-semibold text-[#5F4A8B] hover:underline">
+                  Privacy Policy
+                </Link>.
+              </span>
+            }
+          />
           {fieldErrors.terms && (
             <p className="text-[11px] text-[#DC2626] m-0 mt-1">{fieldErrors.terms}</p>
           )}
         </div>
 
         {/* Submit CTA */}
-        <button
+        <StarBorder
           type="submit"
           disabled={loading || Boolean(oauthLoading)}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md focus:outline-hidden focus:ring-3 focus:ring-[#6941F5]/30"
+          data-typography-role="button"
+          theme="dark"
+          backgroundColor="#5F4A8B"
+          textColor="#FFFFFF"
+          borderColor="rgba(255, 255, 255, 0.22)"
+          color="#A7F3D0"
+          trailColor="#E6C280"
+          radius={12}
+          thickness={1.25}
+          glow={0.6}
+          duration={4.2}
+          className="type-button w-full py-2.5 px-4 rounded-xl hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md focus:outline-hidden focus:ring-3 focus:ring-[#5F4A8B]/30"
         >
           {loading ? (
             <>
@@ -451,16 +446,16 @@ export function UnifiedSignUpForm() {
               <ArrowRight className="w-4 h-4" />
             </>
           )}
-        </button>
+        </StarBorder>
       </form>
 
       {/* ── FOOTER: LOGIN LINK ── */}
-      <div className="pt-2 text-center text-xs text-[#51607A]">
+      <div className="pt-2 text-center text-xs text-[#575163]">
         <p className="m-0">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#6941F5] hover:text-[#5B34E6] transition-colors no-underline"
+            className="font-semibold text-[#5F4A8B] hover:text-[#F2C6CF] transition-colors no-underline"
           >
             Sign In
           </Link>

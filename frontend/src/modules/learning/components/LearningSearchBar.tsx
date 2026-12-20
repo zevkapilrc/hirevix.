@@ -72,8 +72,8 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
   return (
     <div ref={containerRef} className="relative w-full">
       {/* Search Input Box */}
-      <div className="relative flex items-center bg-white rounded-2xl border border-[#E9E2FF] hover:border-[#E9E2FF] focus-within:border-[#120D2B] focus-within:ring-2 focus-within:ring-[#120D2B]/10 shadow-xs transition-all">
-        <Search size={16} className="text-[#4A5578] ml-4 shrink-0" />
+      <div className="relative flex items-center bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] hover:border-[#E6E1EC] focus-within:border-[#000000] focus-within:ring-2 focus-within:ring-[#000000]/10 shadow-xs transition-all">
+        <Search size={16} className="text-[#575163] ml-4 shrink-0" />
         <input
           ref={inputRef}
           type="text"
@@ -84,7 +84,7 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Search courses, skills, technologies, providers, or projects..."
-          className="w-full py-3 pl-3 pr-20 bg-transparent text-xs sm:text-sm text-[#0B1535] placeholder:text-[#4A5578] outline-none font-medium"
+          className="w-full py-3 pl-3 pr-20 bg-transparent text-xs sm:text-sm text-[#28252D] placeholder:text-[#575163] outline-none font-medium"
         />
 
         <div className="flex items-center gap-1.5 mr-3 shrink-0">
@@ -94,13 +94,13 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
                 onSearchChange("");
                 setIsOpen(false);
               }}
-              className="p-1 rounded-full text-[#4A5578] hover:text-[#0B1535] hover:bg-[#F5F7FC] cursor-pointer"
+              className="p-1 rounded-full text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer"
               aria-label="Clear search"
             >
               <X size={14} />
             </button>
           ) : (
-            <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-semibold text-[#4A5578] bg-[#F5F7FC] px-2 py-0.5 rounded-md border border-[#E9E2FF]">
+            <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-semibold text-[#575163] bg-[#F7F5F2] px-2 py-0.5 rounded-md border border-[#E6E1EC]">
               ⌘K
             </span>
           )}
@@ -109,19 +109,19 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
 
       {/* Categorized Dropdown Suggestions */}
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-[#E9E2FF] shadow-xl z-50 overflow-hidden max-h-96 overflow-y-auto divide-y divide-[#E9E2FF]">
+        <div className="absolute left-0 right-0 top-full mt-2 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-xl z-50 overflow-hidden max-h-96 overflow-y-auto divide-y divide-[#E6E1EC]">
           {/* Quick Header */}
-          <div className="p-3 bg-[#F5F7FC] flex items-center justify-between text-[11px] text-[#4A5578] font-medium">
+          <div className="p-3 bg-[#F7F5F2] flex items-center justify-between text-[11px] text-[#575163] font-medium">
             <span>
               {searchQuery ? `Search results for "${searchQuery}"` : "Suggested topics & pathways"}
             </span>
-            <span className="font-mono text-[10px] text-[#4A5578]">ESC to close</span>
+            <span className="font-mono text-[10px] text-[#575163]">ESC to close</span>
           </div>
 
           {/* 1. SKILLS */}
           {results.skills.length > 0 && (
             <div className="p-3 space-y-1.5">
-              <span className="text-[10px] font-bold text-[#4A5578] uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-[#575163] uppercase tracking-wider block">
                 Skills
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -132,7 +132,7 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
                       onSelectSkill(skill);
                       setIsOpen(false);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-[#F5F7FC] hover:bg-[#F5F7FC] hover:text-[#120D2B] border border-[#E9E2FF] text-xs font-semibold text-[#0B1535] transition cursor-pointer flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] hover:bg-[#F7F5F2] hover:text-[#28252D] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] transition cursor-pointer flex items-center gap-1"
                   >
                     <span>{skill}</span>
                   </button>
@@ -144,7 +144,7 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
           {/* 2. LEARNING PATHS */}
           {results.paths.length > 0 && (
             <div className="p-3 space-y-1.5">
-              <span className="text-[10px] font-bold text-[#4A5578] uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-[#575163] uppercase tracking-wider block">
                 Learning Paths
               </span>
               <div className="space-y-1">
@@ -155,22 +155,22 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
                       onSelectPath(path.id);
                       setIsOpen(false);
                     }}
-                    className="w-full text-left p-2 rounded-xl hover:bg-[#F5F7FC] transition cursor-pointer flex items-center justify-between group"
+                    className="w-full text-left p-2 rounded-xl hover:bg-[#F7F5F2] transition cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-[#F5F7FC] text-[#120D2B] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-[#F7F5F2] text-[#28252D] flex items-center justify-center shrink-0">
                         <Compass size={13} />
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-[#0B1535] group-hover:text-[#120D2B] block">
+                        <span className="text-xs font-bold text-[#28252D] group-hover:text-[#28252D] block">
                           {path.title}
                         </span>
-                        <span className="text-[11px] text-[#4A5578]">
+                        <span className="text-[11px] text-[#575163]">
                           {path.steps.length} steps · {path.totalEstimatedHours} hours · {path.category}
                         </span>
                       </div>
                     </div>
-                    <ArrowRight size={13} className="text-[#4A5578] group-hover:text-[#120D2B]" />
+                    <ArrowRight size={13} className="text-[#575163] group-hover:text-[#28252D]" />
                   </button>
                 ))}
               </div>
@@ -180,7 +180,7 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
           {/* 3. FREE RESOURCES */}
           {results.resources.length > 0 && (
             <div className="p-3 space-y-1.5">
-              <span className="text-[10px] font-bold text-[#4A5578] uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-[#575163] uppercase tracking-wider block">
                 Free Learning Resources
               </span>
               <div className="space-y-1">
@@ -191,22 +191,22 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
                       onSelectResource(res.id);
                       setIsOpen(false);
                     }}
-                    className="w-full text-left p-2 rounded-xl hover:bg-[#F5F7FC] transition cursor-pointer flex items-center justify-between group"
+                    className="w-full text-left p-2 rounded-xl hover:bg-[#F7F5F2] transition cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-7 h-7 rounded-lg bg-[#EBF5EE] text-[#10B981] flex items-center justify-center shrink-0">
                         <BookOpen size={13} />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-xs font-semibold text-[#0B1535] group-hover:text-[#120D2B] truncate block">
+                        <span className="text-xs font-semibold text-[#28252D] group-hover:text-[#28252D] truncate block">
                           {res.title}
                         </span>
-                        <span className="text-[11px] text-[#4A5578]">
+                        <span className="text-[11px] text-[#575163]">
                           {res.provider} · <strong className="text-[#10B981] uppercase">FREE</strong>
                         </span>
                       </div>
                     </div>
-                    <ArrowRight size={13} className="text-[#4A5578] group-hover:text-[#120D2B] shrink-0" />
+                    <ArrowRight size={13} className="text-[#575163] group-hover:text-[#28252D] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -216,7 +216,7 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
           {/* 4. PROJECTS */}
           {results.projects.length > 0 && (
             <div className="p-3 space-y-1.5">
-              <span className="text-[10px] font-bold text-[#4A5578] uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-[#575163] uppercase tracking-wider block">
                 Hands-On Projects
               </span>
               <div className="space-y-1">
@@ -227,22 +227,22 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
                       onSelectProject(proj.id);
                       setIsOpen(false);
                     }}
-                    className="w-full text-left p-2 rounded-xl hover:bg-[#F5F7FC] transition cursor-pointer flex items-center justify-between group"
+                    className="w-full text-left p-2 rounded-xl hover:bg-[#F7F5F2] transition cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-[#F5F7FC] text-[#120D2B] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-[#F7F5F2] text-[#28252D] flex items-center justify-center shrink-0">
                         <FolderGit2 size={13} />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-xs font-semibold text-[#0B1535] group-hover:text-[#120D2B] truncate block">
+                        <span className="text-xs font-semibold text-[#28252D] group-hover:text-[#28252D] truncate block">
                           {proj.title}
                         </span>
-                        <span className="text-[11px] text-[#4A5578]">
+                        <span className="text-[11px] text-[#575163]">
                           {proj.difficulty} · ~{proj.estimatedHours} hrs
                         </span>
                       </div>
                     </div>
-                    <ArrowRight size={13} className="text-[#4A5578] group-hover:text-[#120D2B] shrink-0" />
+                    <ArrowRight size={13} className="text-[#575163] group-hover:text-[#28252D] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -250,7 +250,7 @@ export const LearningSearchBar: React.FC<LearningSearchBarProps> = ({
           )}
 
           {!hasAnyResults && (
-            <div className="p-6 text-center text-xs text-[#4A5578]">
+            <div className="p-6 text-center text-xs text-[#575163]">
               No learning resources or skills found for &quot;{searchQuery}&quot;. Try searching for Python, React, SQL, or Docker.
             </div>
           )}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -94,7 +94,7 @@ export default function HomepageProblemSolution() {
               }`}
             >
               <CheckCircle2 size={14} strokeWidth={1.5} className="text-[var(--status-success)]" />
-              <span>Hyrevix calibrated solution</span>
+              <span>Hirevix. calibrated solution</span>
             </button>
           </div>
         </div>
@@ -172,11 +172,11 @@ export default function HomepageProblemSolution() {
                 </div>
               </div>
 
-              {/* How Hyrevix Solves It */}
+              {/* How Hirevix. Solves It */}
               <div className="space-y-1.5 pt-2 border-t border-[var(--hairline)]">
                 <div className="text-[11px] uppercase font-semibold text-[var(--status-success)] flex items-center gap-1.5">
                   <CheckCircle2 size={13} strokeWidth={1.5} className="text-[var(--status-success)]" />
-                  <span>The Hyrevix deterministic solution:</span>
+                  <span>The Hirevix. deterministic solution:</span>
                 </div>
                 <div className="p-3.5 rounded-[12px] bg-[var(--status-success-bg)] text-[var(--status-success)] text-xs font-medium leading-relaxed border border-[var(--status-success)]/20">
                   {FLAWS[activeFlawIndex].hirevixFix}

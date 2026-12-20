@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -22,7 +22,7 @@ interface CareerIntelligenceBarProps {
 
 /**
  * CareerIntelligenceBar (Spec §01)
- * The central connective tissue of the Hyrevix Career Intelligence Platform.
+ * The central connective tissue of the Hirevix. Career Intelligence Platform.
  * Connects Resume → Profile → Skills → Direction → Jobs → Learning → Interview.
  * Features luxury active gradient pills, glowing status indicators, and live metrics.
  */
@@ -110,20 +110,20 @@ export default function CareerIntelligenceBar({
 
   return (
     <div
-      className={`w-full bg-[var(--hx-card)]/90 backdrop-blur-xs border-b border-[var(--hx-border)] px-4 sm:px-6 py-2 transition-all ${className}`}
+      className={`w-full bg-[var(--hx-card)]/90  border-b border-[var(--hx-border)] px-4 sm:px-6 py-2 transition-all ${className}`}
       aria-label="Career Intelligence System Bar"
     >
       <div className="max-w-[1720px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Left: Active Career Identity & Target Role */}
         <div className="flex items-center gap-3 shrink-0">
-          <div className="flex items-center gap-2 px-3 py-1 rounded-[10px] bg-[#FAF8FF] border border-[#E7E3F5]/50 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#6B6585] shrink-0 animate-pulse" />
-            <span className="text-xs font-bold text-[#6B6585] tracking-tight">
+          <div className="flex items-center gap-2 px-3 py-1 rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC]/50 shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#7E778B] shrink-0 animate-pulse" />
+            <span className="text-xs font-bold text-[#7E778B] tracking-tight">
               Target: {targetRole}
             </span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#6B6585]">
+          <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#7E778B]">
             <span className="font-mono font-bold text-[#16A34A] tabular-nums text-xs">
               {readinessScore}%
             </span>
@@ -141,13 +141,13 @@ export default function CareerIntelligenceBar({
                   href={node.href}
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-[10px] text-xs transition-all no-underline shrink-0 cursor-pointer ${
                     node.active
-                      ? "bg-[#6941F5] text-white font-bold shadow-xs border border-[#6941F5]"
-                      : "text-[var(--hx-text-2)] hover:text-[#6941F5] hover:bg-[#EEE9E0] border border-transparent hover:border-[#E7E3F5]"
+                      ? "bg-[#5F4A8B] text-white font-bold shadow-xs border border-[#5F4A8B]"
+                      : "text-[var(--hx-text-2)] hover:text-[#5F4A8B] hover:bg-[#F7F5F2] border border-transparent hover:border-[#E6E1EC]"
                   }`}
                 >
                   <Icon
                     className={`w-3.5 h-3.5 ${
-                      node.active ? "text-white" : "text-[#6B6585]"
+                      node.active ? "text-white" : "text-[#7E778B]"
                     }`}
                   />
                   <span>{node.label}</span>
@@ -155,13 +155,13 @@ export default function CareerIntelligenceBar({
                     className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full ${
                       node.active
                         ? "bg-white/20 text-white font-bold"
-                        : "bg-[var(--hx-bg-alt)] text-[#17143F] font-semibold border border-[var(--hx-border)]"
+                        : "bg-[var(--hx-bg-alt)] text-[#28252D] font-semibold border border-[var(--hx-border)]"
                     }`}
                   >
                     {node.metric}
                   </span>
                   {node.active && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-white shadow-2xs shrink-0 animate-pulse ml-0.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] shadow-2xs shrink-0 animate-pulse ml-0.5" />
                   )}
                 </Link>
                 {index < PIPELINE_NODES.length - 1 && (
@@ -176,7 +176,7 @@ export default function CareerIntelligenceBar({
         <div className="hidden lg:flex items-center gap-2 shrink-0">
           <Link
             href="/interview"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[10px] text-xs font-semibold text-white bg-[#6941F5] hover:bg-[#1B1535] transition-all no-underline shadow-xs hover:-translate-y-px"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[10px] text-xs font-semibold text-white bg-[#5F4A8B] hover:bg-[#49376F] transition-all no-underline shadow-xs hover:-translate-y-px"
           >
             <TrendingUp className="w-3.5 h-3.5 text-white" />
             <span>Next Priority: Project Defense (+6%)</span>

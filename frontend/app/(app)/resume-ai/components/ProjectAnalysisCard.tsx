@@ -17,7 +17,7 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
       <div className="p-8 rounded-3xl bg-[#0C0C10] border border-white/10 text-center space-y-3">
         <FolderGit2 className="w-8 h-8 text-rose-400 mx-auto" />
         <h3 className="text-base font-bold text-white">No Projects Section Detected</h3>
-        <p className="text-xs text-slate-400 max-w-md mx-auto">
+        <p className="text-xs text-[#7E778B] max-w-md mx-auto">
           Adding 2-3 technical projects with repository links, tech stack details, and outcomes significantly boosts your score.
         </p>
       </div>
@@ -36,8 +36,8 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
             onClick={() => setActiveProjectIdx(idx)}
             className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
               activeProjectIdx === idx
-                ? "bg-[#1B1535] text-white shadow-md shadow-[#1B1535]/40"
-                : "bg-white/5 text-slate-400 hover:text-white hover:bg-white/10"
+                ? "bg-[#5F4A8B] text-white shadow-md shadow-[#000000]/40"
+                : "bg-white/5 text-[#7E778B] hover:text-white hover:bg-white/10"
             }`}
           >
             <FolderGit2 className="w-3.5 h-3.5" />
@@ -55,7 +55,7 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/5">
           <div>
             <h3 className="text-lg font-bold text-white">{currentProject.projectName}</h3>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-[#7E778B] font-mono">
               Technical Audit Score: {currentProject.score}/100
             </span>
           </div>
@@ -66,7 +66,7 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
                 currentProject.score >= 80
                   ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
                   : currentProject.score >= 60
-                  ? "bg-[#6941F5]/10 border-[#6941F5]/30 text-[#245FA8]"
+                  ? "bg-[#5F4A8B]/10 border-[#5F4A8B]/30 text-[#245FA8]"
                   : "bg-amber-500/10 border-amber-500/30 text-amber-400"
               }`}
             >
@@ -83,7 +83,7 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
               <CheckCircle2 className="w-3.5 h-3.5" /> Verified Strengths
             </span>
             {currentProject.strengths.length > 0 ? (
-              <ul className="space-y-1.5 text-xs text-slate-300">
+              <ul className="space-y-1.5 text-xs text-[#575163]">
                 {currentProject.strengths.map((str, i) => (
                   <li key={i} className="flex items-start gap-1.5">
                     <span className="text-emerald-400 font-bold">•</span>
@@ -92,7 +92,7 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-500 italic">No specific strengths detected.</p>
+              <p className="text-xs text-[#7E778B] italic">No specific strengths detected.</p>
             )}
           </div>
 
@@ -102,7 +102,7 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
               <AlertTriangle className="w-3.5 h-3.5" /> Missing Technical Details
             </span>
             {currentProject.missingDetails.length > 0 ? (
-              <ul className="space-y-1.5 text-xs text-slate-300">
+              <ul className="space-y-1.5 text-xs text-[#575163]">
                 {currentProject.missingDetails.map((dt, i) => (
                   <li key={i} className="flex items-start gap-1.5">
                     <span className="text-amber-400 font-bold">•</span>
@@ -119,10 +119,10 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
         {/* Original Description */}
         {currentProject.originalDescription && (
           <div className="space-y-2">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-[#7E778B] uppercase tracking-wider block">
               Original Description
             </span>
-            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs text-slate-300 font-mono leading-relaxed">
+            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs text-[#575163] font-mono leading-relaxed">
               {currentProject.originalDescription}
             </div>
           </div>
@@ -130,7 +130,7 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
 
         {/* Improved Description & Fix With AI */}
         {currentProject.improvedDescription && (
-          <div className="p-5 rounded-2xl bg-[#1B1535]/15 border border-[#1B1535]/40 space-y-3">
+          <div className="p-5 rounded-2xl bg-[#000000]/15 border border-[#000000]/40 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-rose-400" /> STAR-Optimized Project Description
@@ -148,10 +148,10 @@ export const ProjectAnalysisCard: React.FC<ProjectAnalysisCardProps> = ({ projec
               )}
             </div>
 
-            <p className="text-xs text-slate-200 font-medium leading-relaxed">
+            <p className="text-xs text-[#28252D] font-medium leading-relaxed">
               {currentProject.improvedDescription}
             </p>
-            <p className="text-[10px] text-slate-400 italic">
+            <p className="text-[10px] text-[#7E778B] italic">
               Note: This rewrite tightens wording using only information present in your resume.
             </p>
           </div>

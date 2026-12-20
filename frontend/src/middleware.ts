@@ -1,8 +1,8 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
- * Hyrevix Production Edge Route Authorization Middleware (BLK-03)
+ * Hirevix. Production Edge Route Authorization Middleware (BLK-03)
  *
  * Enforces server-side boundary checks at the edge before route compilation or rendering.
  * Protects administrative consoles and candidate workspaces while preserving public marketing,

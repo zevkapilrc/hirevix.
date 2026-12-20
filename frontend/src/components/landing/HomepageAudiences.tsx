@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -24,7 +24,7 @@ export default function HomepageAudiences() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAFAF8] border-b border-[#E6E4E0]/80">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[#E6E4E0]/80">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         
         {/* Header with Switcher Tabs */}
@@ -37,7 +37,7 @@ export default function HomepageAudiences() {
           </h2>
           
           {/* Audience Switcher */}
-          <div className="inline-flex p-1.5 rounded-2xl bg-white border border-[var(--hx-border)] shadow-2xs">
+          <div className="inline-flex p-1.5 rounded-2xl bg-[#FFFFFF] border border-[var(--hx-border)] shadow-2xs">
             <button
               type="button"
               onClick={() => setActiveTab("students")}
@@ -66,7 +66,7 @@ export default function HomepageAudiences() {
         </div>
 
         {/* Dynamic Card Display */}
-        <div className="max-w-4xl mx-auto bg-white rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-8 sm:p-10 shadow-[var(--hx-shadow-md)] text-left">
+        <div className="max-w-4xl mx-auto bg-[#FFFFFF] rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-8 sm:p-10 shadow-[var(--hx-shadow-md)] text-left">
           {activeTab === "students" ? (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-7">
@@ -77,7 +77,7 @@ export default function HomepageAudiences() {
                   From classroom to career.
                 </h3>
                 <p className="text-sm text-[var(--hx-text-2)] leading-relaxed mb-6">
-                  Turn coursework, hackathons, and student projects into recruiter-grade proof of competency. Hyrevix helps you bridge the gap between academic theory and high-demand hiring requirements.
+                  Turn coursework, hackathons, and student projects into recruiter-grade proof of competency. Hirevix. helps you bridge the gap between academic theory and high-demand hiring requirements.
                 </p>
 
                 <ul className="space-y-3 mb-8">
@@ -102,11 +102,11 @@ export default function HomepageAudiences() {
                 <div className="text-[11px] font-mono font-bold uppercase text-[var(--hx-text-muted)]">
                   Student Kit Highlights
                 </div>
-                <div className="p-3 bg-white rounded-lg border border-[var(--hx-border)]">
+                <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[var(--hx-border)]">
                   <div className="font-bold text-[var(--hx-text)] text-xs">Academic Project Structurer</div>
                   <p className="text-[11px] text-[var(--hx-text-muted)] mt-1">Converts lab assignments into GitHub-linked production case studies.</p>
                 </div>
-                <div className="p-3 bg-white rounded-lg border border-[var(--hx-border)]">
+                <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[var(--hx-border)]">
                   <div className="font-bold text-[var(--hx-text)] text-xs">First-Round Placement Prep</div>
                   <p className="text-[11px] text-[var(--hx-text-muted)] mt-1">Targeted behavioral question practice for major campus recruiting drives.</p>
                 </div>
@@ -143,17 +143,17 @@ export default function HomepageAudiences() {
                 </Link>
               </div>
 
-              <div className="md:col-span-5 bg-[#FAFAF8] rounded-xl border border-slate-200 p-5 text-xs text-slate-600 space-y-3">
-                <div className="text-[11px] font-mono font-bold uppercase text-slate-400">
+              <div className="md:col-span-5 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] p-5 text-xs text-[#7E778B] space-y-3">
+                <div className="text-[11px] font-mono font-bold uppercase text-[#7E778B]">
                   Executive Suite Highlights
                 </div>
-                <div className="p-3 bg-white rounded-lg border border-slate-200">
-                  <div className="font-bold text-slate-900 text-xs">Compensation Benchmark Intel</div>
-                  <p className="text-[11px] text-slate-500 mt-1">Real-time salary percentile data across metro technology centers.</p>
+                <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC]">
+                  <div className="font-bold text-[#28252D] text-xs">Compensation Benchmark Intel</div>
+                  <p className="text-[11px] text-[#7E778B] mt-1">Real-time salary percentile data across metro technology centers.</p>
                 </div>
-                <div className="p-3 bg-white rounded-lg border border-slate-200">
-                  <div className="font-bold text-slate-900 text-xs">Executive Letterheads</div>
-                  <p className="text-[11px] text-slate-500 mt-1">C-suite presentation documents synchronized with your personal brand.</p>
+                <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC]">
+                  <div className="font-bold text-[#28252D] text-xs">Executive Letterheads</div>
+                  <p className="text-[11px] text-[#7E778B] mt-1">C-suite presentation documents synchronized with your personal brand.</p>
                 </div>
               </div>
             </div>

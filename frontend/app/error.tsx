@@ -16,25 +16,25 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] px-6 text-center text-[var(--text)] selection:bg-[#5B3FD9]/20 selection:text-[#1B1535]">
-      <div className="relative z-10 max-w-md w-full flex flex-col items-center gap-6 bg-[var(--surface)] border border-[var(--hairline)] p-8 sm:p-10 rounded-[28px] shadow-soft">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-page px-6 text-center text-ink-950 selection:bg-primary-50 selection:text-primary-700">
+      <div className="relative z-10 max-w-md w-full flex flex-col items-center gap-6 bg-surface border border-line p-8 sm:p-10 rounded-[28px] shadow-level-2">
         
         {/* Status Icon - Semantic Error Red */}
-        <div className="w-14 h-14 rounded-2xl bg-status-danger/10 border border-status-danger/20 text-status-danger flex items-center justify-center shadow-xs">
+        <div className="w-14 h-14 rounded-2xl bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#B74747] flex items-center justify-center shadow-xs">
           <AlertCircle size={28} className="stroke-[1.5]" />
         </div>
         
         <div className="space-y-2">
-          <h2 className="text-2xl font-extrabold text-[var(--text)] tracking-tight m-0">
+          <h2 className="text-2xl font-extrabold font-display text-ink-950 tracking-tight m-0">
             System Notice
           </h2>
-          <p className="text-sm text-[var(--text-2)] leading-relaxed m-0">
+          <p className="text-sm text-ink-600 leading-relaxed m-0">
             A temporary interruption occurred while loading this view. Your profile data, active documents, and career progress remain safely preserved.
           </p>
         </div>
 
         {error.digest && (
-          <div className="bg-[var(--bg-alt)] border border-[var(--hairline)] px-3.5 py-2 rounded-xl font-mono text-xs text-[var(--text-3)] w-full break-all">
+          <div className="bg-subtle border border-line px-3.5 py-2 rounded-xl font-mono text-xs text-ink-500 w-full break-all">
             Reference ID: {error.digest}
           </div>
         )}

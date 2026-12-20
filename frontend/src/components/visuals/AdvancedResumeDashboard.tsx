@@ -182,7 +182,7 @@ export default function AdvancedResumeDashboard({ data }: { data: AnalysisDataPa
                 />
                 <defs>
                   <linearGradient id="atsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#102844" />
+                    <stop offset="0%" stopColor="#000000" />
                     <stop offset="100%" stopColor="#10B981" />
                   </linearGradient>
                 </defs>
@@ -225,7 +225,7 @@ export default function AdvancedResumeDashboard({ data }: { data: AnalysisDataPa
                 <polygon
                   points={getRadarPath(radarAxes, 75, 100)}
                   fill="rgba(196, 72, 110, 0.25)"
-                  stroke="#3D66A8"
+                  stroke="#5F4A8B"
                   strokeWidth="2"
                 />
               </svg>
@@ -319,7 +319,7 @@ export default function AdvancedResumeDashboard({ data }: { data: AnalysisDataPa
                   className="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all hover:scale-105"
                   style={{
                     background: i % 2 === 0 ? "rgba(16, 40, 68,0.2)" : "rgba(16,185,129,0.15)",
-                    color: i % 2 === 0 ? "#3D66A8" : "#10B981",
+                    color: i % 2 === 0 ? "#5F4A8B" : "#10B981",
                     borderColor: i % 2 === 0 ? "rgba(196,72,110,0.3)" : "rgba(16,185,129,0.3)",
                   }}
                 >

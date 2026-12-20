@@ -1,6 +1,6 @@
 """
 Hirevix AI Cost & Telemetry Tracker.
-Records token usage, latency, provider costs, and error rates per user, organization, and feature.
+Records token usage, latency, provider costs, and error rates per user and feature.
 """
 
 import time
@@ -35,7 +35,6 @@ class AIRequestRecord:
     status: str  # success, fallback, failed
     error_message: Optional[str] = None
     user_id: Optional[str] = "anonymous"
-    organization_id: Optional[str] = "default"
 
 
 class AICostTracker:
@@ -63,7 +62,6 @@ class AICostTracker:
         status: str = "success",
         error_message: Optional[str] = None,
         user_id: Optional[str] = "anonymous",
-        organization_id: Optional[str] = "default",
     ) -> AIRequestRecord:
         """Log a completed AI generation record."""
         total_tokens = prompt_tokens + completion_tokens
@@ -81,7 +79,6 @@ class AICostTracker:
             status=status,
             error_message=error_message,
             user_id=user_id or "anonymous",
-            organization_id=organization_id or "default",
         )
         self.records.append(record)
         if len(self.records) > self._max_in_memory_records:
@@ -90,7 +87,7 @@ class AICostTracker:
         # Persist usage telemetry to UsageRecord DB table safely
         try:
             from ...database import SessionLocal
-            from ...models.organization import UsageRecord
+            from ...models.telemetry import UsageRecord
 
             uid = int(user_id) if user_id and str(user_id).isdigit() else None
             db = SessionLocal()

@@ -36,7 +36,7 @@ export default function InterviewArenaSection() {
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/[0.08] space-y-3">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-rose-400 font-bold uppercase">System Design & Data Pipeline Track</span>
-                <span className="text-slate-400 flex items-center gap-1">
+                <span className="text-[#7E778B] flex items-center gap-1">
                   <Clock size={12} /> 02:45 / 05:00
                 </span>
               </div>
@@ -49,7 +49,7 @@ export default function InterviewArenaSection() {
             <div className="p-4 rounded-2xl bg-[#161313] border border-white/[0.08] space-y-3 font-mono text-xs overflow-hidden">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 text-rose-400">
-                  <div className="p-2 rounded-full bg-[#6941F5] text-white animate-pulse">
+                  <div className="p-2 rounded-full bg-[#5F4A8B] text-white animate-pulse">
                     <Mic size={16} />
                   </div>
                   <span className="font-bold text-white">Audio Recording Active (3D Realtime Signal)</span>
@@ -69,12 +69,12 @@ export default function InterviewArenaSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
               <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1">
                 <div className="text-[10px] text-emerald-400 font-bold uppercase">STAR Framework Coverage</div>
-                <div className="text-slate-200 font-sans">Situation (S) · Task (T) · Action (A) · Result (R) Verified</div>
+                <div className="text-[#28252D] font-sans">Situation (S) · Task (T) · Action (A) · Result (R) Verified</div>
               </div>
 
               <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1">
                 <div className="text-[10px] text-rose-300 font-bold uppercase">Speech Velocity & Clarity</div>
-                <div className="text-slate-200 font-sans">Pacing: 142 WPM (Optimal) · High Structural Confidence</div>
+                <div className="text-[#28252D] font-sans">Pacing: 142 WPM (Optimal) · High Structural Confidence</div>
               </div>
             </div>
 
@@ -102,7 +102,7 @@ export default function InterviewArenaSection() {
             <div className="pt-2">
               <Link
                 href="/features/interview-arena"
-                className="py-3.5 px-7 rounded-full text-xs font-bold text-white bg-[#6941F5] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2 shadow-lg shadow-[#6941F5]/10/30 border border-rose-400/20"
+                className="py-3.5 px-7 rounded-full text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2 shadow-lg shadow-[#5F4A8B]/10/30 border border-rose-400/20"
               >
                 <span>Try interview practice</span>
                 <ArrowRight size={14} />

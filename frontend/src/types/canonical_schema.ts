@@ -1,32 +1,12 @@
-/**
- * Hyrevix Career Platform - Unified Canonical Data Model V2.0
- * Single Source of Truth for Resume, Career Intelligence, Jobs, Interviews, and Multi-Tenant RBAC.
+﻿/**
+ * Hirevix. Career Platform - Unified Canonical Data Model V2.0
+ * Single Source of Truth for Resume, Career Intelligence, Jobs, and Interviews.
  */
 
 export type UserRole =
   | "USER"
-  | "ORG_MEMBER"
-  | "ORG_ADMIN"
-  | "RECRUITER"
-  | "HIRING_MANAGER"
-  | "UNIVERSITY_DEAN"
   | "SUPPORT"
   | "SUPER_ADMIN";
-
-export type TenantType = "INDIVIDUAL" | "ORGANIZATION" | "UNIVERSITY" | "ENTERPRISE";
-
-export interface TenantOrganization {
-  id: string;
-  name: string;
-  type: TenantType;
-  domain?: string;
-  logoUrl?: string;
-  subscriptionPlan: "FREE" | "PRO" | "INSTITUTION" | "ENTERPRISE";
-  totalMembers: number;
-  monthlyAiTokenQuota: number;
-  tokensUsedThisMonth: number;
-  createdAt: string;
-}
 
 /* ═══════════════════════════════════════════════════════════════
    1. CANONICAL RESUME SCHEMA

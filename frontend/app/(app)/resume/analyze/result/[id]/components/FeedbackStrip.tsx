@@ -26,7 +26,7 @@ export function FeedbackStrip() {
   };
 
   return (
-    <div className="border-t border-[var(--hx-border)] bg-[var(--hx-surface)]/60 backdrop-blur-sm py-4">
+    <div className="border-t border-[var(--hx-border)] bg-[var(--hx-surface)]/60  py-4">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Confidence & Accuracy Metric */}
         <div className="flex items-center gap-2.5 text-xs text-[var(--hx-text-muted)]">

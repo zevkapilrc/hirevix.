@@ -63,19 +63,19 @@ export default function ResumeIntelligenceSection() {
   const selectedIssue = SAMPLE_ISSUES.find((i) => i.id === selectedIssueId) || SAMPLE_ISSUES[0];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-slate-200 select-none">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[#E6E1EC] select-none">
       <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-16">
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#17143F] bg-navy-50 px-3.5 py-1 rounded-full border border-slate-200 inline-block mb-3 shadow-xs">
+          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#28252D] bg-navy-50 px-3.5 py-1 rounded-full border border-[#E6E1EC] inline-block mb-3 shadow-xs">
             Resume Intelligence &bull; 28-Point Audit
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy-900 tracking-tight leading-[1.15] mb-4">
             Feedback that explains itself with{" "}
-            <span className="italic font-serif font-medium text-[#17143F]">mathematical certainty.</span>
+            <span className="italic font-serif font-medium text-[#28252D]">mathematical certainty.</span>
           </h2>
-          <p className="font-ui text-base sm:text-lg text-[#6B6585] leading-relaxed">
+          <p className="font-ui text-base sm:text-lg text-[#7E778B] leading-relaxed">
             Every score comes with exact line citations, evidence rationales, and 1-click preview fixes. No arbitrary AI scores.
           </p>
         </div>
@@ -85,12 +85,12 @@ export default function ResumeIntelligenceSection() {
           
           {/* Left Column: 28-Point Audit Checklists (5 Cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-slate-200 shadow-xs space-y-3">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-navy-900">
                   Diagnostic Audit Matrix
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#246342] bg-[#E8F3EA] px-2 py-0.5 rounded border border-[#B4D8C1]">
+                <span className="font-mono text-[11px] font-semibold text-[#246342] bg-[#E8DFF0] px-2 py-0.5 rounded border border-[#B4D8C1]">
                   28 Vectors Evaluated
                 </span>
               </div>
@@ -99,7 +99,7 @@ export default function ResumeIntelligenceSection() {
                 {CHECK_CATEGORIES.map((cat, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-[#FFFFFF] border border-slate-200 flex items-center justify-between gap-3 text-xs shadow-xs"
+                    className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3 text-xs shadow-xs"
                   >
                     <div className="min-w-0">
                       <div className="font-ui font-semibold text-navy-900 flex items-center gap-1.5">
@@ -110,7 +110,7 @@ export default function ResumeIntelligenceSection() {
                         )}
                         <span className="truncate">{cat.label}</span>
                       </div>
-                      <p className="font-ui text-[11px] text-[#6B6585] truncate mt-0.5">
+                      <p className="font-ui text-[11px] text-[#7E778B] truncate mt-0.5">
                         {cat.desc}
                       </p>
                     </div>
@@ -119,7 +119,7 @@ export default function ResumeIntelligenceSection() {
                       className={cn(
                         "font-mono font-bold shrink-0 text-xs px-2 py-0.5 rounded",
                         cat.pass
-                          ? "bg-[#E8F3EA] text-[#246342] border border-[#B4D8C1]"
+                          ? "bg-[#E8DFF0] text-[#246342] border border-[#B4D8C1]"
                           : "bg-[#FFF2D6] text-[#80500D] border border-[#F6D99C]"
                       )}
                     >
@@ -132,20 +132,20 @@ export default function ResumeIntelligenceSection() {
 
             {/* Quick Audit Link */}
             <div
-              className="p-4 rounded-[16px] bg-[#FFFFFF] border border-slate-200 shadow-xs flex items-center justify-between text-navy-900"
+              className="p-4 rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs flex items-center justify-between text-navy-900"
             >
               <div>
                 <p className="font-ui text-xs font-bold text-navy-900 flex items-center gap-1.5 m-0">
                   <span>Audit your own resume</span>
                   <Sparkles size={12} className="text-[#E5457B]" />
                 </p>
-                <p className="font-ui text-[11px] text-[#6B6585] font-medium m-0 mt-0.5">
+                <p className="font-ui text-[11px] text-[#7E778B] font-medium m-0 mt-0.5">
                   Instant 10-second pass report
                 </p>
               </div>
               <Link
                 href="/resume-ai"
-                className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white font-ui text-xs font-semibold transition-all inline-flex items-center gap-1.5 no-underline shadow-xs cursor-pointer border border-[#0B1D33]/25"
+                className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#28252D] text-white font-ui text-xs font-semibold transition-all inline-flex items-center gap-1.5 no-underline shadow-xs cursor-pointer border border-[#28252D]/25"
               >
                 <span>Run Scan</span>
                 <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
@@ -165,8 +165,8 @@ export default function ResumeIntelligenceSection() {
                   className={cn(
                     "px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer border",
                     selectedIssueId === issue.id
-                      ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                      : "bg-[#FFFFFF] text-[#6B6585] border-slate-200 hover:text-navy-900 hover:bg-[#FAF8FF]"
+                      ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                      : "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] hover:text-navy-900 hover:bg-[#FFFFFF]"
                   )}
                 >
                   Issue {idx + 1}: Line {issue.line} (+{issue.pointsGain} pts)
@@ -184,7 +184,7 @@ export default function ResumeIntelligenceSection() {
               line={selectedIssue.line}
               whyItMatters={selectedIssue.whyItMatters}
               suggestedText={selectedIssue.suggestedText}
-              className="border border-slate-200 shadow-xs bg-[#FFFFFF]"
+              className="border border-[#E6E1EC] shadow-xs bg-[#FFFFFF]"
             />
           </div>
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -13,7 +13,7 @@ const STEPS = [
     title: "Upload Resume",
     subtitle: "One file. Any format.",
     desc: "Drop a PDF, DOCX, TXT, or Markdown file. Our ingestion layer normalizes everything to a canonical career object instantly.",
-    color: "#3D66A8",
+    color: "#5F4A8B",
     bg: "rgba(196,72,110,0.10)",
     border: "rgba(196,72,110,0.22)",
   },
@@ -21,9 +21,9 @@ const STEPS = [
     step: "02",
     icon: Scan,
     title: "OCR & Parsing",
-    subtitle: "Hyrevix AI extracts everything.",
-    desc: "Hyrevix Vision Engine performs deep OCR, extracting every skill, role, metric, and achievement into structured JSON with 99.2% accuracy.",
-    color: "#8B5CF6",
+    subtitle: "Hirevix. AI extracts everything.",
+    desc: "Hirevix. Vision Engine performs deep OCR, extracting every skill, role, metric, and achievement into structured JSON with 99.2% accuracy.",
+    color: "#5F4A8B",
     bg: "rgba(139,92,246,0.10)",
     border: "rgba(139,92,246,0.22)",
   },

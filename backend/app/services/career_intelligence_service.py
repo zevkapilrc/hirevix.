@@ -22,6 +22,7 @@ from ..models.career_intelligence_system import (
 )
 from ..models.career_profile import CareerProfile, SkillAssessment, LearningResource
 from ..models.resume import Resume, ResumeVersion, ResumeAnalysis
+from ..models.interview import InterviewSession
 from ..models.user import User
 from ..models.application import JobApplication
 
@@ -166,6 +167,19 @@ class CareerIntelligenceService:
 
         if profile and profile.core_skills and isinstance(profile.core_skills, list):
             all_detected_skills.extend([s.lower() for s in profile.core_skills if isinstance(s, str)])
+
+        try:
+            from .master_profile_service import get_feature_projection
+            mp_career = get_feature_projection(db, user, "career")
+            if isinstance(mp_career, dict):
+                for sk in mp_career.get("skills") or []:
+                    name = sk.get("skill_name") if isinstance(sk, dict) else sk
+                    if isinstance(name, str) and name.strip():
+                        all_detected_skills.append(name.strip().lower())
+                if not primary_target and mp_career.get("primary_career_goal"):
+                    active_role = str(mp_career["primary_career_goal"])
+        except Exception:
+            pass
 
         for comp in blueprints:
             comp_name = comp["name"]
@@ -492,6 +506,58 @@ class CareerIntelligenceService:
             "updated_at": cfg.updated_at.strftime("%B %d, %Y") if cfg.updated_at else datetime.utcnow().strftime("%B %d, %Y"),
         }
 
+    @staticmethod
+    def list_public_profiles(db: Session, limit: int = 9) -> List[Dict[str, Any]]:
+        """
+        Lists opt-in public candidate Proof-of-Skill Passports ordered by most recently updated.
+        STRICT PRIVACY ENFORCEMENT: Never returns user_id, email, phone, internal file paths, or unconsented profiles.
+        """
+        safe_limit = max(1, min(limit, 18))
+        configs = (
+            db.query(CareerPassportConfig)
+            .filter(CareerPassportConfig.is_public.is_(True))
+            .order_by(desc(CareerPassportConfig.updated_at))
+            .limit(safe_limit)
+            .all()
+        )
+        results: List[Dict[str, Any]] = []
+        for cfg in configs:
+            profile = (
+                db.query(CareerProfile)
+                .filter(CareerProfile.user_id == cfg.user_id)
+                .order_by(desc(CareerProfile.id))
+                .first()
+            )
+            public_evidence = (
+                db.query(PassportEvidence)
+                .filter(PassportEvidence.user_id == cfg.user_id, PassportEvidence.is_public.is_(True))
+                .order_by(desc(PassportEvidence.created_at))
+                .all()
+            )
+            evidence_skills = list(dict.fromkeys([e.skill_name for e in public_evidence if e.skill_name]))
+            if not evidence_skills and isinstance(cfg.selected_skills, list):
+                evidence_skills = [str(s) for s in cfg.selected_skills if s]
+            if not evidence_skills and profile and isinstance(profile.core_skills, list):
+                evidence_skills = [str(s) for s in profile.core_skills[:5] if s]
+
+            display_name = cfg.display_name or (profile.candidate_name if profile else None)
+            if not display_name:
+                continue
+
+            results.append({
+                "share_slug": cfg.share_slug,
+                "display_name": display_name,
+                "headline": cfg.headline or (profile.headline if profile else None) or (profile.current_role if profile else None) or "Verified Member",
+                "bio": cfg.bio or (profile.bio if profile else None) or "",
+                "target_role": cfg.target_role or (profile.target_role if profile else None) or "",
+                "industry": (profile.industry if profile and profile.industry else None) or "Member Profile",
+                "experience_years": float(profile.experience_years) if (profile and profile.experience_years) else None,
+                "verified_skills": evidence_skills[:6],
+                "evidence_count": len(public_evidence),
+                "updated_at": cfg.updated_at.isoformat() if cfg.updated_at else None,
+            })
+        return results
+
     # ══════════════════════════════════════════════════════════════════════════
     # 3. ADAPTIVE CAREER MISSIONS
     # ══════════════════════════════════════════════════════════════════════════
@@ -736,4 +802,97 @@ class CareerIntelligenceService:
             "approved_content": s.approved_content,
             "saved_resume_id": s.saved_resume_id,
             "created_at": s.created_at.isoformat(),
+        }
+
+    @staticmethod
+    def get_platform_growth_stats(db: Session) -> Dict[str, Any]:
+        """
+        Aggregates genuine database row counts by year and calendar month (Jan-Dec)
+        across users, ATS resume analyses, and mock interview sessions.
+        Zero synthetic multipliers or fabricated metrics.
+        """
+        now_year = datetime.utcnow().year
+
+        user_dates = [row[0] for row in db.query(User.created_at).all() if row[0] is not None]
+        analysis_rows = db.query(ResumeAnalysis.created_at, ResumeAnalysis.ats_score).all()
+        analysis_dates = [row[0] for row in analysis_rows if row[0] is not None]
+        valid_scores = [
+            float(row[1]) for row in analysis_rows if row[1] is not None and float(row[1]) > 0
+        ]
+        interview_dates = [
+            row[0] for row in db.query(InterviewSession.started_at).all() if row[0] is not None
+        ]
+        resume_dates = [row[0] for row in db.query(Resume.created_at).all() if row[0] is not None]
+        public_profiles_count = (
+            db.query(CareerPassportConfig)
+            .filter(CareerPassportConfig.is_public.is_(True))
+            .count()
+        )
+        evidence_count = db.query(PassportEvidence).count()
+
+        all_dates = user_dates + analysis_dates + interview_dates + resume_dates
+        earliest_db_year = min((dt.year for dt in all_dates), default=now_year)
+        start_year = max(now_year - 4, min(earliest_db_year, now_year - 2))
+        years = list(range(start_year, now_year + 1))
+
+        yearly_data: Dict[int, Dict[str, Any]] = {
+            y: {
+                "year": y,
+                "label": f"Recorded Activity ({y})",
+                "ats_analyses": 0,
+                "interviews_completed": 0,
+                "registered_members": 0,
+                "resumes_uploaded": 0,
+                "monthly_activity": [0] * 12,
+                "monthly_breakdown": [
+                    {"analyses": 0, "interviews": 0, "members": 0, "total": 0}
+                    for _ in range(12)
+                ],
+            }
+            for y in years
+        }
+
+        for dt in analysis_dates:
+            if dt.year in yearly_data:
+                m = max(0, min(11, dt.month - 1))
+                yearly_data[dt.year]["ats_analyses"] += 1
+                yearly_data[dt.year]["monthly_activity"][m] += 1
+                yearly_data[dt.year]["monthly_breakdown"][m]["analyses"] += 1
+                yearly_data[dt.year]["monthly_breakdown"][m]["total"] += 1
+
+        for dt in interview_dates:
+            if dt.year in yearly_data:
+                m = max(0, min(11, dt.month - 1))
+                yearly_data[dt.year]["interviews_completed"] += 1
+                yearly_data[dt.year]["monthly_activity"][m] += 1
+                yearly_data[dt.year]["monthly_breakdown"][m]["interviews"] += 1
+                yearly_data[dt.year]["monthly_breakdown"][m]["total"] += 1
+
+        for dt in user_dates:
+            if dt.year in yearly_data:
+                m = max(0, min(11, dt.month - 1))
+                yearly_data[dt.year]["registered_members"] += 1
+                yearly_data[dt.year]["monthly_activity"][m] += 1
+                yearly_data[dt.year]["monthly_breakdown"][m]["members"] += 1
+                yearly_data[dt.year]["monthly_breakdown"][m]["total"] += 1
+
+        for dt in resume_dates:
+            if dt.year in yearly_data:
+                yearly_data[dt.year]["resumes_uploaded"] += 1
+
+        avg_ats = round(sum(valid_scores) / len(valid_scores), 1) if valid_scores else None
+
+        return {
+            "source": "live_db",
+            "generated_at": datetime.utcnow().isoformat() + "Z",
+            "totals": {
+                "users": len(user_dates),
+                "resumes": len(resume_dates),
+                "analyses": len(analysis_dates),
+                "interviews": len(interview_dates),
+                "public_profiles": public_profiles_count,
+                "evidence_records": evidence_count,
+                "avg_ats_score": avg_ats,
+            },
+            "years": [yearly_data[y] for y in years],
         }

@@ -1,13 +1,21 @@
 "use client";
 
 import React, { Suspense } from "react";
-import { CareerWorkspaceHub } from "@/src/components/career/CareerWorkspaceHub";
+import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
+import { CareerPlatformShell } from "@/src/components/career/CareerPlatformShell";
 
 export default function CareerRoadmapPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#51607A]">Loading Career Roadmap...</div>}>
-      <CareerWorkspaceHub initialTab="roadmap" />
-    </Suspense>
+    <HirevixAppShell>
+      <Suspense
+        fallback={
+          <div className="min-h-[420px] bg-[#F7F5F2] flex items-center justify-center font-mono text-xs text-[#575163]">
+            Loading Career Roadmap...
+          </div>
+        }
+      >
+        <CareerPlatformShell initialTab="roadmap" />
+      </Suspense>
+    </HirevixAppShell>
   );
 }
-

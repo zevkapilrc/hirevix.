@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { BookOpen, ExternalLink, Sparkles, HelpCircle, CheckCircle2, ChevronRight, X } from "lucide-react";
@@ -17,36 +17,36 @@ export const TechInterviewHandbookSection: React.FC = () => {
   });
 
   return (
-    <section className="bg-[#FFFCF7] rounded-3xl border border-[#E7E3F5] p-6 sm:p-8 shadow-xs space-y-6">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] p-6 sm:p-8 shadow-xs space-y-6">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7E3F5] pb-5">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#120D2B] bg-[#120D2B]/8 px-2 py-0.5 rounded-full border border-[#120D2B]/20">
+            <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#28252D] bg-[#5F4A8B]/8 px-2 py-0.5 rounded-full border border-[#28252D]/20">
               Free Open-Source Hub
             </span>
-            <span className="text-xs text-[#6B6585]">•</span>
-            <span className="text-xs text-[#6B6585] font-semibold">Tech Interview Handbook Layer</span>
+            <span className="text-xs text-[#7E778B]">•</span>
+            <span className="text-xs text-[#7E778B] font-semibold">Tech Interview Handbook Layer</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1B1535] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#575163] tracking-tight">
             Curated Free Interview Resources
           </h2>
-          <p className="text-xs text-[#6B6585] mt-0.5">
-            Battle-tested open-source guides curated from the industry-standard Tech Interview Handbook by Yangshun Tay, enhanced with Hyrevix personalizations.
+          <p className="text-xs text-[#7E778B] mt-0.5">
+            Battle-tested open-source guides curated from the industry-standard Tech Interview Handbook by Yangshun Tay, enhanced with Hirevix. personalizations.
           </p>
         </div>
       </div>
 
       {/* Attribution Banner (Section 14 & 56) */}
-      <div className="bg-[#EEE9E0]/40 border border-[#E7E3F5] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div className="bg-[#F7F5F2]/40 border border-[#E7E3F5] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="space-y-0.5">
-          <span className="font-extrabold text-[#1B1535] block">
+          <span className="font-extrabold text-[#575163] block">
             Open-Source Attribution Notice:
           </span>
-          <p className="text-[#6B6585] text-[11px] leading-relaxed">
-            Resources below reference public educational materials created by <strong>Yangshun Tay</strong> and the open-source contributors of <strong>Tech Interview Handbook</strong>. Hyrevix personalizes and maps these study guides to your active Skill Gap profile.
+          <p className="text-[#7E778B] text-[11px] leading-relaxed">
+            Resources below reference public educational materials created by <strong>Yangshun Tay</strong> and the open-source contributors of <strong>Tech Interview Handbook</strong>. Hirevix. personalizes and maps these study guides to your active Skill Gap profile.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
           href="https://www.techinterviewhandbook.org/"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-3.5 py-1.5 rounded-xl bg-[#FFFCF7] hover:bg-[#EEE9E0] text-[#1B1535] font-bold border border-[#E7E3F5] transition flex items-center gap-1.5 shrink-0 shadow-2xs"
+          className="px-3.5 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#575163] font-bold border border-[#E7E3F5] transition flex items-center gap-1.5 shrink-0 shadow-2xs"
         >
           <span>Visit Official Handbook</span>
           <ExternalLink size={12} />
@@ -69,8 +69,8 @@ export const TechInterviewHandbookSection: React.FC = () => {
             onClick={() => setSelectedCategory(cat)}
             className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer whitespace-nowrap ${
               selectedCategory === cat
-                ? "bg-[#120D2B] text-[#FFFCF7]"
-                : "bg-[#EEE9E0]/40 text-[#6B6585] hover:bg-[#EEE9E0] border border-[#E7E3F5]"
+                ? "bg-[#5F4A8B] text-white"
+                : "bg-[#F7F5F2]/40 text-[#7E778B] hover:bg-[#F7F5F2] border border-[#E7E3F5]"
             }`}
           >
             {cat === "all" ? "All Resources" : cat}
@@ -83,33 +83,33 @@ export const TechInterviewHandbookSection: React.FC = () => {
         {filteredResources.map((res) => (
           <div
             key={res.id}
-            className="bg-[#FFFCF7] rounded-2xl border border-[#E7E3F5] p-5 space-y-4 hover:border-[#120D2B]/40 transition flex flex-col justify-between shadow-2xs hover:shadow-xs"
+            className="bg-[#FFFFFF] rounded-2xl border border-[#E7E3F5] p-5 space-y-4 hover:border-[#28252D]/40 transition flex flex-col justify-between shadow-2xs hover:shadow-xs"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[10px] font-bold text-[#6B6585] uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-[#7E778B] uppercase tracking-wider">
                   {res.category}
                 </span>
-                <span className="text-[9px] font-mono font-bold bg-[#FAF8FF] text-[#16A34A] px-1.5 py-0.2 rounded border border-[#16A34A]/30">
+                <span className="text-[9px] font-mono font-bold bg-[#FFFFFF] text-[#16A34A] px-1.5 py-0.2 rounded border border-[#16A34A]/30">
                   FREE
                 </span>
               </div>
 
               <div>
-                <h3 className="text-base font-extrabold text-[#1B1535] leading-snug">
+                <h3 className="text-base font-extrabold text-[#575163] leading-snug">
                   {res.title}
                 </h3>
-                <p className="text-xs text-[#6B6585] mt-1 leading-relaxed">
+                <p className="text-xs text-[#7E778B] mt-1 leading-relaxed">
                   {res.description}
                 </p>
               </div>
 
-              {/* Hyrevix Recommendation Layer */}
-              <div className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1 text-xs">
-                <span className="font-bold text-[#120D2B] text-[11px] block">
-                  Why Hyrevix Recommends This:
+              {/* Hirevix. Recommendation Layer */}
+              <div className="bg-[#F7F5F2]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1 text-xs">
+                <span className="font-bold text-[#28252D] text-[11px] block">
+                  Why Hirevix. Recommends This:
                 </span>
-                <p className="text-[#6B6585] text-[11px] leading-snug">
+                <p className="text-[#7E778B] text-[11px] leading-snug">
                   {res.whyHirevixRecommends}
                 </p>
               </div>
@@ -119,7 +119,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
             <div className="pt-3 border-t border-[#E7E3F5] flex items-center justify-between gap-2 text-xs">
               <button
                 onClick={() => setActiveExplainModal(res)}
-                className="text-[#120D2B] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[#28252D] font-bold hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Sparkles size={12} />
                 <span>Explain with AI</span>
@@ -129,7 +129,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
                 href={res.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-[#FFFCF7] font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <span>Open Free Resource</span>
                 <ExternalLink size={12} />
@@ -143,42 +143,42 @@ export const TechInterviewHandbookSection: React.FC = () => {
       {activeExplainModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div
-            className="bg-[#FFFCF7] rounded-3xl border border-[#E7E3F5] shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-4"
+            className="bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between border-b border-[#E7E3F5] pb-4">
               <div className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-[#120D2B] text-xs font-bold">
+                <div className="flex items-center gap-1.5 text-[#28252D] text-xs font-bold">
                   <Sparkles size={13} />
-                  <span>Hyrevix AI Study Assistant</span>
+                  <span>Hirevix. AI Study Assistant</span>
                 </div>
-                <h3 className="text-base font-extrabold text-[#1B1535]">
+                <h3 className="text-base font-extrabold text-[#575163]">
                   Concept Breakdown: {activeExplainModal.title}
                 </h3>
               </div>
               <button
                 onClick={() => setActiveExplainModal(null)}
-                className="w-7 h-7 rounded-full bg-[#EEE9E0] hover:bg-[#E7E3F5] text-[#6B6585] flex items-center justify-center cursor-pointer transition"
+                className="w-7 h-7 rounded-full bg-[#F7F5F2] hover:bg-[#E7E3F5] text-[#7E778B] flex items-center justify-center cursor-pointer transition"
               >
                 <X size={15} />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs text-[#6B6585] leading-relaxed">
+            <div className="space-y-3 text-xs text-[#7E778B] leading-relaxed">
               <p>
-                Here is how Hyrevix AI synthesizes this topic for high-retention interview prep:
+                Here is how Hirevix. AI synthesizes this topic for high-retention interview prep:
               </p>
 
-              <div className="bg-[#EEE9E0]/40 p-3.5 rounded-xl border border-[#E7E3F5] space-y-2">
-                <span className="font-bold text-[#1B1535] block">Core takeaways to remember:</span>
-                <ul className="list-disc pl-4 space-y-1 text-[#6B6585] text-[11px]">
+              <div className="bg-[#F7F5F2]/40 p-3.5 rounded-xl border border-[#E7E3F5] space-y-2">
+                <span className="font-bold text-[#575163] block">Core takeaways to remember:</span>
+                <ul className="list-disc pl-4 space-y-1 text-[#7E778B] text-[11px]">
                   {activeExplainModal.whatYouWillLearn.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
                 </ul>
               </div>
 
-              <p className="text-[11px] text-[#6B6585]">
+              <p className="text-[11px] text-[#7E778B]">
                 To read the full in-depth chapter with all code illustrations, open the original open-source document below.
               </p>
             </div>
@@ -186,7 +186,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
             <div className="pt-2 border-t border-[#E7E3F5] flex items-center justify-between">
               <button
                 onClick={() => setActiveExplainModal(null)}
-                className="px-4 py-2 rounded-xl bg-[#FFFCF7] hover:bg-[#EEE9E0] text-[#1B1535] font-bold text-xs border border-[#E7E3F5] cursor-pointer transition"
+                className="px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#575163] font-bold text-xs border border-[#E7E3F5] cursor-pointer transition"
               >
                 Close
               </button>
@@ -194,7 +194,7 @@ export const TechInterviewHandbookSection: React.FC = () => {
                 href={activeExplainModal.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-[#FFFCF7] font-bold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="px-5 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <span>Read Original Guide</span>
                 <ExternalLink size={12} />

@@ -9,12 +9,12 @@ import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplat
 import { ResumeData, DEFAULT_RESUME_DATA } from "../types/template-types";
 import { convertAnalysisResultToResumeData } from "./resumeDataAdapter";
 
-// ── DIVERSE REALISTIC CANDIDATE PERSONAS FOR NON-LOGGED-IN VISITORS ──
+// â”€â”€ DIVERSE REALISTIC CANDIDATE PERSONAS FOR NON-LOGGED-IN VISITORS â”€â”€
 export const DIVERSE_SAMPLE_CANDIDATES: Record<string, ResumeData> = {
   "classic-ats": {
     ...DEFAULT_RESUME_DATA,
     personalInfo: {
-      fullName: "David Reynolds",
+      fullName: "Elsa",
       professionalTitle: "Senior Strategy & Management Consultant",
       email: "david.reynolds@reynolds-advisory.com",
       phone: "+1 (617) 495-1000",
@@ -92,7 +92,7 @@ export const DIVERSE_SAMPLE_CANDIDATES: Record<string, ResumeData> = {
   "modern-pro": {
     ...DEFAULT_RESUME_DATA,
     personalInfo: {
-      fullName: "Sarah Chen",
+      fullName: "Elsa",
       professionalTitle: "Staff Software Engineer - Distributed Systems",
       email: "sarah.chen@cloudscale.dev",
       phone: "+1 (415) 890-4321",
@@ -147,7 +147,7 @@ export const DIVERSE_SAMPLE_CANDIDATES: Record<string, ResumeData> = {
   "corporate-ats": {
     ...DEFAULT_RESUME_DATA,
     personalInfo: {
-      fullName: "Arjun Mehta",
+      fullName: "Elsa",
       professionalTitle: "Graduate Software Engineer (Fresher / 2026)",
       email: "arjun.mehta@iit-alumni.ac.in",
       phone: "+91 98450 12345",
@@ -214,7 +214,7 @@ export const DIVERSE_SAMPLE_CANDIDATES: Record<string, ResumeData> = {
   "minimal-ats": {
     ...DEFAULT_RESUME_DATA,
     personalInfo: {
-      fullName: "Marcus Vance",
+      fullName: "Elsa",
       professionalTitle: "Principal Product Manager - AI & Platform",
       email: "marcus.vance@product-ops.io",
       phone: "+1 (206) 555-7890",
@@ -253,7 +253,7 @@ export const DIVERSE_SAMPLE_CANDIDATES: Record<string, ResumeData> = {
   "executive-gold": {
     ...DEFAULT_RESUME_DATA,
     personalInfo: {
-      fullName: "Elena Rostova",
+      fullName: "Elsa",
       professionalTitle: "Vice President of Engineering & Technology",
       email: "elena.rostova@executive-leaders.com",
       phone: "+1 (312) 555-0199",
@@ -292,7 +292,7 @@ export const DIVERSE_SAMPLE_CANDIDATES: Record<string, ResumeData> = {
   "tech-stack": {
     ...DEFAULT_RESUME_DATA,
     personalInfo: {
-      fullName: "Priya Sharma",
+      fullName: "Elsa",
       professionalTitle: "Lead AI/ML Research Engineer",
       email: "priya.sharma@deeplearning.ai",
       phone: "+1 (650) 555-2468",
@@ -332,31 +332,118 @@ export const DIVERSE_SAMPLE_CANDIDATES: Record<string, ResumeData> = {
 /**
  * Returns a randomized or template-specific candidate profile for unauthenticated visitors.
  */
-export function getSampleCandidateForTemplate(templateId?: string): ResumeData {
-  if (!templateId) return DEFAULT_RESUME_DATA;
+export function getSampleCandidateForTemplate(templateId?: string, hint?: string): ResumeData {
+  if (!templateId && !hint) return DEFAULT_RESUME_DATA;
 
-  const direct = DIVERSE_SAMPLE_CANDIDATES[templateId];
+  const direct = templateId ? DIVERSE_SAMPLE_CANDIDATES[templateId] : undefined;
   if (direct) return direct;
 
-  // Keyword match fallback
-  const lower = templateId.toLowerCase();
-  if (lower.includes("ivy") || lower.includes("classic") || lower.includes("consult")) {
-    return DIVERSE_SAMPLE_CANDIDATES["classic-ats"];
+  // Domain & keyword matching across all 55+ preset templates
+  const lower = `${templateId || ""} ${hint || ""}`.toLowerCase();
+  if (lower.includes("ai") || lower.includes("ml") || lower.includes("data") || lower.includes("analytics") || lower.includes("research") || lower.includes("science")) {
+    return DIVERSE_SAMPLE_CANDIDATES["tech-stack"];
   }
-  if (lower.includes("tech") || lower.includes("modern") || lower.includes("code")) {
-    return DIVERSE_SAMPLE_CANDIDATES["modern-pro"];
-  }
-  if (lower.includes("fresher") || lower.includes("corporate") || lower.includes("campus")) {
-    return DIVERSE_SAMPLE_CANDIDATES["corporate-ats"];
-  }
-  if (lower.includes("exec") || lower.includes("gold") || lower.includes("crest")) {
+  if (lower.includes("exec") || lower.includes("gold") || lower.includes("crest") || lower.includes("director") || lower.includes("vp") || lower.includes("lead")) {
     return DIVERSE_SAMPLE_CANDIDATES["executive-gold"];
   }
-  if (lower.includes("minimal")) {
+  if (lower.includes("ivy") || lower.includes("classic") || lower.includes("consult") || lower.includes("finance") || lower.includes("law") || lower.includes("bank") || lower.includes("account")) {
+    return DIVERSE_SAMPLE_CANDIDATES["classic-ats"];
+  }
+  if (lower.includes("fresher") || lower.includes("corporate") || lower.includes("campus") || lower.includes("student") || lower.includes("grad") || lower.includes("intern") || lower.includes("entry")) {
+    return DIVERSE_SAMPLE_CANDIDATES["corporate-ats"] || DEFAULT_RESUME_DATA;
+  }
+  if (lower.includes("product") || lower.includes("minimal") || lower.includes("market") || lower.includes("sales") || lower.includes("pm")) {
     return DIVERSE_SAMPLE_CANDIDATES["minimal-ats"];
+  }
+  if (lower.includes("tech") || lower.includes("modern") || lower.includes("code") || lower.includes("software") || lower.includes("stack") || lower.includes("cloud") || lower.includes("devops") || lower.includes("backend") || lower.includes("frontend")) {
+    return DIVERSE_SAMPLE_CANDIDATES["modern-pro"];
   }
 
   return DEFAULT_RESUME_DATA;
+}
+
+/**
+ * Guarantees every template thumbnail/preview renders as a rich, prefilled
+ * resume by merging any populated user sections with a complete domain sample.
+ */
+export function buildPrefilledResumeData(
+  userData: Partial<ResumeData> | null | undefined,
+  templateId?: string,
+  hint?: string
+): ResumeData {
+  const sample = getSampleCandidateForTemplate(templateId, hint);
+  if (!userData) return sample;
+
+  const pickStr = (val: string | undefined, fallback: string) =>
+    val && val.trim().length > 0 ? val : fallback;
+
+  const userPersonal = userData.personalInfo;
+  const userExp = Array.isArray(userData.experience)
+    ? userData.experience.filter(
+        (e) =>
+          Boolean(
+            e?.company?.trim() ||
+              e?.position?.trim() ||
+              e?.description?.trim() ||
+              (e?.achievements && e.achievements.some((a) => a.trim().length > 0))
+          )
+      )
+    : [];
+  const userEdu = Array.isArray(userData.education)
+    ? userData.education.filter((e) => Boolean(e?.institution?.trim() || e?.degree?.trim()))
+    : [];
+  const userProjects = Array.isArray(userData.projects)
+    ? userData.projects.filter((p) => Boolean(p?.name?.trim() || p?.description?.trim()))
+    : [];
+  const userCerts = Array.isArray(userData.certifications)
+    ? userData.certifications.filter((c) => Boolean(c?.name?.trim() || c?.issuer?.trim()))
+    : [];
+  const userAchievements = Array.isArray(userData.achievements)
+    ? userData.achievements.filter((a) => Boolean(a?.title?.trim() || a?.description?.trim()))
+    : [];
+  const userLanguages = Array.isArray(userData.languages)
+    ? userData.languages.filter((l) => Boolean(l?.trim()))
+    : [];
+  const userSkills = userData.skills;
+  const hasUserSkills = Boolean(
+    userSkills &&
+      Object.values(userSkills).some((arr) => Array.isArray(arr) && arr.length > 0)
+  );
+
+  return {
+    ...sample,
+    ...userData,
+    personalInfo: {
+      ...sample.personalInfo,
+      fullName: pickStr(userPersonal?.fullName, sample.personalInfo.fullName),
+      professionalTitle: pickStr(
+        userPersonal?.professionalTitle,
+        sample.personalInfo.professionalTitle
+      ),
+      email: pickStr(userPersonal?.email, sample.personalInfo.email),
+      phone: pickStr(userPersonal?.phone, sample.personalInfo.phone),
+      location: pickStr(userPersonal?.location, sample.personalInfo.location),
+      linkedin: pickStr(userPersonal?.linkedin, sample.personalInfo.linkedin || ""),
+      github: pickStr(userPersonal?.github, sample.personalInfo.github || ""),
+      portfolio: pickStr(userPersonal?.portfolio, sample.personalInfo.portfolio || ""),
+      profileImage: pickStr(userPersonal?.profileImage, sample.personalInfo.profileImage || ""),
+    },
+    summary:
+      userData.summary && userData.summary.trim().length >= 15
+        ? userData.summary
+        : sample.summary,
+    objective:
+      userData.objective && userData.objective.trim().length >= 15
+        ? userData.objective
+        : sample.objective,
+    experience: userExp.length > 0 ? userExp : sample.experience,
+    education: userEdu.length > 0 ? userEdu : sample.education,
+    skills: hasUserSkills && userSkills ? userSkills : sample.skills,
+    projects: userProjects.length > 0 ? userProjects : sample.projects,
+    certifications: userCerts.length > 0 ? userCerts : sample.certifications,
+    achievements: userAchievements.length > 0 ? userAchievements : sample.achievements,
+    languages: userLanguages.length > 0 ? userLanguages : sample.languages,
+  };
 }
 
 /**
@@ -399,7 +486,7 @@ export function usePersonalizedResumeData(templateId?: string) {
     // PRIORITY 2: Store Resume Data (User customized in builder)
     if (
       storeResumeData?.personalInfo?.fullName &&
-      storeResumeData.personalInfo.fullName !== "Alex Morgan" &&
+      storeResumeData.personalInfo.fullName !== "Elsa" &&
       storeResumeData.personalInfo.fullName !== "Alex Rivera"
     ) {
       return {
@@ -485,12 +572,17 @@ export function usePersonalizedResumeData(templateId?: string) {
     };
   }, [isLoggedIn, analysisResult, storeResumeData, careerProfile, currentUser, authStoreUser]);
 
-  // 3. Fallback for non-logged-in visitors
+  // 3. Fallback for non-logged-in visitors & backfill empty sections so previews are never blank
   const sampleData = useMemo(() => {
     return getSampleCandidateForTemplate(templateId);
   }, [templateId]);
 
-  const effectiveResumeData = isPersonalized && personalizedData ? personalizedData : sampleData;
+  const effectiveResumeData = useMemo(() => {
+    if (isPersonalized && personalizedData) {
+      return buildPrefilledResumeData(personalizedData, templateId);
+    }
+    return sampleData;
+  }, [isPersonalized, personalizedData, sampleData, templateId]);
 
   return {
     isLoggedIn,

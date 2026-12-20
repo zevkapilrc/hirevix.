@@ -6,12 +6,12 @@ import Link from "next/link";
 import SkillDNAVisual from "@/src/components/visuals/SkillDNAVisual";
 
 const dnaTraits = [
-  { label: "Systems Architecture", value: 88, color: "#102844" },
+  { label: "Systems Architecture", value: 88, color: "#000000" },
   { label: "Algorithmic Speed", value: 82, color: "#245FA8" },
   { label: "Execution & Shipping", value: 94, color: "#18794E" },
   { label: "Distributed Ops", value: 76, color: "#D97706" },
-  { label: "Technical Agency", value: 90, color: "#7C3AED" },
-  { label: "Mentorship & Lead", value: 70, color: "#0B1D33" },
+  { label: "Technical Agency", value: 90, color: "#5F4A8B" },
+  { label: "Mentorship & Lead", value: 70, color: "#28252D" },
 ];
 
 const personalities = [
@@ -49,7 +49,7 @@ function RadarChart({ traits }: { traits: typeof dnaTraits }) {
         else ctx.lineTo(x, y);
       });
       ctx.closePath();
-      ctx.strokeStyle = "#E5EAF1";
+      ctx.strokeStyle = "#E6E1EC";
       ctx.lineWidth = 1;
       ctx.stroke();
     });
@@ -59,7 +59,7 @@ function RadarChart({ traits }: { traits: typeof dnaTraits }) {
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-      ctx.strokeStyle = "#E5EAF1";
+      ctx.strokeStyle = "#E6E1EC";
       ctx.lineWidth = 1;
       ctx.stroke();
     });
@@ -79,7 +79,7 @@ function RadarChart({ traits }: { traits: typeof dnaTraits }) {
     grad.addColorStop(1, "rgba(16, 40, 68, 0.08)");
     ctx.fillStyle = grad;
     ctx.fill();
-    ctx.strokeStyle = "#102844";
+    ctx.strokeStyle = "#000000";
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -95,7 +95,7 @@ function RadarChart({ traits }: { traits: typeof dnaTraits }) {
 
       const lx = cx + Math.cos(angles[i]) * (r + 18);
       const ly = cy + Math.sin(angles[i]) * (r + 18);
-      ctx.fillStyle = "#172B45";
+      ctx.fillStyle = "#000000";
       ctx.font = "bold 9px 'General Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -113,13 +113,13 @@ export default function SkillDNAPage() {
   if (!isAnalyzed) {
     return (
       <div className="flex flex-col items-center justify-center py-20 px-4 text-center max-w-lg mx-auto animate-fade-in">
-        <div className="w-16 h-16 rounded-2xl bg-[#FAF8FF] border border-[#CFD7E2] flex items-center justify-center mb-6 text-[#17143F] shadow-xs">
-          <Dna className="w-8 h-8 text-[#17143F]" />
+        <div className="w-16 h-16 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center mb-6 text-[#28252D] shadow-xs">
+          <Dna className="w-8 h-8 text-[#28252D]" />
         </div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F] mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F5F2] border border-[#E6E1EC] text-xs font-mono font-medium text-[#28252D] mb-3">
           <span>COGNITIVE BLUEPRINT RADAR</span>
         </div>
-        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172B45] tracking-tight m-0 mb-3">
+        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#28252D] tracking-tight m-0 mb-3">
           Upload your resume first
         </h2>
         <p className="font-sans text-sm text-[#536174] leading-relaxed mb-6 m-0">
@@ -127,7 +127,7 @@ export default function SkillDNAPage() {
         </p>
         <Link
           href="/resume/analyze"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold bg-[#6941F5] hover:bg-[#1B1535] text-white no-underline shadow-xs transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white no-underline shadow-xs transition-colors"
         >
           <ScanLine className="w-4 h-4" />
           <span>Start Free Resume Analysis</span>
@@ -141,14 +141,14 @@ export default function SkillDNAPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto text-left">
       {/* Header */}
-      <div className="grid lg:grid-cols-2 gap-8 items-center pb-6 border-b border-[#E5EAF1]">
+      <div className="grid lg:grid-cols-2 gap-8 items-center pb-6 border-b border-[#E6E1EC]">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] text-xs font-mono font-medium text-[#17143F] mb-3">
-            <Dna className="w-3.5 h-3.5 text-[#17143F]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-mono font-medium text-[#28252D] mb-3">
+            <Dna className="w-3.5 h-3.5 text-[#28252D]" />
             <span>COGNITIVE SKILL BLUEPRINT</span>
           </div>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#172B45] tracking-tight leading-tight m-0 mb-2">
-            Your <span className="text-[#17143F] italic font-serif">cognitive blueprint</span>
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#28252D] tracking-tight leading-tight m-0 mb-2">
+            Your <span className="text-[#28252D] italic font-serif">cognitive blueprint</span>
           </h1>
           <p className="font-sans text-sm text-[#536174] leading-relaxed m-0">
             Multi-dimensional analysis of your engineering personality, cognitive strengths, and career archetype.
@@ -161,8 +161,8 @@ export default function SkillDNAPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Radar Chart Container */}
-        <div className="rounded-2xl p-6 bg-white border border-[#E5EAF1] shadow-2xs">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#758196] mb-4 pb-2 border-b border-[#E5EAF1]">
+        <div className="rounded-2xl p-6 bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs">
+          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#758196] mb-4 pb-2 border-b border-[#E6E1EC]">
             Cognitive Competency Polygon
           </div>
           <div className="flex justify-center py-2">
@@ -171,19 +171,19 @@ export default function SkillDNAPage() {
         </div>
 
         {/* Trait Bars Container */}
-        <div className="rounded-2xl p-6 bg-white border border-[#E5EAF1] shadow-2xs space-y-4">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#758196] pb-2 border-b border-[#E5EAF1]">
+        <div className="rounded-2xl p-6 bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#758196] pb-2 border-b border-[#E6E1EC]">
             Archetype Trait Indices
           </div>
           {dnaTraits.map((t, i) => (
             <div key={i} className="space-y-1">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-[#172B45]">{t.label}</span>
+                <span className="text-[#28252D]">{t.label}</span>
                 <span className="font-mono font-bold" style={{ color: t.color }}>
                   {t.value}%
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-[#FAF8FF] overflow-hidden">
+              <div className="h-2 rounded-full bg-[#FFFFFF] overflow-hidden">
                 <div
                   className="h-2 rounded-full transition-all duration-700"
                   style={{ width: `${t.value}%`, background: t.color }}
@@ -195,13 +195,13 @@ export default function SkillDNAPage() {
       </div>
 
       {/* Career Personality Archetypes */}
-      <div className="rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E5EAF1]">
+      <div className="rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E6E1EC]">
           <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#758196]">
             Career Personality Archetypes
           </div>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-5 border-b border-[#E5EAF1]">
+        <div className="grid grid-cols-2 sm:grid-cols-5 border-b border-[#E6E1EC]">
           {personalities.map((p, i) => (
             <button
               key={i}
@@ -209,17 +209,17 @@ export default function SkillDNAPage() {
               onClick={() => setActivePersonality(i)}
               className={`flex flex-col items-center gap-1.5 py-4 px-2 transition-colors border-none cursor-pointer ${
                 activePersonality === i
-                  ? "bg-[#FAF8FF] border-b-2 border-b-[#102844]"
-                  : "bg-white hover:bg-[#F4F6F9]"
+                  ? "bg-[#FFFFFF] border-b-2 border-b-[#000000]"
+                  : "bg-[#FFFFFF] hover:bg-[#F7F5F2]"
               }`}
             >
               <span className="text-xl">{p.icon}</span>
-              <span className={`text-xs font-bold ${activePersonality === i ? "text-[#17143F]" : "text-[#536174]"}`}>
+              <span className={`text-xs font-bold ${activePersonality === i ? "text-[#28252D]" : "text-[#536174]"}`}>
                 {p.type}
               </span>
               <div
                 className={`text-xs font-mono font-bold ${
-                  activePersonality === i ? "text-[#17143F]" : "text-[#758196]"
+                  activePersonality === i ? "text-[#28252D]" : "text-[#758196]"
                 }`}
               >
                 {p.score}%
@@ -237,8 +237,8 @@ export default function SkillDNAPage() {
             <span className="text-3xl">{top.icon}</span>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-display text-xl font-bold text-[#172B45] m-0">{top.type}</h3>
-                <span className="text-xs font-mono font-bold text-[#17143F] bg-[#FAF8FF] px-2 py-0.5 rounded-md">
+                <h3 className="font-display text-xl font-bold text-[#28252D] m-0">{top.type}</h3>
+                <span className="text-xs font-mono font-bold text-[#28252D] bg-[#FFFFFF] px-2 py-0.5 rounded-md">
                   {top.score}% Alignment
                 </span>
               </div>

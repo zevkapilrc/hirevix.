@@ -23,7 +23,7 @@ export function StageDetail({ stageId }: StageDetailProps) {
   if (stageId === "extract") {
     return (
       <div className="p-3.5 rounded-xl bg-black/60 border border-white/[0.08] text-xs font-mono space-y-2 text-zinc-300 shadow-inner">
-        <div className="flex items-center justify-between text-[11px] text-zinc-400 pb-2 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between text-[11px] text-[#7E778B] pb-2 border-b border-white/[0.08]">
           <span className="flex items-center gap-1.5 text-zinc-200 font-semibold">
             <FileCode className="w-3.5 h-3.5 text-[var(--wine-400)]" />
             PDF Text Stream &amp; Font Geometry
@@ -32,7 +32,7 @@ export function StageDetail({ stageId }: StageDetailProps) {
             Clean UTF-8 Glyphs
           </span>
         </div>
-        <div className="text-[11px] text-zinc-400 space-y-1">
+        <div className="text-[11px] text-[#7E778B] space-y-1">
           <p className="flex items-center gap-2 text-zinc-300">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--wine-400)]" />
             Native font glyph vector mapping: 100% parseable
@@ -107,7 +107,7 @@ export function StageDetail({ stageId }: StageDetailProps) {
             Strong First Impression
           </span>
         </div>
-        <div className="text-[11px] text-zinc-400">
+        <div className="text-[11px] text-[#7E778B]">
           Recent software engineering experience in primary eye-tracking zone.
         </div>
       </div>

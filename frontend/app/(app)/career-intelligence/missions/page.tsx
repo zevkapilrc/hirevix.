@@ -7,7 +7,7 @@ export default function CareerMissionsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[500px] bg-white flex items-center justify-center font-mono text-xs text-[#51607A]">
+        <div className="min-h-[500px] bg-[#FFFFFF] flex items-center justify-center font-mono text-xs text-[#575163]">
           Loading Adaptive Career Missions...
         </div>
       }

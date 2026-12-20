@@ -45,7 +45,7 @@ export function FilterBar({
     <div
       className={cn(
         "w-full transition-all duration-150 py-3",
-        sticky && "sticky top-[72px] z-30 bg-white/95 dark:bg-ink-950/95 backdrop-blur-md border-b border-border-light dark:border-border-dark",
+        sticky && "sticky top-[72px] z-30 bg-[#FFFFFF]/95/95 backdrop-blur-md border-b border-border-light",
         className
       )}
     >
@@ -60,7 +60,7 @@ export function FilterBar({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-lavender-50 dark:bg-ink-900 border border-border-light dark:border-border-dark text-xs text-ink-950 dark:text-white placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500 transition-all"
+                className="w-full pl-9 pr-8 py-2 rounded-xl bg-lavender-50 border border-border-light text-xs text-ink-950 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500 transition-all"
               />
               {searchQuery && (
                 <button
@@ -77,7 +77,7 @@ export function FilterBar({
 
           {typeof totalCount === "number" && (
             <div className="text-xs text-ink-500 whitespace-nowrap shrink-0">
-              <span className="font-bold text-ink-950 dark:text-white font-mono">
+              <span className="font-bold text-ink-950 font-mono">
                 {totalCount}
               </span>{" "}
               {itemNoun}
@@ -98,7 +98,7 @@ export function FilterBar({
                   "px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border",
                   isActive
                     ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                    : "bg-white dark:bg-ink-900 text-ink-700 dark:text-ink-300 border-border-light dark:border-border-dark hover:border-violet-300"
+                    : "bg-[#FFFFFF] text-ink-700 border-border-light hover:border-[#E6E1EC]"
                 )}
               >
                 <span>{cat.label}</span>
@@ -117,12 +117,12 @@ export function FilterBar({
           })}
 
           {sortOptions && onSortChange && (
-            <div className="ml-auto pl-2 border-l border-border-light dark:border-border-dark shrink-0 flex items-center gap-1.5 text-xs">
+            <div className="ml-auto pl-2 border-l border-border-light shrink-0 flex items-center gap-1.5 text-xs">
               <SlidersHorizontal className="w-3.5 h-3.5 text-ink-400" />
               <select
                 value={activeSort}
                 onChange={(e) => onSortChange(e.target.value)}
-                className="bg-transparent text-ink-700 dark:text-ink-300 font-semibold focus:outline-none cursor-pointer text-xs"
+                className="bg-transparent text-ink-700 font-semibold focus:outline-none cursor-pointer text-xs"
                 aria-label="Sort options"
               >
                 {sortOptions.map((opt) => (

@@ -567,6 +567,8 @@ class ResumeParser:
 
                     if para.style and para.style.name and "List" in para.style.name:
                         bullet_count += 1
+                    elif re.match(r'^[•\-\*\u2022\u2023\u25E6\u2043\u2219]\s', ptext):
+                        bullet_count += 1
                     for run in para.runs:
                         if run.font.name:
                             font_names.append(run.font.name)
@@ -669,17 +671,22 @@ class ResumeParser:
         }
 
     def _parse_text(self, text: str) -> Dict[str, Any]:
-        """Fallback text parser."""
+        """Structured plain-text parser extracting accurate bullet counts and page estimates."""
+        bullet_count = 0
+        for line in text.splitlines():
+            stripped = line.strip()
+            if re.match(r'^[•\-\*\u2022\u2023\u25E6\u2043\u2219]\s', stripped) or re.match(r'^\d+[\.)\]]\s', stripped):
+                bullet_count += 1
         return {
             "text": text,
             "metadata": {
-                "page_count": 1,
+                "page_count": max(1, (len(text) + 3199) // 3200),
                 "word_count": len(text.split()),
                 "char_count": len(text),
                 "font_sizes": [],
                 "font_names": [],
                 "font_consistency": True,
-                "bullet_count": 0,
+                "bullet_count": bullet_count,
                 "white_space_percentage": 0,
                 "tables_count": 0,
                 "images_count": 0,

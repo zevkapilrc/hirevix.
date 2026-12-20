@@ -1,0 +1,159 @@
+/*
+From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/chatty-hound-50
+MIT License, Copyright (c) Frank Esteban, andrew-demchenk0 (A)
+*/
+
+.card {
+  --main-color: #6D44B8;
+  --ink-color: #28252D;
+  --submain-color: #575163;
+  --bg-color: #ffffff;
+  --soft-mint: #EEE8FA;
+  --border-mint: #E6E1EC;
+  position: relative;
+  width: 332px;
+  max-width: calc(100vw - 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 22px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-mint);
+  box-shadow: 0 24px 54px -16px rgba(40, 37, 45, 0.24), 0 6px 18px rgba(109, 68, 184, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.cardImg {
+  height: 118px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.cardImg svg {
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+
+.cardAvatar {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  background: var(--bg-color);
+  border-radius: 9999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 72px;
+  border: 4px solid var(--bg-color);
+  box-shadow: 0 8px 20px rgba(20, 31, 25, 0.14);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.cardAvatar svg {
+  width: 82px;
+  height: 82px;
+}
+
+.cardAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardBody {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 54px 18px 14px;
+}
+
+.cardTitle {
+  font-family: var(--font-page-heading, var(--font-bricolage-grotesque, sans-serif));
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink-color);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardSubtitle {
+  margin-top: 3px;
+  font-family: var(--font-body-text, var(--font-inter, sans-serif));
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--submain-color);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardWrapper {
+  margin-top: 14px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cardBtn {
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid var(--main-color);
+  border-radius: 10px;
+  font-family: var(--font-button, var(--font-inter, sans-serif));
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--main-color);
+  background: var(--bg-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardBtn:hover {
+  background: var(--soft-mint);
+  transform: translateY(-1px);
+}
+
+.cardBtnSolid {
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid var(--main-color);
+  border-radius: 10px;
+  font-family: var(--font-button, var(--font-inter, sans-serif));
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--main-color);
+  color: var(--bg-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(109, 68, 184, 0.28);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardBtnSolid:hover {
+  background: #5B34A3;
+  border-color: #5B34A3;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(109, 68, 184, 0.36);
+}

@@ -14,12 +14,20 @@ import {
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasAchievements, hasLanguages,
-  hasTraining, hasSummary, PhotoAvatar
+  hasTraining, hasSummary, PhotoAvatar, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 import { InlineEditableText, useInlineEdit } from "@/src/modules/builder/components/InlineEditContext";
 
-export function ElegantTemplate({ data, theme, font, spacing, pageNumber = 1 }: TemplateProps) {
+export function ElegantTemplate({
+  data,
+  theme,
+  font,
+  spacing,
+  pageNumber = 1,
+  headingCase = "uppercase",
+  dividerStyle = "solid",
+}: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -194,6 +202,17 @@ export function ElegantTemplate({ data, theme, font, spacing, pageNumber = 1 }: 
                   onCommit={(val) =>
                     updatePersonalField(info.portfolio ? "portfolio" : "linkedin", val)
                   }
+                />
+              </span>
+            )}
+            {(info.github || isInteractive) && (
+              <span className="inline-flex items-center gap-1">
+                <Globe className="w-3 h-3 text-[#2563EB] shrink-0" />
+                <InlineEditableText
+                  value={(info.github || "").replace(/^https?:\/\//, "")}
+                  placeholder="GitHub"
+                  sectionKey="personalInfo"
+                  onCommit={(val) => updatePersonalField("github", val)}
                 />
               </span>
             )}
@@ -583,6 +602,23 @@ export function ElegantTemplate({ data, theme, font, spacing, pageNumber = 1 }: 
             ))}
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={[
+            "summary",
+            "experience",
+            "skills",
+            "projects",
+            "achievements",
+            "languages",
+            "education",
+            "training",
+          ]}
+          headingCase={headingCase}
+          dividerStyle={dividerStyle}
+        />
       </main>
 
       {/* ── RIGHT SIDEBAR: Dark Navy Rail (~38% width, Page 1 or when sidebar items exist) ── */}

@@ -23,7 +23,7 @@ export const KeywordAnalysis: React.FC<KeywordAnalysisProps> = ({ data, hasJobDe
             <Key className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-bold text-white">Keyword Intelligence & ATS Match</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             {hasJobDescription
               ? "Matched strictly against the provided job description requirements."
               : "Resume-only keyword density evaluation. Provide a Job Description for exact match analysis."}
@@ -54,7 +54,7 @@ export const KeywordAnalysis: React.FC<KeywordAnalysisProps> = ({ data, hasJobDe
               <CheckCircle2 className="w-3.5 h-3.5" /> Matched Industry Keywords
             </span>
             {kwExp.positives.length > 0 ? (
-              <ul className="space-y-1.5 text-xs text-slate-300">
+              <ul className="space-y-1.5 text-xs text-[#575163]">
                 {kwExp.positives.map((pos, i) => (
                   <li key={i} className="flex items-start gap-1.5">
                     <span className="text-emerald-400 font-bold">•</span>
@@ -63,7 +63,7 @@ export const KeywordAnalysis: React.FC<KeywordAnalysisProps> = ({ data, hasJobDe
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-500 italic">No specific keyword matches found.</p>
+              <p className="text-xs text-[#7E778B] italic">No specific keyword matches found.</p>
             )}
           </div>
 
@@ -73,7 +73,7 @@ export const KeywordAnalysis: React.FC<KeywordAnalysisProps> = ({ data, hasJobDe
               <AlertCircle className="w-3.5 h-3.5" /> Missing Keywords
             </span>
             {kwExp.negatives.length > 0 ? (
-              <ul className="space-y-1.5 text-xs text-slate-300">
+              <ul className="space-y-1.5 text-xs text-[#575163]">
                 {kwExp.negatives.map((neg, i) => (
                   <li key={i} className="flex items-start gap-1.5">
                     <span className="text-amber-400 font-bold">•</span>

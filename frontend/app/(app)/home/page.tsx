@@ -9,5 +9,5 @@ export default function HomePage({
     searchParams && Object.keys(searchParams).length > 0
       ? "?" + new URLSearchParams(searchParams as Record<string, string>).toString()
       : "";
-  redirect(`/resume/analyze${query}`);
+  redirect(`/dashboard${query}`);
 }

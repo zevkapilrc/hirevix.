@@ -475,7 +475,7 @@ export function JobIntelligenceWorkspace() {
   }, [jobs, compareJobIds]);
 
   return (
-    <div className="bg-[#FFFFFF] text-[#0B1535] min-h-screen pb-24 selection:bg-[#F5F7FC] selection:text-[#120D2B] flex flex-col font-sans">
+    <div className="bg-[#FFFFFF] text-[#28252D] min-h-screen pb-24 selection:bg-[#F7F5F2] selection:text-[#28252D] flex flex-col font-sans">
       <GlobalNavbar />
 
       <main id="main-content" className="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-6 space-y-6">
@@ -546,14 +546,14 @@ export function JobIntelligenceWorkspace() {
                 }`}
               >
                 {/* Result Status Counter */}
-                <div className="flex items-center justify-between text-xs text-[#6B6585] px-1">
+                <div className="flex items-center justify-between text-xs text-[#7E778B] px-1">
                   <div className="flex items-center gap-1.5 font-medium">
-                    <span className="font-bold text-[#1B1535]">
+                    <span className="font-bold text-[#28252D]">
                       {processedJobs.length}
                     </span>
                     <span>opportunities matching criteria</span>
                   </div>
-                  <span className="text-[11px] font-mono text-[#6B6585] hidden sm:inline">
+                  <span className="text-[11px] font-mono text-[#7E778B] hidden sm:inline">
                     CALIBRATED PROFILE RANKING
                   </span>
                 </div>
@@ -562,14 +562,14 @@ export function JobIntelligenceWorkspace() {
                 {loading ? (
                   <JobSkeletonLoader />
                 ) : hasError ? (
-                  <div className="p-12 text-center bg-[#FFFCF7] rounded-2xl border border-[#E7E3F5] space-y-3">
-                    <h3 className="text-base font-bold text-[#1B1535]">We couldn&apos;t load jobs</h3>
-                    <p className="text-xs text-[#6B6585] max-w-sm mx-auto">
+                  <div className="p-12 text-center bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] space-y-3">
+                    <h3 className="text-base font-bold text-[#28252D]">We couldn&apos;t load jobs</h3>
+                    <p className="text-xs text-[#7E778B] max-w-sm mx-auto">
                       Your job results couldn&apos;t be loaded right now. Please try again.
                     </p>
                     <button
                       onClick={() => handleSearchSubmit(searchQuery)}
-                      className="px-4 py-2 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-[#FFFCF7] text-xs font-bold transition cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition cursor-pointer"
                     >
                       Try Again
                     </button>
@@ -610,7 +610,7 @@ export function JobIntelligenceWorkspace() {
                       <div className="pt-4 text-center">
                         <button
                           onClick={() => setVisibleCount((prev) => prev + 10)}
-                          className="px-6 py-2.5 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] hover:bg-[#EEE9E0] text-xs font-bold text-[#1B1535] transition shadow-2xs cursor-pointer"
+                          className="px-6 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#F7F5F2] text-xs font-bold text-[#28252D] transition shadow-2xs cursor-pointer"
                         >
                           Load More Opportunities ({processedJobs.length - visibleCount} remaining)
                         </button>

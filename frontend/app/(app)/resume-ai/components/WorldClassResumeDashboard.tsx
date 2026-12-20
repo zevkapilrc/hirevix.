@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import {
   Download,
   Share2,
@@ -55,6 +56,11 @@ import {
 import { HirevixLogo } from "@/src/components/shared/HirevixLogo";
 import { BackButton } from "@/src/components/ui/BackButton";
 import { AITrustLayer } from "@/src/components/ui/AITrustLayer";
+import {
+  VisualizationCard,
+  ChartHeader,
+  PremiumRadarChart,
+} from "@/src/components/visualizations";
 
 interface WorldClassDashboardProps {
   data?: any;
@@ -141,7 +147,7 @@ export function WorldClassResumeDashboard({
   const [heatmapActive, setHeatmapActive] = useState(true);
   const [activeInsightDrawer, setActiveInsightDrawer] = useState(false);
   const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "ai"; text: string }>>([
-    { role: "ai", text: "Hello! I am your Hyrevix AI Insight Assistant. Ask me how to push your ATS score from 95 to 100 or tailor your resume for FAANG." }
+    { role: "ai", text: "Hello! I am your Hirevix. AI Insight Assistant. Ask me how to push your ATS score from 95 to 100 or tailor your resume for FAANG." }
   ]);
   const [chatInput, setChatInput] = useState("");
 
@@ -174,7 +180,7 @@ export function WorldClassResumeDashboard({
     setChatMessages((p) => [...p, { role: "user", text: txt }]);
 
     setTimeout(() => {
-      let reply = "Based on Hyrevix AI analysis, adding quantifiable metrics (e.g. throughput %, latency reduction) to your project bullet points will boost your hiring probability by +14%.";
+      let reply = "Based on Hirevix. AI analysis, adding quantifiable metrics (e.g. throughput %, latency reduction) to your project bullet points will boost your hiring probability by +14%.";
       if (txt.toLowerCase().includes("ats")) {
         reply = "Your ATS score is currently 95/100. To reach 100/100, add explicit tech stack tags for 'Cloud Architecture' and 'Docker' under your main project section.";
       } else if (txt.toLowerCase().includes("faang") || txt.toLowerCase().includes("rewrite")) {
@@ -185,7 +191,7 @@ export function WorldClassResumeDashboard({
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F5F5F7] font-sans selection:bg-[#6941F5] selection:text-white pb-24">
+    <div className="min-h-screen bg-[#050505] text-[#F5F5F7] font-sans selection:bg-[#5F4A8B] selection:text-white pb-24">
       
       {/* ─────────────────────────────────────────────────────────────
           1. CINEMATIC EXECUTIVE SCORE HEADER
@@ -201,36 +207,36 @@ export function WorldClassResumeDashboard({
           <div className="flex items-center gap-3">
             <BackButton text="Go Back" size="sm" />
             <HirevixLogo size="md" showBadge={false} />
-            <span className="hidden sm:inline-block text-xs font-mono font-bold text-rose-400 bg-[#6941F5]/20 border border-[#3D66A8]/40 px-3 py-1 rounded-full">
-              Hyrevix AI 4.0
+            <span className="hidden sm:inline-block text-xs font-mono font-bold text-rose-400 bg-[#5F4A8B]/20 border border-[#5F4A8B]/40 px-3 py-1 rounded-full">
+              Hirevix. AI 4.0
             </span>
           </div>
 
           {/* 6 Executive KPI Scores Bar */}
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 bg-[#121212] p-2 rounded-2xl border border-white/[0.08] text-center">
             <div className="px-2 py-1">
-              <div className="text-[10px] font-mono text-slate-400 uppercase font-bold">Resume Intel</div>
+              <div className="text-[10px] font-mono text-[#7E778B] uppercase font-bold">Resume Intel</div>
               <div className="text-base sm:text-lg font-black font-mono text-rose-400">{intelScore}</div>
             </div>
             <div className="px-2 py-1 border-l border-white/[0.08]">
-              <div className="text-[10px] font-mono text-slate-400 uppercase font-bold">ATS Score</div>
+              <div className="text-[10px] font-mono text-[#7E778B] uppercase font-bold">ATS Score</div>
               <div className="text-base sm:text-lg font-black font-mono text-emerald-400">{atsScore}</div>
             </div>
             <div className="px-2 py-1 border-l border-white/[0.08]">
-              <div className="text-[10px] font-mono text-slate-400 uppercase font-bold">Career Score</div>
+              <div className="text-[10px] font-mono text-[#7E778B] uppercase font-bold">Career Score</div>
               <div className="text-base sm:text-lg font-black font-mono text-amber-300">{careerScore}</div>
             </div>
             <div className="px-2 py-1 border-l border-white/[0.08]">
-              <div className="text-[10px] font-mono text-slate-400 uppercase font-bold">Hiring Prob.</div>
+              <div className="text-[10px] font-mono text-[#7E778B] uppercase font-bold">Hiring Prob.</div>
               <div className="text-base sm:text-lg font-black font-mono text-rose-400">{hiringProb}</div>
             </div>
             <div className="px-2 py-1 border-l border-white/[0.08]">
-              <div className="text-[10px] font-mono text-slate-400 uppercase font-bold">AI Confidence</div>
+              <div className="text-[10px] font-mono text-[#7E778B] uppercase font-bold">AI Confidence</div>
               <div className="text-base sm:text-lg font-black font-mono text-cyan-400">{aiConfidence}</div>
             </div>
             <div className="px-2 py-1 border-l border-white/[0.08]">
-              <div className="text-[10px] font-mono text-slate-400 uppercase font-bold">Rating</div>
-              <div className="text-base sm:text-lg font-black font-mono text-purple-400">{recruiterRating}</div>
+              <div className="text-[10px] font-mono text-[#7E778B] uppercase font-bold">Rating</div>
+              <div className="text-base sm:text-lg font-black font-mono text-forest-400">{recruiterRating}</div>
             </div>
           </div>
 
@@ -238,35 +244,35 @@ export function WorldClassResumeDashboard({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={onImproveResume}
-              className="py-2 px-3 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#6941F5] to-[#3D66A8] shadow-md border border-rose-400/40 transition-all hover:scale-105 cursor-pointer flex items-center gap-1.5"
+              className="py-2 px-3 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#5F4A8B] to-[#5F4A8B] shadow-md border border-rose-400/40 transition-all hover:scale-105 cursor-pointer flex items-center gap-1.5"
             >
               <Sparkles size={13} className="text-amber-300" />
               <span>Optimize Resume</span>
             </button>
             <Link
               href="/resume/builder"
-              className="py-2 px-3 rounded-full text-xs font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all no-underline flex items-center gap-1.5"
+              className="py-2 px-3 rounded-full text-xs font-bold text-[#28252D] bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all no-underline flex items-center gap-1.5"
             >
               <FileText size={13} className="text-rose-400" />
-              <span>Generate Hyrevix Resume</span>
+              <span>Generate Hirevix. Resume</span>
             </Link>
             <button
               onClick={onStartMockInterview}
-              className="py-2 px-3 rounded-full text-xs font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
+              className="py-2 px-3 rounded-full text-xs font-bold text-[#28252D] bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Mic size={13} className="text-rose-400" />
               <span>Start Mock Interview</span>
             </button>
             <button
               onClick={() => setActiveTab("jobs")}
-              className="py-2 px-3 rounded-full text-xs font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
+              className="py-2 px-3 rounded-full text-xs font-bold text-[#28252D] bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Briefcase size={13} className="text-rose-400" />
               <span>Find Matching Jobs</span>
             </button>
             <button
               onClick={() => window.print()}
-              className="py-2 px-3 rounded-full text-xs font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
+              className="py-2 px-3 rounded-full text-xs font-bold text-[#28252D] bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Download size={13} />
               <span>Download PDF</span>
@@ -275,10 +281,10 @@ export function WorldClassResumeDashboard({
               onClick={() => {
                 if (navigator.clipboard) {
                   navigator.clipboard.writeText(window.location.href);
-                  alert("Hyrevix Executive Report link copied!");
+                  alert("Hirevix. Executive Report link copied!");
                 }
               }}
-              className="py-2 px-3 rounded-full text-xs font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
+              className="py-2 px-3 rounded-full text-xs font-bold text-[#28252D] bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Share2 size={13} />
               <span>Share</span>
@@ -300,12 +306,12 @@ export function WorldClassResumeDashboard({
           className="rounded-3xl bg-gradient-to-br from-[#121212] via-[#0D0D0D] to-[#050505] border border-white/[0.1] p-6 sm:p-10 shadow-2xl relative overflow-hidden space-y-8"
         >
           {/* Ambient Glow */}
-          <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-[#6941F5]/20 blur-[130px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-[#5F4A8B]/20 blur-[130px] pointer-events-none" />
 
           {/* Top Callout */}
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/[0.08] pb-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#6941F5]/30 border border-[#3D66A8]/40 text-rose-300 text-xs font-mono font-bold uppercase">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#5F4A8B]/30 border border-[#5F4A8B]/40 text-rose-300 text-xs font-mono font-bold uppercase">
                 <Sparkles size={14} className="text-amber-300 animate-pulse" />
                 <span>AI Executive Summary</span>
               </div>
@@ -330,12 +336,12 @@ export function WorldClassResumeDashboard({
               whileHover={{ y: -4 }}
               className="p-5 rounded-2xl bg-[#181818] border border-emerald-500/30 space-y-2 shadow-lg relative overflow-hidden"
             >
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+              <div className="flex items-center justify-between text-xs font-mono text-[#7E778B]">
                 <span>Strongest Area</span>
                 <CheckCircle2 size={16} className="text-emerald-400" />
               </div>
               <div className="text-xl font-bold text-white font-display">Projects & Architecture</div>
-              <p className="text-xs text-slate-300 font-sans">Quantifiable user metrics & explicit PostgreSQL/FastAPI tech stack tags.</p>
+              <p className="text-xs text-[#575163] font-sans">Quantifiable user metrics & explicit PostgreSQL/FastAPI tech stack tags.</p>
             </motion.div>
 
             {/* Weakest Area */}
@@ -343,12 +349,12 @@ export function WorldClassResumeDashboard({
               whileHover={{ y: -4 }}
               className="p-5 rounded-2xl bg-[#181818] border border-amber-500/30 space-y-2 shadow-lg relative overflow-hidden"
             >
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+              <div className="flex items-center justify-between text-xs font-mono text-[#7E778B]">
                 <span>Weakest Area</span>
                 <AlertTriangle size={16} className="text-amber-400" />
               </div>
               <div className="text-xl font-bold text-white font-display">Cloud Technologies</div>
-              <p className="text-xs text-slate-300 font-sans">Needs explicit mention of AWS Serverless, Docker & Kubernetes deployment.</p>
+              <p className="text-xs text-[#575163] font-sans">Needs explicit mention of AWS Serverless, Docker & Kubernetes deployment.</p>
             </motion.div>
 
             {/* Estimated Interview Calls */}
@@ -356,12 +362,12 @@ export function WorldClassResumeDashboard({
               whileHover={{ y: -4 }}
               className="p-5 rounded-2xl bg-[#181818] border border-rose-500/30 space-y-2 shadow-lg relative overflow-hidden"
             >
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+              <div className="flex items-center justify-between text-xs font-mono text-[#7E778B]">
                 <span>Est. Interview Calls</span>
                 <PhoneCallIcon size={16} className="text-rose-400" />
               </div>
               <div className="text-3xl font-black font-mono text-white">8 - 12</div>
-              <p className="text-xs text-slate-300 font-sans">Projected monthly interview inbound requests across FAANG & Unicorn hubs.</p>
+              <p className="text-xs text-[#575163] font-sans">Projected monthly interview inbound requests across FAANG & Unicorn hubs.</p>
             </motion.div>
 
             {/* Expected Salary */}
@@ -369,12 +375,12 @@ export function WorldClassResumeDashboard({
               whileHover={{ y: -4 }}
               className="p-5 rounded-2xl bg-[#181818] border border-cyan-500/30 space-y-2 shadow-lg relative overflow-hidden"
             >
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+              <div className="flex items-center justify-between text-xs font-mono text-[#7E778B]">
                 <span>Expected Salary</span>
                 <DollarSign size={16} className="text-cyan-400" />
               </div>
               <div className="text-3xl font-black font-mono text-white">₹8 - 12 LPA</div>
-              <p className="text-xs text-slate-300 font-sans">Market compensation benchmark for Junior AI / Data Science Roles.</p>
+              <p className="text-xs text-[#575163] font-sans">Market compensation benchmark for Junior AI / Data Science Roles.</p>
             </motion.div>
           </div>
         </motion.section>
@@ -401,8 +407,8 @@ export function WorldClassResumeDashboard({
                 onClick={() => setActiveTab(tb.id as any)}
                 className={`px-4 py-2.5 rounded-2xl text-xs font-bold font-mono transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border ${
                   isActive
-                    ? "bg-[#6941F5] text-white border-rose-400/40 shadow-lg shadow-[#6941F5]/10/30"
-                    : "bg-[#121212] text-slate-400 hover:text-white border-white/[0.08] hover:bg-[#181818]"
+                    ? "bg-[#5F4A8B] text-white border-rose-400/40 shadow-lg shadow-[#5F4A8B]/10/30"
+                    : "bg-[#121212] text-[#7E778B] hover:text-white border-white/[0.08] hover:bg-[#181818]"
                 }`}
               >
                 <Icon size={14} className={isActive ? "text-amber-300" : ""} />
@@ -433,7 +439,7 @@ export function WorldClassResumeDashboard({
                 {CONFIDENCE_FIELDS.map((item) => (
                   <div key={item.field} className="p-4 rounded-2xl bg-[#181818] border border-white/[0.06] space-y-2">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-300 font-bold">{item.field}</span>
+                      <span className="text-[#575163] font-bold">{item.field}</span>
                       <span className={item.score >= 95 ? "text-emerald-400 font-bold" : "text-amber-400 font-bold"}>
                         {item.score}%
                       </span>
@@ -454,7 +460,7 @@ export function WorldClassResumeDashboard({
               </div>
             </div>
 
-            {/* Senior Recruiter Review (Hyrevix AI Simulated) */}
+            {/* Senior Recruiter Review (Hirevix. AI Simulated) */}
             <div className="rounded-3xl bg-[#121212] border border-white/[0.08] p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
               <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                 <div className="flex items-center gap-2.5">
@@ -468,12 +474,12 @@ export function WorldClassResumeDashboard({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
                 <div className="space-y-3 p-5 rounded-2xl bg-[#181818] border border-white/[0.06]">
-                  <span className="text-slate-400 font-mono font-bold uppercase text-[10px]">First Impression &amp; 6-Second Scan</span>
-                  <p className="text-slate-200 leading-relaxed font-sans">
+                  <span className="text-[#7E778B] font-mono font-bold uppercase text-[10px]">First Impression &amp; 6-Second Scan</span>
+                  <p className="text-[#28252D] leading-relaxed font-sans">
                     &quot;Strong technical candidate with clear data engineering execution. Quantified metrics in the retail sales dashboard immediately catch attention in the first 6 seconds.&quot;
                   </p>
                   <div className="pt-2 flex items-center gap-2">
-                    <span className="text-[10px] font-mono font-bold text-rose-300 bg-[#6941F5]/30 px-2.5 py-0.5 rounded border border-rose-500/40">
+                    <span className="text-[10px] font-mono font-bold text-rose-300 bg-[#5F4A8B]/30 px-2.5 py-0.5 rounded border border-rose-500/40">
                       Scan Rating: A+
                     </span>
                     <span className="text-[10px] font-mono text-emerald-400 font-bold">
@@ -483,8 +489,8 @@ export function WorldClassResumeDashboard({
                 </div>
 
                 <div className="space-y-3 p-5 rounded-2xl bg-[#181818] border border-white/[0.06]">
-                  <span className="text-slate-400 font-mono font-bold uppercase text-[10px]">Top Concerns &amp; Missing Impact</span>
-                  <ul className="space-y-1.5 text-slate-300">
+                  <span className="text-[#7E778B] font-mono font-bold uppercase text-[10px]">Top Concerns &amp; Missing Impact</span>
+                  <ul className="space-y-1.5 text-[#575163]">
                     <li className="flex items-start gap-1.5"><AlertTriangle size={14} className="text-amber-400 shrink-0 mt-0.5" /> Lacks explicit AWS/GCP cloud deployment certifications.</li>
                     <li className="flex items-start gap-1.5"><AlertTriangle size={14} className="text-amber-400 shrink-0 mt-0.5" /> Specify server infrastructure cost reduction alongside 45% speedup.</li>
                   </ul>
@@ -525,11 +531,11 @@ export function WorldClassResumeDashboard({
                     className="p-4 rounded-2xl bg-[#121212] border border-white/[0.08] space-y-3 shadow-lg"
                   >
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-300 font-bold">{card.title}</span>
+                      <span className="text-[#575163] font-bold">{card.title}</span>
                       <span className="text-emerald-400 font-bold">{card.trend}</span>
                     </div>
                     <div className="text-2xl font-black font-mono text-white">{card.score}</div>
-                    <p className="text-[11px] text-slate-400 leading-tight">{card.tip}</p>
+                    <p className="text-[11px] text-[#7E778B] leading-tight">{card.tip}</p>
                   </motion.div>
                 ))}
               </div>
@@ -555,11 +561,11 @@ export function WorldClassResumeDashboard({
                   { period: "Year 4-5", title: "Staff AI Architect", detail: "Architect enterprise AI platforms & lead tech team" },
                 ].map((step, idx) => (
                   <div key={step.period} className="p-5 rounded-2xl bg-[#181818] border border-white/[0.06] space-y-2 relative">
-                    <span className="text-[10px] font-mono font-bold uppercase text-rose-300 bg-[#6941F5]/30 px-2 py-0.5 rounded border border-rose-500/30">
+                    <span className="text-[10px] font-mono font-bold uppercase text-rose-300 bg-[#5F4A8B]/30 px-2 py-0.5 rounded border border-rose-500/30">
                       {step.period}
                     </span>
                     <h4 className="text-sm font-bold text-white font-display pt-1">{step.title}</h4>
-                    <p className="text-xs text-slate-400 leading-relaxed font-sans">{step.detail}</p>
+                    <p className="text-xs text-[#7E778B] leading-relaxed font-sans">{step.detail}</p>
                   </div>
                 ))}
               </div>
@@ -572,7 +578,7 @@ export function WorldClassResumeDashboard({
                   <h3 className="text-lg font-bold text-white font-display flex items-center gap-2">
                     <CheckSquare size={20} className="text-emerald-400" /> Personalized Action Plan
                   </h3>
-                  <p className="text-xs text-slate-400">Completing tasks dynamically boosts your Career Score & Job Match Score!</p>
+                  <p className="text-xs text-[#7E778B]">Completing tasks dynamically boosts your Career Score & Job Match Score!</p>
                 </div>
                 <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">
                   Interactive Checklist
@@ -585,16 +591,16 @@ export function WorldClassResumeDashboard({
                   <span className="text-xs font-mono font-bold text-rose-400 uppercase">⚡ Today</span>
                   <div className="space-y-2 text-xs">
                     <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-start gap-2.5">
-                      <input type="checkbox" className="mt-0.5 accent-rose-500 cursor-pointer" />
+                      <Checkbox />
                       <div className="space-y-0.5">
-                        <span className="text-slate-200 font-bold block">Add quantifiable metrics to sales dashboard</span>
+                        <span className="text-[#28252D] font-bold block">Add quantifiable metrics to sales dashboard</span>
                         <span className="text-[10px] font-mono text-emerald-400 font-bold">+3 Career Score</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-start gap-2.5">
-                      <input type="checkbox" className="mt-0.5 accent-rose-500 cursor-pointer" />
+                      <Checkbox />
                       <div className="space-y-0.5">
-                        <span className="text-slate-200 font-bold block">Format skills into explicit category tags</span>
+                        <span className="text-[#28252D] font-bold block">Format skills into explicit category tags</span>
                         <span className="text-[10px] font-mono text-emerald-400 font-bold">+2 Career Score</span>
                       </div>
                     </div>
@@ -606,16 +612,16 @@ export function WorldClassResumeDashboard({
                   <span className="text-xs font-mono font-bold text-amber-300 uppercase">📅 This Week</span>
                   <div className="space-y-2 text-xs">
                     <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-start gap-2.5">
-                      <input type="checkbox" className="mt-0.5 accent-amber-500 cursor-pointer" />
+                      <Checkbox />
                       <div className="space-y-0.5">
-                        <span className="text-slate-200 font-bold block">Learn Docker containerization & deploy FastAPI</span>
+                        <span className="text-[#28252D] font-bold block">Learn Docker containerization & deploy FastAPI</span>
                         <span className="text-[10px] font-mono text-emerald-400 font-bold">+4 Job Match</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-start gap-2.5">
-                      <input type="checkbox" className="mt-0.5 accent-amber-500 cursor-pointer" />
+                      <Checkbox />
                       <div className="space-y-0.5">
-                        <span className="text-slate-200 font-bold block">Include active GitHub open-source repo URL</span>
+                        <span className="text-[#28252D] font-bold block">Include active GitHub open-source repo URL</span>
                         <span className="text-[10px] font-mono text-emerald-400 font-bold">+3 Career Score</span>
                       </div>
                     </div>
@@ -627,16 +633,16 @@ export function WorldClassResumeDashboard({
                   <span className="text-xs font-mono font-bold text-emerald-400 uppercase">🎯 This Month</span>
                   <div className="space-y-2 text-xs">
                     <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-start gap-2.5">
-                      <input type="checkbox" className="mt-0.5 accent-emerald-500 cursor-pointer" />
+                      <Checkbox />
                       <div className="space-y-0.5">
-                        <span className="text-slate-200 font-bold block">Complete AWS Cloud Practitioner certification</span>
+                        <span className="text-[#28252D] font-bold block">Complete AWS Cloud Practitioner certification</span>
                         <span className="text-[10px] font-mono text-emerald-400 font-bold">+5 Job Match</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-start gap-2.5">
-                      <input type="checkbox" className="mt-0.5 accent-emerald-500 cursor-pointer" />
+                      <Checkbox />
                       <div className="space-y-0.5">
-                        <span className="text-slate-200 font-bold block">Publish end-to-end AI project on GitHub</span>
+                        <span className="text-[#28252D] font-bold block">Publish end-to-end AI project on GitHub</span>
                         <span className="text-[10px] font-mono text-emerald-400 font-bold">+4 Career Score</span>
                       </div>
                     </div>
@@ -659,7 +665,7 @@ export function WorldClassResumeDashboard({
                   <Eye size={18} className="text-rose-400" />
                   Interactive Resume X-Ray & 6-Second Recruiter Heatmap
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#7E778B]">
                   Hover over any section to see why it is good, missing items, ATS impact, and recruiter suggestions.
                 </p>
               </div>
@@ -668,7 +674,7 @@ export function WorldClassResumeDashboard({
                 className={`px-4 py-2 rounded-full text-xs font-bold font-mono transition-all border cursor-pointer ${
                   heatmapActive
                     ? "bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-lg"
-                    : "bg-white/[0.05] text-slate-400 border-white/[0.1]"
+                    : "bg-white/[0.05] text-[#7E778B] border-white/[0.1]"
                 }`}
               >
                 {heatmapActive ? "🔥 Recruiter Heatmap ON" : "Turn Heatmap ON"}
@@ -684,7 +690,7 @@ export function WorldClassResumeDashboard({
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="p-3 rounded-xl bg-gradient-to-r from-rose-500/20 via-amber-500/20 to-emerald-500/20 border border-rose-500/30 text-xs font-mono text-slate-200 flex items-center justify-between"
+                    className="p-3 rounded-xl bg-gradient-to-r from-rose-500/20 via-amber-500/20 to-emerald-500/20 border border-rose-500/30 text-xs font-mono text-[#28252D] flex items-center justify-between"
                   >
                     <span>👀 Recruiter Eye Tracking Active (First 6 Seconds Scan)</span>
                     <span className="text-rose-300 font-bold">Projects: 100% | Exp: 80% | Skills: 100%</span>
@@ -696,7 +702,7 @@ export function WorldClassResumeDashboard({
                   onClick={() => setSelectedResumeLine(1)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer relative ${
                     selectedResumeLine === 1
-                      ? "bg-[#6941F5]/20 border-rose-500/60 ring-2 ring-rose-500/30"
+                      ? "bg-[#5F4A8B]/20 border-rose-500/60 ring-2 ring-rose-500/30"
                       : "bg-[#181818] border-emerald-500/40 hover:border-emerald-400"
                   }`}
                 >
@@ -705,7 +711,7 @@ export function WorldClassResumeDashboard({
                   </span>
                   <h4 className="text-xl font-bold text-white">Aarav Menon</h4>
                   <p className="text-xs text-rose-300 font-mono">Junior Data Analyst · Data Engineering Focus</p>
-                  <p className="text-[11px] text-slate-400 font-mono mt-1">aarav.menon@example.com · github.com/aaravmenon · Bengaluru, IN</p>
+                  <p className="text-[11px] text-[#7E778B] font-mono mt-1">aarav.menon@example.com · github.com/aaravmenon · Bengaluru, IN</p>
                 </div>
 
                 {/* Section 2: Projects */}
@@ -713,22 +719,22 @@ export function WorldClassResumeDashboard({
                   onClick={() => setSelectedResumeLine(2)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer relative space-y-2 ${
                     selectedResumeLine === 2
-                      ? "bg-[#6941F5]/20 border-rose-500/60 ring-2 ring-rose-500/30"
+                      ? "bg-[#5F4A8B]/20 border-rose-500/60 ring-2 ring-rose-500/30"
                       : "bg-[#181818] border-emerald-500/40 hover:border-emerald-400"
                   }`}
                 >
                   <span className="absolute top-3 right-3 text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
                     🟢 High Impact (96%)
                   </span>
-                  <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">Featured Project</div>
+                  <div className="text-xs font-mono font-bold text-[#7E778B] uppercase tracking-wider">Featured Project</div>
                   <div className="text-sm font-bold text-white">Retail Sales Insight Dashboard</div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-[#575163] leading-relaxed">
                     Constructed PostgreSQL data pipeline and Streamlit dashboard processing 120,000 monthly transactions, reducing report generation time by 45%.
                   </p>
                   <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
-                    <span className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-slate-300">Python</span>
-                    <span className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-slate-300">PostgreSQL</span>
-                    <span className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-slate-300">Streamlit</span>
+                    <span className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-[#575163]">Python</span>
+                    <span className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-[#575163]">PostgreSQL</span>
+                    <span className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-[#575163]">Streamlit</span>
                   </div>
                 </div>
 
@@ -737,15 +743,15 @@ export function WorldClassResumeDashboard({
                   onClick={() => setSelectedResumeLine(3)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer relative space-y-2 ${
                     selectedResumeLine === 3
-                      ? "bg-[#6941F5]/20 border-rose-500/60 ring-2 ring-rose-500/30"
+                      ? "bg-[#5F4A8B]/20 border-rose-500/60 ring-2 ring-rose-500/30"
                       : "bg-[#181818] border-amber-500/40 hover:border-amber-400"
                   }`}
                 >
                   <span className="absolute top-3 right-3 text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
                     🟡 Needs Improvement (62%)
                   </span>
-                  <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">Cloud Deployment & Infrastructure</div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <div className="text-xs font-mono font-bold text-[#7E778B] uppercase tracking-wider">Cloud Deployment & Infrastructure</div>
+                  <p className="text-xs text-[#575163] leading-relaxed">
                     Deployed data pipeline on local server environment. Handled manual database backups.
                   </p>
                 </div>
@@ -763,11 +769,11 @@ export function WorldClassResumeDashboard({
                   <div className="space-y-4 text-xs font-sans">
                     <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
                       <span className="text-emerald-400 font-bold font-mono uppercase text-[10px]">Why it is good</span>
-                      <p className="text-slate-200">Clear candidate identity, phone, email, and clean target role title.</p>
+                      <p className="text-[#28252D]">Clear candidate identity, phone, email, and clean target role title.</p>
                     </div>
                     <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.08] space-y-1">
                       <span className="text-rose-300 font-bold font-mono uppercase text-[10px]">ATS Impact</span>
-                      <p className="text-slate-300">+100% Parsing accuracy on candidate header.</p>
+                      <p className="text-[#575163]">+100% Parsing accuracy on candidate header.</p>
                     </div>
                   </div>
                 )}
@@ -776,11 +782,11 @@ export function WorldClassResumeDashboard({
                   <div className="space-y-4 text-xs font-sans">
                     <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
                       <span className="text-emerald-400 font-bold font-mono uppercase text-[10px]">Why it is good</span>
-                      <p className="text-slate-200">Quantified throughput (120,000 txns) & explicit 45% efficiency boost metric.</p>
+                      <p className="text-[#28252D]">Quantified throughput (120,000 txns) & explicit 45% efficiency boost metric.</p>
                     </div>
                     <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-1">
                       <span className="text-rose-300 font-bold font-mono uppercase text-[10px]">Suggested Rewrite</span>
-                      <p className="text-slate-200 italic font-mono bg-black/40 p-2.5 rounded-xl border border-white/10">
+                      <p className="text-[#28252D] italic font-mono bg-black/40 p-2.5 rounded-xl border border-white/10">
                         &quot;Architected PostgreSQL pipeline processing 120k monthly transactions via Streamlit, slashing report latency by 45%.&quot;
                       </p>
                     </div>
@@ -791,11 +797,11 @@ export function WorldClassResumeDashboard({
                   <div className="space-y-4 text-xs font-sans">
                     <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1">
                       <span className="text-amber-400 font-bold font-mono uppercase text-[10px]">What is missing</span>
-                      <p className="text-slate-200">Missing AWS Serverless, Docker containerization & automated CI/CD pipeline triggers.</p>
+                      <p className="text-[#28252D]">Missing AWS Serverless, Docker containerization & automated CI/CD pipeline triggers.</p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-[#6941F5]/30 border border-rose-500/40 space-y-1">
+                    <div className="p-4 rounded-2xl bg-[#5F4A8B]/30 border border-rose-500/40 space-y-1">
                       <span className="text-rose-300 font-bold font-mono uppercase text-[10px]">Recruiter Impression</span>
-                      <p className="text-slate-200">Local deployment weakens cloud readiness perception for senior roles.</p>
+                      <p className="text-[#28252D]">Local deployment weakens cloud readiness perception for senior roles.</p>
                     </div>
                   </div>
                 )}
@@ -812,7 +818,7 @@ export function WorldClassResumeDashboard({
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <div>
                 <h3 className="text-xl font-bold text-white font-display">15 Premium ATS Diagnostic Cards</h3>
-                <p className="text-xs text-slate-400">Deep structural scan across all major ATS parsers (Taleo, Workday, Greenhouse).</p>
+                <p className="text-xs text-[#7E778B]">Deep structural scan across all major ATS parsers (Taleo, Workday, Greenhouse).</p>
               </div>
               <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">
                 Overall ATS Score: 95 / 100
@@ -827,20 +833,20 @@ export function WorldClassResumeDashboard({
                   className="p-5 rounded-2xl bg-[#121212] border border-white/[0.08] hover:border-rose-500/40 space-y-4 shadow-xl transition-all"
                 >
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-300 font-bold">{card.title}</span>
+                    <span className="text-[#575163] font-bold">{card.title}</span>
                     <span className="text-emerald-400 font-bold">{card.trend}</span>
                   </div>
 
                   <div className="flex items-baseline justify-between">
                     <span className="text-3xl font-black font-mono text-white">{card.score}</span>
-                    <span className="text-[10px] font-mono text-slate-400 uppercase">{card.status}</span>
+                    <span className="text-[10px] font-mono text-[#7E778B] uppercase">{card.status}</span>
                   </div>
 
                   <div className="h-1.5 w-full bg-white/[0.06] rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-[#6941F5] to-rose-400 rounded-full" style={{ width: `${card.score}%` }} />
+                    <div className="h-full bg-gradient-to-r from-[#5F4A8B] to-rose-400 rounded-full" style={{ width: `${card.score}%` }} />
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed font-sans">{card.tip}</p>
+                  <p className="text-xs text-[#575163] leading-relaxed font-sans">{card.tip}</p>
                 </motion.div>
               ))}
             </div>
@@ -858,9 +864,9 @@ export function WorldClassResumeDashboard({
                   <Layers size={20} className="text-rose-400" />
                   Project Intelligence & STAR Evidence Audit
                 </h3>
-                <p className="text-xs text-slate-400">8-Dimension technical complexity & business impact evaluation.</p>
+                <p className="text-xs text-[#7E778B]">8-Dimension technical complexity & business impact evaluation.</p>
               </div>
-              <span className="text-xs font-mono font-bold text-rose-300 bg-[#6941F5]/30 px-3 py-1 rounded-full border border-rose-500/40">
+              <span className="text-xs font-mono font-bold text-rose-300 bg-[#5F4A8B]/30 px-3 py-1 rounded-full border border-rose-500/40">
                 STAR Compliance: 94%
               </span>
             </div>
@@ -869,11 +875,11 @@ export function WorldClassResumeDashboard({
               {PROJECT_DIMENSIONS.map((dim) => (
                 <div key={dim.label} className="p-4 rounded-2xl bg-[#181818] border border-white/[0.06] space-y-2">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-300 font-bold">{dim.label}</span>
+                    <span className="text-[#575163] font-bold">{dim.label}</span>
                     <span className="text-emerald-400 font-bold">{dim.score}/100</span>
                   </div>
                   <div className="h-2 w-full bg-white/[0.06] rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-[#6941F5] via-[#3D66A8] to-rose-400 rounded-full" style={{ width: `${dim.score}%` }} />
+                    <div className="h-full bg-gradient-to-r from-[#5F4A8B] via-[#5F4A8B] to-rose-400 rounded-full" style={{ width: `${dim.score}%` }} />
                   </div>
                 </div>
               ))}
@@ -885,42 +891,54 @@ export function WorldClassResumeDashboard({
             TAB CONTENT 5: SKILL RADAR & CAREER DNA
             ───────────────────────────────────────────────────────────── */}
         {activeTab === "skills" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 bg-[#121212] border border-white/[0.08] rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
-              <h3 className="text-lg font-bold text-white font-display flex items-center gap-2">
-                <Activity size={18} className="text-rose-400" /> Competency Radar Chart
-              </h3>
-              <div className="h-[320px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart cx="50%" cy="50%" outerRadius="80%" data={SKILL_RADAR_DATA}>
-                    <PolarGrid stroke="rgba(255,255,255,0.1)" />
-                    <PolarAngleAxis dataKey="subject" stroke="#6B6585" tick={{ fill: "#6B6585", fontSize: 11 }} />
-                    <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="rgba(255,255,255,0.1)" />
-                    <Radar name="Candidate" dataKey="A" stroke="#3D66A8" fill="#102844" fillOpacity={0.6} />
-                  </RadarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <VisualizationCard className="lg:col-span-7" ariaLabel="Competency Radar Chart">
+              <ChartHeader
+                eyebrow="SKILL PROFILE RADAR"
+                title="Competency Radar Calibration"
+                subtitle="Evaluated technical depth, STAR evidence clarity, and structural signals."
+                provenance="Deterministic Engine"
+              />
+              <PremiumRadarChart
+                data={SKILL_RADAR_DATA.map((item) => ({
+                  axis: item.subject,
+                  value: item.A,
+                }))}
+                primaryLabel="Candidate Profile"
+              />
+            </VisualizationCard>
 
-            <div className="lg:col-span-5 bg-[#121212] border border-white/[0.08] rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl flex flex-col justify-between">
+            <VisualizationCard className="lg:col-span-5 flex flex-col justify-between" ariaLabel="Role Alignment Summary">
               <div className="space-y-4">
-                <span className="text-xs font-mono font-bold text-rose-300 uppercase">Best Career Match</span>
-                <h4 className="text-2xl font-black text-white font-display">AI Systems Engineer</h4>
-                <div className="space-y-2 text-xs font-mono text-slate-300">
-                  <div className="flex justify-between"><span>Confidence:</span><span className="text-emerald-400 font-bold">96%</span></div>
-                  <div className="flex justify-between"><span>Future Demand:</span><span className="text-amber-300 font-bold">★★★★★</span></div>
-                  <div className="flex justify-between"><span>Automation Risk:</span><span className="text-emerald-400 font-bold">Very Low</span></div>
-                  <div className="flex justify-between"><span>Global Demand:</span><span className="text-rose-300 font-bold">Very High</span></div>
+                <span className="type-tech-label font-mono text-[10px] uppercase tracking-[0.12em] text-[#5F4A8B]">
+                  Best Career Match
+                </span>
+                <h4 className="type-section-heading text-xl font-semibold text-[#28252D] font-heading m-0">
+                  {data?.targetRole || "Target Engineering Role"}
+                </h4>
+                <div className="space-y-2.5 text-xs border-t border-[#E5EEEC] pt-3">
+                  <div className="flex justify-between">
+                    <span className="text-[#7E778B]">Profile Alignment:</span>
+                    <span className="type-dashboard-number text-[#5F4A8B] font-semibold tabular-nums">
+                      {intelScore}%
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#7E778B]">ATS Parsing Confidence:</span>
+                    <span className="type-dashboard-number text-[#5F4A8B] font-semibold tabular-nums">
+                      {atsScore}%
+                    </span>
+                  </div>
                 </div>
               </div>
 
               <button
                 onClick={onStartMockInterview}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#6941F5] to-[#3D66A8] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg hover:scale-105 transition-transform"
+                className="type-button mt-6 w-full py-3 rounded-xl bg-[#5F4A8B] hover:bg-[#113A2E] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border-none"
               >
                 <Mic size={15} /> Launch Mock Interview Arena
               </button>
-            </div>
+            </VisualizationCard>
           </div>
         )}
 
@@ -934,10 +952,10 @@ export function WorldClassResumeDashboard({
                 <h3 className="text-xl font-bold text-white font-display flex items-center gap-2">
                   <DollarSign size={20} className="text-emerald-400" /> Interactive Salary Simulator
                 </h3>
-                <p className="text-xs text-slate-400">Toggle skill additions to calculate real-time compensation growth.</p>
+                <p className="text-xs text-[#7E778B]">Toggle skill additions to calculate real-time compensation growth.</p>
               </div>
               <div className="text-right">
-                <span className="text-xs font-mono text-slate-400 uppercase block">Projected Compensation</span>
+                <span className="text-xs font-mono text-[#7E778B] uppercase block">Projected Compensation</span>
                 <span className="text-3xl font-black font-mono text-emerald-400">₹{calculatedSalary} LPA</span>
               </div>
             </div>
@@ -956,15 +974,15 @@ export function WorldClassResumeDashboard({
                     onClick={() => setSimulatedSkills((p) => ({ ...p, [item.key]: !(p as any)[item.key] }))}
                     className={`p-5 rounded-2xl border text-left space-y-2 transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#6941F5]/30 border-rose-500/60 shadow-lg"
+                        ? "bg-[#5F4A8B]/30 border-rose-500/60 shadow-lg"
                         : "bg-[#181818] border-white/[0.08] hover:border-white/[0.2]"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-mono font-bold">
-                      <span className={isSelected ? "text-rose-300" : "text-slate-400"}>{item.title}</span>
+                      <span className={isSelected ? "text-rose-300" : "text-[#7E778B]"}>{item.title}</span>
                       <span className="text-emerald-400">{item.bump}</span>
                     </div>
-                    <div className="text-xs text-slate-300 font-sans">
+                    <div className="text-xs text-[#575163] font-sans">
                       {isSelected ? "✓ Skill Added to Salary Model" : "+ Click to Simulate Skill"}
                     </div>
                   </button>
@@ -1007,17 +1025,17 @@ export function WorldClassResumeDashboard({
                     <p className="text-xs font-mono text-emerald-400">{job.salary}</p>
                   </div>
 
-                  <div className="text-xs font-mono text-slate-400 space-y-1">
+                  <div className="text-xs font-mono text-[#7E778B] space-y-1">
                     <div>Missing: <span className="text-rose-300">{job.missing}</span></div>
-                    <div>Gap: <span className="text-slate-200">{job.gap}</span></div>
+                    <div>Gap: <span className="text-[#28252D]">{job.gap}</span></div>
                   </div>
 
                   <Link href={`/jobs?role=${encodeURIComponent(job.role)}`} className="no-underline block w-full">
                     <button
                       type="button"
-                      className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#5B3FD9] text-white text-xs font-bold transition-all border border-white/[0.1] hover:border-[#5B3FD9] cursor-pointer"
+                      className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#392A59] text-white text-xs font-bold transition-all border border-white/[0.1] hover:border-[#5F4A8B] cursor-pointer"
                     >
-                      Apply Now via Hyrevix →
+                      Apply Now via Hirevix. →
                     </button>
                   </Link>
                 </motion.div>
@@ -1039,15 +1057,15 @@ export function WorldClassResumeDashboard({
               {/* Old Resume */}
               <div className="p-6 rounded-3xl bg-[#121212] border border-rose-500/30 space-y-4 shadow-xl">
                 <div className="text-xs font-mono font-bold text-rose-400 uppercase">Original Bullet Point</div>
-                <p className="text-xs text-slate-300 leading-relaxed font-mono bg-rose-500/10 p-4 rounded-2xl border border-rose-500/20">
+                <p className="text-xs text-[#575163] leading-relaxed font-mono bg-rose-500/10 p-4 rounded-2xl border border-rose-500/20">
                   &quot;Was responsible for making sales dashboard using python and SQL database.&quot;
                 </p>
               </div>
 
-              {/* Hyrevix Optimized */}
+              {/* Hirevix. Optimized */}
               <div className="p-6 rounded-3xl bg-[#121212] border border-emerald-500/30 space-y-4 shadow-xl">
-                <div className="text-xs font-mono font-bold text-emerald-400 uppercase">Hyrevix AI Optimized STAR Bullet</div>
-                <p className="text-xs text-slate-200 leading-relaxed font-mono bg-emerald-500/10 p-4 rounded-2xl border border-emerald-500/30">
+                <div className="text-xs font-mono font-bold text-emerald-400 uppercase">Hirevix. AI Optimized STAR Bullet</div>
+                <p className="text-xs text-[#28252D] leading-relaxed font-mono bg-emerald-500/10 p-4 rounded-2xl border border-emerald-500/30">
                   &quot;Architected PostgreSQL data pipeline &amp; Streamlit sales dashboard processing 120,000 monthly transactions, slashing report generation latency by 45%.&quot;
                 </p>
               </div>
@@ -1063,7 +1081,7 @@ export function WorldClassResumeDashboard({
       <div className="fixed bottom-6 right-6 z-50">
         <button
           onClick={() => setActiveInsightDrawer(!activeInsightDrawer)}
-          className="p-4 rounded-full bg-gradient-to-r from-[#6941F5] to-[#3D66A8] text-white shadow-2xl hover:scale-110 transition-transform cursor-pointer border border-rose-400/40 flex items-center gap-2"
+          className="p-4 rounded-full bg-gradient-to-r from-[#5F4A8B] to-[#5F4A8B] text-white shadow-2xl hover:scale-110 transition-transform cursor-pointer border border-rose-400/40 flex items-center gap-2"
         >
           <Bot size={22} className="text-amber-300 animate-pulse" />
           <span className="hidden sm:inline text-xs font-bold font-mono">AI Insight Assistant</span>
@@ -1082,9 +1100,9 @@ export function WorldClassResumeDashboard({
             <div className="p-4 border-b border-white/[0.08] flex items-center justify-between bg-[#121212]">
               <div className="flex items-center gap-2">
                 <Bot size={18} className="text-rose-400" />
-                <span className="font-bold text-white text-xs font-mono">Hyrevix AI Assistant</span>
+                <span className="font-bold text-white text-xs font-mono">Hirevix. AI Assistant</span>
               </div>
-              <button onClick={() => setActiveInsightDrawer(false)} className="text-slate-400 hover:text-white p-1 cursor-pointer">
+              <button onClick={() => setActiveInsightDrawer(false)} className="text-[#7E778B] hover:text-white p-1 cursor-pointer">
                 ✕
               </button>
             </div>
@@ -1095,8 +1113,8 @@ export function WorldClassResumeDashboard({
                   <div
                     className={`max-w-[85%] p-3.5 rounded-2xl text-xs leading-relaxed ${
                       msg.role === "user"
-                        ? "bg-[#6941F5] text-white font-medium shadow-sm"
-                        : "bg-[#181818] text-slate-200 border border-white/[0.08]"
+                        ? "bg-[#5F4A8B] text-white font-medium shadow-sm"
+                        : "bg-[#181818] text-[#28252D] border border-white/[0.08]"
                     }`}
                   >
                     {msg.text}
@@ -1117,7 +1135,7 @@ export function WorldClassResumeDashboard({
                 />
                 <button
                   onClick={handleSendChat}
-                  className="px-4 py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-rose-600 transition-colors"
+                  className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-rose-600 transition-colors"
                 >
                   Send
                 </button>

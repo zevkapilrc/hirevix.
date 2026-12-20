@@ -217,10 +217,10 @@ export default function AdminUsersPage() {
             type="button"
             onClick={() => fetchUsers()}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] disabled:opacity-50"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 text-[#6941F5] ${
+              className={`h-3.5 w-3.5 text-[#5F4A8B] ${
                 loading ? "animate-spin" : ""
               }`}
             />
@@ -267,7 +267,7 @@ export default function AdminUsersPage() {
           value={planFilter}
           onChange={(e) => setPlanFilter(e.target.value)}
           aria-label="Filter by plan"
-          className="h-10 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
         >
           <option value="">All Plans</option>
           <option value="FREE">Free</option>
@@ -282,20 +282,20 @@ export default function AdminUsersPage() {
             setPage(1);
           }}
           aria-label="Filter by status"
-          className="h-10 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
         >
           <option value="">All Statuses</option>
           <option value="ACTIVE">Active</option>
           <option value="SUSPENDED">Suspended</option>
         </select>
 
-        <div className="flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 h-10">
-          <ArrowUpDown className="h-3.5 w-3.5 text-[#51607A]" />
+        <div className="flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 h-10">
+          <ArrowUpDown className="h-3.5 w-3.5 text-[#575163]" />
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
             aria-label="Sort candidates"
-            className="bg-transparent text-xs font-semibold text-[#17143F] focus:outline-none"
+            className="bg-transparent text-xs font-semibold text-[#28252D] focus:outline-none"
           >
             <option value="name">Sort: Name</option>
             <option value="ats_desc">Sort: ATS Score</option>
@@ -320,11 +320,11 @@ export default function AdminUsersPage() {
           description="Try clearing the search query or selecting a broader plan or account status filter."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#E9E2FF] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E9E2FF] bg-[#FAF8FF] text-[#51607A]">
+                <tr className="border-b border-[#E6E1EC] bg-[#FFFFFF] text-[#575163]">
                   <th className="py-3.5 px-4 font-semibold">Candidate</th>
                   <th className="py-3.5 px-4 font-semibold">Academic Stream</th>
                   <th className="py-3.5 px-4 font-semibold">Degree / Institution</th>
@@ -334,17 +334,17 @@ export default function AdminUsersPage() {
                   <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FAF8FF]">
+              <tbody className="divide-y divide-[#F7F5F2]">
                 {paginatedUsers.map((u) => (
                   <tr
                     key={u.id}
-                    className="transition-colors hover:bg-[#FAF8FF]"
+                    className="transition-colors hover:bg-[#F7F5F2]"
                   >
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[#17143F]">
+                      <div className="font-semibold text-[#28252D]">
                         {u.name}
                       </div>
-                      <div className="font-mono text-[11px] text-[#51607A]">
+                      <div className="font-mono text-[11px] text-[#575163]">
                         {u.email}
                       </div>
                     </td>
@@ -354,12 +354,12 @@ export default function AdminUsersPage() {
                         tone="purple"
                       />
                     </td>
-                    <td className="py-3.5 px-4 text-[#51607A]">
-                      <div className="font-medium text-[#17143F]">
-                        {u.degree || "—"}
+                    <td className="py-3.5 px-4 text-[#575163]">
+                      <div className="font-medium text-[#28252D]">
+                        {u.degree || "-"}
                       </div>
-                      <div className="text-[11px] text-[#51607A]">
-                        {u.institution || "—"}
+                      <div className="text-[11px] text-[#575163]">
+                        {u.institution || "-"}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
@@ -375,15 +375,15 @@ export default function AdminUsersPage() {
                         dot
                       />
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#17143F]">
-                      {u.ats_score ? `${u.ats_score}/100` : "—"}
+                    <td className="py-3.5 px-4 font-mono font-bold text-[#28252D]">
+                      {u.ats_score ? `${u.ats_score}/100` : "-"}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <button
                         type="button"
                         onClick={() => handleOpen360(u.id)}
                         disabled={loading360}
-                        className="rounded-xl border border-[#E9E2FF] bg-white px-3 py-1.5 text-xs font-semibold text-[#6941F5] transition hover:border-[#6941F5]/40 hover:bg-[#F0ECFF] cursor-pointer"
+                        className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#5F4A8B] transition hover:border-[#5F4A8B]/40 hover:bg-[#E8DFF0] cursor-pointer"
                       >
                         Inspect 360°
                       </button>
@@ -406,21 +406,21 @@ export default function AdminUsersPage() {
       {/* User 360 Inspection Modal */}
       {selectedUser && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#17143F]/40 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#000000]/40 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between border-b border-[#E9E2FF] pb-4">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6941F5]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8DFF0] text-[#5F4A8B]">
                   <Users className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#17143F] m-0">
+                  <h3 className="text-base font-bold text-[#28252D] m-0">
                     Candidate 360° Profile
                   </h3>
-                  <p className="text-xs text-[#51607A] m-0">
+                  <p className="text-xs text-[#575163] m-0">
                     Account state, subscription controls, and audited payment records.
                   </p>
                 </div>
@@ -429,19 +429,19 @@ export default function AdminUsersPage() {
                 type="button"
                 onClick={() => setSelectedUser(null)}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] p-4 space-y-2">
+            <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-sm font-bold text-[#17143F] m-0">
+                  <h4 className="text-sm font-bold text-[#28252D] m-0">
                     {selectedUser.user.name}
                   </h4>
-                  <div className="text-xs text-[#51607A]">
+                  <div className="text-xs text-[#575163]">
                     {selectedUser.user.email} ·{" "}
                     {selectedUser.user.phone || "No phone on file"}
                   </div>
@@ -458,15 +458,15 @@ export default function AdminUsersPage() {
                   />
                 </div>
               </div>
-              <div className="pt-1 text-xs text-[#51607A]">
-                <strong className="text-[#17143F]">Education:</strong>{" "}
-                {selectedUser.user.degree || "—"} (
-                {selectedUser.user.institution || "—"})
+              <div className="pt-1 text-xs text-[#575163]">
+                <strong className="text-[#28252D]">Education:</strong>{" "}
+                {selectedUser.user.degree || "-"} (
+                {selectedUser.user.institution || "-"})
               </div>
             </div>
 
             <div className="space-y-2.5">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#51607A]">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#575163]">
                 Administrative Actions (Audit Logged)
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -480,7 +480,7 @@ export default function AdminUsersPage() {
                       newPlan: "FREE",
                     })
                   }
-                  className="rounded-xl border border-[#E9E2FF] bg-white px-3 py-1.5 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer"
+                  className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer"
                 >
                   Set Plan: Free
                 </button>
@@ -494,7 +494,7 @@ export default function AdminUsersPage() {
                       newPlan: "PRO",
                     })
                   }
-                  className="rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 py-1.5 text-xs font-semibold text-[#5427D9] hover:bg-[#F0ECFF] cursor-pointer"
+                  className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#28252D] hover:bg-[#E8DFF0] cursor-pointer"
                 >
                   Set Plan: Pro (₹99)
                 </button>
@@ -508,7 +508,7 @@ export default function AdminUsersPage() {
                       newPlan: "PRO_PLUS",
                     })
                   }
-                  className="rounded-xl border border-[#6941F5]/30 bg-[#F0ECFF] px-3 py-1.5 text-xs font-semibold text-[#5427D9] hover:bg-[#E9E2FF] cursor-pointer"
+                  className="rounded-xl border border-[#5F4A8B]/30 bg-[#E8DFF0] px-3 py-1.5 text-xs font-semibold text-[#28252D] hover:bg-[#E8DFF0] cursor-pointer"
                 >
                   Set Plan: Pro+ (₹199)
                 </button>
@@ -527,8 +527,8 @@ export default function AdminUsersPage() {
                   }
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                     selectedUser.user.status === "ACTIVE"
-                      ? "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
-                      : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                      ? "border-[#E6E1EC]/35 bg-[#FEF8D4] text-[#5F4A8B] hover:bg-[#FEF8D4]"
+                      : "border-[#CBE3D6] bg-[#ECF5F0] text-[#287A55] hover:bg-[#ECF5F0]"
                   }`}
                 >
                   {selectedUser.user.status === "ACTIVE"
@@ -544,9 +544,9 @@ export default function AdminUsersPage() {
                       userName: selectedUser.user.name,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-white px-3 py-1.5 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer"
                 >
-                  <RefreshCw className="h-3 w-3 text-[#6941F5]" />
+                  <RefreshCw className="h-3 w-3 text-[#5F4A8B]" />
                   Trigger Password Reset
                 </button>
                 <button
@@ -558,7 +558,7 @@ export default function AdminUsersPage() {
                       selectedUser.user.name
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100 cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC]/35 bg-[#FEF8D4] px-3 py-1.5 text-xs font-semibold text-[#5F4A8B] hover:bg-[#FEF8D4] cursor-pointer disabled:opacity-50"
                 >
                   <FileText className="h-3 w-3" />
                   Inspect Resume (Logged)
@@ -572,7 +572,7 @@ export default function AdminUsersPage() {
                       userName: selectedUser.user.name,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#F2D2D2]/50 bg-[#FDF0F0] px-3 py-1.5 text-xs font-semibold text-[#B74747] hover:bg-[#FDF0F0] cursor-pointer"
                 >
                   <Trash2 className="h-3 w-3" />
                   Delete Account
@@ -581,12 +581,12 @@ export default function AdminUsersPage() {
             </div>
 
             {/* Payment History */}
-            <div className="space-y-2 border-t border-[#E9E2FF] pt-4">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#51607A]">
+            <div className="space-y-2 border-t border-[#E6E1EC] pt-4">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#575163]">
                 Payment History
               </div>
               {!selectedUser.payments || selectedUser.payments.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#E9E2FF] bg-[#FAF8FF] p-4 text-center text-xs text-[#51607A]">
+                <div className="rounded-xl border border-dashed border-[#E6E1EC] bg-[#FFFFFF] p-4 text-center text-xs text-[#575163]">
                   No payment records found for this candidate.
                 </div>
               ) : (
@@ -594,18 +594,18 @@ export default function AdminUsersPage() {
                   {selectedUser.payments.map((p: any) => (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3 text-xs"
                     >
                       <div>
-                        <span className="font-semibold text-[#17143F]">
+                        <span className="font-semibold text-[#28252D]">
                           {p.id} ({p.plan})
                         </span>
-                        <div className="font-mono text-[11px] text-[#51607A]">
-                          UTR: {p.utr || "—"}
+                        <div className="font-mono text-[11px] text-[#575163]">
+                          UTR: {p.utr || "-"}
                         </div>
                       </div>
                       <div className="text-right space-y-1">
-                        <div className="font-mono font-bold text-[#17143F]">
+                        <div className="font-mono font-bold text-[#28252D]">
                           ₹{p.amount}
                         </div>
                         <ConsoleStatusBadge
@@ -625,20 +625,20 @@ export default function AdminUsersPage() {
       {/* Audited Resume Inspection Modal (replaces window.alert) */}
       {resumeInspection && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17143F]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/45 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[85vh] w-full max-w-2xl flex flex-col rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E9E2FF] pb-4">
+          <div className="max-h-[85vh] w-full max-w-2xl flex flex-col rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
               <div>
                 <div className="flex items-center gap-2">
                   <ShieldAlert className="h-4 w-4 text-amber-600" />
-                  <h3 className="text-base font-bold text-[#17143F] m-0">
+                  <h3 className="text-base font-bold text-[#28252D] m-0">
                     Audit-Logged Resume Inspection
                   </h3>
                 </div>
-                <p className="mt-1 text-xs text-[#51607A] m-0">
+                <p className="mt-1 text-xs text-[#575163] m-0">
                   Candidate: {resumeInspection.userName} · Document:{" "}
                   {resumeInspection.metadata?.name || "Candidate Resume"} · ATS
                   Score: {resumeInspection.metadata?.ats_score ?? "N/A"}
@@ -647,19 +647,19 @@ export default function AdminUsersPage() {
               <button
                 type="button"
                 onClick={() => setResumeInspection(null)}
-                className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-4 flex-1 overflow-y-auto rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-4 font-mono text-xs leading-relaxed text-[#17143F] whitespace-pre-wrap">
+            <div className="mt-4 flex-1 overflow-y-auto rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 font-mono text-xs leading-relaxed text-[#28252D] whitespace-pre-wrap">
               {resumeInspection.content}
             </div>
             <div className="mt-4 flex justify-end">
               <button
                 type="button"
                 onClick={() => setResumeInspection(null)}
-                className="rounded-xl bg-[#6941F5] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5427D9]"
+                className="rounded-xl bg-[#5F4A8B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#49376F]"
               >
                 Close Inspection
               </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -118,23 +118,6 @@ const TOOLS_ITEMS: DropdownItem[] = [
   },
 ];
 
-const ORGS_ITEMS: DropdownItem[] = [
-  {
-    icon: School,
-    title: "For Universities",
-    description: "Cohort-wide ATS readiness monitoring, bulk audits, and placement analytics.",
-    href: "/organizations",
-    badge: "Campus",
-  },
-  {
-    icon: Building2,
-    title: "For Enterprises",
-    description: "Recruiter screening consistency, candidate benchmarking, and intake flows.",
-    href: "/enterprise",
-    badge: "Scale",
-  },
-];
-
 export function LandingNavbarEnhancv() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -215,8 +198,8 @@ export function LandingNavbarEnhancv() {
 
   // Apple-grade frosted glass surface: NEVER raw transparent
   const navClasses = isScrolled
-    ? "bg-white/96 dark:bg-[var(--dark-base)]/96 backdrop-blur-xl border-b border-[var(--hairline)] shadow-soft text-[var(--text-1)]"
-    : "bg-white/92 dark:bg-[var(--dark-base)]/92 backdrop-blur-xl border-b border-[var(--hairline)] shadow-xs text-[var(--text-1)]";
+    ? "bg-white/96  border-b border-[var(--hairline)] shadow-soft text-[var(--text-1)]"
+    : "bg-white/92  border-b border-[var(--hairline)] shadow-xs text-[var(--text-1)]";
 
   return (
     <>
@@ -245,7 +228,7 @@ export function LandingNavbarEnhancv() {
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="font-semibold text-lg tracking-tight text-[var(--text-1)] group-hover:text-[var(--wine-700)] transition-colors">
-                HYREVIX
+                Hirevix.
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--wine-500)] inline-block" />
             </div>
@@ -266,7 +249,7 @@ export function LandingNavbarEnhancv() {
                 aria-haspopup="true"
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer border-none bg-transparent ${
                   activeMenu === "resume-ai"
-                    ? "text-[var(--wine-700)] dark:text-[var(--wine-300)] bg-[var(--wine-50)] dark:bg-[var(--wine-950)]/70 font-semibold shadow-2xs"
+                    ? "text-[var(--wine-700)] bg-[var(--wine-50)] font-semibold shadow-2xs"
                     : "text-[var(--text-2)] hover:text-[var(--text-1)] hover:bg-[var(--surface-alt)]"
                 }`}
               >
@@ -313,7 +296,7 @@ export function LandingNavbarEnhancv() {
                                     {item.title}
                                   </span>
                                   {item.badge && (
-                                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-[var(--wine-50)] dark:bg-[var(--wine-950)] text-[var(--wine-700)] dark:text-[var(--wine-300)] border border-[var(--wine-200)]/60">
+                                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-[var(--wine-50)] text-[var(--wine-700)] border border-[var(--wine-200)]/60">
                                       {item.badge}
                                     </span>
                                   )}
@@ -350,7 +333,7 @@ export function LandingNavbarEnhancv() {
                 aria-haspopup="true"
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer border-none bg-transparent ${
                   activeMenu === "templates"
-                    ? "text-[var(--wine-700)] dark:text-[var(--wine-300)] bg-[var(--wine-50)] dark:bg-[var(--wine-950)]/70 font-semibold shadow-2xs"
+                    ? "text-[var(--wine-700)] bg-[var(--wine-50)] font-semibold shadow-2xs"
                     : "text-[var(--text-2)] hover:text-[var(--text-1)] hover:bg-[var(--surface-alt)]"
                 }`}
               >
@@ -400,7 +383,7 @@ export function LandingNavbarEnhancv() {
                                     {item.title}
                                   </span>
                                   {item.badge && (
-                                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-[var(--wine-50)] dark:bg-[var(--wine-950)] text-[var(--wine-700)] dark:text-[var(--wine-300)] border border-[var(--wine-200)]/60">
+                                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-[var(--wine-50)] text-[var(--wine-700)] border border-[var(--wine-200)]/60">
                                       {item.badge}
                                     </span>
                                   )}
@@ -437,7 +420,7 @@ export function LandingNavbarEnhancv() {
                 aria-haspopup="true"
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer border-none bg-transparent ${
                   activeMenu === "tools"
-                    ? "text-[var(--wine-700)] dark:text-[var(--wine-300)] bg-[var(--wine-50)] dark:bg-[var(--wine-950)]/70 font-semibold shadow-2xs"
+                    ? "text-[var(--wine-700)] bg-[var(--wine-50)] font-semibold shadow-2xs"
                     : "text-[var(--text-2)] hover:text-[var(--text-1)] hover:bg-[var(--surface-alt)]"
                 }`}
               >
@@ -484,7 +467,7 @@ export function LandingNavbarEnhancv() {
                                     {item.title}
                                   </span>
                                   {item.badge && (
-                                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-[var(--wine-50)] dark:bg-[var(--wine-950)] text-[var(--wine-700)] dark:text-[var(--wine-300)] border border-[var(--wine-200)]/60">
+                                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-[var(--wine-50)] text-[var(--wine-700)] border border-[var(--wine-200)]/60">
                                       {item.badge}
                                     </span>
                                   )}
@@ -508,91 +491,7 @@ export function LandingNavbarEnhancv() {
               </AnimatePresence>
             </div>
 
-            {/* 4. Organizations Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter("orgs")}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                onClick={() => handleToggle("orgs")}
-                aria-expanded={activeMenu === "orgs"}
-                aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer border-none bg-transparent ${
-                  activeMenu === "orgs"
-                    ? "text-[var(--wine-700)] dark:text-[var(--wine-300)] bg-[var(--wine-50)] dark:bg-[var(--wine-950)]/70 font-semibold shadow-2xs"
-                    : "text-[var(--text-2)] hover:text-[var(--text-1)] hover:bg-[var(--surface-alt)]"
-                }`}
-              >
-                <span>Organizations</span>
-                <ChevronDown
-                  size={13}
-                  strokeWidth={1.8}
-                  className={`transition-transform duration-200 ${
-                    activeMenu === "orgs" ? "rotate-180 text-[var(--wine-600)]" : "text-[var(--text-3)]"
-                  }`}
-                />
-              </button>
-
-              <AnimatePresence>
-                {activeMenu === "orgs" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute top-full left-0 pt-2 z-50 w-84"
-                    onMouseEnter={() => {
-                      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-                    }}
-                    onMouseLeave={handleMouseLeave}
-                  >
-                    <div className="rounded-[22px] bg-[var(--surface)] text-[var(--text-1)] border border-[var(--hairline)] p-2.5 shadow-modal">
-                      <div className="space-y-1">
-                        {ORGS_ITEMS.map((item) => {
-                          const Icon = item.icon;
-                          return (
-                            <Link
-                              key={item.title}
-                              href={item.href}
-                              onClick={() => setActiveMenu(null)}
-                              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--surface-alt)] transition-colors no-underline group"
-                            >
-                              <div className="w-8.5 h-8.5 rounded-xl bg-[var(--wine-50)] text-[var(--wine-600)] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[var(--wine-600)] group-hover:text-white transition-colors shadow-2xs">
-                                <Icon size={16} strokeWidth={1.75} />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-1.5">
-                                  <span className="text-xs font-semibold text-[var(--text-1)] group-hover:text-[var(--wine-700)] transition-colors">
-                                    {item.title}
-                                  </span>
-                                  {item.badge && (
-                                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-[var(--wine-50)] dark:bg-[var(--wine-950)] text-[var(--wine-700)] dark:text-[var(--wine-300)] border border-[var(--wine-200)]/60">
-                                      {item.badge}
-                                    </span>
-                                  )}
-                                </div>
-                                <div className="text-[11px] text-[var(--text-2)] leading-tight mt-0.5">
-                                  {item.description}
-                                </div>
-                              </div>
-                              <ArrowRight
-                                size={12}
-                                strokeWidth={1.8}
-                                className="text-[var(--text-3)] group-hover:text-[var(--wine-600)] group-hover:translate-x-0.5 transition-all mt-1 opacity-0 group-hover:opacity-100"
-                              />
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* 5. Direct Link: Pricing */}
+            {/* 4. Direct Link: Pricing */}
             <Link
               href="/pricing"
               onClick={() => setActiveMenu(null)}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
@@ -14,18 +14,18 @@ export interface TagProps {
 }
 
 const MODULE_TAG_STYLES: Record<string, string> = {
-  default: "bg-[#FAF8FF] text-[#17143F] border-[#CFD7E2]",
-  resume: "bg-[#FDF4F6] text-[#3D66A8] border-[#CFD7E2]",
-  career: "bg-[#F2F4FD] text-[#6941F5] border-[#D1D8F8]",
+  default: "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC]",
+  resume: "bg-[#FDF4F6] text-[#5F4A8B] border-[#E6E1EC]",
+  career: "bg-[#F2F4FD] text-[#5F4A8B] border-[#D1D8F8]",
   jobs: "bg-[#EFF8F7] text-[#10B981] border-[#BDE3DE]",
   interview: "bg-[#FDF9F0] text-[#C98A1B] border-[#F7E5C3]",
   learning: "bg-[#F7F4FD] text-[#7A4FC2] border-[#DFD3F7]",
   skillgap: "bg-[#FDF5F2] text-[#E0603F] border-[#F8D2C6]",
-  outline: "bg-transparent text-[#6B6585] border-[#E5EAF1]",
+  outline: "bg-transparent text-[#7E778B] border-[#E6E1EC]",
 };
 
 /**
- * Hyrevix Module Tag
+ * Hirevix. Module Tag
  * Micro-dosed module-colored chip for metadata, tags, and category pills.
  */
 export function Tag({

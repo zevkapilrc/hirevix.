@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -687,7 +687,7 @@ export function ProfileConfirmationScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-[#171316] font-sans py-8 sm:py-12 relative">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#171316] font-sans py-8 sm:py-12 relative">
       {/* Background Subtle Gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1720px] h-[350px] bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(101,0,21,0.05),transparent_70%)] pointer-events-none -z-10" />
 
@@ -698,19 +698,19 @@ export function ProfileConfirmationScreen({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-8 md:p-10 shadow-sm relative overflow-hidden"
+          className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-8 md:p-10 shadow-sm relative overflow-hidden"
         >
           {/* Subtle burgundy ambient glow corner */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FAF8FF]/50 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFFFFF]/50 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#6941F5]/15 text-xs font-bold text-[#17143F]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#5F4A8B]/15 text-xs font-bold text-[#28252D]">
                 <ShieldCheck size={14} />
                 <span className="uppercase tracking-wider font-mono text-[11px]">
                   Verified Resume Intelligence
                 </span>
-                <span className="text-[#17143F]/40">&bull;</span>
+                <span className="text-[#000000]/40">&bull;</span>
                 <span className="text-[#6E6367] font-normal">
                   {fileName || data?.resumeFileName || "Uploaded Resume"}
                 </span>
@@ -721,23 +721,23 @@ export function ProfileConfirmationScreen({
               </h1>
 
               <p className="text-sm sm:text-base text-[#6E6367] leading-relaxed">
-                Here&apos;s what we found in your resume. Review the details below and make any corrections before we build your personalized Hyrevix experience.
+                Here&apos;s what we found in your resume. Review the details below and make any corrections before we build your personalized Hirevix. experience.
               </p>
             </div>
 
             {/* Quick Completeness Metric Badge */}
-            <div className="bg-[#FAF8FF] border border-[#E7E3F5] rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0 shadow-xs">
+            <div className="bg-[#FFFFFF] border border-[#E6E1EC] rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0 shadow-xs">
               <div className="relative w-14 h-14 flex items-center justify-center">
                 <svg className="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
                   <path
-                    className="text-[#E7E3F5]"
+                    className="text-[#E6E1EC]"
                     strokeWidth="3"
                     stroke="currentColor"
                     fill="none"
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                   <path
-                    className="text-[#17143F] transition-all duration-1000 ease-out"
+                    className="text-[#28252D] transition-all duration-1000 ease-out"
                     strokeDasharray={`${completeness}, 100`}
                     strokeWidth="3"
                     strokeLinecap="round"
@@ -765,8 +765,8 @@ export function ProfileConfirmationScreen({
           </div>
 
           {/* User control reassurance statement */}
-          <div className="mt-6 pt-4 border-t border-[#E7E3F5] flex items-center gap-2 text-xs text-[#6E6367]">
-            <Info size={14} className="text-[#17143F] shrink-0" />
+          <div className="mt-6 pt-4 border-t border-[#E6E1EC] flex items-center gap-2 text-xs text-[#6E6367]">
+            <Info size={14} className="text-[#28252D] shrink-0" />
             <span>
               Everything above was identified from your resume. If anything looks incorrect or incomplete, you can edit it before continuing.
             </span>
@@ -780,11 +780,11 @@ export function ProfileConfirmationScreen({
           <div className="lg:col-span-8 space-y-6">
 
             {/* ── SECTION 1: IDENTITY & PROFESSIONAL HEADLINE ── */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-7 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-4">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#6941F5]/10 text-[#17143F] flex items-center justify-center">
-                    <ExecutiveCartTieLogo className="w-4 h-4" color="#102844" />
+                  <div className="w-8 h-8 rounded-xl bg-[#5F4A8B]/10 text-white flex items-center justify-center">
+                    <ExecutiveCartTieLogo className="w-4 h-4" color="#000000" />
                   </div>
                   <div>
                     <h2 className="text-base font-black text-[#171316] tracking-tight uppercase font-brand">
@@ -799,7 +799,7 @@ export function ProfileConfirmationScreen({
                 <button
                   type="button"
                   onClick={() => setActiveModal("identity")}
-                  className="px-3 py-1.5 rounded-xl border border-[#E7E3F5] bg-[#FAF8FF] hover:bg-[#FAF8FF]/50 text-xs font-bold text-[#17143F] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF]/50 text-xs font-bold text-[#28252D] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Edit3 size={13} />
                   <span>Edit ✎</span>
@@ -808,10 +808,10 @@ export function ProfileConfirmationScreen({
 
               {/* Identity Display Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#6E6367]">
                     <span>Full Name</span>
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[10px] text-[#17143F] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] text-[#28252D] font-bold">
                       {nameSource}
                     </span>
                   </div>
@@ -820,10 +820,10 @@ export function ProfileConfirmationScreen({
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#6E6367]">
                     <span>Professional Headline</span>
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[10px] text-[#17143F] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] text-[#28252D] font-bold">
                       {headlineSource}
                     </span>
                   </div>
@@ -832,22 +832,22 @@ export function ProfileConfirmationScreen({
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#6E6367]">
                     <span>Primary Domain</span>
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[10px] text-[#17143F] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] text-[#28252D] font-bold">
                       {domainSource}
                     </span>
                   </div>
-                  <p className="text-sm font-bold text-[#17143F]">
+                  <p className="text-sm font-bold text-[#28252D]">
                     {domain || <span className="text-[#6E6367] italic font-normal">Engineering & Technology</span>}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#6E6367]">
                     <span>Experience Level</span>
-                    <span className="px-2 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[10px] text-[#17143F] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] text-[#28252D] font-bold">
                       {careerLevelSource}
                     </span>
                   </div>
@@ -860,25 +860,25 @@ export function ProfileConfirmationScreen({
               {/* Contact Information & External Links Pill Row */}
               <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
                 {email && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-[#171316] font-mono text-[11px]">
-                    <Mail size={12} className="text-[#17143F]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#171316] font-mono text-[11px]">
+                    <Mail size={12} className="text-[#28252D]" />
                     {email}
                   </span>
                 )}
                 {phone && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-[#171316] font-mono text-[11px]">
-                    <Phone size={12} className="text-[#17143F]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#171316] font-mono text-[11px]">
+                    <Phone size={12} className="text-[#28252D]" />
                     {phone}
                   </span>
                 )}
                 {location && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-[#171316] text-[11px]">
-                    <MapPin size={12} className="text-[#17143F]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#171316] text-[11px]">
+                    <MapPin size={12} className="text-[#28252D]" />
                     {location}
                   </span>
                 )}
                 {linkedin ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-[#171316] text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#171316] text-[11px]">
                     <svg className="w-3 h-3 fill-[#0077B5]" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                     </svg>
@@ -888,13 +888,13 @@ export function ProfileConfirmationScreen({
                   <button
                     type="button"
                     onClick={() => setActiveModal("contact")}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white border border-dashed border-[#E7E3F5] text-[#6E6367] hover:text-[#6941F5] hover:border-[#6941F5] text-[11px] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FFFFFF] border border-dashed border-[#E6E1EC] text-[#6E6367] hover:text-[#5F4A8B] hover:border-[#5F4A8B] text-[11px] cursor-pointer"
                   >
                     <Plus size={11} /> Add LinkedIn
                   </button>
                 )}
                 {github ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-[#171316] text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#171316] text-[11px]">
                     <svg className="w-3 h-3 fill-[#171316]" viewBox="0 0 24 24" aria-hidden="true">
                       <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                     </svg>
@@ -904,7 +904,7 @@ export function ProfileConfirmationScreen({
                   <button
                     type="button"
                     onClick={() => setActiveModal("contact")}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white border border-dashed border-[#E7E3F5] text-[#6E6367] hover:text-[#6941F5] hover:border-[#6941F5] text-[11px] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FFFFFF] border border-dashed border-[#E6E1EC] text-[#6E6367] hover:text-[#5F4A8B] hover:border-[#5F4A8B] text-[11px] cursor-pointer"
                   >
                     <Plus size={11} /> Add GitHub
                   </button>
@@ -913,10 +913,10 @@ export function ProfileConfirmationScreen({
             </div>
 
             {/* ── SECTION 2: EXTRACTED SKILLS & TECHNOLOGIES ── */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-7 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-4">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] text-[#17143F] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#28252D] flex items-center justify-center">
                     <Layers size={16} />
                   </div>
                   <div>
@@ -924,7 +924,7 @@ export function ProfileConfirmationScreen({
                       <h2 className="text-base font-black text-[#171316] tracking-tight uppercase font-brand">
                         Verified Skills & Technologies
                       </h2>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF8FF] text-[10px] font-mono font-bold text-[#17143F]">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[10px] font-mono font-bold text-[#28252D]">
                         {skills.length} Detected
                       </span>
                     </div>
@@ -937,7 +937,7 @@ export function ProfileConfirmationScreen({
                 <button
                   type="button"
                   onClick={() => setActiveModal("skills")}
-                  className="px-3 py-1.5 rounded-xl border border-[#E7E3F5] bg-[#FAF8FF] hover:bg-[#FAF8FF]/50 text-xs font-bold text-[#17143F] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF]/50 text-xs font-bold text-[#28252D] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Edit3 size={13} />
                   <span>Manage Skills ✎</span>
@@ -950,16 +950,16 @@ export function ProfileConfirmationScreen({
                   {skills.map((skill) => (
                     <div
                       key={skill.id}
-                      className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-xs font-semibold text-[#171316] hover:border-[#6941F5] hover:bg-white transition-all shadow-2xs"
+                      className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#171316] hover:border-[#5F4A8B] hover:bg-[#FFFFFF] transition-all shadow-2xs"
                     >
                       <span>{skill.name}</span>
                       <span
                         className={`text-[9px] font-mono px-1.5 py-0.2 rounded-md ${
                           skill.confidence === "Verified"
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            ? "bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]"
                             : skill.confidence === "Needs confirmation"
-                            ? "bg-amber-50 text-amber-700 border border-amber-200"
-                            : "bg-[#FAF8FF] text-[#17143F]"
+                            ? "bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35"
+                            : "bg-[#FFFFFF] text-[#28252D]"
                         }`}
                       >
                         {skill.confidence}
@@ -967,7 +967,7 @@ export function ProfileConfirmationScreen({
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(skill.id)}
-                        className="opacity-0 group-hover:opacity-100 hover:text-rose-600 transition-opacity p-0.5"
+                        className="opacity-0 group-hover:opacity-100 hover:text-[#B74747] transition-opacity p-0.5"
                         title="Remove skill"
                       >
                         <X size={12} />
@@ -976,14 +976,14 @@ export function ProfileConfirmationScreen({
                   ))}
                 </div>
               ) : (
-                <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-dashed border-[#E7E3F5] text-center space-y-2">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#E6E1EC] text-center space-y-2">
                   <p className="text-xs text-[#6E6367]">
                     No explicit skill list was detected in the document.
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveModal("skills")}
-                    className="px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold inline-flex items-center gap-1.5"
                   >
                     <Plus size={13} /> Add Skills Manually
                   </button>
@@ -992,10 +992,10 @@ export function ProfileConfirmationScreen({
             </div>
 
             {/* ── SECTION 3: WORK EXPERIENCE ── */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-7 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-4">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] text-[#17143F] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#28252D] flex items-center justify-center">
                     <Briefcase size={16} />
                   </div>
                   <div>
@@ -1014,7 +1014,7 @@ export function ProfileConfirmationScreen({
                     setIsAddingExperience(true);
                     setActiveModal("experience");
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-[#E7E3F5] bg-[#FAF8FF] hover:bg-[#FAF8FF]/50 text-xs font-bold text-[#17143F] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF]/50 text-xs font-bold text-[#28252D] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Plus size={13} />
                   <span>{experience.length > 0 ? "Add / Edit ✎" : "Add Experience"}</span>
@@ -1027,24 +1027,24 @@ export function ProfileConfirmationScreen({
                   {experience.map((exp, idx) => (
                     <div
                       key={exp.id || idx}
-                      className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-3 relative group"
+                      className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3 relative group"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <div>
                           <h3 className="text-sm font-black text-[#171316]">
                             {exp.role}
                           </h3>
-                          <p className="text-xs font-bold text-[#17143F]">
+                          <p className="text-xs font-bold text-[#28252D]">
                             {exp.company}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
                           {exp.duration && (
-                            <span className="text-xs font-mono text-[#6E6367] bg-white border border-[#E7E3F5] px-2.5 py-0.5 rounded-md">
+                            <span className="text-xs font-mono text-[#6E6367] bg-[#FFFFFF] border border-[#E6E1EC] px-2.5 py-0.5 rounded-md">
                               {exp.duration}
                             </span>
                           )}
-                          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#FAF8FF] text-[#17143F] font-bold">
+                          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#28252D] font-bold">
                             {exp.source}
                           </span>
                         </div>
@@ -1064,7 +1064,7 @@ export function ProfileConfirmationScreen({
                 </div>
               ) : (
                 /* Clean Graceful Empty State for Freshers / Students */
-                <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-dashed border-[#E7E3F5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <p className="text-xs font-bold text-[#171316]">
                       Experience wasn&apos;t detected in this resume
@@ -1079,7 +1079,7 @@ export function ProfileConfirmationScreen({
                       setIsAddingExperience(true);
                       setActiveModal("experience");
                     }}
-                    className="px-4 py-2 rounded-xl bg-white border border-[#E7E3F5] hover:bg-[#FAF8FF]/50 text-xs font-bold text-[#17143F] transition-all shrink-0 cursor-pointer self-start sm:self-auto"
+                    className="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:bg-[#FFFFFF]/50 text-xs font-bold text-[#28252D] transition-all shrink-0 cursor-pointer self-start sm:self-auto"
                   >
                     + Add manually
                   </button>
@@ -1088,10 +1088,10 @@ export function ProfileConfirmationScreen({
             </div>
 
             {/* ── SECTION 4: EDUCATION & ACADEMICS ── */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-7 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-4">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] text-[#17143F] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#28252D] flex items-center justify-center">
                     <GraduationCap size={16} />
                   </div>
                   <div>
@@ -1110,7 +1110,7 @@ export function ProfileConfirmationScreen({
                     setIsAddingEdu(true);
                     setActiveModal("education");
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-[#E7E3F5] bg-[#FAF8FF] hover:bg-[#FAF8FF]/50 text-xs font-bold text-[#17143F] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF]/50 text-xs font-bold text-[#28252D] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Edit3 size={13} />
                   <span>{education.length > 0 ? "Edit ✎" : "Add Education"}</span>
@@ -1123,18 +1123,18 @@ export function ProfileConfirmationScreen({
                   {education.map((edu, idx) => (
                     <div
                       key={edu.id || idx}
-                      className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-2"
+                      className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2"
                     >
                       <div className="flex items-center justify-between text-[11px] font-mono text-[#6E6367]">
                         <span>{edu.year || "Graduation"}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[10px] text-[#17143F] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] text-[#28252D] font-bold">
                           {edu.source}
                         </span>
                       </div>
                       <h3 className="text-sm font-black text-[#171316]">
                         {edu.degree}
                       </h3>
-                      <p className="text-xs font-semibold text-[#17143F]">
+                      <p className="text-xs font-semibold text-[#28252D]">
                         {edu.institution}
                       </p>
                       {edu.gpa && (
@@ -1146,7 +1146,7 @@ export function ProfileConfirmationScreen({
                   ))}
                 </div>
               ) : (
-                <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-dashed border-[#E7E3F5] text-center space-y-2">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#E6E1EC] text-center space-y-2">
                   <p className="text-xs text-[#6E6367]">
                     Education details were not found or verified in the uploaded document.
                   </p>
@@ -1156,7 +1156,7 @@ export function ProfileConfirmationScreen({
                       setIsAddingEdu(true);
                       setActiveModal("education");
                     }}
-                    className="px-4 py-2 rounded-xl bg-white border border-[#E7E3F5] text-[#17143F] text-xs font-bold inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-bold inline-flex items-center gap-1.5"
                   >
                     <Plus size={13} /> Add Education
                   </button>
@@ -1165,10 +1165,10 @@ export function ProfileConfirmationScreen({
             </div>
 
             {/* ── SECTION 5: KEY PROJECTS ── */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-7 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-4">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] text-[#17143F] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#28252D] flex items-center justify-center">
                     <FolderGit2 size={16} />
                   </div>
                   <div>
@@ -1187,7 +1187,7 @@ export function ProfileConfirmationScreen({
                     setIsAddingProject(true);
                     setActiveModal("projects");
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-[#E7E3F5] bg-[#FAF8FF] hover:bg-[#FAF8FF]/50 text-xs font-bold text-[#17143F] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF]/50 text-xs font-bold text-[#28252D] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Plus size={13} />
                   <span>{projects.length > 0 ? "Add / Edit ✎" : "Add Project"}</span>
@@ -1199,13 +1199,13 @@ export function ProfileConfirmationScreen({
                   {projects.map((proj, idx) => (
                     <div
                       key={proj.id || idx}
-                      className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-2.5"
+                      className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
                         <h3 className="text-sm font-black text-[#171316]">
                           {proj.name}
                         </h3>
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[#17143F] font-bold">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] font-bold">
                           {proj.source}
                         </span>
                       </div>
@@ -1221,7 +1221,7 @@ export function ProfileConfirmationScreen({
                           {proj.technologies.map((t, tIdx) => (
                             <span
                               key={tIdx}
-                              className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white border border-[#E7E3F5] text-[#171316] font-medium"
+                              className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[#171316] font-medium"
                             >
                               {t}
                             </span>
@@ -1232,7 +1232,7 @@ export function ProfileConfirmationScreen({
                   ))}
                 </div>
               ) : (
-                <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-dashed border-[#E7E3F5] text-center space-y-2">
+                <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#E6E1EC] text-center space-y-2">
                   <p className="text-xs text-[#6E6367]">
                     No explicit projects section was detected in this document.
                   </p>
@@ -1242,7 +1242,7 @@ export function ProfileConfirmationScreen({
                       setIsAddingProject(true);
                       setActiveModal("projects");
                     }}
-                    className="px-4 py-2 rounded-xl bg-white border border-[#E7E3F5] text-[#17143F] text-xs font-bold inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-bold inline-flex items-center gap-1.5"
                   >
                     <Plus size={13} /> Add Project
                   </button>
@@ -1251,10 +1251,10 @@ export function ProfileConfirmationScreen({
             </div>
 
             {/* ── SECTION 6: CERTIFICATIONS & CREDENTIALS ── */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-7 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-4">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#FAF8FF] text-[#17143F] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#28252D] flex items-center justify-center">
                     <Award size={16} />
                   </div>
                   <div>
@@ -1273,7 +1273,7 @@ export function ProfileConfirmationScreen({
                     setIsAddingCert(true);
                     setActiveModal("certifications");
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-[#E7E3F5] bg-[#FAF8FF] hover:bg-[#FAF8FF]/50 text-xs font-bold text-[#17143F] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF]/50 text-xs font-bold text-[#28252D] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Plus size={13} />
                   <span>{certifications.length > 0 ? "Edit ✎" : "Add Certification"}</span>
@@ -1285,11 +1285,11 @@ export function ProfileConfirmationScreen({
                   {certifications.map((c, idx) => (
                     <div
                       key={c.id || idx}
-                      className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] space-y-1.5"
+                      className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5"
                     >
                       <div className="flex items-center justify-between text-[11px] font-mono text-[#6E6367]">
                         <span>{c.date || "Issued"}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-white border border-[#E7E3F5] text-[10px] text-[#17143F] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] text-[#28252D] font-bold">
                           {c.source}
                         </span>
                       </div>
@@ -1297,7 +1297,7 @@ export function ProfileConfirmationScreen({
                         {c.name}
                       </h4>
                       {c.issuer && (
-                        <p className="text-[11px] text-[#17143F] font-semibold">
+                        <p className="text-[11px] text-[#28252D] font-semibold">
                           {c.issuer}
                         </p>
                       )}
@@ -1305,7 +1305,7 @@ export function ProfileConfirmationScreen({
                   ))}
                 </div>
               ) : (
-                <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-dashed border-[#E7E3F5] text-xs text-[#6E6367] flex items-center justify-between">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-dashed border-[#E6E1EC] text-xs text-[#6E6367] flex items-center justify-between">
                   <span>Certifications weren&apos;t detected in the uploaded resume.</span>
                   <button
                     type="button"
@@ -1313,7 +1313,7 @@ export function ProfileConfirmationScreen({
                       setIsAddingCert(true);
                       setActiveModal("certifications");
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-white border border-[#E7E3F5] text-[#17143F] text-xs font-bold cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-bold cursor-pointer"
                   >
                     + Add
                   </button>
@@ -1327,16 +1327,16 @@ export function ProfileConfirmationScreen({
                 {customSections.map((sec, idx) => (
                   <div
                     key={sec.id || idx}
-                    className="bg-white rounded-3xl border border-[#E7E3F5] p-6 sm:p-7 shadow-xs space-y-4"
+                    className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 shadow-xs space-y-4"
                   >
-                    <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+                    <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                       <div className="flex items-center gap-2">
-                        <BookOpen size={16} className="text-[#17143F]" />
+                        <BookOpen size={16} className="text-[#28252D]" />
                         <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                           {sec.title}
                         </h3>
                       </div>
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#FAF8FF] text-[#17143F] font-bold">
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#28252D] font-bold">
                         {sec.source}
                       </span>
                     </div>
@@ -1359,7 +1359,7 @@ export function ProfileConfirmationScreen({
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
             
             {/* Foundation Checklist & Verification Card */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] p-6 shadow-sm space-y-6">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 shadow-sm space-y-6">
               <div className="space-y-1">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#6E6367] font-bold">
                   Intelligence Audit
@@ -1371,20 +1371,20 @@ export function ProfileConfirmationScreen({
 
               {/* Checklist items */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E7E3F5]/60">
+                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E6E1EC]/60">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#17143F]" />
+                    <CheckCircle2 size={15} className="text-[#28252D]" />
                     <span className="font-semibold text-[#171316]">Identity & Role</span>
                   </div>
                   <span className="font-mono text-[11px] text-[#6E6367]">Verified</span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E7E3F5]/60">
+                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E6E1EC]/60">
                   <div className="flex items-center gap-2">
                     {experience.length > 0 ? (
-                      <CheckCircle2 size={15} className="text-[#17143F]" />
+                      <CheckCircle2 size={15} className="text-[#28252D]" />
                     ) : (
-                      <span className="w-3.5 h-3.5 rounded-full border border-[#E7E3F5] flex items-center justify-center text-[9px] text-[#6E6367] font-mono">
+                      <span className="w-3.5 h-3.5 rounded-full border border-[#E6E1EC] flex items-center justify-center text-[9px] text-[#6E6367] font-mono">
                         —
                       </span>
                     )}
@@ -1395,9 +1395,9 @@ export function ProfileConfirmationScreen({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E7E3F5]/60">
+                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E6E1EC]/60">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#17143F]" />
+                    <CheckCircle2 size={15} className="text-[#28252D]" />
                     <span className="font-semibold text-[#171316]">Skills Taxonomy</span>
                   </div>
                   <span className="font-mono text-[11px] text-[#6E6367]">
@@ -1405,12 +1405,12 @@ export function ProfileConfirmationScreen({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E7E3F5]/60">
+                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E6E1EC]/60">
                   <div className="flex items-center gap-2">
                     {education.length > 0 ? (
-                      <CheckCircle2 size={15} className="text-[#17143F]" />
+                      <CheckCircle2 size={15} className="text-[#28252D]" />
                     ) : (
-                      <span className="w-3.5 h-3.5 rounded-full border border-[#E7E3F5] flex items-center justify-center text-[9px] text-[#6E6367] font-mono">
+                      <span className="w-3.5 h-3.5 rounded-full border border-[#E6E1EC] flex items-center justify-center text-[9px] text-[#6E6367] font-mono">
                         —
                       </span>
                     )}
@@ -1421,12 +1421,12 @@ export function ProfileConfirmationScreen({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E7E3F5]/60">
+                <div className="flex items-center justify-between text-xs py-1.5 border-b border-[#E6E1EC]/60">
                   <div className="flex items-center gap-2">
                     {projects.length > 0 ? (
-                      <CheckCircle2 size={15} className="text-[#17143F]" />
+                      <CheckCircle2 size={15} className="text-[#28252D]" />
                     ) : (
-                      <span className="w-3.5 h-3.5 rounded-full border border-[#E7E3F5] flex items-center justify-center text-[9px] text-[#6E6367] font-mono">
+                      <span className="w-3.5 h-3.5 rounded-full border border-[#E6E1EC] flex items-center justify-center text-[9px] text-[#6E6367] font-mono">
                         —
                       </span>
                     )}
@@ -1443,7 +1443,7 @@ export function ProfileConfirmationScreen({
                 <button
                   type="button"
                   onClick={handleConfirmProfile}
-                  className="w-full btn-crafted bg-[#6941F5] hover:bg-[#1B1535] text-white rounded-xl !py-4 !text-sm group flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                  className="w-full btn-crafted bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white rounded-xl !py-4 !text-sm group flex items-center justify-center gap-2 shadow-xs cursor-pointer"
                 >
                   <span>Confirm &amp; Continue</span>
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -1463,35 +1463,35 @@ export function ProfileConfirmationScreen({
             </div>
 
             {/* What Happens Next Card */}
-            <div className="bg-[#FAF8FF] rounded-3xl border border-[#E7E3F5] p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#17143F]">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#28252D]">
                 <Compass size={14} />
                 <span>What Happens Next</span>
               </div>
 
               <p className="text-xs text-[#6E6367] leading-relaxed">
-                After confirmation, Hyrevix will synchronize this verified profile to power your end-to-end career suite:
+                After confirmation, Hirevix. will synchronize this verified profile to power your end-to-end career suite:
               </p>
 
               <ul className="space-y-2 text-xs text-[#171316] font-medium">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
                   <span>28-Point Resume Analysis &amp; ATS Score</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
                   <span>Personalized Career Path &amp; 5-Year Roadmap</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
                   <span>Targeted Skill Gap &amp; Learning Milestones</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
                   <span>Matched Jobs &amp; Real-time Market Fit</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
                   <span>Resume-Grounded Mock Interview Simulator</span>
                 </li>
               </ul>
@@ -1508,21 +1508,21 @@ export function ProfileConfirmationScreen({
       {/* 1. Identity Modal */}
       <AnimatePresence>
         {activeModal === "identity" && (
-          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E7E3F5] space-y-5"
+              className="w-full max-w-lg bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E6E1EC] space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                   Edit Professional Identity
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FAF8FF]"
+                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FFFFFF]"
                 >
                   <X size={18} />
                 </button>
@@ -1538,7 +1538,7 @@ export function ProfileConfirmationScreen({
                       setName(e.target.value);
                       setNameSource("USER_CONFIRMED");
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1551,7 +1551,7 @@ export function ProfileConfirmationScreen({
                       setHeadline(e.target.value);
                       setHeadlineSource("USER_CONFIRMED");
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1564,7 +1564,7 @@ export function ProfileConfirmationScreen({
                       setDomain(e.target.value);
                       setDomainSource("USER_CONFIRMED");
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1576,7 +1576,7 @@ export function ProfileConfirmationScreen({
                       setCareerLevel(e.target.value);
                       setCareerLevelSource("USER_CONFIRMED");
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5] bg-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B] bg-[#FFFFFF]"
                   >
                     <option value="Student">Student (Undergraduate / Postgraduate)</option>
                     <option value="Fresher / Entry Level">Fresher / Entry Level (0-1 years)</option>
@@ -1588,11 +1588,11 @@ export function ProfileConfirmationScreen({
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-[#E7E3F5]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E6E1EC]">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FAF8FF]"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -1602,7 +1602,7 @@ export function ProfileConfirmationScreen({
                     setActiveModal(null);
                     toast.success("Identity updated (User Confirmed).");
                   }}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#6941F5] text-white hover:bg-[#B42318]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5F4A8B] text-white hover:bg-[#B42318]"
                 >
                   Save Changes
                 </button>
@@ -1615,21 +1615,21 @@ export function ProfileConfirmationScreen({
       {/* 2. Skills Modal */}
       <AnimatePresence>
         {activeModal === "skills" && (
-          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-xl bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E7E3F5] space-y-5 max-h-[85vh] flex flex-col"
+              className="w-full max-w-xl bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E6E1EC] space-y-5 max-h-[85vh] flex flex-col"
             >
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                   Manage Skills &amp; Technologies
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FAF8FF]"
+                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FFFFFF]"
                 >
                   <X size={18} />
                 </button>
@@ -1648,12 +1648,12 @@ export function ProfileConfirmationScreen({
                       handleAddSkill();
                     }
                   }}
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                 />
                 <button
                   type="button"
                   onClick={handleAddSkill}
-                  className="px-4 py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#B42318] shrink-0"
+                  className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#B42318] shrink-0"
                 >
                   Add Skill
                 </button>
@@ -1668,13 +1668,13 @@ export function ProfileConfirmationScreen({
                   {skills.map((s) => (
                     <span
                       key={s.id}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-xs font-semibold text-[#171316]"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#171316]"
                     >
                       {s.name}
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(s.id)}
-                        className="text-[#6E6367] hover:text-rose-600"
+                        className="text-[#6E6367] hover:text-[#B74747]"
                       >
                         <X size={12} />
                       </button>
@@ -1683,11 +1683,11 @@ export function ProfileConfirmationScreen({
                 </div>
               </div>
 
-              <div className="flex justify-end pt-3 border-t border-[#E7E3F5]">
+              <div className="flex justify-end pt-3 border-t border-[#E6E1EC]">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#6941F5] text-white hover:bg-[#B42318]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5F4A8B] text-white hover:bg-[#B42318]"
                 >
                   Done
                 </button>
@@ -1700,21 +1700,21 @@ export function ProfileConfirmationScreen({
       {/* 3. Add Experience Modal */}
       <AnimatePresence>
         {activeModal === "experience" && (
-          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E7E3F5] space-y-5"
+              className="w-full max-w-lg bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E6E1EC] space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                   Add Professional Experience
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FAF8FF]"
+                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FFFFFF]"
                 >
                   <X size={18} />
                 </button>
@@ -1728,7 +1728,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. Software Engineer Intern, Data Analyst..."
                     value={newExpRole}
                     onChange={(e) => setNewExpRole(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1739,7 +1739,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. Acme Tech, Research Lab..."
                     value={newExpCompany}
                     onChange={(e) => setNewExpCompany(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1750,7 +1750,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. Jun 2024 – Aug 2024, or 6 months"
                     value={newExpDuration}
                     onChange={(e) => setNewExpDuration(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1761,16 +1761,16 @@ export function ProfileConfirmationScreen({
                     placeholder="Developed machine learning pipeline using Python...&#10;Collaborated with cross-functional teams..."
                     value={newExpHighlights}
                     onChange={(e) => setNewExpHighlights(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-[#E7E3F5]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E6E1EC]">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FAF8FF]"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -1780,7 +1780,7 @@ export function ProfileConfirmationScreen({
                     handleSaveNewExperience();
                     setActiveModal(null);
                   }}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#6941F5] text-white hover:bg-[#B42318]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5F4A8B] text-white hover:bg-[#B42318]"
                 >
                   Save Experience
                 </button>
@@ -1793,21 +1793,21 @@ export function ProfileConfirmationScreen({
       {/* 4. Add Project Modal */}
       <AnimatePresence>
         {activeModal === "projects" && (
-          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E7E3F5] space-y-5"
+              className="w-full max-w-lg bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E6E1EC] space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                   Add Technical / Academic Project
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FAF8FF]"
+                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FFFFFF]"
                 >
                   <X size={18} />
                 </button>
@@ -1821,7 +1821,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. Distributed Analytics Platform, Autonomous Drone Navigation..."
                     value={newProjName}
                     onChange={(e) => setNewProjName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1832,7 +1832,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. Python, FastAPI, Docker, PostgreSQL..."
                     value={newProjTech}
                     onChange={(e) => setNewProjTech(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1843,16 +1843,16 @@ export function ProfileConfirmationScreen({
                     placeholder="Built a real-time event pipeline that processed streaming IoT telemetry with sub-second latency..."
                     value={newProjDesc}
                     onChange={(e) => setNewProjDesc(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-[#E7E3F5]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E6E1EC]">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FAF8FF]"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -1862,7 +1862,7 @@ export function ProfileConfirmationScreen({
                     handleSaveNewProject();
                     setActiveModal(null);
                   }}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#6941F5] text-white hover:bg-[#B42318]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5F4A8B] text-white hover:bg-[#B42318]"
                 >
                   Save Project
                 </button>
@@ -1875,21 +1875,21 @@ export function ProfileConfirmationScreen({
       {/* 5. Add Education Modal */}
       <AnimatePresence>
         {activeModal === "education" && (
-          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E7E3F5] space-y-5"
+              className="w-full max-w-lg bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E6E1EC] space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                   Add / Edit Education
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FAF8FF]"
+                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FFFFFF]"
                 >
                   <X size={18} />
                 </button>
@@ -1903,7 +1903,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. B.Tech in Artificial Intelligence & Data Science"
                     value={newEduDegree}
                     onChange={(e) => setNewEduDegree(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1914,7 +1914,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. University of California, Berkeley"
                     value={newEduInstitution}
                     onChange={(e) => setNewEduInstitution(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1925,16 +1925,16 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. 2024 – 2028 or 2025"
                     value={newEduYear}
                     onChange={(e) => setNewEduYear(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-[#E7E3F5]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E6E1EC]">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FAF8FF]"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -1944,7 +1944,7 @@ export function ProfileConfirmationScreen({
                     handleSaveNewEducation();
                     setActiveModal(null);
                   }}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#6941F5] text-white hover:bg-[#B42318]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5F4A8B] text-white hover:bg-[#B42318]"
                 >
                   Save Education
                 </button>
@@ -1957,21 +1957,21 @@ export function ProfileConfirmationScreen({
       {/* 6. Contact & Links Modal */}
       <AnimatePresence>
         {activeModal === "contact" && (
-          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E7E3F5] space-y-5"
+              className="w-full max-w-lg bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E6E1EC] space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                   Contact &amp; Portfolio Links
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FAF8FF]"
+                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FFFFFF]"
                 >
                   <X size={18} />
                 </button>
@@ -1985,7 +1985,7 @@ export function ProfileConfirmationScreen({
                     placeholder="https://linkedin.com/in/username"
                     value={linkedin}
                     onChange={(e) => setLinkedin(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -1996,7 +1996,7 @@ export function ProfileConfirmationScreen({
                     placeholder="https://github.com/username"
                     value={github}
                     onChange={(e) => setGithub(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -2007,16 +2007,16 @@ export function ProfileConfirmationScreen({
                     placeholder="https://yourportfolio.dev"
                     value={portfolio}
                     onChange={(e) => setPortfolio(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-[#E7E3F5]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E6E1EC]">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FAF8FF]"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -2026,7 +2026,7 @@ export function ProfileConfirmationScreen({
                     setActiveModal(null);
                     toast.success("Links updated.");
                   }}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#6941F5] text-white hover:bg-[#B42318]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5F4A8B] text-white hover:bg-[#B42318]"
                 >
                   Save Links
                 </button>
@@ -2039,21 +2039,21 @@ export function ProfileConfirmationScreen({
       {/* 7. Certifications Modal */}
       <AnimatePresence>
         {activeModal === "certifications" && (
-          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E7E3F5] space-y-5"
+              className="w-full max-w-lg bg-[#FFFFFF] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#E6E1EC] space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <h3 className="text-base font-black text-[#171316] uppercase font-brand">
                   Add Professional Certification
                 </h3>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FAF8FF]"
+                  className="p-1.5 rounded-lg text-[#6E6367] hover:text-[#171316] hover:bg-[#FFFFFF]"
                 >
                   <X size={18} />
                 </button>
@@ -2067,7 +2067,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. AWS Certified Solutions Architect, Google Cloud Professional..."
                     value={newCertName}
                     onChange={(e) => setNewCertName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -2078,7 +2078,7 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. Amazon Web Services, Google Cloud, DeepLearning.AI..."
                     value={newCertIssuer}
                     onChange={(e) => setNewCertIssuer(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -2089,16 +2089,16 @@ export function ProfileConfirmationScreen({
                     placeholder="e.g. 2024"
                     value={newCertDate}
                     onChange={(e) => setNewCertDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E3F5] text-xs focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-[#E7E3F5]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E6E1EC]">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FAF8FF]"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#6E6367] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -2108,7 +2108,7 @@ export function ProfileConfirmationScreen({
                     handleSaveNewCertification();
                     setActiveModal(null);
                   }}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#6941F5] text-white hover:bg-[#B42318]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#5F4A8B] text-white hover:bg-[#B42318]"
                 >
                   Save Certification
                 </button>

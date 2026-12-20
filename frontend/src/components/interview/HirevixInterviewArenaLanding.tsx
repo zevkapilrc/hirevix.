@@ -1,18 +1,18 @@
 "use client";
 
 import React from "react";
-import Navbar from "@/src/components/layout/Navbar";
-import Footer12 from "@/src/components/ui/footer-12";
+import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
+import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import InterviewArenaShell from "@/src/components/workspace/InterviewArena/InterviewArenaShell";
 
 export default function HirevixInterviewArenaLanding() {
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-[#120D2B] font-sans selection:bg-[#6941F5] selection:text-white">
-      <Navbar />
-      <main>
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] font-sans flex flex-col selection:bg-[#5F4A8B] selection:text-white">
+      <MarketingNavbar />
+      <main className="flex-1">
         <InterviewArenaShell />
       </main>
-      <Footer12 />
+      <HirevixFooter />
     </div>
   );
 }

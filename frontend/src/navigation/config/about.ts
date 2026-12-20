@@ -1,4 +1,4 @@
-import {
+﻿import {
   Building2,
   Lightbulb,
   Cpu,
@@ -12,7 +12,7 @@ export const ABOUT_DROPDOWN_CONFIG: NavDropdownSection = {
   label: "About",
   href: "/about",
   categoryKey: "about",
-  headerTitle: "ABOUT HYREVIX",
+  headerTitle: "ABOUT Hirevix.",
   headerDescription: "Engineered for high-agency candidates and modern careers.",
   width: "md",
   preferredWidthPx: 440,
@@ -31,7 +31,7 @@ export const ABOUT_DROPDOWN_CONFIG: NavDropdownSection = {
         },
         {
           id: "abt-how",
-          label: "How Hyrevix Works",
+          label: "How Hirevix. Works",
           description: "From 28-point resume audit to offers.",
           href: "/about#how-it-works",
           icon: Lightbulb,

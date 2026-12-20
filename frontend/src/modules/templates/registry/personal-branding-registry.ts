@@ -2,7 +2,13 @@ export type PersonalBrandingSubcategory =
   | "bio"
   | "career-summary"
   | "about-me"
-  | "personal-statement";
+  | "personal-statement"
+  | "linkedin-banner"
+  | "linkedin-copy"
+  | "portfolio"
+  | "brand-kit"
+  | "email-signature"
+  | "business-card";
 
 export type BrandingLength = "short" | "standard" | "detailed";
 
@@ -15,6 +21,16 @@ export interface PersonalBrandingTemplate {
   description: string;
   targetIdentity: string;
   wordCountEstimate: string;
+  dimensions?: string;
+  exportFormat?: string;
+  isPremium?: boolean;
+  bannerStyle?: {
+    bgFrom: string;
+    bgTo: string;
+    accent: string;
+    textColor: string;
+    pattern: "grid" | "dots" | "waves" | "minimal";
+  };
   defaultLength: BrandingLength;
   defaultTone: "professional" | "confident" | "concise" | "friendly" | "technical" | "executive" | "student" | "startup";
   defaultTheme: string;
@@ -161,7 +177,63 @@ Throughout my undergraduate coursework and independent research, I have cultivat
 I am eager to pursue advanced graduate study to deepen my theoretical foundations and contribute to cutting-edge research alongside leading faculty. I bring a disciplined work ethic, proven research curiosity, and a commitment to collaborative scholarly inquiry.`,
     recommendedFor: "Masters / Ph.D. Admissions, Scholarships, Academic Grants",
     highlights: ["Scholarly rigor", "Clear research trajectory", "Formal academic voice"]
-  }
+  },
+  ...[
+    ["pb-linkedin-personal-banner", "LinkedIn Personal Branding Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", false, "#5F4A8B", "#2D2147", "#FEF8D4", "grid", "All Professionals", "{{candidate.name}} — {{candidate.role}} | {{candidate.primarySkill}}"],
+    ["pb-minimal-linkedin-banner", "Minimal LinkedIn Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", false, "#F7F5F2", "#E8DFF0", "#5F4A8B", "minimal", "Minimalists & Consultants", "{{candidate.name}} · {{candidate.role}} · {{candidate.location}}"],
+    ["pb-corporate-linkedin-banner", "Corporate LinkedIn Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", true, "#28252D", "#49376F", "#FEF8D4", "grid", "Enterprise & Finance Leaders", "{{candidate.role}} · Strategic Delivery · {{candidate.experienceYears}}"],
+    ["pb-software-dev-banner", "Software Developer Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", false, "#1E3A8A", "#28252D", "#FEF8D4", "dots", "Software Engineers", "Building scalable systems · {{candidate.skills}}"],
+    ["pb-ai-engineer-banner", "AI Engineer Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", true, "#49376F", "#5F4A8B", "#FEF8D4", "waves", "AI & LLM Engineers", "Applied AI Systems · {{candidate.primarySkill}} · {{candidate.topProject}}"],
+    ["pb-data-scientist-banner", "Data Scientist Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", true, "#0F766E", "#134E4A", "#FEF8D4", "dots", "Data Scientists & Analysts", "Turning noisy telemetry into product clarity · {{candidate.skills}}"],
+    ["pb-designer-banner", "Designer Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", true, "#FEF8D4", "#E8DFF0", "#49376F", "waves", "Product & UI/UX Designers", "Crafted interfaces, design systems & user journeys · {{candidate.name}}"],
+    ["pb-marketing-banner", "Marketing Professional Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", true, "#8F6224", "#49376F", "#FEF8D4", "minimal", "Growth & Brand Marketers", "Full-funnel demand generation & positioning · {{candidate.role}}"],
+    ["pb-founder-banner", "Founder Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", true, "#28252D", "#5F4A8B", "#FEF8D4", "grid", "Founders & Operators", "Founder · Building {{candidate.topProject}} · Open to partnerships"],
+    ["pb-student-banner", "Student Branding Banner", "linkedin-banner", "LinkedIn Banner (1584×396)", "1584 x 396 px", "PNG", false, "#174C3C", "#26382E", "#FEF8D4", "dots", "Students & Graduates", "{{candidate.degree}} @ {{candidate.college}} · Aspiring {{candidate.role}}"],
+    ["pb-linkedin-headline", "Professional LinkedIn Headline", "linkedin-copy", "LinkedIn Headline", "220 chars max", "Text", false, "#5F4A8B", "#49376F", "#FEF8D4", "minimal", "Job Seekers & Professionals", "{{candidate.role}} | {{candidate.primarySkill}} | Built {{candidate.topProject}} | Exploring {{target.role}}"],
+    ["pb-linkedin-about", "LinkedIn About Section", "about-me", "LinkedIn About Copy", "300-1800 chars", "Text", false, "#174C3C", "#31473A", "#FEF8D4", "minimal", "All LinkedIn Profiles", "I am a {{candidate.role}} focused on {{candidate.primarySkill}} and measurable engineering execution.\n\nHighlights:\n- Built {{candidate.topProject}} using {{candidate.skills}}\n- {{candidate.experienceYears}} shipping reliable web & backend platforms\n\nOpen to connecting on {{target.role}} opportunities: {{candidate.email}}"],
+    ["pb-professional-bio", "Professional Bio", "bio", "Speaker & Website Bio", "100-140 words", "Text", false, "#334155", "#1E293B", "#FEF8D4", "minimal", "Conferences & Company Pages", "{{candidate.name}} is a {{candidate.role}} with {{candidate.experienceYears}} of experience building dependable products with {{candidate.skills}}. After graduating from {{candidate.college}}, they have focused on {{candidate.primarySkill}} and delivering impactful work such as {{candidate.topProject}}."],
+    ["pb-executive-bio", "Executive Bio", "bio", "Board & Executive Bio", "160-200 words", "Text", true, "#6D2337", "#49376F", "#FEF8D4", "grid", "Executives & Directors", "{{candidate.name}} serves as a {{candidate.role}} partnering across product, engineering, and business leadership over {{candidate.experienceYears}}. Educated at {{candidate.college}} ({{candidate.degree}}), they champion high-trust execution and sustainable architecture."],
+    ["pb-portfolio-intro", "Portfolio Introduction", "portfolio", "Portfolio Hero Copy", "Web Hero Block", "HTML", false, "#5F4A8B", "#7966A0", "#FEF8D4", "dots", "Developers & Designers", "Hi, I'm {{candidate.name}} — a {{candidate.role}} based in {{candidate.location}} crafting thoughtful systems with {{candidate.skills}}."],
+    ["pb-personal-brand-kit", "Personal Brand Kit", "brand-kit", "Brand System Kit", "Colors + Type + Copy", "Bundle", true, "#5F4A8B", "#2D2147", "#FEF8D4", "grid", "Creators & Consultants", "Palette: #5F4A8B · #FEF8D4 · #28252D\nHeadline: {{candidate.name}} | {{candidate.role}}\nCore Pillars: {{candidate.primarySkill}}, {{candidate.skills}}"],
+    ["pb-email-signature", "Professional Email Signature", "email-signature", "HTML Email Signature", "600 x 180 px HTML", "HTML", false, "#1D4ED8", "#28252D", "#FFFFFF", "minimal", "Daily Email Communication", "{{candidate.name}} | {{candidate.role}}\nE: {{candidate.email}} | P: {{candidate.phone}}\nLinkedIn: {{candidate.linkedinUrl}} | Portfolio: {{candidate.portfolioUrl}}"],
+    ["pb-digital-business-card", "Digital Business Card", "business-card", "Digital Calling Card", "1050 x 600 px Card", "PNG/vCard", true, "#28252D", "#5F4A8B", "#FEF8D4", "grid", "Networking & Events", "{{candidate.name}}\n{{candidate.role}}\n{{candidate.email}} · {{candidate.phone}}\n{{candidate.location}}"],
+    ["pb-portfolio-homepage", "Portfolio Homepage", "portfolio", "Portfolio Page Layout", "Multi-Section Web", "HTML", true, "#8F6224", "#28252D", "#FEF8D4", "waves", "Engineers & Designers", "Hero: {{candidate.name}} — {{candidate.role}}\nFeatured Project: {{candidate.topProject}}\nCore Stack: {{candidate.skills}}\nContact: {{candidate.email}}"],
+    ["pb-personal-branding-profile", "Personal Branding Profile", "brand-kit", "Complete Identity Profile", "Full Brand Sheet", "Bundle", true, "#174C3C", "#23362F", "#FFFFFF", "minimal", "Senior ICs & Founders", "Identity: {{candidate.name}} ({{candidate.role}})\nMission: Building verified systems with {{candidate.primarySkill}}.\nFlagship Proof: {{candidate.topProject}}"],
+    ["pb-professional-profile-sheet", "Professional Profile", "brand-kit", "Executive Profile Sheet", "A4 Profile Sheet", "PDF", false, "#174C3C", "#1F2937", "#FFFFFF", "minimal", "All Job Seekers", "{{candidate.name}} — {{candidate.role}}\nSummary: {{candidate.experienceYears}} focused on {{candidate.primarySkill}}.\nCore Skills: {{candidate.skills}}\nLinks: {{candidate.linkedinUrl}} · {{candidate.portfolioUrl}}"],
+    ["pb-personal-brand-sheet", "Personal Brand Sheet", "brand-kit", "Brand Positioning Sheet", "A4 One-Pager", "PDF", true, "#1E3A5F", "#0F172A", "#F8FAFC", "grid", "Consultants & Senior ICs", "Tagline: Architecting reliable systems at scale.\nCore Expertise: {{candidate.primarySkill}}\nKey Highlight: {{candidate.topProject}}\nContact: {{candidate.email}}"],
+    ["pb-professional-introduction", "Professional Introduction", "about-me", "Warm Intro Brief", "150-200 words", "Text/PDF", false, "#334155", "#1E293B", "#F8FAFC", "minimal", "Networking & Warm Intros", "Hello — I'm {{candidate.name}}, a {{candidate.role}} based in {{candidate.location}}.\n\nOver {{candidate.experienceYears}}, I have specialized in {{candidate.primarySkill}} and contributed to initiatives including {{candidate.topProject}}."],
+    ["pb-career-portfolio-cover", "Career Portfolio Cover", "portfolio", "Portfolio Cover Sheet", "A4 Cover Sheet", "PDF", true, "#174C3C", "#112921", "#FFFFFF", "minimal", "Product, Eng & Design", "{{candidate.name}}\nSelected Case Studies & Engineering Portfolio\n\nPrimary Stack: {{candidate.skills}}\nPortfolio: {{candidate.portfolioUrl}} · {{candidate.linkedinUrl}}"],
+    ["pb-linkedin-profile-sheet", "LinkedIn Profile Sheet", "linkedin-copy", "Complete LinkedIn Sheet", "Headline + About + Proof", "PDF/Text", false, "#0F766E", "#134E4A", "#FFFFFF", "minimal", "Active Job Candidates", "Headline: {{candidate.role}} | {{candidate.primarySkill}} | {{target.role}}\n\nAbout: Building dependable software across {{candidate.skills}} with verified delivery on {{candidate.topProject}}."],
+    ["pb-personal-brand-statement", "Personal Brand Statement", "personal-statement", "Positioning Statement", "60-90 words", "Text/PDF", true, "#1F2937", "#111827", "#FFFFFF", "minimal", "Executives & Specialists", "I help engineering and product organizations ship resilient systems using {{candidate.primarySkill}} — uniting {{candidate.experienceYears}} of hands-on architecture with pragmatic execution."],
+    ["pb-professional-one-pager", "Professional One-Pager", "brand-kit", "Executive One-Pager", "A4 Snapshot", "PDF", true, "#174C3C", "#28252D", "#FAF9F6", "grid", "Senior Engineers & Leads", "{{candidate.name}} | {{candidate.role}}\nCore Pillars: {{candidate.primarySkill}}\nSelected Outcome: {{candidate.topProject}}\nContact: {{candidate.email}} | {{candidate.location}}"],
+    ["pb-career-highlights-sheet", "Career Highlights", "career-summary", "Verified Highlights Sheet", "A4 Digest", "PDF", false, "#334155", "#0F172A", "#FFFFFF", "minimal", "Interview Packets", "Career Highlights — {{candidate.name}}\n\n- Built and shipped {{candidate.topProject}}\n- Core Expertise: {{candidate.skills}}\n- Education: {{candidate.degree}}, {{candidate.college}}"],
+    ["pb-professional-identity-sheet", "Professional Identity Sheet", "brand-kit", "Identity Standards Sheet", "A4 Brand Identity", "PDF", true, "#6D001A", "#28252D", "#FFFFFF", "minimal", "Founders & Advisors", "Identity Sheet: {{candidate.name}}\nRole: {{candidate.role}}\nFocus: {{candidate.primarySkill}}\nDirect Contact: {{candidate.email}} · {{candidate.linkedinUrl}}"],
+  ].map(([id, name, subcategory, subcategoryLabel, dimensions, exportFormat, isPremium, bgFrom, bgTo, accent, pattern, recommendedFor, contentTemplate]): PersonalBrandingTemplate => ({
+    id: id as string,
+    name: name as string,
+    subcategory: subcategory as PersonalBrandingSubcategory,
+    subcategoryLabel: subcategoryLabel as string,
+    tagline: `Editable ${subcategoryLabel} template calibrated for ${recommendedFor}.`,
+    description: `Live-editable ${name} (${dimensions}) with one-click ${exportFormat} export and variable interpolation from your Hirevix profile.`,
+    targetIdentity: recommendedFor as string,
+    wordCountEstimate: dimensions as string,
+    dimensions: dimensions as string,
+    exportFormat: exportFormat as any,
+    isPremium: Boolean(isPremium),
+    bannerStyle: {
+      bgFrom: bgFrom as string,
+      bgTo: bgTo as string,
+      accent: accent as string,
+      textColor: ["#F7F5F2", "#FEF8D4"].includes(bgFrom as string) ? "#28252D" : "#FFFFFF",
+      pattern: pattern as any,
+    },
+    defaultLength: "standard",
+    defaultTone: isPremium ? "executive" : "professional",
+    defaultTheme: "purple",
+    contentTemplate: contentTemplate as string,
+    recommendedFor: recommendedFor as string,
+    highlights: [dimensions as string, `${exportFormat} Export`, "Live Profile Sync"],
+  })),
 ];
 
 export const PROFESSIONAL_SUMMARIES_REGISTRY: PersonalBrandingTemplate[] = [
@@ -232,5 +304,5 @@ export const PROFESSIONAL_SUMMARIES_REGISTRY: PersonalBrandingTemplate[] = [
     contentTemplate: `Ambitious {{candidate.degree}} graduate in Computer Science from {{candidate.college}} with foundational proficiency in {{candidate.skills}}. Eager to leverage project experience from {{candidate.topProject}} to contribute to high-velocity software engineering squads at {{target.company}}.`,
     recommendedFor: "Campus Placements, Entry-Level Resumes, Internships",
     highlights: ["Clear ambition", "Educational grounding", "High enthusiasm"]
-  }
+  },
 ];

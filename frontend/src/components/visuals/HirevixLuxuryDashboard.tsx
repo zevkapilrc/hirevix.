@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -127,14 +127,14 @@ export default function HirevixLuxuryDashboard({
       {/* ════ TOP NAVIGATION / REPORT HEADER BAR ════ */}
       <header className="sticky top-0 z-40 w-full px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#27272A]" style={{ background: "rgba(11, 11, 11, 0.95)", backdropFilter: "blur(16px)" }}>
         <div className="flex items-center gap-4">
-          {/* Hyrevix Logo Symbol */}
-          <HirevixLogo showBadge={false} isDark={true} />
+          {/* Hirevix. Logo Symbol */}
+          <HirevixLogo showBadge={false} isDark={false} />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full font-bold" style={{ background: "rgba(109, 15, 42, 0.3)", color: "#3D66A8", border: "1px solid rgba(196, 72, 110, 0.3)" }}>
-                Hyrevix AI Intelligence Report
+              <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full font-bold" style={{ background: "rgba(109, 15, 42, 0.3)", color: "#5F4A8B", border: "1px solid rgba(196, 72, 110, 0.3)" }}>
+                Hirevix. AI Intelligence Report
               </span>
-              <span className="text-xs text-zinc-400 font-mono">v3.2</span>
+              <span className="text-xs text-[#7E778B] font-mono">v3.2</span>
             </div>
             <h1 className="text-sm font-bold text-white mt-0.5 truncate max-w-md">{resumeName}</h1>
           </div>
@@ -143,8 +143,8 @@ export default function HirevixLuxuryDashboard({
         <div className="flex items-center gap-3 shrink-0">
           {/* Overall AI Score Badge */}
           <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl border border-[#27272A]" style={{ background: "#141414" }}>
-            <span className="text-xs text-zinc-400 uppercase font-mono font-bold">Overall AI Score</span>
-            <span className="text-lg font-black font-mono" style={{ color: "#3D66A8" }}>{overallScore}%</span>
+            <span className="text-xs text-[#7E778B] uppercase font-mono font-bold">Overall AI Score</span>
+            <span className="text-lg font-black font-mono" style={{ color: "#5F4A8B" }}>{overallScore}%</span>
           </div>
 
           {/* Action Buttons */}
@@ -170,7 +170,7 @@ export default function HirevixLuxuryDashboard({
             <button
               onClick={onResetUpload}
               className="px-4 py-2 rounded-xl text-xs font-bold text-white transition-all flex items-center gap-1.5 cursor-pointer border-none shadow-glow"
-              style={{ background: "linear-gradient(135deg, #6D0F2A, #8F193C)" }}
+              style={{ background: "linear-gradient(135deg, #5F4A8B, #8F193C)" }}
             >
               <RefreshCw size={13} />
               <span>Analyze Again</span>
@@ -188,20 +188,20 @@ export default function HirevixLuxuryDashboard({
           <div className="rounded-3xl border border-[#27272A] overflow-hidden flex flex-col" style={{ background: "#141414" }}>
             <div className="p-4 border-b border-[#27272A] flex items-center justify-between">
               <span className="text-xs font-bold text-zinc-300 flex items-center gap-2">
-                <FileText size={14} style={{ color: "#3D66A8" }} /> Document Preview
+                <FileText size={14} style={{ color: "#5F4A8B" }} /> Document Preview
               </span>
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setZoomLevel(prev => Math.max(70, prev - 10))}
-                  className="p-1.5 rounded-lg text-zinc-400 hover:text-white border border-[#27272A] bg-zinc-900 cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#7E778B] hover:text-white border border-[#27272A] bg-zinc-900 cursor-pointer"
                   title="Zoom Out"
                 >
                   <ZoomOut size={12} />
                 </button>
-                <span className="text-[11px] font-mono text-zinc-400 px-1">{zoomLevel}%</span>
+                <span className="text-[11px] font-mono text-[#7E778B] px-1">{zoomLevel}%</span>
                 <button
                   onClick={() => setZoomLevel(prev => Math.min(140, prev + 10))}
-                  className="p-1.5 rounded-lg text-zinc-400 hover:text-white border border-[#27272A] bg-zinc-900 cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#7E778B] hover:text-white border border-[#27272A] bg-zinc-900 cursor-pointer"
                   title="Zoom In"
                 >
                   <ZoomIn size={12} />
@@ -212,45 +212,45 @@ export default function HirevixLuxuryDashboard({
             {/* Simulated PDF Document Render */}
             <div className="p-6 bg-zinc-950 flex flex-col items-center justify-center min-h-[360px] overflow-hidden relative border-b border-[#27272A]">
               <div
-                className="w-full max-w-[320px] bg-white text-zinc-900 p-6 rounded-xl shadow-2xl transition-all duration-300 font-sans flex flex-col gap-3 text-[9px] leading-relaxed"
+                className="w-full max-w-[320px] bg-[#FFFFFF] text-[#28252D] p-6 rounded-xl shadow-2xl transition-all duration-300 font-sans flex flex-col gap-3 text-[9px] leading-relaxed"
                 style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }}
               >
                 {/* Simulated Document Header */}
-                <div className="border-b border-zinc-200 pb-3">
-                  <div className="font-bold text-xs text-zinc-900 uppercase tracking-wider">{data.role_fit || "Candidate Profile"}</div>
-                  <div className="text-[8px] text-zinc-500 font-mono mt-0.5">Verified Hyrevix AI Document</div>
+                <div className="border-b border-[#E6E1EC] pb-3">
+                  <div className="font-bold text-xs text-[#28252D] uppercase tracking-wider">{data.role_fit || "Candidate Profile"}</div>
+                  <div className="text-[8px] text-[#7E778B] font-mono mt-0.5">Verified Hirevix. AI Document</div>
                 </div>
 
                 {/* Simulated Sections */}
                 <div className="space-y-2">
-                  <div className="font-bold text-[8px] uppercase tracking-wider text-zinc-700">Summary</div>
-                  <p className="text-zinc-600 italic leading-snug line-clamp-3">{data.summary || "Professional candidate with expertise in software engineering and cloud infrastructure."}</p>
+                  <div className="font-bold text-[8px] uppercase tracking-wider text-[#575163]">Summary</div>
+                  <p className="text-[#7E778B] italic leading-snug line-clamp-3">{data.summary || "Professional candidate with expertise in software engineering and cloud infrastructure."}</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="font-bold text-[8px] uppercase tracking-wider text-zinc-700">Technical Skills</div>
+                  <div className="font-bold text-[8px] uppercase tracking-wider text-[#575163]">Technical Skills</div>
                   <div className="flex flex-wrap gap-1">
                     {(data.skills_detected || ["Python", "SQL", "React", "AWS"]).slice(0, 6).map(s => (
-                      <span key={s} className="px-1.5 py-0.5 bg-zinc-100 rounded text-zinc-700 font-semibold text-[7.5px]">{s}</span>
+                      <span key={s} className="px-1.5 py-0.5 bg-[#FFFFFF] rounded text-[#575163] font-semibold text-[7.5px]">{s}</span>
                     ))}
                   </div>
                 </div>
 
                 <div className="space-y-1 mt-1">
-                  <div className="font-bold text-[8px] uppercase tracking-wider text-zinc-700">Experience Highlights</div>
-                  <div className="h-1.5 bg-zinc-200 rounded w-full" />
-                  <div className="h-1.5 bg-zinc-200 rounded w-5/6" />
-                  <div className="h-1.5 bg-zinc-200 rounded w-4/6" />
+                  <div className="font-bold text-[8px] uppercase tracking-wider text-[#575163]">Experience Highlights</div>
+                  <div className="h-1.5 bg-[#E6E1EC] rounded w-full" />
+                  <div className="h-1.5 bg-[#E6E1EC] rounded w-5/6" />
+                  <div className="h-1.5 bg-[#E6E1EC] rounded w-4/6" />
                 </div>
               </div>
 
               {/* Page Thumbnail Selector & Replace Button */}
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between bg-zinc-900/90 border border-[#27272A] p-2 rounded-xl backdrop-blur-md">
-                <span className="text-[10px] font-mono text-zinc-400">Page 1 of 1</span>
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between bg-zinc-900/90 border border-[#27272A] p-2 rounded-xl ">
+                <span className="text-[10px] font-mono text-[#7E778B]">Page 1 of 1</span>
                 {onResetUpload && (
                   <button
                     onClick={onResetUpload}
-                    className="text-[10px] font-bold text-white bg-[#6D0F2A] hover:bg-[#8F193C] px-3 py-1 rounded-lg transition-all border-none cursor-pointer"
+                    className="text-[10px] font-bold text-white bg-[#5F4A8B] hover:bg-[#8F193C] px-3 py-1 rounded-lg transition-all border-none cursor-pointer"
                   >
                     Replace Resume
                   </button>
@@ -263,19 +263,19 @@ export default function HirevixLuxuryDashboard({
               <h4 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">Resume Information</h4>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
-                  <div className="text-[10px] font-mono uppercase text-zinc-500">Upload Date</div>
+                  <div className="text-[10px] font-mono uppercase text-[#7E778B]">Upload Date</div>
                   <div className="font-bold text-white mt-0.5">{data.upload_date || "Today"}</div>
                 </div>
                 <div className="p-3 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
-                  <div className="text-[10px] font-mono uppercase text-zinc-500">Role Detected</div>
-                  <div className="font-bold text-white mt-0.5 truncate" style={{ color: "#3D66A8" }}>{data.role_fit || "AI Engineer"}</div>
+                  <div className="text-[10px] font-mono uppercase text-[#7E778B]">Role Detected</div>
+                  <div className="font-bold text-white mt-0.5 truncate" style={{ color: "#5F4A8B" }}>{data.role_fit || "AI Engineer"}</div>
                 </div>
                 <div className="p-3 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
-                  <div className="text-[10px] font-mono uppercase text-zinc-500">Experience</div>
+                  <div className="text-[10px] font-mono uppercase text-[#7E778B]">Experience</div>
                   <div className="font-bold text-white mt-0.5">{data.experience_level || "Fresher"}</div>
                 </div>
                 <div className="p-3 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
-                  <div className="text-[10px] font-mono uppercase text-zinc-500">Industry</div>
+                  <div className="text-[10px] font-mono uppercase text-[#7E778B]">Industry</div>
                   <div className="font-bold text-white mt-0.5 truncate">{data.industry || "Software"}</div>
                 </div>
               </div>
@@ -309,23 +309,23 @@ export default function HirevixLuxuryDashboard({
                   />
                   <defs>
                     <linearGradient id="luxuryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#6D0F2A" />
-                      <stop offset="100%" stopColor="#3D66A8" />
+                      <stop offset="0%" stopColor="#5F4A8B" />
+                      <stop offset="100%" stopColor="#5F4A8B" />
                     </linearGradient>
                   </defs>
                 </svg>
                 <div className="absolute flex flex-col items-center text-center">
                   <span className="text-3xl font-black font-mono text-white">{overallScore}%</span>
-                  <span className="text-[9px] font-mono uppercase text-zinc-400 tracking-wider">Overall Score</span>
+                  <span className="text-[9px] font-mono uppercase text-[#7E778B] tracking-wider">Overall Score</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest font-bold px-2.5 py-1 rounded-full inline-block mb-2" style={{ background: "rgba(109,15,42,0.25)", color: "#3D66A8", border: "1px solid rgba(196,72,110,0.3)" }}>
-                  Verified Hyrevix AI Evaluation
+                <span className="text-[10px] font-mono uppercase tracking-widest font-bold px-2.5 py-1 rounded-full inline-block mb-2" style={{ background: "rgba(109,15,42,0.25)", color: "#5F4A8B", border: "1px solid rgba(196,72,110,0.3)" }}>
+                  Verified Hirevix. AI Evaluation
                 </span>
-                <h2 className="font-display font-black text-2xl text-white">Hyrevix Quality Index</h2>
-                <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                <h2 className="font-display font-black text-2xl text-white">Hirevix. Quality Index</h2>
+                <p className="text-xs text-[#7E778B] mt-1 leading-relaxed">
                   Calculated using multi-layer Recruiter, Technical, ATS, and HR parameter scans.
                 </p>
               </div>
@@ -342,7 +342,7 @@ export default function HirevixLuxuryDashboard({
                 { label: "Keywords", val: data.keyword_score || 87 },
               ].map(pill => (
                 <div key={pill.label} className="p-2.5 rounded-2xl border border-[#27272A] text-center" style={{ background: "#0B0B0B" }}>
-                  <div className="text-[9px] font-mono text-zinc-500 uppercase">{pill.label}</div>
+                  <div className="text-[9px] font-mono text-[#7E778B] uppercase">{pill.label}</div>
                   <div className="text-sm font-black font-mono mt-0.5 text-white">{pill.val}%</div>
                 </div>
               ))}
@@ -353,9 +353,9 @@ export default function HirevixLuxuryDashboard({
           <div className="p-6 md:p-8 rounded-3xl border border-[#27272A] flex flex-col gap-6" style={{ background: "#141414" }}>
             <div>
               <h3 className="font-display font-black text-lg text-white flex items-center gap-2">
-                <Sparkles size={16} style={{ color: "#3D66A8" }} /> What Makes This Resume Stand Out
+                <Sparkles size={16} style={{ color: "#5F4A8B" }} /> What Makes This Resume Stand Out
               </h3>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <p className="text-xs text-[#7E778B] mt-1 leading-relaxed">
                 {data.summary || "Solid technical candidate with strong quantifiable impacts."}
               </p>
             </div>
@@ -380,12 +380,12 @@ export default function HirevixLuxuryDashboard({
               {/* Weaknesses */}
               <div className="p-4 rounded-2xl border border-[#27272A] flex flex-col gap-2.5" style={{ background: "#0B0B0B" }}>
                 <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <AlertCircle size={14} style={{ color: "#3D66A8" }} /> Areas to Improve
+                  <AlertCircle size={14} style={{ color: "#5F4A8B" }} /> Areas to Improve
                 </h4>
                 <ul className="space-y-1.5 text-xs text-zinc-300">
                   {(data.weaknesses || ["Add more high-impact action verbs", "Missing system design section"]).map((w, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "#3D66A8" }} />
+                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ background: "#5F4A8B" }} />
                       <span>{w}</span>
                     </li>
                   ))}
@@ -415,14 +415,14 @@ export default function HirevixLuxuryDashboard({
           <div className="p-6 rounded-3xl border border-[#27272A] flex flex-col gap-5" style={{ background: "#141414" }}>
             <div className="flex items-center justify-between">
               <h3 className="font-display font-bold text-sm text-white flex items-center gap-2">
-                <Target size={16} style={{ color: "#3D66A8" }} /> Career Match Profile
+                <Target size={16} style={{ color: "#5F4A8B" }} /> Career Match Profile
               </h3>
-              <span className="text-[10px] font-mono text-zinc-400">AI Confidence: {data.ai_confidence || 94}%</span>
+              <span className="text-[10px] font-mono text-[#7E778B]">AI Confidence: {data.ai_confidence || 94}%</span>
             </div>
 
             {/* Salary Prediction Box */}
             <div className="p-4 rounded-2xl border border-burgundy/30 flex flex-col gap-2" style={{ background: "rgba(109, 15, 42, 0.15)" }}>
-              <div className="text-[10px] font-mono uppercase text-zinc-400">Predicted Salary Band</div>
+              <div className="text-[10px] font-mono uppercase text-[#7E778B]">Predicted Salary Band</div>
               <div className="flex items-baseline justify-between">
                 <span className="text-xs text-zinc-300">India:</span>
                 <span className="text-sm font-bold text-white font-mono">{data.salary_prediction?.india || "8-12 LPA"}</span>
@@ -448,17 +448,17 @@ export default function HirevixLuxuryDashboard({
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1">
                   <span className="text-zinc-300">Interview Readiness</span>
-                  <span className="font-mono text-white" style={{ color: "#3D66A8" }}>{data.interview_readiness || 92}%</span>
+                  <span className="font-mono text-white" style={{ color: "#5F4A8B" }}>{data.interview_readiness || 92}%</span>
                 </div>
                 <div className="h-1.5 rounded-full bg-zinc-900 overflow-hidden">
-                  <div className="h-full rounded-full" style={{ width: `${data.interview_readiness || 92}%`, background: "#3D66A8" }} />
+                  <div className="h-full rounded-full" style={{ width: `${data.interview_readiness || 92}%`, background: "#5F4A8B" }} />
                 </div>
               </div>
             </div>
 
             {/* Top Matching Roles */}
             <div className="space-y-2 border-t border-[#27272A] pt-4">
-              <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Top Matching Roles</div>
+              <div className="text-xs font-bold text-[#7E778B] uppercase tracking-wider">Top Matching Roles</div>
               {(data.top_matching_roles || [
                 { title: "AI Engineer", match: 94, salary: "$110k" },
                 { title: "ML Engineer", match: 89, salary: "$125k" },
@@ -467,7 +467,7 @@ export default function HirevixLuxuryDashboard({
                 <div key={role.title} className="p-3 rounded-2xl border border-[#27272A] flex items-center justify-between" style={{ background: "#0B0B0B" }}>
                   <div>
                     <div className="text-xs font-bold text-white">{role.title}</div>
-                    <div className="text-[10px] text-zinc-500 font-mono">{role.salary}</div>
+                    <div className="text-[10px] text-[#7E778B] font-mono">{role.salary}</div>
                   </div>
                   <span className="text-xs font-black font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                     {role.match}% Match
@@ -484,7 +484,7 @@ export default function HirevixLuxuryDashboard({
                 style={{ background: "#0B0B0B" }}
               >
                 <span className="flex items-center gap-2">
-                  <TrendingUp size={14} style={{ color: "#3D66A8" }} /> View Full Career Path Page
+                  <TrendingUp size={14} style={{ color: "#5F4A8B" }} /> View Full Career Path Page
                 </span>
                 <ArrowUpRight size={14} />
               </Link>
@@ -518,10 +518,10 @@ export default function HirevixLuxuryDashboard({
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap border-none ${
                 selectedTab === tab.id
                   ? "text-white shadow-glow"
-                  : "bg-transparent text-zinc-400 hover:text-white"
+                  : "bg-transparent text-[#7E778B] hover:text-white"
               }`}
               style={{
-                background: selectedTab === tab.id ? "linear-gradient(135deg, #6D0F2A, #8F193C)" : "transparent"
+                background: selectedTab === tab.id ? "linear-gradient(135deg, #5F4A8B, #8F193C)" : "transparent"
               }}
             >
               {tab.label}
@@ -536,21 +536,21 @@ export default function HirevixLuxuryDashboard({
           {selectedTab === "overview" && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="p-5 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
-                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Resume Strength Index</h4>
+                <h4 className="text-xs font-bold text-[#7E778B] uppercase tracking-wider mb-2">Resume Strength Index</h4>
                 <div className="text-3xl font-black text-white font-mono">{overallScore} / 100</div>
-                <p className="text-xs text-zinc-400 mt-2 leading-relaxed">Top 8% candidate quality standing based on automated structural benchmark tests.</p>
+                <p className="text-xs text-[#7E778B] mt-2 leading-relaxed">Top 8% candidate quality standing based on automated structural benchmark tests.</p>
               </div>
 
               <div className="p-5 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
-                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Action Verbs Intensity</h4>
+                <h4 className="text-xs font-bold text-[#7E778B] uppercase tracking-wider mb-2">Action Verbs Intensity</h4>
                 <div className="text-3xl font-black text-emerald-400 font-mono">{data.action_verbs_score || 92}%</div>
-                <p className="text-xs text-zinc-400 mt-2 leading-relaxed">Uses power action verbs such as Spearheaded, Architected, and Optimized.</p>
+                <p className="text-xs text-[#7E778B] mt-2 leading-relaxed">Uses power action verbs such as Spearheaded, Architected, and Optimized.</p>
               </div>
 
               <div className="p-5 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
-                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Keyword Density Fit</h4>
-                <div className="text-3xl font-black font-mono text-white" style={{ color: "#3D66A8" }}>{data.keyword_score || 87}%</div>
-                <p className="text-xs text-zinc-400 mt-2 leading-relaxed">High keyword coverage across target job categories.</p>
+                <h4 className="text-xs font-bold text-[#7E778B] uppercase tracking-wider mb-2">Keyword Density Fit</h4>
+                <div className="text-3xl font-black font-mono text-white" style={{ color: "#5F4A8B" }}>{data.keyword_score || 87}%</div>
+                <p className="text-xs text-[#7E778B] mt-2 leading-relaxed">High keyword coverage across target job categories.</p>
               </div>
             </div>
           )}
@@ -561,7 +561,7 @@ export default function HirevixLuxuryDashboard({
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-white">Live ATS Simulation & Parser Compliance</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Evaluated across applicant tracking system parsing algorithms.</p>
+                  <p className="text-xs text-[#7E778B] mt-1">Evaluated across applicant tracking system parsing algorithms.</p>
                 </div>
                 <div className="text-2xl font-black text-emerald-400 font-mono">{data.ats_score}% ATS Compliant</div>
               </div>
@@ -576,7 +576,7 @@ export default function HirevixLuxuryDashboard({
                   <div key={i} className="p-4 rounded-2xl border border-[#27272A] flex items-start justify-between" style={{ background: "#0B0B0B" }}>
                     <div>
                       <div className="text-xs font-bold text-white">{item.title}</div>
-                      <div className="text-[11px] text-zinc-400 mt-1">{item.desc}</div>
+                      <div className="text-[11px] text-[#7E778B] mt-1">{item.desc}</div>
                     </div>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       {item.status}
@@ -591,7 +591,7 @@ export default function HirevixLuxuryDashboard({
           {selectedTab === "formatting" && (
             <div className="space-y-4">
               <h3 className="text-xl font-bold text-white">Formatting & Layout Validation</h3>
-              <p className="text-xs text-zinc-400">Score: {data.formatting_score}% · Margin consistency, font scaling, and whitespace ratio verified.</p>
+              <p className="text-xs text-[#7E778B]">Score: {data.formatting_score}% · Margin consistency, font scaling, and whitespace ratio verified.</p>
               <div className="p-4 rounded-2xl border border-[#27272A] text-xs text-zinc-300" style={{ background: "#0B0B0B" }}>
                 ✓ Page count: 1 Page (Optimal for &lt; 5 years experience) <br />
                 ✓ Font size range: 10pt - 18pt <br />
@@ -607,11 +607,11 @@ export default function HirevixLuxuryDashboard({
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
                   <div className="text-xs font-bold text-white">AI Resume Intelligence Engine</div>
-                  <div className="text-[11px] text-zinc-400 mt-1">Built automated PDF parser and scoring model using Hyrevix AI & Python.</div>
+                  <div className="text-[11px] text-[#7E778B] mt-1">Built automated PDF parser and scoring model using Hirevix. AI & Python.</div>
                 </div>
                 <div className="p-4 rounded-2xl border border-[#27272A]" style={{ background: "#0B0B0B" }}>
                   <div className="text-xs font-bold text-white">Real-Time Analytics Dashboard</div>
-                  <div className="text-[11px] text-zinc-400 mt-1">Created live metrics monitoring platform in React & WebSockets.</div>
+                  <div className="text-[11px] text-[#7E778B] mt-1">Created live metrics monitoring platform in React & WebSockets.</div>
                 </div>
               </div>
             </div>
@@ -696,11 +696,11 @@ export default function HirevixLuxuryDashboard({
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-white">5-Year Career Progression Path</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Predictive milestone steps from current candidate to lead architect.</p>
+                  <p className="text-xs text-[#7E778B] mt-1">Predictive milestone steps from current candidate to lead architect.</p>
                 </div>
                 <Link
                   href="/career-path"
-                  className="py-2.5 px-5 rounded-2xl text-xs font-bold text-white bg-[#6D0F2A] hover:bg-[#8F193C] transition-all no-underline shadow-glow inline-flex items-center gap-2"
+                  className="py-2.5 px-5 rounded-2xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#8F193C] transition-all no-underline shadow-glow inline-flex items-center gap-2"
                 >
                   <TrendingUp size={14} /> Open Full Dedicated Career Path Page →
                 </Link>
@@ -709,7 +709,7 @@ export default function HirevixLuxuryDashboard({
               <div className="grid md:grid-cols-5 gap-3">
                 {(data.career_path || ["Current Candidate", "AI Engineer", "ML Engineer", "Senior AI Engineer", "AI Architect"]).map((step, i) => (
                   <div key={step} className="p-4 rounded-2xl border border-[#27272A] text-center" style={{ background: "#0B0B0B" }}>
-                    <div className="w-7 h-7 rounded-full bg-[#6D0F2A] text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">
+                    <div className="w-7 h-7 rounded-full bg-[#5F4A8B] text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">
                       {i + 1}
                     </div>
                     <div className="text-xs font-bold text-white">{step}</div>
@@ -725,11 +725,11 @@ export default function HirevixLuxuryDashboard({
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-white">🎯 AI Interview Preparation Section</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Targeted question banks generated for your profile.</p>
+                  <p className="text-xs text-[#7E778B] mt-1">Targeted question banks generated for your profile.</p>
                 </div>
                 <Link
                   href="/features/interview-arena"
-                  className="py-2.5 px-5 rounded-2xl text-xs font-bold text-white bg-[#6D0F2A] hover:bg-[#8F193C] transition-all no-underline shadow-glow"
+                  className="py-2.5 px-5 rounded-2xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#8F193C] transition-all no-underline shadow-glow"
                 >
                   Start Live Voice Practice →
                 </Link>
@@ -748,7 +748,7 @@ export default function HirevixLuxuryDashboard({
                     key={cat.id}
                     onClick={() => setActiveQuestionCat(cat.id as any)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer ${
-                      activeQuestionCat === cat.id ? "bg-[#6D0F2A] text-white border-burgundy-light shadow-glow" : "bg-[#0B0B0B] text-zinc-400 border-[#27272A]"
+                      activeQuestionCat === cat.id ? "bg-[#5F4A8B] text-white border-burgundy-light shadow-glow" : "bg-[#0B0B0B] text-[#7E778B] border-[#27272A]"
                     }`}
                   >
                     {cat.label}
@@ -776,11 +776,11 @@ export default function HirevixLuxuryDashboard({
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-white">Global Job Matching & Listings</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Live job postings semantic matched against your resume credentials.</p>
+                  <p className="text-xs text-[#7E778B] mt-1">Live job postings semantic matched against your resume credentials.</p>
                 </div>
                 <Link
                   href="/global-jobs"
-                  className="py-2.5 px-5 rounded-2xl text-xs font-bold text-white bg-[#6D0F2A] hover:bg-[#8F193C] transition-all no-underline shadow-glow inline-flex items-center gap-2"
+                  className="py-2.5 px-5 rounded-2xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#8F193C] transition-all no-underline shadow-glow inline-flex items-center gap-2"
                 >
                   <Globe size={14} /> Open Full Global Job Board →
                 </Link>
@@ -795,7 +795,7 @@ export default function HirevixLuxuryDashboard({
                   <div key={j.role} className="p-4 rounded-2xl border border-[#27272A] flex justify-between items-center" style={{ background: "#0B0B0B" }}>
                     <div>
                       <div className="text-xs font-bold text-white">{j.role}</div>
-                      <div className="text-[10px] text-zinc-500">{j.company} · {j.salary}</div>
+                      <div className="text-[10px] text-[#7E778B]">{j.company} · {j.salary}</div>
                     </div>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">
                       {j.match}%
@@ -817,7 +817,7 @@ export default function HirevixLuxuryDashboard({
                     setCopiedText(true);
                     setTimeout(() => setCopiedText(false), 2000);
                   }}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#6D0F2A] border-none cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#5F4A8B] border-none cursor-pointer flex items-center gap-1.5"
                 >
                   {copiedText ? <Check size={12} /> : <Copy size={12} />}
                   {copiedText ? "Copied" : "Copy Preset"}
@@ -841,7 +841,7 @@ export default function HirevixLuxuryDashboard({
                   { label: "Interview Loops", val: "Top 5%" },
                 ].map(a => (
                   <div key={a.label} className="p-4 rounded-2xl border border-[#27272A] text-center" style={{ background: "#0B0B0B" }}>
-                    <div className="text-[10px] text-zinc-500 font-mono uppercase">{a.label}</div>
+                    <div className="text-[10px] text-[#7E778B] font-mono uppercase">{a.label}</div>
                     <div className="text-xl font-black text-white font-mono mt-1">{a.val}</div>
                   </div>
                 ))}
@@ -857,9 +857,9 @@ export default function HirevixLuxuryDashboard({
         <div className="p-6 rounded-3xl border border-[#27272A] flex flex-col sm:flex-row items-center justify-between gap-4" style={{ background: "#141414" }}>
           <div>
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles size={16} style={{ color: "#3D66A8" }} /> Ready for the next stage in your career?
+              <Sparkles size={16} style={{ color: "#5F4A8B" }} /> Ready for the next stage in your career?
             </h4>
-            <p className="text-xs text-zinc-400 mt-0.5">Explore full career progression maps or apply directly to verified job postings.</p>
+            <p className="text-xs text-[#7E778B] mt-0.5">Explore full career progression maps or apply directly to verified job postings.</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -869,14 +869,14 @@ export default function HirevixLuxuryDashboard({
               className="py-3 px-6 rounded-2xl text-xs font-bold text-white border border-[#27272A] hover:border-zinc-500 transition-all no-underline text-center flex items-center gap-2"
               style={{ background: "#0B0B0B" }}
             >
-              <TrendingUp size={14} style={{ color: "#3D66A8" }} /> Go to Dedicated Career Path →
+              <TrendingUp size={14} style={{ color: "#5F4A8B" }} /> Go to Dedicated Career Path →
             </Link>
 
             {/* Job Redirect Button */}
             <Link
               href="/global-jobs"
               className="py-3 px-6 rounded-2xl text-xs font-bold text-white transition-all no-underline text-center flex items-center gap-2 shadow-glow"
-              style={{ background: "linear-gradient(135deg, #6D0F2A, #8F193C)" }}
+              style={{ background: "linear-gradient(135deg, #5F4A8B, #8F193C)" }}
             >
               <Globe size={14} /> Go to Global Job Board →
             </Link>

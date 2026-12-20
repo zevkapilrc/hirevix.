@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -127,27 +127,27 @@ export function CareerBranchSimulator({
   const branch = BRANCHES.find((b) => b.id === selectedBranchId) || BRANCHES[0];
 
   return (
-    <div className="relative rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 text-[#120D2B] overflow-hidden shadow-md space-y-8">
+    <div className="relative rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-10 text-[#28252D] overflow-hidden shadow-md space-y-8">
       
       {/* Background Subtle Radial Glow */}
       <div className="absolute top-0 left-1/3 w-96 h-96 bg-rose-100/50 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#17143F] text-xs font-mono font-bold uppercase tracking-wider mb-2">
-            <Sparkles size={13} className="text-[#17143F]" />
-            <span>HYREVIX SIGNATURE ENGINE</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#28252D] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <Sparkles size={13} className="text-[#28252D]" />
+            <span>Hirevix. SIGNATURE ENGINE</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#120D2B]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#28252D]">
             Career Branch Simulator
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#7E778B] mt-1 max-w-2xl">
             Simulate and compare multiple alternative futures in real-time. See how your roadmap, skill requirements, compensation, and readiness scores instantly recalibrate for each direction.
           </p>
         </div>
 
-        <div className="text-right font-mono text-xs text-slate-500 hidden md:block">
+        <div className="text-right font-mono text-xs text-[#7E778B] hidden md:block">
           Select a branch to test:
         </div>
       </div>
@@ -162,18 +162,18 @@ export function CareerBranchSimulator({
               onClick={() => setSelectedBranchId(b.id)}
               className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                 isSelected
-                  ? "bg-rose-50/90 border-2 border-[#6941F5] shadow-md scale-[1.02]"
-                  : "bg-slate-50 border-slate-200 hover:bg-white hover:border-slate-300"
+                  ? "bg-rose-50/90 border-2 border-[#5F4A8B] shadow-md scale-[1.02]"
+                  : "bg-[#FFFFFF] border-[#E6E1EC] hover:bg-[#FFFFFF] hover:border-[#E6E1EC]"
               }`}
             >
               <div className="flex items-center justify-between text-[11px] font-mono">
-                <span className={isSelected ? "text-[#17143F] font-bold" : "text-slate-500"}>
+                <span className={isSelected ? "text-[#28252D] font-bold" : "text-[#7E778B]"}>
                   {b.fitScore}% Fit
                 </span>
-                {isSelected && <span className="h-2 w-2 rounded-full bg-[#6941F5] animate-pulse"></span>}
+                {isSelected && <span className="h-2 w-2 rounded-full bg-[#5F4A8B] animate-pulse"></span>}
               </div>
-              <div className="font-bold text-sm text-slate-900">{b.role}</div>
-              <div className="text-[10px] font-mono text-emerald-700 font-bold">
+              <div className="font-bold text-sm text-[#28252D]">{b.role}</div>
+              <div className="text-[10px] font-mono text-[#287A55] font-bold">
                 {b.salaryRangeIndia}
               </div>
             </button>
@@ -182,60 +182,60 @@ export function CareerBranchSimulator({
       </div>
 
       {/* Dynamic Simulated Branch Panel */}
-      <div className="relative z-10 p-6 sm:p-8 rounded-3xl bg-slate-50/70 border border-slate-200 space-y-6">
+      <div className="relative z-10 p-6 sm:p-8 rounded-3xl bg-slate-50/70 border border-[#E6E1EC] space-y-6">
         
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-200 pb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#E6E1EC] pb-6">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-rose-50 text-[#17143F] border border-rose-200">
+              <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#FDF0F0] text-[#28252D] border border-[#F2D2D2]/50">
                 SIMULATED TRAJECTORY
               </span>
-              <span className="text-xs font-mono text-slate-500">{branch.hiringDemand} Demand</span>
+              <span className="text-xs font-mono text-[#7E778B]">{branch.hiringDemand} Demand</span>
             </div>
-            <h3 className="text-2xl font-extrabold text-slate-900">{branch.role}</h3>
-            <p className="text-xs text-slate-600 max-w-2xl">{branch.tagline}</p>
+            <h3 className="text-2xl font-extrabold text-[#28252D]">{branch.role}</h3>
+            <p className="text-xs text-[#7E778B] max-w-2xl">{branch.tagline}</p>
           </div>
 
           {/* Readiness Shift Gauge */}
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 flex items-center gap-4 shrink-0 font-mono shadow-xs">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center gap-4 shrink-0 font-mono shadow-xs">
             <div>
-              <span className="text-[10px] text-slate-500 uppercase block font-bold">Job Readiness Shift</span>
+              <span className="text-[10px] text-[#7E778B] uppercase block font-bold">Job Readiness Shift</span>
               <div className="flex items-center gap-2 mt-0.5">
-                <span className="text-lg text-slate-500 font-bold">{branch.initialReadiness}%</span>
-                <span className="text-emerald-700 font-extrabold">→ {branch.postUpskillReadiness}%</span>
+                <span className="text-lg text-[#7E778B] font-bold">{branch.initialReadiness}%</span>
+                <span className="text-[#287A55] font-extrabold">→ {branch.postUpskillReadiness}%</span>
               </div>
             </div>
-            <div className="w-[1px] h-10 bg-slate-200" />
+            <div className="w-[1px] h-10 bg-[#E6E1EC]" />
             <div>
-              <span className="text-[10px] text-slate-500 uppercase block font-bold">Est. Upskill Time</span>
-              <span className="text-sm font-bold text-[#17143F] block mt-0.5">{branch.timeToReady}</span>
+              <span className="text-[10px] text-[#7E778B] uppercase block font-bold">Est. Upskill Time</span>
+              <span className="text-sm font-bold text-[#28252D] block mt-0.5">{branch.timeToReady}</span>
             </div>
           </div>
         </div>
 
         {/* 4-Column Metric Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1 shadow-2xs">
-            <span className="text-[10px] text-slate-500 uppercase font-bold">India Compensation</span>
-            <div className="text-base font-extrabold text-emerald-700">{branch.salaryRangeIndia}</div>
-            <span className="text-[10px] text-slate-500">US: {branch.salaryRangeUS}</span>
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 shadow-2xs">
+            <span className="text-[10px] text-[#7E778B] uppercase font-bold">India Compensation</span>
+            <div className="text-base font-extrabold text-[#287A55]">{branch.salaryRangeIndia}</div>
+            <span className="text-[10px] text-[#7E778B]">US: {branch.salaryRangeUS}</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1 shadow-2xs">
-            <span className="text-[10px] text-slate-500 uppercase font-bold">Market Competition</span>
-            <div className="text-base font-extrabold text-slate-900">Moderate (42%)</div>
-            <span className="text-[10px] text-emerald-700 font-bold">High hiring velocity</span>
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 shadow-2xs">
+            <span className="text-[10px] text-[#7E778B] uppercase font-bold">Market Competition</span>
+            <div className="text-base font-extrabold text-[#28252D]">Moderate (42%)</div>
+            <span className="text-[10px] text-[#287A55] font-bold">High hiring velocity</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1 shadow-2xs">
-            <span className="text-[10px] text-slate-500 uppercase font-bold">AI Automation Risk</span>
-            <div className="text-base font-extrabold text-indigo-700">{branch.automationRisk}</div>
-            <span className="text-[10px] text-slate-500">Core architectural role</span>
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 shadow-2xs">
+            <span className="text-[10px] text-[#7E778B] uppercase font-bold">AI Automation Risk</span>
+            <div className="text-base font-extrabold text-[#5F4A8B]">{branch.automationRisk}</div>
+            <span className="text-[10px] text-[#7E778B]">Core architectural role</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1 shadow-2xs">
-            <span className="text-[10px] text-slate-500 uppercase font-bold">Candidate Advantage</span>
-            <div className="text-xs font-bold text-[#17143F] leading-snug">{branch.primaryAdvantage}</div>
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 shadow-2xs">
+            <span className="text-[10px] text-[#7E778B] uppercase font-bold">Candidate Advantage</span>
+            <div className="text-xs font-bold text-[#28252D] leading-snug">{branch.primaryAdvantage}</div>
           </div>
         </div>
 
@@ -243,16 +243,16 @@ export function CareerBranchSimulator({
         <div className="grid md:grid-cols-2 gap-6 pt-2 font-mono text-xs">
           
           {/* Matched Skills */}
-          <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
-            <div className="flex items-center justify-between text-emerald-800 font-bold">
+          <div className="p-5 rounded-2xl bg-emerald-50/70 border border-[#CBE3D6] space-y-3">
+            <div className="flex items-center justify-between text-[#287A55] font-bold">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={15} /> Skills You Already Have ({branch.matchedSkills.length})
               </span>
-              <span className="text-[10px] bg-emerald-100 px-2 py-0.5 rounded border border-emerald-200">Verified</span>
+              <span className="text-[10px] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6]">Verified</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {branch.matchedSkills.map((s) => (
-                <span key={s} className="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800 text-[11px] font-bold shadow-2xs">
+                <span key={s} className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#CBE3D6] text-[#287A55] text-[11px] font-bold shadow-2xs">
                   ✓ {s}
                 </span>
               ))}
@@ -260,16 +260,16 @@ export function CareerBranchSimulator({
           </div>
 
           {/* Missing Skills */}
-          <div className="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
-            <div className="flex items-center justify-between text-rose-800 font-bold">
+          <div className="p-5 rounded-2xl bg-rose-50/70 border border-[#F2D2D2]/50 space-y-3">
+            <div className="flex items-center justify-between text-[#B74747] font-bold">
               <span className="flex items-center gap-1.5">
                 <Circle size={15} /> Skills You Need to Acquire ({branch.missingSkills.length})
               </span>
-              <span className="text-[10px] bg-rose-100 px-2 py-0.5 rounded border border-rose-200">Required</span>
+              <span className="text-[10px] bg-[#FDF0F0] px-2 py-0.5 rounded border border-[#F2D2D2]/50">Required</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {branch.missingSkills.map((s) => (
-                <span key={s} className="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-800 text-[11px] font-bold shadow-2xs">
+                <span key={s} className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#F2D2D2]/50 text-[#B74747] text-[11px] font-bold shadow-2xs">
                   ○ {s}
                 </span>
               ))}
@@ -279,17 +279,17 @@ export function CareerBranchSimulator({
         </div>
 
         {/* Project to Build for this branch */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1 text-xs">
-            <span className="text-[10px] font-mono text-amber-700 uppercase font-bold">Recommended Keystone Project</span>
-            <div className="font-bold text-slate-900 text-sm">{branch.recommendedProject}</div>
-            <p className="text-slate-600 text-[11px]">Building this single project validates all {branch.missingSkills.length} missing skill gaps simultaneously on your resume.</p>
+            <span className="text-[10px] font-mono text-[#5F4A8B] uppercase font-bold">Recommended Keystone Project</span>
+            <div className="font-bold text-[#28252D] text-sm">{branch.recommendedProject}</div>
+            <p className="text-[#7E778B] text-[11px]">Building this single project validates all {branch.missingSkills.length} missing skill gaps simultaneously on your resume.</p>
           </div>
 
           {/* Action to adopt this direction */}
           <button
             onClick={() => onSelectRole(branch.role)}
-            className="px-6 py-3 rounded-xl text-xs font-mono font-bold text-white bg-gradient-to-r from-[#1B1535] to-[#DC2626] hover:from-[#B42318] hover:to-[#F43F5E] shadow-md shadow-rose-900/20 cursor-pointer flex items-center justify-center gap-2 shrink-0 transition-all"
+            className="px-6 py-3 rounded-xl text-xs font-mono font-bold text-white bg-gradient-to-r from-[#000000] to-[#DC2626] hover:from-[#B42318] hover:to-[#F43F5E] shadow-md shadow-rose-900/20 cursor-pointer flex items-center justify-center gap-2 shrink-0 transition-all"
           >
             <Target size={14} />
             <span>Adopt {branch.role} Path →</span>

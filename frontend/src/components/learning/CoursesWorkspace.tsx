@@ -65,7 +65,7 @@ export function CoursesWorkspace() {
   const initialCategory = searchParams?.get("category");
   const initialAccessType = searchParams?.get("access_type");
   const initialDifficulty = searchParams?.get("difficulty");
-  const initialSearch = searchParams?.get("search");
+  const initialSearch = searchParams?.get("search") || searchParams?.get("q");
 
   const [searchQuery, setSearchQuery] = useState(initialSearch || "");
   const [selectedCategory, setSelectedCategory] = useState(
@@ -87,7 +87,7 @@ export function CoursesWorkspace() {
     const cat = searchParams?.get("category");
     const acc = searchParams?.get("access_type");
     const diff = searchParams?.get("difficulty");
-    const q = searchParams?.get("search");
+    const q = searchParams?.get("search") || searchParams?.get("q");
     if (cat && CATEGORIES.includes(cat)) {
       setSelectedCategory(cat);
       setCurrentPage(1);
@@ -177,27 +177,27 @@ export function CoursesWorkspace() {
       <LearningHubNav activeTab="courses" />
 
       {/* ── 02. HEADER BANNER ── */}
-      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+      <section className="relative isolate overflow-hidden bg-surface rounded-[24px] border border-line p-6 sm:p-10 shadow-level-1">
         <HomeHeroBackdrop />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-3xl space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#E8DFF0] px-3 py-1 rounded-full border border-[#E6E1EC]/35 inline-block">
               Verified Global Course Catalog
             </span>
-            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
+            <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
               Structured Courses from World-Class Providers
             </h1>
-            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+            <p className="text-xs sm:text-sm text-ink-600 leading-relaxed m-0">
               Explore 125+ verified curriculums across 8 engineering &amp; business domains from Harvard, MIT, Google, Microsoft, DeepLearning.AI, and freeCodeCamp.
             </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="px-4 py-3 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center">
-              <span className="text-xl font-bold font-['Satoshi'] text-[#6941F5] block">
+            <div className="px-5 py-3.5 rounded-2xl bg-dark-dotted text-white border border-white/15 text-center shadow-level-2">
+              <span className="text-xl font-bold font-display text-white block tabular-nums">
                 {totalCount}
               </span>
-              <span className="text-[10px] font-semibold text-[#51607A] uppercase tracking-wider">
+              <span className="text-[10px] font-mono font-semibold text-primary-300 uppercase tracking-wider">
                 Verified Courses
               </span>
             </div>
@@ -206,12 +206,12 @@ export function CoursesWorkspace() {
       </section>
 
       {/* ── 03. FILTER & SEARCH TOOLBAR ── */}
-      <div className="bg-white rounded-[24px] border border-[#E9E2FF] p-5 shadow-xs space-y-4">
+      <div className="bg-surface rounded-[20px] border border-line p-5 shadow-level-1 space-y-4">
         {/* Top search & dropdown row */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Search Box */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search across 125+ courses by title, skill, or provider (e.g. PyTorch, Next.js, Docker, Harvard)..."
@@ -220,14 +220,14 @@ export function CoursesWorkspace() {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#1B1535] placeholder-[#51607A]/60 focus:outline-none focus:bg-white focus:border-[#6941F5] transition"
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-subtle border border-line rounded-xl text-ink-950 placeholder-ink-400 focus:outline-none focus:bg-surface focus:border-primary-600 transition"
             />
           </div>
 
           {/* Quick Filters */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Access Type Pills */}
-            <div className="flex items-center gap-1 bg-[#FAF8FF] p-1 rounded-xl border border-[#E9E2FF]">
+            <div className="flex items-center gap-1 bg-subtle p-1 rounded-xl border border-line">
               {ACCESS_TYPES.map((type) => (
                 <button
                   key={type.value}
@@ -235,10 +235,10 @@ export function CoursesWorkspace() {
                     setSelectedAccessType(type.value);
                     setCurrentPage(1);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                     selectedAccessType === type.value
-                      ? "bg-[#6941F5] text-white shadow-xs"
-                      : "text-[#51607A] hover:text-[#1B1535]"
+                      ? "bg-primary-600 text-white shadow-xs"
+                      : "text-ink-600 hover:text-ink-950"
                   }`}
                 >
                   {type.label}
@@ -253,7 +253,7 @@ export function CoursesWorkspace() {
                 setSelectedDifficulty(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 text-xs font-semibold bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#1B1535] focus:outline-none focus:border-[#6941F5]"
+              className="px-3 py-2 text-xs font-semibold bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
             >
               {DIFFICULTIES.map((d) => (
                 <option key={d} value={d}>
@@ -266,7 +266,7 @@ export function CoursesWorkspace() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-2 text-xs font-semibold bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#1B1535] focus:outline-none focus:border-[#6941F5]"
+              className="px-3 py-2 text-xs font-semibold bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
             >
               <option value="popular">Most Popular</option>
               <option value="rating">Highest Rated</option>
@@ -288,8 +288,8 @@ export function CoursesWorkspace() {
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${
                   isSelected
-                    ? "bg-[#1B1535] text-white shadow-xs"
-                    : "bg-[#FAF8FF] text-[#51607A] hover:text-[#1B1535] border border-[#E9E2FF]"
+                    ? "bg-[#5F4A8B] text-white shadow-xs"
+                    : "bg-[#FFFFFF] text-[#575163] hover:text-[#28252D] border border-[#E6E1EC]"
                 }`}
               >
                 {cat}
@@ -301,22 +301,22 @@ export function CoursesWorkspace() {
 
       {/* ── 04. COURSE CARDS GRID ── */}
       {loading ? (
-        <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-16 text-center space-y-3">
-          <div className="w-8 h-8 border-2 border-[#6941F5] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs text-[#51607A] font-mono">Loading verified courses...</p>
+        <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-16 text-center space-y-3">
+          <div className="w-8 h-8 border-2 border-[#5F4A8B] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs text-[#575163] font-mono">Loading verified courses...</p>
         </div>
       ) : courses.length === 0 ? (
-        <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-12 text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center mx-auto text-[#6941F5]">
+        <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-12 text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center mx-auto text-[#5F4A8B]">
             <BookOpen className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-[#1B1535]">No courses found</h3>
-          <p className="text-xs text-[#51607A] max-w-sm mx-auto">
+          <h3 className="text-base font-bold text-[#28252D]">No courses found</h3>
+          <p className="text-xs text-[#575163] max-w-sm mx-auto">
             No course matches your current filter combination. Try resetting your search or filters.
           </p>
           <button
             onClick={handleResetFilters}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-[#6941F5] bg-[#6941F5]/10 hover:bg-[#6941F5]/15 transition"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[#5F4A8B] bg-[#5F4A8B]/10 hover:bg-[#392A59]/15 transition"
           >
             Reset All Filters
           </button>
@@ -332,19 +332,19 @@ export function CoursesWorkspace() {
             return (
               <div
                 key={course.id}
-                className="bg-white rounded-[24px] border border-[#E9E2FF] p-6 hover:shadow-md transition-all flex flex-col justify-between group relative overflow-hidden"
+                className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] p-6 hover:shadow-md transition-all flex flex-col justify-between group relative overflow-hidden"
               >
                 <div className="space-y-3">
                   {/* Provider & Access Badge */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-[#6941F5] bg-[#6941F5]/10 px-2.5 py-0.5 rounded-full truncate">
+                    <span className="text-[11px] font-semibold text-[#5F4A8B] bg-[#5F4A8B]/10 px-2.5 py-0.5 rounded-full truncate">
                       {course.provider}
                     </span>
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0 ${
                         isFree
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-blue-50 text-blue-700 border border-blue-200"
+                          ? "bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]"
+                          : "bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC]"
                       }`}
                     >
                       {accessTypeLabel}
@@ -354,13 +354,13 @@ export function CoursesWorkspace() {
                   {/* Course Title */}
                   <h3
                     onClick={() => setSelectedCourseModal(course)}
-                    className="text-base font-bold font-['Satoshi'] text-[#1B1535] group-hover:text-[#6941F5] transition cursor-pointer line-clamp-2 leading-snug"
+                    className="text-base font-bold font-display text-[#28252D] group-hover:text-[#5F4A8B] transition cursor-pointer line-clamp-2 leading-snug"
                   >
                     {course.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs text-[#51607A] line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#575163] line-clamp-2 leading-relaxed">
                     {course.description}
                   </p>
 
@@ -369,13 +369,13 @@ export function CoursesWorkspace() {
                     {course.skills.slice(0, 3).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-medium text-[#51607A]"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-medium text-[#575163]"
                       >
                         {skill}
                       </span>
                     ))}
                     {course.skills.length > 3 && (
-                      <span className="text-[10px] text-[#51607A] font-semibold">
+                      <span className="text-[10px] text-[#575163] font-semibold">
                         +{course.skills.length - 3}
                       </span>
                     )}
@@ -383,13 +383,13 @@ export function CoursesWorkspace() {
                 </div>
 
                 {/* Card Footer */}
-                <div className="pt-5 mt-4 border-t border-[#E9E2FF]/80 space-y-3">
+                <div className="pt-5 mt-4 border-t border-[#E6E1EC]/80 space-y-3">
                   {/* Meta metrics */}
-                  <div className="flex items-center justify-between text-[11px] text-[#51607A]">
+                  <div className="flex items-center justify-between text-[11px] text-[#575163]">
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#6941F5]" /> {course.duration}
+                      <Clock className="w-3.5 h-3.5 text-[#5F4A8B]" /> {course.duration}
                     </span>
-                    <span className="flex items-center gap-1 font-semibold text-[#1B1535]">
+                    <span className="flex items-center gap-1 font-semibold text-[#28252D]">
                       <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />{" "}
                       {course.rating || 4.9}
                     </span>
@@ -402,7 +402,7 @@ export function CoursesWorkspace() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSelectedCourseModal(course)}
-                      className="flex-1 py-2 px-3 rounded-xl bg-[#FAF8FF] hover:bg-[#6941F5]/10 border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:text-[#6941F5] transition text-center"
+                      className="flex-1 py-2 px-3 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-xs font-bold text-[#28252D] hover:text-[#5F4A8B] transition text-center"
                     >
                       View Syllabus
                     </button>
@@ -410,7 +410,7 @@ export function CoursesWorkspace() {
                     {course.has_first_party_player ? (
                       <button
                         onClick={() => setPlayerCourse(course)}
-                        className="py-2 px-3.5 rounded-xl bg-[#6941F5] hover:bg-[#5835D4] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5"
+                        className="py-2 px-3.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5"
                       >
                         <Play className="w-3 h-3 fill-white" /> Learn
                       </button>
@@ -419,7 +419,7 @@ export function CoursesWorkspace() {
                         href={course.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="py-2 px-3.5 rounded-xl bg-[#1B1535] hover:bg-black text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 no-underline"
+                        className="py-2 px-3.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 no-underline"
                       >
                         <ExternalLink className="w-3 h-3" /> Enroll
                       </a>
@@ -434,13 +434,13 @@ export function CoursesWorkspace() {
                       }}
                       className={`p-2 rounded-xl border transition ${
                         isSaved
-                          ? "bg-[#6941F5]/10 border-[#6941F5] text-[#6941F5]"
-                          : "border-[#E9E2FF] text-[#51607A] hover:text-[#1B1535] hover:bg-[#FAF8FF]"
+                          ? "bg-[#5F4A8B]/10 border-[#5F4A8B] text-[#5F4A8B]"
+                          : "border-[#E6E1EC] text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2]"
                       }`}
                       aria-label="Bookmark Course"
                     >
                       <Bookmark
-                        className={`w-4 h-4 ${isSaved ? "fill-[#6941F5]" : ""}`}
+                        className={`w-4 h-4 ${isSaved ? "fill-[#5F4A8B]" : ""}`}
                       />
                     </button>
                   </div>
@@ -453,21 +453,21 @@ export function CoursesWorkspace() {
 
       {/* ── 05. PAGINATION ── */}
       {totalPages > 1 && (
-        <div className="bg-white rounded-[20px] border border-[#E9E2FF] p-4 flex items-center justify-between">
+        <div className="bg-[#FFFFFF] rounded-[20px] border border-[#E6E1EC] p-4 flex items-center justify-between">
           <button
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-[#51607A] hover:text-[#1B1535] bg-[#FAF8FF] border border-[#E9E2FF] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[#575163] hover:text-[#28252D] bg-[#FFFFFF] border border-[#E6E1EC] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1"
           >
             <ChevronLeft className="w-4 h-4" /> Previous
           </button>
-          <span className="text-xs font-semibold text-[#51607A]">
+          <span className="text-xs font-semibold text-[#575163]">
             Page {currentPage} of {totalPages} ({totalCount} total courses)
           </span>
           <button
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-[#51607A] hover:text-[#1B1535] bg-[#FAF8FF] border border-[#E9E2FF] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[#575163] hover:text-[#28252D] bg-[#FFFFFF] border border-[#E6E1EC] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1"
           >
             Next <ChevronRight className="w-4 h-4" />
           </button>
@@ -476,49 +476,66 @@ export function CoursesWorkspace() {
 
       {/* ── 06. COURSE DETAIL & SYLLABUS MODAL ── */}
       {selectedCourseModal && (
-        <div className="fixed inset-0 z-50 bg-[#120D2B]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar font-sans">
-            <div className="flex items-start justify-between pb-4 border-b border-[#E9E2FF] gap-4">
-              <div>
-                <span className="text-[11px] font-bold text-[#6941F5] uppercase tracking-wider bg-[#6941F5]/10 px-2.5 py-0.5 rounded-full">
+        <div
+          className="fixed inset-0 z-[1050] bg-[#141218]/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-6 animate-in fade-in duration-200 overscroll-contain"
+          onClick={() => setSelectedCourseModal(null)}
+        >
+          <div
+            className="bg-[#FFFFFF] rounded-t-[24px] sm:rounded-[28px] border border-[#E6E1EC] max-w-2xl w-full shadow-2xl max-h-[90dvh] flex flex-col overflow-hidden font-sans"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Mobile Drag Handle */}
+            <div className="sm:hidden pt-2.5 pb-1 flex justify-center bg-white shrink-0">
+              <div className="w-10 h-1 rounded-full bg-[#D9CEE6]" />
+            </div>
+
+            {/* Sticky Header */}
+            <div className="px-5 sm:px-7 py-4 border-b border-[#E6E1EC] bg-white flex items-start justify-between gap-3 shrink-0">
+              <div className="min-w-0">
+                <span className="inline-flex text-[10px] sm:text-[11px] font-bold text-[#6D44B8] uppercase tracking-wider bg-[#EEE8FA] px-2.5 py-0.5 rounded-full">
                   {selectedCourseModal.provider}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold font-['Satoshi'] text-[#1B1535] mt-1.5">
+                <h3 className="text-lg sm:text-2xl font-bold font-heading text-[#28252D] mt-1.5 leading-snug m-0">
                   {selectedCourseModal.title}
                 </h3>
-                <div className="flex items-center gap-3 text-xs text-[#51607A] mt-1">
-                  <span className="flex items-center gap-1 font-semibold text-[#1B1535]">
-                    <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />{" "}
+                <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-[#575163] mt-2">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#E6E1EC] font-semibold text-[#28252D]">
+                    <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
                     {selectedCourseModal.rating || 4.9}
                   </span>
-                  <span>•</span>
-                  <span>{selectedCourseModal.duration}</span>
-                  <span>•</span>
-                  <span className="capitalize">{selectedCourseModal.difficulty}</span>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#E6E1EC]">
+                    {selectedCourseModal.duration}
+                  </span>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#E6E1EC] capitalize">
+                    {selectedCourseModal.difficulty}
+                  </span>
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedCourseModal(null)}
-                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#1B1535] transition"
+                aria-label="Close syllabus"
+                className="w-9 h-9 flex items-center justify-center rounded-xl border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] transition shrink-0 cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-4 text-xs sm:text-sm text-[#51607A] leading-relaxed">
+            {/* Scrollable Syllabus Content */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-7 py-5 space-y-5 text-xs sm:text-sm text-[#575163] leading-relaxed custom-scrollbar">
               <div>
-                <strong className="text-[#1B1535] font-bold block mb-1">
-                  Course Overview:
+                <strong className="text-[#28252D] font-bold block mb-1.5 text-xs uppercase tracking-wider">
+                  Course Overview
                 </strong>
-                <p>{selectedCourseModal.description}</p>
+                <p className="m-0">{selectedCourseModal.description}</p>
               </div>
 
               {selectedCourseModal.objectives && (
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2">
-                  <strong className="text-[#6941F5] font-bold block">
-                    What You&apos;ll Learn:
+                <div className="p-4 rounded-2xl bg-[#EEE8FA]/45 border border-[#D9CEE6] space-y-2">
+                  <strong className="text-[#6D44B8] font-bold block text-xs uppercase tracking-wider">
+                    What You&apos;ll Learn
                   </strong>
-                  <ul className="list-disc list-inside space-y-1 text-xs text-[#51607A]">
+                  <ul className="space-y-1.5 text-xs text-[#28252D] m-0 pl-4 list-disc">
                     {selectedCourseModal.objectives.map((obj, i) => (
                       <li key={i}>{obj}</li>
                     ))}
@@ -528,27 +545,37 @@ export function CoursesWorkspace() {
 
               {/* Syllabus Outline */}
               {selectedCourseModal.curriculum && (
-                <div className="space-y-2">
-                  <strong className="text-[#1B1535] font-bold block">
-                    Syllabus Outline:
-                  </strong>
-                  <div className="space-y-2">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <strong className="text-[#28252D] font-bold text-xs uppercase tracking-wider">
+                      Syllabus Outline
+                    </strong>
+                    <span className="text-[11px] font-mono text-[#7E778B]">
+                      {selectedCourseModal.curriculum.length} modules
+                    </span>
+                  </div>
+                  <div className="space-y-2.5">
                     {selectedCourseModal.curriculum.map((sec, sIdx) => (
                       <div
                         key={sIdx}
-                        className="p-3.5 rounded-xl border border-[#E9E2FF] bg-white space-y-1.5"
+                        className="rounded-2xl border border-[#E6E1EC] bg-[#FAF8F5] overflow-hidden"
                       >
-                        <h4 className="text-xs font-bold text-[#1B1535]">
-                          {sec.section}
-                        </h4>
-                        <div className="space-y-1 pl-3 text-xs text-[#51607A]">
+                        <div className="px-4 py-2.5 bg-white border-b border-[#E6E1EC] flex items-center justify-between gap-2">
+                          <h4 className="text-xs font-bold text-[#28252D] m-0 truncate">
+                            {sec.section}
+                          </h4>
+                          <span className="text-[10px] font-mono text-[#6D44B8] bg-[#EEE8FA] px-2 py-0.5 rounded-full shrink-0">
+                            {sec.lessons.length} lessons
+                          </span>
+                        </div>
+                        <div className="divide-y divide-[#E6E1EC]/70">
                           {sec.lessons.map((les, lIdx) => (
                             <div
                               key={lIdx}
-                              className="flex items-center justify-between"
+                              className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-[#575163]"
                             >
-                              <span>{les.title}</span>
-                              <span className="text-[11px] font-mono text-[#51607A]">
+                              <span className="truncate text-[#28252D]">{les.title}</span>
+                              <span className="text-[11px] font-mono text-[#7E778B] shrink-0">
                                 {les.duration}
                               </span>
                             </div>
@@ -561,9 +588,10 @@ export function CoursesWorkspace() {
               )}
             </div>
 
-            {/* Modal Actions */}
-            <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-3">
+            {/* Sticky Bottom Modal Actions */}
+            <div className="px-5 sm:px-7 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] border-t border-[#E6E1EC] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
               <button
+                type="button"
                 onClick={() => {
                   toggleSaveResource(selectedCourseModal.id);
                   toast.success(
@@ -572,12 +600,12 @@ export function CoursesWorkspace() {
                       : "Saved to My Learning!"
                   );
                 }}
-                className="px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:border-[#6941F5] transition flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#28252D] hover:border-[#6D44B8] transition flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Bookmark
                   className={`w-4 h-4 ${
                     isResourceSaved(selectedCourseModal.id)
-                      ? "fill-[#6941F5] text-[#6941F5]"
+                      ? "fill-[#6D44B8] text-[#6D44B8]"
                       : ""
                   }`}
                 />
@@ -586,14 +614,15 @@ export function CoursesWorkspace() {
                 </span>
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="grid grid-cols-1 sm:flex items-center gap-2">
                 {selectedCourseModal.has_first_party_player && (
                   <button
+                    type="button"
                     onClick={() => {
                       setPlayerCourse(selectedCourseModal);
                       setSelectedCourseModal(null);
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5835D4] text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5"
+                    className="px-5 py-2.5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" /> Launch Player
                   </button>
@@ -603,7 +632,7 @@ export function CoursesWorkspace() {
                   href={selectedCourseModal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-xl bg-[#1B1535] hover:bg-black text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 no-underline"
+                  className="px-5 py-2.5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 no-underline"
                 >
                   <span>Open on Provider Site</span>
                   <ExternalLink className="w-3.5 h-3.5" />

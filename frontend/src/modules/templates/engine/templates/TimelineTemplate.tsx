@@ -4,11 +4,11 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary, PhotoAvatar
+  hasTraining, hasSummary, PhotoAvatar, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function TimelineTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function TimelineTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "left-bar" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -38,6 +38,7 @@ export function TimelineTemplate({ data, theme, font, spacing }: TemplateProps) 
             {info.email && <div>{info.email}</div>}
             <div>{info.phone} {info.location && `• ${info.location}`}</div>
             {info.linkedin && <div className="text-[#171717]">{info.linkedin}</div>}
+            {info.github && <div className="text-[#171717]">{info.github}</div>}
             {info.portfolio && <div style={{ color: theme.primary }}>{info.portfolio}</div>}
           </div>
         </div>
@@ -166,6 +167,14 @@ export function TimelineTemplate({ data, theme, font, spacing }: TemplateProps) 
           )}
         </div>
       </div>
+
+      <UniversalExtraSections
+        data={data}
+        theme={theme}
+        renderedSections={["summary", "experience", "skills", "education", "certifications"]}
+        headingCase={headingCase}
+        dividerStyle={dividerStyle}
+      />
     </div>
   );
 }

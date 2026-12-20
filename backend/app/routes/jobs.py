@@ -15,6 +15,7 @@ from sqlalchemy import func, desc, or_
 
 from ..database import get_db
 from ..models.application import JobApplication
+from ..core.admin_auth import AdminUserRecord, require_permission
 from ..core.entitlements import (
     resolve_user_from_request,
     get_user_subscription_status,
@@ -38,6 +39,7 @@ from ..services.jobs.job_aggregation_service import job_aggregation_service, DIS
 from ..services.jobs.personalized_job_matcher import personalized_job_matcher
 from ..services.jobs.job_explainer import job_explainer
 from ..services.jobs.apply_url_resolver import apply_url_resolver
+from ..services import master_profile_service
 
 router = APIRouter(tags=["Universal Job Match"])
 
@@ -60,8 +62,9 @@ async def get_discovery_categories():
 async def debug_jsearch_endpoint(
     q: str = Query("software", description="Search query"),
     location: str = Query("India", description="Location"),
+    admin: AdminUserRecord = Depends(require_permission("platform.overview.read")),
 ):
-    """Directly test JSearch provider and return raw & normalized counts."""
+    """Super Admin only: Directly test JSearch provider and return raw & normalized counts."""
     jobs = await jsearch_service.fetch_jobs(query=q, location=location, page=1)
     return {
         "success": len(jobs) > 0,
@@ -69,9 +72,8 @@ async def debug_jsearch_endpoint(
         "httpStatus": 200 if len(jobs) > 0 else 403,
         "rawCount": len(jobs),
         "normalizedCount": len(jobs),
-        "error": None if len(jobs) > 0 else "HTTP 403: API subscription required or rate limited on RapidAPI",
+        "error": None if len(jobs) > 0 else "Provider unavailable or rate limited",
         "keyConfigured": bool(jsearch_service.api_key),
-        "sample": jobs[0].dict() if jobs else None,
     }
 
 
@@ -79,8 +81,9 @@ async def debug_jsearch_endpoint(
 async def debug_adzuna_endpoint(
     q: str = Query("software", description="Search query"),
     location: str = Query("Chennai", description="Location"),
+    admin: AdminUserRecord = Depends(require_permission("platform.overview.read")),
 ):
-    """Directly test Adzuna provider and return raw & normalized counts."""
+    """Super Admin only: Directly test Adzuna provider and return raw & normalized counts."""
     jobs = await adzuna_service.fetch_jobs(query=q, location=location, page=1)
     return {
         "success": len(jobs) > 0,
@@ -91,9 +94,6 @@ async def debug_adzuna_endpoint(
         "error": None if len(jobs) > 0 else "Failed to retrieve from Adzuna",
         "appIdConfigured": bool(adzuna_service.app_id),
         "appKeyConfigured": bool(adzuna_service.app_key),
-        "debug_app_id": adzuna_service.app_id,
-        "debug_env_keys": [k for k in os.environ.keys() if "ADZUNA" in k or "RAPID" in k],
-        "sample": jobs[0].dict() if jobs else None,
     }
 
 
@@ -101,8 +101,9 @@ async def debug_adzuna_endpoint(
 async def debug_active_jobs_endpoint(
     q: str = Query("software", description="Search query"),
     location: str = Query("India", description="Location"),
+    admin: AdminUserRecord = Depends(require_permission("platform.overview.read")),
 ):
-    """Directly test Active Jobs DB provider and return raw & normalized counts."""
+    """Super Admin only: Directly test Active Jobs DB provider and return raw & normalized counts."""
     jobs = await active_jobs_service.fetch_jobs(query=q, location=location, page=1, limit=10)
     return {
         "success": len(jobs) > 0,
@@ -122,11 +123,12 @@ async def debug_all_endpoint(
     q: str = Query("software", description="Search query"),
     location: str = Query("All", description="Location"),
     country: Optional[str] = Query("India", description="Country"),
+    admin: AdminUserRecord = Depends(require_permission("platform.overview.read")),
 ):
-    """Directly test all 6 providers, aggregation, deduplication, and return full pipeline counts."""
-    jsearch_res = await debug_jsearch_endpoint(q=q, location=location)
-    adzuna_res = await debug_adzuna_endpoint(q=q, location=location)
-    active_res = await debug_active_jobs_endpoint(q=q, location=location)
+    """Super Admin only: Directly test all 6 providers, aggregation, deduplication, and return full pipeline counts."""
+    jsearch_res = await debug_jsearch_endpoint(q=q, location=location, admin=admin)
+    adzuna_res = await debug_adzuna_endpoint(q=q, location=location, admin=admin)
+    active_res = await debug_active_jobs_endpoint(q=q, location=location, admin=admin)
 
     # Test open free providers
     arbeitnow_jobs = await arbeitnow_service.fetch_jobs(query=q, location=location, limit=10)
@@ -252,6 +254,8 @@ async def get_personalized_recommendations(
     career_profile: Dict[str, Any] = Body(..., description="Universal Career Profile from Resume Intelligence"),
     location: Optional[str] = Body("All"),
     page: int = Body(1),
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
 ):
     """
     Primary Job Match Experience:
@@ -261,20 +265,20 @@ async def get_personalized_recommendations(
     """
     # Domain-adaptive target role resolution (never force software engineering)
     domain_default_roles = {
-        "healthcare": "Staff Nurse / Healthcare Associate",
-        "nursing": "Staff Nurse / Clinical Specialist",
-        "commerce": "Financial Analyst / Accountant",
-        "finance": "Financial Analyst / Accountant",
-        "law": "Legal Associate / Compliance Officer",
-        "agriculture": "Agronomist / Agriculture Officer",
-        "design": "UI/UX Designer / Creative Specialist",
-        "education": "Educator / Curriculum Specialist",
-        "science": "Laboratory Analyst / Research Assistant",
-        "management": "Business Analyst / Operations Associate",
-        "vocational": "Maintenance Technician / Operations Specialist",
-        "engineering_core": "Mechanical / Site Engineer",
-        "technology": "Software Engineer / Developer",
-        "general_professional": "Operations Associate / Project Coordinator",
+        "healthcare": "Staff Nurse",
+        "nursing": "Staff Nurse",
+        "commerce": "Financial Analyst",
+        "finance": "Financial Analyst",
+        "law": "Legal Associate",
+        "agriculture": "Agronomist",
+        "design": "UI UX Designer",
+        "education": "Curriculum Specialist",
+        "science": "Research Assistant",
+        "management": "Business Analyst",
+        "vocational": "Maintenance Technician",
+        "engineering_core": "Mechanical Engineer",
+        "technology": "Software Engineer",
+        "general_professional": "Operations Associate",
     }
     
     stream_key = (
@@ -287,6 +291,16 @@ async def get_personalized_recommendations(
         stream_key = stream_key.lower()
     else:
         stream_key = "general_professional"
+
+    user = resolve_user_from_request(db, authorization=authorization)
+    if user:
+        jobs_proj = master_profile_service.get_feature_projection(db, user, "jobs")
+        if not career_profile.get("target_role") and jobs_proj.get("target_roles"):
+            career_profile["target_role"] = jobs_proj["target_roles"][0]
+        if not career_profile.get("core_skills") and jobs_proj.get("skills"):
+            career_profile["core_skills"] = jobs_proj["skills"]
+        if (not location or location == "All") and jobs_proj.get("preferred_locations"):
+            location = jobs_proj["preferred_locations"][0]
 
     default_fallback_role = domain_default_roles.get(stream_key, "Operations Associate / Project Coordinator")
     candidate_target = career_profile.get("target_role") or career_profile.get("current_role") or default_fallback_role
@@ -550,6 +564,17 @@ async def save_job(
                 )
                 db.add(new_app)
             db.commit()
+            from ..services.career_os_service import CareerOSService
+            CareerOSService.record_activity(
+                db,
+                user_id=user.id,
+                event_type="job_saved",
+                source_page="jobs",
+                entity_type="job",
+                entity_id=payload.jobId,
+                title=f"Saved job: {payload.title} at {payload.company}",
+                summary=f"{payload.location} · {payload.workMode or 'Flexible'}",
+            )
     except Exception as e:
         print(f"[Save Job DB persistence error]: {e}")
         db.rollback()
@@ -585,8 +610,21 @@ async def delete_saved_job(
                 .first()
             )
             if db_job:
+                removed_title = db_job.role or "Job"
+                removed_company = db_job.company or ""
                 db.delete(db_job)
                 db.commit()
+                from ..services.career_os_service import CareerOSService
+                CareerOSService.record_activity(
+                    db,
+                    user_id=user.id,
+                    event_type="job_removed",
+                    source_page="jobs",
+                    entity_type="job",
+                    entity_id=job_id,
+                    title=f"Removed saved job: {removed_title}",
+                    summary=removed_company,
+                )
     except Exception as e:
         print(f"[Delete Saved Job DB error]: {e}")
         db.rollback()
@@ -606,13 +644,18 @@ class ApplyTrackPayload(BaseModel):
 
 
 @router.post("/track-apply")
-async def track_apply_click(payload: ApplyTrackPayload):
+async def track_apply_click(
+    payload: ApplyTrackPayload,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
     """
     Records when a user clicks 'Apply' to navigate to external provider.
-    Marks status accurately as 'Application link opened'.
-    Dispatches JOB_APPLIED event into CareerEventBus to update application momentum.
+    Marks status accurately as 'Application link opened' (never auto-marks 'Applied').
+    Dispatches JOB_APPLIED event into CareerEventBus & persists CareerActivityEvent.
     """
     from ..services.graph.career_event_bus import career_event_bus
+    from ..services.career_os_service import CareerOSService
     print(f"[APPLY_TRACK] User '{payload.userId}' opened application link for '{payload.title}' at '{payload.company}' ({payload.source})")
     
     event_res = career_event_bus.dispatch("JOB_APPLIED", {
@@ -622,6 +665,19 @@ async def track_apply_click(payload: ApplyTrackPayload):
         "company": payload.company,
         "source": payload.source
     })
+
+    user = resolve_user_from_request(db, authorization=authorization)
+    if user:
+        CareerOSService.record_activity(
+            db,
+            user_id=user.id,
+            event_type="job_viewed",
+            source_page="jobs",
+            entity_type="job",
+            entity_id=payload.jobId,
+            title=f"Opened external apply link: {payload.title} at {payload.company}",
+            summary="Confirm status in tracker after completing external application.",
+        )
 
     return {
         "success": True,
@@ -674,6 +730,17 @@ async def resolve_apply_url_endpoint(payload: ResolveApplyPayload):
     Resolves direct employer application or ATS URL from aggregator links.
     Safely follows redirects server-side, detects ATS, and returns verified metadata.
     """
+    if not payload.url or not apply_url_resolver.is_safe_url(payload.url):
+        return {
+            "success": False,
+            "error": "Only valid http/https job URLs are permitted.",
+            "data": {
+                "applyUrl": "",
+                "applicationType": "unknown",
+                "isDirectApply": False,
+                "applyUrlVerified": False,
+            },
+        }
     try:
         resolved = apply_url_resolver.resolve_apply_url(
             raw_url=payload.url,
@@ -689,12 +756,52 @@ async def resolve_apply_url_endpoint(payload: ResolveApplyPayload):
         print(f"[ApplyResolveError]: {e}")
         return {
             "success": False,
-            "error": str(e),
+            "error": "Unable to resolve application URL right now.",
             "data": {
-                "applyUrl": payload.url,
+                "applyUrl": "",
                 "applicationType": "aggregator",
                 "isDirectApply": False,
                 "applyUrlVerified": False,
             }
         }
+
+
+# ── DATABASE STATS, SYNC & DETAIL LOOKUP ─────────────────────────────────
+
+@router.get("/stats")
+async def get_jobs_stats():
+    """Return real persisted job counts by provider, category, country, state, and work mode."""
+    from ..services.jobs.job_persistence_service import get_jobs_stats_from_db
+    from ..services.scheduler_service import get_task_health_summary
+    stats = get_jobs_stats_from_db()
+    health = get_task_health_summary()
+    return {
+        "success": True,
+        "stats": stats,
+        "syncHealth": health.get("jobs_sync"),
+    }
+
+
+@router.post("/sync")
+async def trigger_jobs_sync(
+    _admin=Depends(require_permission("platform.overview.read")),
+):
+    """Super Admin manual trigger to synchronize live jobs into the database."""
+    jobs = await job_aggregation_service.ensure_india_pool(force=True, trigger="manual")
+    from ..services.jobs.job_persistence_service import get_jobs_stats_from_db
+    return {
+        "success": True,
+        "fetchedUnique": len(jobs),
+        "stats": get_jobs_stats_from_db(),
+    }
+
+
+@router.get("/{job_id}")
+async def get_job_detail(job_id: str):
+    """Retrieve a single persisted job listing by its canonical job_id."""
+    from ..services.jobs.job_persistence_service import get_job_by_id_from_db
+    job = get_job_by_id_from_db(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found")
+    return {"success": True, "job": job}
 

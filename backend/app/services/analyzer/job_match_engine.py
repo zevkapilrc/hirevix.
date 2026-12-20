@@ -238,5 +238,146 @@ class JobMatchEngine:
             "allRoles": role_scores,
         }
 
+    def evaluate_jd_requirements(
+        self,
+        text: str,
+        detected_skills: List[str],
+        job_description: str | None = None,
+    ) -> Dict[str, Any]:
+        """
+        Deterministically extracts mandatory vs preferred requirements from a Job Description
+        and verifies explicit textual proof in the resume without inferring unmentioned skills.
+        """
+        if not job_description or len(job_description.strip()) < 25:
+            return {
+                "has_job_description": False,
+                "match_score": None,
+                "matched_requirements": [],
+                "partial_requirements": [],
+                "missing_requirements": [],
+                "score_limitations": (
+                    "General ATS readiness mode evaluated without a target job description. "
+                    "Supply a job description for requirement-by-requirement matching."
+                ),
+            }
+
+        jd_lines = [ln.strip(" •-*\t") for ln in job_description.splitlines() if len(ln.strip()) >= 8]
+        text_lower = text.lower()
+        resume_lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        skills_lower = {s.lower(): s for s in detected_skills if s}
+
+        known_vocab = set()
+        for spec in ROLE_REQUIREMENTS.values():
+            known_vocab.update(spec.get("core_skills", []))
+            known_vocab.update(spec.get("bonus_skills", []))
+        known_vocab.update([
+            "python", "java", "javascript", "typescript", "react", "next.js", "node.js",
+            "fastapi", "django", "flask", "sql", "postgresql", "mysql", "mongodb", "redis",
+            "docker", "kubernetes", "aws", "gcp", "azure", "terraform", "ci/cd", "git",
+            "rest", "graphql", "microservices", "system design", "machine learning", "llm",
+        ])
+
+        matched: List[Dict[str, Any]] = []
+        partial: List[Dict[str, Any]] = []
+        missing: List[Dict[str, Any]] = []
+
+        preferred_mode = False
+        seen_terms = set()
+
+        # Isolate Experience & Projects sections cleanly without bleeding into trailing Skills/Education blocks
+        def _extract_block(src: str, header: str) -> str:
+            pat = re.compile(
+                rf'(?is)(?:^|\n)\s*{header}[^\n]*\n(.*?)(?=\n\s*(?:skills|technical skills|core competencies|education|certifications|summary|experience|work experience|projects|achievements)\b|$)'
+            )
+            m = pat.search(src)
+            return m.group(1).lower() if m else ""
+
+        exp_proj_block = (_extract_block(text, r'(?:work\s+|professional\s+)?experience') + "\n" + _extract_block(text, r'(?:key\s+)?projects')).strip()
+
+        for line in jd_lines:
+            low = line.lower()
+            if any(h in low for h in ("preferred", "nice to have", "bonus", "plus", "desired")):
+                preferred_mode = True
+                if len(line.split()) <= 5:
+                    continue
+            elif any(h in low for h in ("required", "requirements", "must have", "qualifications", "responsibilities")):
+                preferred_mode = False
+                if len(line.split()) <= 5:
+                    continue
+
+            req_type = "preferred" if (preferred_mode or "preferred" in low or "plus" in low or "nice to have" in low) else "mandatory"
+
+            # Find concrete technical/domain requirements mentioned in this JD line
+            line_terms = [
+                kw for kw in sorted(known_vocab, key=len, reverse=True)
+                if kw not in seen_terms and re.search(r'(?<!\w)' + re.escape(kw) + r'(?!\w)', low)
+            ]
+            for term in line_terms:
+                seen_terms.add(term)
+                in_skills = term in skills_lower or any(term in sk for sk in skills_lower)
+                term_pat = re.compile(r'(?<!\w)' + re.escape(term) + r'(?!\w)')
+                exp_or_proj_lines = [rl for rl in exp_proj_block.splitlines() if term_pat.search(rl)]
+                proof_line = next(
+                    (rl for rl in resume_lines if term_pat.search(rl.lower())),
+                    None,
+                )
+
+                if exp_or_proj_lines:
+                    matched.append({
+                        "requirement": term,
+                        "priority": req_type,
+                        "status": "matched",
+                        "evidence": (exp_or_proj_lines[0].strip()[:180] if exp_or_proj_lines else (proof_line[:180] if proof_line else term)),
+                    })
+                elif in_skills or proof_line:
+                    partial.append({
+                        "requirement": term,
+                        "priority": req_type,
+                        "status": "partial",
+                        "evidence": f"Listed in resume skills/header ({proof_line[:120] if proof_line else term}) without quantified project/work proof.",
+                    })
+                else:
+                    missing.append({
+                        "requirement": term,
+                        "priority": req_type,
+                        "status": "missing",
+                        "evidence": "Not present in resume text; omitted intentionally to avoid ungrounded inference.",
+                    })
+
+        # Also extract explicit years-of-experience requirement if stated
+        yrs_match = re.search(r'(\d+)\+?\s*(?:years?|yrs?)\s+(?:of\s+)?experience', job_description.lower())
+        if yrs_match:
+            req_yrs = int(yrs_match.group(1))
+            found_yrs_nums = [int(y) for y in re.findall(r'\b(\d+)\+?\s*(?:years?|yrs?)\b', text_lower)]
+            max_resume_yrs = max(found_yrs_nums) if found_yrs_nums else 0
+            req_label = f"{req_yrs}+ years experience"
+            if max_resume_yrs >= req_yrs:
+                matched.append({"requirement": req_label, "priority": "mandatory", "status": "matched", "evidence": f"Detected {max_resume_yrs}+ years reference in resume text."})
+            elif max_resume_yrs > 0:
+                partial.append({"requirement": req_label, "priority": "mandatory", "status": "partial", "evidence": f"Resume indicates {max_resume_yrs} years vs {req_yrs}+ years requested."})
+            else:
+                missing.append({"requirement": req_label, "priority": "mandatory", "status": "missing", "evidence": "No explicit years-of-experience total matched requirement."})
+
+        total_weight = sum(2.0 if r["priority"] == "mandatory" else 1.0 for r in (matched + partial + missing))
+        earned_weight = (
+            sum(2.0 if r["priority"] == "mandatory" else 1.0 for r in matched)
+            + sum(1.0 if r["priority"] == "mandatory" else 0.5 for r in partial)
+        )
+        jd_match_score = round((earned_weight / max(1.0, total_weight)) * 100.0, 1) if total_weight > 0 else 0.0
+
+        return {
+            "has_job_description": True,
+            "match_score": jd_match_score,
+            "matched_requirements": matched[:20],
+            "partial_requirements": partial[:15],
+            "missing_requirements": missing[:15],
+            "mandatory_missing_count": sum(1 for m in missing if m["priority"] == "mandatory"),
+            "preferred_missing_count": sum(1 for m in missing if m["priority"] == "preferred"),
+            "score_limitations": (
+                "Hirevix ATS & JD Match Score reflects deterministic rubric evidence directly stated in your resume "
+                "and supplied job description; it never infers unstated skills and does not replicate proprietary employer ATS ranking filters."
+            ),
+        }
+
 
 job_match_engine = JobMatchEngine()

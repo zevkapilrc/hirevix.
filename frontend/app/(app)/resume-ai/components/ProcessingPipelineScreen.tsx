@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -56,7 +56,7 @@ export const PIPELINE_STEPPER_STAGES: StepperStage[] = [
     number: "01",
     title: "DOCUMENT RECEIVED",
     activeDescription: "Receiving binary stream and verifying cryptographic fingerprint.",
-    completedDescription: "Resume received & securely registered in Hyrevix workflow.",
+    completedDescription: "Resume received & securely registered in Hirevix. workflow.",
     pendingDescription: "Waiting to receive document.",
   },
   {
@@ -90,7 +90,7 @@ export const PIPELINE_STEPPER_STAGES: StepperStage[] = [
   {
     number: "06",
     title: "ANALYSIS READY",
-    activeDescription: "Personalizing your Hyrevix profile.",
+    activeDescription: "Personalizing your Hirevix. profile.",
     completedDescription: "Profile ready to review.",
     pendingDescription: "Waiting for completion.",
   },
@@ -106,7 +106,7 @@ const STAGE_LABELS: Record<ProcessingState, string> = {
   STRUCTURING_PROFILE: "Building your career profile",
   ANALYZING_RESUME: "Understanding your experience",
   VERIFYING_EVIDENCE: "Verifying resume evidence",
-  BUILDING_CAREER_PROFILE: "Personalizing your Hyrevix profile",
+  BUILDING_CAREER_PROFILE: "Personalizing your Hirevix. profile",
   COMPLETED: "Profile ready",
   FAILED: "Analysis interrupted",
 };
@@ -248,7 +248,7 @@ export function ProcessingPipelineScreen({
           if (isCancelled) return;
           console.error("Pipeline analysis failure:", err);
           setCurrentState("FAILED");
-          setErrorMessage(err?.message || "Hyrevix couldn't complete the analysis of your resume.");
+          setErrorMessage(err?.message || "Hirevix. couldn't complete the analysis of your resume.");
         });
     } else {
       // Standalone / preview mode completion
@@ -288,14 +288,14 @@ export function ProcessingPipelineScreen({
 
   return (
     <main
-      className="min-h-[90vh] bg-gradient-to-br from-[#FAF8FF] via-[#FAF8FF]/60 to-[#FAF8FF] text-[#171316] font-sans py-10 sm:py-16 flex flex-col justify-center relative overflow-hidden"
+      className="min-h-[90vh] bg-gradient-to-br from-[#FFFFFF] via-[#F7F5F2]/60 to-[#FFFFFF] text-[#171316] font-sans py-10 sm:py-16 flex flex-col justify-center relative overflow-hidden"
       role="region"
       aria-label="Resume Intelligence Pipeline"
     >
       {/* ── Soft Burgundy Ambient Lighting Accents ── */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(101,0,21,0.06),transparent_75%)] pointer-events-none -z-10" />
-      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#FAF8FF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-1/3 -right-24 w-80 h-80 bg-[#FAF8FF]/40 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#FFFFFF]/50 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/3 -right-24 w-80 h-80 bg-[#FFFFFF]/40 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         
@@ -304,7 +304,7 @@ export function ProcessingPipelineScreen({
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="max-w-xl mx-auto bg-white rounded-3xl border border-[#8B1E2D]/25 shadow-xl p-8 sm:p-10 text-center space-y-6"
+            className="max-w-xl mx-auto bg-[#FFFFFF] rounded-3xl border border-[#8B1E2D]/25 shadow-xl p-8 sm:p-10 text-center space-y-6"
           >
             {/* Centered Error LatticeLoader in error status */}
             <div className="py-2 flex justify-center">
@@ -315,8 +315,8 @@ export function ProcessingPipelineScreen({
                 pattern="orbit"
                 grid={3}
                 shape="round"
-                color="#102844"
-                doneColor="#102844"
+                color="#000000"
+                doneColor="#000000"
                 errorColor="#8B1E2D"
                 cellSize={7}
                 gap={3}
@@ -334,13 +334,13 @@ export function ProcessingPipelineScreen({
                 We couldn&apos;t finish analyzing your resume
               </h2>
               <p className="text-xs sm:text-sm text-[#6E6367] leading-relaxed max-w-md mx-auto">
-                {errorMessage || "Your uploaded file is safe, but Hyrevix couldn't complete the analysis."}
+                {errorMessage || "Your uploaded file is safe, but Hirevix. couldn't complete the analysis."}
               </p>
             </div>
 
             {/* Preserved File Details */}
-            <div className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] text-xs text-[#171316] font-mono flex items-center justify-center gap-2">
-              <FileText size={14} className="text-[#17143F]" />
+            <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#171316] font-mono flex items-center justify-center gap-2">
+              <FileText size={14} className="text-[#28252D]" />
               <span className="truncate max-w-xs font-bold">{fileName}</span>
               <span className="text-[#6E6367]">&bull; {formattedSize}</span>
             </div>
@@ -355,7 +355,7 @@ export function ProcessingPipelineScreen({
                     setErrorMessage(null);
                     onRetry();
                   }}
-                  className="btn-crafted bg-[#6941F5] hover:bg-[#1B1535] text-white rounded-xl !py-3 !px-6 !text-xs cursor-pointer inline-flex items-center gap-2 shadow-xs"
+                  className="btn-crafted bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white rounded-xl !py-3 !px-6 !text-xs cursor-pointer inline-flex items-center gap-2 shadow-xs"
                 >
                   <RotateCcw size={14} />
                   <span>Try Again</span>
@@ -366,7 +366,7 @@ export function ProcessingPipelineScreen({
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="px-6 py-3 rounded-full bg-white border border-[#E7E3F5] hover:bg-[#FAF8FF]/50 text-[#171316] text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  className="px-6 py-3 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] hover:bg-[#FFFFFF]/50 text-[#171316] text-xs font-bold transition-all shadow-sm cursor-pointer"
                 >
                   <span>Replace Resume</span>
                 </button>
@@ -386,11 +386,11 @@ export function ProcessingPipelineScreen({
           <div className="max-w-2xl mx-auto space-y-8 sm:space-y-10 text-center">
             
             {/* ── TOP EYEBROW / BRAND PILL (SECTION 07 & 40) ── */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#E7E3F5] shadow-2xs text-xs font-medium text-[#171316]">
-              <ExecutiveCartTieLogo className="w-4 h-4" color="#102844" />
-              <span className="font-bold tracking-tight text-[#171316]">HYREVIX</span>
-              <span className="text-[#E7E3F5]">&bull;</span>
-              <span className="font-mono text-[11px] font-bold text-[#17143F] uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs text-xs font-medium text-[#171316]">
+              <ExecutiveCartTieLogo className="w-4 h-4" color="#000000" />
+              <span className="font-bold tracking-tight text-[#171316]">Hirevix.</span>
+              <span className="text-[#E6E1EC]">&bull;</span>
+              <span className="font-mono text-[11px] font-bold text-[#28252D] uppercase tracking-wider">
                 Resume Intelligence
               </span>
             </div>
@@ -401,13 +401,13 @@ export function ProcessingPipelineScreen({
                 Understanding Your Resume
               </h1>
               <p className="text-sm sm:text-base text-[#6E6367] leading-relaxed font-normal">
-                Hyrevix is reading, structuring and verifying the information in your resume to build your personalized career profile.
+                Hirevix. is reading, structuring and verifying the information in your resume to build your personalized career profile.
               </p>
             </div>
 
             {/* ── LATTICELOADER HERO PLACEMENT (SECTIONS 08, 10, 41) ── */}
             <div className="py-2 flex justify-center items-center">
-              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#E7E3F5] shadow-sm flex flex-col items-center justify-center min-w-[280px]">
+              <div className="p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-sm flex flex-col items-center justify-center min-w-[280px]">
                 <LatticeLoader
                   status={loaderStatus}
                   label={loaderLabel}
@@ -416,8 +416,8 @@ export function ProcessingPipelineScreen({
                   pattern="orbit"
                   grid={3}
                   shape="round"
-                  color="#102844"
-                  doneColor="#102844"
+                  color="#000000"
+                  doneColor="#000000"
                   errorColor="#8B1E2D"
                   cellSize={7}
                   gap={3}
@@ -432,10 +432,10 @@ export function ProcessingPipelineScreen({
             </div>
 
             {/* ── RESUME PIPELINE STEPPER (SECTIONS 10, 12, 13, 41) ── */}
-            <div className="bg-white rounded-3xl border border-[#E7E3F5] shadow-[0_12px_45px_rgba(0,0,0,0.03)] p-6 sm:p-8 text-left space-y-6">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] shadow-[0_12px_45px_rgba(0,0,0,0.03)] p-6 sm:p-8 text-left space-y-6">
               
-              <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#17143F]">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#28252D]">
                   Resume Pipeline
                 </span>
                 <span className="text-[11px] font-mono text-[#6E6367]">
@@ -457,25 +457,25 @@ export function ProcessingPipelineScreen({
                       key={stage.number}
                       className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-start gap-3.5 ${
                         isCurrent
-                          ? "bg-[#EEE9E0] border-[#6941F5]/35 shadow-xs"
+                          ? "bg-[#F7F5F2] border-[#5F4A8B]/35 shadow-xs"
                           : isCompleted
-                          ? "bg-white border-[#E7E3F5]"
-                          : "bg-transparent border-[#E7E3F5]/50 opacity-45"
+                          ? "bg-[#FFFFFF] border-[#E6E1EC]"
+                          : "bg-transparent border-[#E6E1EC]/50 opacity-45"
                       }`}
                     >
                       {/* Stage Indicator */}
                       <div className="shrink-0 mt-0.5">
                         {isCompleted ? (
-                          <div className="w-6 h-6 rounded-full bg-[#6941F5] text-white flex items-center justify-center shadow-xs">
+                          <div className="w-6 h-6 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center shadow-xs">
                             <Check size={12} strokeWidth={3} />
                           </div>
                         ) : isCurrent ? (
-                          <div className="relative w-6 h-6 rounded-full bg-[#6941F5] text-white flex items-center justify-center shadow-xs">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6941F5] opacity-50" />
+                          <div className="relative w-6 h-6 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center shadow-xs">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5F4A8B] opacity-50" />
                             <span className="text-[10px] font-mono font-bold">&bull;</span>
                           </div>
                         ) : (
-                          <div className="w-6 h-6 rounded-full border border-slate-300 text-slate-400 flex items-center justify-center text-[10px] font-mono font-bold">
+                          <div className="w-6 h-6 rounded-full border border-[#E6E1EC] text-[#7E778B] flex items-center justify-center text-[10px] font-mono font-bold">
                             ○
                           </div>
                         )}
@@ -487,7 +487,7 @@ export function ProcessingPipelineScreen({
                           <h3
                             className={`text-xs font-black uppercase font-mono tracking-wider ${
                               isCurrent
-                                ? "text-[#17143F]"
+                                ? "text-[#28252D]"
                                 : isCompleted
                                 ? "text-[#171316]"
                                 : "text-[#6E6367]"
@@ -499,10 +499,10 @@ export function ProcessingPipelineScreen({
                           <span
                             className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
                               isCurrent
-                                ? "text-[#17143F] animate-pulse"
+                                ? "text-[#28252D] animate-pulse"
                                 : isCompleted
-                                ? "text-[#17143F]"
-                                : "text-slate-400"
+                                ? "text-[#28252D]"
+                                : "text-[#7E778B]"
                             }`}
                           >
                             {isCompleted ? "Completed" : isCurrent ? "Active" : "Pending"}
@@ -530,13 +530,13 @@ export function ProcessingPipelineScreen({
 
               {/* ── DYNAMIC DOCUMENT CARD (SECTION 11 & 41) ── */}
               <div
-                className={`pt-4 border-t border-[#E7E3F5] transition-opacity duration-500 ${
+                className={`pt-4 border-t border-[#E6E1EC] transition-opacity duration-500 ${
                   isFinishingTransition ? "opacity-75" : "opacity-100"
                 }`}
               >
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF8FF] text-[#17143F] border border-[#6941F5]/20 flex items-center justify-center shrink-0 font-mono text-xs font-black uppercase">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] text-[#28252D] border border-[#5F4A8B]/20 flex items-center justify-center shrink-0 font-mono text-xs font-black uppercase">
                       {formattedType}
                     </div>
                     <div className="min-w-0 truncate">

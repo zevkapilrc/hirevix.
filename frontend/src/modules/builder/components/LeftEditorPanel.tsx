@@ -70,16 +70,16 @@ const ALL_SECTION_CONFIGS: SectionConfig[] = [
     name: "Personal Information",
     subtitle: "Name, title, contact & links",
     icon: User,
-    iconBg: "#F0ECFF",
-    iconColor: "#6941F5",
+    iconBg: "#E8DFF0",
+    iconColor: "#5F4A8B",
   },
   {
     id: "summary",
     name: "Professional Summary",
     subtitle: "Career highlights & executive elevator pitch",
     icon: FileText,
-    iconBg: "#F0ECFF",
-    iconColor: "#6941F5",
+    iconBg: "#E8DFF0",
+    iconColor: "#5F4A8B",
   },
   {
     id: "experience",
@@ -94,7 +94,7 @@ const ALL_SECTION_CONFIGS: SectionConfig[] = [
     name: "Education",
     subtitle: "Degrees, institutions, honors & coursework",
     icon: GraduationCap,
-    iconBg: "#F0ECFF",
+    iconBg: "#E8DFF0",
     iconColor: "#245FA8",
   },
   {
@@ -102,8 +102,8 @@ const ALL_SECTION_CONFIGS: SectionConfig[] = [
     name: "Skills & Proficiencies",
     subtitle: "Core technical, soft, tools & frameworks",
     icon: Layers,
-    iconBg: "#F0ECFF",
-    iconColor: "#6941F5",
+    iconBg: "#E8DFF0",
+    iconColor: "#5F4A8B",
   },
   {
     id: "projects",
@@ -118,7 +118,7 @@ const ALL_SECTION_CONFIGS: SectionConfig[] = [
     name: "Certifications",
     subtitle: "Industry credentials & licenses",
     icon: Award,
-    iconBg: "#FAF8FF",
+    iconBg: "#F7F5F2",
     iconColor: "#9A6700",
   },
   {
@@ -126,7 +126,7 @@ const ALL_SECTION_CONFIGS: SectionConfig[] = [
     name: "Honors & Achievements",
     subtitle: "Awards, hackathons & recognitions",
     icon: Trophy,
-    iconBg: "#FAF8FF",
+    iconBg: "#F7F5F2",
     iconColor: "#9A6700",
   },
   {
@@ -134,7 +134,7 @@ const ALL_SECTION_CONFIGS: SectionConfig[] = [
     name: "Languages",
     subtitle: "Multilingual proficiency",
     icon: LanguagesIcon,
-    iconBg: "#F0ECFF",
+    iconBg: "#E8DFF0",
     iconColor: "#245FA8",
   },
   {
@@ -150,15 +150,15 @@ const ALL_SECTION_CONFIGS: SectionConfig[] = [
     name: "Publications & Research",
     subtitle: "Papers, journal entries & books",
     icon: BookOpen,
-    iconBg: "#F0ECFF",
-    iconColor: "#6941F5",
+    iconBg: "#E8DFF0",
+    iconColor: "#5F4A8B",
   },
   {
     id: "customSections",
     name: "Custom Section",
     subtitle: "Speaking, patents, or tailored content",
     icon: FileText,
-    iconBg: "#FAF8FF",
+    iconBg: "#F7F5F2",
     iconColor: "#536174",
   },
 ];
@@ -273,16 +273,16 @@ export function LeftEditorPanel({
   };
 
   return (
-    <aside className="w-full md:w-[350px] lg:w-[380px] h-full flex flex-col bg-[#FFFFFF] border-r border-[#E9E2FF] shrink-0 z-10 shadow-xs">
+    <aside className="w-full md:w-[350px] lg:w-[380px] h-full flex flex-col bg-[#FFFFFF] border-r border-[#E6E1EC] shrink-0 z-10 shadow-xs">
       {/* Top Panel Tab Bar */}
-      <div className="flex items-center border-b border-[#E9E2FF] bg-[#FFFFFF] p-1.5 shrink-0 gap-1">
+      <div className="flex items-center border-b border-[#E6E1EC] bg-[#FFFFFF] p-1.5 shrink-0 gap-1">
         <button
           type="button"
           onClick={() => setActiveTab("content")}
           className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-ui font-semibold transition-all cursor-pointer ${
             activeTab === "content"
-              ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
-              : "text-[#536174] hover:text-[#172B45]"
+              ? "bg-[#FFFFFF] text-[#5F4A8B] shadow-2xs border border-[#E6E1EC]"
+              : "text-[#536174] hover:text-[#28252D]"
           }`}
         >
           <FileText className="w-3.5 h-3.5" />
@@ -293,8 +293,8 @@ export function LeftEditorPanel({
           onClick={() => setActiveTab("design")}
           className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-ui font-semibold transition-all cursor-pointer ${
             activeTab === "design"
-              ? "bg-white text-[#6941F5] shadow-2xs border border-[#E9E2FF]"
-              : "text-[#536174] hover:text-[#172B45]"
+              ? "bg-[#FFFFFF] text-[#5F4A8B] shadow-2xs border border-[#E6E1EC]"
+              : "text-[#536174] hover:text-[#28252D]"
           }`}
         >
           <Palette className="w-3.5 h-3.5" />
@@ -324,8 +324,8 @@ export function LeftEditorPanel({
                   key={secId}
                   className={`rounded-xl border transition-all duration-200 overflow-hidden ${
                     isExpanded
-                      ? "border-[#6941F5]/40 bg-white shadow-xs"
-                      : "border-[#E9E2FF] bg-[#FFFFFF] hover:border-[#6941F5]/30"
+                      ? "border-[#5F4A8B]/40 bg-[#FFFFFF] shadow-xs"
+                      : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#5F4A8B]/30"
                   } ${isHidden ? "opacity-50" : ""}`}
                 >
                   {/* Section Title Bar */}
@@ -336,7 +336,7 @@ export function LeftEditorPanel({
                     <div className="flex items-center gap-2.5 min-w-0">
                       {!isPersonal ? (
                         <div
-                          className="p-1 text-[#536174] hover:text-[#172B45] cursor-grab shrink-0"
+                          className="p-1 text-[#536174] hover:text-[#28252D] cursor-grab shrink-0"
                           title="Drag to reorder"
                           onClick={(e) => e.stopPropagation()}
                         >
@@ -358,7 +358,7 @@ export function LeftEditorPanel({
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <p className="text-xs font-bold text-[#172B45] truncate">
+                          <p className="text-xs font-bold text-[#28252D] truncate">
                             {config.name}
                           </p>
                           {isComplete && (
@@ -383,7 +383,7 @@ export function LeftEditorPanel({
                                 activeMenuSection === secId ? null : secId
                               );
                             }}
-                            className="p-1 rounded text-[#536174] hover:text-[#172B45] hover:bg-black/5 transition-colors"
+                            className="p-1 rounded text-[#536174] hover:text-[#28252D] hover:bg-black/5 transition-colors"
                             title="Section options"
                           >
                             <MoreVertical className="w-3.5 h-3.5" />
@@ -392,7 +392,7 @@ export function LeftEditorPanel({
                           {activeMenuSection === secId && (
                             <div
                               onClick={(e) => e.stopPropagation()}
-                              className="absolute right-0 top-full mt-1 w-36 bg-white rounded-xl shadow-lg border border-[#E9E2FF] py-1 z-30 animate-in fade-in zoom-in-95 duration-100"
+                              className="absolute right-0 top-full mt-1 w-36 bg-[#FFFFFF] rounded-xl shadow-lg border border-[#E6E1EC] py-1 z-30 animate-in fade-in zoom-in-95 duration-100"
                             >
                               <button
                                 type="button"
@@ -400,7 +400,7 @@ export function LeftEditorPanel({
                                   moveSection(secId as SectionId, "up");
                                   setActiveMenuSection(null);
                                 }}
-                                className="w-full px-3 py-1.5 text-left text-xs text-[#172B45] hover:bg-[#FAF8FF] flex items-center gap-2"
+                                className="w-full px-3 py-1.5 text-left text-xs text-[#28252D] hover:bg-[#FFFFFF] flex items-center gap-2"
                               >
                                 <ArrowUp className="w-3.5 h-3.5 text-[#536174]" />
                                 Move Up
@@ -411,7 +411,7 @@ export function LeftEditorPanel({
                                   moveSection(secId as SectionId, "down");
                                   setActiveMenuSection(null);
                                 }}
-                                className="w-full px-3 py-1.5 text-left text-xs text-[#172B45] hover:bg-[#FAF8FF] flex items-center gap-2"
+                                className="w-full px-3 py-1.5 text-left text-xs text-[#28252D] hover:bg-[#FFFFFF] flex items-center gap-2"
                               >
                                 <ArrowDown className="w-3.5 h-3.5 text-[#536174]" />
                                 Move Down
@@ -419,7 +419,7 @@ export function LeftEditorPanel({
                               <button
                                 type="button"
                                 onClick={() => toggleHideSection(secId)}
-                                className="w-full px-3 py-1.5 text-left text-xs text-[#172B45] hover:bg-[#FAF8FF] flex items-center gap-2"
+                                className="w-full px-3 py-1.5 text-left text-xs text-[#28252D] hover:bg-[#FFFFFF] flex items-center gap-2"
                               >
                                 {isHidden ? (
                                   <>
@@ -433,7 +433,7 @@ export function LeftEditorPanel({
                                   </>
                                 )}
                               </button>
-                              <div className="border-t border-[#E9E2FF] my-1" />
+                              <div className="border-t border-[#E6E1EC] my-1" />
                               <button
                                 type="button"
                                 onClick={() => removeSection(secId as SectionId)}
@@ -459,7 +459,7 @@ export function LeftEditorPanel({
 
                   {/* Section Editor Body */}
                   {isExpanded && !isHidden && (
-                    <div className="p-3 pt-0 border-t border-[#E9E2FF] mt-1">
+                    <div className="p-3 pt-0 border-t border-[#E6E1EC] mt-1">
                       {secId === "personalInfo" && (
                         <div className="pt-2">
                           <PersonalInfoEditor
@@ -582,22 +582,22 @@ export function LeftEditorPanel({
             <button
               type="button"
               onClick={() => setIsAddSectionModalOpen(true)}
-              className="w-full py-3 rounded-xl border border-dashed border-[#E9E2FF] bg-white text-[#6941F5] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#F0ECFF] hover:border-[#6941F5]/40 transition-colors shadow-2xs mt-4"
+              className="w-full py-3 rounded-xl border border-dashed border-[#E6E1EC] bg-[#FFFFFF] text-[#5F4A8B] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#E8DFF0] hover:border-[#5F4A8B]/40 transition-colors shadow-2xs mt-4"
             >
               <Plus className="w-4 h-4" />
               Add More Sections
             </button>
 
             {/* Contextual Career Intelligence: Proof & Readiness */}
-            <div className="mt-5 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E7E3F5] text-left">
+            <div className="mt-5 p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-left">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] flex items-center gap-1.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#1F8A5B]" />
                   <span>Demonstrate Your Skills</span>
                 </span>
                 <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#E8F6EF] text-[#1F8A5B]">Evidence</span>
               </div>
-              <h5 className="text-xs font-bold text-[#172B45] mb-1">
+              <h5 className="text-xs font-bold text-[#28252D] mb-1">
                 Make your skills easier to demonstrate
               </h5>
               <p className="text-[11px] text-[#536174] leading-relaxed mb-3">
@@ -606,15 +606,15 @@ export function LeftEditorPanel({
               <div className="flex items-center gap-3">
                 <Link
                   href="/career-intelligence/passport"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:text-[#5427D9] no-underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#5F4A8B] hover:text-[#28252D] no-underline"
                 >
                   <span>Add Evidence to Passport</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
-                <span className="text-[#CFD7E2]">|</span>
+                <span className="text-[#E6E1EC]">|</span>
                 <Link
                   href="/career-intelligence/twin"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#536174] hover:text-[#6941F5] no-underline"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#536174] hover:text-[#5F4A8B] no-underline"
                 >
                   <span>Check Role Readiness</span>
                 </Link>
@@ -627,10 +627,10 @@ export function LeftEditorPanel({
       {/* Add Section Modal / Popover */}
       {isAddSectionModalOpen && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full border border-[#E9E2FF] shadow-xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E9E2FF] bg-[#FFFFFF]">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full border border-[#E6E1EC] shadow-xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E1EC] bg-[#FFFFFF]">
               <div>
-                <h3 className="text-sm font-bold text-[#172B45]">
+                <h3 className="text-sm font-bold text-[#28252D]">
                   Add Resume Section
                 </h3>
                 <p className="text-xs text-[#536174]">
@@ -640,7 +640,7 @@ export function LeftEditorPanel({
               <button
                 type="button"
                 onClick={() => setIsAddSectionModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#536174] hover:text-[#172B45] hover:bg-black/5 transition-colors"
+                className="p-1.5 rounded-lg text-[#536174] hover:text-[#28252D] hover:bg-black/5 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -656,7 +656,7 @@ export function LeftEditorPanel({
                     key={cfg.id}
                     type="button"
                     onClick={() => addSection(cfg.id)}
-                    className="flex items-start gap-2.5 p-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] hover:bg-[#FAF8FF] text-left transition-all group"
+                    className="flex items-start gap-2.5 p-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#5F4A8B] hover:bg-[#FFFFFF] text-left transition-all group"
                   >
                     <div
                       className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
@@ -668,7 +668,7 @@ export function LeftEditorPanel({
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#172B45] group-hover:text-[#6941F5] truncate">
+                      <p className="text-xs font-bold text-[#28252D] group-hover:text-[#5F4A8B] truncate">
                         {cfg.name}
                       </p>
                       <p className="text-[10px] text-[#536174] line-clamp-1">

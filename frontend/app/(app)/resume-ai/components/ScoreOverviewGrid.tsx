@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   FileCheck,
   CheckCircle2,
@@ -15,6 +15,7 @@ import {
   SpellCheck,
 } from "lucide-react";
 import type { FullAnalysisResult, ScoreExplanation } from "@/src/modules/resume-ai/types";
+import { ProgressIndicator, getScoreTier } from "@/src/components/visualizations";
 
 interface ScoreOverviewGridProps {
   data: FullAnalysisResult;
@@ -22,6 +23,7 @@ interface ScoreOverviewGridProps {
 }
 
 export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTabChange }) => {
+  const prefersReducedMotion = useReducedMotion();
   const scores = data.scores || ({} as any);
   const explanations = data.scoreExplanations || {};
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
@@ -30,7 +32,12 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     {
       id: "atsCompatibility",
       label: "ATS Compatibility",
-      score: scores.atsCompatibility || scores.ats || 70,
+      score:
+        typeof scores.atsCompatibility === "number"
+          ? scores.atsCompatibility
+          : typeof scores.ats === "number"
+          ? scores.ats
+          : null,
       weight: "15%",
       icon: ShieldCheck,
       tab: "ats",
@@ -39,7 +46,12 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     {
       id: "contentImpact",
       label: "Content & STAR Impact",
-      score: scores.contentImpact || scores.experience || 65,
+      score:
+        typeof scores.contentImpact === "number"
+          ? scores.contentImpact
+          : typeof scores.experience === "number"
+          ? scores.experience
+          : null,
       weight: "15%",
       icon: FileCheck,
       tab: "experience",
@@ -48,7 +60,7 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     {
       id: "technicalSkills",
       label: "Technical Skills",
-      score: scores.technicalSkills || 75,
+      score: typeof scores.technicalSkills === "number" ? scores.technicalSkills : null,
       weight: "12%",
       icon: Code2,
       tab: "skills",
@@ -57,7 +69,7 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     {
       id: "projects",
       label: "Projects & Depth",
-      score: scores.projects || 70,
+      score: typeof scores.projects === "number" ? scores.projects : null,
       weight: "14%",
       icon: FolderGit2,
       tab: "projects",
@@ -66,7 +78,7 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     {
       id: "completeness",
       label: "Section Completeness",
-      score: scores.completeness || 80,
+      score: typeof scores.completeness === "number" ? scores.completeness : null,
       weight: "10%",
       icon: Layers,
       tab: "audit",
@@ -75,7 +87,7 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     {
       id: "grammarClarity",
       label: "Grammar & Tone",
-      score: scores.grammarClarity || 85,
+      score: typeof scores.grammarClarity === "number" ? scores.grammarClarity : null,
       weight: "5%",
       icon: SpellCheck,
       tab: "audit",
@@ -83,33 +95,24 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     },
   ];
 
-  const getStatusBadge = (score: number) => {
-    if (score >= 80)
+  const getStatusBadge = (score: number | null) => {
+    if (score === null) {
       return {
-        label: "Elite (80-100)",
-        bg: "bg-[#FAF8FF] border-[#ECFDF5] text-[#16A34A]",
-        bar: "bg-[#10B981]",
-        icon: CheckCircle2,
-      };
-    if (score >= 60)
-      return {
-        label: "Good (60-79)",
-        bg: "bg-[#FAF8FF] border-[#ECFDF5] text-[#0D9488]",
-        bar: "bg-[#0D9488]",
-        icon: CheckCircle2,
-      };
-    if (score >= 40)
-      return {
-        label: "Needs Work (40-59)",
-        bg: "bg-[#FAF8FF] border-[#FDE68A] text-[#D97706]",
-        bar: "bg-[#F59E0B]",
+        label: "Not Evaluated",
+        bg: "bg-[#F7FAF9] border-[#E6E1EC] text-[#7E778B]",
         icon: AlertTriangle,
       };
+    }
+    const tier = getScoreTier(score, 100);
     return {
-      label: "Critical (0-39)",
-      bg: "bg-[#FEE4E2] border-[#FEF2F2] text-[#DC2626]",
-      bar: "bg-[#DC2626]",
-      icon: XCircle,
+      label: `${tier.shortLabel} (${score}%)`,
+      bg: "",
+      style: {
+        backgroundColor: tier.bg,
+        borderColor: tier.border,
+        color: tier.textColor,
+      },
+      icon: score >= 60 ? CheckCircle2 : score >= 40 ? AlertTriangle : XCircle,
     };
   };
 
@@ -121,11 +124,11 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-heading text-lg font-bold text-[#181818] tracking-tight">
+          <h3 className="type-section-heading font-heading text-lg font-semibold text-[#28252D] tracking-tight m-0">
             Key Score Breakdown
           </h3>
-          <p className="text-xs text-[#5F5F5F]">
-            Click any card to expand evidence-based reasons and recommendations.
+          <p className="text-xs text-[#7E778B] mt-0.5 m-0">
+            Select any rubric dimension to inspect evidence extracted from your resume.
           </p>
         </div>
       </div>
@@ -144,62 +147,54 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
           return (
             <motion.div
               key={card.id}
-              layout
-              className={`rounded-2xl border transition-all duration-200 ${
+              layout={!prefersReducedMotion}
+              className={`rounded-2xl border transition-all duration-200 bg-[#FFFFFF] ${
                 isExpanded
-                  ? "bg-white border-[#6941F5] shadow-md ring-1 ring-[#6941F5]/20"
-                  : "bg-white border-[#E6E4E0] hover:border-[#D5D2CC] shadow-xs"
+                  ? "border-[#5F4A8B] shadow-sm ring-1 ring-[#5F4A8B]/15"
+                  : "border-[#E6E1EC] hover:border-[#5F4A8B]/40"
               }`}
             >
-              {/* Header Card Body */}
-              <div className="p-5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-xl bg-[#F4F7FC] border border-[#E6ECF7] text-[#17143F]">
+              <div className="p-5 space-y-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-2 rounded-xl bg-[#ECF4F1] border border-[#C5DBD2] text-[#5F4A8B] shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div>
-                      <h4 className="font-heading text-xs font-bold text-[#181818]">{card.label}</h4>
-                      <span className="text-[10px] text-[#858585] font-mono">
+                    <div className="min-w-0">
+                      <h4 className="font-heading text-[13px] font-semibold text-[#28252D] m-0 truncate">
+                        {card.label}
+                      </h4>
+                      <span className="type-tech-label text-[10px] text-[#7E778B] font-mono">
                         Weight: {card.weight}
                       </span>
                     </div>
                   </div>
 
                   <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${status.bg}`}
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 ${status.bg}`}
+                    style={status.style}
                   >
                     <StatusIcon className="w-3 h-3" />
                     {status.label}
                   </span>
                 </div>
 
-                {/* Score Number & Progress Bar */}
-                <div className="space-y-1.5 pt-1">
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-heading text-2xl font-bold text-[#181818] font-mono">
-                      {card.score}
-                      <span className="text-xs text-[#858585] font-normal">/100</span>
-                    </span>
-                  </div>
-                  <div className="w-full bg-[#F1F1EE] h-2 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${status.bar}`}
-                      style={{ width: `${card.score}%` }}
-                    />
-                  </div>
-                </div>
+                <ProgressIndicator
+                  value={card.score}
+                  max={100}
+                  valueSuffix="/100"
+                  size="md"
+                  showValue
+                />
 
-                {/* Quick Snippet */}
-                <p className="text-[11px] text-[#5F5F5F] line-clamp-1 pt-1">
-                  {topPos || topNeg || "Computed from resume text evidence."}
+                <p className="text-[11px] text-[#7E778B] line-clamp-1 pt-0.5 m-0">
+                  {topPos || topNeg || "Evaluated directly from extracted resume text."}
                 </p>
 
-                {/* Card Action Controls */}
-                <div className="flex items-center justify-between pt-2 border-t border-[#F1F1EE] text-[11px]">
+                <div className="flex items-center justify-between pt-2.5 border-t border-[#E5EEEC] text-xs">
                   <button
                     onClick={() => toggleExpand(card.id)}
-                    className="text-[#17143F] hover:text-[#171E3F] font-semibold flex items-center gap-1 cursor-pointer bg-transparent border-none"
+                    className="text-[#5F4A8B] hover:text-[#113A2E] font-medium flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
                   >
                     {isExpanded ? "Hide Details" : "View Evidence"}
                     <ChevronDown
@@ -212,7 +207,7 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
                   {onTabChange && (
                     <button
                       onClick={() => onTabChange(card.tab)}
-                      className="text-[#858585] hover:text-[#181818] transition-colors cursor-pointer bg-transparent border-none font-medium"
+                      className="text-[#7E778B] hover:text-[#28252D] transition-colors cursor-pointer bg-transparent border-none font-medium p-0"
                     >
                       Go to section →
                     </button>
@@ -220,25 +215,23 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
                 </div>
               </div>
 
-              {/* Expanded Evidence & Recommendations Drawer */}
               <AnimatePresence>
                 {isExpanded && exp && (
                   <motion.div
-                    initial={{ opacity: 0, height: 0 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="px-5 pb-5 pt-2 border-t border-[#F1F1EE] space-y-3 text-xs bg-[#FAFAF8] rounded-b-2xl"
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
+                    className="px-5 pb-5 pt-3 border-t border-[#E5EEEC] space-y-3 text-xs bg-[#F7FAF9] rounded-b-2xl"
                   >
-                    {/* Positives */}
                     {exp.positives.length > 0 && (
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A] font-mono">
+                        <span className="type-tech-label text-[10px] uppercase tracking-wider text-[#5F4A8B] font-mono">
                           Verified Positives
                         </span>
-                        <ul className="space-y-1 text-[#181818]">
+                        <ul className="space-y-1 text-[#28252D] m-0 pl-0 list-none">
                           {exp.positives.map((pos, idx) => (
                             <li key={idx} className="flex items-start gap-1.5">
-                              <span className="text-[#16A34A] font-bold">•</span>
+                              <span className="text-[#5F4A8B]">•</span>
                               <span>{pos}</span>
                             </li>
                           ))}
@@ -246,16 +239,15 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
                       </div>
                     )}
 
-                    {/* Negatives */}
                     {exp.negatives.length > 0 && (
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#D97706] font-mono">
+                        <span className="type-tech-label text-[10px] uppercase tracking-wider text-[#B45309] font-mono">
                           Areas of Concern
                         </span>
-                        <ul className="space-y-1 text-[#181818]">
+                        <ul className="space-y-1 text-[#28252D] m-0 pl-0 list-none">
                           {exp.negatives.map((neg, idx) => (
                             <li key={idx} className="flex items-start gap-1.5">
-                              <span className="text-[#D97706] font-bold">•</span>
+                              <span className="text-[#B45309]">•</span>
                               <span>{neg}</span>
                             </li>
                           ))}
@@ -263,13 +255,14 @@ export const ScoreOverviewGrid: React.FC<ScoreOverviewGridProps> = ({ data, onTa
                       </div>
                     )}
 
-                    {/* Recommendations */}
                     {exp.recommendations.length > 0 && (
-                      <div className="p-3 rounded-xl bg-white border border-[#E6E4E0] text-[#181818] space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#17143F] block font-mono">
+                      <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] space-y-1">
+                        <span className="type-tech-label text-[10px] uppercase tracking-wider text-[#5F4A8B] block font-mono">
                           Recommended Fix
                         </span>
-                        <p className="text-[11px] leading-relaxed text-[#5F5F5F]">{exp.recommendations[0]}</p>
+                        <p className="text-[11px] leading-relaxed text-[#575163] m-0">
+                          {exp.recommendations[0]}
+                        </p>
                       </div>
                     )}
                   </motion.div>

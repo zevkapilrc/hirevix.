@@ -410,8 +410,8 @@ async def compare_career_paths(
 
 @router.post("/helix-copilot")
 async def helix_copilot_endpoint(payload: Dict[str, Any]):
-    """Helix Universal Career Copilot endpoint."""
-    from ..services.ai.ai_gateway import ai_gateway
+    """Helix AI has been permanently removed from Hirevix."""
+    raise HTTPException(status_code=410, detail="Helix AI has been permanently removed.")
 
     user_query = payload.get("user_query", "What is my highest impact next career move?")
     academic_domain = payload.get("academic_domain") or payload.get("stream") or "General Discipline"
@@ -449,7 +449,6 @@ async def helix_copilot_endpoint(payload: Dict[str, Any]):
             prompt_id="helix_career_copilot",
             template_kwargs=template_kwargs,
             user_id=payload.get("user_id", "anonymous"),
-            organization_id=payload.get("organization_id", "default"),
         )
         if result and isinstance(result, dict) and "headline" in result:
             return {"success": True, "data": result}
@@ -721,6 +720,29 @@ def get_public_passport(
             detail="This Proof-of-Skill Passport is either private or does not exist."
         )
     return {"success": True, "data": passport_data}
+
+
+@router.get("/public-profiles")
+def list_public_profiles(
+    limit: int = 9,
+    db: Session = Depends(get_db),
+):
+    """
+    Unauthenticated endpoint returning only explicitly opt-in (is_public=True) sanitized user profiles
+    submitted on Hirevix. Returns zero fabricated/placeholder profiles.
+    """
+    profiles = CareerIntelligenceService.list_public_profiles(db, limit=limit)
+    return {"success": True, "count": len(profiles), "data": profiles}
+
+
+@router.get("/platform-stats")
+def get_platform_stats(db: Session = Depends(get_db)):
+    """
+    Unauthenticated endpoint returning aggregated platform growth metrics from the database
+    (registered users, ATS analyses, mock interviews) grouped by year and calendar month.
+    """
+    stats = CareerIntelligenceService.get_platform_growth_stats(db)
+    return {"success": True, "data": stats}
 
 
 # ══════════════════════════════════════════════════════════════════════════════

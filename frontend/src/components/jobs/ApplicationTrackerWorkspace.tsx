@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
@@ -34,7 +34,6 @@ import {
   ApplicationCreateParams,
 } from "@/src/lib/services/applicationsService";
 import { JobsHubNav } from "./JobsHubNav";
-import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 
 export type ApplicationStage =
   | "Saved"
@@ -57,49 +56,49 @@ const STAGES: StageDefinition[] = [
   {
     id: "Saved",
     title: "Wishlist",
-    badge: "bg-slate-50",
-    text: "text-slate-700",
-    border: "border-slate-200",
+    badge: "bg-[#FFFFFF]",
+    text: "text-[#575163]",
+    border: "border-[#E6E1EC]",
     dot: "bg-slate-400",
   },
   {
     id: "Applied",
     title: "Applied",
-    badge: "bg-blue-50",
-    text: "text-blue-700",
-    border: "border-blue-200",
+    badge: "bg-[#E8DFF0]",
+    text: "text-[#5F4A8B]",
+    border: "border-[#E6E1EC]",
     dot: "bg-blue-500",
   },
   {
     id: "Assessment",
     title: "Assessment",
-    badge: "bg-amber-50",
-    text: "text-amber-700",
-    border: "border-amber-200",
+    badge: "bg-[#FEF8D4]",
+    text: "text-[#5F4A8B]",
+    border: "border-[#E6E1EC]/35",
     dot: "bg-amber-500",
   },
   {
     id: "Interview",
     title: "Interviewing",
-    badge: "bg-[#FAF8FF]",
-    text: "text-[#6941F5]",
-    border: "border-[#E9E2FF]",
-    dot: "bg-[#6941F5]",
+    badge: "bg-[#FFFFFF]",
+    text: "text-[#5F4A8B]",
+    border: "border-[#E6E1EC]",
+    dot: "bg-[#5F4A8B]",
   },
   {
     id: "Offer",
     title: "Offer Extended",
-    badge: "bg-emerald-50",
+    badge: "bg-[#ECF5F0]",
     text: "text-[#10B981]",
-    border: "border-emerald-200",
+    border: "border-[#CBE3D6]",
     dot: "bg-[#10B981]",
   },
   {
     id: "Rejected",
     title: "Archived",
-    badge: "bg-neutral-100",
-    text: "text-neutral-600",
-    border: "border-neutral-200",
+    badge: "bg-[#FFFFFF]",
+    text: "text-[#7E778B]",
+    border: "border-[#E6E1EC]",
     dot: "bg-neutral-400",
   },
 ];
@@ -142,7 +141,7 @@ const DEFAULT_SAMPLE_APPLICATIONS: JobApplicationItem[] = [
     location: "San Francisco / Hybrid",
     salary: "$220,000 - $250,000",
     match_score: 96,
-    source: "Hyrevix Find Jobs",
+    source: "Hirevix. Find Jobs",
     date_applied: "2026-11-08",
     next_action: "Recruiter screen pending confirmation",
     notes: "Targeting model inference latency optimization cluster.",
@@ -203,11 +202,7 @@ export function ApplicationTrackerWorkspace() {
         if (cached) {
           setApplications(JSON.parse(cached));
         } else {
-          setApplications(DEFAULT_SAMPLE_APPLICATIONS);
-          localStorage.setItem(
-            "hirevix_cached_applications",
-            JSON.stringify(DEFAULT_SAMPLE_APPLICATIONS)
-          );
+          setApplications([]);
         }
       }
     } catch {
@@ -215,13 +210,22 @@ export function ApplicationTrackerWorkspace() {
       if (cached) {
         setApplications(JSON.parse(cached));
       } else {
-        setApplications(DEFAULT_SAMPLE_APPLICATIONS);
+        setApplications([]);
       }
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
   }, []);
+
+  const handleLoadDemoPipeline = () => {
+    setApplications(DEFAULT_SAMPLE_APPLICATIONS);
+    localStorage.setItem(
+      "hirevix_cached_applications",
+      JSON.stringify(DEFAULT_SAMPLE_APPLICATIONS)
+    );
+    toast.success("Loaded sample pipeline entries");
+  };
 
   useEffect(() => {
     loadData();
@@ -395,37 +399,36 @@ export function ApplicationTrackerWorkspace() {
         applicationsCount={activePipelineTotal}
       />
 
-      {/* ── 02. HEADER BANNER ── */}
-      <section className="relative isolate overflow-hidden bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E2FF] p-5 sm:p-8 lg:p-10 shadow-xs">
-        <HomeHeroBackdrop />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="max-w-3xl space-y-2">
+      {/* ── 02. COMPACT HEADER BAR ── */}
+      <section className="bg-surface rounded-2xl border border-line p-5 sm:p-6 shadow-level-1">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="max-w-2xl space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
-                Visual Pipeline Tracker
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary-700 bg-primary-50 px-2.5 py-0.5 rounded-full border border-primary-200">
+                Application Pipeline
               </span>
-              <span className="text-xs font-bold text-[#51607A]">
-                {activePipelineTotal} Active Stage Opportunities
+              <span className="text-xs font-medium text-ink-500 tabular-nums">
+                {activePipelineTotal} active {activePipelineTotal === 1 ? "role" : "roles"}
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
-              Application Tracker Pipeline
+            <h1 className="text-xl sm:text-2xl font-bold font-display text-ink-950 tracking-tight m-0">
+              Application Tracker
             </h1>
-            <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
-              Monitor and manage your recruitment progression across all hiring stages. Drag or advance positions, record interview takeaways, and maintain strict follow-up discipline.
+            <p className="text-xs sm:text-sm text-ink-600 leading-relaxed m-0">
+              Track hiring stages from wishlist to offer, log recruiter notes, and manage follow-ups.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto font-['General_Sans',sans-serif]">
-            <div className="relative flex-1 sm:w-64 min-w-[140px]">
-              <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <div className="relative flex-1 sm:w-56 min-w-[140px]">
+              <Search className="w-4 h-4 text-ink-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search pipeline..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:bg-white focus:border-[#6941F5]"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-subtle border border-line rounded-xl text-ink-950 placeholder-ink-400 focus:outline-none focus:bg-surface focus:border-primary-600"
               />
             </div>
 
@@ -433,7 +436,7 @@ export function ApplicationTrackerWorkspace() {
               type="button"
               onClick={loadData}
               disabled={refreshing}
-              className="p-2 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+              className="p-2 rounded-xl border border-line hover:border-primary-600 text-ink-500 hover:text-ink-950 transition cursor-pointer bg-surface"
               title="Refresh application data"
             >
               <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
@@ -442,7 +445,7 @@ export function ApplicationTrackerWorkspace() {
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer shrink-0"
+              className="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shrink-0 border-none shadow-xs"
             >
               <Plus size={15} />
               <span>Track Application</span>
@@ -450,6 +453,33 @@ export function ApplicationTrackerWorkspace() {
           </div>
         </div>
       </section>
+
+      {!loading && applications.length === 0 && (
+        <div className="bg-[#FFFFFF] rounded-2xl border border-dashed border-[#E6E1EC] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-bold text-[#28252D] m-0">Your pipeline board is empty</h2>
+            <p className="text-xs text-[#7E778B] m-0 mt-0.5">
+              Save openings from Find Jobs, add an application manually, or load sample stages to explore.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsAddModalOpen(true)}
+              className="px-3.5 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold border-none cursor-pointer"
+            >
+              Add First Application
+            </button>
+            <button
+              type="button"
+              onClick={handleLoadDemoPipeline}
+              className="px-3.5 py-2 rounded-lg bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#28252D] border border-[#E6E1EC] text-xs font-semibold cursor-pointer"
+            >
+              Load Sample Data
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ── 03. PIPELINE BOARD COLUMNS ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-start">
@@ -471,17 +501,17 @@ export function ApplicationTrackerWorkspace() {
                   handleMoveStage(appId, stage.id);
                 }
               }}
-              className="bg-[#FAF8FF] rounded-2xl border border-[#E9E2FF] p-3.5 flex flex-col gap-3 min-h-[160px] sm:min-h-[480px] transition-colors"
+              className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-3.5 flex flex-col gap-3 min-h-[160px] sm:min-h-[480px] transition-colors"
             >
               {/* Column Header */}
-              <div className="flex items-center justify-between px-1.5 pb-2 border-b border-[#E9E2FF]">
+              <div className="flex items-center justify-between px-1.5 pb-2 border-b border-[#E6E1EC]">
                 <div className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${stage.dot}`} />
-                  <h3 className="text-xs font-bold font-['Satoshi',sans-serif] text-[#1B1535] uppercase tracking-wider m-0">
+                  <h3 className="text-xs font-bold font-display text-[#28252D] uppercase tracking-wider m-0">
                     {stage.title}
                   </h3>
                 </div>
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-white border border-[#E9E2FF] text-[#17143F]">
+                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D]">
                   {stageApps.length}
                 </span>
               </div>
@@ -489,7 +519,7 @@ export function ApplicationTrackerWorkspace() {
               {/* Cards in Column */}
               <div className="space-y-3 flex-1 overflow-y-auto max-h-[70vh]">
                 {stageApps.length === 0 ? (
-                  <div className="py-8 text-center text-[11px] text-[#51607A] border border-dashed border-[#E9E2FF] rounded-xl bg-white/50">
+                  <div className="py-8 text-center text-[11px] text-[#575163] border border-dashed border-[#E6E1EC] rounded-xl bg-white/50">
                     No applications
                   </div>
                 ) : (
@@ -501,47 +531,47 @@ export function ApplicationTrackerWorkspace() {
                         e.dataTransfer.setData("text/plain", app.id.toString());
                         e.dataTransfer.effectAllowed = "move";
                       }}
-                      className="bg-white rounded-xl border border-[#E9E2FF] p-3.5 shadow-2xs hover:border-[#6941F5]/40 hover:shadow-xs transition space-y-2.5 text-left cursor-grab active:cursor-grabbing"
+                      className="bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] p-3.5 shadow-2xs hover:border-[#5F4A8B]/40 hover:shadow-xs transition space-y-2.5 text-left cursor-grab active:cursor-grabbing"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <span
                             onClick={() => setActiveDetailApp(app)}
-                            className="font-extrabold text-xs text-[#17143F] hover:text-[#6941F5] cursor-pointer line-clamp-1"
+                            className="font-extrabold text-xs text-[#28252D] hover:text-[#5F4A8B] cursor-pointer line-clamp-1"
                           >
                             {app.role}
                           </span>
-                          <span className="text-[11px] font-bold text-[#51607A] flex items-center gap-1 mt-0.5">
-                            <Building2 size={12} className="text-[#6941F5]" />
+                          <span className="text-[11px] font-bold text-[#575163] flex items-center gap-1 mt-0.5">
+                            <Building2 size={12} className="text-[#5F4A8B]" />
                             <span>{app.company}</span>
                           </span>
                         </div>
 
                         {app.match_score && (
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-[#10B981] border border-emerald-200 shrink-0">
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ECF5F0] text-[#10B981] border border-[#CBE3D6] shrink-0">
                             {app.match_score}%
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] text-[#51607A]">
+                      <div className="flex items-center justify-between text-[10px] text-[#575163]">
                         <span>{app.location || "Remote"}</span>
                         <span>{app.date_applied || "Recently"}</span>
                       </div>
 
                       {app.next_action && (
-                        <div className="p-2 rounded-lg bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] text-[#17143F] font-medium line-clamp-2">
-                          <strong className="text-[#6941F5]">Next: </strong>
+                        <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] text-[#28252D] font-medium line-clamp-2">
+                          <strong className="text-[#5F4A8B]">Next: </strong>
                           {app.next_action}
                         </div>
                       )}
 
                       {/* Card Bottom Controls */}
-                      <div className="pt-2 border-t border-[#E9E2FF] flex items-center justify-between gap-1">
+                      <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between gap-1">
                         <Link
                           href={`/interview?role=${encodeURIComponent(app.role)}&company=${encodeURIComponent(app.company)}`}
                           title="Prep interview for this position"
-                          className="p-1 rounded-md text-[#51607A] hover:text-[#6941F5] hover:bg-[#FAF8FF] transition"
+                          className="p-1 rounded-md text-[#575163] hover:text-[#5F4A8B] hover:bg-[#F7F5F2] transition"
                         >
                           <Mic size={12} />
                         </Link>
@@ -550,7 +580,7 @@ export function ApplicationTrackerWorkspace() {
                           type="button"
                           onClick={() => setActiveDetailApp(app)}
                           title="Edit application details"
-                          className="p-1 rounded-md text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition cursor-pointer"
+                          className="p-1 rounded-md text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] transition cursor-pointer"
                         >
                           <Edit3 size={12} />
                         </button>
@@ -559,7 +589,7 @@ export function ApplicationTrackerWorkspace() {
                           type="button"
                           onClick={() => handleDeleteApp(app.id)}
                           title="Delete application"
-                          className="p-1 rounded-md text-[#51607A] hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                          className="p-1 rounded-md text-[#575163] hover:text-[#B74747] hover:bg-[#FDF0F0] transition cursor-pointer"
                         >
                           <Trash2 size={12} />
                         </button>
@@ -573,7 +603,7 @@ export function ApplicationTrackerWorkspace() {
                                 handleMoveStage(app.id, STAGES[stageIdx - 1].id)
                               }
                               title={`Move back to ${STAGES[stageIdx - 1].title}`}
-                              className="p-1 rounded-md text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition cursor-pointer"
+                              className="p-1 rounded-md text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] transition cursor-pointer"
                             >
                               <ChevronLeft size={13} />
                             </button>
@@ -585,7 +615,7 @@ export function ApplicationTrackerWorkspace() {
                                 handleMoveStage(app.id, STAGES[stageIdx + 1].id)
                               }
                               title={`Advance to ${STAGES[stageIdx + 1].title}`}
-                              className="px-1.5 py-1 rounded-md bg-[#6941F5] text-white hover:bg-[#5427D9] transition flex items-center gap-0.5 text-[10px] font-bold cursor-pointer"
+                              className="px-1.5 py-1 rounded-md bg-[#5F4A8B] text-white hover:bg-[#49376F] transition flex items-center gap-0.5 text-[10px] font-bold cursor-pointer"
                             >
                               <span>Next</span>
                               <ChevronRight size={11} />
@@ -604,17 +634,17 @@ export function ApplicationTrackerWorkspace() {
 
       {/* ── 04. APPLICATION DETAIL MODAL ── */}
       {activeDetailApp && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between pb-4 border-b border-[#E9E2FF]">
+        <div className="fixed inset-0 z-50 bg-[#000000]/40  flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between pb-4 border-b border-[#E6E1EC]">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#FFFFFF] px-2.5 py-0.5 rounded-md border border-[#E6E1EC]">
                   Pipeline Record
                 </span>
-                <h3 className="text-xl font-extrabold text-[#17143F] mt-1 m-0">
+                <h3 className="text-xl font-extrabold text-[#28252D] mt-1 m-0">
                   {activeDetailApp.role}
                 </h3>
-                <p className="text-xs font-bold text-[#51607A] mt-0.5 m-0">
+                <p className="text-xs font-bold text-[#575163] mt-0.5 m-0">
                   {activeDetailApp.company} • {activeDetailApp.location || "Remote"}
                 </p>
               </div>
@@ -622,7 +652,7 @@ export function ApplicationTrackerWorkspace() {
               <button
                 type="button"
                 onClick={() => setActiveDetailApp(null)}
-                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+                className="p-2 rounded-xl border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -630,7 +660,7 @@ export function ApplicationTrackerWorkspace() {
 
             {/* Stage Selector */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                 Current Pipeline Stage
               </label>
               <select
@@ -641,7 +671,7 @@ export function ApplicationTrackerWorkspace() {
                     e.target.value as ApplicationStage
                   )
                 }
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#17143F] bg-[#FAF8FF] focus:outline-none focus:border-[#6941F5] cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#28252D] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] cursor-pointer"
               >
                 {STAGES.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -654,7 +684,7 @@ export function ApplicationTrackerWorkspace() {
             {/* Notes & Milestone */}
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Next Milestone
                 </label>
                 <input
@@ -662,12 +692,12 @@ export function ApplicationTrackerWorkspace() {
                   defaultValue={activeDetailApp.next_action || ""}
                   id="tracker-modal-next"
                   placeholder="e.g. Technical System Design Round with Hiring Manager"
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Interview Preparation Notes
                 </label>
                 <textarea
@@ -675,24 +705,24 @@ export function ApplicationTrackerWorkspace() {
                   defaultValue={activeDetailApp.notes || ""}
                   id="tracker-modal-notes"
                   placeholder="Record trade-offs discussed, interviewer names, specific questions to address..."
-                  className="w-full p-4 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5] resize-y font-sans"
+                  className="w-full p-4 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] resize-y font-sans"
                 />
               </div>
             </div>
 
             {/* Connected Interview Preparation */}
-            <div className="p-4 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
+            <div className="p-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between">
               <div>
-                <span className="text-xs font-bold text-[#17143F] block">
+                <span className="text-xs font-bold text-[#28252D] block">
                   Practice Interview for this Role
                 </span>
-                <span className="text-[11px] text-[#51607A]">
+                <span className="text-[11px] text-[#575163]">
                   Customized questions for {activeDetailApp.company}
                 </span>
               </div>
               <Link
                 href={`/interview?role=${encodeURIComponent(activeDetailApp.role)}&company=${encodeURIComponent(activeDetailApp.company)}`}
-                className="px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold no-underline hover:bg-[#5427D9] transition flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold no-underline hover:bg-[#49376F] transition flex items-center gap-1.5"
               >
                 <Mic size={13} />
                 <span>Start Practice</span>
@@ -700,11 +730,11 @@ export function ApplicationTrackerWorkspace() {
             </div>
 
             {/* Actions */}
-            <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between">
+            <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => handleDeleteApp(activeDetailApp.id)}
-                className="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#B74747] hover:underline cursor-pointer"
               >
                 Delete Application
               </button>
@@ -742,7 +772,7 @@ export function ApplicationTrackerWorkspace() {
                   toast.success("Saved changes");
                   setActiveDetailApp(null);
                 }}
-                className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition cursor-pointer"
               >
                 Save Changes
               </button>
@@ -753,21 +783,21 @@ export function ApplicationTrackerWorkspace() {
 
       {/* ── 05. ADD APPLICATION MODAL ── */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-[#E9E2FF]">
+        <div className="fixed inset-0 z-50 bg-[#000000]/40  flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC]">
               <div>
-                <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+                <h3 className="text-lg font-extrabold text-[#28252D] m-0">
                   Track Application in Pipeline
                 </h3>
-                <p className="text-xs text-[#51607A] mt-0.5 m-0">
+                <p className="text-xs text-[#575163] mt-0.5 m-0">
                   Add an active recruitment loop to your stage tracker.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+                className="p-2 rounded-xl border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -776,7 +806,7 @@ export function ApplicationTrackerWorkspace() {
             <form onSubmit={handleCreateApp} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Company Name *
                   </label>
                   <input
@@ -787,12 +817,12 @@ export function ApplicationTrackerWorkspace() {
                     onChange={(e) =>
                       setNewAppForm({ ...newAppForm, company: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Role Title *
                   </label>
                   <input
@@ -803,14 +833,14 @@ export function ApplicationTrackerWorkspace() {
                     onChange={(e) =>
                       setNewAppForm({ ...newAppForm, role: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Starting Stage
                   </label>
                   <select
@@ -821,7 +851,7 @@ export function ApplicationTrackerWorkspace() {
                         status: e.target.value,
                       })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#17143F] bg-[#FAF8FF] focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#28252D] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   >
                     {STAGES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -832,7 +862,7 @@ export function ApplicationTrackerWorkspace() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Location
                   </label>
                   <input
@@ -842,13 +872,13 @@ export function ApplicationTrackerWorkspace() {
                     onChange={(e) =>
                       setNewAppForm({ ...newAppForm, location: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Next Milestone
                 </label>
                 <input
@@ -858,12 +888,12 @@ export function ApplicationTrackerWorkspace() {
                   onChange={(e) =>
                     setNewAppForm({ ...newAppForm, next_action: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Notes
                 </label>
                 <textarea
@@ -873,21 +903,21 @@ export function ApplicationTrackerWorkspace() {
                   onChange={(e) =>
                     setNewAppForm({ ...newAppForm, notes: e.target.value })
                   }
-                  className="w-full p-3 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5] resize-none"
+                  className="w-full p-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] resize-none"
                 />
               </div>
 
-              <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#51607A] hover:bg-slate-50 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#575163] hover:bg-[#F7F5F2] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-xs cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition shadow-xs cursor-pointer"
                 >
                   Add to Tracker
                 </button>

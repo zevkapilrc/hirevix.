@@ -230,6 +230,20 @@ def load_authorized_context(
             pass
 
         try:
+            from ..master_profile_service import get_feature_projection
+            mp_ctx = get_feature_projection(db, user, "copilot")
+            if isinstance(mp_ctx, dict):
+                ctx["master_profile"] = mp_ctx
+                if mp_ctx.get("primary_career_goal") and not ctx.get("target_role"):
+                    ctx["target_role"] = mp_ctx["primary_career_goal"]
+                if mp_ctx.get("top_skills"):
+                    verified_skills.extend([str(s) for s in mp_ctx["top_skills"] if str(s) not in verified_skills])
+                if mp_ctx.get("education_summary") and not education_summary:
+                    education_summary = "; ".join(mp_ctx["education_summary"])[:250]
+        except Exception:
+            pass
+
+        try:
             apps = (
                 db.query(JobApplication)
                 .filter(JobApplication.user_id == uid)
@@ -713,36 +727,39 @@ async def run_helix_query(
     cost_usd = 0.0
     provider_error = False
 
-    # Try Gemini -> Groq through repaired ai_gateway
+    # Route Helix through centralized AI Core 2.0 via ai_gateway facade
     try:
-        before_count = len(cost_tracker.records)
+        source_evidence = (
+            f"Target role: {auth_ctx['target_role']}. ATS score: {auth_ctx['ats_score']}. "
+            f"Skills: {', '.join(auth_ctx['verified_skills'])}. "
+            f"Missing: {', '.join(auth_ctx['missing_skills'])}. "
+            f"Education: {auth_ctx.get('education', '')}."
+        )
         raw = await ai_gateway.generate(
             prompt=prompt,
             system_instruction=system_instruction,
             feature="helix_copilot",
             user_id=auth_ctx["user_id"] or "anonymous",
             timeout=16.0,
+            source_evidence_text=source_evidence,
         )
         if isinstance(raw, dict) and raw.get("status") != "deterministic_fallback" and raw.get("reply"):
             verified = _verify_and_sanitize_ai_output(raw, auth_ctx, intent)
-            if len(cost_tracker.records) > before_count:
-                rec = cost_tracker.records[-1]
-                provider_used = rec.provider
-                model_used = rec.model
-                tokens_used = rec.total_tokens
-                cost_usd = rec.estimated_cost_usd
+            core_meta = ai_gateway.get_last_response_meta() or {}
             verified["provider_meta"] = {
-                "provider": provider_used,
-                "model": model_used,
-                "tokens_used": tokens_used,
-                "cost_usd": cost_usd,
-                "latency_ms": round((time.time() - start) * 1000, 1),
-                "verified": True,
-                "fallback": False,
+                "trace_id": core_meta.get("trace_id"),
+                "provider": core_meta.get("provider", "gemini"),
+                "model": core_meta.get("model", ai_gateway.gemini_model),
+                "mode_used": core_meta.get("mode_used", "primary"),
+                "tokens_used": int(core_meta.get("tokens_used", 0) or 0),
+                "cost_usd": float(core_meta.get("cost_usd", 0.0) or 0.0),
+                "latency_ms": float(core_meta.get("latency_ms", round((time.time() - start) * 1000, 1))),
+                "verified": bool(core_meta.get("verified", True)),
+                "fallback": bool(core_meta.get("fallback", False)),
+                "cached": bool(core_meta.get("cached", False)),
             }
             return verified
-        else:
-            provider_error = True
+        provider_error = True
     except Exception:
         provider_error = True
 

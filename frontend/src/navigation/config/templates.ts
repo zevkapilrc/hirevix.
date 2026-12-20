@@ -22,7 +22,7 @@ export const TEMPLATES_DROPDOWN_CONFIG: NavDropdownSection = {
       items: [
         {
           id: "tpl-resume",
-          label: "Resume Templates",
+          label: "Resume",
           description: "15 production ATS-compliant layouts across single, double-column, and serif styles.",
           href: "/templates/resume",
           icon: FileText,
@@ -31,7 +31,7 @@ export const TEMPLATES_DROPDOWN_CONFIG: NavDropdownSection = {
         },
         {
           id: "tpl-cover-letter",
-          label: "Cover Letter Templates",
+          label: "Cover Letter",
           description: "Cohesive cover letter designs that match your resume aesthetic.",
           href: "/templates/cover-letter",
           icon: FileCode,
@@ -40,7 +40,7 @@ export const TEMPLATES_DROPDOWN_CONFIG: NavDropdownSection = {
         },
         {
           id: "tpl-job-description",
-          label: "Job Description Templates",
+          label: "Job Description",
           description: "Industry-standard benchmark job criteria and role taxonomies.",
           href: "/templates/job-description",
           icon: Briefcase,
@@ -61,7 +61,7 @@ export const TEMPLATES_DROPDOWN_CONFIG: NavDropdownSection = {
   ],
   featuredAction: {
     title: "15 Production ATS Templates",
-    subtitle: "Rendered to exact 2x A4 dimensions with zero text clipping and clean printing stylesheets.",
+    subtitle: "Rendered to exact A4 dimensions with zero text clipping and clean selectable PDFs.",
     ctaLabel: "View All Templates →",
     ctaHref: "/templates/resume",
     badge: "A4 Verified",

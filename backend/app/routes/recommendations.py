@@ -1,4 +1,4 @@
-"""
+﻿"""
 Hirevix Centralized Recommendation Intelligence Engine API Router V1.0
 Unified endpoints for personalized career recommendations, next best actions, category filtering,
 saved items, feedback tracking, preferences, and pipeline refresh.
@@ -57,7 +57,7 @@ def resolve_request_user(
     if not default_user:
         default_user = User(
             email="candidate@hirevix.com",
-            name="Alex Morgan",
+            name="Elsa",
             role="user",
             is_verified=True,
         )

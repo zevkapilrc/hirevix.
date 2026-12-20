@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { HirevixSvgLoader } from "@/src/components/shared/HirevixSvgLoader";
+import { FileFetchingLoader } from "@/src/components/ui/FileFetchingLoader";
 
 export default function GlobalLoading() {
-  return <HirevixSvgLoader fullScreen text="Initializing Hyrevix AI Studio..." />;
+  return <FileFetchingLoader fullScreen />;
 }

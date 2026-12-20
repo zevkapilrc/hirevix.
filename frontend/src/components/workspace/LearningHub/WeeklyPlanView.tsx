@@ -59,10 +59,10 @@ const WEEK_DAYS = [
 
 const TYPE_CONFIG: Record<string, { icon: React.ElementType; color: string; label: string }> = {
   video:     { icon: Video,        color: "#0891B2", label: "Watch" },
-  practice:  { icon: Code2,        color: "#7C3AED", label: "Practice" },
+  practice:  { icon: Code2,        color: "#5F4A8B", label: "Practice" },
   project:   { icon: Zap,          color: "#10B981", label: "Build" },
   quiz:      { icon: Trophy,       color: "#D97706", label: "Quiz" },
-  interview: { icon: Sparkles,     color: "#3D66A8", label: "Mock Q" },
+  interview: { icon: Sparkles,     color: "#5F4A8B", label: "Mock Q" },
   revision:  { icon: BookOpen,     color: "#818CF8", label: "Revise" },
 };
 
@@ -177,7 +177,7 @@ export function WeeklyPlanView() {
                   className="shrink-0 cursor-pointer border-none bg-transparent p-0"
                 >
                   {isDone
-                    ? <CheckCircle2 size={20} className="text-[#34D399]" />
+                    ? <CheckCircle2 size={20} className="text-[#287A55]" />
                     : <Circle size={20} className="text-white/20 hover:text-white/40 transition-colors" />}
                 </button>
 

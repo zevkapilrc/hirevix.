@@ -1,7 +1,7 @@
-import { MetadataRoute } from "next";
+﻿import { MetadataRoute } from "next";
 
 /**
- * Hyrevix Production Search Engine Robots Directives (BLK-06)
+ * Hirevix. Production Search Engine Robots Directives (BLK-06)
  *
  * Directs legitimate web crawlers to public career tools, landing pages,
  * feature showcases, and templates, while strictly disallowing private candidate workspaces,
@@ -9,7 +9,7 @@ import { MetadataRoute } from "next";
  */
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://hyrevix.com";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com";
 
   return {
     rules: [

@@ -92,18 +92,18 @@ export function InterviewFullReportView({
   };
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#172B45]">
+    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#28252D]">
       {/* Top Session Header */}
-      <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5EAF1]">
+      <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6E1EC]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#6941F5]/10 text-[#17143F] px-2.5 py-0.5 rounded-md">
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#5F4A8B]/10 text-white px-2.5 py-0.5 rounded-md">
                 Full Assessment Report
               </span>
               <span className="text-[12px] text-[#536174]">Session ID: {REPORT_DATA.sessionId}</span>
             </div>
-            <h1 className="text-[22px] font-black text-[#172B45] mt-1">
+            <h1 className="text-[22px] font-black text-[#28252D] mt-1">
               {REPORT_DATA.role} Assessment Report
             </h1>
           </div>
@@ -111,13 +111,13 @@ export function InterviewFullReportView({
           <div className="flex items-center gap-4">
             <div className="text-right">
               <div className="text-[10px] uppercase font-bold text-[#536174]">Overall Score</div>
-              <div className="text-[34px] font-black text-[#17143F] leading-none">{REPORT_DATA.overallScore}/100</div>
+              <div className="text-[34px] font-black text-[#28252D] leading-none">{REPORT_DATA.overallScore}/100</div>
             </div>
           </div>
         </div>
 
         {/* 4 Score Pillars */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F6F9] p-4 rounded-xl border border-[#E5EAF1]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F7F5F2] p-4 rounded-xl border border-[#E6E1EC]">
           <div>
             <span className="text-[11px] font-bold text-[#536174]">Technical Accuracy</span>
             <div className="text-[20px] font-black text-[#18794E]">{REPORT_DATA.pillars.technicalAccuracy}%</div>
@@ -139,26 +139,26 @@ export function InterviewFullReportView({
 
       {/* Question-by-Question Deep Dive with Evidence Map */}
       <div className="flex flex-col gap-4">
-        <h2 className="text-[18px] font-black text-[#172B45]">
+        <h2 className="text-[18px] font-black text-[#28252D]">
           Question-by-Question Evidence Analysis
         </h2>
 
         {REPORT_DATA.qaBreakdown.map((item) => (
           <div
             key={item.questionNumber}
-            className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4"
+            className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4"
           >
-            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E5EAF1]">
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E6E1EC]">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-[#6941F5] text-white flex items-center justify-center text-[11px] font-bold">
+                <span className="w-6 h-6 rounded-md bg-[#5F4A8B] text-white flex items-center justify-center text-[11px] font-bold">
                   Q{item.questionNumber}
                 </span>
-                <h3 className="text-[14px] font-bold text-[#172B45]">{item.question}</h3>
+                <h3 className="text-[14px] font-bold text-[#28252D]">{item.question}</h3>
               </div>
-              <span className="text-[14px] font-extrabold text-[#17143F] shrink-0">{item.score}%</span>
+              <span className="text-[14px] font-extrabold text-[#28252D] shrink-0">{item.score}%</span>
             </div>
 
-            <div className="p-3.5 bg-[#F4F6F9] rounded-xl border border-[#E5EAF1] text-[13px] leading-relaxed">
+            <div className="p-3.5 bg-[#F7F5F2] rounded-xl border border-[#E6E1EC] text-[13px] leading-relaxed">
               <strong className="text-[#536174] block text-[11px] uppercase mb-1">Candidate Answer:</strong>
               &ldquo;{item.userAnswer}&rdquo;
             </div>
@@ -168,8 +168,8 @@ export function InterviewFullReportView({
               <span className="text-[11px] font-bold uppercase text-[#536174]">Evidence Extraction:</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px]">
                 {item.evidence.map((ev, idx) => (
-                  <div key={idx} className="p-2.5 bg-white rounded-lg border border-[#E5EAF1] flex items-center justify-between">
-                    <span className="text-[#172B45] font-medium">{ev.claim}</span>
+                  <div key={idx} className="p-2.5 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] flex items-center justify-between">
+                    <span className="text-[#28252D] font-medium">{ev.claim}</span>
                     <span className="text-[10px] font-bold text-[#18794E] bg-[#18794E]/10 px-2 py-0.5 rounded">
                       ✓ {ev.status}
                     </span>
@@ -182,14 +182,14 @@ export function InterviewFullReportView({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12px] pt-1">
               <div className="p-3 bg-[#18794E]/5 border border-[#18794E]/20 rounded-xl">
                 <strong className="text-[#18794E] block mb-1">Demonstrated Strengths:</strong>
-                <ul className="list-disc pl-4 text-[#172B45]">
+                <ul className="list-disc pl-4 text-[#28252D]">
                   {item.strengths.map((s, i) => <li key={i}>{s}</li>)}
                 </ul>
               </div>
 
               <div className="p-3 bg-[#B7791F]/5 border border-[#B7791F]/20 rounded-xl">
                 <strong className="text-[#B7791F] block mb-1">Growth Opportunities:</strong>
-                <ul className="list-disc pl-4 text-[#172B45]">
+                <ul className="list-disc pl-4 text-[#28252D]">
                   {item.improvements.map((imp, i) => <li key={i}>{imp}</li>)}
                 </ul>
               </div>
@@ -199,8 +199,8 @@ export function InterviewFullReportView({
       </div>
 
       {/* Identified Gaps & Growth Path Integration */}
-      <div className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
-        <h3 className="text-[16px] font-black text-[#172B45]">
+      <div className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
+        <h3 className="text-[16px] font-black text-[#28252D]">
           Identified Skill Gaps & Growth Path Actions
         </h3>
 
@@ -211,11 +211,11 @@ export function InterviewFullReportView({
             return (
               <div
                 key={gap.name}
-                className="p-4 bg-[#F4F6F9] rounded-xl border border-[#E5EAF1] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 bg-[#F7F5F2] rounded-xl border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-[13px] text-[#172B45]">{gap.name}</span>
+                    <span className="font-bold text-[13px] text-[#28252D]">{gap.name}</span>
                     <span className="text-[10px] font-bold uppercase bg-[#B42318]/10 text-[#B42318] px-2 py-0.5 rounded">
                       {gap.priority}
                     </span>
@@ -229,7 +229,7 @@ export function InterviewFullReportView({
                   className={`px-3.5 py-2 rounded-xl text-[12px] font-bold flex items-center gap-1.5 transition-all shrink-0 cursor-pointer ${
                     isAdded
                       ? "bg-[#18794E]/15 text-[#18794E] border border-[#18794E]/30"
-                      : "bg-[#6941F5] text-white hover:bg-[#1B1535]"
+                      : "bg-[#5F4A8B] text-white hover:bg-[#49376F]"
                   }`}
                 >
                   {isAdded ? <CheckCircle2 size={13} /> : <Plus size={13} />}
@@ -246,7 +246,7 @@ export function InterviewFullReportView({
         {onBackToOverview && (
           <button
             onClick={onBackToOverview}
-            className="px-4 py-2.5 rounded-xl bg-[#F4F6F9] text-[#172B45] font-bold text-[12px] border border-[#E5EAF1] hover:bg-[#FAF8FF] cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-[#F7F5F2] text-[#28252D] font-bold text-[12px] border border-[#E6E1EC] hover:bg-[#FFFFFF] cursor-pointer"
           >
             Back to Command Center
           </button>
@@ -255,7 +255,7 @@ export function InterviewFullReportView({
         {onRetryWeak && (
           <button
             onClick={() => onRetryWeak(REPORT_DATA.identifiedGaps.map((g) => g.name))}
-            className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white font-bold text-[12px] flex items-center gap-2 shadow-sm transition-all cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-bold text-[12px] flex items-center gap-2 shadow-sm transition-all cursor-pointer"
           >
             <RotateCcw size={13} />
             <span>Retry Weak Questions</span>

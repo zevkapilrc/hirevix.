@@ -31,7 +31,7 @@ export function JobCenterShell() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] flex items-center justify-center">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#5F4A8B] to-[#5F4A8B] flex items-center justify-center">
                 <Briefcase size={12} className="text-white" />
               </div>
               <span
@@ -75,7 +75,7 @@ export function JobCenterShell() {
                 {isActive && (
                   <motion.div
                     layoutId="jobTabIndicator"
-                    className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] rounded-full"
+                    className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-[#5F4A8B] to-[#5F4A8B] rounded-full"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}

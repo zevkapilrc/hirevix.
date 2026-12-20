@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -95,7 +95,7 @@ export default function HomepageWorkspaceEcosystem() {
             Everything you need for your next career move.
           </h2>
           <p className="text-base sm:text-lg text-[var(--hx-text-2)] leading-relaxed">
-            From your first resume to your next interview, Hyrevix brings your career workflow into one intelligent workspace.
+            From your first resume to your next interview, Hirevix. brings your career workflow into one intelligent workspace.
           </p>
         </div>
 
@@ -106,7 +106,7 @@ export default function HomepageWorkspaceEcosystem() {
             return (
               <div
                 key={item.number}
-                className="bg-white rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-6 lg:p-7 flex flex-col justify-between shadow-[var(--hx-shadow-sm)] hover:border-[var(--hx-primary-border)] hover:shadow-[var(--hx-shadow-hover)] hover:-translate-y-0.5 transition-all duration-200 group text-left"
+                className="bg-[#FFFFFF] rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-6 lg:p-7 flex flex-col justify-between shadow-[var(--hx-shadow-sm)] hover:border-[var(--hx-primary-border)] hover:shadow-[var(--hx-shadow-hover)] hover:-translate-y-0.5 transition-all duration-200 group text-left"
               >
                 <div>
                   {/* Top Bar: Icon + Number */}

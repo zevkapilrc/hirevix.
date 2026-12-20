@@ -1,8 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import React from "react";
-import { InterviewArenaShell } from "@/src/components/workspace/InterviewArena/InterviewArenaShell";
-
-export default function LiveInterviewPage() {
-  return <InterviewArenaShell initialView="live" />;
+export default function LiveInterviewRemovedRedirect() {
+  redirect("/interview/questions");
 }

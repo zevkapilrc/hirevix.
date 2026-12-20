@@ -219,7 +219,7 @@ const CANVAS_CONTAINER_STYLE: React.CSSProperties = {
 };
 
 const FADE_COLOR = 'color-mix(in oklch, currentColor 10%, transparent)';
-const TONE_VAR = 'var(--album-rail-tone, #8B5CF6)';
+const TONE_VAR = 'var(--album-rail-tone, #5F4A8B)';
 const colorMixTone = (percent: number) =>
   `color-mix(in oklch, ${TONE_VAR} ${percent}%, transparent)`;
 
@@ -1764,7 +1764,7 @@ export const AlbumRail = forwardRef<AlbumRailHandle, AlbumRailProps>(function Al
       )}
       style={{
         backgroundColor: isTransparent ? undefined : backgroundColor,
-        color: isTransparent ? 'currentColor' : isLight ? '#0a0a0a' : '#FAF8FF',
+        color: isTransparent ? 'currentColor' : isLight ? '#0a0a0a' : '#F7F5F2',
         ...style,
       }}
       role="region"

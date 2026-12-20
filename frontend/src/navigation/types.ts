@@ -1,7 +1,7 @@
 import React from "react";
 import { NavigationCategoryKey } from "./theme";
 
-export type NavigationMode = "marketing" | "product" | "organization" | "admin";
+export type NavigationMode = "marketing" | "product" | "admin";
 
 export type ProductArea =
   | "resume"
@@ -11,7 +11,6 @@ export type ProductArea =
   | "jobs"
   | "interview"
   | "tools"
-  | "organizations"
   | "dashboard"
   | "settings"
   | "profile"

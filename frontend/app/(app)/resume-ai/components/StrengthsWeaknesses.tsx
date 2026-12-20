@@ -28,7 +28,7 @@ export const StrengthsWeaknesses: React.FC<StrengthsWeaknessesProps> = ({ data }
         </div>
 
         {strengths.length > 0 ? (
-          <ul className="space-y-2.5 text-xs text-slate-300">
+          <ul className="space-y-2.5 text-xs text-[#575163]">
             {strengths.map((str, idx) => (
               <li key={idx} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-500/[0.03] border border-emerald-500/10">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
@@ -37,7 +37,7 @@ export const StrengthsWeaknesses: React.FC<StrengthsWeaknessesProps> = ({ data }
             ))}
           </ul>
         ) : (
-          <p className="text-xs text-slate-500 italic">No specific strengths found.</p>
+          <p className="text-xs text-[#7E778B] italic">No specific strengths found.</p>
         )}
       </div>
 
@@ -55,7 +55,7 @@ export const StrengthsWeaknesses: React.FC<StrengthsWeaknessesProps> = ({ data }
 
         <div className="space-y-3">
           {missingSections.length > 0 && (
-            <div className="p-3 rounded-2xl bg-[#1B1535]/20 border border-[#1B1535]/40 space-y-1">
+            <div className="p-3 rounded-2xl bg-[#000000]/20 border border-[#000000]/40 space-y-1">
               <span className="text-[10px] font-bold text-rose-300 uppercase tracking-wider block">
                 Missing Sections / Links
               </span>
@@ -70,7 +70,7 @@ export const StrengthsWeaknesses: React.FC<StrengthsWeaknessesProps> = ({ data }
           )}
 
           {weaknesses.length > 0 ? (
-            <ul className="space-y-2.5 text-xs text-slate-300">
+            <ul className="space-y-2.5 text-xs text-[#575163]">
               {weaknesses.map((weak, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-rose-500/[0.03] border border-rose-500/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0" />
@@ -79,7 +79,7 @@ export const StrengthsWeaknesses: React.FC<StrengthsWeaknessesProps> = ({ data }
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-slate-500 italic">No critical weaknesses detected.</p>
+            <p className="text-xs text-[#7E778B] italic">No critical weaknesses detected.</p>
           )}
         </div>
       </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -106,16 +106,16 @@ export function HirevixResumeWorkspace({
     <div className="space-y-8 my-6 animate-fade-in">
       
       {/* ── TOP CONTROL BAR ────────────────────────────────────────────────── */}
-      <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-[#3D66A8] dark:text-rose-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-[#5F4A8B] text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles size={14} />
-            <span>Hyrevix Live Intelligence Suite v4.5</span>
+            <span>Hirevix. Live Intelligence Suite v4.5</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#28252D] tracking-tight">
             Interactive AI Resume Workspace
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">
+          <p className="text-xs text-[#7E778B] mt-1 font-mono">
             Real-time live A4 resume editor canvas with heatmaps, STAR bullet rewriter, and 6-sec recruiter gaze simulation.
           </p>
         </div>
@@ -125,8 +125,8 @@ export function HirevixResumeWorkspace({
             onClick={() => setEyeTrackingActive(!eyeTrackingActive)}
             className={`px-4 py-2.5 rounded-full text-xs font-bold transition-all border cursor-pointer flex items-center gap-2 ${
               eyeTrackingActive
-                ? "bg-[#3D66A8] text-white border-[#3D66A8] shadow-md animate-pulse"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-md animate-pulse"
+                : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC]"
             }`}
           >
             <Eye size={14} />
@@ -135,7 +135,7 @@ export function HirevixResumeWorkspace({
 
           <button
             onClick={() => setActiveTab("audit")}
-            className="px-4 py-2.5 rounded-full text-xs font-bold bg-[#3D66A8] hover:bg-[#7A1527] text-white border-none shadow-md cursor-pointer flex items-center gap-2"
+            className="px-4 py-2.5 rounded-full text-xs font-bold bg-[#5F4A8B] hover:bg-[#392A59] text-white border-none shadow-md cursor-pointer flex items-center gap-2"
           >
             <Wand2 size={14} />
             <span>Run 1-Click AI Auto-Fix</span>
@@ -156,17 +156,17 @@ export function HirevixResumeWorkspace({
         {/* LEFT COLUMN: INTERACTIVE A4 LIVE RESUME CANVAS (7 COLS) */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between px-2">
-            <h2 className="text-sm font-extrabold uppercase font-mono tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-              <FileText size={16} className="text-[#3D66A8]" />
+            <h2 className="text-sm font-extrabold uppercase font-mono tracking-wider text-[#7E778B] flex items-center gap-2">
+              <FileText size={16} className="text-[#5F4A8B]" />
               Live A4 Resume Canvas & Heatmap
             </h2>
-            <span className="text-[11px] font-mono text-emerald-600 font-bold bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 px-3 py-1 rounded-full">
+            <span className="text-[11px] font-mono text-emerald-600 font-bold bg-[#ECF5F0] border border-[#CBE3D6] px-3 py-1 rounded-full">
               ATS Safe • Standard Font Layout
             </span>
           </div>
 
           {/* Styled A4 Document Container */}
-          <div className="relative rounded-3xl bg-white text-slate-900 border border-slate-300 dark:border-slate-700 p-8 sm:p-12 shadow-2xl space-y-8 min-h-[900px]">
+          <div className="relative rounded-3xl bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC] p-8 sm:p-12 shadow-2xl space-y-8 min-h-[900px]">
             
             {/* Recruiter Gaze Eye-Tracking Overlay Effect */}
             <AnimatePresence>
@@ -184,7 +184,7 @@ export function HirevixResumeWorkspace({
                   {/* Heatmap Spot 3: Technical Skills */}
                   <div className="absolute bottom-40 left-16 w-56 h-20 bg-rose-500/25 blur-2xl rounded-full" />
 
-                  <div className="absolute top-4 right-4 bg-slate-900/90 text-white text-[10px] font-mono font-bold px-3 py-1.5 rounded-full border border-rose-500/40 shadow-lg flex items-center gap-2">
+                  <div className="absolute top-4 right-4 bg-[#5F4A8B] text-white text-[10px] font-mono font-bold px-3 py-1.5 rounded-full border border-[#49376F] shadow-lg flex items-center gap-2">
                     <Flame size={12} className="text-rose-500 animate-bounce" />
                     <span>6-Sec Gaze Heatmap Overlay Active</span>
                   </div>
@@ -193,31 +193,31 @@ export function HirevixResumeWorkspace({
             </AnimatePresence>
 
             {/* Header Section */}
-            <div className="border-b border-slate-200 pb-6 space-y-2 relative group">
+            <div className="border-b border-[#E6E1EC] pb-6 space-y-2 relative group">
               <input
                 type="text"
                 value={candidateName}
                 onChange={(e) => setCandidateName(e.target.value)}
-                className="text-3xl font-black font-display text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-[#3D66A8] outline-none w-full"
+                className="text-3xl font-black font-display text-[#28252D] bg-transparent border-b border-transparent hover:border-[#E6E1EC] focus:border-[#5F4A8B] outline-none w-full"
               />
               <input
                 type="text"
                 value={candidateTitle}
                 onChange={(e) => setCandidateTitle(e.target.value)}
-                className="text-base font-bold text-[#3D66A8] font-mono bg-transparent border-b border-transparent hover:border-slate-300 focus:border-[#3D66A8] outline-none w-full"
+                className="text-base font-bold text-[#5F4A8B] font-mono bg-transparent border-b border-transparent hover:border-[#E6E1EC] focus:border-[#5F4A8B] outline-none w-full"
               />
-              <p className="text-xs text-slate-500 font-mono">
+              <p className="text-xs text-[#7E778B] font-mono">
                 alex.mercer@email.com • +1 (555) 019-2834 • San Francisco, CA • linkedin.com/in/alexmercer-dev
               </p>
             </div>
 
             {/* Executive Summary Section */}
             <div className="space-y-3 relative group">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-1">
-                <h3 className="text-xs font-black uppercase font-mono tracking-widest text-slate-800">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-1">
+                <h3 className="text-xs font-black uppercase font-mono tracking-widest text-[#575163]">
                   Professional Summary
                 </h3>
-                <span className="text-[10px] font-mono font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[10px] font-mono font-bold text-emerald-600 bg-[#ECF5F0] px-2.5 py-0.5 rounded-full border border-[#CBE3D6]">
                   96% ATS Metric Score
                 </span>
               </div>
@@ -225,30 +225,30 @@ export function HirevixResumeWorkspace({
                 rows={3}
                 value={summaryText}
                 onChange={(e) => setSummaryText(e.target.value)}
-                className="w-full text-xs text-slate-700 leading-relaxed font-mono bg-slate-50/50 p-3 rounded-xl border border-transparent hover:border-slate-200 focus:border-[#3D66A8] focus:bg-white outline-none"
+                className="w-full text-xs text-[#575163] leading-relaxed font-mono bg-slate-50/50 p-3 rounded-xl border border-transparent hover:border-[#E6E1EC] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] outline-none"
               />
             </div>
 
             {/* Experience Section */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-1">
-                <h3 className="text-xs font-black uppercase font-mono tracking-widest text-slate-800">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-1">
+                <h3 className="text-xs font-black uppercase font-mono tracking-widest text-[#575163]">
                   Work Experience & STAR Bullet Points
                 </h3>
-                <span className="text-[10px] font-mono text-slate-500">3 Positions Cataloged</span>
+                <span className="text-[10px] font-mono text-[#7E778B]">3 Positions Cataloged</span>
               </div>
 
               <div className="space-y-6">
                 {experienceBullets.map((b) => (
-                  <div key={b.id} className="space-y-2 p-3.5 rounded-2xl bg-slate-50/60 border border-slate-200/80 hover:border-slate-300 transition-all relative">
+                  <div key={b.id} className="space-y-2 p-3.5 rounded-2xl bg-slate-50/60 border border-slate-200/80 hover:border-[#E6E1EC] transition-all relative">
                     <div className="flex items-center justify-between font-mono text-xs">
                       <div>
-                        <strong className="text-slate-900">{b.role}</strong> - <span className="text-slate-600">{b.company}</span>
+                        <strong className="text-[#28252D]">{b.role}</strong> - <span className="text-[#7E778B]">{b.company}</span>
                       </div>
-                      <span className="text-slate-400 font-bold">{b.date}</span>
+                      <span className="text-[#7E778B] font-bold">{b.date}</span>
                     </div>
 
-                    <p className="text-xs text-slate-700 leading-relaxed font-mono font-medium">
+                    <p className="text-xs text-[#575163] leading-relaxed font-mono font-medium">
                       • {b.text}
                     </p>
 
@@ -256,11 +256,11 @@ export function HirevixResumeWorkspace({
                     <div className="flex items-center justify-between pt-1 font-mono text-[10px]">
                       <div className="flex items-center gap-2">
                         {b.hasMetric ? (
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] font-bold flex items-center gap-1">
                             <Check size={10} /> STAR Quantified Bullet
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FEF8D4] text-[#5F4A8B] font-bold flex items-center gap-1">
                             <AlertTriangle size={10} /> Weak Phrasing / No Metric
                           </span>
                         )}
@@ -269,7 +269,7 @@ export function HirevixResumeWorkspace({
                       {b.issue && (
                         <button
                           onClick={() => handleFixApply(b.id, b.issue)}
-                          className="px-3 py-1 rounded-full text-white bg-[#3D66A8] hover:bg-[#7A1527] border-none font-bold cursor-pointer flex items-center gap-1 shadow-sm"
+                          className="px-3 py-1 rounded-full text-white bg-[#5F4A8B] hover:bg-[#392A59] border-none font-bold cursor-pointer flex items-center gap-1 shadow-sm"
                         >
                           <Sparkles size={10} /> 1-Click AI Upgrade →
                         </button>
@@ -282,8 +282,8 @@ export function HirevixResumeWorkspace({
 
             {/* Technical Skills Section */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-1">
-                <h3 className="text-xs font-black uppercase font-mono tracking-widest text-slate-800">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-1">
+                <h3 className="text-xs font-black uppercase font-mono tracking-widest text-[#575163]">
                   Technical Competencies & Skill DNA
                 </h3>
                 <span className="text-[10px] font-mono text-emerald-600 font-bold">100% Parsed</span>
@@ -293,7 +293,7 @@ export function HirevixResumeWorkspace({
                 {skillsList.map((skill: string) => (
                   <span
                     key={skill}
-                    className="px-3 py-1 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-mono text-xs font-bold"
+                    className="px-3 py-1 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-mono text-xs font-bold"
                   >
                     {skill}
                   </span>
@@ -306,13 +306,13 @@ export function HirevixResumeWorkspace({
 
         {/* RIGHT COLUMN: AI AUDIT CONTROL DECK & 1-CLICK FIX ENGINE (5 COLS) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
-            <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h2 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Wand2 size={18} className="text-[#3D66A8]" />
+          <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl space-y-6">
+            <div className="border-b border-[#E6E1EC] pb-4">
+              <h2 className="text-lg font-black text-[#28252D] flex items-center gap-2">
+                <Wand2 size={18} className="text-[#5F4A8B]" />
                 1-Click AI Auto-Fix Deck
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">
+              <p className="text-xs text-[#7E778B] mt-1 font-mono">
                 Detected issues, weak verbs, and missing metrics ready for instant drop-in upgrades.
               </p>
             </div>
@@ -320,40 +320,40 @@ export function HirevixResumeWorkspace({
             {/* Auto-Fix Cards */}
             <div className="space-y-4">
               {experienceBullets.filter(b => b.issue).length === 0 ? (
-                <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 text-center space-y-2">
+                <div className="p-6 rounded-2xl bg-[#ECF5F0] border border-[#CBE3D6] text-center space-y-2">
                   <CheckCircle2 size={32} className="text-emerald-500 mx-auto" />
-                  <h4 className="font-extrabold text-slate-900 dark:text-white text-sm">All Section Bullets Fully Optimized!</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                  <h4 className="font-extrabold text-[#28252D] text-sm">All Section Bullets Fully Optimized!</h4>
+                  <p className="text-xs text-[#7E778B] font-mono">
                     Zero weak phrases detected. High quantified STAR bullet metric density.
                   </p>
                 </div>
               ) : (
                 experienceBullets.filter(b => b.issue).map((b) => (
-                  <div key={b.id} className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-amber-300 dark:border-amber-800/80 space-y-3">
+                  <div key={b.id} className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC]/35 space-y-3">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1">
+                      <span className="font-bold text-[#5F4A8B] flex items-center gap-1">
                         <AlertTriangle size={13} /> Weak Phrasing Flagged
                       </span>
-                      <span className="text-slate-400">Score: {b.score}/100</span>
+                      <span className="text-[#7E778B]">Score: {b.score}/100</span>
                     </div>
 
                     <div className="space-y-2 text-xs font-mono">
-                      <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 text-rose-800 dark:text-rose-300">
+                      <div className="p-2.5 rounded-xl bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#B74747]">
                         <strong>Weak Original:</strong> &quot;{b.issue?.weak}&quot;
                       </div>
 
-                      <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 text-emerald-800 dark:text-emerald-300">
+                      <div className="p-2.5 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55]">
                         <strong>Quantified AI Upgrade:</strong> &quot;{b.issue?.improved}&quot;
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-500 font-mono leading-relaxed">
+                    <p className="text-[11px] text-[#7E778B] font-mono leading-relaxed">
                       <strong>Rationale:</strong> {b.issue?.reason}
                     </p>
 
                     <button
                       onClick={() => handleFixApply(b.id, b.issue)}
-                      className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-[#3D66A8] hover:bg-[#7A1527] border-none shadow-md cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#392A59] border-none shadow-md cursor-pointer flex items-center justify-center gap-2"
                     >
                       <Sparkles size={14} />
                       <span>Apply 1-Click AI Upgrade →</span>

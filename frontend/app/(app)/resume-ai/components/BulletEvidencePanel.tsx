@@ -27,17 +27,17 @@ export const BulletEvidencePanel: React.FC<BulletEvidencePanelProps> = ({ bullet
   };
 
   return (
-    <div className="rounded-2xl bg-[#18181B] border border-[#51607A] p-6 space-y-4 shadow-xl">
+    <div className="rounded-2xl bg-[#18181B] border border-[#28252D] p-6 space-y-4 shadow-xl">
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div>
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#A63A5C]" /> Bullet-by-Bullet Evidence Audit
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Evaluating quantifiable impact metrics (%, $, scale, time) and STAR rewrite suggestions.
           </p>
         </div>
-        <span className="px-3 py-1 rounded-full bg-[#6941F5]/30 border border-[#6941F5]/50 text-rose-300 text-xs font-semibold font-mono">
+        <span className="px-3 py-1 rounded-full bg-[#5F4A8B]/30 border border-[#5F4A8B]/50 text-rose-300 text-xs font-semibold font-mono">
           {bullets.length} Bullets Analyzed
         </span>
       </div>
@@ -55,7 +55,7 @@ export const BulletEvidencePanel: React.FC<BulletEvidencePanelProps> = ({ bullet
           return (
             <div
               key={idx}
-              className="p-4 rounded-xl bg-[#0B0B0C] border border-[#51607A] space-y-2.5 transition-all"
+              className="p-4 rounded-xl bg-[#0B0B0C] border border-[#28252D] space-y-2.5 transition-all"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1.5 flex-1">
@@ -64,18 +64,18 @@ export const BulletEvidencePanel: React.FC<BulletEvidencePanelProps> = ({ bullet
                       {item.strength}
                     </span>
                     {item.has_metric && item.metric_type && (
-                      <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-slate-300">
+                      <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-[#575163]">
                         Metric: {item.metric_type}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-200 leading-relaxed font-sans">{item.bullet}</p>
+                  <p className="text-xs text-[#28252D] leading-relaxed font-sans">{item.bullet}</p>
                 </div>
 
                 {item.rewrite_suggestion && (
                   <button
                     onClick={() => toggleExpand(idx)}
-                    className="px-3 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#51607A] text-slate-300 text-xs font-medium flex items-center gap-1 shrink-0 transition-all"
+                    className="px-3 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#28252D] text-[#575163] text-xs font-medium flex items-center gap-1 shrink-0 transition-all"
                   >
                     {isExpanded ? "Hide Rewrite" : "View Rewrite"}
                     {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -85,11 +85,11 @@ export const BulletEvidencePanel: React.FC<BulletEvidencePanelProps> = ({ bullet
 
               {/* Expandable Rewrite Suggestion */}
               {isExpanded && item.rewrite_suggestion && (
-                <div className="p-3.5 rounded-xl bg-[#6941F5]/20 border border-[#6941F5]/40 space-y-1 text-xs mt-2">
+                <div className="p-3.5 rounded-xl bg-[#5F4A8B]/20 border border-[#5F4A8B]/40 space-y-1 text-xs mt-2">
                   <span className="text-[11px] font-bold text-rose-300 flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5 text-rose-400" /> STAR Quantified Rewrite Suggestion:
                   </span>
-                  <p className="text-slate-200 font-mono text-[11px] leading-relaxed pt-1">
+                  <p className="text-[#28252D] font-mono text-[11px] leading-relaxed pt-1">
                     &quot;{item.rewrite_suggestion}&quot;
                   </p>
                 </div>

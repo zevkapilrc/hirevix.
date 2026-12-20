@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
@@ -67,16 +67,16 @@ export function AICoachDrawer({
   };
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#172B45]">
+    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#28252D]">
       {/* Top Coach Header */}
-      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-[#6352B8] text-white flex items-center justify-center shadow-sm">
             <Sparkles size={22} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-[18px] font-black text-[#172B45]">Hyrevix AI Interview Coach</h2>
+              <h2 className="text-[18px] font-black text-[#28252D]">Hirevix. AI Interview Coach</h2>
               <span className="text-[10px] font-bold uppercase tracking-wider bg-[#6352B8]/10 text-[#6352B8] px-2 py-0.5 rounded-full border border-[#6352B8]/20">
                 Personalized
               </span>
@@ -100,9 +100,9 @@ export function AICoachDrawer({
           return (
             <div
               key={rec.id}
-              className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4"
+              className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4"
             >
-              <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E5EAF1]">
+              <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E6E1EC]">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#6352B8] bg-[#6352B8]/10 px-2 py-0.5 rounded-md">
@@ -118,13 +118,13 @@ export function AICoachDrawer({
                       {rec.priority} Priority
                     </span>
                   </div>
-                  <h3 className="text-[15px] font-extrabold text-[#172B45] mt-1.5">
+                  <h3 className="text-[15px] font-extrabold text-[#28252D] mt-1.5">
                     {rec.title}
                   </h3>
                 </div>
               </div>
 
-              <div className="p-3.5 bg-[#F4F6F9] rounded-xl border border-[#E5EAF1] text-[13px] text-[#172B45] leading-relaxed">
+              <div className="p-3.5 bg-[#F7F5F2] rounded-xl border border-[#E6E1EC] text-[13px] text-[#28252D] leading-relaxed">
                 <strong className="text-[#6352B8]">Coach Diagnosis:</strong> {rec.why}
               </div>
 
@@ -140,7 +140,7 @@ export function AICoachDrawer({
                     className={`px-3.5 py-2 rounded-xl text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       isAdded
                         ? "bg-[#18794E]/15 text-[#18794E] border border-[#18794E]/30"
-                        : "bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#172B45] border border-[#E5EAF1]"
+                        : "bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
                     }`}
                   >
                     {isAdded ? <CheckCircle2 size={13} /> : <Plus size={13} />}
@@ -150,7 +150,7 @@ export function AICoachDrawer({
                   {onLaunchPractice && (
                     <button
                       onClick={() => onLaunchPractice(rec.mode)}
-                      className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-[12px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-[12px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
                     >
                       <span>Practice Now</span>
                       <ArrowRight size={13} />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
@@ -19,7 +19,7 @@ interface NavItemProps {
 }
 
 /**
- * Hyrevix NavItem — Executive Top-Level Navigation Item
+ * Hirevix. NavItem — Executive Top-Level Navigation Item
  * Supports luxury icon micro-containers, elevated active pill states, and smooth mega-dropdown toggles.
  */
 export function NavItem({
@@ -114,7 +114,7 @@ export function NavItem({
         <span
           className={`inline-flex items-center justify-center w-6 h-6 rounded-full transition-all shrink-0 ${
             isActive || isOpen
-              ? "text-navy-900 bg-navy-50 dark:bg-navy-950/60 dark:text-navy-300"
+              ? "text-navy-900 bg-navy-50"
               : "text-[var(--text-3)] group-hover:text-navy-900 group-hover:bg-navy-50/60"
           }`}
           aria-hidden="true"
@@ -130,7 +130,7 @@ export function NavItem({
           className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full leading-none transition-colors ${
             isActive || isOpen
               ? "bg-navy-900 text-white"
-              : "bg-navy-50 text-navy-800 border border-navy-100 dark:bg-navy-950/40 dark:text-navy-300 dark:border-navy-900/30"
+              : "bg-navy-50 text-navy-800 border border-navy-100"
           }`}
         >
           {badge}
@@ -141,7 +141,7 @@ export function NavItem({
       {isActive && (
         <span
           aria-hidden="true"
-          className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-navy-900 dark:bg-navy-400"
+          className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-navy-900"
         />
       )}
     </>
@@ -150,10 +150,10 @@ export function NavItem({
   // Common button classes: Apple refined navigation styling
   const pillClasses = `px-3.5 py-1.5 text-[13.5px] transition-all duration-150 inline-flex items-center gap-2 rounded-full select-none outline-none relative no-underline border cursor-pointer ${
     isActive
-      ? "font-semibold text-navy-900 dark:text-navy-400 bg-navy-50/60 dark:bg-navy-950/40 border-navy-100/80 dark:border-navy-900/40 shadow-soft"
+      ? "font-semibold text-navy-900 bg-navy-50/60 border-navy-100/80 shadow-soft"
       : isOpen
-      ? "font-semibold text-navy-900 dark:text-navy-400 bg-navy-50/60 dark:bg-navy-950/40 border-navy-100/80 dark:border-navy-900/40 shadow-soft"
-      : "font-medium text-[var(--text-2)] hover:text-[var(--text)] bg-transparent hover:bg-black/5 dark:hover:bg-white/5 border-transparent"
+      ? "font-semibold text-navy-900 bg-navy-50/60 border-navy-100/80 shadow-soft"
+      : "font-medium text-[var(--text-2)] hover:text-[var(--text)] bg-transparent hover:bg-black/5 border-transparent"
   }`;
 
   // If this is a direct link without dropdown (e.g. Pricing, About)
@@ -188,7 +188,7 @@ export function NavItem({
           strokeWidth={1.5}
           className={`transition-transform duration-200 shrink-0 ${
             isOpen
-              ? "rotate-180 text-navy-900 dark:text-navy-400"
+              ? "rotate-180 text-navy-900"
               : "text-[var(--text-3)] group-hover:text-[var(--text)]"
           }`}
           aria-hidden="true"

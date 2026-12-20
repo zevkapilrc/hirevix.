@@ -18,7 +18,7 @@ export function VersionCompareModal({ isOpen, onClose }: VersionCompareModalProp
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[var(--hx-dark)]/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in-50"
+      className="fixed inset-0 z-50 bg-[var(--hx-dark)]/60  flex items-center justify-center p-4 animate-in fade-in-50"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

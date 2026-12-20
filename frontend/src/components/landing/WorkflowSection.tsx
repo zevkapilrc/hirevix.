@@ -63,12 +63,12 @@ export default function WorkflowSection() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-2xl font-black font-mono text-rose-400">{s.step}</span>
-                    <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-white/[0.05] text-slate-300 border border-white/[0.08] uppercase">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-white/[0.05] text-[#575163] border border-white/[0.08] uppercase">
                       {s.badge}
                     </span>
                   </div>
 
-                  <div className="w-12 h-12 rounded-2xl bg-[#6941F5]/20 border border-[#6941F5]/40 flex items-center justify-center text-rose-300 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-[#5F4A8B]/20 border border-[#5F4A8B]/40 flex items-center justify-center text-rose-300 group-hover:scale-105 transition-transform">
                     <Icon size={22} />
                   </div>
 
@@ -78,7 +78,7 @@ export default function WorkflowSection() {
 
                 <div className="pt-4 border-t border-white/[0.08] space-y-2">
                   {s.highlights.map((h) => (
-                    <div key={h} className="flex items-center gap-2 text-xs text-slate-300">
+                    <div key={h} className="flex items-center gap-2 text-xs text-[#575163]">
                       <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
                       <span>{h}</span>
                     </div>
@@ -92,7 +92,7 @@ export default function WorkflowSection() {
         <div className="text-center pt-4">
           <Link
             href="/resume-ai"
-            className="py-4 px-9 rounded-full text-sm font-bold text-white bg-[#6941F5] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2 shadow-lg shadow-[#6941F5]/10/30 border border-rose-400/20"
+            className="py-4 px-9 rounded-full text-sm font-bold text-white bg-[#5F4A8B] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2 shadow-lg shadow-[#5F4A8B]/10/30 border border-rose-400/20"
           >
             <span>Start your workflow</span>
             <ArrowRight size={16} />

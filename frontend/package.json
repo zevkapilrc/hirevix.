@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3000",
+    "dev:clean": "node -e \"try{require('fs').rmSync('.next-dev',{recursive:true,force:true})}catch{}\" && next dev -p 3000",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -11,8 +12,8 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "@hugeicons/core-free-icons": "^4.3.5",
-    "@hugeicons/react": "^1.1.10",
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
     "@prisma/client": "^5.18.0",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.15.19",
@@ -29,6 +30,7 @@
     "d3": "^7.9.0",
     "firebase": "^12.12.1",
     "framer-motion": "^11.0.8",
+    "geist": "^1.10.0",
     "gsap": "^3.12.5",
     "html2pdf.js": "^0.14.0",
     "hugeicons-react": "^0.4.0",

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { AvatarTile } from "./AvatarTile";
@@ -44,7 +44,7 @@ export function ChatBubble({
       {isUser ? (
         <AvatarTile name={senderName || "Candidate"} size="sm" />
       ) : (
-        <MonogramTile name={senderName || "Hyrevix Copilot"} size="sm" variant="violet" />
+        <MonogramTile name={senderName || "Hirevix. Copilot"} size="sm" variant="violet" />
       )}
 
       {/* Bubble Container */}
@@ -52,15 +52,15 @@ export function ChatBubble({
         className={cn(
           "max-w-[80%] sm:max-w-[70%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed shadow-xs text-left",
           isUser
-            ? "bg-[#5B3FD9] text-white rounded-tr-xs"
-            : "bg-white text-[#1B1535] border border-[#E7E3F5] rounded-tl-xs"
+            ? "bg-[#5F4A8B] text-white rounded-tr-xs"
+            : "bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC] rounded-tl-xs"
         )}
       >
         <div className="flex items-center justify-between gap-4 mb-1">
           <span
             className={cn(
               "text-[10px] font-bold font-mono uppercase tracking-wider",
-              isUser ? "text-white/80" : "text-[#5B3FD9]"
+              isUser ? "text-white/80" : "text-[#5F4A8B]"
             )}
           >
             {senderName || (isUser ? "You" : "Interviewer")}
@@ -69,7 +69,7 @@ export function ChatBubble({
             <span
               className={cn(
                 "text-[9px] font-mono",
-                isUser ? "text-white/70" : "text-[#6B6585]"
+                isUser ? "text-white/70" : "text-[#7E778B]"
               )}
             >
               {timestamp}
@@ -80,7 +80,7 @@ export function ChatBubble({
         <p className="whitespace-pre-wrap">{content}</p>
 
         {isStreaming && (
-          <span className="inline-block w-1.5 h-3.5 bg-[#5B3FD9] ml-1 animate-pulse align-middle" />
+          <span className="inline-block w-1.5 h-3.5 bg-[#5F4A8B] ml-1 animate-pulse align-middle" />
         )}
       </div>
     </div>

@@ -80,10 +80,32 @@ def init_db() -> None:
         from .models.helix import (
             HelixConversation, HelixMessageRecord, HelixToolAudit
         )
+        from .models.master_profile import (
+            UserMasterProfile, UserEducation, UserSkill, UserExperience,
+            UserProject, UserCertification, UserPreference,
+            OnboardingProgress, ProfileChangeLog,
+        )
         from .models.cookie_consent import (
             CookiePolicyConfig, CookieConsentRecord, CookieConfigAuditLog,
             get_default_cookie_categories, DEFAULT_POLICY_VERSION,
             DEFAULT_CONSENT_SCHEMA_VERSION, DEFAULT_EXPIRATION_DAYS,
+        )
+        from .models.template_catalog import (
+            TemplateCatalogItem, UserTemplateFavorite,
+            UserTemplateRecent, UserTemplateDocument,
+        )
+        from .models.resume import (
+            Resume,
+            ResumeVersion,
+            ResumeAnalysis,
+            ResumePolishHistory,
+            BuilderATSReportHistory,
+        )
+        from .models.career_activity import (
+            CareerActivityEvent, JobAlertPreference, LearningRoadmapState,
+        )
+        from .models.email_log import (
+            EmailLog, EmailSuppression, EmailWebhookEvent,
         )
     except Exception as import_err:
         print(f"[DB Init Notice] Model pre-import: {import_err}")
@@ -97,8 +119,8 @@ def init_db() -> None:
         import os
         with SessionLocal() as db_session:
             cfg = db_session.query(PaymentConfig).filter_by(key="default").first()
-            default_qr = os.getenv("PAYMENT_QR_IMAGE_URL", "/images/phonepe_qr_card.png")
-            default_upi = os.getenv("UPI_ID", "zevkapil@ybl").strip()
+            default_qr = os.getenv("PAYMENT_QR_IMAGE_URL", "/images/hirevix_upi_qr.png")
+            default_upi = os.getenv("UPI_ID", "zevkapil@axl").strip()
             default_payee = os.getenv("PAYMENT_BUSINESS_NAME", "KAPIL DEV C").strip()
             if not cfg:
                 cfg = PaymentConfig(
@@ -146,6 +168,16 @@ def init_db() -> None:
                 print(f"[DB Init] Bootstrapped default cookie_policy_config v{DEFAULT_POLICY_VERSION}")
     except Exception as cookie_init_err:
         print(f"[DB Init Notice] CookiePolicyConfig bootstrap: {cookie_init_err}")
+
+    # 1d. Seed 110+ template catalog idempotently without touching user records
+    try:
+        from .services.template_catalog_service import TemplateCatalogService
+        with SessionLocal() as db_session:
+            inserted = TemplateCatalogService.seed_catalog(db_session)
+            if inserted > 0:
+                print(f"[DB Init] Seeded {inserted} template catalog entries.")
+    except Exception as tpl_init_err:
+        print(f"[DB Init Notice] TemplateCatalog seed: {tpl_init_err}")
 
     # 2. Schema migration check: ensure 'role' column exists on 'users' table
     try:
@@ -246,6 +278,48 @@ def init_db() -> None:
                             print(f"[DB Migration] Added missing column '{col.name}' to 'resume_analyses'.")
                         except Exception as add_err:
                             print(f"[DB Migration Notice] resume_analyses col '{col.name}': {add_err}")
+
+        # 5b. Schema migration check for payments, subscriptions, interview tables, audit_events, job_applications & career_goals
+        from .models.payment import Payment, Subscription
+        from .models.interview import InterviewSession, InterviewWeakness, InterviewStrength, InterviewQuestion
+        from .models.telemetry import AuditEvent
+        from .models.application import JobApplication
+        from .models.career_profile import CareerGoal
+        for tbl_name, model_cls in (
+            ("payments", Payment),
+            ("subscriptions", Subscription),
+            ("interview_questions", InterviewQuestion),
+            ("interview_sessions", InterviewSession),
+            ("interview_weaknesses", InterviewWeakness),
+            ("interview_strengths", InterviewStrength),
+            ("audit_events", AuditEvent),
+            ("job_applications", JobApplication),
+            ("career_goals", CareerGoal),
+        ):
+            if tbl_name in inspector.get_table_names():
+                existing_tbl_cols = {c["name"] for c in inspector.get_columns(tbl_name)}
+                with engine.connect() as conn:
+                    for col in model_cls.__table__.columns:
+                        if col.name not in existing_tbl_cols:
+                            col_type = "TEXT"
+                            if str(col.type).startswith("INTEGER"):
+                                col_type = "INTEGER DEFAULT 1" if col.name == "seats" else "INTEGER"
+                            elif str(col.type).startswith("FLOAT"):
+                                col_type = "FLOAT DEFAULT 0.0"
+                            elif str(col.type).startswith("BOOLEAN"):
+                                col_type = "BOOLEAN DEFAULT 0"
+                            elif str(col.type).startswith("JSON"):
+                                col_type = "JSON"
+                            elif str(col.type).startswith("DATETIME"):
+                                col_type = "DATETIME"
+                            elif str(col.type).startswith("VARCHAR") or str(col.type).startswith("String"):
+                                col_type = "VARCHAR(128)"
+                            try:
+                                conn.execute(text(f"ALTER TABLE {tbl_name} ADD COLUMN {col.name} {col_type}"))
+                                conn.commit()
+                                print(f"[DB Migration] Added missing column '{col.name}' to '{tbl_name}'.")
+                            except Exception as add_err:
+                                print(f"[DB Migration Notice] {tbl_name} col '{col.name}': {add_err}")
 
         # 6. Performance Index Synchronization (High-Speed B-Tree Lookups)
         index_definitions = [

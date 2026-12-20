@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -21,7 +21,7 @@ export interface HirevixSvgLoaderProps {
  */
 export function HirevixSvgLoader({
   size = 16,
-  text = "Loading Hyrevix AI...",
+  text = "Loading Hirevix. AI...",
   fullScreen = false,
   className = "",
 }: HirevixSvgLoaderProps) {
@@ -46,8 +46,8 @@ export function HirevixSvgLoader({
       </div>
 
       {text && (
-        <div className="font-mono text-xs font-semibold text-ink-600 dark:text-ink-300 tracking-wider flex items-center gap-2 mt-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-violet-600 animate-ping inline-block" />
+        <div className="font-mono text-xs font-semibold text-ink-600 tracking-wider flex items-center gap-2 mt-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-sage-600 animate-ping inline-block" />
           <span>{text}</span>
         </div>
       )}
@@ -56,12 +56,12 @@ export function HirevixSvgLoader({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 dark:bg-ink-950/80 backdrop-blur-[20px] transition-all duration-300">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFFFFF]/80/80 backdrop-blur-[20px] transition-all duration-300">
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.94 }}
-          className="p-8 rounded-[28px] bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark shadow-2xl"
+          className="p-8 rounded-[28px] bg-[#FFFFFF] border border-border-light shadow-2xl"
         >
           {content}
         </motion.div>

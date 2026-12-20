@@ -14,7 +14,7 @@ const STEPS = [
     badge: "Under 10 Seconds",
     image: "/images/how-it-thinks-1-extract.svg",
     icon: UploadCloud,
-    accent: "#6941F5",
+    accent: "#5F4A8B",
   },
   {
     number: "02",
@@ -32,7 +32,7 @@ const STEPS = [
     badge: "Zero Hallucination",
     image: "/images/how-it-thinks-3-score.svg",
     icon: FileEdit,
-    accent: "#6941F5",
+    accent: "#5F4A8B",
   },
   {
     number: "04",
@@ -47,25 +47,24 @@ const STEPS = [
 
 export function MasterHowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 sm:py-28 bg-[#FAF8FF] border-b border-[#E9E2FF]">
+    <section id="how-it-works" className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-[#E6E1EC]">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Centered Bold Section Header */}
         <div className="max-w-3xl mx-auto mb-16 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F0ECFF] border border-[#E9E2FF] text-[#6941F5] font-mono text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] font-mono text-xs font-bold uppercase tracking-wider">
             <span>The Career Progression</span>
           </div>
 
           <h2
-            className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#17143F] tracking-tight leading-[1.12] m-0 text-balance"
-            style={{ fontWeight: 900, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+            className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black text-[#28252D] tracking-tight leading-[1.12] m-0 text-balance"
           >
             Four continuous steps. One unbroken{" "}
-            <span className="text-[#6941F5] underline decoration-[#6941F5]/30 underline-offset-8">
+            <span className="text-[#5F4A8B] underline decoration-[#5F4A8B]/30 underline-offset-8">
               thread.
             </span>
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-[#51607A] max-w-2xl mx-auto leading-relaxed m-0 text-balance">
+          <p className="font-sans text-sm sm:text-base text-[#575163] max-w-2xl mx-auto leading-relaxed m-0 text-balance">
             From raw PDF ingestion to verified employer submission along the Career Thread. Zero re-uploading between tools.
           </p>
         </div>
@@ -83,7 +82,7 @@ export function MasterHowItWorks() {
             return (
               <div
                 key={idx}
-                className="relative p-7 rounded-[20px] bg-white border border-[#E9E2FF] shadow-soft-sm hover:shadow-soft-md transition-all group flex flex-col justify-between"
+                className="relative p-7 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-soft-sm hover:shadow-soft-md transition-all group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
@@ -110,18 +109,17 @@ export function MasterHowItWorks() {
                   </div>
 
                   <h3
-                    className="font-display text-lg font-black text-[#17143F] tracking-tight group-hover:text-[#6941F5] transition-colors m-0"
-                    style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+                    className="font-display text-lg font-black text-[#28252D] tracking-tight group-hover:text-[#5F4A8B] transition-colors m-0"
                   >
                     {step.title}
                   </h3>
 
-                  <p className="font-sans text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2.5">
+                  <p className="font-sans text-xs sm:text-sm text-[#575163] leading-relaxed mt-2.5">
                     {step.description}
                   </p>
 
                   {step.image && (
-                    <div className="my-4 w-full h-32 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center p-2 relative overflow-hidden">
+                    <div className="my-4 w-full h-32 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center p-2 relative overflow-hidden">
                       <Image
                         src={step.image}
                         alt={step.title}
@@ -134,7 +132,7 @@ export function MasterHowItWorks() {
                   )}
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-[#E9E2FF] flex items-center gap-2 text-xs font-mono font-medium text-[#51607A]">
+                <div className="pt-4 mt-4 border-t border-[#E6E1EC] flex items-center gap-2 text-xs font-mono font-medium text-[#575163]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
                   <span>Step 0{idx + 1} of 04</span>
                 </div>
@@ -147,7 +145,7 @@ export function MasterHowItWorks() {
         <div className="mt-12 text-center">
           <Link
             href="/resume/analyze"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] active:bg-[#431DB5] text-white font-sans text-sm font-semibold transition-all shadow-md shadow-[#6941F5]/25 hover:shadow-lg no-underline"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#392A59] text-white font-sans text-sm font-semibold transition-all shadow-md shadow-[#5F4A8B]/25 hover:shadow-lg no-underline"
           >
             <span>Start your progression</span>
             <ArrowRight className="w-4 h-4 text-white" />

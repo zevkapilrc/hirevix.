@@ -23,16 +23,20 @@ from .routes import (
     linkedin,
     cover_letter,
     payments,
-    enterprise,
     dashboard,
     recommendations,
     contact,
     privacy,
+    email,
 )
 from .routes import career_intelligence
+from .routes import career_os
 from .routes import career_dna
 from .routes import career_graph
 from .routes import career_decision
+from .routes import ai_core
+from .routes import profile
+from .routes import templates
 from .routes.v1 import resume as resume_v1
 from .routes.v1 import interviews as interviews_v1
 from .database import init_db
@@ -96,6 +100,13 @@ def create_app() -> FastAPI:
         except Exception as e:
             print(f"[Startup Warning] HuggingFace sync scheduler: {e}")
 
+        try:
+            from .services.jobs.job_aggregation_service import job_aggregation_service
+            job_aggregation_service.start_background_sync()
+            print("[Startup] India live jobs background sync scheduler started.")
+        except Exception as e:
+            print(f"[Startup Warning] Jobs sync scheduler: {e}")
+
         print("[Startup] Feature flags loaded:", {
             k: v for k, v in feature_flags.flags.items() if v
         })
@@ -121,7 +132,13 @@ def create_app() -> FastAPI:
 
     @app.get("/api/v1/system/status", tags=["system"])
     async def system_status():
-        """System status with feature flags and provider availability."""
+        """System status (hides provider key presence in production)."""
+        is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod")
+        if is_prod:
+            return {
+                "status": "operational",
+                "version": "3.0.0",
+            }
         return {
             "status": "operational",
             "version": "3.0.0",
@@ -137,7 +154,10 @@ def create_app() -> FastAPI:
 
     @app.get("/check-keys", tags=["system"])
     async def check_keys():
-        """Check which API keys are configured (returns booleans, never keys)."""
+        """Check which API keys are configured (disabled in production to avoid metadata exposure)."""
+        if os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod"):
+            from fastapi import HTTPException
+            raise HTTPException(status_code=404, detail="Not found")
         return {
             "OPENAI_KEY": bool(os.getenv("OPENAI_API_KEY")),
             "GEMINI_KEY": bool(os.getenv("GEMINI_API_KEY")),
@@ -156,15 +176,28 @@ def create_app() -> FastAPI:
     app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
     app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
 
+    # ── Centralized AI Core 2.0 ─────────────────────────────────
+    app.include_router(ai_core.router, prefix="/api/v1/ai", tags=["ai-core"])
+
     # ── Resume & Tailoring Intelligence ─────────────────────────
     app.include_router(resume_v1.router, prefix="/api/v1/resume", tags=["resume"])
     app.include_router(tailoring.router, prefix="/api/v1/tailor", tags=["job-tailoring"])
     app.include_router(tailoring.router, prefix="/api/tailor", tags=["job-tailoring-legacy"])
     app.include_router(linkedin.router, prefix="/api/v1/linkedin", tags=["linkedin-optimizer"])
     app.include_router(cover_letter.router, prefix="/api/v1/cover-letter", tags=["cover-letter"])
+    app.include_router(templates.router, prefix="/api/v1/templates", tags=["templates"])
+    app.include_router(templates.router, prefix="/api/templates", tags=["templates-legacy"])
+
+    # ── Master User Profile & Onboarding ────────────────────────
+    app.include_router(profile.profile_router, prefix="/api/v1/profile", tags=["profile"])
+    app.include_router(profile.profile_router, prefix="/api/profile", tags=["profile-legacy"])
+    app.include_router(profile.onboarding_router, prefix="/api/v1/onboarding", tags=["onboarding"])
+    app.include_router(profile.onboarding_router, prefix="/api/onboarding", tags=["onboarding-legacy"])
 
     # ── Career Intelligence ─────────────────────────────────────
     app.include_router(career_intelligence.router, prefix="/api/v1/career", tags=["career"])
+    app.include_router(career_os.router, prefix="/api/v1/career-os", tags=["career-os"])
+    app.include_router(career_os.router, prefix="/api/career-os", tags=["career-os-legacy"])
     app.include_router(career_dna.router, prefix="/api/v1", tags=["career-dna"])
     app.include_router(career_graph.router, prefix="/api/v1", tags=["career-graph"])
     app.include_router(career_decision.router, prefix="/api/v1", tags=["career-decision"])
@@ -201,12 +234,11 @@ def create_app() -> FastAPI:
     app.include_router(admin.router, prefix="/admin", tags=["admin-legacy"])
     app.include_router(admin.router, prefix="/api/admin", tags=["admin-legacy"])
 
-    # ── Enterprise ──────────────────────────────────────────────
-    app.include_router(enterprise.router, prefix="/api/v1/enterprise", tags=["enterprise"])
-    app.include_router(enterprise.router, prefix="/api/enterprise", tags=["enterprise"])
-    app.include_router(enterprise.router, prefix="/enterprise", tags=["enterprise-legacy"])
-
     # ── Supporting Routes ───────────────────────────────────────
+    from app.routes import ecosystem as ecosystem_routes
+    from app.routes import auth_otp as auth_otp_routes
+    app.include_router(ecosystem_routes.router)
+    app.include_router(auth_otp_routes.router)
     app.include_router(dashboard.router, prefix="/api/v1/dashboard", tags=["dashboard"])
     app.include_router(dashboard.router, prefix="/api/dashboard", tags=["dashboard-legacy"])
 
@@ -236,6 +268,10 @@ def create_app() -> FastAPI:
     # ── Privacy & Cookie Consent Governance ────────────────────
     app.include_router(privacy.router, prefix="/api/v1/privacy", tags=["privacy"])
     app.include_router(privacy.router, prefix="/api/privacy", tags=["privacy-legacy"])
+
+    # ── Centralized Resend Email & Webhooks ────────────────────
+    app.include_router(email.router, prefix="/api/v1/email", tags=["email"])
+    app.include_router(email.router, prefix="/api/email", tags=["email-legacy"])
 
     return app
 

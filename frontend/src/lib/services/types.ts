@@ -1,4 +1,4 @@
-// ═══════════════════════════════════════════════════════════════
+﻿// ═══════════════════════════════════════════════════════════════
 // HireVix - Service Layer Types
 // Single source of truth for all cross-module data shapes.
 // ═══════════════════════════════════════════════════════════════
@@ -183,7 +183,7 @@ export interface ResumeAnalysisResult {
     recommendedCourses: string[];
   };
 
-  // Hyrevix Unique Features
+  // Hirevix. Unique Features
   uniqueFeatures?: {
     eyeTrackingHeatmapZones: string[];
     atsRawTextPreview: string;

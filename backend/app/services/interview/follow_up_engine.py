@@ -27,7 +27,8 @@ Max follow-ups per topic: configurable (default 4)
 import logging
 from typing import Dict, List, Any, Optional
 
-from ...services.ai.ai_gateway import ai_gateway, TaskComplexity
+from ...services.ai_core import ai_core_gateway
+from ...services.ai_core.types import AIRequest, OperatingMode
 
 logger = logging.getLogger("follow_up_engine")
 
@@ -249,13 +250,16 @@ Return ONLY valid JSON:
 }}"""
 
         try:
-            result = await ai_gateway.execute(
-                prompt=prompt,
-                system_prompt="You are an expert technical interviewer. Generate focused, specific follow-up questions.",
-                feature="interview_follow_up",
-                complexity=TaskComplexity.MEDIUM,
-                expect_json=True,
+            ai_resp = await ai_core_gateway.execute(
+                AIRequest(
+                    task_id="interview_follow_up",
+                    prompt=prompt,
+                    system_instruction="You are an expert technical interviewer. Generate focused, specific follow-up questions.",
+                    mode=OperatingMode.FAST,
+                    expect_json=True,
+                )
             )
+            result = ai_resp.data if ai_resp.success else None
             if result and isinstance(result, dict) and result.get("follow_up_question"):
                 return {
                     "follow_up_question": result["follow_up_question"],

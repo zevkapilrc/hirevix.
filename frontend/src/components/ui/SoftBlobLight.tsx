@@ -15,7 +15,7 @@ export function SoftBlobLight({
   variant = "center",
 }: SoftBlobLightProps) {
   return (
-    <div className={cn("relative overflow-hidden bg-white", className)}>
+    <div className={cn("relative overflow-hidden bg-[#FFFFFF]", className)}>
       {/* ── Background Organic Pastel Blob ── */}
       <div
         className={cn(
@@ -27,10 +27,10 @@ export function SoftBlobLight({
         style={{
           background:
             variant === "left"
-              ? "radial-gradient(circle at 35% 35%, #FAF8FF 0%, #E7E3F5 30%, #FAF8FF 65%, #F0ECFF 85%, transparent 100%)"
+              ? "radial-gradient(circle at 35% 35%, #F7F5F2 0%, #E6E1EC 30%, #F7F5F2 65%, #E8DFF0 85%, transparent 100%)"
               : variant === "right"
-              ? "radial-gradient(circle at 65% 35%, #FAF8FF 0%, #F0ECFF 35%, #FAF8FF 65%, #FAF8FF 85%, transparent 100%)"
-              : "radial-gradient(circle at 50% 50%, #FAF8FF 0%, #FAF8FF 40%, #FAF8FF 70%, transparent 100%)",
+              ? "radial-gradient(circle at 65% 35%, #F7F5F2 0%, #E8DFF0 35%, #F7F5F2 65%, #F7F5F2 85%, transparent 100%)"
+              : "radial-gradient(circle at 50% 50%, #F7F5F2 0%, #F7F5F2 40%, #F7F5F2 70%, transparent 100%)",
         }}
         aria-hidden="true"
       />

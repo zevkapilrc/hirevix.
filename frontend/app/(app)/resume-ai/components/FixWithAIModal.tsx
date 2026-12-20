@@ -49,24 +49,24 @@ export const FixWithAIModal: React.FC<FixWithAIModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 ">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-2xl rounded-2xl bg-[#FFFFFF] border border-[#E7E3F5] shadow-2xl p-6 sm:p-8 space-y-6 overflow-hidden text-[#111827]"
+          className="w-full max-w-2xl rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xl p-6 sm:p-8 space-y-6 overflow-hidden text-[#28252D]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-[#E7E3F5]">
+          <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC]">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] text-[#6D4AFF]">
+              <div className="p-2 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[#5F4A8B]">
                 <Wand2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#0B1220]">
+                <h3 className="text-base font-bold text-[#28252D]">
                   AI Section Rewriter - {sectionType.toUpperCase()}
                 </h3>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-[#575163]">
                   Rewriting with strong action verbs and STAR methodology. Factually bounded.
                 </p>
               </div>
@@ -74,7 +74,7 @@ export const FixWithAIModal: React.FC<FixWithAIModalProps> = ({
 
             <button
               onClick={onClose}
-              className="text-[#94A3B8] hover:text-[#111827] p-1 rounded-lg transition-colors border-none bg-transparent cursor-pointer"
+              className="text-[#94A3B8] hover:text-[#28252D] p-1 rounded-lg transition-colors border-none bg-transparent cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -82,10 +82,10 @@ export const FixWithAIModal: React.FC<FixWithAIModalProps> = ({
 
           {/* Original Content Preview */}
           <div className="space-y-1.5">
-            <span className="text-[10px] font-bold text-[#51607A] uppercase tracking-wider block">
+            <span className="text-[10px] font-bold text-[#575163] uppercase tracking-wider block">
               Original Content
             </span>
-            <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E7E3F5] text-xs text-[#111827] font-mono leading-relaxed max-h-32 overflow-y-auto">
+            <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] font-mono leading-relaxed max-h-32 overflow-y-auto">
               {originalContent}
             </div>
           </div>
@@ -93,7 +93,7 @@ export const FixWithAIModal: React.FC<FixWithAIModalProps> = ({
           {/* Generate Button or Loading or Result */}
           {!result && !loading && (
             <div className="text-center py-4 space-y-3">
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#575163]">
                 Click below to generate a STAR-optimized, ATS-friendly rewrite.
               </p>
               <button
@@ -107,8 +107,8 @@ export const FixWithAIModal: React.FC<FixWithAIModalProps> = ({
 
           {loading && (
             <div className="py-8 text-center space-y-3">
-              <Loader2 className="w-8 h-8 text-[#6D4AFF] animate-spin mx-auto" />
-              <p className="text-xs text-[#6D4AFF] font-medium animate-pulse">
+              <Loader2 className="w-8 h-8 text-[#5F4A8B] animate-spin mx-auto" />
+              <p className="text-xs text-[#5F4A8B] font-medium animate-pulse">
                 Applying STAR methodology and removing weak descriptors...
               </p>
             </div>
@@ -122,18 +122,18 @@ export const FixWithAIModal: React.FC<FixWithAIModalProps> = ({
 
           {result && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] space-y-2">
+              <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-2">
                 <span className="text-[10px] font-bold text-[#15803D] uppercase tracking-wider block">
                   AI STAR Rewrite Proposal
                 </span>
-                <p className="text-xs text-[#111827] leading-relaxed font-semibold">
+                <p className="text-xs text-[#28252D] leading-relaxed font-semibold">
                   {result.rewritten}
                 </p>
               </div>
 
               {result.improvement_reason && (
-                <p className="text-[11px] text-[#475569] italic">
-                  <strong className="text-[#111827]">Why it helps:</strong> {result.improvement_reason}
+                <p className="text-[11px] text-[#575163] italic">
+                  <strong className="text-[#28252D]">Why it helps:</strong> {result.improvement_reason}
                 </p>
               )}
 

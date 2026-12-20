@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -18,9 +18,9 @@ export interface FeatureTileProps {
 }
 
 const MODULE_ACCENT_MAP: Record<ModuleColor, { border: string; bg: string; iconText: string }> = {
-  default: { border: "hover:border-[#3D66A8]", bg: "bg-[#FAF8FF]", iconText: "text-[#17143F]" },
-  resume: { border: "hover:border-[#3D66A8]", bg: "bg-[#FDF4F6]", iconText: "text-[#3D66A8]" },
-  career: { border: "hover:border-[#6941F5]", bg: "bg-[#F2F4FD]", iconText: "text-[#6941F5]" },
+  default: { border: "hover:border-[#5F4A8B]", bg: "bg-[#FFFFFF]", iconText: "text-[#28252D]" },
+  resume: { border: "hover:border-[#5F4A8B]", bg: "bg-[#FDF4F6]", iconText: "text-[#5F4A8B]" },
+  career: { border: "hover:border-[#5F4A8B]", bg: "bg-[#F2F4FD]", iconText: "text-[#5F4A8B]" },
   jobs: { border: "hover:border-[#10B981]", bg: "bg-[#EFF8F7]", iconText: "text-[#10B981]" },
   interview: { border: "hover:border-[#C98A1B]", bg: "bg-[#FDF9F0]", iconText: "text-[#C98A1B]" },
   learning: { border: "hover:border-[#7A4FC2]", bg: "bg-[#F7F4FD]", iconText: "text-[#7A4FC2]" },
@@ -28,7 +28,7 @@ const MODULE_ACCENT_MAP: Record<ModuleColor, { border: string; bg: string; iconT
 };
 
 /**
- * Hyrevix Feature Tile
+ * Hirevix. Feature Tile
  * Bento tile with 20px radius, 1px line border, subtle hover lift, and module accent icon.
  */
 export function FeatureTile({
@@ -46,7 +46,7 @@ export function FeatureTile({
 
   const content = (
     <div
-      className={`p-6 sm:p-7 rounded-[20px] bg-white border border-[#E5EAF1] shadow-navy-sm hover:shadow-navy-md transition-all duration-200 flex flex-col justify-between group ${accent.border} ${className}`}
+      className={`p-6 sm:p-7 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-navy-sm hover:shadow-navy-md transition-all duration-200 flex flex-col justify-between group ${accent.border} ${className}`}
     >
       <div>
         <div className="flex items-center justify-between gap-3 mb-4">
@@ -57,20 +57,20 @@ export function FeatureTile({
           )}
 
           {badge && (
-            <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2]">
+            <span className="type-tech-label font-mono text-[11px] font-normal px-2.5 py-0.5 rounded-full bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]">
               {badge}
             </span>
           )}
         </div>
 
         <h3
-          className="font-display text-xl font-bold text-[#120D2B] tracking-tight group-hover:text-[#6941F5] transition-colors"
-          style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+          data-typography-role="section-heading"
+          className="type-section-heading font-heading text-xl font-semibold text-[#28252D] tracking-tight group-hover:text-[#5F4A8B] transition-colors"
         >
           {title}
         </h3>
 
-        <p className="font-sans text-sm text-[#4A3F45] leading-relaxed mt-2">
+        <p className="type-body font-sans font-normal text-sm text-[#4A3F45] leading-relaxed mt-2">
           {description}
         </p>
 
@@ -78,7 +78,7 @@ export function FeatureTile({
       </div>
 
       {ctaText && (
-        <div className="mt-5 pt-3 border-t border-[#E5EAF1]/60 flex items-center text-xs font-semibold text-[#17143F] group-hover:text-[#1B1535]">
+        <div className="mt-5 pt-3 border-t border-[#E6E1EC]/60 flex items-center text-xs font-semibold text-[#28252D] group-hover:text-[#28252D]">
           <span>{ctaText}</span>
           <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
         </div>

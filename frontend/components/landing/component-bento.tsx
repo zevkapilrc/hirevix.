@@ -26,7 +26,7 @@ function ComponentCard({
     <motion.div
       variants={variants}
       className={cn(
-        "h-full w-full relative border border-white/10 bg-[#0E0709]/80 backdrop-blur-md group hover:border-[#8A1F38]/40 hover:bg-[#102844]/10 transition-colors duration-300",
+        "h-full w-full relative border border-white/10 bg-[#0E0709]/80 backdrop-blur-md group hover:border-[#8A1F38]/40 hover:bg-[#49376F]/10 transition-colors duration-300",
         className
       )}
     >

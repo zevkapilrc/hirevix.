@@ -63,13 +63,16 @@ export function TemplatePreview({
   const [imgFailed, setImgFailed] = useState(false);
   const imageSrc = previewUrl || `/templates/previews/${id}.svg`;
 
-  // When forceImage is requested, prioritize showing the crisp preview graphic
-  const showLiveRenderer = !forceImage && (((category === "resume" && isPersonalized && !previewUrl)) || imgFailed);
+  // Always fall back to live prefilled renderer if preview SVG fails to load
+  const showLiveRenderer =
+    imgFailed ||
+    (!forceImage && category === "resume" && isPersonalized && !previewUrl);
 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full aspect-[1/1.414] overflow-hidden rounded-[8px] bg-white border border-[#E5E7EB] shadow-2xs select-none pointer-events-none ${className}`}
+      data-resume-paper="true"
+      className={`hirevix-paper-preserve relative w-full aspect-[1/1.414] overflow-hidden rounded-[8px] bg-white border border-[#E6E1EC] shadow-2xs select-none pointer-events-none ${className}`}
     >
       {!showLiveRenderer ? (
         <img
@@ -117,7 +120,7 @@ export function TemplatePreview({
 
       {/* ── PERSONALIZED LIVE BADGE ── */}
       {isPersonalized && category === "resume" && (
-        <div className="absolute bottom-2 left-2 z-20 px-2 py-0.5 rounded-full bg-slate-900/90 text-white text-[9.5px] font-semibold tracking-wide flex items-center gap-1 shadow-xs border border-white/20 backdrop-blur-xs">
+        <div className="absolute bottom-2 left-2 z-20 px-2 py-0.5 rounded-full bg-[#5F4A8B] text-white text-[9.5px] font-semibold tracking-wide flex items-center gap-1 shadow-xs border border-[#49376F]">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>{candidateName ? candidateName.split(" ")[0] : "Your"} Resume</span>
         </div>

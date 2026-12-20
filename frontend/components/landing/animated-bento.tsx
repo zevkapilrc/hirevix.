@@ -82,7 +82,7 @@ function FeatureCard({
     <motion.div
       variants={variants}
       className={cn(
-        "h-full w-full relative border border-white/10 bg-[#0E0709]/80 backdrop-blur-md group hover:border-[#8A1F38]/40 hover:bg-[#102844]/10 transition-colors duration-300",
+        "h-full w-full relative border border-white/10 bg-[#0E0709]/80 backdrop-blur-md group hover:border-[#8A1F38]/40 hover:bg-[#49376F]/10 transition-colors duration-300",
         className
       )}
     >
@@ -212,7 +212,7 @@ export default function AnimatedBento() {
           <motion.div
             key="card-100"
             variants={itemVariants}
-            className="hidden lg:block lg:col-span-1 h-full w-full relative border border-[#8A1F38]/30 bg-[#102844]/15 backdrop-blur-sm group hover:border-[#8A1F38]/60 transition-colors"
+            className="hidden lg:block lg:col-span-1 h-full w-full relative border border-[#8A1F38]/30 bg-[#000000]/15 backdrop-blur-sm group hover:border-[#8A1F38]/60 transition-colors"
           >
             {/* Corner Accents - Burgundy Colored */}
             <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#8A1F38]"></div>

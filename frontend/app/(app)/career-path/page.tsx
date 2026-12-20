@@ -8,7 +8,7 @@ export default function CareerPathPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#6B6585]">
+        <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center font-mono text-xs text-[#7E778B]">
           Loading Career Path Intelligence...
         </div>
       }

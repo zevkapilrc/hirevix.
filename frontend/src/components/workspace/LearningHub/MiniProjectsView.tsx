@@ -133,8 +133,8 @@ export function MiniProjectsView() {
       {/* Project list (Left 2 columns) */}
       <div className="lg:col-span-2 space-y-4">
         {/* Header callout */}
-        <div className="rounded-2xl bg-gradient-to-r from-[#7C3AED]/10 to-[#8B5CF6]/5 border border-[#7C3AED]/20 p-4 flex items-center gap-4">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#8B5CF6] flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(124,58,237,0.4)]">
+        <div className="rounded-2xl bg-gradient-to-r from-[#5F4A8B]/10 to-[#5F4A8B]/5 border border-[#5F4A8B]/20 p-4 flex items-center gap-4">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#5F4A8B] to-[#5F4A8B] flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(124,58,237,0.4)]">
             <Sparkles size={16} className="text-white" />
           </div>
           <div className="flex-1 min-w-0">
@@ -159,7 +159,7 @@ export function MiniProjectsView() {
                 onClick={() => setSelectedProject(proj)}
                 className={`rounded-2xl border p-5 cursor-pointer transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
                   isSelected
-                    ? "border-[#7C3AED]/40 bg-[#7C3AED]/5 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+                    ? "border-[#5F4A8B]/40 bg-[#5F4A8B]/5 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
                     : "border-white/[0.06] bg-[#0A0A12] hover:border-white/[0.12] hover:bg-[#0C0C14]"
                 }`}
               >
@@ -208,7 +208,7 @@ export function MiniProjectsView() {
             </div>
 
             {/* AI Insights (Why this project?) */}
-            <div className="rounded-xl bg-[#7C3AED]/10 border border-[#8B5CF6]/20 p-3 flex gap-2">
+            <div className="rounded-xl bg-[#5F4A8B]/10 border border-[#5F4A8B]/20 p-3 flex gap-2">
               <Target size={14} className="text-[#A78BFA] shrink-0 mt-0.5" />
               <div className="text-[10.5px] text-[#A78BFA] leading-normal font-medium">
                 <strong>Why suggest this:</strong> {selectedProject.reason}
@@ -252,7 +252,7 @@ export function MiniProjectsView() {
                     ? "bg-[#16A34A] hover:bg-[#15803D]"
                     : projectStates[selectedProject.id] === "started"
                     ? "bg-[#0891B2] hover:bg-[#0E7490]"
-                    : "bg-[#5B3FD9] hover:bg-[#4A31B8]"
+                    : "bg-[#5F4A8B] hover:bg-[#392A59]"
                 }`}
               >
                 {projectStates[selectedProject.id] === "completed" ? (

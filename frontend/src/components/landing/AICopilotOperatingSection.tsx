@@ -58,7 +58,7 @@ export default function AICopilotOperatingSection() {
         
         {/* Header */}
         <div className="max-w-3xl mb-12 text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F8ECEF] border border-[#6941F5]/20 text-xs font-bold font-mono uppercase tracking-wider text-[#17143F] mb-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F8ECEF] border border-[#5F4A8B]/20 text-xs font-bold font-mono uppercase tracking-wider text-[#28252D] mb-2.5">
             <Sparkles size={12} />
             <span>Unified AI Copilot Layer</span>
           </div>
@@ -72,17 +72,17 @@ export default function AICopilotOperatingSection() {
         </div>
 
         {/* Command Center Simulator Box */}
-        <div className="bg-[#FAF9F7] rounded-[16px] border border-[#E7E4E1] p-6 sm:p-8 text-left shadow-xs">
+        <div className="bg-[#FFFFFF] rounded-[16px] border border-[#E7E4E1] p-6 sm:p-8 text-left shadow-xs">
           
           {/* Command Bar Header */}
-          <div className="bg-white rounded-lg border border-[#E7E4E1] p-3.5 flex items-center justify-between shadow-xs mb-6">
+          <div className="bg-[#FFFFFF] rounded-lg border border-[#E7E4E1] p-3.5 flex items-center justify-between shadow-xs mb-6">
             <div className="flex items-center gap-3 flex-1">
-              <Command size={16} className="text-[#17143F]" />
+              <Command size={16} className="text-[#28252D]" />
               <div className="font-mono text-xs sm:text-sm text-[#171719] font-medium truncate">
                 hirevix copilot &gt; {activeCommand.label}
               </div>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FAF9F7] border border-[#E7E4E1] text-[#5F6065] hidden sm:inline-block">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E7E4E1] text-[#5F6065] hidden sm:inline-block">
               Cmd + K
             </span>
           </div>
@@ -104,14 +104,14 @@ export default function AICopilotOperatingSection() {
                     onClick={() => setActiveCommandIdx(idx)}
                     className={`p-3 rounded-lg border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
-                        ? "bg-white border-[#6941F5] shadow-xs"
-                        : "bg-white border-[#E7E4E1] hover:bg-white/80"
+                        ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-xs"
+                        : "bg-[#FFFFFF] border-[#E7E4E1] hover:bg-[#FFFFFF]/80"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${
-                          isSelected ? "bg-[#6941F5] text-white" : "bg-[#F5F3F1] text-[#5F6065]"
+                          isSelected ? "bg-[#5F4A8B] text-white" : "bg-[#F5F3F1] text-[#5F6065]"
                         }`}
                       >
                         <Icon size={14} />
@@ -124,7 +124,7 @@ export default function AICopilotOperatingSection() {
 
                     <ArrowRight
                       size={13}
-                      className={isSelected ? "text-[#17143F]" : "text-[#909196]"}
+                      className={isSelected ? "text-[#28252D]" : "text-[#909196]"}
                     />
                   </div>
                 );

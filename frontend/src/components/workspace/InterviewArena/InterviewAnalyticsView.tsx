@@ -1,21 +1,17 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import {
-  BarChart3,
-  TrendingUp,
-  Award,
-  CheckCircle2,
-  AlertTriangle,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Target,
-  Zap,
-  BookOpen
-} from "lucide-react";
+import { BarChart3 } from "lucide-react";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
+import {
+  VisualizationCard,
+  ChartHeader,
+  ScoreIndicator,
+  ProgressIndicator,
+  EmptyChartState,
+  InsightBreakdown,
+  type InsightRequirementItem,
+} from "@/src/components/visualizations";
 
 interface Props {
   targetRole?: string;
@@ -23,131 +19,129 @@ interface Props {
 }
 
 export function InterviewAnalyticsView({
-  targetRole = "Software Engineer",
+  targetRole,
   onPracticeWeakSkill,
 }: Props) {
   const { profile } = useCareerProfileStore();
+  const resolvedRole =
+    targetRole || profile.targetRoles?.[0] || profile.currentRole || "Target Role";
 
-  const readiness = profile.interviewPrep?.readinessScore || 78;
-  const techScore = profile.interviewPrep?.technicalScore || 84;
-  const commScore = profile.interviewPrep?.communicationScore || 79;
-  const confScore = profile.interviewPrep?.confidenceScore || 82;
+  const prep = profile.interviewPrep;
+  const readiness = typeof prep?.readinessScore === "number" ? prep.readinessScore : null;
+  const techScore = typeof prep?.technicalScore === "number" ? prep.technicalScore : null;
+  const commScore = typeof prep?.communicationScore === "number" ? prep.communicationScore : null;
+  const confScore = typeof prep?.confidenceScore === "number" ? prep.confidenceScore : null;
 
-  // Semantic Skill Heatmap Data
-  const SKILL_HEATMAP = [
-    { name: "Python Core & Internals", score: 94, status: "Strong", color: "#18794E", bg: "rgba(22, 128, 92, 0.08)" },
-    { name: "SQL & Query Optimization", score: 86, status: "Strong", color: "#18794E", bg: "rgba(22, 128, 92, 0.08)" },
-    { name: "REST API & HTTP Status Codes", score: 90, status: "Strong", color: "#18794E", bg: "rgba(22, 128, 92, 0.08)" },
-    { name: "Behavioral STAR Storytelling", score: 82, status: "Good", color: "#147D7E", bg: "rgba(20, 125, 126, 0.08)" },
-    { name: "Machine Learning Evaluation", score: 80, status: "Good", color: "#147D7E", bg: "rgba(20, 125, 126, 0.08)" },
-    { name: "Distributed System Design", score: 72, status: "Developing", color: "#B7791F", bg: "rgba(183, 121, 31, 0.08)" },
-    { name: "Cloud Deployment (AWS ECS)", score: 58, status: "Weak", color: "#B42318", bg: "rgba(180, 35, 24, 0.08)" },
-    { name: "Concurrency & Deadlocks", score: 64, status: "Developing", color: "#B7791F", bg: "rgba(183, 121, 31, 0.08)" }
-  ];
+  const hasAnyScore =
+    readiness !== null || techScore !== null || commScore !== null || confScore !== null;
+
+  const weakTopics: string[] = Array.isArray((prep as any)?.weakTopics)
+    ? (prep as any).weakTopics
+    : [];
+
+  const breakdownItems: InsightRequirementItem[] = weakTopics.map((topic) => ({
+    label: topic,
+    status: "partial",
+    detail: "Flagged during recent practice sessions for targeted follow-up drills.",
+  }));
 
   return (
-    <div className="w-full flex flex-col gap-6 text-[#172B45]">
-      {/* Top Header Card */}
-      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-sm">
-            <BarChart3 size={20} />
-          </div>
-          <div>
-            <h2 className="text-[18px] font-black text-[#172B45]">Interview Intelligence Analytics</h2>
-            <p className="text-[12px] text-[#536174]">
-              Aggregated performance metrics across your practice sessions and simulations.
-            </p>
-          </div>
-        </div>
+    <div className="w-full flex flex-col gap-6 text-[#28252D]">
+      <VisualizationCard ariaLabel="Interview Intelligence Overview">
+        <ChartHeader
+          eyebrow="INTERVIEW READINESS TELEMETRY"
+          title="Interview Intelligence Analytics"
+          subtitle={`Recorded practice performance for ${resolvedRole}.`}
+          provenance="Verified Evidence"
+          actions={
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5F4A8B] bg-[#ECF4F1] border border-[#C5DBD2] px-3 py-1 rounded-full">
+              <BarChart3 size={13} />
+              {resolvedRole}
+            </span>
+          }
+        />
 
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase text-[#536174]">Calculated For:</span>
-          <span className="text-[12px] font-bold text-[#17143F] bg-[#6941F5]/10 px-3 py-1 rounded-md">
-            {targetRole}
-          </span>
-        </div>
-      </div>
-
-      {/* 4 Score Highlights */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase text-[#536174]">Composite Readiness</span>
-            <div className="text-[32px] font-black text-[#17143F] mt-1">{readiness}%</div>
-          </div>
-          <span className="text-[11px] font-bold text-[#18794E] bg-[#18794E]/10 px-2 py-0.5 rounded-md w-fit mt-2">
-            Interview Ready
-          </span>
-        </div>
-
-        <div className="p-5 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase text-[#536174]">Technical Accuracy</span>
-            <div className="text-[32px] font-black text-[#172B45] mt-1">{techScore}%</div>
-          </div>
-          <span className="text-[11px] text-[#536174] mt-2">Top 15% in cohort</span>
-        </div>
-
-        <div className="p-5 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase text-[#536174]">Communication Clarity</span>
-            <div className="text-[32px] font-black text-[#172B45] mt-1">{commScore}%</div>
-          </div>
-          <span className="text-[11px] text-[#536174] mt-2">High STAR structure</span>
-        </div>
-
-        <div className="p-5 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase text-[#536174]">Questions Practiced</span>
-            <div className="text-[32px] font-black text-[#6352B8] mt-1">28</div>
-          </div>
-          <span className="text-[11px] text-[#536174] mt-2">Across 6 categories</span>
-        </div>
-      </div>
-
-      {/* Semantic Skill Heatmap */}
-      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E5EAF1] gap-3">
-          <div>
-            <h3 className="text-[16px] font-extrabold text-[#172B45]">Domain Skill Heatmap</h3>
-            <p className="text-[12px] text-[#536174]">Evidence-backed assessment of your technical and behavioral topics.</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] font-bold">
-            <span className="flex items-center gap-1 text-[#18794E]"><span className="w-2.5 h-2.5 rounded-full bg-[#18794E]" /> Strong (85%+)</span>
-            <span className="flex items-center gap-1 text-[#147D7E]"><span className="w-2.5 h-2.5 rounded-full bg-[#147D7E]" /> Good (75-84%)</span>
-            <span className="flex items-center gap-1 text-[#B7791F]"><span className="w-2.5 h-2.5 rounded-full bg-[#B7791F]" /> Developing (60-74%)</span>
-            <span className="flex items-center gap-1 text-[#B42318]"><span className="w-2.5 h-2.5 rounded-full bg-[#B42318]" /> Weak (&lt;60%)</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          {SKILL_HEATMAP.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-xl border border-[#E5EAF1] flex items-center justify-between transition-all"
-              style={{ backgroundColor: item.bg }}
-            >
-              <div className="flex flex-col">
-                <span className="text-[13px] font-bold text-[#172B45]">{item.name}</span>
-                <span className="text-[11px] font-bold uppercase mt-0.5" style={{ color: item.color }}>
-                  {item.status} ({item.score}%)
-                </span>
-              </div>
-
-              {item.score < 75 && onPracticeWeakSkill && (
-                <button
-                  onClick={() => onPracticeWeakSkill(item.name)}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-[#E5EAF1] text-[11px] font-bold text-[#17143F] hover:bg-[#F4F6F9] shadow-2xs transition-colors cursor-pointer"
-                >
-                  Practice Drill
-                </button>
-              )}
+        {!hasAnyScore ? (
+          <EmptyChartState
+            title="No interview evaluations recorded yet"
+            description="Complete a mock interview or practice drill to generate verified readiness, technical accuracy, communication, and clarity metrics."
+            height={170}
+          />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl border border-[#E5EEEC] bg-[#F7FAF9] flex flex-col items-center justify-center">
+              <ScoreIndicator
+                score={readiness}
+                maxScore={100}
+                size={96}
+                variant="arc"
+                label="Readiness"
+                showTierBadge
+              />
             </div>
-          ))}
-        </div>
-      </div>
+
+            <div className="p-4 rounded-xl border border-[#E5EEEC] bg-[#FFFFFF] flex flex-col justify-between gap-2">
+              <span className="type-tech-label font-mono text-[10px] uppercase tracking-[0.08em] text-[#7E778B]">
+                Technical Accuracy
+              </span>
+              <span
+                data-numeric="true"
+                className="type-dashboard-number font-sans text-3xl font-semibold tabular-nums text-[#28252D]"
+              >
+                {techScore !== null ? `${techScore}%` : "—"}
+              </span>
+              <ProgressIndicator value={techScore} max={100} size="sm" showValue={false} />
+            </div>
+
+            <div className="p-4 rounded-xl border border-[#E5EEEC] bg-[#FFFFFF] flex flex-col justify-between gap-2">
+              <span className="type-tech-label font-mono text-[10px] uppercase tracking-[0.08em] text-[#7E778B]">
+                Communication Clarity
+              </span>
+              <span
+                data-numeric="true"
+                className="type-dashboard-number font-sans text-3xl font-semibold tabular-nums text-[#28252D]"
+              >
+                {commScore !== null ? `${commScore}%` : "—"}
+              </span>
+              <ProgressIndicator value={commScore} max={100} size="sm" showValue={false} />
+            </div>
+
+            <div className="p-4 rounded-xl border border-[#E5EEEC] bg-[#FFFFFF] flex flex-col justify-between gap-2">
+              <span className="type-tech-label font-mono text-[10px] uppercase tracking-[0.08em] text-[#7E778B]">
+                Delivery Composure
+              </span>
+              <span
+                data-numeric="true"
+                className="type-dashboard-number font-sans text-3xl font-semibold tabular-nums text-[#28252D]"
+              >
+                {confScore !== null ? `${confScore}%` : "—"}
+              </span>
+              <ProgressIndicator value={confScore} max={100} size="sm" showValue={false} />
+            </div>
+          </div>
+        )}
+      </VisualizationCard>
+
+      {breakdownItems.length > 0 && (
+        <VisualizationCard ariaLabel="Topics Needing Practice">
+          <ChartHeader
+            eyebrow="TARGETED PRACTICE"
+            title="Concepts Flagged for Drill"
+            subtitle="Topics identified from your previous recorded interview responses."
+          />
+          <InsightBreakdown items={breakdownItems} />
+          {onPracticeWeakSkill && weakTopics[0] && (
+            <div className="mt-4 flex justify-end">
+              <button
+                onClick={() => onPracticeWeakSkill(weakTopics[0])}
+                className="type-button px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#113A2E] text-white text-xs font-semibold cursor-pointer border-none transition-colors"
+              >
+                Practice {weakTopics[0]}
+              </button>
+            </div>
+          )}
+        </VisualizationCard>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -57,7 +57,7 @@ const FRAGMENTED_TOOLS = [
 
 export default function ProblemSection() {
   return (
-    <section className="py-24 sm:py-32 bg-slate-50 text-slate-900 relative overflow-hidden border-b border-slate-200">
+    <section className="py-24 sm:py-32 bg-[#FFFFFF] text-[#28252D] relative overflow-hidden border-b border-[#E6E1EC]">
       {/* Soft warm ambient background glow */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-rose-100/40 rounded-full blur-[140px] pointer-events-none" />
 
@@ -65,16 +65,16 @@ export default function ProblemSection() {
         
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#120D2B] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#28252D] text-xs font-mono font-bold uppercase tracking-wider">
             <Unlink size={13} />
             <span>THE INDUSTRY PROBLEM</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 font-display leading-[1.15]">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#28252D] font-display leading-[1.15]">
             Career decisions are fragmented.
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-[#7E778B] font-normal leading-relaxed">
             Candidates are forced to juggle 6 isolated tools that never talk to each other. None of them understand the same person as one continuous, evolving career profile.
           </p>
         </div>
@@ -90,27 +90,27 @@ export default function ProblemSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-md transition-all space-y-4 relative group"
+                className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs hover:border-[#E6E1EC] hover:shadow-md transition-all space-y-4 relative group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#120D2B] flex items-center justify-center border border-rose-100">
+                  <div className="w-10 h-10 rounded-xl bg-[#FDF0F0] text-[#28252D] flex items-center justify-center border border-rose-100">
                     <Icon size={18} />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+                  <span className="text-[10px] font-mono font-bold text-[#7E778B] uppercase tracking-wider">
                     DISCONNECTED #{idx + 1}
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                  <div className="text-xs font-mono font-bold text-[#7E778B] uppercase tracking-wider">
                     {item.category}
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mt-1 group-hover:text-[#6941F5] transition-colors">
+                  <h3 className="text-base font-bold text-[#28252D] mt-1 group-hover:text-[#5F4A8B] transition-colors">
                     {item.issue}
                   </h3>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                <p className="text-xs text-[#7E778B] leading-relaxed font-normal">
                   {item.impact}
                 </p>
               </motion.div>
@@ -124,17 +124,17 @@ export default function ProblemSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#FAF8FF] via-white to-slate-50 border border-rose-200 shadow-lg flex flex-col md:flex-row items-center justify-between gap-8"
+          className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#FFFFFF] via-[#FFFFFF] to-slate-50 border border-[#F2D2D2]/50 shadow-lg flex flex-col md:flex-row items-center justify-between gap-8"
         >
           <div className="space-y-3 text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-700 font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#287A55] font-bold uppercase tracking-wider">
               <CheckCircle2 size={14} />
-              <span>THE HYREVIX DIFFERENCE</span>
+              <span>THE Hirevix. DIFFERENCE</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Hyrevix connects the entire journey.
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#28252D] tracking-tight">
+              Hirevix. connects the entire journey.
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed font-normal">
+            <p className="text-sm text-[#7E778B] leading-relaxed font-normal">
               Instead of six disconnected databases, your verified resume evidence, target goals, learning roadmaps, and interview practice live in one unified Career Intelligence layer.
             </p>
           </div>
@@ -142,7 +142,7 @@ export default function ProblemSection() {
           <div className="flex-shrink-0">
             <a
               href="#career-system"
-              className="no-underline px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#6941F5] hover:bg-[#1B1535] shadow-md transition-all flex items-center gap-2"
+              className="no-underline px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#5F4A8B] hover:bg-[#49376F] shadow-md transition-all flex items-center gap-2"
             >
               <span>See The System</span>
               <ArrowRight size={14} />

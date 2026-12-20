@@ -128,8 +128,8 @@ class PaymentService:
         Guarantees that official merchant UPI destination is dynamically configurable and persistent.
         """
         config = db.query(PaymentConfig).filter_by(key="default").first()
-        default_qr = os.getenv("PAYMENT_QR_IMAGE_URL", "/images/phonepe_qr_card.png").strip()
-        default_upi = os.getenv("UPI_ID", "zevkapil@ybl").strip()
+        default_qr = os.getenv("PAYMENT_QR_IMAGE_URL", "/images/hirevix_upi_qr.png").strip()
+        default_upi = os.getenv("UPI_ID", "zevkapil@axl").strip()
         default_payee = os.getenv("PAYMENT_BUSINESS_NAME", "KAPIL DEV C").strip()
         if not config:
             config = PaymentConfig(
@@ -249,7 +249,7 @@ class PaymentService:
             .filter(
                 Payment.user_id == user.id,
                 Payment.plan_id == canonical_plan_id,
-                Payment.payment_status == "pending",
+                Payment.payment_status.in_(["initiated", "pending"]),
                 Payment.transaction_reference.is_(None),
                 Payment.seats == validated_seats,
                 Payment.created_at >= recent_threshold,
@@ -264,7 +264,12 @@ class PaymentService:
                 amount=float(existing_order.amount),
                 order_id=existing_order.order_id,
             )
-            is_annual = "199" in str(existing_order.plan_id) or "annual" in str(existing_order.plan_id).lower() or "yearly" in str(existing_order.plan_id).lower()
+            is_annual = (
+                "950" in str(existing_order.plan_id)
+                or "199" in str(existing_order.plan_id)
+                or "annual" in str(existing_order.plan_id).lower()
+                or "yearly" in str(existing_order.plan_id).lower()
+            )
             return {
                 "payment_id": existing_order.payment_id,
                 "order_id": existing_order.order_id,
@@ -278,7 +283,7 @@ class PaymentService:
                 "upi_id": config.upi_id,
                 "business_name": config.payee_name,
                 "upi_uri": upi_uri,
-                "qr_image_url": config.qr_image_url or "/images/phonepe_qr_card.png",
+                "qr_image_url": config.qr_image_url or "/images/hirevix_upi_qr.png",
                 "instructions": config.instructions,
                 "payment_status": existing_order.payment_status,
                 "verification_status": existing_order.verification_status,
@@ -300,7 +305,7 @@ class PaymentService:
             order_id=order_id,
         )
 
-        # Create database record in 'pending' status
+        # Create database record strictly in 'initiated' status (NOT in Admin approval queue until proof is submitted)
         payment = Payment(
             payment_id=payment_id,
             order_id=order_id,
@@ -315,8 +320,8 @@ class PaymentService:
             currency=currency,
             payment_method="UPI",
             upi_id=merchant_upi_id,
-            payment_status="pending",
-            verification_status="pending",
+            payment_status="initiated",
+            verification_status="not_submitted",
         )
         db.add(payment)
         db.commit()
@@ -375,7 +380,13 @@ class PaymentService:
         Validates UTR, checks duplicate UTRs, verifies screenshot file content with magic bytes,
         and transitions payment to 'submitted' / 'pending'.
         """
-        payment = db.query(Payment).filter_by(payment_id=payment_id).first()
+        # Row-level lock on PostgreSQL (no-op on SQLite) to prevent concurrent double-approval races
+        payment = (
+            db.query(Payment)
+            .filter_by(payment_id=payment_id)
+            .with_for_update()
+            .first()
+        )
         if not payment:
             # Fallback to search by order_id
             payment = db.query(Payment).filter_by(order_id=payment_id).first()
@@ -512,6 +523,52 @@ class PaymentService:
             "Payment proof submitted successfully. Your request is now queued for administrator verification."
         )
 
+        # Send Resend confirmation to candidate + Finance Admin verification alert
+        try:
+            from .email_service import EmailService, get_finance_admin_recipients
+
+            ts_str = now.strftime("%d %b %Y, %H:%M UTC")
+            if payment.user_email:
+                EmailService.send_template_email_async(
+                    to_email=payment.user_email,
+                    template_name="payment_received",
+                    context={
+                        "name": user.name or payment.user_email.split("@")[0],
+                        "order_id": payment.order_id,
+                        "plan": payment.selected_plan,
+                        "amount": f"{payment.amount:.0f}",
+                        "utr": clean_utr,
+                    },
+                    email_type="PAYMENT_RECEIVED",
+                    category="PAYMENT",
+                    user_id=str(payment.user_id),
+                    idempotency_key=f"payment_received:{payment.payment_id}:{clean_utr}",
+                    related_entity_type="payment",
+                    related_entity_id=payment.payment_id,
+                )
+
+            for fin_admin in get_finance_admin_recipients():
+                EmailService.send_template_email_async(
+                    to_email=fin_admin,
+                    template_name="admin_pending_payment",
+                    context={
+                        "user_name": user.name or payment.user_email,
+                        "user_email": payment.user_email,
+                        "order_id": payment.order_id,
+                        "plan": payment.selected_plan,
+                        "amount": f"{payment.amount:.0f}",
+                        "utr": clean_utr,
+                        "timestamp": ts_str,
+                    },
+                    email_type="ADMIN_PENDING_PAYMENT",
+                    category="ADMIN",
+                    idempotency_key=f"admin_pending:{payment.payment_id}:{clean_utr}:{fin_admin}",
+                    related_entity_type="payment",
+                    related_entity_id=payment.payment_id,
+                )
+        except Exception:
+            pass
+
         return {
             "success": True,
             "message": "Payment submitted successfully.",
@@ -568,6 +625,26 @@ class PaymentService:
             f"Payment Clarification Required: On order {payment.order_id}, the finance team requested: \"{clean_note}\". Please update your submission from your billing page."
         )
 
+        try:
+            from .email_service import EmailService
+            if payment.user_email:
+                EmailService.send_template_email_async(
+                    to_email=payment.user_email,
+                    template_name="payment_action_required",
+                    context={
+                        "name": payment.user_email.split("@")[0],
+                        "order_id": payment.order_id,
+                        "note": clean_note,
+                    },
+                    email_type="PAYMENT_ACTION_REQUIRED",
+                    category="PAYMENT",
+                    user_id=str(payment.user_id),
+                    related_entity_type="payment",
+                    related_entity_id=payment.payment_id,
+                )
+        except Exception:
+            pass
+
         return {
             "success": True,
             "message": "Clarification request dispatched to candidate.",
@@ -587,7 +664,13 @@ class PaymentService:
         handles subscription extensions without losing active days,
         dispatches user notification, and logs to immutable audit stream.
         """
-        payment = db.query(Payment).filter_by(payment_id=payment_id).first()
+        # Row-level lock on PostgreSQL (no-op on SQLite) to prevent concurrent double-approval races
+        payment = (
+            db.query(Payment)
+            .filter_by(payment_id=payment_id)
+            .with_for_update()
+            .first()
+        )
         if not payment:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
@@ -714,6 +797,31 @@ class PaymentService:
             f"Plan Activated! Your {payment.selected_plan} subscription (Order: {payment.order_id}) was verified. Access is active until {expires_at.strftime('%b %d, %Y')}."
         )
 
+        # Dispatch verified Pro activation email via Resend
+        try:
+            from .email_service import EmailService
+            if payment.user_email:
+                EmailService.send_template_email_async(
+                    to_email=payment.user_email,
+                    template_name="payment_approved",
+                    context={
+                        "name": payment.user_email.split("@")[0],
+                        "order_id": payment.order_id,
+                        "plan": payment.selected_plan,
+                        "amount": f"{payment.amount:.0f}",
+                        "utr": payment.transaction_reference or "",
+                        "expires_at": expires_at.strftime("%b %d, %Y"),
+                    },
+                    email_type="PAYMENT_APPROVED",
+                    category="PAYMENT",
+                    user_id=str(payment.user_id),
+                    idempotency_key=f"payment_approved:{payment.payment_id}",
+                    related_entity_type="payment",
+                    related_entity_id=payment.payment_id,
+                )
+        except Exception:
+            pass
+
         return {
             "success": True,
             "message": "Payment verified successfully.",
@@ -732,7 +840,13 @@ class PaymentService:
         Step 3 (Admin): Reject payment with mandatory explanation note.
         Updates order status, records immutable audit log, and notifies candidate.
         """
-        payment = db.query(Payment).filter_by(payment_id=payment_id).first()
+        # Row-level lock on PostgreSQL (no-op on SQLite) to prevent concurrent double-approval races
+        payment = (
+            db.query(Payment)
+            .filter_by(payment_id=payment_id)
+            .with_for_update()
+            .first()
+        )
         if not payment:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
@@ -780,6 +894,29 @@ class PaymentService:
             payment.user_id,
             f"Payment Verification Update: Your submission for order {payment.order_id} could not be verified ({clean_reason}). You may submit a corrected transaction reference from your payment history."
         )
+
+        try:
+            from .email_service import EmailService
+            if payment.user_email:
+                EmailService.send_template_email_async(
+                    to_email=payment.user_email,
+                    template_name="payment_rejected",
+                    context={
+                        "name": payment.user_email.split("@")[0],
+                        "order_id": payment.order_id,
+                        "plan": payment.selected_plan,
+                        "utr": payment.transaction_reference or "",
+                        "reason": clean_reason,
+                    },
+                    email_type="PAYMENT_REJECTED",
+                    category="PAYMENT",
+                    user_id=str(payment.user_id),
+                    idempotency_key=f"payment_rejected:{payment.payment_id}:{now.strftime('%Y%m%d%H%M')}",
+                    related_entity_type="payment",
+                    related_entity_id=payment.payment_id,
+                )
+        except Exception:
+            pass
 
         return {
             "success": True,

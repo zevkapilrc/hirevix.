@@ -93,28 +93,28 @@ export function ResumeForgeAIAssistant({
   if (!isOpen) return null;
 
   return (
-    <div className="w-full lg:w-80 xl:w-96 bg-white border-l border-slate-200 flex flex-col h-full shrink-0 shadow-lg z-20">
+    <div className="w-full lg:w-80 xl:w-96 bg-[#FFFFFF] border-l border-[#E6E1EC] flex flex-col h-full shrink-0 shadow-lg z-20">
       {/* Top Header */}
-      <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
+      <div className="p-4 border-b border-[#E6E1EC] flex items-center justify-between bg-slate-50/50 shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-[#E8DFF0] text-blue-600 flex items-center justify-center">
             <Sparkles size={14} />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-slate-900 leading-tight">AI Assistant</h3>
-            <span className="text-[10px] text-slate-400">Smart Resume Forge Tools</span>
+            <h3 className="text-xs font-bold text-[#28252D] leading-tight">AI Assistant</h3>
+            <span className="text-[10px] text-[#7E778B]">Smart Resume Forge Tools</span>
           </div>
         </div>
         <button
           onClick={onClose}
-          className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 border-none cursor-pointer"
+          className="p-1 rounded-lg text-[#7E778B] hover:text-[#7E778B] hover:bg-[#FFFFFF] border-none cursor-pointer"
         >
           <X size={15} />
         </button>
       </div>
 
       {/* Tool Tabs Horizontal Scrollbar */}
-      <div className="flex items-center gap-1 p-2 border-b border-slate-100 overflow-x-auto text-[11px] font-semibold bg-slate-50/30 shrink-0">
+      <div className="flex items-center gap-1 p-2 border-b border-[#E6E1EC] overflow-x-auto text-[11px] font-semibold bg-slate-50/30 shrink-0">
         {[
           { id: "improve", label: "Improve", icon: Sparkles },
           { id: "shorten", label: "Shorten", icon: Scissors },
@@ -136,7 +136,7 @@ export function ResumeForgeAIAssistant({
               className={`px-2.5 py-1.5 rounded-lg border-none cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                 isActive
                   ? "bg-blue-600 text-white font-bold shadow-2xs"
-                  : "bg-transparent text-slate-600 hover:bg-slate-100"
+                  : "bg-transparent text-[#7E778B] hover:bg-[#FFFFFF]"
               }`}
             >
               <Icon size={12} />
@@ -150,7 +150,7 @@ export function ResumeForgeAIAssistant({
       <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[11px] font-bold text-slate-700">Target Statement or Bullet:</label>
+            <label className="text-[11px] font-bold text-[#575163]">Target Statement or Bullet:</label>
             <button
               onClick={handleLoadSample}
               className="text-[10px] text-blue-600 hover:underline bg-transparent border-none cursor-pointer font-medium"
@@ -163,7 +163,7 @@ export function ResumeForgeAIAssistant({
             onChange={(e) => setInputText(e.target.value)}
             rows={4}
             placeholder="Paste any bullet point or summary here to optimize..."
-            className="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600/20 resize-none font-sans"
+            className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs text-[#575163] placeholder:text-[#7E778B] outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600/20 resize-none font-sans"
           />
         </div>
 
@@ -186,25 +186,25 @@ export function ResumeForgeAIAssistant({
         </button>
 
         {outputText && (
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 animate-in fade-in-50 duration-150">
-            <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+          <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 animate-in fade-in-50 duration-150">
+            <div className="flex items-center justify-between text-[11px] font-bold text-[#7E778B]">
               <span>AI Recommendation:</span>
               <button
                 onClick={handleCopy}
-                className="text-slate-600 hover:text-slate-900 bg-transparent border-none cursor-pointer inline-flex items-center gap-1"
+                className="text-[#7E778B] hover:text-[#28252D] bg-transparent border-none cursor-pointer inline-flex items-center gap-1"
               >
                 {copied ? <Check size={11} className="text-emerald-600" /> : <Copy size={11} />}
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
-            <p className="text-xs text-slate-800 leading-relaxed font-sans whitespace-pre-line bg-white p-3 rounded-lg border border-slate-200">
+            <p className="text-xs text-[#575163] leading-relaxed font-sans whitespace-pre-line bg-[#FFFFFF] p-3 rounded-lg border border-[#E6E1EC]">
               {outputText}
             </p>
           </div>
         )}
 
         {/* Tab Specific Guidance */}
-        <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 text-[11px] text-blue-900 leading-relaxed">
+        <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 text-[11px] text-[#5F4A8B] leading-relaxed">
           {activeTab === "improve" && (
             <span><strong>Improve:</strong> Strengthens action verbs and converts basic responsibilities into executive-grade statements.</span>
           )}

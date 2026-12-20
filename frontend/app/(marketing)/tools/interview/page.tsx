@@ -7,7 +7,7 @@ import { InterviewToolsWorkspace } from "@/src/components/tools/InterviewToolsWo
 
 export default function InterviewToolPage() {
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] flex flex-col font-sans">
       <MarketingNavbar />
       <div className="flex-1">
         <InterviewToolsWorkspace />

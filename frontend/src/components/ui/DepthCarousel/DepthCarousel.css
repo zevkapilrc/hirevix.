@@ -97,7 +97,7 @@
 }
 
 .depth-carousel__arrow:hover {
-  background: #102844;
+  background: #000000;
   border-color: rgba(255, 255, 255, 0.4);
   box-shadow: 0 8px 24px rgba(45, 7, 21, 0.4);
   transform: translateY(-50%) scale(1.05);

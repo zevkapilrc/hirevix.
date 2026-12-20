@@ -17,14 +17,15 @@ export interface EyebrowProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 export function Eyebrow({
   children,
-  dotColor = "bg-[#5B3FD9]",
+  dotColor = "bg-[#5F4A8B]",
   className,
   ...props
 }: EyebrowProps) {
   return (
     <div
+      data-typography-role="technical-label"
       className={cn(
-        "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EFFF] border border-[#E9E2FF] text-[12px] font-mono font-bold tracking-[0.12em] text-[#5B3FD9] uppercase",
+        "type-tech-label inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[12px] font-mono font-normal tracking-[0.12em] text-[#5F4A8B] uppercase",
         className
       )}
       {...props}

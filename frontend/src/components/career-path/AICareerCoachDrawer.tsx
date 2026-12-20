@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import FoldSend from "@/src/components/ui/FoldSend";
 import {
   Sparkles, Send, X, Bot, User, ArrowRight, Lightbulb,
   CheckCircle2, Compass, ShieldCheck, Zap, RefreshCw
@@ -44,7 +45,7 @@ export function AICareerCoachDrawer({
     {
       id: "msg-1",
       sender: "ai",
-      text: `Hello! I'm your Hyrevix AI Career Coach. I've analyzed your verified resume and Career DNA profile. You currently have a **${careerReadiness}% readiness baseline** for **${targetRole}**. How can I assist your career roadmap today?`,
+      text: `Hello! I'm your Hirevix. AI Career Coach. I've analyzed your verified resume and Career DNA profile. You currently have a **${careerReadiness}% readiness baseline** for **${targetRole}**. How can I assist your career roadmap today?`,
       timestamp: "Just now",
       evidenceTags: ["Resume DNA", "2026 Tech Benchmarks", `${detectedSkills.length} Verified Skills`],
     },
@@ -113,7 +114,7 @@ export function AICareerCoachDrawer({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 ">
         
         {/* Backdrop */}
         <div className="absolute inset-0" onClick={onClose} />
@@ -124,22 +125,22 @@ export function AICareerCoachDrawer({
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ type: "spring", damping: 25, stiffness: 220 }}
-          className="relative z-10 w-full max-w-xl h-full bg-white border-l border-slate-200 text-[#120D2B] shadow-2xl flex flex-col justify-between"
+          className="relative z-10 w-full max-w-xl h-full bg-[#FFFFFF] border-l border-[#E6E1EC] text-[#28252D] shadow-2xl flex flex-col justify-between"
         >
           {/* Header */}
-          <div className="p-6 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div className="p-6 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#1B1535] to-[#DC2626] flex items-center justify-center shadow-md shadow-rose-900/20">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#000000] to-[#DC2626] flex items-center justify-center shadow-md shadow-rose-900/20">
                 <Bot size={20} className="text-white" />
               </div>
               <div>
-                <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                <h3 className="font-bold text-base text-[#28252D] flex items-center gap-2">
                   <span>Helix AI Career Coach</span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                     Live
                   </span>
                 </h3>
-                <p className="text-xs text-slate-500 font-mono">
+                <p className="text-xs text-[#7E778B] font-mono">
                   Grounded in your Resume DNA & 2026 Job Market
                 </p>
               </div>
@@ -147,19 +148,19 @@ export function AICareerCoachDrawer({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-white hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-all cursor-pointer border border-slate-200 shadow-2xs"
+              className="p-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E6E1EC] text-[#7E778B] hover:text-[#28252D] transition-all cursor-pointer border border-[#E6E1EC] shadow-2xs"
             >
               <X size={18} />
             </button>
           </div>
 
           {/* Quick Prompt Chips */}
-          <div className="px-6 py-3 border-b border-slate-200 bg-slate-50/50 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-mono">
+          <div className="px-6 py-3 border-b border-[#E6E1EC] bg-slate-50/50 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-mono">
             {DEFAULT_PROMPTS.map((p, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSend(p)}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-slate-700 hover:text-[#6941F5] transition-all whitespace-nowrap cursor-pointer shrink-0 shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FDF0F0] border border-[#E6E1EC] hover:border-[#F2D2D2]/50 text-[#575163] hover:text-[#5F4A8B] transition-all whitespace-nowrap cursor-pointer shrink-0 shadow-2xs"
               >
                 {p}
               </button>
@@ -167,7 +168,7 @@ export function AICareerCoachDrawer({
           </div>
 
           {/* Chat Messages */}
-          <div ref={scrollRef} className="flex-1 p-6 overflow-y-auto space-y-4 font-sans text-xs bg-[#FAF8FF]">
+          <div ref={scrollRef} className="flex-1 p-6 overflow-y-auto space-y-4 font-sans text-xs bg-[#FFFFFF]">
             {messages.map((m) => {
               const isAi = m.sender === "ai";
               return (
@@ -176,7 +177,7 @@ export function AICareerCoachDrawer({
                   className={`flex gap-3 ${isAi ? "justify-start" : "justify-end"}`}
                 >
                   {isAi && (
-                    <div className="w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-[#17143F] shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-xl bg-[#FDF0F0] border border-[#F2D2D2]/50 flex items-center justify-center text-[#28252D] shrink-0 mt-0.5">
                       <Sparkles size={14} />
                     </div>
                   )}
@@ -184,8 +185,8 @@ export function AICareerCoachDrawer({
                   <div
                     className={`p-4 rounded-2xl max-w-[85%] space-y-2 ${
                       isAi
-                        ? "bg-white border border-slate-200 text-slate-800 leading-relaxed shadow-xs"
-                        : "bg-gradient-to-r from-[#1B1535] to-[#DC2626] text-white font-medium shadow-md"
+                        ? "bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] leading-relaxed shadow-xs"
+                        : "bg-gradient-to-r from-[#000000] to-[#DC2626] text-white font-medium shadow-md"
                     }`}
                   >
                     <div>{m.text}</div>
@@ -195,7 +196,7 @@ export function AICareerCoachDrawer({
                         {m.evidenceTags.map((t, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700"
+                            className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163]"
                           >
                             ✓ {t}
                           </span>
@@ -208,15 +209,15 @@ export function AICareerCoachDrawer({
             })}
 
             {isTyping && (
-              <div className="flex items-center gap-2 text-slate-500 text-xs font-mono italic">
-                <RefreshCw size={12} className="animate-spin text-[#17143F]" />
+              <div className="flex items-center gap-2 text-[#7E778B] text-xs font-mono italic">
+                <RefreshCw size={12} className="animate-spin text-[#28252D]" />
                 <span>Helix AI is synthesizing career market evidence...</span>
               </div>
             )}
           </div>
 
           {/* Input Footer */}
-          <div className="p-4 border-t border-slate-200 bg-white">
+          <div className="p-4 border-t border-[#E6E1EC] bg-[#FFFFFF]">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -229,16 +230,29 @@ export function AICareerCoachDrawer({
                 placeholder="Ask any career, salary, or skill question..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="flex-1 bg-slate-50 border border-slate-200 focus:border-[#6941F5] focus:bg-white rounded-xl px-4 py-3 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none font-mono"
+                className="flex-1 bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] rounded-xl px-4 py-3 text-xs text-[#28252D] placeholder:text-[#7E778B] focus:outline-none font-mono"
               />
-              <button
-                type="submit"
+              <FoldSend
+                onSend={async () => {
+                  handleSend();
+                }}
                 disabled={!inputValue.trim() || isTyping}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#1B1535] to-[#DC2626] hover:from-[#B42318] hover:to-[#F43F5E] text-white font-mono font-bold text-xs disabled:opacity-50 cursor-pointer flex items-center gap-1.5 transition-all shadow-md shadow-rose-900/20"
-              >
-                <span>Send</span>
-                <Send size={13} />
-              </button>
+                label="Send"
+                pendingLabel="Sending"
+                successLabel="Sent"
+                retryLabel="Try again"
+                background="#5F4A8B"
+                color="#FFFFFF"
+                successColor="#8cd8b6"
+                errorColor="#f29b91"
+                width={112}
+                height={42}
+                radius={12}
+                foldDuration={380}
+                flightDuration={460}
+                resetDelay={900}
+                className="type-button shrink-0"
+              />
             </form>
           </div>
 

@@ -82,10 +82,10 @@ export function EngineeringIntelligenceSection({
     <div className="flex flex-col gap-10">
 
       {/* ── 1. 9-DIMENSIONAL MULTI-VECTOR SCORE MODEL ── */}
-      <div className="bg-white border border-[#E7E3F5] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+      <div className="bg-[#FFFFFF] border border-[#E6E1EC] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ECEAE6] pb-4">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] font-bold">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#28252D] font-bold">
               Multi-Dimensional Resume Audit
             </span>
             <h3 className="text-xl font-black text-[#171717]">
@@ -103,17 +103,17 @@ export function EngineeringIntelligenceSection({
             const isHigh = item.score >= 80;
             const isMid = item.score >= 65 && item.score < 80;
             const badgeColor = isHigh
-              ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+              ? "text-[#287A55] bg-[#ECF5F0] border-[#CBE3D6]"
               : isMid
-              ? "text-amber-700 bg-amber-50 border-amber-200"
-              : "text-[#17143F] bg-[#FAF8FF] border-[#E7E3F5]";
+              ? "text-[#5F4A8B] bg-[#FEF8D4] border-[#E6E1EC]/35"
+              : "text-[#28252D] bg-[#FFFFFF] border-[#E6E1EC]";
 
-            const barColor = isHigh ? "bg-emerald-600" : isMid ? "bg-amber-500" : "bg-[#6941F5]";
+            const barColor = isHigh ? "bg-emerald-600" : isMid ? "bg-amber-500" : "bg-[#5F4A8B]";
 
             return (
               <div
                 key={idx}
-                className="p-4 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] flex flex-col justify-between gap-3"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] flex flex-col justify-between gap-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="text-xs font-bold text-[#171717] leading-tight">
@@ -140,13 +140,13 @@ export function EngineeringIntelligenceSection({
         </div>
 
         {/* Biggest Opportunity & Recommended Action Banner */}
-        <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E7E3F5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#6941F5]/10 text-[#17143F] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-9 h-9 rounded-xl bg-[#5F4A8B]/10 text-white flex items-center justify-center shrink-0 mt-0.5">
               <Zap size={18} />
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-mono uppercase font-bold text-[#17143F] tracking-wider">
+              <span className="text-[11px] font-mono uppercase font-bold text-[#28252D] tracking-wider">
                 Biggest Upside Opportunity
               </span>
               <p className="text-xs font-semibold text-[#171717]">
@@ -164,13 +164,13 @@ export function EngineeringIntelligenceSection({
       {/* ── 2. CAREER SWITCH DETECTION (If applicable) ── */}
       {transition?.isTransition && (
         <div className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#CBE3D6] pb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
                 <TrendingUp size={20} />
               </div>
               <div>
-                <span className="text-[11px] font-mono uppercase font-bold text-emerald-800 tracking-wider">
+                <span className="text-[11px] font-mono uppercase font-bold text-[#287A55] tracking-wider">
                   Career Switcher Intelligence
                 </span>
                 <h3 className="text-xl font-black text-emerald-950">
@@ -178,15 +178,15 @@ export function EngineeringIntelligenceSection({
                 </h3>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-200 text-emerald-900 self-start sm:self-auto">
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-200 text-[#287A55] self-start sm:self-auto">
               {transition.readinessScore}% Transition Readiness
             </span>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
             {/* Transferable Strengths */}
-            <div className="p-4 rounded-2xl bg-white border border-emerald-200 flex flex-col gap-2">
-              <span className="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#CBE3D6] flex flex-col gap-2">
+              <span className="text-xs font-bold text-[#287A55] uppercase tracking-wider flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-emerald-600" />
                 Transferable Engineering Strengths
               </span>
@@ -201,8 +201,8 @@ export function EngineeringIntelligenceSection({
             </div>
 
             {/* Required Bridge Skills */}
-            <div className="p-4 rounded-2xl bg-white border border-emerald-200 flex flex-col gap-2">
-              <span className="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#CBE3D6] flex flex-col gap-2">
+              <span className="text-xs font-bold text-[#287A55] uppercase tracking-wider flex items-center gap-1.5">
                 <Target size={14} className="text-emerald-600" />
                 High-Impact Bridge Skills Needed
               </span>
@@ -210,7 +210,7 @@ export function EngineeringIntelligenceSection({
                 {transition.bridgeSkills?.map((skill: string, idx: number) => (
                   <span
                     key={idx}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-950 font-bold"
+                    className="text-xs px-2.5 py-1 rounded-lg bg-[#ECF5F0] border border-[#CBE3D6] text-emerald-950 font-bold"
                   >
                     → {skill}
                   </span>
@@ -227,8 +227,8 @@ export function EngineeringIntelligenceSection({
               </span>
               <div className="grid sm:grid-cols-3 gap-3">
                 {transition.roadmap90Day.map((phase: any, idx: number) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-white border border-emerald-200 flex flex-col gap-2">
-                    <span className="text-[11px] font-mono font-bold text-emerald-700">
+                  <div key={idx} className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#CBE3D6] flex flex-col gap-2">
+                    <span className="text-[11px] font-mono font-bold text-[#287A55]">
                       {phase.phase}
                     </span>
                     <h4 className="text-xs font-bold text-[#171717]">
@@ -247,10 +247,10 @@ export function EngineeringIntelligenceSection({
 
       {/* ── 3. BRANCH-SPECIFIC ENGINEERING PROJECT INTELLIGENCE ── */}
       {projects.length > 0 && (
-        <div className="bg-white border border-[#E7E3F5] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+        <div className="bg-[#FFFFFF] border border-[#E6E1EC] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ECEAE6] pb-4">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] font-bold">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#28252D] font-bold">
                 Project Architecture Audit
               </span>
               <h3 className="text-xl font-black text-[#171717]">
@@ -271,8 +271,8 @@ export function EngineeringIntelligenceSection({
                   onClick={() => setActiveProjectIdx(idx)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
                     activeProjectIdx === idx
-                      ? "bg-[#6941F5] text-white shadow-sm"
-                      : "bg-[#FAF9F7] text-[#525252] hover:bg-[#ECEAE6]"
+                      ? "bg-[#5F4A8B] text-white shadow-sm"
+                      : "bg-[#FFFFFF] text-[#525252] hover:bg-[#ECEAE6]"
                   }`}
                 >
                   {p.title}
@@ -283,7 +283,7 @@ export function EngineeringIntelligenceSection({
 
           {/* Active Project Inspection Card */}
           {projects[activeProjectIdx] && (
-            <div className="p-5 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] flex flex-col gap-4">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] flex flex-col gap-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ECEAE6] pb-3">
                 <div>
                   <h4 className="text-base font-extrabold text-[#171717]">
@@ -293,7 +293,7 @@ export function EngineeringIntelligenceSection({
                     {projects[activeProjectIdx].detectedTechnologies?.map((tech: string, i: number) => (
                       <span
                         key={i}
-                        className="text-[11px] px-2 py-0.5 rounded-md bg-white border border-[#ECEAE6] font-mono text-[#525252]"
+                        className="text-[11px] px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#ECEAE6] font-mono text-[#525252]"
                       >
                         {tech}
                       </span>
@@ -301,9 +301,9 @@ export function EngineeringIntelligenceSection({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-start sm:self-auto bg-white px-3 py-1.5 rounded-xl border border-[#ECEAE6]">
+                <div className="flex items-center gap-2 self-start sm:self-auto bg-[#FFFFFF] px-3 py-1.5 rounded-xl border border-[#ECEAE6]">
                   <span className="text-xs font-bold text-[#737373]">Project Depth:</span>
-                  <span className="text-sm font-mono font-black text-[#17143F]">
+                  <span className="text-sm font-mono font-black text-[#28252D]">
                     {projects[activeProjectIdx].projectDepth}/100
                   </span>
                 </div>
@@ -318,7 +318,7 @@ export function EngineeringIntelligenceSection({
                   {projects[activeProjectIdx].missingEvidence?.map((item: string, i: number) => (
                     <span
                       key={i}
-                      className="text-xs px-2.5 py-1 rounded-lg bg-[#FAF8FF] border border-[#E7E3F5] text-[#17143F] font-semibold flex items-center gap-1"
+                      className="text-xs px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] font-semibold flex items-center gap-1"
                     >
                       <AlertTriangle size={12} />
                       {item}
@@ -328,7 +328,7 @@ export function EngineeringIntelligenceSection({
               </div>
 
               {/* How to Strengthen with Truth Verification Callout */}
-              <div className="p-4 rounded-xl bg-white border border-[#E7E3F5] flex flex-col gap-2.5">
+              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col gap-2.5">
                 <span className="text-xs font-bold text-[#171717] uppercase tracking-wider">
                   Recommended Grounded Enhancement
                 </span>
@@ -341,7 +341,7 @@ export function EngineeringIntelligenceSection({
                   → {projects[activeProjectIdx].howToStrengthen?.recommended}
                 </div>
 
-                <div className="flex items-start gap-2 text-[11px] text-[#17143F] bg-[#FAF8FF] p-2.5 rounded-lg border border-[#E7E3F5]">
+                <div className="flex items-start gap-2 text-[11px] text-[#28252D] bg-[#FFFFFF] p-2.5 rounded-lg border border-[#E6E1EC]">
                   <HelpCircle size={14} className="shrink-0 mt-0.5" />
                   <span>
                     <strong>Truth Verification: </strong>
@@ -358,9 +358,9 @@ export function EngineeringIntelligenceSection({
       <div className="grid lg:grid-cols-2 gap-8">
 
         {/* 4-Level Skill Intelligence */}
-        <div className="bg-white border border-[#E7E3F5] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+        <div className="bg-[#FFFFFF] border border-[#E6E1EC] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] font-bold">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#28252D] font-bold">
               Skill Calibration
             </span>
             <h3 className="text-xl font-black text-[#171717]">
@@ -375,17 +375,17 @@ export function EngineeringIntelligenceSection({
             {skills.slice(0, 7).map((skill: any, idx: number) => (
               <div
                 key={idx}
-                className="p-3.5 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] flex flex-col gap-1.5"
+                className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] flex flex-col gap-1.5"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#171717]">
                     {skill.name}
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white border border-[#ECEAE6] text-[#525252] font-semibold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#ECEAE6] text-[#525252] font-semibold">
                       {skill.estimatedProficiency}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] text-emerald-800 font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] text-[#287A55] font-bold">
                       {skill.evidenceStrength} Evidence
                     </span>
                   </div>
@@ -395,7 +395,7 @@ export function EngineeringIntelligenceSection({
                   {skill.evidence}
                 </span>
 
-                <div className="text-[11px] text-[#17143F] font-mono font-semibold pt-1 border-t border-[#ECEAE6]">
+                <div className="text-[11px] text-[#28252D] font-mono font-semibold pt-1 border-t border-[#ECEAE6]">
                   Next: {skill.recommendedNext}
                 </div>
               </div>
@@ -404,9 +404,9 @@ export function EngineeringIntelligenceSection({
         </div>
 
         {/* 'What Should I Learn Next?' Progressive Roadmap */}
-        <div className="bg-white border border-[#E7E3F5] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+        <div className="bg-[#FFFFFF] border border-[#E6E1EC] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] font-bold">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#28252D] font-bold">
               Continuous Upskilling
             </span>
             <h3 className="text-xl font-black text-[#171717]">
@@ -425,8 +425,8 @@ export function EngineeringIntelligenceSection({
                   key={idx}
                   className={`p-3.5 rounded-2xl border flex flex-col gap-1.5 ${
                     isTarget
-                      ? "bg-[#6941F5] text-white border-[#6941F5]"
-                      : "bg-[#FAF9F7] border-[#ECEAE6] text-[#171717]"
+                      ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                      : "bg-[#FFFFFF] border-[#ECEAE6] text-[#171717]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -446,8 +446,8 @@ export function EngineeringIntelligenceSection({
                         key={sIdx}
                         className={`text-xs px-2.5 py-1 rounded-lg font-semibold ${
                           isTarget
-                            ? "bg-white text-[#17143F]"
-                            : "bg-white border border-[#ECEAE6] text-[#262626]"
+                            ? "bg-[#FFFFFF] text-[#28252D]"
+                            : "bg-[#FFFFFF] border border-[#ECEAE6] text-[#262626]"
                         }`}
                       >
                         {s}
@@ -465,7 +465,7 @@ export function EngineeringIntelligenceSection({
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
         {/* Resume → Jobs */}
-        <div className="p-5 rounded-3xl bg-white border border-[#E7E3F5] flex flex-col justify-between gap-4 shadow-sm">
+        <div className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col justify-between gap-4 shadow-sm">
           <div className="flex flex-col gap-2">
             <div className="w-8 h-8 rounded-xl bg-navy-50 text-navy-950 flex items-center justify-center">
               <Briefcase size={16} />
@@ -488,9 +488,9 @@ export function EngineeringIntelligenceSection({
         </div>
 
         {/* Resume → Interview Arena */}
-        <div className="p-5 rounded-3xl bg-white border border-[#E7E3F5] flex flex-col justify-between gap-4 shadow-sm">
+        <div className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col justify-between gap-4 shadow-sm">
           <div className="flex flex-col gap-2">
-            <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#E8DFF0] text-forest-700 flex items-center justify-center">
               <Code2 size={16} />
             </div>
             <h4 className="text-sm font-extrabold text-[#171717]">
@@ -503,7 +503,7 @@ export function EngineeringIntelligenceSection({
 
           <Link
             href="/interview"
-            className="w-full py-2 px-3 rounded-xl text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 transition-colors flex items-center justify-between"
+            className="w-full py-2 px-3 rounded-xl text-xs font-bold text-forest-700 bg-[#E8DFF0] hover:bg-[#E8DFF0] transition-colors flex items-center justify-between"
           >
             <span>Practice Interview</span>
             <ChevronRight size={14} />
@@ -511,9 +511,9 @@ export function EngineeringIntelligenceSection({
         </div>
 
         {/* Resume → Career Radar */}
-        <div className="p-5 rounded-3xl bg-white border border-[#E7E3F5] flex flex-col justify-between gap-4 shadow-sm">
+        <div className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col justify-between gap-4 shadow-sm">
           <div className="flex flex-col gap-2">
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#FEF8D4] text-[#5F4A8B] flex items-center justify-center">
               <TrendingUp size={16} />
             </div>
             <h4 className="text-sm font-extrabold text-[#171717]">
@@ -526,7 +526,7 @@ export function EngineeringIntelligenceSection({
 
           <Link
             href="/career-path"
-            className="w-full py-2 px-3 rounded-xl text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 transition-colors flex items-center justify-between"
+            className="w-full py-2 px-3 rounded-xl text-xs font-bold text-[#5F4A8B] bg-[#FEF8D4] hover:bg-[#FEF8D4] transition-colors flex items-center justify-between"
           >
             <span>View Radar</span>
             <ChevronRight size={14} />
@@ -534,9 +534,9 @@ export function EngineeringIntelligenceSection({
         </div>
 
         {/* Resume → Resume Forge */}
-        <div className="p-5 rounded-3xl bg-white border border-[#E7E3F5] flex flex-col justify-between gap-4 shadow-sm">
+        <div className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col justify-between gap-4 shadow-sm">
           <div className="flex flex-col gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#6941F5]/10 text-[#17143F] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#5F4A8B]/10 text-white flex items-center justify-center">
               <Sparkles size={16} />
             </div>
             <h4 className="text-sm font-extrabold text-[#171717]">
@@ -549,7 +549,7 @@ export function EngineeringIntelligenceSection({
 
           <button
             onClick={onOpenBuilder}
-            className="w-full py-2 px-3 rounded-xl text-xs font-bold text-white bg-[#6941F5] hover:bg-[#B42318] transition-colors flex items-center justify-between shadow-sm"
+            className="w-full py-2 px-3 rounded-xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#B42318] transition-colors flex items-center justify-between shadow-sm"
           >
             <span>Open in Builder</span>
             <ArrowRight size={14} />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -19,11 +19,11 @@ export interface Hero19Props {
 }
 
 export default function Hero19({
-  badgeText = "Hyrevix AI v3.2 · Enterprise Candidate Intelligence",
+  badgeText = "Hirevix. AI v3.2 · Enterprise Candidate Intelligence",
   headlinePrefix = "The AI Operating System for",
   headlineEmphasis = "Your Career Velocity",
   headlineSuffix = "and Interview Success",
-  subheadline = "Hyrevix AI powered 10-category ATS parser audit, STAR bullet rewrites, and 1-click tailored executive resume templates.",
+  subheadline = "Hirevix. AI powered 10-category ATS parser audit, STAR bullet rewrites, and 1-click tailored executive resume templates.",
   primaryCtaText = "Analyze Resume Free →",
   primaryCtaHref = "/resume-ai",
   secondaryCtaText = "Explore Templates",
@@ -52,7 +52,7 @@ export default function Hero19({
           className="lg:col-span-7 flex flex-col items-start gap-6"
         >
           {/* Badge */}
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#3D66A8] bg-[#6D0F2A]/15 border border-[#3D66A8]/30 px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 shadow-glow">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#5F4A8B] bg-[#5F4A8B]/15 border border-[#5F4A8B]/30 px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 shadow-glow">
             <Sparkles size={12} /> {badgeText}
           </span>
 
@@ -66,7 +66,7 @@ export default function Hero19({
           </h1>
 
           {/* Subheadline */}
-          <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#7E778B] max-w-2xl leading-relaxed">
             {subheadline}
           </p>
 
@@ -75,7 +75,7 @@ export default function Hero19({
             <Link
               href={primaryCtaHref}
               className="py-3.5 px-7 rounded-2xl text-xs font-bold text-white transition-all no-underline shadow-glow flex items-center gap-2 cursor-pointer"
-              style={{ background: "linear-gradient(135deg, #6D0F2A 0%, #8F193C 100%)" }}
+              style={{ background: "linear-gradient(135deg, #5F4A8B 0%, #8F193C 100%)" }}
             >
               <span>{primaryCtaText}</span>
             </Link>
@@ -97,8 +97,8 @@ export default function Hero19({
               ))}
               <span className="text-white font-bold font-mono ml-1">4.9/5</span>
             </div>
-            <span className="text-zinc-600">•</span>
-            <div className="text-xs text-zinc-400 font-mono">
+            <span className="text-[#7E778B]">•</span>
+            <div className="text-xs text-[#7E778B] font-mono">
               <strong className="text-white font-bold">180,000+</strong> Resumes Evaluated
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function Hero19({
           >
             <div className="flex items-center justify-between border-b border-[#27272A] pb-4">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={18} style={{ color: "#3D66A8" }} />
+                <ShieldCheck size={18} style={{ color: "#5F4A8B" }} />
                 <span className="text-xs font-bold text-white">Live Candidate Audit Dispatch</span>
               </div>
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -128,24 +128,24 @@ export default function Hero19({
 
             {/* Score Ring Preview */}
             <div className="flex items-center gap-6 p-4 rounded-2xl border border-[#27272A]" style={{ background: "var(--bg)" }}>
-              <div className="w-20 h-20 rounded-full border-4 border-[#6D0F2A] border-t-[#3D66A8] flex items-center justify-center shrink-0 shadow-glow">
+              <div className="w-20 h-20 rounded-full border-4 border-[#5F4A8B] border-t-[#5F4A8B] flex items-center justify-center shrink-0 shadow-glow">
                 <span className="text-xl font-black font-mono text-white">94%</span>
               </div>
               <div>
                 <div className="text-xs font-bold text-white">ATS Compliance Verified</div>
-                <div className="text-[11px] text-zinc-400 mt-1">Rule-based + Executive Recruiter Engine aligned.</div>
+                <div className="text-[11px] text-[#7E778B] mt-1">Rule-based + Executive Recruiter Engine aligned.</div>
               </div>
             </div>
 
             {/* Staggered Metrics */}
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-xl border border-[#27272A]" style={{ background: "var(--bg)" }}>
-                <div className="text-[10px] font-mono uppercase text-zinc-500">Recruiter Verdict</div>
+                <div className="text-[10px] font-mono uppercase text-[#7E778B]">Recruiter Verdict</div>
                 <div className="font-bold text-emerald-400 mt-0.5">WOULD INTERVIEW</div>
               </div>
 
               <div className="p-3 rounded-xl border border-[#27272A]" style={{ background: "var(--bg)" }}>
-                <div className="text-[10px] font-mono uppercase text-zinc-500">Predicted Salary</div>
+                <div className="text-[10px] font-mono uppercase text-[#7E778B]">Predicted Salary</div>
                 <div className="font-bold text-white font-mono mt-0.5">$140,000 / yr</div>
               </div>
             </div>

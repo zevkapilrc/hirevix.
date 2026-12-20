@@ -55,13 +55,13 @@ export function TestimonialCard({
       </div>
 
       {/* Author Footer */}
-      <div className="flex items-center gap-3 pt-4 border-t border-[#E7E3F5]">
+      <div className="flex items-center gap-3 pt-4 border-t border-[#E6E1EC]">
         <AvatarTile name={name} size="md" />
         <div className="min-w-0">
-          <h4 className="font-display font-bold text-xs sm:text-sm text-[#1B1535] truncate leading-tight">
+          <h4 className="font-display font-bold text-xs sm:text-sm text-[#28252D] truncate leading-tight">
             {name}
           </h4>
-          <p className="text-[11px] text-[#6B6585] truncate font-medium mt-0.5">
+          <p className="text-[11px] text-[#7E778B] truncate font-medium mt-0.5">
             {role} · {institutionOrCompany}
           </p>
         </div>

@@ -27,6 +27,12 @@ import {
   ConsoleEmptyState,
   ConsoleErrorState,
 } from "@/src/components/console/ConsolePrimitives";
+import {
+  AdminAreaChart,
+  AdminDonutBreakdown,
+  AdminBarComparison,
+} from "@/src/components/console/AdminCharts";
+import { HIREVIX_VIZ_PALETTE } from "@/src/components/visualizations";
 import toast from "react-hot-toast";
 
 export default function AdminAnalyticsPage() {
@@ -206,10 +212,10 @@ export default function AdminAnalyticsPage() {
             type="button"
             onClick={fetchAnalytics}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer disabled:opacity-50"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 text-[#6941F5] ${
+              className={`h-3.5 w-3.5 text-[#5F4A8B] ${
                 loading ? "animate-spin" : ""
               }`}
             />
@@ -254,59 +260,129 @@ export default function AdminAnalyticsPage() {
 
       {/* Real Activity Counters */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#E9E2FF] bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#51607A]">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#575163]">
             <span>Resumes Audited</span>
-            <FileText className="h-4 w-4 text-[#6941F5]" />
+            <FileText className="h-4 w-4 text-[#5F4A8B]" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-[#17143F]">
+          <div className="mt-2 text-2xl font-bold text-[#28252D]">
             {computed.resumesAnalyzed.toLocaleString()}
           </div>
-          <p className="mt-1 text-xs text-[#51607A]">
+          <p className="mt-1 text-xs text-[#575163]">
             {computed.scoredUsersCount} candidates currently have a scored resume profile
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E9E2FF] bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#51607A]">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#575163]">
             <span>Average Candidate ATS Score</span>
-            <BarChart3 className="h-4 w-4 text-[#6941F5]" />
+            <BarChart3 className="h-4 w-4 text-[#5F4A8B]" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-[#17143F]">
-            {computed.avgAtsScore !== null ? `${computed.avgAtsScore} / 100` : "—"}
+          <div className="mt-2 text-2xl font-bold text-[#28252D]">
+            {computed.avgAtsScore !== null ? `${computed.avgAtsScore} / 100` : "-"}
           </div>
-          <p className="mt-1 text-xs text-[#51607A]">
+          <p className="mt-1 text-xs text-[#575163]">
             {computed.avgAtsScore !== null
               ? `Mean across ${computed.scoredUsersCount} scored candidates`
               : "No candidate ATS scores recorded yet"}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E9E2FF] bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#51607A]">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#575163]">
             <span>Plan Tier Split</span>
-            <TrendingUp className="h-4 w-4 text-[#6941F5]" />
+            <TrendingUp className="h-4 w-4 text-[#5F4A8B]" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-[#17143F]">
+          <div className="mt-2 text-2xl font-bold text-[#28252D]">
             {(metrics?.pro_users ?? 0).toLocaleString()} Pro ·{" "}
             {(metrics?.pro_plus_users ?? 0).toLocaleString()} Pro+
           </div>
-          <p className="mt-1 text-xs text-[#51607A]">
+          <p className="mt-1 text-xs text-[#575163]">
             Live distribution from user plan records
           </p>
+        </div>
+      </div>
+
+      {/* Live Time-Series & Tier Charts */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="border-b border-[#E6E1EC] pb-3">
+            <h2 className="m-0 text-sm font-bold text-[#28252D]">
+              Candidate Registration Trend
+            </h2>
+            <p className="m-0 mt-0.5 text-xs text-[#7E778B]">
+              Daily signups & cumulative growth curve
+            </p>
+          </div>
+          <AdminAreaChart
+            data={(dashboard?.trends?.user_growth || []).map((pt) => ({
+              label: String(pt.date || "").slice(5),
+              value: Number(pt.new_users ?? 0),
+              secondary: Number(pt.total_users ?? 0),
+            }))}
+            primaryLabel="New Users"
+            secondaryLabel="Total Users"
+            primaryColor={HIREVIX_VIZ_PALETTE.primary}
+            secondaryColor={HIREVIX_VIZ_PALETTE.cobalt}
+            height={190}
+          />
+        </div>
+
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="border-b border-[#E6E1EC] pb-3">
+            <h2 className="type-section-heading m-0 text-sm font-semibold font-heading text-[#28252D]">
+              Verified Revenue Flow (INR)
+            </h2>
+            <p className="m-0 mt-0.5 text-xs text-[#7E778B]">
+              Daily verified collections across active window
+            </p>
+          </div>
+          <AdminAreaChart
+            data={(dashboard?.trends?.revenue_trend || []).map((pt) => ({
+              label: String(pt.date || "").slice(5),
+              value: Number(pt.revenue_inr ?? 0),
+              secondary: Number(pt.transactions ?? 0),
+            }))}
+            primaryLabel="Daily Revenue (₹)"
+            secondaryLabel="Orders"
+            valuePrefix="₹"
+            primaryColor={HIREVIX_VIZ_PALETTE.primary}
+            secondaryColor={HIREVIX_VIZ_PALETTE.cobalt}
+            height={190}
+          />
+        </div>
+
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="border-b border-[#E6E1EC] pb-3">
+            <h2 className="type-section-heading m-0 text-sm font-semibold font-heading text-[#28252D]">
+              Plan Distribution
+            </h2>
+            <p className="m-0 mt-0.5 text-xs text-[#7E778B]">
+              Live Free vs Pro tier breakdown
+            </p>
+          </div>
+          <AdminDonutBreakdown
+            slices={
+              dashboard?.trends?.subscription_distribution || [
+                { label: "Free Tier", count: computed.freeUsers, color: HIREVIX_VIZ_PALETTE.inkMuted },
+                { label: "Pro Tier", count: computed.paidUsers, color: HIREVIX_VIZ_PALETTE.primary },
+              ]
+            }
+            centerLabel="Accounts"
+          />
         </div>
       </div>
 
       {/* Breakdown & Conversion Funnel */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Verified Candidate Conversion Funnel */}
-        <div className="lg:col-span-2 rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E9E2FF] pb-3.5">
+        <div className="lg:col-span-2 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1EC] pb-3.5">
             <div>
-              <h2 className="text-base font-bold text-[#17143F] m-0">
+              <h2 className="text-base font-bold text-[#28252D] m-0">
                 Candidate Lifecycle Funnel (Live Data)
               </h2>
-              <p className="text-xs text-[#51607A] m-0 mt-0.5">
+              <p className="text-xs text-[#575163] m-0 mt-0.5">
                 Counts derived directly from current user, audit, and payment records.
               </p>
             </div>
@@ -319,25 +395,25 @@ export default function AdminAnalyticsPage() {
           <div className="space-y-2.5">
             {computed.funnelSteps.map((f, idx) => (
               <div key={f.step} className="space-y-2">
-                <div className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-4 transition-colors hover:border-[#6941F5]/30">
+                <div className="flex items-center justify-between rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 transition-colors hover:border-[#5F4A8B]/30">
                   <div>
-                    <div className="text-sm font-bold text-[#17143F]">
+                    <div className="text-sm font-bold text-[#28252D]">
                       {f.step}
                     </div>
-                    <div className="text-xs text-[#51607A]">{f.desc}</div>
+                    <div className="text-xs text-[#575163]">{f.desc}</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-base font-bold text-[#17143F]">
+                    <div className="font-mono text-base font-bold text-[#28252D]">
                       {f.count.toLocaleString()}
                     </div>
-                    <div className="text-[11px] font-semibold text-[#5427D9]">
+                    <div className="text-[11px] font-semibold text-[#28252D]">
                       {f.rate} of users
                     </div>
                   </div>
                 </div>
                 {idx < computed.funnelSteps.length - 1 && (
                   <div className="flex justify-center">
-                    <ArrowDown className="h-3.5 w-3.5 text-[#6941F5]" />
+                    <ArrowDown className="h-3.5 w-3.5 text-[#5F4A8B]" />
                   </div>
                 )}
               </div>
@@ -346,12 +422,12 @@ export default function AdminAnalyticsPage() {
         </div>
 
         {/* Academic Domain Distribution */}
-        <div className="rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-          <div className="border-b border-[#E9E2FF] pb-3.5">
-            <h2 className="text-base font-bold text-[#17143F] m-0">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-sm space-y-4">
+          <div className="border-b border-[#E6E1EC] pb-3.5">
+            <h2 className="text-base font-bold text-[#28252D] m-0">
               Candidate Stream Breakdown
             </h2>
-            <p className="text-xs text-[#51607A] m-0 mt-0.5">
+            <p className="text-xs text-[#575163] m-0 mt-0.5">
               Distribution by declared academic or career domain.
             </p>
           </div>
@@ -363,30 +439,25 @@ export default function AdminAnalyticsPage() {
               description="Academic stream counts will populate as candidates register."
             />
           ) : (
-            <div className="space-y-3.5 pt-1">
-              {computed.domainBreakdown.map(([domain, count]) => {
-                const widthPct =
-                  users.length > 0 ? Math.round((count / users.length) * 100) : 0;
-                return (
-                  <div key={domain} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#17143F] truncate pr-2">
-                        {domain}
-                      </span>
-                      <span className="font-mono text-[#51607A] shrink-0">
-                        {count} ({widthPct}%)
-                      </span>
-                    </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#F0ECFF]">
-                      <div
-                        className="h-full rounded-full bg-[#6941F5]"
-                        style={{ width: `${Math.max(4, widthPct)}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <AdminBarComparison
+              data={computed.domainBreakdown.map(([domain, count], idx) => ({
+                label: domain,
+                value: count,
+                hint:
+                  users.length > 0
+                    ? `${Math.round((count / users.length) * 100)}% of candidates`
+                    : undefined,
+                color:
+                  idx === 0
+                    ? HIREVIX_VIZ_PALETTE.primary
+                    : idx === 1
+                    ? HIREVIX_VIZ_PALETTE.cobalt
+                    : HIREVIX_VIZ_PALETTE.teal,
+              }))}
+              primaryLabel="Candidates"
+              layout="horizontal"
+              height={220}
+            />
           )}
         </div>
       </div>

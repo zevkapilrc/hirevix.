@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -91,16 +91,16 @@ export function AIQuickActionsDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 backdrop-blur-xs flex justify-end animate-in fade-in duration-150">
-      <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-[#E7E3F5] animate-in slide-in-from-right duration-200">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-black/40  flex justify-end animate-in fade-in duration-150">
+      <div className="w-full max-w-md bg-[#FFFFFF] h-full shadow-2xl flex flex-col border-l border-[#E6E1EC] animate-in slide-in-from-right duration-200">
         {/* Header */}
-        <div className="p-4 px-5 border-b border-[#E7E3F5] flex items-center justify-between bg-[#FFFCF7]">
+        <div className="p-4 px-5 border-b border-[#E6E1EC] flex items-center justify-between bg-[#FFFFFF]">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#EEE9E0] flex items-center justify-center text-[#6941F5]">
+            <div className="w-8 h-8 rounded-xl bg-[#F7F5F2] flex items-center justify-center text-[#5F4A8B]">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#171717]">Hyrevix AI Copilot</h3>
+              <h3 className="text-sm font-bold text-[#171717]">Hirevix. AI Copilot</h3>
               <p className="text-[11px] text-[#626262]">Strict zero-hallucination assistant</p>
             </div>
           </div>
@@ -121,7 +121,7 @@ export function AIQuickActionsDrawer({
         </div>
 
         {/* Action Selectors */}
-        <div className="p-4 border-b border-[#E7E3F5] bg-white">
+        <div className="p-4 border-b border-[#E6E1EC] bg-[#FFFFFF]">
           <div className="text-xs font-bold text-[#626262] uppercase tracking-wider mb-2.5">
             Quick Actions
           </div>
@@ -131,8 +131,8 @@ export function AIQuickActionsDrawer({
               onClick={() => handleRunAIAction("summary")}
               className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeAction === "summary"
-                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                  : "bg-white text-[#171717] border-[#E7E3F5] hover:bg-[#EEE9E0]/60"
+                  ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                  : "bg-[#FFFFFF] text-[#171717] border-[#E6E1EC] hover:bg-[#F7F5F2]/60"
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -144,8 +144,8 @@ export function AIQuickActionsDrawer({
               onClick={() => handleRunAIAction("rewrite")}
               className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeAction === "rewrite"
-                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                  : "bg-white text-[#171717] border-[#E7E3F5] hover:bg-[#EEE9E0]/60"
+                  ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                  : "bg-[#FFFFFF] text-[#171717] border-[#E6E1EC] hover:bg-[#F7F5F2]/60"
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" />
@@ -157,8 +157,8 @@ export function AIQuickActionsDrawer({
               onClick={() => handleRunAIAction("shorten")}
               className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeAction === "shorten"
-                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                  : "bg-white text-[#171717] border-[#E7E3F5] hover:bg-[#EEE9E0]/60"
+                  ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                  : "bg-[#FFFFFF] text-[#171717] border-[#E6E1EC] hover:bg-[#F7F5F2]/60"
               }`}
             >
               <Scissors className="w-3.5 h-3.5 shrink-0" />
@@ -170,8 +170,8 @@ export function AIQuickActionsDrawer({
               onClick={() => handleRunAIAction("keywords")}
               className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                 activeAction === "keywords"
-                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                  : "bg-white text-[#171717] border-[#E7E3F5] hover:bg-[#EEE9E0]/60"
+                  ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                  : "bg-[#FFFFFF] text-[#171717] border-[#E6E1EC] hover:bg-[#F7F5F2]/60"
               }`}
             >
               <KeyRound className="w-3.5 h-3.5 shrink-0" />
@@ -184,8 +184,8 @@ export function AIQuickActionsDrawer({
             onClick={() => handleRunAIAction("grammar")}
             className={`w-full mt-2 p-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
               activeAction === "grammar"
-                ? "bg-[#6941F5] text-white border-[#6941F5]"
-                : "bg-white text-[#171717] border-[#E7E3F5] hover:bg-[#EEE9E0]/60"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                : "bg-[#FFFFFF] text-[#171717] border-[#E6E1EC] hover:bg-[#F7F5F2]/60"
             }`}
           >
             <CheckCheck className="w-3.5 h-3.5 shrink-0" />
@@ -202,12 +202,12 @@ export function AIQuickActionsDrawer({
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Paste or edit the text you wish to improve..."
-              className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+              className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
             />
           </div>
 
           {hasGenerated && (
-            <div className="space-y-3 p-4 rounded-xl bg-[#FFFCF7] border border-[#E7E3F5]">
+            <div className="space-y-3 p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
               <div className="text-xs font-bold text-[#171717] flex items-center justify-between">
                 <span>Proposed Enhancement:</span>
                 <span className="text-[10px] text-[#16A34A] font-bold">100% Truth-Preserved</span>
@@ -215,7 +215,7 @@ export function AIQuickActionsDrawer({
 
               {/* Diff Before & After */}
               <div className="space-y-2 text-xs">
-                <div className="p-2.5 rounded-lg bg-[#FFF1F2] border border-[#DC2626]/20 text-[#991B1B]">
+                <div className="p-2.5 rounded-lg bg-[#FDF0F0] border border-[#DC2626]/20 text-[#991B1B]">
                   <div className="text-[10px] font-bold uppercase text-[#DC2626] mb-1">
                     Before (Original)
                   </div>
@@ -235,7 +235,7 @@ export function AIQuickActionsDrawer({
                 <button
                   type="button"
                   onClick={handleReject}
-                  className="flex-1 py-2 rounded-xl border border-[#E7E3F5] text-xs font-semibold text-[#626262] hover:bg-black/5 transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                  className="flex-1 py-2 rounded-xl border border-[#E6E1EC] text-xs font-semibold text-[#626262] hover:bg-black/5 transition-colors flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                   Reject
@@ -243,7 +243,7 @@ export function AIQuickActionsDrawer({
                 <button
                   type="button"
                   onClick={handleAccept}
-                  className="flex-1 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer"
+                  className="flex-1 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <Check className="w-3.5 h-3.5" />
                   Accept & Apply

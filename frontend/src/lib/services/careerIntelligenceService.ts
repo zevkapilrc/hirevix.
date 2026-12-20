@@ -1,5 +1,5 @@
-/**
- * Hyrevix Career Intelligence Client Service
+﻿/**
+ * Hirevix. Career Intelligence Client Service
  * Interacts with:
  * 1. Career Digital Twin (/api/career-intelligence/twin)
  * 2. Proof-of-Skill Passport (/api/career-intelligence/passport)

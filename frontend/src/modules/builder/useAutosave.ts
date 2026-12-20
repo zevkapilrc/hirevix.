@@ -155,11 +155,31 @@ export function useAutosave({
     }
   }, [resumeData, templateId, themeId, font, spacing, docTitle, resumeId]);
 
-  // Debounced auto-save on any content change
+  // Synchronous localStorage backup on every change + debounced backend persistence
   useEffect(() => {
     if (isInitialMount.current) {
       isInitialMount.current = false;
       return;
+    }
+
+    // Never lose keystrokes if user refreshes or closes tab before the 750ms backend debounce
+    try {
+      if (typeof window !== "undefined") {
+        localStorage.setItem("hirevix_analyzed_resume_data", JSON.stringify(resumeData));
+        localStorage.setItem(
+          "hirevix_resume_meta",
+          JSON.stringify({
+            templateId,
+            themeId,
+            font,
+            spacing,
+            docTitle,
+            lastSavedAt: new Date().toISOString(),
+          })
+        );
+      }
+    } catch {
+      // ignore quota errors
     }
 
     setStatus("unsaved");

@@ -52,24 +52,24 @@ export function SalaryMarketPulse({
         ];
 
   return (
-    <section className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-xs space-y-6">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#17143F] mb-1">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#28252D] mb-1">
             <DollarSign size={13} />
             <span>Market Value &amp; Geography</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#090D16] tracking-tight m-0">
             Salary Intelligence &amp; Market Pulse
           </h2>
-          <p className="text-xs text-slate-500 mt-1 m-0">
+          <p className="text-xs text-[#7E778B] mt-1 m-0">
             Real-time compensation benchmarks and geographic hiring liquidity for <strong>{targetRole}</strong>.
           </p>
         </div>
 
-        <span className="text-[11px] font-bold text-slate-500 bg-[#F4F6F9] px-3 py-1.5 rounded-xl border border-slate-200 self-start sm:self-auto">
+        <span className="text-[11px] font-bold text-[#7E778B] bg-[#F7F5F2] px-3 py-1.5 rounded-xl border border-[#E6E1EC] self-start sm:self-auto">
           Market Estimate Calibration
         </span>
       </div>
@@ -77,68 +77,68 @@ export function SalaryMarketPulse({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left: Salary Radar */}
-        <div className="lg:col-span-6 space-y-5 p-6 rounded-3xl bg-[#F4F6F9] border border-slate-200/80">
+        <div className="lg:col-span-6 space-y-5 p-6 rounded-3xl bg-[#F7F5F2] border border-slate-200/80">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <DollarSign size={16} className="text-emerald-700" />
-              <h3 className="text-base font-black text-slate-900 m-0">
+              <DollarSign size={16} className="text-[#287A55]" />
+              <h3 className="text-base font-black text-[#28252D] m-0">
                 Estimated Salary Range
               </h3>
             </div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">
+            <span className="text-[10px] font-bold text-[#7E778B] uppercase">
               Annual CTC (LPA)
             </span>
           </div>
 
           {/* Salary Slider Graphic */}
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-4">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
             <div className="flex items-baseline justify-between">
               <div>
-                <div className="text-[10px] font-bold text-slate-400 uppercase">Entry Tier</div>
-                <div className="text-base font-black text-slate-800">{salaryMin} LPA</div>
+                <div className="text-[10px] font-bold text-[#7E778B] uppercase">Entry Tier</div>
+                <div className="text-base font-black text-[#575163]">{salaryMin} LPA</div>
               </div>
 
               <div className="text-center">
-                <div className="text-[10px] font-bold text-purple-700 uppercase">Median Market</div>
-                <div className="text-2xl font-black text-[#17143F]">{salaryMedian} LPA</div>
+                <div className="text-[10px] font-bold text-forest-700 uppercase">Median Market</div>
+                <div className="text-2xl font-black text-[#28252D]">{salaryMedian} LPA</div>
               </div>
 
               <div className="text-right">
-                <div className="text-[10px] font-bold text-slate-400 uppercase">Senior Peak</div>
-                <div className="text-base font-black text-emerald-700">{salaryMax} LPA</div>
+                <div className="text-[10px] font-bold text-[#7E778B] uppercase">Senior Peak</div>
+                <div className="text-base font-black text-[#287A55]">{salaryMax} LPA</div>
               </div>
             </div>
 
             {/* Slider bar */}
-            <div className="relative w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-              <div className="absolute left-[15%] right-[20%] h-full bg-gradient-to-r from-[#B39A72] via-[#5427D9] to-[#16A34A] rounded-full" />
+            <div className="relative w-full h-3 bg-[#FFFFFF] rounded-full overflow-hidden">
+              <div className="absolute left-[15%] right-[20%] h-full bg-gradient-to-r from-[#B39A72] via-[#000000] to-[#16A34A] rounded-full" />
             </div>
 
-            <div className="text-[11px] text-slate-500 text-center font-medium">
+            <div className="text-[11px] text-[#7E778B] text-center font-medium">
               Your estimated entry/mid market value: <strong>{salaryMin} - {salaryMedian} LPA</strong>
             </div>
           </div>
 
           {/* Drivers vs Boosters */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-1.5">
-              <div className="font-bold text-slate-800 flex items-center gap-1">
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5">
+              <div className="font-bold text-[#575163] flex items-center gap-1">
                 <CheckCircle2 size={13} className="text-emerald-600" />
                 <span>Key Salary Drivers:</span>
               </div>
-              <div className="text-[11px] text-slate-600 leading-relaxed">
+              <div className="text-[11px] text-[#7E778B] leading-relaxed">
                 {salaryDrivers.length > 0
                   ? salaryDrivers.slice(0, 3).join(", ")
                   : "Verified technical core, degree foundation, and project delivery."}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-1.5">
-              <div className="font-bold text-purple-800 flex items-center gap-1">
-                <Sparkles size={13} className="text-purple-600" />
+            <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5">
+              <div className="font-bold text-[#5F4A8B] flex items-center gap-1">
+                <Sparkles size={13} className="text-forest-600" />
                 <span>Comp Booster Skills:</span>
               </div>
-              <div className="text-[11px] text-slate-600 leading-relaxed">
+              <div className="text-[11px] text-[#7E778B] leading-relaxed">
                 {salaryBoosters.length > 0
                   ? salaryBoosters.slice(0, 3).join(", ")
                   : "System architecture, production deployment, and cloud tooling."}
@@ -148,31 +148,31 @@ export function SalaryMarketPulse({
         </div>
 
         {/* Right: Market Demand & Geographic Hubs */}
-        <div className="lg:col-span-6 space-y-5 p-6 rounded-3xl bg-[#F4F6F9] border border-slate-200/80">
+        <div className="lg:col-span-6 space-y-5 p-6 rounded-3xl bg-[#F7F5F2] border border-slate-200/80">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Flame size={16} className="text-emerald-600" />
-              <h3 className="text-base font-black text-slate-900 m-0">
+              <h3 className="text-base font-black text-[#28252D] m-0">
                 Geographic Opportunity Distribution
               </h3>
             </div>
 
-            <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-md bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] text-[11px] font-bold">
               {hiringDemandTier} Hiring Surge
             </span>
           </div>
 
           {/* Remote Opportunities Banner */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-50 to-white border border-purple-200/80 flex items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-50 to-[#FFFFFF] border border-sage-200/80 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-purple-100 text-purple-700">
+              <div className="p-2 rounded-xl bg-[#E8DFF0] text-forest-700">
                 <Globe size={18} />
               </div>
               <div>
-                <div className="text-xs font-bold text-purple-900 uppercase tracking-wider">
+                <div className="text-xs font-bold text-[#5F4A8B] uppercase tracking-wider">
                   Remote &amp; Hybrid Liquidity
                 </div>
-                <div className="text-sm font-black text-slate-900">
+                <div className="text-sm font-black text-[#28252D]">
                   {remoteCount}+ Remote Openings Available
                 </div>
               </div>
@@ -180,7 +180,7 @@ export function SalaryMarketPulse({
 
             <Link
               href={`/jobs?q=${encodeURIComponent(targetRole)}&remote=true`}
-              className="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold transition flex items-center gap-1 no-underline shadow-2xs shrink-0"
+              className="px-3 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-bold transition flex items-center gap-1 no-underline shadow-2xs shrink-0"
             >
               <span>View Remote</span>
               <ArrowUpRight size={12} />
@@ -189,7 +189,7 @@ export function SalaryMarketPulse({
 
           {/* Top Location Hubs List */}
           <div className="space-y-2.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#7E778B]">
               Top Geographic Tech &amp; Corporate Hubs
             </div>
 
@@ -197,13 +197,13 @@ export function SalaryMarketPulse({
               {defaultLocations.map((loc, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-2xl bg-white border border-slate-200/80 text-center space-y-1 shadow-2xs"
+                  className="p-3 rounded-2xl bg-[#FFFFFF] border border-slate-200/80 text-center space-y-1 shadow-2xs"
                 >
-                  <div className="text-xs font-bold text-slate-800 flex items-center justify-center gap-1">
-                    <MapPin size={12} className="text-[#17143F]" />
+                  <div className="text-xs font-bold text-[#575163] flex items-center justify-center gap-1">
+                    <MapPin size={12} className="text-[#28252D]" />
                     <span>{loc.city}</span>
                   </div>
-                  <div className="text-sm font-black text-[#17143F]">
+                  <div className="text-sm font-black text-[#28252D]">
                     {loc.count} jobs
                   </div>
                 </div>

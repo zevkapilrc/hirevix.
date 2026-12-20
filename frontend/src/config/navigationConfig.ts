@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import {
   FileText,
   LayoutTemplate,
@@ -152,7 +152,7 @@ export const TOOLS_MEGA_MENU: MegaMenuConfig = {
   label: "Tools",
   featured: {
     tag: "CAREER OPERATING SYSTEM",
-    title: "Hyrevix Intelligence Hub",
+    title: "Hirevix. Intelligence Hub",
     description: "One unified career intelligence layer powering resume scoring, tailored job matching, interview rehearsal, and verified skill blueprints.",
     href: "/resume-ai",
     actionLabel: "Open Hub",
@@ -241,80 +241,6 @@ export const TOOLS_MEGA_MENU: MegaMenuConfig = {
           description: "Identify missing competencies with structured roadmaps",
           href: "/skill-gap",
           icon: Dna,
-        },
-      ],
-    },
-  ],
-};
-
-/* ═══════════════════════════════════════════════════════════════
-   3. ORGANIZATIONS MEGA MENU CONFIGURATION
-   Categories: Education, Enterprise, Platform + Institutional CTA
-   ═══════════════════════════════════════════════════════════════ */
-export const ORGANIZATIONS_MEGA_MENU: MegaMenuConfig = {
-  id: "organizations",
-  label: "Organizations",
-  featured: {
-    tag: "INSTITUTIONAL PARTNERSHIP",
-    title: "Hyrevix for Enterprise",
-    description: "Empower your students or workforce with career intelligence, verified skills analytics, and automated screening.",
-    href: "/enterprise",
-    actionLabel: "Explore Enterprise",
-    icon: Building2,
-  },
-  categories: [
-    {
-      title: "SOLUTIONS",
-      items: [
-        {
-          title: "For Colleges",
-          description: "Career services, student placement tracking & AI coaching",
-          href: "/institution",
-          icon: GraduationCap,
-          badge: "Colleges",
-        },
-        {
-          title: "For Recruiters",
-          description: "Candidate benchmarking, role matching & structured evaluation",
-          href: "/recruiter",
-          icon: Users,
-          badge: "Recruiters",
-        },
-        {
-          title: "For Organizations",
-          description: "Internal skill mapping, training & career progression planning",
-          href: "/enterprise",
-          icon: TrendingUp,
-        },
-        {
-          title: "Enterprise",
-          description: "Custom workforce intelligence & automated skills verification",
-          href: "/enterprise",
-          icon: Building,
-          badge: "Custom",
-        },
-      ],
-    },
-    {
-      title: "PLATFORM",
-      items: [
-        {
-          title: "Organization Dashboard",
-          description: "Centralized workspace to manage cohorts and programs",
-          href: "/dashboard",
-          icon: LayoutDashboard,
-        },
-        {
-          title: "Analytics & Insights",
-          description: "Real-time hiring pipelines and placement metrics",
-          href: "/analytics",
-          icon: LineChart,
-        },
-        {
-          title: "Admin Console",
-          description: "Role-based access control, security & audit logs",
-          href: "/admin",
-          icon: Shield,
         },
       ],
     },

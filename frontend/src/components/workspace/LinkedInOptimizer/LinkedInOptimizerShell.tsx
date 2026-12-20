@@ -340,7 +340,7 @@ export function LinkedInOptimizerShell() {
             {[
               { label: "Profile Views Boost",  val: "+340%", color: "#10B981", icon: Eye },
               { label: "Search Appearances",   val: "+180%", color: "#0EA5E9", icon: Search },
-              { label: "Recruiter Messages",   val: "+220%", color: "#3D66A8", icon: Users },
+              { label: "Recruiter Messages",   val: "+220%", color: "#5F4A8B", icon: Users },
             ].map((m) => (
               <div key={m.label} className="rounded-xl border border-white/[0.05] bg-white/[0.02] p-3 text-center">
                 <m.icon size={14} className="mx-auto mb-1.5" style={{ color: m.color }} />

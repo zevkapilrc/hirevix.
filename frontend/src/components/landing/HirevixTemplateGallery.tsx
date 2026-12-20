@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -57,10 +57,10 @@ const TEMPLATE_GALLERY: GalleryTemplate[] = [
     columns: "single",
     defaultColorId: "burgundy",
     supportedColors: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844", lightHex: "#F4F7FC" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000", lightHex: "#F4F7FC" },
       { id: "ocean", name: "Ocean", hex: "#0369A1", lightHex: "#F0F9FF" },
       { id: "forest", name: "Forest", hex: "#047857", lightHex: "#ECFDF5" },
-      { id: "slate", name: "Slate", hex: "#1E293B", lightHex: "#F8FAFC" },
+      { id: "slate", name: "Slate", hex: "#28252D", lightHex: "#F7F5F2" },
     ],
     summaryText: "Senior systems architect with 8+ years designing fault-tolerant cloud services handling 10M+ daily events.",
     jobTitle: "Lead Systems Architect",
@@ -83,9 +83,9 @@ const TEMPLATE_GALLERY: GalleryTemplate[] = [
     defaultColorId: "ocean",
     supportedColors: [
       { id: "ocean", name: "Ocean", hex: "#0369A1", lightHex: "#F0F9FF" },
-      { id: "burgundy", name: "Burgundy", hex: "#102844", lightHex: "#F4F7FC" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000", lightHex: "#F4F7FC" },
       { id: "forest", name: "Forest", hex: "#047857", lightHex: "#ECFDF5" },
-      { id: "slate", name: "Slate", hex: "#1E293B", lightHex: "#F8FAFC" },
+      { id: "slate", name: "Slate", hex: "#28252D", lightHex: "#F7F5F2" },
     ],
     summaryText: "Product leader driving enterprise SaaS growth from $12M to $48M ARR with data-informed discovery.",
     jobTitle: "Principal Product Manager",
@@ -107,8 +107,8 @@ const TEMPLATE_GALLERY: GalleryTemplate[] = [
     columns: "single",
     defaultColorId: "slate",
     supportedColors: [
-      { id: "slate", name: "Slate", hex: "#1E293B", lightHex: "#F8FAFC" },
-      { id: "burgundy", name: "Burgundy", hex: "#102844", lightHex: "#F4F7FC" },
+      { id: "slate", name: "Slate", hex: "#28252D", lightHex: "#F7F5F2" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000", lightHex: "#F4F7FC" },
       { id: "ocean", name: "Ocean", hex: "#0369A1", lightHex: "#F0F9FF" },
       { id: "forest", name: "Forest", hex: "#047857", lightHex: "#ECFDF5" },
     ],
@@ -132,8 +132,8 @@ const TEMPLATE_GALLERY: GalleryTemplate[] = [
     columns: "single",
     defaultColorId: "burgundy",
     supportedColors: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844", lightHex: "#F4F7FC" },
-      { id: "slate", name: "Slate", hex: "#1E293B", lightHex: "#F8FAFC" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000", lightHex: "#F4F7FC" },
+      { id: "slate", name: "Slate", hex: "#28252D", lightHex: "#F7F5F2" },
       { id: "forest", name: "Forest", hex: "#047857", lightHex: "#ECFDF5" },
       { id: "ocean", name: "Ocean", hex: "#0369A1", lightHex: "#F0F9FF" },
     ],
@@ -159,8 +159,8 @@ const TEMPLATE_GALLERY: GalleryTemplate[] = [
     supportedColors: [
       { id: "forest", name: "Forest", hex: "#047857", lightHex: "#ECFDF5" },
       { id: "ocean", name: "Ocean", hex: "#0369A1", lightHex: "#F0F9FF" },
-      { id: "burgundy", name: "Burgundy", hex: "#102844", lightHex: "#F4F7FC" },
-      { id: "slate", name: "Slate", hex: "#1E293B", lightHex: "#F8FAFC" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000", lightHex: "#F4F7FC" },
+      { id: "slate", name: "Slate", hex: "#28252D", lightHex: "#F7F5F2" },
     ],
     summaryText: "Staff frontend architect specializing in design systems, micro-frontends, and web performance.",
     jobTitle: "Staff Frontend Architect",
@@ -182,8 +182,8 @@ const TEMPLATE_GALLERY: GalleryTemplate[] = [
     columns: "single",
     defaultColorId: "slate",
     supportedColors: [
-      { id: "slate", name: "Slate", hex: "#1E293B", lightHex: "#F8FAFC" },
-      { id: "burgundy", name: "Burgundy", hex: "#102844", lightHex: "#F4F7FC" },
+      { id: "slate", name: "Slate", hex: "#28252D", lightHex: "#F7F5F2" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000", lightHex: "#F4F7FC" },
       { id: "ocean", name: "Ocean", hex: "#0369A1", lightHex: "#F0F9FF" },
       { id: "forest", name: "Forest", hex: "#047857", lightHex: "#ECFDF5" },
     ],
@@ -296,19 +296,19 @@ export default function HirevixTemplateGallery() {
   };
 
   return (
-    <section id="templates" className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-[#E5E7EB] relative">
+    <section id="templates" className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-[#E6E1EC] relative">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4F7FC] text-[#17143F] text-xs font-bold font-mono uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4F7FC] text-[#28252D] text-xs font-bold font-mono uppercase tracking-wider">
             <Sparkles size={13} />
             <span>Recruiter-Approved Resume Templates</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#111827] font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#28252D] font-display">
             Built to pass ATS.{" "}
-            <span className="text-[#17143F]">Designed to win interviews.</span>
+            <span className="text-[#28252D]">Designed to win interviews.</span>
           </h2>
 
           <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed">
@@ -317,7 +317,7 @@ export default function HirevixTemplateGallery() {
         </div>
 
         {/* Dynamic Extracted Resume Status Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-[#1C1917] to-[#5B3FD9] text-white p-4 sm:p-5 border border-slate-700 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-[#1C1917] to-[#5F4A8B] text-white p-4 sm:p-5 border border-slate-700 shadow-md flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
               <UserCheck size={20} />
@@ -332,7 +332,7 @@ export default function HirevixTemplateGallery() {
                   {extractedCandidate.isRealData ? "Your Uploaded Resume Active" : "Extracted Candidate Profile Active"}
                 </span>
               </div>
-              <p className="text-xs text-slate-300 font-medium">
+              <p className="text-xs text-[#575163] font-medium">
                 Showing live layout for <strong className="text-white">{extractedCandidate.name}</strong> • {extractedCandidate.title}
               </p>
             </div>
@@ -343,7 +343,7 @@ export default function HirevixTemplateGallery() {
               onClick={() => setUseExtractedData(!useExtractedData)}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white/10 hover:bg-white/20 text-white border border-white/20 cursor-pointer"
             >
-              <RefreshCw size={13} className={useExtractedData ? "text-emerald-400" : "text-slate-400"} />
+              <RefreshCw size={13} className={useExtractedData ? "text-emerald-400" : "text-[#7E778B]"} />
               <span>{useExtractedData ? "Viewing: Your Resume Data" : "Viewing: Generic Sample Data"}</span>
             </button>
           </div>
@@ -360,7 +360,7 @@ export default function HirevixTemplateGallery() {
                 className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap border ${
                   isActive
                     ? "bg-[#111827] text-white border-[#111827] shadow-sm"
-                    : "bg-[#F9FAFB] text-[#4B5563] hover:text-[#111827] border-[#E5E7EB] hover:bg-[#F3F4F6]"
+                    : "bg-[#F9FAFB] text-[#4B5563] hover:text-[#28252D] border-[#E6E1EC] hover:bg-[#F3F4F6]"
                 }`}
               >
                 {tab.label}
@@ -393,25 +393,25 @@ export default function HirevixTemplateGallery() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="group relative rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#6941F5]/50 transition-colors duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between overflow-hidden"
+                className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/50 transition-colors duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between overflow-hidden"
               >
                 {/* Top Card Badge Header */}
-                <div className="p-4 pb-3 flex items-center justify-between border-b border-[#F3F4F6] bg-[#FAF8FF]">
+                <div className="p-4 pb-3 flex items-center justify-between border-b border-[#F3F4F6] bg-[#FFFFFF]">
                   <div>
-                    <h3 className="text-base font-bold text-[#111827]">{tmpl.name}</h3>
-                    <p className="text-[11px] text-[#6B7280]">{tmpl.categoryLabel}</p>
+                    <h3 className="text-base font-bold text-[#28252D]">{tmpl.name}</h3>
+                    <p className="text-[11px] text-[#7E778B]">{tmpl.categoryLabel}</p>
                   </div>
                   
                   {/* ATS Pill */}
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-bold font-mono border border-emerald-200">
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#ECF5F0] text-[#287A55] text-[11px] font-bold font-mono border border-[#CBE3D6]">
                     <ShieldCheck size={13} className="text-emerald-600" />
                     <span>{tmpl.atsScore}% ATS</span>
                   </div>
                 </div>
 
                 {/* Simulated High-Definition Resume Layout Canvas with Accurate Extracted User Data */}
-                <div className="relative p-5 bg-[#F9FAFB] group-hover:bg-white transition-colors duration-300 flex-1 flex flex-col justify-between">
-                  <div className="space-y-3 rounded-xl bg-white p-4 border border-[#E5E7EB] shadow-xs text-left">
+                <div className="relative p-5 bg-[#F9FAFB] group-hover:bg-[#FFFFFF] transition-colors duration-300 flex-1 flex flex-col justify-between">
+                  <div className="space-y-3 rounded-xl bg-[#FFFFFF] p-4 border border-[#E6E1EC] shadow-xs text-left">
                     {/* Simulated Header Accent */}
                     <div
                       className="h-1.5 w-full rounded-full transition-colors duration-300"
@@ -426,7 +426,7 @@ export default function HirevixTemplateGallery() {
                       >
                         {cardCandidateName}
                       </div>
-                      <div className="text-[10px] font-semibold text-[#6B7280] font-mono truncate">
+                      <div className="text-[10px] font-semibold text-[#7E778B] font-mono truncate">
                         {cardJobTitle} &bull; {cardCompany}
                       </div>
                     </div>
@@ -471,7 +471,7 @@ export default function HirevixTemplateGallery() {
                   <div className="absolute inset-0 bg-[#111827]/75 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center gap-3 p-6 z-10">
                     <Link
                       href={`/resume-ai?template=${tmpl.id}`}
-                      className="w-full py-3 px-4 rounded-xl bg-[#6941F5] hover:bg-[#8B1E3F] text-white text-xs font-bold transition-all text-center inline-flex items-center justify-center gap-2 shadow-lg shadow-black/30 cursor-pointer"
+                      className="w-full py-3 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#8B1E3F] text-white text-xs font-bold transition-all text-center inline-flex items-center justify-center gap-2 shadow-lg shadow-black/30 cursor-pointer"
                     >
                       <span>Use This Template</span>
                       <ArrowRight size={14} />
@@ -479,16 +479,16 @@ export default function HirevixTemplateGallery() {
 
                     <button
                       onClick={() => setPreviewTemplate(tmpl)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#F9FAFB] text-[#111827] text-xs font-semibold transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#F9FAFB] text-[#28252D] text-xs font-semibold transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                     >
-                      <Eye size={14} className="text-[#17143F]" />
+                      <Eye size={14} className="text-[#28252D]" />
                       <span>Quick Preview</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Card Footer: Color Swatches & Candidate Stats */}
-                <div className="p-4 bg-white border-t border-[#F3F4F6] flex items-center justify-between">
+                <div className="p-4 bg-[#FFFFFF] border-t border-[#F3F4F6] flex items-center justify-between">
                   {/* Interactive Color Dots */}
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-semibold text-[#9CA3AF] mr-0.5">Colors:</span>
@@ -508,7 +508,7 @@ export default function HirevixTemplateGallery() {
                   </div>
 
                   {/* Social Proof Uses Count */}
-                  <div className="text-[11px] text-[#6B7280] font-medium flex items-center gap-1">
+                  <div className="text-[11px] text-[#7E778B] font-medium flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     <span>{tmpl.uses} used</span>
                   </div>
@@ -519,19 +519,19 @@ export default function HirevixTemplateGallery() {
         </div>
 
         {/* Bottom Trust Guarantee Strip */}
-        <div className="p-6 rounded-2xl bg-[#FAFBFD] border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="p-6 rounded-2xl bg-[#FAFBFD] border border-[#E6E1EC] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="space-y-1">
-            <h4 className="text-sm font-bold text-[#111827]">
+            <h4 className="text-sm font-bold text-[#28252D]">
               Need a tailored resume for a specific job posting?
             </h4>
-            <p className="text-xs text-[#6B7280]">
-              Hyrevix AI matches your experience directly against job descriptions to suggest custom keywords.
+            <p className="text-xs text-[#7E778B]">
+              Hirevix. AI matches your experience directly against job descriptions to suggest custom keywords.
             </p>
           </div>
 
           <Link
             href="/resume-ai"
-            className="px-6 py-3 rounded-xl bg-[#111827] hover:bg-[#6941F5] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+            className="px-6 py-3 rounded-xl bg-[#111827] hover:bg-[#392A59] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 whitespace-nowrap"
           >
             <span>Start Building With AI</span>
             <ArrowRight size={14} />
@@ -541,18 +541,18 @@ export default function HirevixTemplateGallery() {
         {/* Quick Preview Modal */}
         <AnimatePresence>
           {previewTemplate && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 ">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ duration: 0.2 }}
-                className="bg-white rounded-2xl shadow-2xl border border-[#E5E7EB] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative"
+                className="bg-[#FFFFFF] rounded-2xl shadow-2xl border border-[#E6E1EC] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative"
               >
                 {/* Close Button */}
                 <button
                   onClick={() => setPreviewTemplate(null)}
-                  className="absolute top-5 right-5 p-2 rounded-full hover:bg-[#F3F4F6] text-[#6B7280] transition-colors cursor-pointer"
+                  className="absolute top-5 right-5 p-2 rounded-full hover:bg-[#F3F4F6] text-[#7E778B] transition-colors cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -560,14 +560,14 @@ export default function HirevixTemplateGallery() {
                 {/* Modal Header */}
                 <div className="space-y-1 pr-8">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold font-mono border border-emerald-200">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] text-xs font-bold font-mono border border-[#CBE3D6]">
                       {previewTemplate.atsScore}% ATS Score
                     </span>
-                    <span className="text-xs text-[#6B7280] font-semibold">
+                    <span className="text-xs text-[#7E778B] font-semibold">
                       {previewTemplate.categoryLabel}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-black text-[#111827]">
+                  <h3 className="text-2xl font-black text-[#28252D]">
                     {previewTemplate.name}
                   </h3>
                   <p className="text-xs text-[#4B5563]">
@@ -576,40 +576,40 @@ export default function HirevixTemplateGallery() {
                 </div>
 
                 {/* Live Candidate Extracted Content Canvas */}
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#E6E1EC]">
                     <div>
-                      <div className="font-black text-slate-900 text-sm">
+                      <div className="font-black text-[#28252D] text-sm">
                         {useExtractedData ? extractedCandidate.name : "Alex Rivera, PMP"}
                       </div>
-                      <div className="text-[11px] font-mono text-slate-500">
+                      <div className="text-[11px] font-mono text-[#7E778B]">
                         {useExtractedData ? extractedCandidate.jobTitle : previewTemplate.jobTitle} • {useExtractedData ? extractedCandidate.company : previewTemplate.companyName}
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                       ✓ Extracted Data Active
                     </span>
                   </div>
 
-                  <p className="text-slate-700 text-[11px] leading-relaxed">
+                  <p className="text-[#575163] text-[11px] leading-relaxed">
                     {useExtractedData ? extractedCandidate.summary : previewTemplate.summaryText}
                   </p>
 
-                  <div className="space-y-1 pt-1 text-[11px] text-slate-800">
-                    <div className="font-bold text-slate-900">Extracted Experience Bullets:</div>
+                  <div className="space-y-1 pt-1 text-[11px] text-[#575163]">
+                    <div className="font-bold text-[#28252D]">Extracted Experience Bullets:</div>
                     <div className="flex items-start gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5] mt-1 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B] mt-1 shrink-0" />
                       <span>{useExtractedData ? extractedCandidate.bullet1 : previewTemplate.bullet1}</span>
                     </div>
                     <div className="flex items-start gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5] mt-1 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B] mt-1 shrink-0" />
                       <span>{useExtractedData ? extractedCandidate.bullet2 : previewTemplate.bullet2}</span>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {(useExtractedData ? extractedCandidate.skills : previewTemplate.skills).slice(0, 5).map((sk, idx) => (
-                      <span key={idx} className="px-2 py-0.5 rounded-md bg-white text-slate-700 font-mono font-semibold text-[10px] border border-slate-200">
+                      <span key={idx} className="px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#575163] font-mono font-semibold text-[10px] border border-[#E6E1EC]">
                         {sk}
                       </span>
                     ))}
@@ -617,8 +617,8 @@ export default function HirevixTemplateGallery() {
                 </div>
 
                 {/* Highlights List */}
-                <div className="space-y-3 p-4 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-xs">
-                  <div className="font-bold text-[#111827]">Layout Architecture:</div>
+                <div className="space-y-3 p-4 rounded-xl bg-[#F9FAFB] border border-[#E6E1EC] text-xs">
+                  <div className="font-bold text-[#28252D]">Layout Architecture:</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#4B5563]">
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 size={14} className="text-[#10B981]" />
@@ -649,7 +649,7 @@ export default function HirevixTemplateGallery() {
                   </button>
                   <Link
                     href={`/resume-ai?template=${previewTemplate.id}`}
-                    className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#8B1E3F] text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm"
+                    className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#8B1E3F] text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm"
                   >
                     <span>Create Resume With This Template</span>
                     <ArrowRight size={14} />

@@ -158,7 +158,7 @@ export function CompanyReadiness() {
                         cy="24"
                         r={r}
                         fill="transparent"
-                        stroke={company.readiness >= 85 ? "#10B981" : "#3D66A8"}
+                        stroke={company.readiness >= 85 ? "#10B981" : "#5F4A8B"}
                         strokeWidth={strokeWidth}
                         strokeDasharray={`${circumference}`}
                         strokeDashoffset={`${offset}`}

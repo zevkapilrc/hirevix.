@@ -53,7 +53,7 @@ const MOCK_CERTS: Certificate[] = [
     industryValue: "Critical",
     relevancePct: 78,
     cost: "Premium",
-    badgeColor: "#6941F5"
+    badgeColor: "#5F4A8B"
   },
   {
     id: "c4",
@@ -131,7 +131,7 @@ export function CertificationTracker() {
           { label: "Completed Certs", value: completedCount.toString(), sub: "Verified Credentials", color: "#34D399" },
           { label: "Active Prep",      value: inProgressCount.toString(), sub: "In Progress", color: "#38BDF8" },
           { label: "Recommended",      value: recommendedCount.toString(), sub: "High Market Fit", color: "#FBBF24" },
-          { label: "Avg Relevance",    value: "87%", sub: "Matched to goals", color: "#5B3FD9" }
+          { label: "Avg Relevance",    value: "87%", sub: "Matched to goals", color: "#5F4A8B" }
         ].map((s, idx) => (
           <div key={s.label} className="rounded-2xl bg-[#0A0A12] border border-white/[0.06] p-4">
             <div className="text-[20px] font-black text-white">{s.value}</div>
@@ -154,7 +154,7 @@ export function CertificationTracker() {
             onClick={handleCycleFilter}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[10px] font-bold text-white/60 hover:text-white transition-colors cursor-pointer"
           >
-            <Filter size={11} /> Filter: <span className="text-[#5B3FD9] font-mono">{statusFilter}</span>
+            <Filter size={11} /> Filter: <span className="text-[#5F4A8B] font-mono">{statusFilter}</span>
           </button>
         </div>
 
@@ -220,7 +220,7 @@ export function CertificationTracker() {
                       <button
                         type="button"
                         onClick={() => handleStartPrep(cert.id)}
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B3FD9]/20 border border-[#5B3FD9]/40 text-[11px] font-bold text-[#D9CEFF] hover:bg-[#5B3FD9]/30 transition-all cursor-pointer"
+                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5F4A8B]/20 border border-[#5F4A8B]/40 text-[11px] font-bold text-white hover:bg-[#392A59]/30 transition-all cursor-pointer"
                       >
                         <Play size={11} /> Start Prep
                       </button>

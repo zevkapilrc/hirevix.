@@ -4,78 +4,25 @@
  * interview generation, career prediction, and coaching.
  */
 
-const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models";
-const MODEL = "gemini-2.5-flash";
+import { callBackendAICore } from "@/src/lib/ai/aiCoreClient";
 
-function getApiKey(): string {
-  const key = process.env.GEMINI_API_KEY || "";
-  if (!key) {
-    console.warn("[Gemini] No API key configured. Set GEMINI_API_KEY in .env.local");
-  }
-  return key;
-}
-
-interface GeminiResponse {
-  candidates?: {
-    content: {
-      parts: { text: string }[];
-    };
-  }[];
-  error?: { message: string };
-}
-
-async function callGemini(prompt: string, systemInstruction?: string): Promise<string> {
-  const apiKey = getApiKey();
-  if (!apiKey) {
-    throw new Error("Gemini API key is not configured.");
-  }
-
-  const url = `${GEMINI_API_URL}/${MODEL}:generateContent?key=${apiKey}`;
-
-  const body: Record<string, unknown> = {
-    contents: [
-      {
-        role: "user",
-        parts: [{ text: prompt }],
-      },
-    ],
-    generationConfig: {
-      temperature: 0.7,
-      topP: 0.95,
-      topK: 40,
-      maxOutputTokens: 4096,
-    },
-  };
-
-  if (systemInstruction) {
-    body.systemInstruction = {
-      parts: [{ text: systemInstruction }],
-    };
-  }
-
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+async function callGemini(prompt: string, systemInstruction?: string, taskId = "career_intelligence", expectJson = true): Promise<string> {
+  const res = await callBackendAICore({
+    task_id: taskId,
+    prompt,
+    system_instruction: systemInstruction,
+    mode: "fallback",
+    expect_json: expectJson,
+    temperature: 0.25,
+    max_tokens: 4096,
+    timeout_seconds: 18,
   });
 
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Gemini API error (${response.status}): ${errorText}`);
+  if (!res.success || res.data == null) {
+    throw new Error(res.error || "Hirevix AI Core service unavailable.");
   }
 
-  const data: GeminiResponse = await response.json();
-
-  if (data.error) {
-    throw new Error(`Gemini API error: ${data.error.message}`);
-  }
-
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) {
-    throw new Error("Empty response from Gemini.");
-  }
-
-  return text;
+  return typeof res.data === "string" ? res.data : JSON.stringify(res.data);
 }
 
 // ─── Domain-Specific Service Methods ────────────────────────────

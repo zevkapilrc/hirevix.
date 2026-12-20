@@ -64,7 +64,7 @@ class TestAdminAuthSecurity(unittest.TestCase):
     def test_admin_successful_login_with_2fa_and_protected_access(self):
         """Valid credentials must prompt for mandatory 2FA; 2FA completion issues short-lived JWT."""
         email = "zevkapilrc@gmail.com"
-        password = "sarikasri"
+        password = "admin@hirevix.ai"
 
         # Step 1: Submit email + password
         step1_res = self.client.post("/api/admin/auth/login", json={"email": email, "password": password})
@@ -110,7 +110,7 @@ class TestAdminAuthSecurity(unittest.TestCase):
     def test_reason_gated_subscription_extension_and_audit(self):
         """Subscription extension requires mandatory reason and writes before/after diff to audit log."""
         email = "zevkapilrc@gmail.com"
-        password = "sarikasri"
+        password = "admin@hirevix.ai"
         
         # Authenticate
         s1 = self.client.post("/api/admin/auth/login", json={"email": email, "password": password})

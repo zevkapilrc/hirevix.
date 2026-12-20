@@ -1,7 +1,7 @@
+export * from "./navigation";
 export * from "./resume";
 export * from "./templates";
 export * from "./tools";
-export * from "./organizations";
 export * from "./career";
 export * from "./learning";
 export * from "./jobs";
@@ -12,7 +12,6 @@ export * from "./about";
 import { RESUME_DROPDOWN_CONFIG } from "./resume";
 import { TEMPLATES_DROPDOWN_CONFIG } from "./templates";
 import { TOOLS_DROPDOWN_CONFIG } from "./tools";
-import { ORGANIZATIONS_DROPDOWN_CONFIG } from "./organizations";
 import { CAREER_DROPDOWN_CONFIG } from "./career";
 import { LEARNING_DROPDOWN_CONFIG } from "./learning";
 import { JOBS_DROPDOWN_CONFIG } from "./jobs";
@@ -28,7 +27,6 @@ import {
   UserCheck,
   Briefcase,
   Settings,
-  Building2,
   FileText,
   Activity,
   Compass,
@@ -60,7 +58,6 @@ import {
 export const MARKETING_RESUME_DROPDOWN = RESUME_DROPDOWN_CONFIG;
 export const MARKETING_TEMPLATES_DROPDOWN = TEMPLATES_DROPDOWN_CONFIG;
 export const MARKETING_TOOLS_DROPDOWN = TOOLS_DROPDOWN_CONFIG;
-export const MARKETING_ORGANIZATIONS_DROPDOWN = ORGANIZATIONS_DROPDOWN_CONFIG;
 export const MARKETING_ABOUT_DROPDOWN = ABOUT_DROPDOWN_CONFIG;
 export const MARKETING_PRICING_DROPDOWN = PRICING_DROPDOWN_CONFIG;
 
@@ -73,20 +70,9 @@ export const PRODUCT_INTERVIEW_DROPDOWN = INTERVIEW_DROPDOWN_CONFIG;
 export const PRODUCT_TOOLS_DROPDOWN = TOOLS_DROPDOWN_CONFIG;
 
 // Role navigation items
-export const ORGANIZATION_NAV_ITEMS = [
-  { id: "org-dash", label: "Dashboard", href: "/organizations", icon: LayoutDashboard },
-  { id: "org-talent", label: "Talent", href: "/organizations#talent", icon: Users },
-  { id: "org-prog", label: "Programs", href: "/organizations#programs", icon: Award },
-  { id: "org-analytics", label: "Analytics", href: "/organizations#analytics", icon: LineChart },
-  { id: "org-candidates", label: "Candidates", href: "/organizations#candidates", icon: UserCheck },
-  { id: "org-jobs", label: "Jobs", href: "/organizations#jobs", icon: Briefcase },
-  { id: "org-settings", label: "Settings", href: "/organizations#settings", icon: Settings },
-];
-
 export const ADMIN_NAV_ITEMS = [
   { id: "adm-overview", label: "Overview", href: "/admin", icon: LayoutDashboard },
   { id: "adm-users", label: "Users", href: "/admin/users", icon: Users },
-  { id: "adm-orgs", label: "Organizations", href: "/admin/organizations", icon: Building2 },
   { id: "adm-analytics", label: "Analytics", href: "/admin/analytics", icon: LineChart },
   { id: "adm-content", label: "Content", href: "/admin/resumes", icon: FileText },
   { id: "adm-jobs", label: "Jobs", href: "/admin/jobs", icon: Briefcase },

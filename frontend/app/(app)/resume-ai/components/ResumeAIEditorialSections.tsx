@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -79,18 +79,18 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
   const benchmark = BENCHMARKS[selectedRoleIdx];
 
   return (
-    <div className="space-y-16 sm:space-y-20 pt-6 pb-20 bg-[#FCFBF9] text-[#171717]">
+    <div className="space-y-16 sm:space-y-20 pt-6 pb-20 bg-[#FFFFFF] text-[#171717]">
       
       {/* ─────────────────────────────────────────────────────────────
           MODULE 1 - INTERACTIVE TARGET ROLE & KEYWORD GAP SIMULATOR
           ───────────────────────────────────────────────────────────── */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="rounded-3xl bg-white border border-[#E7E3E3] p-6 sm:p-10 shadow-sm space-y-8">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-10 shadow-sm space-y-8">
           
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E7E3E3]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E6E1EC]">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEE9E0] text-[#17143F] text-xs font-bold font-mono uppercase tracking-wider border border-[#6941F5]/20">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F5F2] text-[#28252D] text-xs font-bold font-mono uppercase tracking-wider border border-[#E6E1EC]/35">
                 <Target size={13} />
                 <span>Domain Semantic Alignment</span>
               </div>
@@ -98,7 +98,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                 Real-Time Keyword &amp; Competency Gap Simulation
               </h2>
               <p className="text-xs sm:text-sm text-[#5F5F5F] max-w-xl">
-                See how Hyrevix calculates semantic match density against real job requisitions without artificial keyword stuffing.
+                See how Hirevix. calculates semantic match density against real job requisitions without artificial keyword stuffing.
               </p>
             </div>
 
@@ -111,8 +111,8 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                   onClick={() => setSelectedRoleIdx(i)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap border ${
                     selectedRoleIdx === i
-                      ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                      : "bg-[#FCFBF9] hover:bg-white text-[#5F5F5F] hover:text-[#171717] border-[#E7E3E3]"
+                      ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                      : "bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#5F5F5F] hover:text-[#171717] border-[#E6E1EC]"
                   }`}
                 >
                   {b.shortTitle}
@@ -125,7 +125,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
             {/* Left Col: Match Score & Companies */}
-            <div className="lg:col-span-4 rounded-2xl bg-[#FCFBF9] border border-[#E7E3E3] p-5 space-y-5">
+            <div className="lg:col-span-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] p-5 space-y-5">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-[#171717] block">{benchmark.role}</span>
@@ -144,7 +144,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                   {benchmark.targetCompanies.map((comp, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-1 rounded-md bg-white border border-[#E7E3E3] text-xs font-medium text-[#171717] shadow-2xs"
+                      className="px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-medium text-[#171717] shadow-2xs"
                     >
                       {comp}
                     </span>
@@ -189,13 +189,13 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                   {benchmark.missingKeywords.map((gap, i) => (
                     <div
                       key={i}
-                      className="p-3.5 rounded-xl bg-[#FCFBF9] border border-[#E7E3E3] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                      className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                     >
                       <div>
                         <span className="font-bold text-[#171717]">{gap.keyword}</span>
                         <span className="text-[#5F5F5F] ml-2">&bull; {gap.recommendation}</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded bg-[#EEE9E0] font-mono font-bold text-[#17143F] border border-[#6941F5]/20 text-[11px] shrink-0">
+                      <span className="px-2 py-0.5 rounded bg-[#F7F5F2] font-mono font-bold text-[#28252D] border border-[#5F4A8B]/20 text-[11px] shrink-0">
                         {gap.impact}
                       </span>
                     </div>
@@ -213,12 +213,12 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
           MODULE 2 - MACHINE PARSER TERMINAL VS. 6-SECOND RECRUITER HEATMAP
           ───────────────────────────────────────────────────────────── */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="rounded-3xl bg-[#120D2B] text-white p-6 sm:p-10 shadow-2xl border border-white/10 space-y-8">
+        <div className="rounded-3xl bg-[#5F4A8B] text-white p-6 sm:p-10 shadow-2xl border border-white/10 space-y-8">
           
           {/* Module Header & View Mode Switcher */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#34D399] font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#287A55] font-bold uppercase tracking-wider">
                 <Cpu size={14} />
                 <span>Machine Inspection Suite</span>
               </div>
@@ -233,8 +233,8 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                 onClick={() => setViewerMode("parser")}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   viewerMode === "parser"
-                    ? "bg-[#6941F5] text-white shadow-xs"
-                    : "text-[#EEE9E0]/70 hover:text-white"
+                    ? "bg-[#5F4A8B] text-white shadow-xs"
+                    : "text-[#F1EFEC]/70 hover:text-white"
                 }`}
               >
                 ATS Parser Terminal (OCR)
@@ -244,8 +244,8 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                 onClick={() => setViewerMode("eyetracking")}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   viewerMode === "eyetracking"
-                    ? "bg-[#6941F5] text-white shadow-xs"
-                    : "text-[#EEE9E0]/70 hover:text-white"
+                    ? "bg-[#5F4A8B] text-white shadow-xs"
+                    : "text-[#F1EFEC]/70 hover:text-white"
                 }`}
               >
                 6-Second Recruiter F-Pattern
@@ -255,7 +255,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
 
           {/* Interactive Screen Display */}
           {viewerMode === "parser" ? (
-            <div className="rounded-2xl bg-[#0F0B0C] border border-white/10 p-5 sm:p-7 font-mono text-xs text-[#34D399] space-y-4">
+            <div className="rounded-2xl bg-[#0F0B0C] border border-white/10 p-5 sm:p-7 font-mono text-xs text-[#287A55] space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/10 text-[11px] text-white/50">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
@@ -263,22 +263,22 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                   <span className="ml-2 font-mono text-white">WORKDAY_OCR_EXTRACTION_BUFFER.raw</span>
                 </div>
-                <span className="text-[#34D399] font-bold">100% PARSE ACCURACY &bull; ZERO DROPOUTS</span>
+                <span className="text-[#287A55] font-bold">100% PARSE ACCURACY &bull; ZERO DROPOUTS</span>
               </div>
 
               <div className="space-y-2 leading-relaxed text-white/80 overflow-x-auto">
-                <p className="text-[#34D399] font-bold">&gt; EXTRACTED_ENTITY_MAP: CANDIDATE_NAME: &quot;Elena Rostova&quot; | SENIORITY: &quot;Staff Infrastructure&quot;</p>
+                <p className="text-[#287A55] font-bold">&gt; EXTRACTED_ENTITY_MAP: CANDIDATE_NAME: &quot;Elena Rostova&quot; | SENIORITY: &quot;Staff Infrastructure&quot;</p>
                 <p>&gt; PARSED_SECTION [EXPERIENCE.0]: &quot;Senior Lead Infrastructure Engineer @ Stripe (2021-Present)&quot;</p>
                 <p className="text-white">&gt; PARSED_BULLET.0.0: &quot;Architected multi-region Kafka streaming cluster handling 14M events/min, reducing p99 tail latency by 42% and saving $340K in annual cloud compute.&quot;</p>
-                <p className="text-[#34D399]">&gt;&gt; DETECTED_METRICS: [QUANTITY: &quot;14M events/min&quot;, LATENCY: &quot;42%&quot;, FINANCIAL: &quot;$340,000&quot;] &bull; STATUS: VALIDATED</p>
+                <p className="text-[#287A55]">&gt;&gt; DETECTED_METRICS: [QUANTITY: &quot;14M events/min&quot;, LATENCY: &quot;42%&quot;, FINANCIAL: &quot;$340,000&quot;] &bull; STATUS: VALIDATED</p>
                 <p>&gt; PARSED_SECTION [EDUCATION]: &quot;B.S. in Computer Science - UC Berkeley (Magna Cum Laude)&quot;</p>
                 <p className="text-white/60">&gt; VERIFICATION_LOG: Single-column OCR stream confirmed. 0 table collisions. 0 font encoding traps.</p>
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl bg-white text-[#171717] p-6 sm:p-8 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E7E3E3]">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#17143F]">
+            <div className="rounded-2xl bg-[#FFFFFF] text-[#171717] p-6 sm:p-8 space-y-4 shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#28252D]">
                   <Eye size={15} />
                   <span>Recruiter F-Pattern Heatmap Simulation (6.2 Seconds Average Scan)</span>
                 </div>
@@ -289,10 +289,10 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
 
               <div className="space-y-4 text-left">
                 {/* Zone 1: Top Name & Role */}
-                <div className="p-3.5 rounded-xl bg-[#EEE9E0] border border-[#6941F5]/20 text-xs">
-                  <div className="flex items-center justify-between font-bold text-[#17143F] mb-1">
+                <div className="p-3.5 rounded-xl bg-[#F7F5F2] border border-[#5F4A8B]/20 text-xs">
+                  <div className="flex items-center justify-between font-bold text-[#28252D] mb-1">
                     <span>HOTSPOT 1 (0.8s): Candidate Identity &amp; Title</span>
-                    <span className="text-[10px] bg-white px-2 py-0.5 rounded text-[#17143F] font-mono border border-[#6941F5]/20">100% Gaze Fixation</span>
+                    <span className="text-[10px] bg-[#FFFFFF] px-2 py-0.5 rounded text-[#28252D] font-mono border border-[#5F4A8B]/20">100% Gaze Fixation</span>
                   </div>
                   <p className="text-[#5F5F5F] leading-snug">
                     Recruiter instantly anchors on your current title (&quot;Staff Distributed Systems Engineer&quot;) and verified pedigree.
@@ -300,10 +300,10 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                 </div>
 
                 {/* Zone 2: Recent Role Top Bullet */}
-                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                <div className="p-3.5 rounded-xl bg-[#FEF8D4] border border-[#E6E1EC]/35 text-xs">
                   <div className="flex items-center justify-between font-bold text-amber-950 mb-1">
                     <span>HOTSPOT 2 (2.4s): Most Recent Impact Bullet</span>
-                    <span className="text-[10px] bg-white px-2 py-0.5 rounded text-amber-800 font-mono border border-amber-200">High Fixation Depth</span>
+                    <span className="text-[10px] bg-[#FFFFFF] px-2 py-0.5 rounded text-[#5F4A8B] font-mono border border-[#E6E1EC]/35">High Fixation Depth</span>
                   </div>
                   <p className="text-[#5F5F5F] leading-snug">
                     Eyes track directly to the first number: &quot;14M events/min, reducing latency by 42%&quot;. Measurable proof triggers the shortlist decision.
@@ -314,7 +314,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
                 <div className="p-3.5 rounded-xl bg-[#2F6B57]/10 border border-[#2F6B57]/20 text-xs">
                   <div className="flex items-center justify-between font-bold text-[#2F6B57] mb-1">
                     <span>HOTSPOT 3 (1.2s): Scannable Competency Badges</span>
-                    <span className="text-[10px] bg-white px-2 py-0.5 rounded text-[#2F6B57] font-mono border border-[#2F6B57]/20">Rapid Scan Zone</span>
+                    <span className="text-[10px] bg-[#FFFFFF] px-2 py-0.5 rounded text-[#2F6B57] font-mono border border-[#2F6B57]/20">Rapid Scan Zone</span>
                   </div>
                   <p className="text-[#5F5F5F] leading-snug">
                     Clean categorization (Go, Kubernetes, Kafka) allows instant technical stack validation in under 2 seconds.
@@ -331,7 +331,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
           MODULE 3 - 28-POINT DETERMINISTIC ARCHITECTURE CHECKLIST
           ───────────────────────────────────────────────────────────── */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="rounded-3xl bg-white border border-[#E7E3E3] p-6 sm:p-10 shadow-sm space-y-8">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-10 shadow-sm space-y-8">
           
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-[#171717] tracking-tight font-sans">
@@ -367,9 +367,9 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
             ].map((col, idx) => (
               <div
                 key={idx}
-                className="p-5 rounded-2xl bg-[#FCFBF9] border border-[#E7E3E3] space-y-4 text-left"
+                className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-4 text-left"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-[#E7E3E3]">
+                <div className="flex items-center justify-between pb-2 border-b border-[#E6E1EC]">
                   <span className="text-xs font-bold text-[#171717]">{col.title}</span>
                   <span className="text-xs font-mono font-bold text-[#2F6B57] bg-[#2F6B57]/10 px-2 py-0.5 rounded border border-[#2F6B57]/20">
                     {col.score}
@@ -396,7 +396,7 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
         <div 
           style={{
-            background: "linear-gradient(135deg, #430011 0%, #102844 60%, #0B1D33 100%)",
+            background: "linear-gradient(135deg, #430011 0%, #000000 60%, #28252D 100%)",
           }}
           className="rounded-3xl text-white p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden"
         >
@@ -407,14 +407,14 @@ export function ResumeAIEditorialSections({ onScrollToUpload }: ResumeAIEditoria
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
               Ready to verify your resume against enterprise ATS standards?
             </h3>
-            <p className="text-sm text-[#EEE9E0]/80 leading-relaxed">
+            <p className="text-sm text-[#F1EFEC]/80 leading-relaxed">
               Upload your resume for an instant audit, or explore our certified ATS templates in the builder.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={onScrollToUpload}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-[#EEE9E0] text-[#17143F] text-xs font-bold transition-all shadow-md cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#28252D] text-xs font-bold transition-all shadow-md cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <span>Upload Your Resume Free</span>
                 <ArrowRight size={14} />

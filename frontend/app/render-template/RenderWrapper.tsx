@@ -30,7 +30,7 @@ export function RenderWrapper({
       }}
     >
       {/* Sample Watermark Tag */}
-      <div className="absolute top-4 right-4 z-50 bg-[#6941F5] text-white text-[10px] font-mono tracking-wider uppercase px-2.5 py-1 rounded shadow-sm opacity-80 pointer-events-none print:hidden">
+      <div className="absolute top-4 right-4 z-50 bg-[#5F4A8B] text-white text-[10px] font-mono tracking-wider uppercase px-2.5 py-1 rounded shadow-sm opacity-80 pointer-events-none print:hidden">
         Sample · {templateMeta.name}
       </div>
 

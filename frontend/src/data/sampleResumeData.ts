@@ -1,10 +1,10 @@
-import { ResumeData } from "../modules/templates/types/template-types";
+﻿import { ResumeData } from "../modules/templates/types/template-types";
 
 export const SAMPLE_PERSONA_RESUME: ResumeData = {
   personalInfo: {
     fullName: "Priya Sharma",
     professionalTitle: "Staff Software Engineer & Distributed Systems Lead",
-    email: "priya.sharma.sample@hyrevix.com",
+    email: "priya.sharma.sample@hirevix.com",
     phone: "+91 98765 43210",
     location: "Bengaluru, India",
     linkedin: "linkedin.com/in/sample-priyasharma",

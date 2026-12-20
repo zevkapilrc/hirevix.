@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -41,7 +41,7 @@ const DEFAULT_PHASES: CampusPhase[] = [
     timeline: "September – October",
     tasks: [
       "Complete 50 LeetCode Medium problems in dynamic programming and trees.",
-      "Clear Hyrevix 30-min Speed Aptitude Assessment benchmark.",
+      "Clear Hirevix. 30-min Speed Aptitude Assessment benchmark.",
       "Calibrate speed for HackerRank / CodeChef platform assessments.",
     ],
     completed: true,
@@ -80,29 +80,29 @@ export function PlacementModeSection() {
   };
 
   return (
-    <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5EAF1] shadow-2xs space-y-8 text-left">
+    <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-8 text-left">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-[#E5EAF1]">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-[#E6E1EC]">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase text-[#17143F] bg-[#FAF8FF] px-2.5 py-0.5 rounded-full border border-[#CFD7E2]">
+            <span className="font-mono text-[10px] font-bold uppercase text-[#28252D] bg-[#FFFFFF] px-2.5 py-0.5 rounded-full border border-[#E6E1EC]">
               Campus Placement Mode
             </span>
-            <span className="text-xs text-[#6B6585]">• Tailored for Indian Colleges</span>
+            <span className="text-xs text-[#7E778B]">• Tailored for Indian Colleges</span>
           </div>
 
-          <h3 className="font-serif text-2xl sm:text-3xl text-[#120D2B] font-normal m-0 mt-1">
+          <h3 className="font-serif text-2xl sm:text-3xl text-[#28252D] font-normal m-0 mt-1">
             Fresher Placement Drive Telemetry
           </h3>
-          <p className="font-sans text-xs sm:text-sm text-[#6B6585] m-0 max-w-2xl">
+          <p className="font-sans text-xs sm:text-sm text-[#7E778B] m-0 max-w-2xl">
             A structured roadmap for engineering students navigating campus recruitment seasons (Day 0 to Day 2).
           </p>
         </div>
 
         <Link
           href="/templates"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-sans font-semibold no-underline transition-colors shrink-0 shadow-2xs"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-sans font-semibold no-underline transition-colors shrink-0 shadow-2xs"
         >
           <FileText className="w-3.5 h-3.5" />
           <span>Fresher Resume Formats</span>
@@ -114,7 +114,7 @@ export function PlacementModeSection() {
         
         {/* Left: 4-Phase Campus Checklist (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
-          <h4 className="font-serif text-lg text-[#120D2B] font-normal m-0">
+          <h4 className="font-serif text-lg text-[#28252D] font-normal m-0">
             Placement Season Milestones
           </h4>
 
@@ -125,7 +125,7 @@ export function PlacementModeSection() {
                 className={`p-4 sm:p-5 rounded-2xl border transition-all space-y-2.5 ${
                   phase.completed
                     ? "bg-[#F5FAF7] border-[#A8E1CD]"
-                    : "bg-white border-[#E5EAF1]"
+                    : "bg-[#FFFFFF] border-[#E6E1EC]"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -136,22 +136,22 @@ export function PlacementModeSection() {
                       className={`w-5 h-5 rounded-full border flex items-center justify-center cursor-pointer transition-colors ${
                         phase.completed
                           ? "bg-[#1F8A5B] border-[#1F8A5B] text-white"
-                          : "bg-white border-[#E5EAF1] text-transparent hover:border-[#6941F5]"
+                          : "bg-[#FFFFFF] border-[#E6E1EC] text-transparent hover:border-[#5F4A8B]"
                       }`}
                     >
                       <Check className="w-3 h-3 stroke-[3]" />
                     </button>
-                    <span className="font-sans text-sm font-bold text-[#120D2B]">
+                    <span className="font-sans text-sm font-bold text-[#28252D]">
                       {phase.name}
                     </span>
                   </div>
 
-                  <span className="font-mono text-[10px] text-[#6B6585]">
+                  <span className="font-mono text-[10px] text-[#7E778B]">
                     {phase.timeline}
                   </span>
                 </div>
 
-                <ul className="text-xs font-sans text-[#6B6585] space-y-1 pl-7 list-disc m-0">
+                <ul className="text-xs font-sans text-[#7E778B] space-y-1 pl-7 list-disc m-0">
                   {phase.tasks.map((task, ti) => (
                     <li key={ti} className="leading-relaxed">
                       {task}
@@ -165,7 +165,7 @@ export function PlacementModeSection() {
 
         {/* Right: Company-Wise Recruiter Match (5 cols) */}
         <div className="lg:col-span-5 space-y-4">
-          <h4 className="font-serif text-lg text-[#120D2B] font-normal m-0">
+          <h4 className="font-serif text-lg text-[#28252D] font-normal m-0">
             Company-Wise Eligibility Calibrations
           </h4>
 
@@ -198,14 +198,14 @@ export function PlacementModeSection() {
             ].map((co, ci) => (
               <div
                 key={ci}
-                className="p-4 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs space-y-2 hover:border-[#6941F5]/40 transition-colors"
+                className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-2 hover:border-[#5F4A8B]/40 transition-colors"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="font-mono text-[10px] font-bold text-[#17143F] uppercase">
+                    <span className="font-mono text-[10px] font-bold text-[#28252D] uppercase">
                       {co.tier}
                     </span>
-                    <div className="font-sans text-xs font-bold text-[#120D2B] mt-0.5">
+                    <div className="font-sans text-xs font-bold text-[#28252D] mt-0.5">
                       {co.companies}
                     </div>
                   </div>
@@ -214,16 +214,16 @@ export function PlacementModeSection() {
                   </span>
                 </div>
 
-                <div className="text-[11px] font-sans text-[#6B6585]">
+                <div className="text-[11px] font-sans text-[#7E778B]">
                   {co.cutoff}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-[#CFD7E2] space-y-1 text-xs">
-            <div className="font-bold text-[#17143F]">Placement Coordinator Note:</div>
-            <p className="text-[#6B6585] m-0 leading-relaxed">
+          <div className="p-4 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1 text-xs">
+            <div className="font-bold text-[#28252D]">Placement Coordinator Note:</div>
+            <p className="text-[#7E778B] m-0 leading-relaxed">
               Resumes formatted in single-column OCR standards have an 82% higher automated parsing pass rate through placement portal ATS filters.
             </p>
           </div>

@@ -515,29 +515,29 @@ export function OneOnOneInterviewRoom({
     return (
       <div
         id="hr-post-interview-report"
-        className="scroll-mt-24 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xl p-6 sm:p-8 space-y-6"
+        className="scroll-mt-24 rounded-[28px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl p-6 sm:p-8 space-y-6"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E9E2FF] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-5">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6941F5] to-[#5427D9] text-white flex items-center justify-center shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5F4A8B] to-[#000000] text-white flex items-center justify-center shadow-sm">
               <Award size={24} />
             </div>
             <div>
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                 Confidential HR Debrief · {personaMeta.name}
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-[#17143F] m-0">
+              <h3 className="text-xl sm:text-2xl font-black text-[#28252D] m-0">
                 1-on-1 Interview Assessment Report
               </h3>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center">
-              <div className="text-[10px] font-mono uppercase text-[#51607A]">Recommendation</div>
-              <div className="text-xs font-extrabold text-[#17143F]">{finalReport.verdict}</div>
+            <div className="px-4 py-2 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-center">
+              <div className="text-[10px] font-mono uppercase text-[#575163]">Recommendation</div>
+              <div className="text-xs font-extrabold text-[#28252D]">{finalReport.verdict}</div>
             </div>
-            <div className="px-4 py-2 rounded-2xl bg-gradient-to-br from-[#6941F5] to-[#5427D9] text-white text-center shadow-xs">
+            <div className="px-4 py-2 rounded-2xl bg-gradient-to-br from-[#5F4A8B] to-[#000000] text-white text-center shadow-xs">
               <div className="text-[10px] font-mono uppercase text-white/80">Score</div>
               <div className="text-xl font-black">{finalReport.overallScore}%</div>
             </div>
@@ -545,7 +545,7 @@ export function OneOnOneInterviewRoom({
               <button
                 type="button"
                 onClick={onExit}
-                className="px-4 py-2.5 rounded-xl bg-[#17143F] text-white text-xs font-bold hover:bg-[#2A2563] transition cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#2A2563] transition cursor-pointer"
               >
                 Close Report
               </button>
@@ -553,8 +553,8 @@ export function OneOnOneInterviewRoom({
           </div>
         </div>
 
-        <p className="text-sm text-[#51607A] bg-[#FAF8FF] border border-[#E9E2FF] rounded-2xl p-4 m-0 leading-relaxed">
-          <strong className="text-[#17143F]">HR Committee Memo:</strong> {finalReport.hrSummaryMemo}
+        <p className="text-sm text-[#575163] bg-[#FFFFFF] border border-[#E6E1EC] rounded-2xl p-4 m-0 leading-relaxed">
+          <strong className="text-[#28252D]">HR Committee Memo:</strong> {finalReport.hrSummaryMemo}
         </p>
 
         {/* 4 Dimension Bars */}
@@ -565,12 +565,12 @@ export function OneOnOneInterviewRoom({
             { label: "Behavioral STAR Evidence", val: finalReport.dimensions.behavioralDepth },
             { label: "Personal Ownership", val: finalReport.dimensions.ownership },
           ].map((dim) => (
-            <div key={dim.label} className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF]">
-              <div className="text-[11px] font-mono text-[#51607A]">{dim.label}</div>
-              <div className="text-2xl font-black text-[#17143F] mt-1">{dim.val}%</div>
-              <div className="h-1.5 rounded-full bg-[#E9E2FF] mt-2 overflow-hidden">
+            <div key={dim.label} className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC]">
+              <div className="text-[11px] font-mono text-[#575163]">{dim.label}</div>
+              <div className="text-2xl font-black text-[#28252D] mt-1">{dim.val}%</div>
+              <div className="h-1.5 rounded-full bg-[#E8DFF0] mt-2 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#6941F5]"
+                  className="h-full rounded-full bg-[#5F4A8B]"
                   style={{ width: `${Math.min(100, dim.val)}%` }}
                 />
               </div>
@@ -580,8 +580,8 @@ export function OneOnOneInterviewRoom({
 
         {/* Strengths & Growth Areas */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-            <div className="font-extrabold text-emerald-900 flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl bg-emerald-50/70 border border-[#CBE3D6] space-y-2">
+            <div className="font-extrabold text-[#287A55] flex items-center gap-1.5">
               <CheckCircle2 size={15} />
               <span>Strong Signals Noted by HR</span>
             </div>
@@ -592,8 +592,8 @@ export function OneOnOneInterviewRoom({
             </ul>
           </div>
 
-          <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-            <div className="font-extrabold text-amber-900 flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl bg-amber-50/70 border border-[#E6E1EC]/35 space-y-2">
+            <div className="font-extrabold text-[#5F4A8B] flex items-center gap-1.5">
               <AlertCircle size={15} />
               <span>Coaching Calibration Before Real HR Rounds</span>
             </div>
@@ -608,31 +608,31 @@ export function OneOnOneInterviewRoom({
         {/* Turn-by-Turn Transcript & Private Interviewer Notes */}
         {finalReport.turnBreakdown.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-extrabold text-[#17143F] m-0 flex items-center gap-2">
-              <FileText size={15} className="text-[#6941F5]" />
+            <h4 className="text-sm font-extrabold text-[#28252D] m-0 flex items-center gap-2">
+              <FileText size={15} className="text-[#5F4A8B]" />
               <span>Turn-by-Turn Transcript & Interviewer Notes</span>
             </h4>
             <div className="space-y-3">
               {finalReport.turnBreakdown.map((item) => (
                 <div
                   key={item.turnNumber}
-                  className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2 text-xs"
+                  className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-[#6941F5]">
+                    <span className="font-mono font-bold text-[#5F4A8B]">
                       Turn {item.turnNumber} · {item.stage}
                     </span>
-                    <span className="font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-white border border-[#E9E2FF] text-[#17143F]">
+                    <span className="font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D]">
                       {item.score}%
                     </span>
                   </div>
-                  <div className="text-[#51607A]">
-                    <strong className="text-[#17143F]">Interviewer:</strong> {item.questionAsked}
+                  <div className="text-[#575163]">
+                    <strong className="text-[#28252D]">Interviewer:</strong> {item.questionAsked}
                   </div>
-                  <div className="p-3 rounded-xl bg-white border border-[#E9E2FF] text-[#17143F]">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D]">
                     <strong>Your Answer:</strong> {item.candidateAnswer}
                   </div>
-                  <div className="text-[#51607A] italic">
+                  <div className="text-[#575163] italic">
                     <strong>Private HR Note:</strong> {item.hrNote}
                   </div>
                 </div>
@@ -691,7 +691,7 @@ export function OneOnOneInterviewRoom({
             type="button"
             onClick={() => setCaptionsEnabled((c) => !c)}
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${
-              captionsEnabled ? "bg-[#6941F5] text-white" : "bg-white/10 text-white/75"
+              captionsEnabled ? "bg-[#5F4A8B] text-white" : "bg-white/10 text-white/75"
             }`}
             title="Toggle live captions"
           >
@@ -702,7 +702,7 @@ export function OneOnOneInterviewRoom({
             type="button"
             onClick={toggleVoiceMute}
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${
-              voiceEnabled ? "bg-[#6941F5] text-white" : "bg-white/10 text-white/75"
+              voiceEnabled ? "bg-[#5F4A8B] text-white" : "bg-white/10 text-white/75"
             }`}
             title={voiceEnabled ? "Mute interviewer audio" : "Enable interviewer voice"}
           >
@@ -742,7 +742,7 @@ export function OneOnOneInterviewRoom({
         <div className="lg:col-span-7 relative min-h-[380px] sm:min-h-[460px] bg-gradient-to-br from-[#130F33] via-[#1B154A] to-[#0D0A22] flex flex-col justify-between p-5 border-b lg:border-b-0 lg:border-r border-white/10">
           {/* Status Indicator Pill */}
           <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-xs border border-white/10 text-xs">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40  border border-white/10 text-xs">
               <span
                 className={`w-2 h-2 rounded-full ${
                   interviewerStatus === "speaking"
@@ -773,7 +773,7 @@ export function OneOnOneInterviewRoom({
             <div
               className={`relative w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center transition-all duration-300 ${
                 interviewerStatus === "speaking"
-                  ? "ring-4 ring-[#8F6FFF] shadow-[0_0_50px_rgba(105,65,245,0.55)]"
+                  ? "ring-4 ring-[#8F6FFF] shadow-[0_0_50px_rgba(16,46,39,0.55)]"
                   : interviewerStatus === "thinking"
                   ? "ring-2 ring-amber-400/60"
                   : "ring-2 ring-white/20"
@@ -787,7 +787,7 @@ export function OneOnOneInterviewRoom({
               >
                 <defs>
                   <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#6941F5" />
+                    <stop offset="0%" stopColor="#5F4A8B" />
                     <stop offset="100%" stopColor="#38228E" />
                   </linearGradient>
                 </defs>
@@ -797,18 +797,18 @@ export function OneOnOneInterviewRoom({
                 <path d="M35 50 C35 28, 85 28, 85 50 L85 68 C85 75, 78 79, 72 78 L48 78 C42 79, 35 75, 35 68 Z" fill="#171236" />
                 <circle cx="60" cy="52" r="19" fill="#F2C6A7" />
                 <path d="M40 48 C41 30, 79 30, 80 48 C71 39, 49 39, 40 48 Z" fill="#1E183C" />
-                <circle cx="53" cy="51" r="2" fill="#1B1535" />
-                <circle cx="67" cy="51" r="2" fill="#1B1535" />
+                <circle cx="53" cy="51" r="2" fill="#000000" />
+                <circle cx="67" cy="51" r="2" fill="#000000" />
                 <path d="M54 61 Q60 65 66 61" stroke="#B66B56" strokeWidth="2.2" fill="none" strokeLinecap="round" />
               </svg>
 
               {/* Audio Visualizer Pills */}
               {interviewerStatus === "speaking" && (
-                <div className="absolute -bottom-3 flex items-center gap-1 px-3 py-1 rounded-full bg-[#6941F5] border border-white/25 shadow-md">
-                  <span className="w-1 h-3 bg-white rounded-full animate-pulse" />
-                  <span className="w-1 h-4 bg-white rounded-full animate-pulse" />
-                  <span className="w-1 h-2.5 bg-white rounded-full animate-pulse" />
-                  <span className="w-1 h-3.5 bg-white rounded-full animate-pulse" />
+                <div className="absolute -bottom-3 flex items-center gap-1 px-3 py-1 rounded-full bg-[#5F4A8B] border border-white/25 shadow-md">
+                  <span className="w-1 h-3 bg-[#FFFFFF] rounded-full animate-pulse" />
+                  <span className="w-1 h-4 bg-[#FFFFFF] rounded-full animate-pulse" />
+                  <span className="w-1 h-2.5 bg-[#FFFFFF] rounded-full animate-pulse" />
+                  <span className="w-1 h-3.5 bg-[#FFFFFF] rounded-full animate-pulse" />
                 </div>
               )}
             </div>
@@ -826,7 +826,7 @@ export function OneOnOneInterviewRoom({
           {/* Bottom Bar: Live Captions + Candidate PIP */}
           <div className="flex items-end justify-between gap-4">
             {captionsEnabled && currentInterviewerLine ? (
-              <div className="flex-1 px-4 py-3 rounded-2xl bg-black/55 backdrop-blur-xs border border-white/10 text-xs sm:text-sm text-white/95 leading-relaxed max-h-28 overflow-y-auto">
+              <div className="flex-1 px-4 py-3 rounded-2xl bg-black/55  border border-white/10 text-xs sm:text-sm text-white/95 leading-relaxed max-h-28 overflow-y-auto">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#A894FF] block mb-0.5">
                   Live Caption · {personaMeta.name}
                 </span>
@@ -867,28 +867,28 @@ export function OneOnOneInterviewRoom({
         </div>
 
         {/* Right: Conversational Meeting Transcript & Voice/Text Reply */}
-        <div className="lg:col-span-5 bg-white text-[#17143F] flex flex-col justify-between h-[480px] sm:h-[520px]">
-          <div className="px-5 py-3.5 border-b border-[#E9E2FF] flex items-center justify-between bg-[#FAF8FF]">
+        <div className="lg:col-span-5 bg-[#FFFFFF] text-[#28252D] flex flex-col justify-between h-[480px] sm:h-[520px]">
+          <div className="px-5 py-3.5 border-b border-[#E6E1EC] flex items-center justify-between bg-[#FFFFFF]">
             <div>
-              <div className="text-xs font-extrabold text-[#17143F]">
+              <div className="text-xs font-extrabold text-[#28252D]">
                 1-on-1 Interview Conversation
               </div>
-              <div className="text-[11px] text-[#51607A]">
+              <div className="text-[11px] text-[#575163]">
                 Respond naturally via voice mic or chat message
               </div>
             </div>
-            <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5]">
+            <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-[#E8DFF0] text-[#5F4A8B]">
               {Math.min(stageIndex + 1, totalStages)}/{totalStages} Phases
             </span>
           </div>
 
           {mediaNotice && (
-            <div className="mx-4 mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 flex items-center justify-between gap-2">
+            <div className="mx-4 mt-3 px-3 py-2 rounded-xl bg-[#FEF8D4] border border-[#E6E1EC]/35 text-[11px] text-[#5F4A8B] flex items-center justify-between gap-2">
               <span>{mediaNotice}</span>
               <button
                 type="button"
                 onClick={() => setMediaNotice(null)}
-                className="text-amber-700 cursor-pointer"
+                className="text-[#5F4A8B] cursor-pointer"
               >
                 <X size={12} />
               </button>
@@ -904,14 +904,14 @@ export function OneOnOneInterviewRoom({
                   key={idx}
                   className={`flex flex-col ${isHr ? "items-start" : "items-end"}`}
                 >
-                  <div className="text-[10px] font-mono text-[#51607A] mb-1 px-1">
+                  <div className="text-[10px] font-mono text-[#575163] mb-1 px-1">
                     {isHr ? personaMeta.name.split(" ")[0] : "You"} · {turn.timestamp}
                   </div>
                   <div
                     className={`max-w-[90%] rounded-2xl px-4 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
                       isHr
-                        ? "bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F] rounded-tl-xs"
-                        : "bg-[#6941F5] text-white rounded-tr-xs"
+                        ? "bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] rounded-tl-xs"
+                        : "bg-[#5F4A8B] text-white rounded-tr-xs"
                     }`}
                   >
                     {turn.text}
@@ -920,7 +920,7 @@ export function OneOnOneInterviewRoom({
               );
             })}
             {interviewerStatus === "thinking" && (
-              <div className="flex items-center gap-2 text-xs text-[#6941F5] font-mono px-2">
+              <div className="flex items-center gap-2 text-xs text-[#5F4A8B] font-mono px-2">
                 <Loader2 size={13} className="animate-spin" />
                 <span>{personaMeta.name.split(" ")[0]} is formulating follow-up...</span>
               </div>
@@ -929,15 +929,15 @@ export function OneOnOneInterviewRoom({
           </div>
 
           {/* Reply Bar */}
-          <div className="p-4 border-t border-[#E9E2FF] bg-[#FAF8FF] space-y-2.5">
+          <div className="p-4 border-t border-[#E6E1EC] bg-[#FFFFFF] space-y-2.5">
             {isInterviewComplete ? (
               <button
                 type="button"
                 onClick={handleEndCallAndGenerateReport}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-xs font-extrabold flex items-center justify-center gap-2 hover:opacity-95 shadow-sm transition cursor-pointer"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#5F4A8B] to-[#000000] text-white text-xs font-extrabold flex items-center justify-center gap-2 hover:opacity-95 shadow-sm transition cursor-pointer"
               >
                 <Sparkles size={14} />
-                <span>Interview Complete — View Confidential HR Report</span>
+                <span>Interview Complete-View Confidential HR Report</span>
               </button>
             ) : (
               <>
@@ -953,13 +953,13 @@ export function OneOnOneInterviewRoom({
                     }}
                     rows={2}
                     placeholder="Speak using mic button or type your natural spoken reply..."
-                    className="flex-1 rounded-xl border border-[#E9E2FF] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#17143F] placeholder:text-[#51607A]/60 focus:outline-none focus:border-[#6941F5] resize-none"
+                    className="flex-1 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm text-[#28252D] placeholder:text-[#28252D]/60 focus:outline-none focus:border-[#5F4A8B] resize-none"
                   />
                   <button
                     type="button"
                     onClick={handleSendCandidateTurn}
                     disabled={!draftAnswer.trim() || interviewerStatus === "thinking"}
-                    className="h-10 px-4 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] disabled:opacity-45 transition cursor-pointer flex items-center gap-1.5 shrink-0"
+                    className="h-10 px-4 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] disabled:opacity-45 transition cursor-pointer flex items-center gap-1.5 shrink-0"
                   >
                     <Send size={13} />
                     <span>Reply</span>
@@ -973,14 +973,14 @@ export function OneOnOneInterviewRoom({
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${
                       isRecordingMic
                         ? "bg-rose-600 text-white animate-pulse"
-                        : "bg-white border border-[#E9E2FF] text-[#6941F5] hover:bg-[#F0ECFF]"
+                        : "bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] hover:bg-[#E8DFF0]"
                     }`}
                   >
                     {isRecordingMic ? <MicOff size={13} /> : <Mic size={13} />}
                     <span>{isRecordingMic ? "Listening... Click to Pause" : "Speak via Mic"}</span>
                   </button>
 
-                  <span className="text-[10px] font-mono text-[#51607A]">
+                  <span className="text-[10px] font-mono text-[#575163]">
                     Enter to reply · Confidential HR scoring at end
                   </span>
                 </div>

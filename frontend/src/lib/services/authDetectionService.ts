@@ -1,9 +1,9 @@
-/**
- * HYREVIX Intelligent Progressive Identity & Account Type Detection
- * Determines whether an email belongs to a Normal User, Enterprise/Institutional, or Administrator.
+﻿/**
+ * Hirevix. Intelligent Progressive Identity & Account Type Detection
+ * Determines whether an email belongs to a Candidate User or Administrator.
  */
 
-export type AccountType = "USER" | "ADMIN" | "ENTERPRISE";
+export type AccountType = "USER" | "ADMIN";
 
 export interface AccountDetectionResult {
   email: string;
@@ -19,23 +19,12 @@ export interface AccountDetectionResult {
 
 const KNOWN_ADMIN_EMAILS = new Set([
   "zevkapilrc@gmail.com",
-  "admin@hyrevix.com",
-  "admin@hyrevix.ai",
-  "superadmin@hyrevix.com",
-]);
-
-const GENERIC_EMAIL_PROVIDERS = new Set([
-  "gmail.com",
-  "yahoo.com",
-  "hotmail.com",
-  "outlook.com",
-  "icloud.com",
-  "proton.me",
-  "protonmail.com",
-  "aol.com",
-  "zoho.com",
-  "mail.com",
-  "gmx.com",
+  "sarikakrishnan08@gmail.com",
+  "admin@hirevix.com",
+  "finance@hirevix.com",
+  "admin@hirevix.com",
+  "admin@hirevix.ai",
+  "superadmin@hirevix.com",
 ]);
 
 /**
@@ -46,41 +35,19 @@ export function detectAccountClientSide(rawEmail: string): AccountDetectionResul
   const domain = email.includes("@") ? email.split("@")[1] : "";
 
   // 1. Check Administrator whitelist / prefix
-  if (KNOWN_ADMIN_EMAILS.has(email) || (domain.endsWith("hyrevix.com") && email.startsWith("admin"))) {
+  if (KNOWN_ADMIN_EMAILS.has(email) || (domain.endsWith("hirevix.com") && email.startsWith("admin"))) {
     return {
       email,
       accountType: "ADMIN",
       domain,
-      organizationName: "HYREVIX Global Control Center",
+      organizationName: "Hirevix. Global Control Center",
       requiresSso: false,
       authMethods: ["password", "totp"],
       redirectTarget: "/admin",
     };
   }
 
-  // 2. Check Enterprise / University / Corporate domain
-  const isGeneric = GENERIC_EMAIL_PROVIDERS.has(domain);
-  const isEdu = domain.endsWith(".edu") || domain.endsWith(".ac.in") || domain.endsWith(".edu.in") || domain.endsWith(".org");
-  const isWork = Boolean(domain && !isGeneric && domain.includes("."));
-
-  if (isEdu || isWork) {
-    const rawOrg = domain.split(".")[0];
-    const orgFormatted = rawOrg.charAt(0).toUpperCase() + rawOrg.slice(1);
-    const orgName = isEdu ? `${orgFormatted} Institution Workspace` : `${orgFormatted} Enterprise Workspace`;
-
-    return {
-      email,
-      accountType: "ENTERPRISE",
-      domain,
-      organizationName: orgName,
-      requiresSso: true,
-      ssoProvider: domain.includes("microsoft") ? "microsoft" : domain.includes("google") ? "google" : "saml",
-      authMethods: ["sso", "microsoft", "google", "password"],
-      redirectTarget: isEdu ? "/institution" : "/enterprise",
-    };
-  }
-
-  // 3. Normal User personal workspace
+  // 2. Standard Candidate User workspace
   return {
     email,
     accountType: "USER",

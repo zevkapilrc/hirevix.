@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -16,7 +16,7 @@ import {
 
 export default function HomepageResumeBuilderShowcase() {
   const [activeStep, setActiveStep] = useState(2); // 0-indexed: "Improve content with AI"
-  const [selectedColor, setSelectedColor] = useState("#102844");
+  const [selectedColor, setSelectedColor] = useState("#000000");
   const [selectedFont, setSelectedFont] = useState("Inter");
 
   const steps = [
@@ -48,16 +48,16 @@ export default function HomepageResumeBuilderShowcase() {
   ];
 
   const colorPalette = [
-    { name: "Plum", hex: "#102844" },
-    { name: "Deep Ink", hex: "#1B1535" },
-    { name: "Sage", hex: "#6B6585" },
+    { name: "Plum", hex: "#000000" },
+    { name: "Deep Ink", hex: "#000000" },
+    { name: "Sage", hex: "#575163" },
     { name: "Brass", hex: "#B39A72" },
     { name: "Teal", hex: "#0D9488" },
-    { name: "Slate", hex: "#334155" },
+    { name: "Slate", hex: "#28252D" },
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-white border-b border-[#E6E4E0]/80">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[#E6E4E0]/80">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}
@@ -76,7 +76,7 @@ export default function HomepageResumeBuilderShowcase() {
         {/* 2-Column Split: Steps on Left, Editor Workspace Mockup on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          {/* ── LEFT: Interactive 5-Step List ── */}
+          {/* â”€â”€ LEFT: Interactive 5-Step List â”€â”€ */}
           <div className="lg:col-span-5 space-y-3">
             {steps.map((step, idx) => {
               const isActive = activeStep === idx;
@@ -88,7 +88,7 @@ export default function HomepageResumeBuilderShowcase() {
                   className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-200 cursor-pointer ${
                     isActive
                       ? "bg-[var(--hx-primary-soft)] border-[var(--hx-primary-border)] shadow-xs"
-                      : "bg-white border-[var(--hx-border)] hover:bg-[var(--hx-bg-alt)]"
+                      : "bg-[#FFFFFF] border-[var(--hx-border)] hover:bg-[var(--hx-bg-alt)]"
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
@@ -129,9 +129,9 @@ export default function HomepageResumeBuilderShowcase() {
             </div>
           </div>
 
-          {/* ── RIGHT: Realistic Resume Editor Visualization ── */}
+          {/* â”€â”€ RIGHT: Realistic Resume Editor Visualization â”€â”€ */}
           <div className="lg:col-span-7">
-            <div className="bg-[#FAFAF8] rounded-2xl border border-[#E6E4E0] p-4 sm:p-6 shadow-xl">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E4E0] p-4 sm:p-6 shadow-xl">
               
               {/* Workspace Mini-Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[var(--hx-border)]">
@@ -146,7 +146,7 @@ export default function HomepageResumeBuilderShowcase() {
                 <div className="flex items-center gap-2">
                   <Link
                     href="/resume/builder"
-                    className="no-underline px-2.5 py-1 rounded-lg bg-white border border-[var(--hx-border)] text-[11px] font-semibold text-[var(--hx-text)] flex items-center gap-1 shadow-2xs hover:bg-[var(--hx-bg-alt)] hover:text-[var(--hx-primary)] transition-colors"
+                    className="no-underline px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[var(--hx-border)] text-[11px] font-semibold text-[var(--hx-text)] flex items-center gap-1 shadow-2xs hover:bg-[var(--hx-bg-alt)] hover:text-[var(--hx-primary)] transition-colors"
                   >
                     <Download size={12} className="text-[var(--hx-primary)]" />
                     <span>Export PDF</span>
@@ -158,7 +158,7 @@ export default function HomepageResumeBuilderShowcase() {
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
                 
                 {/* Left Mini Controls Panel (4 cols) */}
-                <div className="md:col-span-4 space-y-3.5 text-left text-xs bg-white rounded-xl border border-[var(--hx-border)] p-3.5">
+                <div className="md:col-span-4 space-y-3.5 text-left text-xs bg-[#FFFFFF] rounded-xl border border-[var(--hx-border)] p-3.5">
                   {/* Theme Accent Picker */}
                   <div>
                     <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--hx-text-muted)] block mb-2 flex items-center gap-1">
@@ -196,7 +196,7 @@ export default function HomepageResumeBuilderShowcase() {
                           className={`px-2 py-1 rounded text-center font-medium border ${
                             selectedFont === f
                               ? "bg-[var(--hx-primary-soft)] text-[var(--hx-primary)] border-[var(--hx-primary-border)]"
-                              : "bg-white text-[var(--hx-text-2)] border-[var(--hx-border)] hover:bg-[var(--hx-bg-alt)]"
+                              : "bg-[#FFFFFF] text-[var(--hx-text-2)] border-[var(--hx-border)] hover:bg-[var(--hx-bg-alt)]"
                           }`}
                         >
                           {f}
@@ -218,7 +218,7 @@ export default function HomepageResumeBuilderShowcase() {
                 </div>
 
                 {/* Right Mini Live Preview (8 cols) */}
-                <div className="md:col-span-8 bg-white rounded-xl border border-[#E6E4E0] p-4 text-left shadow-2xs">
+                <div className="md:col-span-8 bg-[#FFFFFF] rounded-xl border border-[#E6E4E0] p-4 text-left shadow-2xs">
                   
                   {/* Resume Header with dynamic color accent */}
                   <div className="border-b pb-3 mb-3" style={{ borderColor: `${selectedColor}33` }}>
@@ -228,11 +228,11 @@ export default function HomepageResumeBuilderShowcase() {
                           className="text-sm font-bold tracking-tight"
                           style={{ color: selectedColor, fontFamily: selectedFont === "Merriweather" || selectedFont === "Georgia" ? "serif" : "sans-serif" }}
                         >
-                          Alex Morgan
+                          Elsa
                         </h4>
-                        <p className="text-[10px] font-semibold text-slate-700">Senior Product Engineer</p>
+                        <p className="text-[10px] font-semibold text-[#575163]">Senior Product Engineer</p>
                       </div>
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-emerald-50 text-[#16A34A] border border-emerald-200">
+                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-[#ECF5F0] text-[#16A34A] border border-[#CBE3D6]">
                         ATS: 98%
                       </span>
                     </div>
@@ -249,23 +249,23 @@ export default function HomepageResumeBuilderShowcase() {
                         Experience
                       </div>
                       <div className="border-l-2 pl-2" style={{ borderColor: selectedColor }}>
-                        <div className="font-semibold text-slate-900">Lead Frontend Architect</div>
-                        <div className="text-[9px] text-slate-500">Stripe Labs · 2022 - Present</div>
-                        <p className="text-[9px] text-slate-600 mt-0.5 leading-tight">
+                        <div className="font-semibold text-[#28252D]">Lead Frontend Architect</div>
+                        <div className="text-[9px] text-[#7E778B]">Stripe Labs Â· 2022 - Present</div>
+                        <p className="text-[9px] text-[#7E778B] mt-0.5 leading-tight">
                           Engineered micro-frontend pipeline accelerating deploy velocity by 42%.
                         </p>
                       </div>
-                      <div className="border-l-2 pl-2 border-slate-200">
-                        <div className="font-semibold text-slate-900">Senior Software Engineer</div>
-                        <div className="text-[9px] text-slate-500">Flipkart · 2020 - 2022</div>
-                        <p className="text-[9px] text-slate-600 mt-0.5 leading-tight">
+                      <div className="border-l-2 pl-2 border-[#E6E1EC]">
+                        <div className="font-semibold text-[#28252D]">Senior Software Engineer</div>
+                        <div className="text-[9px] text-[#7E778B]">Flipkart Â· 2020 - 2022</div>
+                        <p className="text-[9px] text-[#7E778B] mt-0.5 leading-tight">
                           Optimized mobile checkout funnel driving 18% higher conversion.
                         </p>
                       </div>
                     </div>
 
                     {/* Right Rail (35%) */}
-                    <div className="col-span-4 space-y-2.5 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                    <div className="col-span-4 space-y-2.5 bg-[#FFFFFF] p-2 rounded-lg border border-[#E6E1EC]">
                       <div>
                         <div
                           className="font-mono text-[9px] font-bold uppercase tracking-wider"
@@ -275,22 +275,22 @@ export default function HomepageResumeBuilderShowcase() {
                         </div>
                         <div className="flex flex-wrap gap-1 mt-1">
                           {["TypeScript", "React", "GraphQL", "Next.js", "Docker"].map((s) => (
-                            <span key={s} className="px-1 py-0.5 bg-white text-[8px] rounded border border-slate-200 text-slate-700">
+                            <span key={s} className="px-1 py-0.5 bg-[#FFFFFF] text-[8px] rounded border border-[#E6E1EC] text-[#575163]">
                               {s}
                             </span>
                           ))}
                         </div>
                       </div>
 
-                      <div className="pt-1.5 border-t border-slate-200">
+                      <div className="pt-1.5 border-t border-[#E6E1EC]">
                         <div
                           className="font-mono text-[9px] font-bold uppercase tracking-wider"
                           style={{ color: selectedColor }}
                         >
                           Education
                         </div>
-                        <div className="text-[9px] font-semibold text-slate-800 mt-0.5">B.Tech Computer Science</div>
-                        <div className="text-[8px] text-slate-500">IIT Madras · 2016-2020</div>
+                        <div className="text-[9px] font-semibold text-[#575163] mt-0.5">B.Tech Computer Science</div>
+                        <div className="text-[8px] text-[#7E778B]">IIT Madras Â· 2016-2020</div>
                       </div>
                     </div>
                   </div>

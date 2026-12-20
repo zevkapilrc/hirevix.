@@ -15,7 +15,7 @@ export const EnterpriseBadge: React.FC<EnterpriseBadgeProps> = ({
   ...props
 }) => {
   const variantStyles = {
-    brand: "bg-[#6941F5]/10 text-[#17143F] border border-[#6941F5]/20",
+    brand: "bg-[#5F4A8B]/10 text-white border border-[#5F4A8B]/20",
     success: "bg-[#16805C]/10 text-[#16805C] border border-[#16805C]/20",
     warning: "bg-[#B7791F]/10 text-[#B7791F] border border-[#B7791F]/20",
     danger: "bg-[#DC2626]/10 text-[#DC2626] border border-[#DC2626]/20",

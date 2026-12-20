@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -43,20 +43,20 @@ export default function ScrollExpandShowcase() {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-[0.14em] bg-[#7A1E3A]/20 border border-[#7A1E3A]/40 text-[#EBC3D2]">
             <Sparkles size={13} className="text-[#AA3B5D]" />
-            <span>THE HYREVIX INTELLIGENCE ENGINE</span>
+            <span>THE Hirevix. INTELLIGENCE ENGINE</span>
           </div>
 
           {/* Main Title */}
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-display leading-[1.1]">
             Your resume is{" "}
-            <span className="bg-gradient-to-r from-white via-slate-200 to-[#EBC3D2] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#FFFFFF] via-slate-200 to-[#EBC3D2] bg-clip-text text-transparent">
               only the beginning.
             </span>
           </h2>
 
           {/* Description */}
-          <p className="text-sm sm:text-base lg:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Hyrevix turns your resume into a complete career intelligence profile -
+          <p className="text-sm sm:text-base lg:text-lg text-[#7E778B] max-w-2xl mx-auto leading-relaxed">
+            Hirevix. turns your resume into a complete career intelligence profile -
             revealing your strengths, identifying gaps, matching opportunities,
             and showing you exactly what to do next.
           </p>
@@ -66,7 +66,7 @@ export default function ScrollExpandShowcase() {
         <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-white/[0.1] bg-[#121216]/80 shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
           <ScrollExpand
             src="/images/hirevix-intelligence-dashboard.webp"
-            alt="Hyrevix Resume Intelligence Dashboard"
+            alt="Hirevix. Resume Intelligence Dashboard"
             title="Your career, intelligently analyzed"
             scrollHint="Scroll to explore"
             useWindowScroll={true}
@@ -80,7 +80,7 @@ export default function ScrollExpandShowcase() {
             overlayScrim={0.55}
           >
             <div className="max-w-3xl mx-auto space-y-5 px-4 sm:px-6 text-center">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.14em] bg-[#7A1E3A]/80 border border-[#EBC3D2]/30 text-[#F7E7ED] backdrop-blur-md shadow-lg">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.14em] bg-[#7A1E3A]/80 border border-[#EBC3D2]/30 text-[#F7E7ED]  shadow-lg">
                 <ShieldCheck size={14} className="text-[#EBC3D2]" />
                 <span>Executive Career Operating System</span>
               </div>
@@ -89,8 +89,8 @@ export default function ScrollExpandShowcase() {
                 Your resume is only the beginning.
               </h2>
 
-              <p className="text-xs sm:text-sm md:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
-                Hyrevix transforms your resume into actionable career intelligence -
+              <p className="text-xs sm:text-sm md:text-base text-[#28252D] max-w-2xl mx-auto leading-relaxed drop-shadow">
+                Hirevix. transforms your resume into actionable career intelligence -
                 from ATS optimization and skill analysis to job matching,
                 interview preparation, and personalized growth.
               </p>
@@ -100,7 +100,7 @@ export default function ScrollExpandShowcase() {
                 {CAPABILITIES.map((cap) => (
                   <span
                     key={cap.label}
-                    className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-black/70 border border-white/15 text-slate-200 backdrop-blur-md shadow-sm"
+                    className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-black/70 border border-white/15 text-[#28252D]  shadow-sm"
                   >
                     {cap.label}
                   </span>
@@ -122,7 +122,7 @@ export default function ScrollExpandShowcase() {
             <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-white">
               One resume. A complete career intelligence system.
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+            <p className="text-xs sm:text-sm text-[#7E778B] max-w-xl mx-auto">
               Seamlessly connected modules designed to give candidates an unfair advantage at every stage.
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function ScrollExpandShowcase() {
                       {item.label}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed pl-11">
+                  <p className="text-xs text-[#7E778B] leading-relaxed pl-11">
                     {item.desc}
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export default function ScrollExpandShowcase() {
               href="/resume-ai"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#7A1E3A] via-[#922447] to-[#AA3B5D] hover:opacity-95 shadow-lg shadow-[#7A1E3A]/25 transition-all no-underline group"
             >
-              <span>Analyze Your Resume With Hyrevix Engine</span>
+              <span>Analyze Your Resume With Hirevix. Engine</span>
               <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>

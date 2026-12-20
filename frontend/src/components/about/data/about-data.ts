@@ -1,4 +1,4 @@
-import {
+﻿import {
   FileText,
   Target,
   Globe,
@@ -275,38 +275,6 @@ export const AUDIENCE_PILLARS: AudiencePillar[] = [
     ctaText: "Start Free Analysis",
     ctaHref: "/resume-ai",
   },
-  {
-    id: "institutions",
-    title: "For institutions",
-    subtitle: "Universities & Bootcamps",
-    icon: UniversityIcon,
-    headline: "Empower student cohorts with measurable placement readiness.",
-    description: "Equip career centers and departments with real-time analytics on cohort skill distribution, industry alignment, and placement preparedness before hiring seasons begin.",
-    features: [
-      "Cohort-wide skill gap analytics & curriculum feedback",
-      "Automated ATS resume quality standardization",
-      "Scalable AI mock interview screening for all students",
-      "Placement readiness tracking across departments",
-    ],
-    ctaText: "Explore Institution OS",
-    ctaHref: "/institution",
-  },
-  {
-    id: "enterprises",
-    title: "For enterprises",
-    subtitle: "Talent Teams & Organizations",
-    icon: Building,
-    headline: "Understand workforce skills and match internal talent to opportunities.",
-    description: "Map organizational skill inventory, identify talent mobility pathways, and structure upskilling programs to prepare your workforce for evolving technological demands.",
-    features: [
-      "Structured internal skill taxonomy mapping",
-      "Internal mobility & role transition simulations",
-      "Candidate benchmark evaluations for hiring teams",
-      "Enterprise-grade security and confidential processing",
-    ],
-    ctaText: "Enterprise Solutions",
-    ctaHref: "/contact",
-  },
 ];
 
 export interface Principle {
@@ -321,7 +289,7 @@ export const CORE_PRINCIPLES: Principle[] = [
     number: "01",
     title: "Evidence over Invention",
     statement: "AI should highlight your real achievements - never fabricate experience.",
-    description: "We believe in honest, evidence-grounded career intelligence. Hyrevix extracts and sharpens the value of what you have actually built, rather than hallucinating false qualifications.",
+    description: "We believe in honest, evidence-grounded career intelligence. Hirevix. extracts and sharpens the value of what you have actually built, rather than hallucinating false qualifications.",
   },
   {
     number: "02",
@@ -333,7 +301,7 @@ export const CORE_PRINCIPLES: Principle[] = [
     number: "03",
     title: "Action over Overload",
     statement: "Knowing what you lack is useless without a structured plan to fix it.",
-    description: "Instead of generic feedback, Hyrevix provides step-by-step milestones, curated resources, and keystone projects to bridge every identified gap.",
+    description: "Instead of generic feedback, Hirevix. provides step-by-step milestones, curated resources, and keystone projects to bridge every identified gap.",
   },
   {
     number: "04",

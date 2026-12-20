@@ -69,7 +69,7 @@ export function InterviewQuizCenter({
     setQuizCompleted(false);
 
     try {
-      const res = await fetch(`http://localhost:8000/interview/quiz?mode=${mode}&count=5`);
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/quiz?mode=${mode}&count=5`);
       if (res.ok) {
         const json = await res.json();
         setQuestions(json.quizzes || []);
@@ -121,9 +121,9 @@ export function InterviewQuizCenter({
   // ── 1. MODE SELECTION SCREEN ─────────────────────────────────────
   if (!quizStarted) {
     return (
-      <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#172B45]">
+      <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#28252D]">
         <div>
-          <h2 className="text-[20px] font-black text-[#172B45] tracking-tight">Interview Quiz Center</h2>
+          <h2 className="text-[20px] font-black text-[#28252D] tracking-tight">Interview Quiz Center</h2>
           <p className="text-[13px] text-[#536174] mt-0.5">
             Test interview concepts, situational judgment, and technical frameworks with instant explanations.
           </p>
@@ -136,7 +136,7 @@ export function InterviewQuizCenter({
               <div
                 key={mode.id}
                 onClick={() => startQuiz(mode.id)}
-                className="p-5 bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] hover:border-[#147D7E]/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+                className="p-5 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] hover:border-[#147D7E]/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -148,7 +148,7 @@ export function InterviewQuizCenter({
                     </span>
                   </div>
 
-                  <h3 className="text-[14px] font-extrabold text-[#172B45] group-hover:text-[#147D7E] transition-colors">
+                  <h3 className="text-[14px] font-extrabold text-[#28252D] group-hover:text-[#147D7E] transition-colors">
                     {mode.label}
                   </h3>
                   <p className="text-[12px] text-[#536174] mt-1 leading-relaxed">
@@ -156,7 +156,7 @@ export function InterviewQuizCenter({
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-4 mt-3 border-t border-[#E5EAF1]/60 text-[12px] font-bold text-[#147D7E]">
+                <div className="flex items-center justify-between pt-4 mt-3 border-t border-[#E6E1EC]/60 text-[12px] font-bold text-[#147D7E]">
                   <span>Start Quiz</span>
                   <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -174,21 +174,21 @@ export function InterviewQuizCenter({
     const pct = Math.round((score / Math.max(1, totalQ)) * 100);
 
     return (
-      <div className="max-w-2xl mx-auto bg-[#FFFFFF] p-6 sm:p-8 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-6 text-[#172B45]">
-        <div className="flex items-center justify-between pb-4 border-b border-[#E5EAF1]">
+      <div className="max-w-2xl mx-auto bg-[#FFFFFF] p-6 sm:p-8 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-6 text-[#28252D]">
+        <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC]">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#147D7E]">Quiz Complete</span>
-            <h2 className="text-[20px] font-black text-[#172B45]">Performance Summary</h2>
+            <h2 className="text-[20px] font-black text-[#28252D]">Performance Summary</h2>
           </div>
           <div className="w-12 h-12 rounded-xl bg-[#147D7E]/10 text-[#147D7E] flex items-center justify-center font-black text-[18px]">
             {score}/{totalQ}
           </div>
         </div>
 
-        <div className="p-4 bg-[#F4F6F9] rounded-xl border border-[#E5EAF1] flex items-center justify-between">
+        <div className="p-4 bg-[#F7F5F2] rounded-xl border border-[#E6E1EC] flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold text-[#536174] uppercase">Accuracy Rate</span>
-            <div className="text-[24px] font-black text-[#172B45]">{pct}%</div>
+            <div className="text-[24px] font-black text-[#28252D]">{pct}%</div>
           </div>
           <span className={`text-[12px] font-bold px-3 py-1 rounded-full ${
             pct >= 80 ? "bg-[#18794E]/15 text-[#18794E]" : "bg-[#B7791F]/15 text-[#B7791F]"
@@ -201,7 +201,7 @@ export function InterviewQuizCenter({
         <div className="flex items-center justify-between pt-2">
           <button
             onClick={() => setQuizStarted(false)}
-            className="px-4 py-2 rounded-xl bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#172B45] text-[12px] font-bold border border-[#E5EAF1] flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#28252D] text-[12px] font-bold border border-[#E6E1EC] flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <RotateCcw size={13} />
             <span>Choose Another Quiz</span>
@@ -223,9 +223,9 @@ export function InterviewQuizCenter({
   if (!currentQ) return null;
 
   return (
-    <div className="max-w-3xl mx-auto flex flex-col gap-5 text-[#172B45]">
+    <div className="max-w-3xl mx-auto flex flex-col gap-5 text-[#28252D]">
       {/* Top Question Step & Category */}
-      <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#E5EAF1] shadow-sm flex items-center justify-between">
+      <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#E6E1EC] shadow-sm flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-[12px] font-bold bg-[#147D7E]/10 text-[#147D7E] px-2.5 py-0.5 rounded-md border border-[#147D7E]/20">
             {currentQ.category}
@@ -234,13 +234,13 @@ export function InterviewQuizCenter({
         </div>
 
         <div className="text-[12px] font-bold text-[#536174]">
-          Question <strong className="text-[#172B45]">{currentQIndex + 1}</strong> of {questions.length}
+          Question <strong className="text-[#28252D]">{currentQIndex + 1}</strong> of {questions.length}
         </div>
       </div>
 
       {/* Question Statement */}
-      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
-        <h3 className="text-[16px] sm:text-[18px] font-bold text-[#172B45] leading-relaxed">
+      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
+        <h3 className="text-[16px] sm:text-[18px] font-bold text-[#28252D] leading-relaxed">
           {currentQ.question}
         </h3>
 
@@ -251,7 +251,7 @@ export function InterviewQuizCenter({
             const isCorrect = isAnswerSubmitted && opt.id === currentQ.correctOption;
             const isWrongSelected = isAnswerSubmitted && isSelected && !isCorrect;
 
-            let borderClass = "border-[#E5EAF1] hover:border-[#147D7E]/40 bg-[#F4F6F9]";
+            let borderClass = "border-[#E6E1EC] hover:border-[#147D7E]/40 bg-[#F7F5F2]";
             if (isSelected && !isAnswerSubmitted) {
               borderClass = "border-[#147D7E] bg-[#147D7E]/5 text-[#147D7E] font-bold";
             } else if (isCorrect) {
@@ -274,7 +274,7 @@ export function InterviewQuizCenter({
                       ? "bg-[#B42318] text-white"
                       : isSelected
                       ? "bg-[#147D7E] text-white"
-                      : "bg-[#FFFFFF] border border-[#E5EAF1] text-[#536174]"
+                      : "bg-[#FFFFFF] border border-[#E6E1EC] text-[#536174]"
                   }`}>
                     {opt.id}
                   </div>
@@ -301,7 +301,7 @@ export function InterviewQuizCenter({
           ) : (
             <button
               onClick={handleNextQuestion}
-              className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-[13px] font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-[13px] font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
             >
               <span>{currentQIndex < questions.length - 1 ? "Next Question" : "View Final Score"}</span>
               <ArrowRight size={14} />
@@ -315,7 +315,7 @@ export function InterviewQuizCenter({
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4 text-[13px]"
+          className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4 text-[13px]"
         >
           {/* Explanation Header */}
           <div className="flex items-center gap-2">
@@ -331,11 +331,11 @@ export function InterviewQuizCenter({
           </div>
 
           {/* Why Correct Works */}
-          <div className="p-3.5 bg-[#F4F6F9] rounded-xl border border-[#E5EAF1]">
+          <div className="p-3.5 bg-[#F7F5F2] rounded-xl border border-[#E6E1EC]">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#147D7E] block mb-1">
               Why the correct answer works:
             </span>
-            <p className="leading-relaxed text-[#172B45]">{currentQ.explanation}</p>
+            <p className="leading-relaxed text-[#28252D]">{currentQ.explanation}</p>
           </div>
 
           {/* Why Other Alternatives Are Weaker */}
@@ -346,8 +346,8 @@ export function InterviewQuizCenter({
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px]">
                 {Object.entries(currentQ.whyOthersWeaker).map(([key, reason]) => (
-                  <div key={key} className="p-2.5 bg-[#F4F6F9] rounded-lg border border-[#E5EAF1]">
-                    <strong className="text-[#17143F]">Option {key}:</strong> {reason}
+                  <div key={key} className="p-2.5 bg-[#F7F5F2] rounded-lg border border-[#E6E1EC]">
+                    <strong className="text-[#28252D]">Option {key}:</strong> {reason}
                   </div>
                 ))}
               </div>

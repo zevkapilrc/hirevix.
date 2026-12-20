@@ -1,213 +1,408 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   HIREVIX — SIGNATURE DESIGN TOKENS
-   Clean Editorial Surfaces · Varied Semantic Accents · Purple Important CTAs (#8064D8)
-   WCAG AA Compliant · Light & Dark Native
+   HIREVIX — ROYAL PURPLE & BUTTER CREAM SAAS DESIGN SYSTEM (v8.0)
+   PRIMARY BRAND PURPLE: #6D44B8 · DEEP PURPLE: #5B34A3 · SOFT PURPLE: #8561C9
+   SIGNATURE BUTTER CREAM: #FEF8D4 · LAVENDER TINT: #EEE8FA
+   PURE WHITE: #FFFFFF · WARM NEUTRAL: #F7F5F2 · SOFT CHARCOAL: #28252D
+   Semantic: Success #247A57 · Warning #9C6B21 · Error #B34040 · Info #4D5E8C
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── 1. Primary Action Button Signature (#8064D8) ─────────── */
-  --lavender-400:     #9B82E6;
-  --lavender-500:     #8064D8;  /* IMPORTANT ACTION BUTTONS ONLY */
-  --lavender-600:     #6C4EC7;  /* BUTTON HOVER / PRESSED */
-  --lavender-700:     #583DB2;
-  --lavender-800:     #0F172A;
-  --lavender-soft:    #F8FAFC;
+  color-scheme: light;
 
-  --violet-500:       #8064D8;
-  --violet-600:       #6C4EC7;
-  --violet-700:       #2563EB;  /* Cobalt link ink */
-  --violet-800:       #0F172A;
-  --color-primary:    #8064D8;
-  --color-primary-hover: #6C4EC7;
+  /* ── 1. Royal Muted Purple & Signature Butter Cream Spectrum ──────── */
+  --brand-purple:         #6D44B8;
+  --brand-purple-deep:    #5B34A3;
+  --brand-purple-soft:    #8561C9;
+  --brand-lavender-tint:  #EEE8FA;
+  --brand-lavender-wash:  #F3EEF8;
+  --brand-butter-cream:   #FEF8D4;
+  --brand-butter-border:  #EDE3AE;
+  --brand-butter-ink:     #4A3D18;
 
-  /* ── 2. Crisp Obsidian Slate Ink Ladder ────────────────────── */
-  --ink-950:          #0F172A;  /* Crisp Midnight Slate Headings */
-  --ink-900:          #1E293B;  /* Primary Ink */
-  --ink-700:          #475569;  /* Body / Editorial Copy */
-  --ink-500:          #64748B;  /* Secondary / Meta Labels */
-  --ink-300:          #94A3B8;  /* Muted / Placeholders */
-  --color-ink:        var(--ink-950);
-  --color-muted:      var(--ink-500);
+  --deep-aubergine:       #6D44B8;
+  --aubergine-hover:      #5B34A3;
+  --aubergine-active:     #392A59;
+  --aubergine-velvet:     #2D2147;
+  --brand-tint:           #EEE8FA;
+  --brand-subtle:         #D9CEE6;
+  --brand-wine:           #6D44B8;
+  --brand-wine-soft:      #F3EEF8;
+  --brand-champagne:      #FEF8D4;
+  --brand-champagne-light:#FEF8D4;
+  --brand-champagne-soft: #FEF8D4;
+  --brand-champagne-ink:  #5B34A3;
+  --warm-ivory:           #F7F5F2;
+  --soft-rose:            #EEE8FA;
+  --soft-rose-wash:       #F3EEF8;
+  --warm-charcoal:        #28252D;
+  --accent-emerald:       #247A57;
+  --accent-sapphire:      #4D5E8C;
+  --accent-plum:          #8561C9;
+  --accent-teal:          #6D44B8;
 
-  /* ── 3. Neutral Gallery Surface Ladder ────────────────────── */
-  --lav-50:           #F8FAFC;  /* Crisp Alabaster Surface */
-  --lav-100:          #F1F5F9;  /* Clean Neutral Tinted Canvas / Footer */
-  --lav-200:          #E2E8F0;  /* Crisp Slate Hairline */
-  --lav-300:          #CBD5E1;  /* Subtle Focus Border */
-  --charcoal-band:    #0F172A;  /* Deep Obsidian Slate Feature Band */
-  --color-bg:         #FFFFFF;
-  --color-surface:    #FFFFFF;
-  --color-soft:       #F8FAFC;
+  --color-primary:        #6D44B8;
+  --color-primary-hover:  #5B34A3;
+  --color-primary-active: #392A59;
+  --color-primary-soft:   #EEE8FA;
+  --color-primary-border: #D9CEE6;
 
-  /* ── 4. Borders ─────────────────────────────────────────────── */
-  --border-light:     #E2E8F0;
-  --border-dark:      rgba(255, 255, 255, 0.11);
-  --color-line:       var(--border-light);
+  /* Brand & Compatibility Scale Bindings */
+  --signature-burgundy:   #6D44B8;
+  --burgundy-hover:       #5B34A3;
+  --burgundy-active:      #392A59;
+  --burgundy-border:      #D9CEE6;
+  --muted-rose:           #7E778B;
+  --light-burgundy:       #EEE8FA;
 
-  /* ── 5. Semantic Telemetry Palette ─────────────────────────── */
-  --status-success:   #059669;
-  --status-warning:   #D97706;
-  --status-danger:    #E11D48;
-  --status-info:      #2563EB;
-  --color-success:    var(--status-success);
-  --color-warning:    var(--status-warning);
-  --color-danger:     var(--status-danger);
+  --wine-50:              #F7F5F2;
+  --wine-100:             #EEE8FA;
+  --wine-200:             #D9CEE6;
+  --wine-600:             #6D44B8;
+  --wine-700:             #5B34A3;
+  --wine-800:             #392A59;
+  --wine-900:             #28252D;
+  --wine-950:             #2D2147;
 
-  /* ── 6. Module Semantic Accents (Multi-Color Hierarchy) ──── */
-  --accent-resume:    #2563EB;  /* Cobalt Blue */
-  --accent-career:    #0D9488;  /* Teal Cyan */
-  --accent-interview: #E11D48;  /* Warm Rose Coral */
-  --accent-jobs:      #059669;  /* Emerald Mint */
-  --accent-learning:  #D97706;  /* Warm Amber Gold */
-  --accent-tools:     #0F172A;  /* Obsidian Slate */
-  --accent-peach:     #F59E0B;
+  --btn-primary-bg:       #6D44B8;
+  --btn-primary-hover:    #5B34A3;
+  --btn-primary-active:   #392A59;
+  --btn-primary-disabled: #DED7EA;
+  --btn-secondary-bg:     #FFFFFF;
+  --btn-secondary-hover:  #FEF8D4;
+  --btn-secondary-text:   #5B34A3;
+  --btn-danger-bg:        #B34040;
+  --btn-danger-text:      #FFFFFF;
 
-  /* ── 7. Soft Atmospheric Pastels ────────────────────────────── */
-  --tint-lavender:    #F8FAFC;
-  --tint-mint:        #ECFDF5;
-  --tint-peach:       #FFFBEB;
-  --tint-sky:         #EFF6FF;
+  /* Compatibility bindings routed to Purple, Butter Cream & Warm Neutral */
+  --midnight-black:       #F7F5F2;
+  --deep-black:           #EEE8FA;
+  --rich-black:           #6D44B8;
+  --elevated-surface:     #FFFFFF;
+  --wine-surface:         #EEE8FA;
+  --wine-surface-hover:   #D9CEE6;
+  --pure-white:           #FFFFFF;
+  --soft-white:           #FFFFFF;
+  --soft-ivory:           #F7F5F2;
+  --charcoal:             #28252D;
+  --neutral-grey:         #7E778B;
+  --hairline-border:      #E6E1EC;
 
-  /* ── 8. Legacy Variable Aliases (Button Accent Kept Isolated) ─ */
-  --primary-purple:       #8064D8;
-  --primary-purple-hover: #6C4EC7;
-  --primary-purple-tint:  #F1F5F9;
-  --primary-purple-deep:  #0F172A;
-  --primary-brand:        #8064D8;
-  --primary-action:       #8064D8;
-  --primary-hover:        #6C4EC7;
-  --brand-900:            #0F172A;
-  --brand-800:            #1E293B;
-  --brand-500:            #2563EB;
-  --brand-100:            var(--lav-100);
-  --brand-50:             var(--lav-50);
+  --lavender-400:         #8561C9;
+  --lavender-500:         #6D44B8;
+  --lavender-600:         #5B34A3;
+  --lavender-700:         #392A59;
+  --lavender-800:         #D9CEE6;
+  --lavender-soft:        #EEE8FA;
+  --lavender-border:      #E6E1EC;
 
-  --page:                 #FFFFFF;
+  --violet-500:           #8561C9;
+  --violet-600:           #6D44B8;
+  --violet-700:           #5B34A3;
+  --violet-800:           #392A59;
+  --primary-purple:       #6D44B8;
+  --primary-purple-hover: #5B34A3;
+  --primary-purple-tint:  #EEE8FA;
+  --primary-purple-deep:  #5B34A3;
+  --primary-brand:        #6D44B8;
+  --primary-action:       #6D44B8;
+  --primary-hover:        #5B34A3;
+  --primary-navy:         #6D44B8;
+  --brand-900:            #5B34A3;
+  --brand-800:            #6D44B8;
+  --brand-500:            #8561C9;
+  --brand-100:            #EEE8FA;
+  --brand-50:             #F3EEF8;
+  --selection:            #EEE8FA;
+  --focus-ring:           #6D44B8;
+  --focus-offset:         2px;
+  --link:                 #6D44B8;
+
+  /* ── 2. Soft Charcoal Ink Ladder ─────────────────── */
+  --ink-950:              #28252D;
+  --ink-900:              #28252D;
+  --ink-700:              #575163;
+  --ink-500:              #7E778B;
+  --ink-300:              #AEA7BA;
+  --color-ink:            #28252D;
+  --color-muted:          #7E778B;
+  --ink-primary:          #28252D;
+  --ink-secondary:        #575163;
+  --ink-muted:            #7E778B;
+  --primary-text:         #28252D;
+  --secondary-text:       #575163;
+  --muted-text:           #7E778B;
+  --ink:                  #28252D;
+  --muted:                #7E778B;
+  --disabled:             #AEA7BA;
+
+  /* ── 3. Warm Neutral, Butter Cream & Pure White Surface Ladder ───────────── */
+  --lav-50:               #FFFFFF;
+  --lav-100:              #F7F5F2;
+  --lav-200:              #EEE8FA;
+  --lav-300:              #D9CEE6;
+  --charcoal-band:        #EEE8FA;
+  --color-bg:             #F7F5F2;
+  --color-surface:        #FFFFFF;
+  --color-surface-alt:    #FEF8D4;
+  --color-soft:           #EEE8FA;
+  --color-deep:           #D9CEE6;
+
+  --page:                 #F7F5F2;
   --paper:                #FFFFFF;
+  --bg:                   #F7F5F2;
+  --bg-deep:              #EEE8FA;
+  --bg-alt:               #FEF8D4;
   --surface:              #FFFFFF;
-  --subtle:               #F8FAFC;
-  --secondary:            #F1F5F9;
-  --tinted:               #F8FAFC;
-  --line:                 #E2E8F0;
-  --border-default:       #E2E8F0;
-  --border-subtle:        #F1F5F9;
-  --border-strong:        #CBD5E1;
-  --border-lavender:      #E2E8F0;
+  --surface-2:            #F7F5F2;
+  --subtle:               #EEE8FA;
+  --secondary:            #F7F5F2;
+  --tinted:               #EEE8FA;
+  --text:                 #28252D;
+  --text-2:               #575163;
+  --text-3:               #7E778B;
 
-  --ink-primary:          var(--ink-950);
-  --ink-secondary:        var(--ink-700);
-  --ink-muted:            var(--ink-500);
-  --primary-text:         var(--ink-950);
-  --secondary-text:       var(--ink-500);
-  --muted-text:           var(--ink-500);
-  --ink:                  var(--ink-950);
-  --muted:                var(--ink-500);
+  /* ── 4. Hairline Borders ─────────────────────── */
+  --border-light:         #E6E1EC;
+  --border-dark:          #CFC7DC;
+  --color-line:           #E6E1EC;
+  --line:                 #E6E1EC;
+  --hairline:             #E6E1EC;
+  --border-default:       #E6E1EC;
+  --border-subtle:        #EFEBF5;
+  --border-strong:        #CFC7DC;
+  --border-lavender:      #EEE8FA;
 
-  --accent-ats:           var(--status-success);
+  --card-bg:              #FFFFFF;
+  --card-border:          #E6E1EC;
+  --card-shadow:          var(--shadow-level-1);
+  --card-shadow-hover:    var(--shadow-level-2);
+  --scrollbar-track:      #F7F5F2;
+  --scrollbar-thumb:      #CFC7DC;
+  --skeleton-bg:          #EEE8FA;
+  --skeleton-shimmer:     #F7F5F2;
+
+  /* ── 5. Unified --hx-* Workspace Tokens ───────── */
+  --hx-bg:                #F7F5F2;
+  --hx-bg-alt:            #EEE8FA;
+  --hx-bg-band:           #FEF8D4;
+  --hx-surface:           #FFFFFF;
+  --hx-card:              #FFFFFF;
+  --hx-nav-bg:            #FFFFFF;
+  --hx-nav-border:        #E6E1EC;
+  --hx-border:            #E6E1EC;
+  --hx-border-light:      #EFEBF5;
+  --hx-primary:           #6D44B8;
+  --hx-primary-active:    #5B34A3;
+  --hx-primary-soft:      #EEE8FA;
+  --hx-ai-soft:           #F3EEF8;
+  --hx-text:              #28252D;
+  --hx-text-2:            #575163;
+  --hx-text-muted:        #7E778B;
+  --hx-dark:              #5B34A3;
+  --hx-overlay:           rgba(40, 37, 45, 0.44);
+  --hx-success:           #247A57;
+  --hx-success-bg:        #E7F4EE;
+  --hx-warning:           #9C6B21;
+  --hx-warning-bg:        #FEF8D4;
+  --hx-error:             #B34040;
+  --hx-error-bg:          #FCEEEE;
+  --hx-info:              #4D5E8C;
+  --hx-info-bg:           #EDF1FA;
+  --hx-shadow-lg:         0 20px 44px -12px rgba(95, 74, 139, 0.16);
+
+  /* ── 6. Semantic Status & Badge Tokens ──────────────────────── */
+  --status-success:       #247A57;
+  --status-warning:       #9C6B21;
+  --status-danger:        #B34040;
+  --status-info:          #4D5E8C;
+  --color-success:        var(--status-success);
+  --color-warning:        var(--status-warning);
+  --color-danger:         var(--status-danger);
+  --accent-ats:           #6D44B8;
   --semantic-success:     var(--status-success);
-  --semantic-success-bg:  #ECFDF5;
+  --semantic-success-bg:  #E7F4EE;
   --semantic-warning:     var(--status-warning);
-  --semantic-warning-bg:  #FFFBEB;
+  --semantic-warning-bg:  #FEF8D4;
   --semantic-danger:      var(--status-danger);
-  --semantic-danger-bg:   #FFF1F2;
+  --semantic-danger-bg:   #FCEEEE;
   --semantic-info:        var(--status-info);
-  --semantic-info-bg:     #EFF6FF;
+  --semantic-info-bg:     #EDF1FA;
 
-  /* ── 9. Geometry & Radius ───────────────────────────────────── */
-  --radius-xs:        6px;
-  --radius-sm:        8px;
-  --radius-md:        10px;
-  --radius-lg:        14px;
-  --radius-xl:        16px;
-  --radius-2xl:       20px;
-  --radius-3xl:       24px;
+  --badge-bg:             #EEE8FA;
+  --badge-text:           #5B34A3;
+  --badge-pro-bg:         #6D44B8;
+  --badge-pro-text:       #FEF8D4;
+  --success:              var(--status-success);
+  --success-bg:           var(--semantic-success-bg);
+  --warning:              var(--status-warning);
+  --warning-bg:           var(--semantic-warning-bg);
+  --danger:               var(--status-danger);
+  --danger-bg:            var(--semantic-danger-bg);
+  --info:                 var(--status-info);
+  --info-bg:              var(--semantic-info-bg);
 
-  --radius-card:      16px;
-  --radius-modal:     20px;
-  --radius-button:    10px;
-  --radius-input:     8px;
-  --radius-pill:      9999px;
+  /* Feature Category Accents */
+  --accent-resume:        #6D44B8;
+  --accent-career:        #5B34A3;
+  --accent-interview:     #8561C9;
+  --accent-jobs:          #247A57;
+  --accent-learning:      #6D44B8;
+  --accent-tools:         #8561C9;
+  --accent-peach:         #4A3D18;
 
-  /* ── 10. Elevation & Clean Shadows ──────────────────────────── */
-  --shadow-xs:        0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-card:      0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px -12px rgba(15, 23, 42, 0.07);
-  --shadow-hover:     0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 18px 40px -12px rgba(15, 23, 42, 0.12);
-  --shadow-popover:   0 14px 36px -6px rgba(15, 23, 42, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
-  --shadow-a4:        0 20px 56px -14px rgba(15, 23, 42, 0.16), 0 6px 20px rgba(15, 23, 42, 0.06);
-  --shadow-spotlight: 0 0 70px -18px rgba(37, 99, 235, 0.18);
+  --tint-lavender:        #EEE8FA;
+  --tint-mint:            #F3EEF8;
+  --tint-amber:           #FEF8D4;
+  --tint-peach:           #FAF4DE;
+  --tint-sky:             #EDF1FA;
+  --tint-rose:            #F8EBEB;
 
-  /* ── 11. Motion & Typography ────────────────────────────────── */
-  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out:      cubic-bezier(0.65, 0, 0.35, 1);
-  --duration-micro:   150ms;
-  --duration-ui:      240ms;
-  --duration-reveal:  600ms;
-  --duration-ambient: 30s;
+  /* ── 7. Strict 8pt Grid + Unified Radius Scale ──────────────── */
+  --space-1:              4px;
+  --space-2:              8px;
+  --space-3:              12px;
+  --space-4:              16px;
+  --space-6:              24px;
+  --space-8:              32px;
+  --space-10:             40px;
+  --space-12:             48px;
+  --space-16:             64px;
+  --space-section:        88px;
+  --space-section-mobile: 56px;
+  --max-content:          1760px;
 
-  --font-display: var(--font-satoshi), 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: var(--font-satoshi), 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body:    var(--font-general-sans), 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-sans:    var(--font-general-sans), 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-ui:      var(--font-general-sans), 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-numeric: var(--font-general-sans), 'General Sans', sans-serif;
-  --font-numbers: var(--font-general-sans), 'General Sans', sans-serif;
-  --font-mono:    var(--font-geist-mono), 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --radius-xs:            6px;
+  --radius-sm:            8px;
+  --radius-md:            10px;
+  --radius-lg:            12px;
+  --radius-xl:            16px;
+  --radius-2xl:           16px;
+  --radius-3xl:           20px;
 
-  --font-jakarta: var(--font-heading);
-  --font-sora: var(--font-heading);
-  --font-inter: var(--font-body);
-  --font-dmsans: var(--font-body);
-  --font-spacegrotesk: var(--font-body);
-  --font-jetbrains-mono: var(--font-mono);
+  --radius-card:          12px;
+  --radius-modal:         16px;
+  --radius-button:        8px;
+  --radius-btn:           8px;
+  --radius-input:         8px;
+  --radius-pill:          9999px;
+  --radius-badge:         9999px;
 
-  --weight-light:     300;
-  --weight-normal:    400;
-  --weight-medium:    500;
-  --weight-semibold:  600;
-  --weight-bold:      700;
-  --weight-extrabold: 700;
-  --weight-black:     700;
+  /* ── 8. Subtle Forest-Tinted Elevation Shadows ──────────────── */
+  --shadow-level-1:       0 1px 2px rgba(49, 71, 58, 0.05), 0 1px 3px rgba(20, 31, 25, 0.04);
+  --shadow-level-2:       0 8px 24px -6px rgba(49, 71, 58, 0.10), 0 2px 6px -1px rgba(20, 31, 25, 0.05);
+  --shadow-level-3:       0 20px 44px -10px rgba(49, 71, 58, 0.14), 0 6px 14px -4px rgba(20, 31, 25, 0.05);
+  --shadow-soft:          var(--shadow-level-1);
+
+  --shadow-xs:            var(--shadow-level-1);
+  --shadow-card:          var(--shadow-level-1);
+  --shadow-hover:         var(--shadow-level-2);
+  --shadow-popover:       var(--shadow-level-3);
+  --shadow-a4:            0 18px 42px -12px rgba(49, 71, 58, 0.16), 0 4px 12px rgba(20, 31, 25, 0.06);
+  --shadow-spotlight:     var(--shadow-level-2);
+
+  /* ── 9. Modular Type Scale ──────────────────────────────────── */
+  --text-xs:              0.75rem;
+  --text-sm:              0.875rem;
+  --text-base:            1rem;
+  --text-lg:              1.125rem;
+  --text-caption:         0.75rem;
+  --text-display-sm:      1.75rem;
+  --text-display-md:      2.375rem;
+  --text-display-lg:      3.125rem;
+  --text-display-xl:      3.25rem;
+  --text-h1:              2.375rem;
+  --text-h2:              1.75rem;
+  --text-h3:              1.25rem;
+  --text-h4:              1rem;
+  --text-h5:              0.875rem;
+  --text-h6:              0.75rem;
+  --text-body:            0.9375rem;
+  --leading-display:      1.08;
+  --leading-heading:      1.15;
+  --leading-subhead:      1.3;
+  --leading-body:         1.6;
+  --tracking-display:     -0.025em;
+  --tracking-heading:     -0.02em;
+  --tracking-subhead:     -0.01em;
+  --max-text:             65ch;
+
+  /* ── 10. Motion & Permanent Global Typography System ──────────── */
+  --ease:                 cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:             cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:          cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro:       150ms;
+  --duration-ui:          200ms;
+  --duration-reveal:      420ms;
+  --duration-ambient:     30s;
+
+  /* Official Font-Family Stack Tokens (Bricolage Grotesque + Inter + Geist Mono) */
+  --font-family-display:   var(--font-bricolage-grotesque), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-family-heading:   var(--font-bricolage-grotesque), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-family-body:      var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-ui:        var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono:      var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Role-Specific Font-Family Tokens */
+  --font-hero-heading:     var(--font-family-display);
+  --font-page-heading:     var(--font-family-heading);
+  --font-section-heading:  var(--font-family-heading);
+  --font-body-text:        var(--font-family-body);
+  --font-button:           var(--font-family-ui);
+  --font-navigation:       var(--font-family-ui);
+  --font-dashboard-number: var(--font-family-ui);
+  --font-technical-label:  var(--font-family-mono);
+
+  /* Canonical Alias Tokens */
+  --font-display:          var(--font-family-display);
+  --font-heading:          var(--font-family-heading);
+  --font-body:             var(--font-family-body);
+  --font-sans:             var(--font-family-body);
+  --font-ui:               var(--font-family-ui);
+  --font-numeric:          var(--font-dashboard-number);
+  --font-numbers:          var(--font-dashboard-number);
+  --font-editorial:        var(--font-family-display);
+  --font-mono:             var(--font-family-mono);
+
+  /* Legacy Alias Tokens (locked to official typography identity) */
+  --font-jakarta:          var(--font-family-heading);
+  --font-sora:             var(--font-family-heading);
+  --font-satoshi:          var(--font-family-heading);
+  --font-general-sans:     var(--font-family-body);
+  --font-inter-ui:         var(--font-family-body);
+  --font-dmsans:           var(--font-family-body);
+  --font-spacegrotesk:     var(--font-family-body);
+  --font-jetbrains-mono:   var(--font-family-mono);
+
+  /* Official Permanent Role Font-Weight Tokens */
+  --font-weight-hero:             750;
+  --font-weight-page-heading:     700;
+  --font-weight-section-heading:  600;
+  --font-weight-body:             400;
+  --font-weight-button:           600;
+  --font-weight-navigation:       500;
+  --font-weight-dashboard-number: 600;
+  --font-weight-technical-label:  400;
+
+  --weight-light:         300;
+  --weight-normal:        400;
+  --weight-medium:        500;
+  --weight-semibold:      600;
+  --weight-bold:          700;
+  --weight-hero:          750;
+  --weight-extrabold:     750;
+  --weight-black:         750;
 }
 
-/* ── 12. DARK THEME OVERRIDES ──────────────────────────────────── */
-.dark {
-  --color-bg:         #110E1F;
-  --color-surface:    #19152E;
-  --color-deep:       #0B0914;
-  --color-soft:       #241E40;
-  --color-ink:        #F8FAFC;
-  --color-muted:      #A7A1C4;
-  --color-line:       rgba(255, 255, 255, 0.11);
+/* Force light architectural mist appearance across default routes */
+[data-theme="light"],
+:root {
+  color-scheme: light;
+}
 
-  --tint-lavender:    #251F47;
-  --tint-mint:        #0D2920;
-  --tint-peach:       #221D1A;
-  --tint-sky:         #172038;
-
-  --page:             var(--color-bg);
-  --paper:            var(--color-surface);
-  --surface:          var(--color-surface);
-  --subtle:           var(--color-soft);
-  --secondary:        var(--color-soft);
-  --tinted:           var(--color-surface);
-  --line:             var(--color-line);
-  --border-default:   var(--color-line);
-  --border-subtle:    var(--color-line);
-  --border-strong:    rgba(255, 255, 255, 0.18);
-  --border-lavender:  var(--color-line);
-
-  --ink-primary:      var(--color-ink);
-  --ink-secondary:    var(--color-muted);
-  --ink-muted:        var(--color-muted);
-  --primary-text:     var(--color-ink);
-  --secondary-text:   var(--color-muted);
-  --muted-text:       var(--color-muted);
-  --ink:              var(--color-ink);
-  --muted:            var(--color-muted);
-
-  --shadow-card:      0 4px 24px -2px rgba(0, 0, 0, 0.45);
-  --shadow-hover:     0 12px 36px -4px rgba(0, 0, 0, 0.65);
-  --shadow-popover:   0 16px 48px -8px rgba(0, 0, 0, 0.75);
-  --shadow-a4:        0 16px 48px -8px rgba(0, 0, 0, 0.85);
+/* Actual A4 Resume Document Paper Preservation */
+.hirevix-paper-preserve,
+[data-resume-paper="true"] {
+  background-color: #FFFFFF !important;
+  color: #111111 !important;
+  color-scheme: light;
 }

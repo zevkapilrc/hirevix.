@@ -4,6 +4,7 @@ node_modules/
 
 # Next.js build output
 .next/
+.next-dev/
 out/
 dist/
 
@@ -67,6 +68,7 @@ frontend/.data/
 
 # Build artifacts and caches
 **/.next/
+**/.next-dev/
 **/dist/
 **/build/
 **/coverage/

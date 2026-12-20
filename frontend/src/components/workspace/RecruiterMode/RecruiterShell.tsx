@@ -139,13 +139,13 @@ export function RecruiterShell() {
                     onClick={() => setSelectedId(candidate.id)}
                     className={`flex items-start gap-3 p-3 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? "border-[#B39A72]/20 bg-[#6941F5]/15"
+                        ? "border-[#B39A72]/20 bg-[#5F4A8B]/15"
                         : "border-white/[0.05] bg-white/[0.02] hover:border-white/[0.09]"
                     }`}
                   >
                     {/* Avatar */}
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center text-[13px] font-black text-white shrink-0"
-                      style={{ background: `linear-gradient(135deg, ${isSelected ? "#102844" : "#1a1a2e"}, ${isSelected ? "#1B1535" : "#2d2d4a"})` }}>
+                      style={{ background: `linear-gradient(135deg, ${isSelected ? "#000000" : "#1a1a2e"}, ${isSelected ? "#000000" : "#2d2d4a"})` }}>
                       {candidate.name.split(" ").map(n => n[0]).join("")}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -181,7 +181,7 @@ export function RecruiterShell() {
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-black text-white"
-                      style={{ background: "linear-gradient(135deg, #102844, #1B1535)" }}>
+                      style={{ background: "linear-gradient(135deg, #000000, #000000)" }}>
                       {selected.name.split(" ").map(n => n[0]).join("")}
                     </div>
                     <div>
@@ -204,7 +204,7 @@ export function RecruiterShell() {
                     </motion.button>
                     <motion.button whileHover={{ scale: 1.05 }}
                       className="px-4 py-2 rounded-xl font-bold text-white text-[11px] flex items-center gap-1.5"
-                      style={{ background: "linear-gradient(135deg, #102844, #1B1535)" }}>
+                      style={{ background: "linear-gradient(135deg, #000000, #000000)" }}>
                       <CheckCircle2 size={12} />
                       Shortlist
                     </motion.button>
@@ -240,7 +240,7 @@ export function RecruiterShell() {
                 </div>
 
                 {/* AI Recommendation */}
-                <div className="rounded-xl border border-[#B39A72]/20 bg-[#6941F5]/15 p-4">
+                <div className="rounded-xl border border-[#B39A72]/20 bg-[#5F4A8B]/15 p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Brain size={13} className="text-[#B39A72]" />
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#B39A72]">AI Recommendation</span>

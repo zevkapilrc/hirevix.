@@ -130,3 +130,52 @@ class ResumeAnalysis(Base):
     resume = relationship("Resume", back_populates="analyses")
 
 
+class ResumePolishHistory(Base):
+    """Persists AI Polish requests, original snapshots, validated rewrites & accept/reject decisions."""
+    __tablename__ = "resume_polish_history"
+
+    id = Column(Integer, primary_key=True, index=True)
+    session_id = Column(String(64), unique=True, nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
+    resume_id = Column(Integer, ForeignKey("resumes.id"), nullable=True, index=True)
+    scope = Column(String(30), nullable=False, default="field")  # field | section | full_resume
+    mode = Column(String(40), nullable=False, default="professional")
+    section_key = Column(String(64), nullable=True)
+    custom_instruction = Column(Text, nullable=True)
+    original_snapshot_json = Column(JSON, nullable=True)
+    polished_items_json = Column(JSON, nullable=True)
+    accepted_changes_json = Column(JSON, nullable=True)
+    rejected_changes_json = Column(JSON, nullable=True)
+    unsupported_warnings_json = Column(JSON, nullable=True)
+    ai_provider = Column(String(40), nullable=True)
+    ai_model = Column(String(80), nullable=True)
+    status = Column(String(30), nullable=False, default="generated")  # generated | partial | accepted | rejected | fallback
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class BuilderATSReportHistory(Base):
+    """Persists Resume Builder ATS audits, score history, JD matching, and applied fixes."""
+    __tablename__ = "builder_ats_report_history"
+
+    id = Column(Integer, primary_key=True, index=True)
+    report_id = Column(String(64), unique=True, nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
+    resume_id = Column(Integer, ForeignKey("resumes.id"), nullable=True, index=True)
+    template_id = Column(String(80), nullable=True)
+    analysis_type = Column(String(30), nullable=False, default="general")  # general | job_specific
+    overall_score = Column(Float, nullable=False, default=0.0)
+    job_match_score = Column(Float, nullable=True)
+    job_title = Column(String(180), nullable=True)
+    job_description_excerpt = Column(Text, nullable=True)
+    categories_json = Column(JSON, nullable=True)
+    critical_issues_json = Column(JSON, nullable=True)
+    opportunities_json = Column(JSON, nullable=True)
+    job_match_json = Column(JSON, nullable=True)
+    recommendations_json = Column(JSON, nullable=True)
+    applied_fixes_json = Column(JSON, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+

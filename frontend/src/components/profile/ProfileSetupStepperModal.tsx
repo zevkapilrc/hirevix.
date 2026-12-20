@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -242,7 +242,7 @@ export function ProfileSetupStepperModal({
       lastCompletedStep: 7,
       profileCompleteness: 100,
     });
-    toast.success("Unified Career Profile activated! Welcome to Hyrevix.");
+    toast.success("Unified Career Profile activated! Welcome to Hirevix.");
     onClose();
   };
 
@@ -281,26 +281,26 @@ export function ProfileSetupStepperModal({
   const completenessPercentage = Math.round((step / 7) * 100);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl border border-[#E8E5E2] w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[95vh]">
+    <div className="fixed inset-0 z-50 bg-black/50  flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[95vh]">
         
         {/* ── 1. MODAL TOP HEADER ── */}
-        <div className="p-6 sm:p-8 border-b border-[#E8E5E2] bg-[#FAF9F7]/60 space-y-4">
+        <div className="p-6 sm:p-8 border-b border-[#E6E1EC] bg-[#F7F5F2] space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <HirevixLogo size="sm" showText={true} showBadge={false} href="/" iconColor="#102844" isDark={false} />
-              <span className="px-2.5 py-0.5 rounded-full bg-[#6941F5]/10 text-[#17143F] text-xs font-bold border border-[#6941F5]/20">
+              <HirevixLogo size="sm" showText={true} showBadge={false} href="/" isDark={false} />
+              <span className="px-2.5 py-0.5 rounded-full bg-[#5F4A8B]/10 text-white text-xs font-bold border border-[#5F4A8B]/20">
                 Unified Career Setup
               </span>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-[#17143F] font-mono">
+              <span className="text-xs font-bold text-[#28252D] font-mono">
                 Step {step} of 7
               </span>
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-[#111827] hover:bg-[#FAF9F7] transition cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-xl text-[#7E778B] hover:text-[#28252D] hover:bg-[#FFFFFF] transition cursor-pointer border-none bg-transparent"
                 title="Skip setup for now"
               >
                 <X size={18} />
@@ -309,16 +309,16 @@ export function ProfileSetupStepperModal({
           </div>
 
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight m-0">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#28252D] tracking-tight m-0">
               {step === 1 && "Let's get to know you"}
               {step === 2 && "Tell us about your education"}
               {step === 3 && "Where do you want your career to go?"}
               {step === 4 && "What can you do? (Skills & Domain)"}
               {step === 5 && "Tell us about your background"}
               {step === 6 && "What kind of opportunities are you looking for?"}
-              {step === 7 && "Your Hyrevix Career Profile is Ready! 🚀"}
+              {step === 7 && "Your Hirevix. Career Profile is Ready! 🚀"}
             </h2>
-            <p className="text-xs text-[#51607A] m-0 mt-1">
+            <p className="text-xs text-[#575163] m-0 mt-1">
               {step === 1 && "Basic information to personalize your jobs, ATS benchmarks, and AI recommendations."}
               {step === 2 && "Universal academic recognition - engineering, agriculture, healthcare, law, arts, or commerce."}
               {step === 3 && "Target roles define your personalized career radar, roadmap, and interview prep."}
@@ -331,13 +331,13 @@ export function ProfileSetupStepperModal({
 
           {/* Progress Bar */}
           <div className="space-y-1">
-            <div className="flex justify-between text-[11px] font-bold text-[#51607A]">
+            <div className="flex justify-between text-[11px] font-bold text-[#575163]">
               <span>Profile Completeness</span>
               <span>{completenessPercentage}%</span>
             </div>
             <div className="w-full h-2 rounded-full bg-[#E8E5E2] overflow-hidden">
               <motion.div
-                className="h-full bg-[#6941F5] rounded-full"
+                className="h-full bg-[#5F4A8B] rounded-full"
                 initial={{ width: 0 }}
                 animate={{ width: `${completenessPercentage}%` }}
                 transition={{ duration: 0.3 }}
@@ -354,57 +354,57 @@ export function ProfileSetupStepperModal({
             <div className="space-y-4 animate-in fade-in duration-150">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Full Name *</label>
+                  <label className="font-bold text-[#28252D]">Full Name *</label>
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Kapil Dev"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none focus:border-[#6941F5] text-xs font-semibold"
+                    placeholder="Enter your full name"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] text-xs font-semibold"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Preferred / Nickname</label>
+                  <label className="font-bold text-[#28252D]">Preferred / Nickname</label>
                   <input
                     type="text"
                     value={preferredName}
                     onChange={(e) => setPreferredName(e.target.value)}
-                    placeholder="e.g. Kapil"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none focus:border-[#6941F5] text-xs"
+                    placeholder="Enter your display name"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex justify-between items-center">
-                    <label className="font-bold text-[#111827]">Email Address</label>
-                    <span className="text-[10px] font-bold text-emerald-700">✓ Verified Auth</span>
+                    <label className="font-bold text-[#28252D]">Email Address</label>
+                    <span className="text-[10px] font-bold text-[#287A55]">✓ Verified Auth</span>
                   </div>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none text-xs text-[#51607A]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none text-xs text-[#575163]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Phone Number</label>
+                  <label className="font-bold text-[#28252D]">Phone Number</label>
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none focus:border-[#6941F5] text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Gender</label>
+                  <label className="font-bold text-[#28252D]">Gender</label>
                   <select
                     value={gender}
                     onChange={(e) => setGender(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none text-xs font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none text-xs font-semibold"
                   >
                     <option value="Prefer not to say">Prefer not to say</option>
                     <option value="Male">Male</option>
@@ -415,34 +415,34 @@ export function ProfileSetupStepperModal({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Current City</label>
+                  <label className="font-bold text-[#28252D]">Current City</label>
                   <input
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    placeholder="e.g. Chennai, Bengaluru, Coimbatore"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none focus:border-[#6941F5] text-xs"
+                    placeholder="Enter your city"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">State / Region</label>
+                  <label className="font-bold text-[#28252D]">State / Region</label>
                   <input
                     type="text"
                     value={stateName}
                     onChange={(e) => setStateName(e.target.value)}
-                    placeholder="e.g. Tamil Nadu, Karnataka"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none focus:border-[#6941F5] text-xs"
+                    placeholder="Enter your state or region"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Country</label>
+                  <label className="font-bold text-[#28252D]">Country</label>
                   <input
                     type="text"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none text-xs"
                   />
                 </div>
               </div>
@@ -454,7 +454,7 @@ export function ProfileSetupStepperModal({
             <div className="space-y-5 animate-in fade-in duration-150">
               {/* Academic Domain Stream Selection */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Select Your Academic Stream
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-48 overflow-y-auto pr-1">
@@ -465,12 +465,12 @@ export function ProfileSetupStepperModal({
                       onClick={() => setDomainStream(dom.id)}
                       className={`p-3 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between ${
                         domainStream === dom.id
-                          ? "bg-[#6941F5]/8 border-[#6941F5] text-[#17143F]"
-                          : "bg-[#FAF9F7] border-[#E8E5E2] text-[#111827] hover:bg-white"
+                          ? "bg-[#5F4A8B]/8 border-[#5F4A8B] text-white"
+                          : "bg-[#FFFFFF] border-[#E6E1EC] text-[#28252D] hover:bg-[#FFFFFF]"
                       }`}
                     >
                       <div className="font-bold text-xs">{dom.name}</div>
-                      <div className="text-[10px] text-[#51607A] mt-0.5">{dom.example}</div>
+                      <div className="text-[10px] text-[#575163] mt-0.5">{dom.example}</div>
                     </button>
                   ))}
                 </div>
@@ -479,11 +479,11 @@ export function ProfileSetupStepperModal({
               {/* Education Level & Degree Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Education Level</label>
+                  <label className="font-bold text-[#28252D]">Education Level</label>
                   <select
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold"
                   >
                     <option value="Undergraduate">Undergraduate (Bachelors)</option>
                     <option value="Postgraduate">Postgraduate (Masters)</option>
@@ -495,44 +495,44 @@ export function ProfileSetupStepperModal({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Degree / Program Name</label>
+                  <label className="font-bold text-[#28252D]">Degree / Program Name</label>
                   <input
                     type="text"
                     value={degree}
                     onChange={(e) => setDegree(e.target.value)}
-                    placeholder="e.g. B.Tech, B.Sc Agriculture, LLB, B.Com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs"
+                    placeholder="Enter your degree or qualification"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-bold text-[#111827]">Major / Discipline / Specialization</label>
+                  <label className="font-bold text-[#28252D]">Major / Discipline / Specialization</label>
                   <input
                     type="text"
                     value={fieldOfStudy}
                     onChange={(e) => setFieldOfStudy(e.target.value)}
                     placeholder="e.g. Artificial Intelligence & Data Science, Agronomy, Corporate Law, Clinical Nursing"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-bold text-[#111827]">College / University Name</label>
+                  <label className="font-bold text-[#28252D]">College / University Name</label>
                   <input
                     type="text"
                     value={institution}
                     onChange={(e) => setInstitution(e.target.value)}
                     placeholder="e.g. Stanford University, IIT Madras, Anna University"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Current Academic Stage</label>
+                  <label className="font-bold text-[#28252D]">Current Academic Stage</label>
                   <select
                     value={currentYear}
                     onChange={(e) => setCurrentYear(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold"
                   >
                     <option value="1st Year">1st Year</option>
                     <option value="2nd Year">2nd Year</option>
@@ -543,13 +543,13 @@ export function ProfileSetupStepperModal({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Graduation Year</label>
+                  <label className="font-bold text-[#28252D]">Graduation Year</label>
                   <input
                     type="text"
                     value={graduationYear}
                     onChange={(e) => setGraduationYear(e.target.value)}
                     placeholder="2027"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold"
                   />
                 </div>
               </div>
@@ -561,11 +561,11 @@ export function ProfileSetupStepperModal({
             <div className="space-y-5 animate-in fade-in duration-150">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Current Career Status</label>
+                  <label className="font-bold text-[#28252D]">Current Career Status</label>
                   <select
                     value={careerStatus}
                     onChange={(e) => setCareerStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold"
                   >
                     <option value="Student">Student</option>
                     <option value="Fresher">Recent Graduate / Fresher</option>
@@ -577,11 +577,11 @@ export function ProfileSetupStepperModal({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">What are you looking for?</label>
+                  <label className="font-bold text-[#28252D]">What are you looking for?</label>
                   <select
                     value={lookingFor}
                     onChange={(e) => setLookingFor(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold"
                   >
                     <option value="Full-time Job">Full-time Job</option>
                     <option value="Internship">Internship</option>
@@ -595,7 +595,7 @@ export function ProfileSetupStepperModal({
 
               {/* Target Roles Multi-Chip Input */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Target Roles (Select or Add Multiple)
                 </label>
                 <div className="flex gap-2">
@@ -610,12 +610,12 @@ export function ProfileSetupStepperModal({
                       }
                     }}
                     placeholder="e.g. AI Engineer, Agronomist, Corporate Lawyer"
-                    className="flex-1 px-3.5 py-2 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs focus:outline-none"
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => handleAddTargetRole(targetRoleInput)}
-                    className="px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold cursor-pointer border-none shadow-2xs"
+                    className="px-4 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold cursor-pointer border-none shadow-2xs"
                   >
                     Add
                   </button>
@@ -626,13 +626,13 @@ export function ProfileSetupStepperModal({
                   {targetRoles.map((role) => (
                     <span
                       key={role}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#6941F5]/10 text-[#17143F] text-xs font-bold border border-[#6941F5]/20"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#5F4A8B]/10 text-white text-xs font-bold border border-[#5F4A8B]/20"
                     >
                       <span>{role}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveTargetRole(role)}
-                        className="hover:text-rose-700 border-none bg-transparent cursor-pointer p-0"
+                        className="hover:text-[#B74747] border-none bg-transparent cursor-pointer p-0"
                       >
                         <X size={12} />
                       </button>
@@ -642,11 +642,11 @@ export function ProfileSetupStepperModal({
               </div>
 
               {/* ✨ AI Path Suggestion Box */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#6941F5]/5 to-purple-500/5 border border-[#6941F5]/15 space-y-2.5">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#5F4A8B]/5 to-purple-500/5 border border-[#5F4A8B]/15 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles size={16} className="text-[#17143F]" />
-                    <span className="text-xs font-bold text-[#111827]">
+                    <Sparkles size={16} className="text-[#28252D]" />
+                    <span className="text-xs font-bold text-[#28252D]">
                       ✨ Not sure what to target? Recommended for {fieldOfStudy || "your background"}:
                     </span>
                   </div>
@@ -658,9 +658,9 @@ export function ProfileSetupStepperModal({
                       key={sug}
                       type="button"
                       onClick={() => handleAddTargetRole(sug)}
-                      className="px-3 py-1 rounded-xl bg-white hover:bg-[#6941F5]/10 border border-[#E8E5E2] text-xs font-semibold text-[#111827] cursor-pointer transition flex items-center gap-1"
+                      className="px-3 py-1 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] cursor-pointer transition flex items-center gap-1"
                     >
-                      <Plus size={11} className="text-[#17143F]" />
+                      <Plus size={11} className="text-[#28252D]" />
                       <span>{sug}</span>
                     </button>
                   ))}
@@ -679,12 +679,12 @@ export function ProfileSetupStepperModal({
                   value={newSkillName}
                   onChange={(e) => setNewSkillName(e.target.value)}
                   placeholder="Enter skill (e.g. Python, Contract Law, Crop Management)"
-                  className="sm:col-span-5 px-3.5 py-2 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] focus:outline-none"
+                  className="sm:col-span-5 px-3.5 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] focus:outline-none"
                 />
                 <select
                   value={newSkillCategory}
                   onChange={(e) => setNewSkillCategory(e.target.value)}
-                  className="sm:col-span-3 px-3 py-2 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] font-semibold"
+                  className="sm:col-span-3 px-3 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-semibold"
                 >
                   <option value="Technical">Technical</option>
                   <option value="Domain">Domain</option>
@@ -695,7 +695,7 @@ export function ProfileSetupStepperModal({
                 <select
                   value={newSkillProficiency}
                   onChange={(e) => setNewSkillProficiency(e.target.value)}
-                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] font-semibold"
+                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-semibold"
                 >
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>
@@ -705,7 +705,7 @@ export function ProfileSetupStepperModal({
                 <button
                   type="button"
                   onClick={() => handleAddSkill(newSkillName, newSkillCategory, newSkillProficiency)}
-                  className="sm:col-span-2 px-4 py-2 rounded-xl bg-[#6941F5] text-white font-bold cursor-pointer border-none shadow-2xs"
+                  className="sm:col-span-2 px-4 py-2 rounded-xl bg-[#5F4A8B] text-white font-bold cursor-pointer border-none shadow-2xs"
                 >
                   Add
                 </button>
@@ -713,23 +713,23 @@ export function ProfileSetupStepperModal({
 
               {/* Skills List Chips */}
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                <div className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Your Current Skills ({skillsList.length})
                 </div>
                 <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-1">
                   {skillsList.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9F7] border border-[#E8E5E2] text-xs font-semibold text-[#111827]"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D]"
                     >
                       <span>{skill.name}</span>
-                      <span className="px-1.5 py-0.2 rounded bg-slate-200 text-[10px] text-slate-700 font-bold">
+                      <span className="px-1.5 py-0.2 rounded bg-[#E6E1EC] text-[10px] text-[#575163] font-bold">
                         {skill.proficiency}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(idx)}
-                        className="hover:text-rose-700 border-none bg-transparent cursor-pointer p-0"
+                        className="hover:text-[#B74747] border-none bg-transparent cursor-pointer p-0"
                       >
                         <X size={12} />
                       </button>
@@ -739,8 +739,8 @@ export function ProfileSetupStepperModal({
               </div>
 
               {/* One-click suggestions tailored to stream */}
-              <div className="p-3.5 rounded-2xl bg-[#FAF9F7] border border-[#E8E5E2] space-y-2">
-                <div className="text-[11px] font-bold text-[#51607A]">
+              <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
+                <div className="text-[11px] font-bold text-[#575163]">
                   Quick Add Skills for {domainStream.toUpperCase()}:
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -749,7 +749,7 @@ export function ProfileSetupStepperModal({
                       key={sk}
                       type="button"
                       onClick={() => handleAddSkill(sk, "Domain", "Intermediate")}
-                      className="px-2.5 py-0.5 rounded-lg bg-white hover:bg-[#6941F5]/10 border border-[#E8E5E2] text-[11px] font-medium text-[#111827] cursor-pointer"
+                      className="px-2.5 py-0.5 rounded-lg bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[11px] font-medium text-[#28252D] cursor-pointer"
                     >
                       + {sk}
                     </button>
@@ -762,17 +762,17 @@ export function ProfileSetupStepperModal({
           {/* ════ STEP 5: EXPERIENCE & BACKGROUND ════ */}
           {step === 5 && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="flex items-center justify-between p-4 rounded-2xl bg-[#FAF9F7] border border-[#E8E5E2]">
+              <div className="flex items-center justify-between p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC]">
                 <div>
-                  <div className="text-xs font-bold text-[#111827]">Do you have professional work experience?</div>
-                  <div className="text-[11px] text-[#51607A]">Internships, full-time jobs, or freelancing.</div>
+                  <div className="text-xs font-bold text-[#28252D]">Do you have professional work experience?</div>
+                  <div className="text-[11px] text-[#575163]">Internships, full-time jobs, or freelancing.</div>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setHasWorkExperience(false)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border ${
-                      !hasWorkExperience ? "bg-[#6941F5] text-white border-[#6941F5]" : "bg-white text-[#51607A] border-[#E8E5E2]"
+                      !hasWorkExperience ? "bg-[#5F4A8B] text-white border-[#5F4A8B]" : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC]"
                     }`}
                   >
                     No (Student / Fresher)
@@ -781,7 +781,7 @@ export function ProfileSetupStepperModal({
                     type="button"
                     onClick={() => setHasWorkExperience(true)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border ${
-                      hasWorkExperience ? "bg-[#6941F5] text-white border-[#6941F5]" : "bg-white text-[#51607A] border-[#E8E5E2]"
+                      hasWorkExperience ? "bg-[#5F4A8B] text-white border-[#5F4A8B]" : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC]"
                     }`}
                   >
                     Yes (Experience)
@@ -791,27 +791,27 @@ export function ProfileSetupStepperModal({
 
               {hasWorkExperience ? (
                 <div className="space-y-3">
-                  <div className="text-xs font-bold text-[#111827] uppercase tracking-wider">Work Experience Record</div>
+                  <div className="text-xs font-bold text-[#28252D] uppercase tracking-wider">Work Experience Record</div>
                   {experienceList.map((exp, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl bg-white border border-[#E8E5E2] space-y-2 text-xs">
-                      <div className="flex justify-between font-bold text-[#111827]">
+                    <div key={idx} className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 text-xs">
+                      <div className="flex justify-between font-bold text-[#28252D]">
                         <span>{exp.title}</span>
-                        <span className="text-[#17143F]">{exp.company}</span>
+                        <span className="text-[#28252D]">{exp.company}</span>
                       </div>
-                      <p className="text-[11px] text-[#51607A] m-0">{exp.description}</p>
+                      <p className="text-[11px] text-[#575163] m-0">{exp.description}</p>
                     </div>
                   ))}
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="text-xs font-bold text-[#111827] uppercase tracking-wider">Academic & Portfolio Projects</div>
+                  <div className="text-xs font-bold text-[#28252D] uppercase tracking-wider">Academic & Portfolio Projects</div>
                   {projectList.map((proj, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl bg-white border border-[#E8E5E2] space-y-2 text-xs">
-                      <div className="flex justify-between font-bold text-[#111827]">
+                    <div key={idx} className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 text-xs">
+                      <div className="flex justify-between font-bold text-[#28252D]">
                         <span>{proj.title}</span>
-                        <span className="text-xs text-[#17143F] font-mono">{proj.role}</span>
+                        <span className="text-xs text-[#28252D] font-mono">{proj.role}</span>
                       </div>
-                      <p className="text-[11px] text-[#51607A] m-0">{proj.description}</p>
+                      <p className="text-[11px] text-[#575163] m-0">{proj.description}</p>
                     </div>
                   ))}
                 </div>
@@ -824,7 +824,7 @@ export function ProfileSetupStepperModal({
             <div className="space-y-5 animate-in fade-in duration-150">
               {/* Job Types */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Preferred Opportunity Types
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -843,8 +843,8 @@ export function ProfileSetupStepperModal({
                         }}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
                           isSelected
-                            ? "bg-[#6941F5] text-white border-[#6941F5]"
-                            : "bg-[#FAF9F7] text-[#51607A] border-[#E8E5E2] hover:bg-white"
+                            ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                            : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         {jt}
@@ -856,7 +856,7 @@ export function ProfileSetupStepperModal({
 
               {/* Work Modes */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Work Mode Preference
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -876,7 +876,7 @@ export function ProfileSetupStepperModal({
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
                           isSelected
                             ? "bg-emerald-700 text-white border-emerald-700"
-                            : "bg-[#FAF9F7] text-[#51607A] border-[#E8E5E2] hover:bg-white"
+                            : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         {wm}
@@ -888,7 +888,7 @@ export function ProfileSetupStepperModal({
 
               {/* Preferred Locations */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Target Locations
                 </label>
                 <div className="flex gap-2">
@@ -897,12 +897,12 @@ export function ProfileSetupStepperModal({
                     value={locationInput}
                     onChange={(e) => setLocationInput(e.target.value)}
                     placeholder="Add city or region (e.g. Chennai, Bengaluru, Mumbai)"
-                    className="flex-1 px-3.5 py-2 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] text-xs focus:outline-none"
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => handleAddLocation(locationInput)}
-                    className="px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold border-none cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold border-none cursor-pointer"
                   >
                     Add
                   </button>
@@ -911,13 +911,13 @@ export function ProfileSetupStepperModal({
                   {preferredLocations.map((loc) => (
                     <span
                       key={loc}
-                      className="px-3 py-1 rounded-xl bg-[#FAF9F7] border border-[#E8E5E2] text-xs font-bold text-[#111827] flex items-center gap-1.5"
+                      className="px-3 py-1 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#28252D] flex items-center gap-1.5"
                     >
                       <span>{loc}</span>
                       <button
                         type="button"
                         onClick={() => setPreferredLocations(preferredLocations.filter((l) => l !== loc))}
-                        className="hover:text-rose-700 border-none bg-transparent cursor-pointer p-0"
+                        className="hover:text-[#B74747] border-none bg-transparent cursor-pointer p-0"
                       >
                         <X size={12} />
                       </button>
@@ -929,11 +929,11 @@ export function ProfileSetupStepperModal({
               {/* Salary Expectation */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Expected Salary Range</label>
+                  <label className="font-bold text-[#28252D]">Expected Salary Range</label>
                   <select
                     value={salaryRange}
                     onChange={(e) => setSalaryRange(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] font-semibold text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-semibold text-xs"
                   >
                     <option value="₹3 LPA - ₹6 LPA">₹3 LPA - ₹6 LPA (Entry/Graduate)</option>
                     <option value="₹6 LPA - ₹12 LPA">₹6 LPA - ₹12 LPA (Standard Growth)</option>
@@ -943,11 +943,11 @@ export function ProfileSetupStepperModal({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-[#111827]">Open to Relocation?</label>
+                  <label className="font-bold text-[#28252D]">Open to Relocation?</label>
                   <select
                     value={openToRelocation ? "yes" : "no"}
                     onChange={(e) => setOpenToRelocation(e.target.value === "yes")}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E5E2] bg-[#FAF9F7] font-semibold text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-semibold text-xs"
                   >
                     <option value="yes">Yes, open to relocate</option>
                     <option value="no">No, preferred cities only</option>
@@ -960,37 +960,37 @@ export function ProfileSetupStepperModal({
           {/* ════ STEP 7: PROFILE SUMMARY & AI SYNTHESIS ════ */}
           {step === 7 && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="p-5 rounded-2xl bg-white border border-[#E8E5E2] shadow-2xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#E8E5E2] pb-3">
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+                <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                   <div>
-                    <h3 className="text-base font-extrabold text-[#111827] m-0">{fullName || "Candidate"}</h3>
-                    <div className="text-xs text-[#51607A]">
+                    <h3 className="text-base font-extrabold text-[#28252D] m-0">{fullName || "Candidate"}</h3>
+                    <div className="text-xs text-[#575163]">
                       {degree} · {fieldOfStudy} ({institution})
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                  <span className="px-3 py-1 rounded-full bg-[#ECF5F0] text-[#287A55] text-xs font-extrabold">
                     100% Complete
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#E8E5E2]">
-                    <div className="font-bold text-[#51607A]">Target Roles:</div>
-                    <div className="font-bold text-[#17143F] mt-1">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                    <div className="font-bold text-[#575163]">Target Roles:</div>
+                    <div className="font-bold text-[#28252D] mt-1">
                       {targetRoles.join(", ") || "General"}
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#E8E5E2]">
-                    <div className="font-bold text-[#51607A]">Verified Skills:</div>
-                    <div className="font-bold text-[#111827] mt-1">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                    <div className="font-bold text-[#575163]">Verified Skills:</div>
+                    <div className="font-bold text-[#28252D] mt-1">
                       {skillsList.length} Competencies Added
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#E8E5E2]">
-                    <div className="font-bold text-[#51607A]">Preferences:</div>
-                    <div className="font-bold text-[#111827] mt-1">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                    <div className="font-bold text-[#575163]">Preferences:</div>
+                    <div className="font-bold text-[#28252D] mt-1">
                       {preferredWorkModes.join("/")} · {salaryRange}
                     </div>
                   </div>
@@ -998,24 +998,24 @@ export function ProfileSetupStepperModal({
 
                 {/* Milestone Checklist */}
                 <div className="space-y-1.5 pt-2">
-                  <div className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                  <div className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                     Profile Verification Milestones
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-xs text-emerald-800">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-[#287A55]">
                     <div className="flex items-center gap-1.5 font-bold">
-                      <CheckCircle2 size={14} className="text-emerald-700" />
+                      <CheckCircle2 size={14} className="text-[#287A55]" />
                       <span>Personal Information Added</span>
                     </div>
                     <div className="flex items-center gap-1.5 font-bold">
-                      <CheckCircle2 size={14} className="text-emerald-700" />
+                      <CheckCircle2 size={14} className="text-[#287A55]" />
                       <span>Academic Domain Verified</span>
                     </div>
                     <div className="flex items-center gap-1.5 font-bold">
-                      <CheckCircle2 size={14} className="text-emerald-700" />
+                      <CheckCircle2 size={14} className="text-[#287A55]" />
                       <span>Career Goals Configured</span>
                     </div>
                     <div className="flex items-center gap-1.5 font-bold">
-                      <CheckCircle2 size={14} className="text-emerald-700" />
+                      <CheckCircle2 size={14} className="text-[#287A55]" />
                       <span>Universal ATS Initialized</span>
                     </div>
                   </div>
@@ -1026,12 +1026,12 @@ export function ProfileSetupStepperModal({
         </div>
 
         {/* ── 3. MODAL FOOTER CONTROLS ── */}
-        <div className="p-5 sm:p-6 border-t border-[#E8E5E2] bg-[#FAF9F7]/80 flex items-center justify-between gap-3">
+        <div className="p-5 sm:p-6 border-t border-[#E6E1EC] bg-[#F7F5F2] flex items-center justify-between gap-3">
           {step > 1 ? (
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#FAF9F7] border border-[#E8E5E2] text-xs font-bold text-[#111827] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#28252D] transition cursor-pointer"
             >
               <ArrowLeft size={14} />
               <span>Back</span>
@@ -1040,7 +1040,7 @@ export function ProfileSetupStepperModal({
             <button
               type="button"
               onClick={onClose}
-              className="text-xs font-bold text-[#51607A] hover:text-[#111827] transition border-none bg-transparent cursor-pointer"
+              className="text-xs font-bold text-[#575163] hover:text-[#28252D] transition border-none bg-transparent cursor-pointer"
             >
               Skip for now
             </button>
@@ -1051,7 +1051,7 @@ export function ProfileSetupStepperModal({
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold transition cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition cursor-pointer shadow-2xs"
               >
                 <span>Continue</span>
                 <ArrowRight size={14} />
@@ -1060,7 +1060,7 @@ export function ProfileSetupStepperModal({
               <button
                 type="button"
                 onClick={handleFinalComplete}
-                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-black transition cursor-pointer shadow-md"
+                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-black transition cursor-pointer shadow-md"
               >
                 <Check size={16} />
                 <span>Complete My Profile</span>

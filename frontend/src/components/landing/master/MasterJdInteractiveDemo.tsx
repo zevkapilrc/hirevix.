@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -110,7 +110,7 @@ export function MasterJdInteractiveDemo() {
     : selectedPreset.baseScore;
 
   return (
-    <section id="jd-interactive-demo" className="py-20 sm:py-28 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden">
+    <section id="jd-interactive-demo" className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-border-light select-none text-left relative overflow-hidden">
       {/* Background Cyber Grid */}
       <div className="absolute inset-0 bg-cyber-grid opacity-35 pointer-events-none" />
 
@@ -118,26 +118,26 @@ export function MasterJdInteractiveDemo() {
         
         {/* Centered Section Header */}
         <div className="max-w-3xl mx-auto mb-12 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-sage-200 text-forest-700 text-xs font-mono font-bold uppercase tracking-wider">
             <Target className="w-3.5 h-3.5" />
             <span>Job Requisition Calibration · Interactive Demo</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-950 tracking-tight leading-[1.08] m-0 font-display">
             Match any job description. Penalize{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:to-indigo-300">
+            <span className="text-[#5F4A8B]">
               keyword stuffing.
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 leading-relaxed max-w-2xl mx-auto m-0 font-medium">
-            Paste any job description or select a role profile. Hyrevix maps semantic keyword coverage and validates STAR rewrites against your genuine resume evidence.
+          <p className="text-sm sm:text-base text-ink-600 leading-relaxed max-w-2xl mx-auto m-0 font-medium">
+            Paste any job description or select a role profile. Hirevix. maps semantic keyword coverage and validates STAR rewrites against your genuine resume evidence.
           </p>
         </div>
 
         {/* Centered Preset Selectors */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
-          <span className="font-mono text-xs font-bold text-ink-500 dark:text-ink-400 mr-1 uppercase">
+          <span className="font-mono text-xs font-bold text-ink-500 mr-1 uppercase">
             Sample Requisitions:
           </span>
           {PRESETS.map((preset) => {
@@ -151,7 +151,7 @@ export function MasterJdInteractiveDemo() {
                 className={`px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                   isSelected
                     ? "btn-glow-primary text-white shadow-xs"
-                    : "bg-white dark:bg-ink-900 text-ink-800 dark:text-ink-200 border border-border-light dark:border-border-dark hover:border-violet-400"
+                    : "bg-[#FFFFFF] text-ink-800 border border-border-light hover:border-sage-400"
                 }`}
               >
                 {preset.company.split("·")[0]} · {preset.role}
@@ -165,7 +165,7 @@ export function MasterJdInteractiveDemo() {
             className={`px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               isStuffingSimulated
                 ? "bg-rose-600 text-white shadow-xs"
-                : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100"
+                : "bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35 hover:bg-[#FEF8D4]"
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -175,14 +175,14 @@ export function MasterJdInteractiveDemo() {
 
         {/* Stuffing Penalty Warning Alert */}
         {isStuffingSimulated && (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-start gap-3 animate-in fade-in duration-200">
-            <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-2xl bg-[#FEF8D4] border border-[#E6E1EC]/35 flex items-start gap-3 animate-in fade-in duration-200">
+            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <strong className="font-sans text-xs font-bold text-ink-950 dark:text-white block">
+              <strong className="font-sans text-xs font-bold text-ink-950 block">
                 Negative Keyword Stuffing Penalty (-22 ATS Readiness Points)
               </strong>
-              <p className="font-sans text-xs text-ink-600 dark:text-ink-300 mt-0.5 leading-relaxed m-0 font-medium">
-                This resume attempts to repeat target keywords 11 times in white font or artificial lists. Modern ATS parsers (Taleo, Greenhouse) and human reviewers identify unnatural density and flag the application for rejection. Hyrevix rewards honest context.
+              <p className="font-sans text-xs text-ink-600 mt-0.5 leading-relaxed m-0 font-medium">
+                This resume attempts to repeat target keywords 11 times in white font or artificial lists. Modern ATS parsers (Taleo, Greenhouse) and human reviewers identify unnatural density and flag the application for rejection. Hirevix. rewards honest context.
               </p>
             </div>
           </div>
@@ -193,23 +193,23 @@ export function MasterJdInteractiveDemo() {
           
           {/* Left Column: Sample JD Text & Keyword Coverage Chips (6 cols) */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="p-6 rounded-3xl bg-white/95 dark:bg-ink-900/95 border border-border-light dark:border-border-dark shadow-xl backdrop-blur-xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border-light dark:border-border-dark">
+            <div className="p-6 rounded-3xl bg-[#FFFFFF]/95/95 border border-border-light shadow-xl  space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-border-light">
                 <div>
-                  <span className="font-display text-sm font-bold text-ink-950 dark:text-white block">
+                  <span className="font-display text-sm font-bold text-ink-950 block">
                     Target Job Description (Sample)
                   </span>
-                  <span className="font-mono text-[11px] text-ink-500 dark:text-ink-400">
+                  <span className="font-mono text-[11px] text-ink-500">
                     {selectedPreset.company} · {selectedPreset.role}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
+                <span className="font-mono text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-forest-700 border border-sage-200">
                   AST Keyword Match
                 </span>
               </div>
 
               {/* JD Text Display */}
-              <div className="p-3.5 rounded-2xl bg-lavender-50/70 dark:bg-ink-950 border border-border-light dark:border-border-dark font-sans text-xs text-ink-600 dark:text-ink-300 leading-relaxed max-h-36 overflow-y-auto font-medium">
+              <div className="p-3.5 rounded-2xl bg-sage-50/70 border border-border-light font-sans text-xs text-ink-600 leading-relaxed max-h-36 overflow-y-auto font-medium">
                 {isStuffingSimulated
                   ? customText + " [REACT REACT REACT TYPESCRIPT TYPESCRIPT DOCKER DOCKER DOCKER REDIS REDIS]"
                   : customText}
@@ -219,7 +219,7 @@ export function MasterJdInteractiveDemo() {
               <div className="space-y-3 pt-2">
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono font-bold mb-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <span className="text-emerald-600 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Matched Competencies ({selectedPreset.matchedKeywords.length})</span>
                     </span>
@@ -229,7 +229,7 @@ export function MasterJdInteractiveDemo() {
                     {selectedPreset.matchedKeywords.map((kw, i) => (
                       <span
                         key={i}
-                        className="font-mono text-[11px] px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold flex items-center gap-1"
+                        className="font-mono text-[11px] px-2.5 py-1 rounded-xl bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] font-bold flex items-center gap-1"
                       >
                         <Check className="w-3 h-3 stroke-[3]" />
                         <span>{kw}</span>
@@ -240,7 +240,7 @@ export function MasterJdInteractiveDemo() {
 
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono font-bold mb-2">
-                    <span className="text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                    <span className="text-amber-600 flex items-center gap-1.5">
                       <X className="w-3.5 h-3.5" />
                       <span>Missing Requirements ({selectedPreset.missingKeywords.length})</span>
                     </span>
@@ -250,7 +250,7 @@ export function MasterJdInteractiveDemo() {
                     {selectedPreset.missingKeywords.map((kw, i) => (
                       <span
                         key={i}
-                        className="font-mono text-[11px] px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-bold"
+                        className="font-mono text-[11px] px-2.5 py-1 rounded-xl bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35 font-bold"
                       >
                         + {kw}
                       </span>
@@ -264,15 +264,15 @@ export function MasterJdInteractiveDemo() {
 
           {/* Right Column: Live Match Gauge + Real-Time Bullet Diff (6 cols) */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="p-6 rounded-3xl bg-white/95 dark:bg-ink-900/95 border border-border-light dark:border-border-dark shadow-xl backdrop-blur-xl space-y-5">
+            <div className="p-6 rounded-3xl bg-[#FFFFFF]/95/95 border border-border-light shadow-xl  space-y-5">
               
               {/* Header with Readiness Score */}
-              <div className="flex items-center justify-between pb-4 border-b border-border-light dark:border-border-dark">
+              <div className="flex items-center justify-between pb-4 border-b border-border-light">
                 <div>
-                  <span className="font-display text-sm font-bold text-ink-950 dark:text-white block">
+                  <span className="font-display text-sm font-bold text-ink-950 block">
                     Grounded Job Match Readiness
                   </span>
-                  <span className="font-mono text-[11px] text-ink-500 dark:text-ink-400">
+                  <span className="font-mono text-[11px] text-ink-500">
                     {isStuffingSimulated ? "Penalty active for keyword stuffing" : "Weighted against requisition requirements"}
                   </span>
                 </div>
@@ -289,51 +289,51 @@ export function MasterJdInteractiveDemo() {
 
               {/* Before vs After Bullet Diff */}
               <div className="space-y-3">
-                <span className="font-mono text-[11px] uppercase font-bold text-ink-500 dark:text-ink-400 block">
+                <span className="font-mono text-[11px] uppercase font-bold text-ink-500 block">
                   Real-Time Bullet Tailoring Diff
                 </span>
 
                 {/* Original Bullet */}
-                <div className="p-3.5 rounded-2xl bg-lavender-50/70 dark:bg-ink-950 border border-border-light dark:border-border-dark text-xs">
-                  <span className="font-mono text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase block mb-1">
+                <div className="p-3.5 rounded-2xl bg-sage-50/70 border border-border-light text-xs">
+                  <span className="font-mono text-[10px] font-bold text-[#B74747] uppercase block mb-1">
                     Original Bullet (Passive &amp; Unquantified)
                   </span>
-                  <p className="font-sans text-xs text-ink-500 dark:text-ink-400 line-through decoration-rose-500/50 m-0 font-medium">
+                  <p className="font-sans text-xs text-ink-500 line-through decoration-rose-500/50 m-0 font-medium">
                     &ldquo;{selectedPreset.originalBullet}&rdquo;
                   </p>
                 </div>
 
                 {/* Tailored Bullet with Highlighted Tokens */}
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-ink-900 border-2 border-emerald-500/70 shadow-xs text-xs space-y-2">
+                <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border-2 border-emerald-500/70 shadow-xs text-xs space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase flex items-center gap-1">
+                    <span className="font-mono text-[10px] font-bold text-[#287A55] uppercase flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       <span>JD-Tailored Bullet (Google XYZ Format)</span>
                     </span>
-                    <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded-full">
+                    <span className="font-mono text-[10px] text-[#287A55] font-bold bg-[#ECF5F0] px-2 py-0.5 rounded-full">
                       +14 Match Pts
                     </span>
                   </div>
 
-                  <p className="font-sans text-xs text-ink-950 dark:text-white leading-relaxed m-0 font-medium">
+                  <p className="font-sans text-xs text-ink-950 leading-relaxed m-0 font-medium">
                     &ldquo;{selectedPreset.tailoredBullet.prefix}
-                    <span className="font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-1 rounded">
+                    <span className="font-bold bg-[#ECF5F0] text-[#287A55] px-1 rounded">
                       {selectedPreset.tailoredBullet.added}
                     </span>
                     {selectedPreset.tailoredBullet.middle}
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400 underline decoration-emerald-500">
+                    <span className="font-bold text-[#287A55] underline decoration-emerald-500">
                       {selectedPreset.tailoredBullet.highlight}
                     </span>
                     {selectedPreset.tailoredBullet.suffix}&rdquo;
                   </p>
 
-                  <div className="pt-2 border-t border-border-light dark:border-border-dark flex items-center justify-between text-[11px]">
+                  <div className="pt-2 border-t border-border-light flex items-center justify-between text-[11px]">
                     <EvidenceChip
                       source={selectedPreset.evidenceSource}
                       quote="Lighthouse score 96"
                       confidence={97}
                     />
-                    <span className="font-mono text-ink-500 dark:text-ink-400 font-semibold">Validated receipt</span>
+                    <span className="font-mono text-ink-500 font-semibold">Validated receipt</span>
                   </div>
                 </div>
               </div>
@@ -347,7 +347,7 @@ export function MasterJdInteractiveDemo() {
                   <span>Upload &amp; tailor my resume</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <span className="font-mono text-[11px] text-ink-500 dark:text-ink-400 font-semibold">100% Free · No Card</span>
+                <span className="font-mono text-[11px] text-ink-500 font-semibold">100% Free · No Card</span>
               </div>
 
             </div>

@@ -31,6 +31,7 @@ from ..models.ats import ATSResult
 from ..models.interview import InterviewSession, InterviewWeakness
 from ..core.entitlements import get_user_subscription_status
 from ..core.plans import get_plan, PLANS
+from . import master_profile_service
 
 
 class DashboardAggregationService:
@@ -72,72 +73,35 @@ class DashboardAggregationService:
             .order_by(desc(CareerProfile.updated_at))
             .first()
         )
+        master_bundle = master_profile_service.get_full_profile_bundle(db, user)
+        master_comp = master_bundle.get("completion", {})
+        missing_sections = master_comp.get("incomplete_sections", [])
+        missing_steps: List[str] = [f"Complete {sec.get('label', 'Section')}" for sec in missing_sections]
 
-        missing_steps: List[str] = []
-        comp_score = 0
-
-        # Deterministic profile completeness calculation
-        if user.name and user.name.strip():
-            comp_score += 15
-        else:
-            missing_steps.append("Add full name")
-
-        if user.email and user.email.strip():
-            comp_score += 15
-        else:
-            missing_steps.append("Verify email address")
-
-        headline = career_profile.headline if career_profile else None
-        location = career_profile.location if career_profile else None
-        if (headline and headline.strip()) or (location and location.strip()):
-            comp_score += 15
-        else:
-            missing_steps.append("Add professional headline & location")
+        profile_completion = {
+            "score": round(float(master_comp.get("percentage", 0))),
+            "missing_steps": missing_steps,
+            "missing_sections": missing_sections,
+            "sections": master_comp.get("sections", []),
+            "next_step_label": missing_steps[0] if missing_steps else "Profile is fully detailed",
+            "is_complete": len(missing_sections) == 0,
+            "onboarding_status": master_bundle.get("onboarding", {}).get("onboarding_status", "not_started"),
+            "current_step": master_bundle.get("onboarding", {}).get("current_step", 0),
+        }
 
         target_role = (
-            career_profile.target_role
-            if career_profile and career_profile.target_role
-            else None
+            master_bundle.get("personal", {}).get("primary_career_goal")
+            or (career_profile.target_role if career_profile and career_profile.target_role else None)
         )
-        if target_role and target_role.strip():
-            comp_score += 20
-        else:
-            missing_steps.append("Set primary target career role")
-
-        core_skills = (
+        core_skills = [
+            s.get("skill_name")
+            for s in master_bundle.get("skills", [])
+            if s.get("confirmed") and s.get("skill_name")
+        ] or (
             career_profile.core_skills
             if career_profile and isinstance(career_profile.core_skills, list)
             else []
         )
-        if len(core_skills) >= 3:
-            comp_score += 20
-        elif len(core_skills) > 0:
-            comp_score += 10
-            missing_steps.append("Add at least 3 core technical skills")
-        else:
-            missing_steps.append("Add core technical skills")
-
-        edu_entries = (
-            career_profile.education_details
-            if career_profile and isinstance(career_profile.education_details, list)
-            else []
-        )
-        exp_entries = (
-            career_profile.experience_entries
-            if career_profile and isinstance(career_profile.experience_entries, list)
-            else []
-        )
-        if edu_entries or exp_entries:
-            comp_score += 15
-        else:
-            missing_steps.append("Add education or work experience")
-
-        profile_completion = {
-            "score": min(comp_score, 100),
-            "missing_steps": missing_steps,
-            "next_step_label": missing_steps[0] if missing_steps else "Profile is fully detailed",
-            "is_complete": len(missing_steps) == 0,
-        }
 
         # ── 3. CAREER INTELLIGENCE OVERVIEW ──
         twin_target = (

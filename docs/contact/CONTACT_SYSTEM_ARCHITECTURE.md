@@ -1,4 +1,4 @@
-# HIREVIX CONTACT US SYSTEM — ARCHITECTURE SPECIFICATION
+﻿# HIREVIX CONTACT US SYSTEM â€” ARCHITECTURE SPECIFICATION
 ## End-to-End Ingestion, Database Persistence, Security & Administrative RBAC
 
 **Author:** Antigravity Autonomous Systems Engineer  
@@ -10,39 +10,39 @@
 ## 1. System Topology & Data Flow
 
 ```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ USER CONTACT EXPERIENCE (/contact)                                                     │
-│ - Category Selection: General, Technical, Billing, Enterprise                          │
-│ - Prefill from Auth Profile (if logged in) or Visitor mode                             │
-│ - Honeypot Spam Shield + Client Validation                                             │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │ POST payload
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ FASTAPI INGESTION ENGINE (POST /api/v1/contact)                                        │
-│ 1. IP & Email Rate Limiter (Max 5 req/10 min sliding window)                           │
-│ 2. Honeypot Verification (Immediate drop if bot field present)                         │
-│ 3. Pydantic Payload Validation (Length, format, category)                              │
-│ 4. Unique Reference Generator (HVX-CT-YYYYMMDD-HEX4)                                   │
-└─────────────────────┬─────────────────────────────────────────────┬────────────────────┘
-                      │                                             │
-                      ▼ Database Persistence                        ▼ Async Email Dispatch
-┌──────────────────────────────────────────────┐  ┌─────────────────────────────────────┐
-│ SQLITE DATABASE: contact_requests            │  │ RESEND / SMTP EMAIL DISPATCH        │
-│ - id, reference_id, user_id (nullable)       │  │ - Alert to: hirevix@proton.me       │
-│ - full_name, email, category, subject        │  │ - Confirmation to: candidate        │
-│ - message, attachment_url, status='NEW'      │  │ - Safe fallback on network failure   │
-│ - priority='NORMAL', ip_address, timestamps  │  └─────────────────────────────────────┘
-└─────────────────────┬────────────────────────┘
-                      │
-                      ▼ Super Admin Review & Management
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ SUPER ADMIN CONTROL DESK (GET / PATCH /api/v1/admin/contact-requests)                  │
-│ - RBAC Gate: SUPER_ADMIN ONLY (FINANCE_ADMIN blocked with 403 Forbidden)               │
-│ - Search by reference_id, email, subject, sender name                                  │
-│ - Filter by category & status (NEW, OPEN, IN_PROGRESS, RESOLVED, CLOSED)               │
-│ - Update status & record immutable AdminAuditLog                                       │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ USER CONTACT EXPERIENCE (/contact)                                                     â”‚
+â”‚ - Category Selection: General, Technical, Billing, Enterprise                          â”‚
+â”‚ - Prefill from Auth Profile (if logged in) or Visitor mode                             â”‚
+â”‚ - Honeypot Spam Shield + Client Validation                                             â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                            â”‚ POST payload
+                                            â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ FASTAPI INGESTION ENGINE (POST /api/v1/contact)                                        â”‚
+â”‚ 1. IP & Email Rate Limiter (Max 5 req/10 min sliding window)                           â”‚
+â”‚ 2. Honeypot Verification (Immediate drop if bot field present)                         â”‚
+â”‚ 3. Pydantic Payload Validation (Length, format, category)                              â”‚
+â”‚ 4. Unique Reference Generator (HVX-CT-YYYYMMDD-HEX4)                                   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                      â”‚                                             â”‚
+                      â–¼ Database Persistence                        â–¼ Async Email Dispatch
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ SQLITE DATABASE: contact_requests            â”‚  â”‚ RESEND / SMTP EMAIL DISPATCH        â”‚
+â”‚ - id, reference_id, user_id (nullable)       â”‚  â”‚ - Alert to: hirevixai@gmail.com       â”‚
+â”‚ - full_name, email, category, subject        â”‚  â”‚ - Confirmation to: candidate        â”‚
+â”‚ - message, attachment_url, status='NEW'      â”‚  â”‚ - Safe fallback on network failure   â”‚
+â”‚ - priority='NORMAL', ip_address, timestamps  â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                      â”‚
+                      â–¼ Super Admin Review & Management
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ SUPER ADMIN CONTROL DESK (GET / PATCH /api/v1/admin/contact-requests)                  â”‚
+â”‚ - RBAC Gate: SUPER_ADMIN ONLY (FINANCE_ADMIN blocked with 403 Forbidden)               â”‚
+â”‚ - Search by reference_id, email, subject, sender name                                  â”‚
+â”‚ - Filter by category & status (NEW, OPEN, IN_PROGRESS, RESOLVED, CLOSED)               â”‚
+â”‚ - Update status & record immutable AdminAuditLog                                       â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ---

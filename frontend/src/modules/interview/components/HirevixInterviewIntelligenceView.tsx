@@ -136,7 +136,7 @@ def solve_problem(data):
   };
 
   return (
-    <div className="bg-[#FFFFFF] text-[#0B1535] min-h-screen pb-24 selection:bg-[#F5F7FC] selection:text-[#120D2B] font-body">
+    <div className="bg-[#FFFFFF] text-[#28252D] min-h-screen pb-24 selection:bg-[#F7F5F2] selection:text-[#28252D] font-body">
       
       {/* Expansive Container (1720px max-width) */}
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pt-8 pb-12 space-y-8">
@@ -158,33 +158,33 @@ def solve_problem(data):
 
         {/* Contextual Career Intelligence: Twin & Missions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-          <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs flex flex-col justify-between group hover:border-[#E9E2FF] transition-colors">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E8DFF0] shadow-2xs flex flex-col justify-between group hover:border-[#E8DFF0] transition-colors">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <div className="w-8 h-8 rounded-lg bg-[#EBF1FA] text-[#120D2B] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#EBF1FA] text-[#28252D] flex items-center justify-center">
                   <BrainCircuit className="w-4 h-4" />
                 </div>
-                <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#EBF1FA] text-[#120D2B]">
+                <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#EBF1FA] text-[#28252D]">
                   Twin Diagnostics
                 </span>
               </div>
-              <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+              <h4 className="text-sm font-bold text-[#28252D] group-hover:text-[#28252D] transition-colors m-0">
                 Prepare for your next step
               </h4>
-              <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">
+              <p className="text-xs text-[#575163] mt-1 leading-relaxed m-0">
                 Use relevant interview feedback to calibrate technical readiness and identify what to practice next for {target.role}.
               </p>
             </div>
             <Link
               href={`/career-intelligence/twin?role=${encodeURIComponent(target.role)}`}
-              className="mt-4 pt-3 border-t border-[#F5F7FC] text-xs font-semibold text-[#120D2B] flex items-center justify-between no-underline"
+              className="mt-4 pt-3 border-t border-[#F7F5F2] text-xs font-semibold text-[#28252D] flex items-center justify-between no-underline"
             >
               <span>Explore Career Twin</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs flex flex-col justify-between group hover:border-[#E9E2FF] transition-colors">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E8DFF0] shadow-2xs flex flex-col justify-between group hover:border-[#E8DFF0] transition-colors">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="w-8 h-8 rounded-lg bg-[#E8EEFF] text-[#2F5BFF] flex items-center justify-center">
@@ -194,16 +194,16 @@ def solve_problem(data):
                   Missions
                 </span>
               </div>
-              <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+              <h4 className="text-sm font-bold text-[#28252D] group-hover:text-[#28252D] transition-colors m-0">
                 Keep building role readiness
               </h4>
-              <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">
+              <p className="text-xs text-[#575163] mt-1 leading-relaxed m-0">
                 Find practical project and algorithm missions connected directly to the skills you want to strengthen.
               </p>
             </div>
             <Link
               href="/career-intelligence/missions"
-              className="mt-4 pt-3 border-t border-[#F5F7FC] text-xs font-semibold text-[#120D2B] flex items-center justify-between no-underline"
+              className="mt-4 pt-3 border-t border-[#F7F5F2] text-xs font-semibold text-[#28252D] flex items-center justify-between no-underline"
             >
               <span>View Career Missions</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -275,12 +275,12 @@ def solve_problem(data):
               {activeCodingProblem && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#120D2B] uppercase tracking-wider font-mono">
+                    <span className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono">
                       Active Interactive Practice Lab
                     </span>
                     <button
                       onClick={() => setActiveCodingProblem(null)}
-                      className="text-xs font-bold text-[#4A5578] hover:text-[#0B1535]"
+                      className="text-xs font-bold text-[#575163] hover:text-[#28252D]"
                     >
                       Hide Editor & Browse 20 Topics
                     </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
@@ -16,11 +16,11 @@ export interface HirevixIntelligencePanelProps {
 }
 
 /**
- * Hyrevix Intelligence Panel (Spec §49)
+ * Hirevix. Intelligence Panel (Spec §49)
  * Clean career intelligence synthesis panel aligned with the --hx-* token hierarchy.
  */
 export default function HirevixIntelligencePanel({
-  badgeTitle = "HYREVIX CAREER INTELLIGENCE",
+  badgeTitle = "Hirevix. CAREER INTELLIGENCE",
   title = "Resume Executive Analysis",
   insight = "Your resume demonstrates strong technical depth in system architecture, but lacks measurable business impact across your recent roles.",
   improvements = [

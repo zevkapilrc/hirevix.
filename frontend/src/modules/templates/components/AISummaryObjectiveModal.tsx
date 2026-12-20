@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -342,12 +342,12 @@ export function AISummaryObjectiveModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="bg-[#FAF9F7] w-full max-w-5xl rounded-2xl shadow-2xl border border-[#E4E2DE] overflow-hidden flex flex-col max-h-[92vh] text-[#171717] font-sans"
+          className="bg-[#FFFFFF] w-full max-w-5xl rounded-2xl shadow-2xl border border-[#E4E2DE] overflow-hidden flex flex-col max-h-[92vh] text-[#171717] font-sans"
         >
           {/* ── HEADER ── */}
           <div className="bg-[#FFFFFF] border-b border-[#E4E2DE] px-5 sm:px-7 py-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#6941F5] to-[#245FA8] text-white flex items-center justify-center shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#5F4A8B] to-[#245FA8] text-white flex items-center justify-center shadow-md">
                 <Sparkles size={20} className="animate-pulse" />
               </div>
               <div>
@@ -355,7 +355,7 @@ export function AISummaryObjectiveModal({
                   <h2 className="text-base sm:text-lg font-bold text-[#171717] tracking-tight m-0">
                     AI Summary & Objective Studio
                   </h2>
-                  <span className="px-2 py-0.5 rounded-md bg-[#EEE9E0] text-[#17143F] text-[10px] font-bold tracking-wide uppercase border border-[#6941F5]/20">
+                  <span className="px-2 py-0.5 rounded-md bg-[#F7F5F2] text-[#17143F] text-[10px] font-bold tracking-wide uppercase border border-[#5F4A8B]/20">
                     Gemini 2.0 AI
                   </span>
                 </div>
@@ -375,7 +375,7 @@ export function AISummaryObjectiveModal({
           </div>
 
           {/* ── PRIMARY TAB NAVIGATION ── */}
-          <div className="bg-[#FAF9F7] border-b border-[#E4E2DE] px-5 sm:px-7 flex items-center gap-2 pt-2">
+          <div className="bg-[#FFFFFF] border-b border-[#E4E2DE] px-5 sm:px-7 flex items-center gap-2 pt-2">
             <button
               onClick={() => {
                 setActiveTab("summary");
@@ -383,7 +383,7 @@ export function AISummaryObjectiveModal({
               }}
               className={`px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 cursor-pointer transition-all flex items-center gap-2 ${
                 activeTab === "summary"
-                  ? "border-[#6941F5] text-[#17143F] bg-[#FFFFFF] shadow-2xs"
+                  ? "border-[#5F4A8B] text-[#17143F] bg-[#FFFFFF] shadow-2xs"
                   : "border-transparent text-[#73706D] hover:text-[#171717] bg-transparent"
               }`}
             >
@@ -399,7 +399,7 @@ export function AISummaryObjectiveModal({
               }}
               className={`px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 cursor-pointer transition-all flex items-center gap-2 ${
                 activeTab === "objective"
-                  ? "border-[#6941F5] text-[#17143F] bg-[#FFFFFF] shadow-2xs"
+                  ? "border-[#5F4A8B] text-[#17143F] bg-[#FFFFFF] shadow-2xs"
                   : "border-transparent text-[#73706D] hover:text-[#171717] bg-transparent"
               }`}
             >
@@ -410,7 +410,7 @@ export function AISummaryObjectiveModal({
           </div>
 
           {/* ── MAIN 2-COLUMN WORKSPACE BODY ── */}
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-y-auto lg:overflow-hidden bg-[#FAF9F7]">
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-y-auto lg:overflow-hidden bg-[#FFFFFF]">
             
             {/* ── LEFT PANE: CONFIGURATION & INPUTS (7 COLS) ── */}
             <div className="lg:col-span-7 p-4 sm:p-6 overflow-y-auto space-y-5 border-r border-[#E4E2DE] bg-[#FFFFFF]">
@@ -428,8 +428,8 @@ export function AISummaryObjectiveModal({
                         onClick={() => setSummaryMode("manual")}
                         className={`p-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 cursor-pointer transition-all ${
                           summaryMode === "manual"
-                            ? "bg-[#6941F5]/5 border-[#6941F5] text-[#17143F] shadow-2xs"
-                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FAF9F7]"
+                            ? "bg-[#5F4A8B]/5 border-[#5F4A8B] text-[#17143F] shadow-2xs"
+                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         <Sliders size={15} />
@@ -440,8 +440,8 @@ export function AISummaryObjectiveModal({
                         onClick={() => setSummaryMode("resume")}
                         className={`p-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 cursor-pointer transition-all ${
                           summaryMode === "resume"
-                            ? "bg-[#6941F5]/5 border-[#6941F5] text-[#17143F] shadow-2xs"
-                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FAF9F7]"
+                            ? "bg-[#5F4A8B]/5 border-[#5F4A8B] text-[#17143F] shadow-2xs"
+                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         <FileText size={15} />
@@ -452,8 +452,8 @@ export function AISummaryObjectiveModal({
                         onClick={() => setSummaryMode("jd")}
                         className={`p-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 cursor-pointer transition-all ${
                           summaryMode === "jd"
-                            ? "bg-[#6941F5]/5 border-[#6941F5] text-[#17143F] shadow-2xs"
-                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FAF9F7]"
+                            ? "bg-[#5F4A8B]/5 border-[#5F4A8B] text-[#17143F] shadow-2xs"
+                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         <Target size={15} className="text-[#17143F]" />
@@ -478,8 +478,8 @@ export function AISummaryObjectiveModal({
                               onClick={() => setExperienceLevel(lvl)}
                               className={`py-1.5 px-2 rounded-lg text-xs font-semibold border cursor-pointer transition-all text-center ${
                                 experienceLevel === lvl
-                                  ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                                  : "bg-[#F8FAFC] text-[#475569] border-[#E7E3F5] hover:bg-[#E7E3F5]"
+                                  ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                                  : "bg-[#FFFFFF] text-[#575163] border-[#E7E3F5] hover:bg-[#E7E3F5]"
                               }`}
                             >
                               {lvl}
@@ -499,7 +499,7 @@ export function AISummaryObjectiveModal({
                           value={targetRole}
                           onChange={(e) => setTargetRole(e.target.value)}
                           placeholder="e.g. Lead Data Scientist"
-                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] font-semibold outline-none focus:border-[#6941F5] focus:ring-1 focus:ring-[#6941F5]/20"
+                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] font-semibold outline-none focus:border-[#5F4A8B] focus:ring-1 focus:ring-[#5F4A8B]/20"
                         />
                         {/* Quick Role Suggestions */}
                         <div className="flex items-center gap-1.5 mt-2 flex-wrap">
@@ -510,8 +510,8 @@ export function AISummaryObjectiveModal({
                               onClick={() => setTargetRole(role)}
                               className={`text-[10px] px-2 py-0.5 rounded-full border cursor-pointer transition-colors ${
                                 targetRole === role
-                                  ? "bg-[#6941F5]/10 text-[#17143F] border-[#6941F5]/30 font-bold"
-                                  : "bg-[#FAF9F7] text-[#73706D] border-[#E4E2DE] hover:bg-[#F6F5F2]"
+                                  ? "bg-[#5F4A8B]/10 text-[#17143F] border-[#5F4A8B]/30 font-bold"
+                                  : "bg-[#FFFFFF] text-[#73706D] border-[#E4E2DE] hover:bg-[#F6F5F2]"
                               }`}
                             >
                               {role}
@@ -527,7 +527,7 @@ export function AISummaryObjectiveModal({
                           <select
                             value={industry}
                             onChange={(e) => setIndustry(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] bg-white outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] bg-[#FFFFFF] outline-none focus:border-[#5F4A8B]"
                           >
                             {COMMON_INDUSTRIES.map((ind) => (
                               <option key={ind} value={ind}>
@@ -542,7 +542,7 @@ export function AISummaryObjectiveModal({
                           <select
                             value={summaryTone}
                             onChange={(e) => setSummaryTone(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] bg-white outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] bg-[#FFFFFF] outline-none focus:border-[#5F4A8B]"
                           >
                             <option value="Professional">Professional (Corporate Standard)</option>
                             <option value="Confident">Confident & Impactful</option>
@@ -568,8 +568,8 @@ export function AISummaryObjectiveModal({
                               onClick={() => setSummaryLength(len.id as any)}
                               className={`p-2 rounded-xl border text-left cursor-pointer transition-all ${
                                 summaryLength === len.id
-                                  ? "bg-[#6941F5]/5 border-[#6941F5] text-[#17143F]"
-                                  : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FAF9F7]"
+                                  ? "bg-[#5F4A8B]/5 border-[#5F4A8B] text-[#17143F]"
+                                  : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FFFFFF]"
                               }`}
                             >
                               <div className="text-xs font-bold">{len.label}</div>
@@ -596,7 +596,7 @@ export function AISummaryObjectiveModal({
                               }
                             }}
                             placeholder="Type a skill and press Enter..."
-                            className="flex-1 px-3 py-1.5 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                            className="flex-1 px-3 py-1.5 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                           />
                           <button
                             type="button"
@@ -612,7 +612,7 @@ export function AISummaryObjectiveModal({
                           {skills.map((sk) => (
                             <span
                               key={sk}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EEE9E0] text-[#17143F] text-xs font-semibold border border-[#6941F5]/20"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F7F5F2] text-[#17143F] text-xs font-semibold border border-[#5F4A8B]/20"
                             >
                               <span>{sk}</span>
                               <button
@@ -634,7 +634,7 @@ export function AISummaryObjectiveModal({
                               key={sug}
                               type="button"
                               onClick={() => handleAddSkill(sug)}
-                              className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF9F7] text-[#475569] border border-[#E7E3F5] hover:bg-[#E7E3F5] cursor-pointer"
+                              className="text-[10px] px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#575163] border border-[#E7E3F5] hover:bg-[#E7E3F5] cursor-pointer"
                             >
                               + {sug}
                             </button>
@@ -647,15 +647,15 @@ export function AISummaryObjectiveModal({
                   {/* Mode B: Uploaded Resume Mode */}
                   {summaryMode === "resume" && (
                     <div className="space-y-4 pt-1">
-                      <div className="p-4 rounded-xl border-2 border-dashed border-[#E7E3F5] bg-[#F8FAFC] hover:bg-[#E7E3F5] text-center transition-colors">
+                      <div className="p-4 rounded-xl border-2 border-dashed border-[#E7E3F5] bg-[#FFFFFF] hover:bg-[#E7E3F5] text-center transition-colors">
                         <UploadCloud size={32} className="mx-auto text-[#17143F] mb-2" />
                         <h4 className="text-xs font-bold text-[#171717] m-0 mb-1">
                           {uploadedFileName ? `Loaded: ${uploadedFileName}` : "Upload Resume (PDF / DOCX / TXT)"}
                         </h4>
                         <p className="text-[11px] text-[#51607A] m-0 mb-3">
-                          Hyrevix AI extracts your skills, work achievements, and education to craft an authentic summary.
+                          Hirevix. AI extracts your skills, work achievements, and education to craft an authentic summary.
                         </p>
-                        <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#0B1D33] text-white text-xs font-bold cursor-pointer transition-colors shadow-2xs">
+                        <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#28252D] text-white text-xs font-bold cursor-pointer transition-colors shadow-2xs">
                           <span>{uploadedFileName ? "Replace File" : "Select Resume File"}</span>
                           <input
                             type="file"
@@ -672,7 +672,7 @@ export function AISummaryObjectiveModal({
                       </div>
 
                       {uploadedResumeText && (
-                        <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#E4E2DE] text-xs text-[#5F5F5F] max-h-28 overflow-y-auto font-mono text-[11px]">
+                        <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E4E2DE] text-xs text-[#5F5F5F] max-h-28 overflow-y-auto font-mono text-[11px]">
                           {uploadedResumeText.slice(0, 300)}...
                         </div>
                       )}
@@ -693,7 +693,7 @@ export function AISummaryObjectiveModal({
                           <select
                             value={summaryTone}
                             onChange={(e) => setSummaryTone(e.target.value)}
-                            className="w-full px-3 py-1.5 rounded-xl border border-[#D5D2CD] text-xs bg-white"
+                            className="w-full px-3 py-1.5 rounded-xl border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                           >
                             <option value="Professional">Professional</option>
                             <option value="Executive">Executive</option>
@@ -721,14 +721,14 @@ export function AISummaryObjectiveModal({
                         rows={6}
                         value={jobDescription}
                         onChange={(e) => setJobDescription(e.target.value)}
-                        placeholder="Paste the target job description here... (Hyrevix will analyze required qualifications, core technologies, and match them with your profile)"
-                        className="w-full p-3 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#F8FAFC] focus:bg-white outline-none focus:border-[#6941F5] focus:ring-1 focus:ring-[#6941F5]/20 leading-relaxed"
+                        placeholder="Paste the target job description here... (Hirevix. will analyze required qualifications, core technologies, and match them with your profile)"
+                        className="w-full p-3 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#FFFFFF] focus:bg-[#FFFFFF] outline-none focus:border-[#5F4A8B] focus:ring-1 focus:ring-[#5F4A8B]/20 leading-relaxed"
                       />
 
-                      <div className="p-3 rounded-xl bg-[#EEE9E0]/50 border border-[#6941F5]/20 flex items-start gap-2.5">
+                      <div className="p-3 rounded-xl bg-[#F7F5F2]/50 border border-[#5F4A8B]/20 flex items-start gap-2.5">
                         <Zap size={16} className="text-[#17143F] shrink-0 mt-0.5" />
                         <div className="text-[11px] text-[#17143F] leading-normal">
-                          <strong>JD Alignment Engine:</strong> Hyrevix will extract key requirements from this JD, map them against your skills ({skills.slice(0, 4).join(", ")}), and construct a summary that scores 95%+ on the employer&apos;s ATS parser.
+                          <strong>JD Alignment Engine:</strong> Hirevix. will extract key requirements from this JD, map them against your skills ({skills.slice(0, 4).join(", ")}), and construct a summary that scores 95%+ on the employer&apos;s ATS parser.
                         </div>
                       </div>
                     </div>
@@ -749,8 +749,8 @@ export function AISummaryObjectiveModal({
                         onClick={() => setObjectiveMode("manual")}
                         className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
                           objectiveMode === "manual"
-                            ? "bg-[#6941F5]/5 border-[#6941F5] text-[#17143F] shadow-2xs"
-                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FAF9F7]"
+                            ? "bg-[#5F4A8B]/5 border-[#5F4A8B] text-[#17143F] shadow-2xs"
+                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         <GraduationCap size={15} />
@@ -761,8 +761,8 @@ export function AISummaryObjectiveModal({
                         onClick={() => setObjectiveMode("resume_jd")}
                         className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all ${
                           objectiveMode === "resume_jd"
-                            ? "bg-[#6941F5]/5 border-[#6941F5] text-[#17143F] shadow-2xs"
-                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FAF9F7]"
+                            ? "bg-[#5F4A8B]/5 border-[#5F4A8B] text-[#17143F] shadow-2xs"
+                            : "bg-[#FFFFFF] border-[#E4E2DE] text-[#5F5F5F] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         <Target size={15} className="text-[#17143F]" />
@@ -779,7 +779,7 @@ export function AISummaryObjectiveModal({
                         <select
                           value={careerField}
                           onChange={(e) => setCareerField(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs bg-white outline-none focus:border-[#6941F5]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs bg-[#FFFFFF] outline-none focus:border-[#5F4A8B]"
                         >
                           {CAREER_FIELDS.map((f) => (
                             <option key={f} value={f}>
@@ -796,7 +796,7 @@ export function AISummaryObjectiveModal({
                           value={objectiveRole}
                           onChange={(e) => setObjectiveRole(e.target.value)}
                           placeholder="e.g. Associate Data Scientist"
-                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] font-semibold outline-none focus:border-[#6941F5]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] font-semibold outline-none focus:border-[#5F4A8B]"
                         />
                       </div>
                     </div>
@@ -809,7 +809,7 @@ export function AISummaryObjectiveModal({
                           value={education}
                           onChange={(e) => setEducation(e.target.value)}
                           placeholder="e.g. B.Tech in Computer Science"
-                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                         />
                       </div>
 
@@ -818,7 +818,7 @@ export function AISummaryObjectiveModal({
                         <select
                           value={objectiveExpLevel}
                           onChange={(e) => setObjectiveExpLevel(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs bg-white outline-none focus:border-[#6941F5]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs bg-[#FFFFFF] outline-none focus:border-[#5F4A8B]"
                         >
                           <option value="Fresher">Fresher / Graduate (0 yrs)</option>
                           <option value="Intern">Intern / Entry-Level (0-1 yr)</option>
@@ -838,7 +838,7 @@ export function AISummaryObjectiveModal({
                         value={projectsInput}
                         onChange={(e) => setProjectsInput(e.target.value)}
                         placeholder="e.g. AI Customer Churn Predictor, Realtime Chat App"
-                        className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                        className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                       />
                     </div>
 
@@ -852,7 +852,7 @@ export function AISummaryObjectiveModal({
                         value={careerGoal}
                         onChange={(e) => setCareerGoal(e.target.value)}
                         placeholder="e.g. To leverage machine learning algorithms to drive predictive business analytics..."
-                        className="w-full p-2.5 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5] leading-relaxed"
+                        className="w-full p-2.5 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B] leading-relaxed"
                       />
                     </div>
 
@@ -873,7 +873,7 @@ export function AISummaryObjectiveModal({
                             }
                           }}
                           placeholder="Add technical skill (e.g. Python)..."
-                          className="flex-1 px-3 py-1.5 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                          className="flex-1 px-3 py-1.5 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                         />
                         <button
                           type="button"
@@ -915,7 +915,7 @@ export function AISummaryObjectiveModal({
                           value={jobDescription}
                           onChange={(e) => setJobDescription(e.target.value)}
                           placeholder="Paste the job requirements from LinkedIn / Indeed to target this objective..."
-                          className="w-full p-2.5 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#F8FAFC]"
+                          className="w-full p-2.5 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#FFFFFF]"
                         />
                       </div>
                     )}
@@ -929,7 +929,7 @@ export function AISummaryObjectiveModal({
                   type="button"
                   disabled={isGenerating}
                   onClick={() => handleGenerate("generate")}
-                  className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#245FA8] hover:from-[#0B1D33] hover:to-[#5B3FD9] text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer border-none flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                  className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#5F4A8B] to-[#245FA8] hover:from-[#28252D] hover:to-[#5B3FD9] text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer border-none flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                 >
                   {isGenerating && activeAction === "generate" ? (
                     <>
@@ -949,7 +949,7 @@ export function AISummaryObjectiveModal({
             </div>
 
             {/* ── RIGHT PANE: LIVE OUTPUT & ACTION WORKBENCH (5 COLS) ── */}
-            <div className="lg:col-span-5 p-4 sm:p-6 bg-[#FAF9F7] flex flex-col justify-between overflow-y-auto space-y-4">
+            <div className="lg:col-span-5 p-4 sm:p-6 bg-[#FFFFFF] flex flex-col justify-between overflow-y-auto space-y-4">
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -959,7 +959,7 @@ export function AISummaryObjectiveModal({
                   </span>
 
                   {generatedResult && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-bold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] text-[10.5px] font-bold">
                       <ShieldCheck size={12} />
                       <span>{generatedResult.atsScore}% ATS Score</span>
                     </span>
@@ -967,9 +967,9 @@ export function AISummaryObjectiveModal({
                 </div>
 
                 {/* The Output Card */}
-                <div className="rounded-2xl border border-[#E4E2DE] bg-white p-4 sm:p-5 shadow-2xs relative group min-h-[160px] flex flex-col justify-between">
+                <div className="rounded-2xl border border-[#E4E2DE] bg-[#FFFFFF] p-4 sm:p-5 shadow-2xs relative group min-h-[160px] flex flex-col justify-between">
                   {isGenerating && (
-                    <div className="absolute inset-0 bg-white/80 backdrop-blur-xs rounded-2xl flex flex-col items-center justify-center gap-2 z-10">
+                    <div className="absolute inset-0 bg-[#FFFFFF]/80 backdrop-blur-xs rounded-2xl flex flex-col items-center justify-center gap-2 z-10">
                       <RefreshCw size={24} className="text-[#17143F] animate-spin" />
                       <span className="text-xs font-bold text-[#171717]">
                         Refining with Fortune 500 ATS rules...
@@ -1017,8 +1017,8 @@ export function AISummaryObjectiveModal({
                                 }
                                 className={`px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border cursor-pointer transition-all ${
                                   generatedResult.text === ver
-                                    ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                                    : "bg-[#FAF9F7] text-[#475569] border-[#E7E3F5] hover:bg-[#F1F0ED]"
+                                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                                    : "bg-[#FFFFFF] text-[#575163] border-[#E7E3F5] hover:bg-[#F1F0ED]"
                                 }`}
                               >
                                 Version {vIdx + 1}
@@ -1038,7 +1038,7 @@ export function AISummaryObjectiveModal({
                             {generatedResult.targetKeywords.map((kw) => (
                               <span
                                 key={kw}
-                                className="px-2 py-0.5 rounded-md bg-[#FAF9F7] text-[#475569] text-[10px] font-medium border border-[#E7E3F5]"
+                                className="px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#575163] text-[10px] font-medium border border-[#E7E3F5]"
                               >
                                 ✓ {kw}
                               </span>
@@ -1060,15 +1060,15 @@ export function AISummaryObjectiveModal({
                 {/* Stats Bar */}
                 {generatedResult && (
                   <div className="grid grid-cols-3 gap-2 text-center text-[10.5px] font-mono text-[#5F5F5F]">
-                    <div className="p-2 rounded-lg bg-white border border-[#E4E2DE]">
+                    <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E2DE]">
                       <div className="font-bold text-[#171717]">{generatedResult.wordCount}</div>
                       <div className="text-[#94A3B8]">Words</div>
                     </div>
-                    <div className="p-2 rounded-lg bg-white border border-[#E4E2DE]">
+                    <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E2DE]">
                       <div className="font-bold text-[#171717]">{generatedResult.characterCount}</div>
                       <div className="text-[#94A3B8]">Characters</div>
                     </div>
-                    <div className="p-2 rounded-lg bg-white border border-[#E4E2DE]">
+                    <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E2DE]">
                       <div className="font-bold text-[#171717]">~{generatedResult.readingTimeSeconds}s</div>
                       <div className="text-[#94A3B8]">Read Time</div>
                     </div>
@@ -1088,7 +1088,7 @@ export function AISummaryObjectiveModal({
                         type="button"
                         disabled={isGenerating}
                         onClick={() => handleGenerate("regenerate")}
-                        className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                         title="Create an alternative version"
                       >
                         <RefreshCw size={12} className={activeAction === "regenerate" ? "animate-spin text-[#17143F]" : "text-[#17143F]"} />
@@ -1100,7 +1100,7 @@ export function AISummaryObjectiveModal({
                         type="button"
                         disabled={isGenerating}
                         onClick={() => handleGenerate("improve")}
-                        className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                         title="Add stronger action verbs and quantified impact"
                       >
                         <Wand2 size={12} className={activeAction === "improve" ? "animate-pulse text-[#6352B8]" : "text-[#6352B8]"} />
@@ -1112,7 +1112,7 @@ export function AISummaryObjectiveModal({
                         type="button"
                         disabled={isGenerating}
                         onClick={() => handleGenerate("shorten")}
-                        className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                         title="Condense into punchy 2-3 lines"
                       >
                         <Scissors size={12} className={activeAction === "shorten" ? "text-amber-600" : "text-amber-600"} />
@@ -1124,7 +1124,7 @@ export function AISummaryObjectiveModal({
                         type="button"
                         disabled={isGenerating}
                         onClick={() => handleGenerate("ats-optimize")}
-                        className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                         title="Optimize keyword density for ATS"
                       >
                         <ShieldCheck size={12} className={activeAction === "ats-optimize" ? "text-emerald-600" : "text-emerald-600"} />
@@ -1141,7 +1141,7 @@ export function AISummaryObjectiveModal({
                           type="button"
                           disabled={isGenerating}
                           onClick={() => handleGenerate("change-tone", t)}
-                          className="px-2 py-0.5 rounded-md bg-white hover:bg-[#F8FAFC] text-[10px] font-semibold text-[#475569] border border-[#E7E3F5] cursor-pointer"
+                          className="px-2 py-0.5 rounded-md bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[10px] font-semibold text-[#575163] border border-[#E7E3F5] cursor-pointer"
                         >
                           {t}
                         </button>
@@ -1157,12 +1157,12 @@ export function AISummaryObjectiveModal({
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#D5D2CD] text-xs font-bold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#D5D2CD] text-xs font-bold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                   >
                     {copied ? (
                       <>
                         <Check size={14} className="text-emerald-600" />
-                        <span className="text-emerald-700">Copied to Clipboard!</span>
+                        <span className="text-[#287A55]">Copied to Clipboard!</span>
                       </>
                     ) : (
                       <>
@@ -1175,7 +1175,7 @@ export function AISummaryObjectiveModal({
                   <button
                     type="button"
                     onClick={handleApplyToResume}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#6941F5] hover:bg-[#0B1D33] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border-none shadow-md transition-all"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#5F4A8B] hover:bg-[#28252D] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border-none shadow-md transition-all"
                   >
                     {applied ? (
                       <>

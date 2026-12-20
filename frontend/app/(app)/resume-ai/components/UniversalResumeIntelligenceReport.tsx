@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
@@ -181,7 +181,7 @@ export function UniversalResumeIntelligenceReport({
           impact: "High",
           whyMatters: rawFixes[1].why_it_matters || "A targeted summary anchors your career intent within the first 6 seconds of recruiter review.",
           whatToChange: `Refine your top 3-line statement to explicitly target ${careerIntent} roles with your primary tech stack.`,
-          howHirevixHelps: "Hyrevix AI Copilot crafts grounded executive summaries tailored to your academic branch.",
+          howHirevixHelps: "Hirevix. AI Copilot crafts grounded executive summaries tailored to your academic branch.",
         },
         {
           num: "03",
@@ -189,7 +189,7 @@ export function UniversalResumeIntelligenceReport({
           impact: "Medium",
           whyMatters: rawFixes[2].why_it_matters || "Production containerization and cloud deployment separates junior applicants from interview-ready candidates.",
           whatToChange: "Include deployment links, cloud architecture notes, or Docker containerization steps in your project descriptions.",
-          howHirevixHelps: "Hyrevix project intelligence provides branch-calibrated deployment checklists.",
+          howHirevixHelps: "Hirevix. project intelligence provides branch-calibrated deployment checklists.",
         },
       ];
     }
@@ -208,7 +208,7 @@ export function UniversalResumeIntelligenceReport({
         impact: "High",
         whyMatters: "A crisp executive summary establishes immediate context in the first 6 seconds of recruiter screening.",
         whatToChange: `Include your core specialization in ${careerIntent} and specify your strongest tools in your opening lines.`,
-        howHirevixHelps: "Hyrevix AI Copilot writes tailored summaries grounded strictly in your verified background.",
+        howHirevixHelps: "Hirevix. AI Copilot writes tailored summaries grounded strictly in your verified background.",
       },
       {
         num: "03",
@@ -216,7 +216,7 @@ export function UniversalResumeIntelligenceReport({
         impact: "Medium",
         whyMatters: "Modern engineering teams seek evidence that you can build beyond localhost.",
         whatToChange: "Mention Docker containers, API endpoints, or live deployment URLs for your flagship project.",
-        howHirevixHelps: "Use Hyrevix Resume Forge to format and integrate deployment evidence cleanly.",
+        howHirevixHelps: "Use Hirevix. Resume Forge to format and integrate deployment evidence cleanly.",
       },
     ];
   }, [data, careerIntent]);
@@ -373,16 +373,16 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 09 - RESUME ANALYZER RESULT & NARRATIVE VERDICT
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-7">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-7">
         
         {/* Top Header + Narrative */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEE9E0] border border-[#DDD6FE] text-[#17143F] text-xs font-semibold">
-            <Sparkles size={13} className="text-[#17143F]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] text-xs font-semibold">
+            <Sparkles size={13} className="text-[#28252D]" />
             <span>Universal Career Intelligence</span>
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-4xl font-normal text-[#111827] tracking-tight">
+          <h2 className="font-serif text-2xl sm:text-4xl font-normal text-[#28252D] tracking-tight">
             Your Resume Intelligence
           </h2>
 
@@ -395,16 +395,16 @@ export function UniversalResumeIntelligenceReport({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
           
           {/* Main Health Ring Card (4 cols) */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] flex flex-col items-center justify-center text-center space-y-2">
-            <span className="text-xs uppercase tracking-wider text-[#6B7280] font-semibold">
+          <div className="lg:col-span-4 p-6 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] flex flex-col items-center justify-center text-center space-y-2">
+            <span className="text-xs uppercase tracking-wider text-[#7E778B] font-semibold">
               Resume Health
             </span>
             
             <div className="flex items-baseline gap-1 font-serif">
-              <span className="text-5xl sm:text-6xl font-normal text-[#111827] tracking-tight">
+              <span className="text-5xl sm:text-6xl font-normal text-[#28252D] tracking-tight">
                 {overallHealth}
               </span>
-              <span className="text-xl text-[#6B7280] font-sans">/ 100</span>
+              <span className="text-xl text-[#7E778B] font-sans">/ 100</span>
             </div>
 
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3F6B4A]/10 text-[#3F6B4A] text-xs font-semibold border border-[#3F6B4A]/20">
@@ -412,7 +412,7 @@ export function UniversalResumeIntelligenceReport({
               <span>Career Ready Foundation</span>
             </div>
 
-            <p className="text-xs text-[#6B7280] pt-1">
+            <p className="text-xs text-[#7E778B] pt-1">
               Multi-dimensional evaluation grounded in verified document evidence.
             </p>
           </div>
@@ -426,17 +426,17 @@ export function UniversalResumeIntelligenceReport({
                 ? "text-[#3F6B4A] bg-[#3F6B4A]/10 border-[#3F6B4A]/20"
                 : isMid
                 ? "text-[#A9812F] bg-[#A9812F]/10 border-[#A9812F]/20"
-                : "text-[#17143F] bg-[#EEE9E0] border-[#DDD6FE]";
+                : "text-[#28252D] bg-[#F7F5F2] border-[#E6E1EC]";
 
-              const barColor = isHigh ? "bg-[#3F6B4A]" : isMid ? "bg-[#A9812F]" : "bg-[#6941F5]";
+              const barColor = isHigh ? "bg-[#3F6B4A]" : isMid ? "bg-[#A9812F]" : "bg-[#5F4A8B]";
 
               return (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-white border border-[#E5E7EB] flex flex-col justify-between space-y-2"
+                  className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col justify-between space-y-2"
                 >
                   <div className="flex items-start justify-between gap-1.5">
-                    <span className="text-xs font-semibold text-[#111827] leading-tight">
+                    <span className="text-xs font-semibold text-[#28252D] leading-tight">
                       {dim.label}
                     </span>
                     <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${pillColor}`}>
@@ -451,7 +451,7 @@ export function UniversalResumeIntelligenceReport({
                     />
                   </div>
 
-                  <span className="text-[10.5px] text-[#6B7280]">
+                  <span className="text-[10.5px] text-[#7E778B]">
                     {dim.desc}
                   </span>
                 </div>
@@ -466,19 +466,19 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 10 - "WHAT WE UNDERSTOOD" (YOUR PROFILE)
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6E1EC] pb-4">
           <div>
-            <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+            <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
               Profile Understanding
             </span>
-            <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+            <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
               Your Profile
             </h3>
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="text-xs text-[#6B7280]">Domain confidence</span>
+            <span className="text-xs text-[#7E778B]">Domain confidence</span>
             <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-[#3F6B4A]/10 text-[#3F6B4A] border border-[#3F6B4A]/20">
               {domainConfidence}% Verified
             </span>
@@ -487,45 +487,45 @@ export function UniversalResumeIntelligenceReport({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Academic Background */}
-          <div className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1">
-            <span className="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1">
+            <span className="text-[11px] font-medium text-[#7E778B] uppercase tracking-wider">
               Academic Background
             </span>
-            <p className="text-sm font-semibold text-[#111827]">
+            <p className="text-sm font-semibold text-[#28252D]">
               {academicDomain}
             </p>
           </div>
 
           {/* Career Stage */}
-          <div className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1">
-            <span className="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1">
+            <span className="text-[11px] font-medium text-[#7E778B] uppercase tracking-wider">
               Career Stage
             </span>
-            <p className="text-sm font-semibold text-[#111827]">
+            <p className="text-sm font-semibold text-[#28252D]">
               {careerStage}
             </p>
           </div>
 
           {/* Primary Domain */}
-          <div className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1">
-            <span className="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1">
+            <span className="text-[11px] font-medium text-[#7E778B] uppercase tracking-wider">
               Primary Domain
             </span>
-            <p className="text-sm font-semibold text-[#111827]">
+            <p className="text-sm font-semibold text-[#28252D]">
               {careerIntent}
             </p>
           </div>
 
           {/* Detected Interests */}
-          <div className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1.5">
-            <span className="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1.5">
+            <span className="text-[11px] font-medium text-[#7E778B] uppercase tracking-wider">
               Detected Interests
             </span>
             <div className="flex flex-wrap gap-1.5">
               {detectedInterests.slice(0, 3).map((interest: string, i: number) => (
                 <span
                   key={i}
-                  className="text-[11px] font-medium px-2 py-0.5 rounded bg-white text-[#111827] border border-[#E5E7EB]"
+                  className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
                 >
                   {interest}
                 </span>
@@ -538,15 +538,15 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 11 - CAREER DIRECTION SECTION (3-5 CARDS)
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
-        <div className="space-y-1 border-b border-[#E5E7EB] pb-4">
-          <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
+        <div className="space-y-1 border-b border-[#E6E1EC] pb-4">
+          <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
             Target Alignment
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
             Your strongest career directions
           </h3>
-          <p className="text-xs sm:text-sm text-[#6B7280]">
+          <p className="text-xs sm:text-sm text-[#7E778B]">
             High-probability career paths identified from your verified project, skill, and academic evidence. You can target any path.
           </p>
         </div>
@@ -555,11 +555,11 @@ export function UniversalResumeIntelligenceReport({
           {directions.map((card: any, idx: number) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] flex flex-col justify-between space-y-4 hover:border-[#6941F5]/30 transition-all"
+              className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] flex flex-col justify-between space-y-4 hover:border-[#5F4A8B]/30 transition-all"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-serif text-lg font-normal text-[#111827]">
+                  <h4 className="font-serif text-lg font-normal text-[#28252D]">
                     {card.role}
                   </h4>
                   <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#3F6B4A]/10 text-[#3F6B4A] border border-[#3F6B4A]/20">
@@ -568,8 +568,8 @@ export function UniversalResumeIntelligenceReport({
                 </div>
 
                 <div className="space-y-1 text-xs">
-                  <span className="text-[#6B7280] font-medium">Why it matches:</span>
-                  <p className="text-[#111827] font-medium">{card.why}</p>
+                  <span className="text-[#7E778B] font-medium">Why it matches:</span>
+                  <p className="text-[#28252D] font-medium">{card.why}</p>
                 </div>
 
                 <div className="space-y-1.5 text-xs">
@@ -581,7 +581,7 @@ export function UniversalResumeIntelligenceReport({
                     {card.strengths?.map((str: string, sIdx: number) => (
                       <span
                         key={sIdx}
-                        className="text-[11px] px-2 py-0.5 rounded bg-white text-[#111827] border border-[#E5E7EB]"
+                        className="text-[11px] px-2 py-0.5 rounded bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
                       >
                         {str}
                       </span>
@@ -590,7 +590,7 @@ export function UniversalResumeIntelligenceReport({
                 </div>
 
                 <div className="space-y-1.5 text-xs">
-                  <span className="text-[#17143F] font-semibold flex items-center gap-1">
+                  <span className="text-[#28252D] font-semibold flex items-center gap-1">
                     <AlertTriangle size={12} />
                     Missing skills:
                   </span>
@@ -598,7 +598,7 @@ export function UniversalResumeIntelligenceReport({
                     {card.missing?.map((mis: string, mIdx: number) => (
                       <span
                         key={mIdx}
-                        className="text-[11px] px-2 py-0.5 rounded bg-[#EEE9E0] text-[#17143F] border border-[#DDD6FE]"
+                        className="text-[11px] px-2 py-0.5 rounded bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC]"
                       >
                         {mis}
                       </span>
@@ -611,7 +611,7 @@ export function UniversalResumeIntelligenceReport({
               <div className="pt-3 border-t border-[#ECEAE6] flex items-center justify-between gap-2 text-xs">
                 <Link
                   href={`/jobs?role=${encodeURIComponent(card.role)}`}
-                  className="font-medium text-[#17143F] hover:underline flex items-center gap-1"
+                  className="font-medium text-[#28252D] hover:underline flex items-center gap-1"
                 >
                   <span>View jobs</span>
                   <ChevronRight size={12} />
@@ -619,7 +619,7 @@ export function UniversalResumeIntelligenceReport({
 
                 <Link
                   href={`/interview?role=${encodeURIComponent(card.role)}`}
-                  className="font-medium text-[#111827] hover:text-[#6941F5] flex items-center gap-1"
+                  className="font-medium text-[#28252D] hover:text-[#5F4A8B] flex items-center gap-1"
                 >
                   <span>Prepare interview</span>
                   <ChevronRight size={12} />
@@ -633,12 +633,12 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 12 - RESUME STRENGTHS ("WHAT'S WORKING")
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
-        <div className="border-b border-[#E5E7EB] pb-3">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
+        <div className="border-b border-[#E6E1EC] pb-3">
           <span className="text-xs uppercase tracking-wider text-[#3F6B4A] font-bold">
             Verified Advantages
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
             What&apos;s working
           </h3>
         </div>
@@ -647,12 +647,12 @@ export function UniversalResumeIntelligenceReport({
           {resumeStrengths.map((item: string, idx: number) => (
             <div
               key={idx}
-              className="p-3.5 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] flex items-start gap-3"
+              className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] flex items-start gap-3"
             >
               <div className="w-5 h-5 rounded-full bg-[#3F6B4A]/10 text-[#3F6B4A] flex items-center justify-center shrink-0 mt-0.5">
                 <CheckCircle2 size={13} />
               </div>
-              <span className="text-xs sm:text-sm font-medium text-[#111827]">
+              <span className="text-xs sm:text-sm font-medium text-[#28252D]">
                 {item}
               </span>
             </div>
@@ -663,15 +663,15 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 13 - PRIORITY IMPROVEMENTS ("FIX THESE FIRST")
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
-        <div className="space-y-1 border-b border-[#E5E7EB] pb-4">
-          <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
+        <div className="space-y-1 border-b border-[#E6E1EC] pb-4">
+          <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
             Highest Impact Upside
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
             Fix these first
           </h3>
-          <p className="text-xs sm:text-sm text-[#6B7280]">
+          <p className="text-xs sm:text-sm text-[#7E778B]">
             Ordered by direct correlation to recruiter interview shortlisting rates.
           </p>
         </div>
@@ -680,24 +680,24 @@ export function UniversalResumeIntelligenceReport({
           {priorityImprovements.map((fix) => (
             <div
               key={fix.num}
-              className="p-6 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] hover:border-[#6941F5]/40 transition-all space-y-4"
+              className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] hover:border-[#5F4A8B]/40 transition-all space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ECEAE6] pb-3">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-base font-bold text-[#17143F]">
+                  <span className="font-mono text-base font-bold text-[#28252D]">
                     {fix.num}
                   </span>
-                  <h4 className="font-serif text-base sm:text-lg font-normal text-[#111827]">
+                  <h4 className="font-serif text-base sm:text-lg font-normal text-[#28252D]">
                     {fix.title}
                   </h4>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-semibold text-[#6B7280]">Impact:</span>
+                  <span className="text-[11px] font-semibold text-[#7E778B]">Impact:</span>
                   <span className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
                     fix.impact === "High"
-                      ? "bg-[#EEE9E0] text-[#17143F] border border-[#DDD6FE]"
-                      : "bg-[#FAF9F7] text-[#111827] border border-[#E5E7EB]"
+                      ? "bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC]"
+                      : "bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
                   }`}>
                     {fix.impact}
                   </span>
@@ -707,20 +707,20 @@ export function UniversalResumeIntelligenceReport({
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 {/* Why this matters */}
                 <div className="space-y-1">
-                  <span className="font-semibold text-[#111827] block">Why this matters</span>
-                  <p className="text-[#6B7280] leading-relaxed">{fix.whyMatters}</p>
+                  <span className="font-semibold text-[#28252D] block">Why this matters</span>
+                  <p className="text-[#7E778B] leading-relaxed">{fix.whyMatters}</p>
                 </div>
 
                 {/* What to change */}
                 <div className="space-y-1">
-                  <span className="font-semibold text-[#111827] block">What to change</span>
+                  <span className="font-semibold text-[#28252D] block">What to change</span>
                   <p className="text-[#374151] leading-relaxed">{fix.whatToChange}</p>
                 </div>
 
-                {/* How Hyrevix can help */}
+                {/* How Hirevix. can help */}
                 <div className="space-y-1">
-                  <span className="font-semibold text-[#17143F] block">How Hyrevix can help</span>
-                  <p className="text-[#6B7280] leading-relaxed">{fix.howHirevixHelps}</p>
+                  <span className="font-semibold text-[#28252D] block">How Hirevix. can help</span>
+                  <p className="text-[#7E778B] leading-relaxed">{fix.howHirevixHelps}</p>
                 </div>
               </div>
 
@@ -731,7 +731,7 @@ export function UniversalResumeIntelligenceReport({
                   className="hirevix-btn-primary h-[38px] px-5 text-xs font-medium"
                 >
                   <Sparkles size={13} />
-                  <span>Improve with Hyrevix</span>
+                  <span>Improve with Hirevix.</span>
                 </button>
               </div>
             </div>
@@ -742,15 +742,15 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 14 - PROJECT INTELLIGENCE SECTION
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
-        <div className="space-y-1 border-b border-[#E5E7EB] pb-4">
-          <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
+        <div className="space-y-1 border-b border-[#E6E1EC] pb-4">
+          <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
             Architectural Evaluation
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
             Project Intelligence
           </h3>
-          <p className="text-xs sm:text-sm text-[#6B7280]">
+          <p className="text-xs sm:text-sm text-[#7E778B]">
             Every project is evaluated across technical depth, domain relevance, evidence strength, and missing production scale indicators.
           </p>
         </div>
@@ -759,19 +759,19 @@ export function UniversalResumeIntelligenceReport({
           {projects.map((proj, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-5"
+              className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-5"
             >
               {/* Project Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ECEAE6] pb-4">
                 <div>
-                  <h4 className="font-serif text-lg font-normal text-[#111827]">
+                  <h4 className="font-serif text-lg font-normal text-[#28252D]">
                     {proj.name}
                   </h4>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
                     {proj.technologies?.map((tech: string, tIdx: number) => (
                       <span
                         key={tIdx}
-                        className="text-[11px] px-2 py-0.5 rounded bg-white font-mono text-[#525252] border border-[#E5E7EB]"
+                        className="text-[11px] px-2 py-0.5 rounded bg-[#FFFFFF] font-mono text-[#525252] border border-[#E6E1EC]"
                       >
                         {tech}
                       </span>
@@ -783,41 +783,41 @@ export function UniversalResumeIntelligenceReport({
                   onClick={() => handleImproveProject(proj)}
                   className="hirevix-btn-secondary h-[36px] px-4 text-xs font-medium self-start sm:self-auto"
                 >
-                  <Sparkles size={12} className="text-[#17143F]" />
+                  <Sparkles size={12} className="text-[#28252D]" />
                   <span>Improve project</span>
                 </button>
               </div>
 
               {/* 4 Dimension Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3 rounded-xl bg-white border border-[#E5E7EB] space-y-1 text-center">
-                  <span className="text-[10.5px] text-[#6B7280] font-medium">Technical Depth</span>
-                  <div className="text-base font-serif font-medium text-[#111827]">{proj.techDepth}%</div>
+                <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 text-center">
+                  <span className="text-[10.5px] text-[#7E778B] font-medium">Technical Depth</span>
+                  <div className="text-base font-serif font-medium text-[#28252D]">{proj.techDepth}%</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-[#E5E7EB] space-y-1 text-center">
-                  <span className="text-[10.5px] text-[#6B7280] font-medium">Domain Relevance</span>
-                  <div className="text-base font-serif font-medium text-[#111827]">{proj.domainRelevance}%</div>
+                <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 text-center">
+                  <span className="text-[10.5px] text-[#7E778B] font-medium">Domain Relevance</span>
+                  <div className="text-base font-serif font-medium text-[#28252D]">{proj.domainRelevance}%</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-[#E5E7EB] space-y-1 text-center">
-                  <span className="text-[10.5px] text-[#6B7280] font-medium">Evidence Strength</span>
-                  <div className="text-base font-serif font-medium text-[#111827]">{proj.evidenceStrength}%</div>
+                <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 text-center">
+                  <span className="text-[10.5px] text-[#7E778B] font-medium">Evidence Strength</span>
+                  <div className="text-base font-serif font-medium text-[#28252D]">{proj.evidenceStrength}%</div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-[#E5E7EB] space-y-1 text-center">
-                  <span className="text-[10.5px] text-[#6B7280] font-medium">Career Relevance</span>
-                  <div className="text-base font-serif font-medium text-[#111827]">{proj.careerRelevance}%</div>
+                <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 text-center">
+                  <span className="text-[10.5px] text-[#7E778B] font-medium">Career Relevance</span>
+                  <div className="text-base font-serif font-medium text-[#28252D]">{proj.careerRelevance}%</div>
                 </div>
               </div>
 
               {/* What is missing? */}
               <div className="space-y-2">
-                <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold block">
+                <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold block">
                   What is missing?
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {proj.missing.map((mis: string, mIdx: number) => (
                     <span
                       key={mIdx}
-                      className="text-xs px-2.5 py-1 rounded-md bg-[#EEE9E0] text-[#17143F] border border-[#DDD6FE] font-medium flex items-center gap-1.5"
+                      className="text-xs px-2.5 py-1 rounded-md bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC] font-medium flex items-center gap-1.5"
                     >
                       <AlertTriangle size={12} />
                       {mis}
@@ -828,9 +828,9 @@ export function UniversalResumeIntelligenceReport({
 
               {/* Recommended Enhancement */}
               {proj.recommendedText && (
-                <div className="p-4 rounded-xl bg-white border border-[#E5E7EB] space-y-1.5 text-xs">
-                  <span className="font-semibold text-[#111827] block">
-                    Hyrevix STAR Enhancement Sample:
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5 text-xs">
+                  <span className="font-semibold text-[#28252D] block">
+                    Hirevix. STAR Enhancement Sample:
                   </span>
                   <p className="text-[#3F6B4A] font-medium leading-relaxed">
                     &rarr; {proj.recommendedText}
@@ -845,34 +845,34 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 15 - SKILL INTELLIGENCE (YOUR SKILL MAP)
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
-        <div className="space-y-1 border-b border-[#E5E7EB] pb-4">
-          <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
+        <div className="space-y-1 border-b border-[#E6E1EC] pb-4">
+          <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
             Skill Classification
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
             Your Skill Map
           </h3>
-          <p className="text-xs sm:text-sm text-[#6B7280]">
+          <p className="text-xs sm:text-sm text-[#7E778B]">
             Click any skill to inspect verified evidence, career relevance, and recommended next action.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* STRONG */}
-          <div className="p-5 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-3">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-[#3F6B4A]">
                 STRONG
               </span>
-              <span className="text-[10.5px] text-[#6B7280] font-mono">{skillMap.strong.length}</span>
+              <span className="text-[10.5px] text-[#7E778B] font-mono">{skillMap.strong.length}</span>
             </div>
             <div className="flex flex-col gap-2">
               {skillMap.strong.map((sk: string, i: number) => (
                 <button
                   key={i}
                   onClick={() => handleSkillClick(sk, "strong")}
-                  className="p-2.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#3F6B4A] hover:bg-[#3F6B4A]/5 text-left transition-all text-xs font-semibold text-[#111827] flex items-center justify-between cursor-pointer"
+                  className="p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#3F6B4A] hover:bg-[#3F6B4A]/5 text-left transition-all text-xs font-semibold text-[#28252D] flex items-center justify-between cursor-pointer"
                 >
                   <span>{sk}</span>
                   <CheckCircle2 size={13} className="text-[#3F6B4A]" />
@@ -882,19 +882,19 @@ export function UniversalResumeIntelligenceReport({
           </div>
 
           {/* DEVELOPING */}
-          <div className="p-5 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-3">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-[#A9812F]">
                 DEVELOPING
               </span>
-              <span className="text-[10.5px] text-[#6B7280] font-mono">{skillMap.developing.length}</span>
+              <span className="text-[10.5px] text-[#7E778B] font-mono">{skillMap.developing.length}</span>
             </div>
             <div className="flex flex-col gap-2">
               {skillMap.developing.map((sk: string, i: number) => (
                 <button
                   key={i}
                   onClick={() => handleSkillClick(sk, "developing")}
-                  className="p-2.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#A9812F] hover:bg-[#A9812F]/5 text-left transition-all text-xs font-semibold text-[#111827] flex items-center justify-between cursor-pointer"
+                  className="p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#A9812F] hover:bg-[#A9812F]/5 text-left transition-all text-xs font-semibold text-[#28252D] flex items-center justify-between cursor-pointer"
                 >
                   <span>{sk}</span>
                   <Activity size={13} className="text-[#A9812F]" />
@@ -904,44 +904,44 @@ export function UniversalResumeIntelligenceReport({
           </div>
 
           {/* EMERGING */}
-          <div className="p-5 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-3">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#7E778B]">
                 EMERGING
               </span>
-              <span className="text-[10.5px] text-[#6B7280] font-mono">{skillMap.emerging.length}</span>
+              <span className="text-[10.5px] text-[#7E778B] font-mono">{skillMap.emerging.length}</span>
             </div>
             <div className="flex flex-col gap-2">
               {skillMap.emerging.map((sk: string, i: number) => (
                 <button
                   key={i}
                   onClick={() => handleSkillClick(sk, "emerging")}
-                  className="p-2.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#6B7280] hover:bg-[#F3F4F6] text-left transition-all text-xs font-semibold text-[#111827] flex items-center justify-between cursor-pointer"
+                  className="p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#6B7280] hover:bg-[#F3F4F6] text-left transition-all text-xs font-semibold text-[#28252D] flex items-center justify-between cursor-pointer"
                 >
                   <span>{sk}</span>
-                  <Compass size={13} className="text-[#6B7280]" />
+                  <Compass size={13} className="text-[#7E778B]" />
                 </button>
               ))}
             </div>
           </div>
 
           {/* MISSING FOR TARGET ROLES */}
-          <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#DDD6FE] space-y-3">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#17143F]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#28252D]">
                 MISSING FOR TARGET
               </span>
-              <span className="text-[10.5px] text-[#17143F] font-mono">{skillMap.missingForTarget.length}</span>
+              <span className="text-[10.5px] text-[#28252D] font-mono">{skillMap.missingForTarget.length}</span>
             </div>
             <div className="flex flex-col gap-2">
               {skillMap.missingForTarget.map((sk: string, i: number) => (
                 <button
                   key={i}
                   onClick={() => handleSkillClick(sk, "missing")}
-                  className="p-2.5 rounded-lg bg-white border border-[#DDD6FE] hover:border-[#6941F5] hover:bg-[#EEE9E0] text-left transition-all text-xs font-semibold text-[#17143F] flex items-center justify-between cursor-pointer"
+                  className="p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] hover:bg-[#F7F5F2] text-left transition-all text-xs font-semibold text-[#28252D] flex items-center justify-between cursor-pointer"
                 >
                   <span>{sk}</span>
-                  <AlertTriangle size={13} className="text-[#17143F]" />
+                  <AlertTriangle size={13} className="text-[#28252D]" />
                 </button>
               ))}
             </div>
@@ -952,27 +952,27 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 16 - SKILL GAP VISUALIZATION & ACTION SEQUENCE
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
-        <div className="space-y-1 border-b border-[#E5E7EB] pb-4">
-          <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-6">
+        <div className="space-y-1 border-b border-[#E6E1EC] pb-4">
+          <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
             Target Pathway
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+          <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
             Skill Gap &amp; Recommended Sequence
           </h3>
-          <p className="text-xs sm:text-sm text-[#6B7280]">
-            Targeting: <strong className="text-[#111827]">{skillGapData.targetRole}</strong>
+          <p className="text-xs sm:text-sm text-[#7E778B]">
+            Targeting: <strong className="text-[#28252D]">{skillGapData.targetRole}</strong>
           </p>
         </div>
 
         {/* 4-Step Diagram: CURRENT -> TARGET -> GAP -> ACTION */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {/* Current Profile */}
-          <div className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#6B7280] block">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-2">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#7E778B] block">
               1. Your Current Profile
             </span>
-            <div className="space-y-1 text-xs font-semibold text-[#111827]">
+            <div className="space-y-1 text-xs font-semibold text-[#28252D]">
               {skillGapData.youHave.map((sk: string, i: number) => (
                 <div key={i} className="flex items-center gap-1 text-[#3F6B4A]">
                   <span>✓</span>
@@ -983,22 +983,22 @@ export function UniversalResumeIntelligenceReport({
           </div>
 
           {/* Target Role */}
-          <div className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#6B7280] block">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-2">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#7E778B] block">
               2. Target Role Requirements
             </span>
             <div className="space-y-1 text-xs text-[#374151]">
-              <div className="font-semibold text-[#111827]">{skillGapData.targetRole}</div>
-              <p className="text-[11px] text-[#6B7280]">Requires verified model delivery and scalable systems infrastructure.</p>
+              <div className="font-semibold text-[#28252D]">{skillGapData.targetRole}</div>
+              <p className="text-[11px] text-[#7E778B]">Requires verified model delivery and scalable systems infrastructure.</p>
             </div>
           </div>
 
           {/* Gap */}
-          <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#DDD6FE] space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#17143F] block">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#28252D] block">
               3. Detected Gap
             </span>
-            <div className="space-y-1 text-xs font-semibold text-[#17143F]">
+            <div className="space-y-1 text-xs font-semibold text-[#28252D]">
               {skillGapData.need.map((sk: string, i: number) => (
                 <div key={i} className="flex items-center gap-1">
                   <span>&bull;</span>
@@ -1009,14 +1009,14 @@ export function UniversalResumeIntelligenceReport({
           </div>
 
           {/* Action Order */}
-          <div className="p-4 rounded-xl bg-white border border-[#E5E7EB] space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#111827] block">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#28252D] block">
               4. Recommended Order
             </span>
-            <ol className="space-y-1.5 text-xs text-[#111827] font-medium">
+            <ol className="space-y-1.5 text-xs text-[#28252D] font-medium">
               {skillGapData.recommendedOrder.map((step) => (
                 <li key={step.step} className="flex items-start gap-1.5">
-                  <span className="font-bold text-[#17143F] font-mono">{step.step}.</span>
+                  <span className="font-bold text-[#28252D] font-mono">{step.step}.</span>
                   <span><strong>{step.skill}</strong></span>
                 </li>
               ))}
@@ -1025,15 +1025,15 @@ export function UniversalResumeIntelligenceReport({
         </div>
 
         {/* Detailed Action Timeline */}
-        <div className="p-5 rounded-2xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-3">
-          <span className="text-xs uppercase tracking-wider text-[#111827] font-bold block">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-3">
+          <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold block">
             Execution Roadmap
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {skillGapData.recommendedOrder.map((step) => (
-              <div key={step.step} className="p-3.5 rounded-xl bg-white border border-[#E5E7EB] space-y-1 text-xs">
-                <span className="font-mono text-xs font-bold text-[#17143F]">Stage {step.step}: {step.skill}</span>
-                <p className="text-[#6B7280] text-[11px] leading-relaxed">{step.action}</p>
+              <div key={step.step} className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1 text-xs">
+                <span className="font-mono text-xs font-bold text-[#28252D]">Stage {step.step}: {step.skill}</span>
+                <p className="text-[#7E778B] text-[11px] leading-relaxed">{step.action}</p>
               </div>
             ))}
           </div>
@@ -1067,12 +1067,12 @@ export function UniversalResumeIntelligenceReport({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Transferable Strengths */}
-            <div className="p-5 rounded-2xl bg-white border border-[#BBF7D0] space-y-2.5">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#BBF7D0] space-y-2.5">
               <span className="text-xs font-bold uppercase tracking-wider text-[#14532D] flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-[#15803D]" />
                 Transferable Strengths
               </span>
-              <ul className="space-y-1.5 text-xs text-[#1E293B]">
+              <ul className="space-y-1.5 text-xs text-[#575163]">
                 {(transition.transferableStrengths || [
                   "Strong analytical problem-solving and structured systems logic",
                   "Applied mathematical and statistical modeling rigor",
@@ -1088,7 +1088,7 @@ export function UniversalResumeIntelligenceReport({
             </div>
 
             {/* Skills to Add */}
-            <div className="p-5 rounded-2xl bg-white border border-[#BBF7D0] space-y-2.5">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#BBF7D0] space-y-2.5">
               <span className="text-xs font-bold uppercase tracking-wider text-[#14532D] flex items-center gap-1.5">
                 <Target size={14} className="text-[#15803D]" />
                 Skills to Add (Bridge Skills)
@@ -1108,21 +1108,21 @@ export function UniversalResumeIntelligenceReport({
 
           {/* Recommended Projects & Jobs you can target now */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-            <div className="p-5 rounded-2xl bg-white border border-[#BBF7D0] space-y-2 text-xs">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#BBF7D0] space-y-2 text-xs">
               <span className="font-bold uppercase tracking-wider text-[#14532D] block">
                 Recommended Bridge Projects
               </span>
-              <p className="text-[#475569] leading-relaxed">
+              <p className="text-[#575163] leading-relaxed">
                 Build a hybrid project combining your background with your target domain (e.g., Predictive maintenance data pipeline or domain-specific analytics dashboard).
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-[#BBF7D0] space-y-2 text-xs flex flex-col justify-between">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#BBF7D0] space-y-2 text-xs flex flex-col justify-between">
               <div>
                 <span className="font-bold uppercase tracking-wider text-[#14532D] block">
                   Jobs you can target now
                 </span>
-                <p className="text-[#475569] leading-relaxed">
+                <p className="text-[#575163] leading-relaxed">
                   Look for entry-level analyst, junior technical solutions, or domain-specialist tech roles.
                 </p>
               </div>
@@ -1142,17 +1142,17 @@ export function UniversalResumeIntelligenceReport({
       {/* ═════════════════════════════════════════════════════════════
           SECTION 35 - CROSS-MODULE ACTION STRIP
           ═════════════════════════════════════════════════════════════ */}
-      <section className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_2px_12px_rgba(34,26,28,0.03)]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E7EB] pb-4 mb-5">
+      <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-8 shadow-[0_2px_12px_rgba(34,26,28,0.03)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-4 mb-5">
           <div>
-            <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+            <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
               Connected Career OS
             </span>
-            <h4 className="font-serif text-lg sm:text-xl font-normal text-[#111827]">
-              Next Steps Across Hyrevix
+            <h4 className="font-serif text-lg sm:text-xl font-normal text-[#28252D]">
+              Next Steps Across Hirevix.
             </h4>
           </div>
-          <span className="text-xs text-[#6B7280]">
+          <span className="text-xs text-[#7E778B]">
             Universal Career Profile automatically synced
           </span>
         </div>
@@ -1160,46 +1160,46 @@ export function UniversalResumeIntelligenceReport({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           <Link
             href="/jobs"
-            className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] hover:border-[#6941F5]/30 transition-all space-y-1 block group"
+            className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] hover:border-[#5F4A8B]/30 transition-all space-y-1 block group"
           >
-            <div className="flex items-center justify-between text-[#111827] group-hover:text-[#6941F5]">
+            <div className="flex items-center justify-between text-[#28252D] group-hover:text-[#5F4A8B]">
               <span className="text-xs font-semibold">Matched Jobs</span>
               <ChevronRight size={13} />
             </div>
-            <p className="text-[11px] text-[#6B7280]">Explore roles matching your profile</p>
+            <p className="text-[11px] text-[#7E778B]">Explore roles matching your profile</p>
           </Link>
 
           <Link
             href="/interview"
-            className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] hover:border-[#6941F5]/30 transition-all space-y-1 block group"
+            className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] hover:border-[#5F4A8B]/30 transition-all space-y-1 block group"
           >
-            <div className="flex items-center justify-between text-[#111827] group-hover:text-[#6941F5]">
+            <div className="flex items-center justify-between text-[#28252D] group-hover:text-[#5F4A8B]">
               <span className="text-xs font-semibold">Interview Arena</span>
               <ChevronRight size={13} />
             </div>
-            <p className="text-[11px] text-[#6B7280]">Practice technical &amp; resume questions</p>
+            <p className="text-[11px] text-[#7E778B]">Practice technical &amp; resume questions</p>
           </Link>
 
           <Link
             href="/career-path"
-            className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] hover:border-[#6941F5]/30 transition-all space-y-1 block group"
+            className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] hover:border-[#5F4A8B]/30 transition-all space-y-1 block group"
           >
-            <div className="flex items-center justify-between text-[#111827] group-hover:text-[#6941F5]">
+            <div className="flex items-center justify-between text-[#28252D] group-hover:text-[#5F4A8B]">
               <span className="text-xs font-semibold">Career Radar</span>
               <ChevronRight size={13} />
             </div>
-            <p className="text-[11px] text-[#6B7280]">Track market demand &amp; future roles</p>
+            <p className="text-[11px] text-[#7E778B]">Track market demand &amp; future roles</p>
           </Link>
 
           <button
             onClick={() => onOpenBuilder ? onOpenBuilder() : router.push("/resume/builder")}
-            className="p-4 rounded-xl bg-[#EEE9E0] border border-[#DDD6FE] hover:border-[#6941F5] transition-all space-y-1 text-left block group cursor-pointer"
+            className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] hover:border-[#5F4A8B] transition-all space-y-1 text-left block group cursor-pointer"
           >
-            <div className="flex items-center justify-between text-[#17143F]">
+            <div className="flex items-center justify-between text-[#28252D]">
               <span className="text-xs font-semibold">Resume Forge</span>
               <Sparkles size={13} />
             </div>
-            <p className="text-[11px] text-[#17143F]/80">Tailor &amp; optimize in live builder</p>
+            <p className="text-[11px] text-[#000000]/80">Tailor &amp; optimize in live builder</p>
           </button>
         </div>
       </section>
@@ -1209,54 +1209,54 @@ export function UniversalResumeIntelligenceReport({
           ═════════════════════════════════════════════════════════════ */}
       <AnimatePresence>
         {selectedSkill && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 ">
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 max-w-lg w-full shadow-xl space-y-5 relative"
+              className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 sm:p-7 max-w-lg w-full shadow-xl space-y-5 relative"
             >
               <button
                 onClick={() => setSelectedSkill(null)}
-                className="absolute top-5 right-5 p-1 rounded-md text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
+                className="absolute top-5 right-5 p-1 rounded-md text-[#7E778B] hover:text-[#28252D] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
 
               <div className="space-y-1">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#17143F] font-bold">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#28252D] font-bold">
                   Skill Intelligence Detail
                 </span>
-                <h3 className="font-serif text-2xl font-normal text-[#111827]">
+                <h3 className="font-serif text-2xl font-normal text-[#28252D]">
                   {selectedSkill.name}
                 </h3>
               </div>
 
               <div className="space-y-3.5 text-xs text-[#374151]">
-                <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1">
-                  <span className="font-semibold text-[#111827] block">Evidence in Resume</span>
-                  <p className="text-[#6B7280]">{selectedSkill.evidence}</p>
+                <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1">
+                  <span className="font-semibold text-[#28252D] block">Evidence in Resume</span>
+                  <p className="text-[#7E778B]">{selectedSkill.evidence}</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1">
-                    <span className="font-semibold text-[#111827] block">Current Level</span>
-                    <p className="text-[#111827] font-medium">{selectedSkill.currentLevel}</p>
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1">
+                    <span className="font-semibold text-[#28252D] block">Current Level</span>
+                    <p className="text-[#28252D] font-medium">{selectedSkill.currentLevel}</p>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1">
-                    <span className="font-semibold text-[#111827] block">Career Relevance</span>
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1">
+                    <span className="font-semibold text-[#28252D] block">Career Relevance</span>
                     <p className="text-[#3F6B4A] font-medium">{selectedSkill.careerRelevance}</p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] space-y-1">
-                  <span className="font-semibold text-[#111827] block">Target-Role Relevance</span>
-                  <p className="text-[#111827]">{selectedSkill.targetRoleRelevance}</p>
+                <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] space-y-1">
+                  <span className="font-semibold text-[#28252D] block">Target-Role Relevance</span>
+                  <p className="text-[#28252D]">{selectedSkill.targetRoleRelevance}</p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#EEE9E0] border border-[#DDD6FE] space-y-1">
-                  <span className="font-semibold text-[#17143F] block">Recommended Next Step</span>
-                  <p className="text-[#17143F]">{selectedSkill.recommendedNext}</p>
+                <div className="p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1">
+                  <span className="font-semibold text-[#28252D] block">Recommended Next Step</span>
+                  <p className="text-[#28252D]">{selectedSkill.recommendedNext}</p>
                 </div>
               </div>
 

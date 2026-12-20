@@ -432,10 +432,10 @@ export function LiveInterviewSession({
 
           <div className="text-xs font-mono text-zinc-300">
             <span className="text-[#B39A72] font-bold">Question {qIndex + 1}</span>
-            <span className="text-zinc-500"> / {questions.length}</span>
+            <span className="text-[#7E778B]"> / {questions.length}</span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1 rounded-full text-[11px] font-mono text-zinc-400">
+          <div className="hidden sm:flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1 rounded-full text-[11px] font-mono text-[#7E778B]">
             <Clock size={12} className="text-[#B39A72]" />
             <span>Format: {type.toUpperCase()}</span>
           </div>
@@ -444,7 +444,7 @@ export function LiveInterviewSession({
         {/* PROGRESS BAR */}
         <div className="hidden md:block w-64 h-1.5 rounded-full bg-white/10 overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-[#6941F5] to-[#B39A72]"
+            className="h-full bg-gradient-to-r from-[#5F4A8B] to-[#B39A72]"
             animate={{ width: `${progressPercent}%` }}
             transition={{ duration: 0.4 }}
           />
@@ -467,25 +467,25 @@ export function LiveInterviewSession({
           
           {/* AVATAR TOP BADGE */}
           <div className="flex items-center justify-between z-10">
-            <div className="flex items-center gap-3 bg-black/40 backdrop-blur-md border border-white/10 px-4 py-2 rounded-2xl">
-              <div className="w-8 h-8 rounded-full bg-[#6941F5] text-white flex items-center justify-center font-bold text-xs shadow-md">
+            <div className="flex items-center gap-3 bg-black/40  border border-white/10 px-4 py-2 rounded-2xl">
+              <div className="w-8 h-8 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center font-bold text-xs shadow-md">
                 P
               </div>
               <div>
                 <div className="text-xs font-bold text-white flex items-center gap-1.5">
                   Priya
-                  <span className="text-[10px] font-mono text-[#B39A72] bg-[#6941F5]/20 border border-[#B39A72]/30 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono text-[#B39A72] bg-[#5F4A8B]/20 border border-[#B39A72]/30 px-2 py-0.5 rounded-full">
                     AI Bar-Raiser
                   </span>
                 </div>
-                <div className="text-[10px] text-zinc-400 font-mono">
+                <div className="text-[10px] text-[#7E778B] font-mono">
                   Senior Technical Recruiter · Google Style
                 </div>
               </div>
             </div>
 
             {/* LIVE AI STATUS BADGE */}
-            <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full text-xs font-mono">
+            <div className="flex items-center gap-2 bg-black/40  border border-white/10 px-3 py-1.5 rounded-full text-xs font-mono">
               {phase === "ai_speaking" && (
                 <>
                   <span className="w-2 h-2 rounded-full bg-[#B39A72] animate-ping" />
@@ -516,20 +516,20 @@ export function LiveInterviewSession({
                   <motion.div
                     animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0.1, 0.6] }}
                     transition={{ duration: 1.5, repeat: Infinity }}
-                    className="absolute w-44 h-44 rounded-full bg-[#6941F5]/30 border border-[#B39A72]/40"
+                    className="absolute w-44 h-44 rounded-full bg-[#5F4A8B]/30 border border-[#B39A72]/40"
                   />
                   <motion.div
                     animate={{ scale: [1, 1.7, 1], opacity: [0.4, 0.05, 0.4] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-                    className="absolute w-44 h-44 rounded-full bg-[#6941F5]/20"
+                    className="absolute w-44 h-44 rounded-full bg-[#5F4A8B]/20"
                   />
                 </>
               )}
 
               {/* Main Avatar Circle */}
-              <div className="w-36 h-36 rounded-full bg-gradient-to-br from-[#6941F5] via-[#1B1535] to-[#291B23] p-1 shadow-2xl border-2 border-[#B39A72]/50 flex items-center justify-center relative">
+              <div className="w-36 h-36 rounded-full bg-gradient-to-br from-[#5F4A8B] via-[#000000] to-[#291B23] p-1 shadow-2xl border-2 border-[#B39A72]/50 flex items-center justify-center relative">
                 <div className="w-full h-full rounded-full bg-[#181622] flex flex-col items-center justify-center space-y-2 relative overflow-hidden">
-                  <Brain size={44} className={`transition-all duration-300 ${phase === "ai_speaking" ? "text-[#B39A72] scale-110" : "text-zinc-400"}`} />
+                  <Brain size={44} className={`transition-all duration-300 ${phase === "ai_speaking" ? "text-[#B39A72] scale-110" : "text-[#7E778B]"}`} />
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((i) => (
                       <motion.div
@@ -552,7 +552,7 @@ export function LiveInterviewSession({
 
             {/* CAPTION TEXT OVERLAY */}
             {captionsEnabled && (
-              <div className="max-w-2xl px-6 py-4 rounded-2xl bg-black/60 backdrop-blur-md border border-white/10 text-center space-y-2">
+              <div className="max-w-2xl px-6 py-4 rounded-2xl bg-black/60  border border-white/10 text-center space-y-2">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-[#B39A72]">
                   Question {qIndex + 1} · {currentQ.category}
                 </div>
@@ -565,7 +565,7 @@ export function LiveInterviewSession({
 
           {/* AVATAR FOOTER ACTION BUTTON */}
           <div className="flex items-center justify-between z-10 pt-4 border-t border-white/10">
-            <div className="text-xs font-mono text-zinc-400 flex items-center gap-2">
+            <div className="text-xs font-mono text-[#7E778B] flex items-center gap-2">
               <ShieldCheck size={14} className="text-emerald-400" />
               <span>Encrypted Client-Side Analytics</span>
             </div>
@@ -573,7 +573,7 @@ export function LiveInterviewSession({
             {phase === "user_answering" && (
               <button
                 onClick={handleFinishAnswer}
-                className="py-3 px-6 rounded-xl font-bold text-xs text-white bg-[#6941F5] hover:bg-[#1B1535] transition-all border-none shadow-lg cursor-pointer flex items-center gap-2"
+                className="py-3 px-6 rounded-xl font-bold text-xs text-white bg-[#5F4A8B] hover:bg-[#49376F] transition-all border-none shadow-lg cursor-pointer flex items-center gap-2"
               >
                 <span>Submit Response & Next Q →</span>
               </button>
@@ -592,14 +592,14 @@ export function LiveInterviewSession({
               className="w-full h-full object-cover transform -scale-x-100"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-[#18181B] text-zinc-500 space-y-2">
+            <div className="w-full h-full flex flex-col items-center justify-center bg-[#18181B] text-[#7E778B] space-y-2">
               <VideoOff size={24} />
               <span className="text-[11px] font-mono">Camera Muted</span>
             </div>
           )}
 
           {/* SELF-VIEW OVERLAY INFO */}
-          <div className="absolute top-2 left-2 right-2 flex items-center justify-between text-[10px] font-mono bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/10 text-white">
+          <div className="absolute top-2 left-2 right-2 flex items-center justify-between text-[10px] font-mono bg-black/60  px-2.5 py-1 rounded-lg border border-white/10 text-white">
             <span>{candidateName} (You)</span>
             <div className="flex items-center gap-1.5">
               {/* Mic Level Meter */}
@@ -622,7 +622,7 @@ export function LiveInterviewSession({
 
       {/* ── FOOTER CALL CONTROLS BAR ───────────────────────────────── */}
       <div className="h-20 px-8 bg-[#0E0D12] border-t border-white/10 flex items-center justify-between shrink-0 relative z-20">
-        <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+        <div className="flex items-center gap-2 text-xs font-mono text-[#7E778B]">
           <span>Words Spoken: {totalWords}</span>
           <span>·</span>
           <span>Fillers: {fillerCount}</span>
@@ -656,8 +656,8 @@ export function LiveInterviewSession({
             onClick={() => setCaptionsEnabled(!captionsEnabled)}
             className={`w-12 h-12 rounded-full flex items-center justify-center transition-all border cursor-pointer ${
               captionsEnabled
-                ? "bg-[#6941F5] text-white border-[#B39A72]/40"
-                : "bg-white/10 text-zinc-400 border-white/20"
+                ? "bg-[#5F4A8B] text-white border-[#B39A72]/40"
+                : "bg-white/10 text-[#7E778B] border-white/20"
             }`}
           >
             <Captions size={20} />
@@ -678,7 +678,7 @@ export function LiveInterviewSession({
         <button
           onClick={handleFinishAnswer}
           disabled={phase === "ai_thinking"}
-          className="py-3 px-6 rounded-xl font-bold text-xs text-white bg-[#6941F5] hover:bg-[#1B1535] transition-all border-none cursor-pointer flex items-center gap-2"
+          className="py-3 px-6 rounded-xl font-bold text-xs text-white bg-[#5F4A8B] hover:bg-[#49376F] transition-all border-none cursor-pointer flex items-center gap-2"
         >
           <span>Next Question</span>
           <ArrowRight size={14} />
@@ -687,11 +687,11 @@ export function LiveInterviewSession({
 
       {/* ── EXIT CONFIRM MODAL ─────────────────────────────────────── */}
       {showExitConfirm && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
           <div className="w-full max-w-md p-6 rounded-3xl bg-[#18181B] border border-white/10 space-y-4 text-center">
             <AlertCircle size={36} className="text-amber-400 mx-auto" />
             <h3 className="text-lg font-bold text-white">End Mock Interview Session?</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <p className="text-xs text-[#7E778B] leading-relaxed">
               Are you sure you want to exit? Your behavioral metrics for answered questions will be saved to your session report history.
             </p>
 

@@ -141,7 +141,7 @@ Given the overlap with my background in high-concurrency systems, I would welcom
 Thank you for your time,
 ${bioName}`;
 
-    const thankYou = `Subject: Thank you — ${clRole} discussion with ${outreachCompany}
+    const thankYou = `Subject: Thank you: ${clRole} discussion with ${outreachCompany}
 
 Hi ${outreachName},
 
@@ -173,24 +173,24 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
   }, [bioName, bioTitle, clExperience, bioHighlight, bioSkills]);
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-page text-ink-950 flex flex-col font-sans selection:bg-primary-50 selection:text-primary-700">
       {/* Unified Tools Navigation Hub */}
       <ToolsHubNav activeTab="writing" />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* ── Page Header Strip ── */}
-        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs mb-8 text-left">
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-surface border border-line p-6 sm:p-8 shadow-level-1 mb-8 text-left">
           <HomeHeroBackdrop />
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC]/35 text-[#5F4A8B] text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-primary-600" />
                 <span>Career Writing Studio &amp; Message Drafter</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
                 Professional Career Writing Studio
               </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
+              <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed m-0">
                 Draft targeted cover letters, quantifiable STAR accomplishment bullets, recruiter networking messages, and authoritative professional bios.
               </p>
             </div>
@@ -198,9 +198,9 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
             <div className="flex items-center gap-2.5 shrink-0">
               <Link
                 href="/templates/cover-letter"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface hover:bg-subtle text-ink-950 hover:text-primary-600 border border-line text-xs font-semibold shadow-2xs transition-all no-underline"
               >
-                <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
+                <FileText className="w-3.5 h-3.5 text-primary-600" />
                 <span>Cover Letter Templates</span>
               </Link>
             </div>
@@ -223,11 +223,11 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
                 onClick={() => setActiveTab(tab.id as WritingTab)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-xs"
-                    : "bg-[#FAF8FF] text-[#51607A] hover:text-[#17143F] border border-[#E9E2FF]"
+                    ? "bg-primary-600 text-white shadow-xs"
+                    : "bg-subtle text-ink-600 hover:text-ink-950 border border-line"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-[#6941F5]"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-primary-600"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -239,62 +239,62 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
             {/* Inputs Panel (5 cols) */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-                <h2 className="text-base font-bold text-[#17143F] m-0">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+                <h2 className="text-base font-bold text-[#28252D] m-0">
                   Configure Requisition Context
                 </h2>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     Target Role Title:
                   </label>
                   <input
                     type="text"
                     value={clRole}
                     onChange={(e) => setClRole(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-xs font-semibold text-[#28252D] mb-1">
                       Company Name:
                     </label>
                     <input
                       type="text"
                       value={clCompany}
                       onChange={(e) => setClCompany(e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                      className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-xs font-semibold text-[#28252D] mb-1">
                       Experience:
                     </label>
                     <input
                       type="text"
                       value={clExperience}
                       onChange={(e) => setClExperience(e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                      className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     Key Highlight or Top Technical Project:
                   </label>
                   <textarea
                     rows={3}
                     value={clProject}
                     onChange={(e) => setClProject(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1.5">
                     Tone Archetype:
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -308,8 +308,8 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
                         onClick={() => setClTone(t.id as any)}
                         className={`py-2 px-2.5 rounded-xl text-xs font-medium text-center transition-all cursor-pointer ${
                           clTone === t.id
-                            ? "bg-[#6941F5] text-white shadow-xs font-semibold"
-                            : "bg-[#FAF8FF] text-[#51607A] hover:bg-white border border-[#E9E2FF]"
+                            ? "bg-[#5F4A8B] text-white shadow-xs font-semibold"
+                            : "bg-[#FFFFFF] text-[#575163] hover:bg-[#F7F5F2] border border-[#E6E1EC]"
                         }`}
                       >
                         {t.label}
@@ -321,7 +321,7 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
                 <div className="pt-2">
                   <Link
                     href={`/cover-letter/builder?role=${encodeURIComponent(clRole)}&company=${encodeURIComponent(clCompany)}`}
-                    className="w-full py-2.5 px-4 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs no-underline"
+                    className="w-full py-2.5 px-4 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs no-underline"
                   >
                     <span>Open in Full Cover Letter Builder</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -332,13 +332,13 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
 
             {/* Generated Output Preview (7 cols) */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F0ECFF]">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E8DFF0]">
                   <div>
-                    <h2 className="text-base font-bold text-[#17143F] m-0">
+                    <h2 className="text-base font-bold text-[#28252D] m-0">
                       Drafted Cover Letter Preview
                     </h2>
-                    <span className="text-[11px] text-[#51607A]">
+                    <span className="text-[11px] text-[#575163]">
                       {generatedCoverLetter.split(/\s+/).length} words · ~1.2 min read
                     </span>
                   </div>
@@ -346,14 +346,14 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleCopy(generatedCoverLetter, "cl")}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                     >
                       {copiedKey === "cl" ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                       <span>{copiedKey === "cl" ? "Copied" : "Copy Letter"}</span>
                     </button>
                     <button
                       onClick={() => handleDownload(generatedCoverLetter, `cover-letter-${clCompany.toLowerCase().replace(/\s+/g, "-")}.txt`)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#51607A] hover:text-[#17143F] transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#575163] hover:text-[#28252D] transition-all cursor-pointer"
                     >
                       <Download size={12} />
                       <span>Download .txt</span>
@@ -362,11 +362,11 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
                 </div>
 
                 {/* Formatted Cover Letter Box */}
-                <div className="p-6 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] font-sans text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap">
+                <div className="p-6 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] font-sans text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap">
                   {generatedCoverLetter}
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-[#51607A] pt-1">
+                <div className="flex items-center gap-2 text-xs text-[#575163] pt-1">
                   <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                   <span>Standard 4-paragraph persuasive structure with zero generic buzzwords.</span>
                 </div>
@@ -379,37 +379,37 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
         {activeTab === "star-bullet" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
             <div className="lg:col-span-5 space-y-5">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-                <h2 className="text-base font-bold text-[#17143F] m-0">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+                <h2 className="text-base font-bold text-[#28252D] m-0">
                   Duty Statement Input
                 </h2>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     Engineering Domain:
                   </label>
                   <input
                     type="text"
                     value={starDomain}
                     onChange={(e) => setStarDomain(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     Paste Draft Bullet Point:
                   </label>
                   <textarea
                     rows={4}
                     value={starDuty}
                     onChange={(e) => setStarDuty(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   />
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-xs text-[#51607A] space-y-1">
-                  <span className="font-bold text-[#17143F] block">STAR Requirements:</span>
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#575163] space-y-1">
+                  <span className="font-bold text-[#28252D] block">STAR Requirements:</span>
                   <p className="m-0">• Active engineering verb first (Architected, Deployed, Benchmarked)</p>
                   <p className="m-0">• Clear technical scope (PostgreSQL, Kafka, Go)</p>
                   <p className="m-0">• Verifiable numerical impact (%, latency, req/sec, scale)</p>
@@ -418,29 +418,29 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
             </div>
 
             <div className="lg:col-span-7 space-y-4">
-              <h2 className="text-base font-bold text-[#17143F] m-0">
+              <h2 className="text-base font-bold text-[#28252D] m-0">
                 Calibrated STAR Variations
               </h2>
 
               {starVariations.map((v) => (
                 <div
                   key={v.id}
-                  className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3"
+                  className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono font-bold text-[#6941F5] uppercase tracking-wider">
+                    <span className="text-[11px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider">
                       {v.label}
                     </span>
                     <button
                       onClick={() => handleCopy(v.text, v.id)}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                     >
                       {copiedKey === v.id ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                       <span>{copiedKey === v.id ? "Copied" : "Copy Bullet"}</span>
                     </button>
                   </div>
 
-                  <p className="text-xs text-[#17143F] leading-relaxed font-sans m-0 bg-[#FAF8FF] p-3.5 rounded-xl border border-[#E9E2FF]">
+                  <p className="text-xs text-[#28252D] leading-relaxed font-sans m-0 bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E6E1EC]">
                     &ldquo;{v.text}&rdquo;
                   </p>
                 </div>
@@ -453,57 +453,57 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
         {activeTab === "outreach" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
             <div className="lg:col-span-5 space-y-5">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-                <h2 className="text-base font-bold text-[#17143F] m-0">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+                <h2 className="text-base font-bold text-[#28252D] m-0">
                   Outreach Context
                 </h2>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-xs font-semibold text-[#28252D] mb-1">
                       Recipient Name:
                     </label>
                     <input
                       type="text"
                       value={outreachName}
                       onChange={(e) => setOutreachName(e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                      className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-xs font-semibold text-[#28252D] mb-1">
                       Company:
                     </label>
                     <input
                       type="text"
                       value={outreachCompany}
                       onChange={(e) => setOutreachCompany(e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                      className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     Target Opportunity:
                   </label>
                   <input
                     type="text"
                     value={outreachRole}
                     onChange={(e) => setOutreachRole(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     Specific Context or Shared Work:
                   </label>
                   <textarea
                     rows={3}
                     value={outreachContext}
                     onChange={(e) => setOutreachContext(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     placeholder="e.g. read your team's engineering blog post on Redis sharding..."
                   />
                 </div>
@@ -512,68 +512,68 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
 
             <div className="lg:col-span-7 space-y-5">
               {/* LinkedIn Note (<300 chars) */}
-              <div className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3">
+              <div className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                    <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                       Format 1: LinkedIn Connection Request Note
                     </h3>
-                    <span className="text-[11px] text-[#51607A]">
+                    <span className="text-[11px] text-[#575163]">
                       {outreachFormats.connectionNote.length} / 300 characters limit
                     </span>
                   </div>
                   <button
                     onClick={() => handleCopy(outreachFormats.connectionNote, "conn")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                   >
                     {copiedKey === "conn" ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                     <span>{copiedKey === "conn" ? "Copied" : "Copy Note"}</span>
                   </button>
                 </div>
-                <p className="text-xs text-[#17143F] leading-relaxed m-0 bg-[#FAF8FF] p-3.5 rounded-xl border border-[#E9E2FF]">
+                <p className="text-xs text-[#28252D] leading-relaxed m-0 bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E6E1EC]">
                   {outreachFormats.connectionNote}
                 </p>
               </div>
 
               {/* InMail / Direct Email */}
-              <div className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3">
+              <div className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                    <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                       Format 2: Direct InMail / Cold Email
                     </h3>
-                    <span className="text-[11px] text-[#51607A]">
+                    <span className="text-[11px] text-[#575163]">
                       {outreachFormats.inMail.split(/\s+/).length} words · Concise & respectful of time
                     </span>
                   </div>
                   <button
                     onClick={() => handleCopy(outreachFormats.inMail, "inmail")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                   >
                     {copiedKey === "inmail" ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                     <span>{copiedKey === "inmail" ? "Copied" : "Copy Email"}</span>
                   </button>
                 </div>
-                <div className="text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap bg-[#FAF8FF] p-3.5 rounded-xl border border-[#E9E2FF]">
+                <div className="text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E6E1EC]">
                   {outreachFormats.inMail}
                 </div>
               </div>
 
               {/* Thank you */}
-              <div className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3">
+              <div className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                  <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                     Format 3: Post-Interview Technical Follow-up
                   </h3>
                   <button
                     onClick={() => handleCopy(outreachFormats.thankYou, "ty")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                   >
                     {copiedKey === "ty" ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                     <span>{copiedKey === "ty" ? "Copied" : "Copy Follow-up"}</span>
                   </button>
                 </div>
-                <div className="text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap bg-[#FAF8FF] p-3.5 rounded-xl border border-[#E9E2FF]">
+                <div className="text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E6E1EC]">
                   {outreachFormats.thankYou}
                 </div>
               </div>
@@ -585,57 +585,57 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
         {activeTab === "bio" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
             <div className="lg:col-span-5 space-y-5">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-                <h2 className="text-base font-bold text-[#17143F] m-0">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+                <h2 className="text-base font-bold text-[#28252D] m-0">
                   Profile Narrative Foundations
                 </h2>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-xs font-semibold text-[#28252D] mb-1">
                       Full Name:
                     </label>
                     <input
                       type="text"
                       value={bioName}
                       onChange={(e) => setBioName(e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                      className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                    <label className="block text-xs font-semibold text-[#28252D] mb-1">
                       Current Title:
                     </label>
                     <input
                       type="text"
                       value={bioTitle}
                       onChange={(e) => setBioTitle(e.target.value)}
-                      className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                      className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     Core Technical Stack:
                   </label>
                   <input
                     type="text"
                     value={bioSkills}
                     onChange={(e) => setBioSkills(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1">
                     High-Watermark Achievement:
                   </label>
                   <textarea
                     rows={3}
                     value={bioHighlight}
                     onChange={(e) => setBioHighlight(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   />
                 </div>
               </div>
@@ -643,58 +643,58 @@ Most recently, I ${bioHighlight}. I am currently open to high-impact engineering
 
             <div className="lg:col-span-7 space-y-5">
               {/* 30s Elevator Pitch */}
-              <div className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3">
+              <div className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                  <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                     30-Second Spoken Elevator Pitch (~60 words)
                   </h3>
                   <button
                     onClick={() => handleCopy(bioFormats.pitch, "pitch")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                   >
                     {copiedKey === "pitch" ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                     <span>{copiedKey === "pitch" ? "Copied" : "Copy Pitch"}</span>
                   </button>
                 </div>
-                <p className="text-xs text-[#17143F] leading-relaxed m-0 bg-[#FAF8FF] p-3.5 rounded-xl border border-[#E9E2FF]">
+                <p className="text-xs text-[#28252D] leading-relaxed m-0 bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E6E1EC]">
                   &ldquo;{bioFormats.pitch}&rdquo;
                 </p>
               </div>
 
               {/* Conference / Social Bio */}
-              <div className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3">
+              <div className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                  <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                     Speaker & Conference Bio (~100 words)
                   </h3>
                   <button
                     onClick={() => handleCopy(bioFormats.conference, "conf")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                   >
                     {copiedKey === "conf" ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                     <span>{copiedKey === "conf" ? "Copied" : "Copy Bio"}</span>
                   </button>
                 </div>
-                <p className="text-xs text-[#17143F] leading-relaxed m-0 bg-[#FAF8FF] p-3.5 rounded-xl border border-[#E9E2FF]">
+                <p className="text-xs text-[#28252D] leading-relaxed m-0 bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E6E1EC]">
                   {bioFormats.conference}
                 </p>
               </div>
 
               {/* Portfolio About Me */}
-              <div className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3">
+              <div className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                  <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                     Website &amp; Portfolio &ldquo;About Me&rdquo; Section
                   </h3>
                   <button
                     onClick={() => handleCopy(bioFormats.portfolio, "port")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                   >
                     {copiedKey === "port" ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                     <span>{copiedKey === "port" ? "Copied" : "Copy Portfolio Bio"}</span>
                   </button>
                 </div>
-                <div className="text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap bg-[#FAF8FF] p-3.5 rounded-xl border border-[#E9E2FF]">
+                <div className="text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E6E1EC]">
                   {bioFormats.portfolio}
                 </div>
               </div>

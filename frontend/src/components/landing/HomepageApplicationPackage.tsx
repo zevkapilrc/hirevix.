@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -36,7 +36,7 @@ export default function HomepageApplicationPackage() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-white border-b border-[var(--hx-border)]">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[var(--hx-border)]">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         
         {/* Header */}
@@ -48,7 +48,7 @@ export default function HomepageApplicationPackage() {
             One application. One consistent story.
           </h2>
           <p className="text-base sm:text-lg text-[var(--hx-text-2)] leading-relaxed">
-            Inconsistent messaging confuses recruiters. Hyrevix binds your resume, cover letter, and target job description into a cohesive application package.
+            Inconsistent messaging confuses recruiters. Hirevix. binds your resume, cover letter, and target job description into a cohesive application package.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export default function HomepageApplicationPackage() {
             return (
               <div
                 key={el.title}
-                className="bg-white rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-6 text-left flex flex-col justify-between hover:border-[var(--hx-primary-border)] hover:shadow-[var(--hx-shadow-hover)] hover:-translate-y-0.5 transition-all shadow-[var(--hx-shadow-sm)] relative"
+                className="bg-[#FFFFFF] rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-6 text-left flex flex-col justify-between hover:border-[var(--hx-primary-border)] hover:shadow-[var(--hx-shadow-hover)] hover:-translate-y-0.5 transition-all shadow-[var(--hx-shadow-sm)] relative"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

@@ -4,13 +4,12 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary
+  hasTraining, hasSummary, MissingContactLinks, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function IvyLeagueTemplate({ data, theme, font, spacing }: TemplateProps) {
-  // Ivy League prefers Serif (Georgia / Merriweather / Times) unless explicitly overridden
-  const effectiveFont = font === "Inter" ? "Georgia" : font;
+export function IvyLeagueTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "solid" }: TemplateProps) {
+  const effectiveFont = font || "Georgia";
   const fontStyle = { fontFamily: getFontFamilyCSS(effectiveFont) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -35,6 +34,7 @@ export function IvyLeagueTemplate({ data, theme, font, spacing }: TemplateProps)
           {info.phone && <span>• {info.phone}</span>}
           {info.email && <span>• {info.email}</span>}
           {info.linkedin && <span>• {info.linkedin}</span>}
+          {info.github && <span>• {info.github}</span>}
           {info.portfolio && <span>• {info.portfolio}</span>}
         </div>
       </header>
@@ -184,6 +184,14 @@ export function IvyLeagueTemplate({ data, theme, font, spacing }: TemplateProps)
             )}
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={["summary", "experience", "skills", "education", "achievements", "certifications", "languages", "training"]}
+          headingCase={headingCase}
+          dividerStyle={dividerStyle}
+        />
       </div>
     </div>
   );

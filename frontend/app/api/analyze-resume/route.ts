@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import type {
   ResumeDocument,
@@ -19,61 +19,6 @@ import { detectUniversalDomain, UNIVERSAL_DOMAINS } from "@/src/modules/resume-a
 import { NotificationService } from "@/src/lib/notifications/notificationService";
 
 export const dynamic = "force-dynamic";
-
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
-const GEMINI_API_URL =
-  `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-
-async function callGemini(prompt: string): Promise<string> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("GEMINI_API_KEY not configured");
-
-  const res = await fetch(`${GEMINI_API_URL}?key=${key}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.1,
-        topP: 0.9,
-        maxOutputTokens: 8192,
-      },
-      systemInstruction: {
-        parts: [
-          {
-            text: `You are an elite multi-domain career consultant, ATS verification engine, and talent strategist.
-You provide deeply thoughtful, evidence-based resume analysis strictly grounded in the provided resume text.
-CRITICAL DATA ISOLATION & ZERO-HALLUCINATION RULES:
-1. Analyze ONLY the resume text provided in the current prompt.
-2. Determine the candidate's exact field/domain from their actual text (Engineering, Agriculture, Nursing, Chemistry, Law, Commerce, Arts, etc.).
-3. Never invent fake metrics (such as 10k+ samples, 94% accuracy, sub-200ms latency), company names, or institutions.
-4. If a bullet lacks quantification, suggest "[Add measurable result if available]" rather than inventing numbers.
-Always respond with ONLY valid JSON - no markdown fences, no text outside JSON.`,
-          },
-        ],
-      },
-    }),
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Gemini API error ${res.status}: ${err}`);
-  }
-
-  const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) throw new Error("Empty Gemini response");
-  return text;
-}
-
-function safeJson<T>(raw: string): T {
-  const cleaned = raw
-    .replace(/^```json\s*/i, "")
-    .replace(/^```\s*/i, "")
-    .replace(/```\s*$/i, "")
-    .trim();
-  return JSON.parse(cleaned) as T;
-}
 
 function normalizeText(text: string): string {
   return text
@@ -316,7 +261,7 @@ export async function POST(req: NextRequest) {
           "Direct-Employer Job Matches Resolved",
           "Recruiter 6-Second Audit Executed",
         ],
-        parserUsed: "Hyrevix Universal Intelligence Engine V14.0",
+        parserUsed: "Hirevix. Universal Intelligence Engine V14.0",
         ocrTriggered: graph.visualAndLayout.isScannedImage,
         validationIterations: 1,
       },

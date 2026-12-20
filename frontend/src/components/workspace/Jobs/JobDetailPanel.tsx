@@ -55,10 +55,10 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
 }) => {
   if (!job) {
     return (
-      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-8 text-center text-[#4A5578] text-xs shadow-xs">
-        <Briefcase size={28} className="mx-auto mb-2 text-[#4A5578]" />
-        <p className="font-semibold text-[#0B1535]">Select an opportunity</p>
-        <p className="text-[#4A5578] mt-1">
+      <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-8 text-center text-[#575163] text-xs shadow-xs">
+        <Briefcase size={28} className="mx-auto mb-2 text-[#575163]" />
+        <p className="font-semibold text-[#28252D]">Select an opportunity</p>
+        <p className="text-[#575163] mt-1">
           Click any job card to preview comprehensive role specifications, requirements, and AI fit analysis.
         </p>
       </div>
@@ -69,13 +69,13 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
   const companyInitial = job.company ? job.company.charAt(0).toUpperCase() : "J";
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E9E2FF] shadow-xs overflow-hidden flex flex-col">
+    <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-xs overflow-hidden flex flex-col">
       {/* Mobile Back Button */}
       {onBackMobile && (
-        <div className="lg:hidden p-3.5 border-b border-[#E9E2FF] bg-[#F5F7FC]">
+        <div className="lg:hidden p-3.5 border-b border-[#E6E1EC] bg-[#F7F5F2]">
           <button
             onClick={onBackMobile}
-            className="flex items-center gap-1.5 text-xs font-semibold text-[#120D2B] hover:underline cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#28252D] hover:underline cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Back to all opportunities</span>
@@ -84,7 +84,7 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
       )}
 
       {/* Header Area */}
-      <div className="p-6 border-b border-[#E9E2FF] space-y-4">
+      <div className="p-6 border-b border-[#E6E1EC] space-y-4">
         {/* Top Company & Match Score Badge */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -92,21 +92,21 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
               <img
                 src={job.companyLogo}
                 alt={job.company}
-                className="w-12 h-12 rounded-xl object-contain border border-[#E9E2FF] bg-[#F5F7FC] p-1.5 shrink-0"
+                className="w-12 h-12 rounded-xl object-contain border border-[#E6E1EC] bg-[#F7F5F2] p-1.5 shrink-0"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = "none";
                 }}
               />
             ) : (
-              <div className="w-12 h-12 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] flex items-center justify-center font-bold text-[#120D2B] text-lg shrink-0 font-mono">
+              <div className="w-12 h-12 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] flex items-center justify-center font-bold text-[#28252D] text-lg shrink-0 font-mono">
                 {companyInitial}
               </div>
             )}
             <div>
-              <span className="text-xs font-medium text-[#4A5578] block leading-tight">
+              <span className="text-xs font-medium text-[#575163] block leading-tight">
                 {job.company}
               </span>
-              <h2 className="text-xl font-bold text-[#0B1535] leading-snug mt-0.5">
+              <h2 className="text-xl font-bold text-[#28252D] leading-snug mt-0.5">
                 {job.title}
               </h2>
             </div>
@@ -115,7 +115,7 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
           {/* AI Match Badge */}
           {matchDetail && (
             <div className="shrink-0 text-right">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold font-mono bg-[#F5F7FC] text-[#120D2B] border border-[#E9E2FF]">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold font-mono bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC]">
                 <Sparkles size={11} />
                 <span>{matchScore}% Fit Score</span>
               </span>
@@ -124,16 +124,16 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
         </div>
 
         {/* Metadata Badges */}
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#4A5578]">
-          <span className="flex items-center gap-1 bg-[#F5F7FC] px-2.5 py-1 rounded-lg border border-[#E9E2FF]">
-            <MapPin size={12} className="text-[#4A5578]" />
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#575163]">
+          <span className="flex items-center gap-1 bg-[#F7F5F2] px-2.5 py-1 rounded-lg border border-[#E6E1EC]">
+            <MapPin size={12} className="text-[#575163]" />
             <span>{job.location || "Multiple locations"}</span>
           </span>
-          <span className="flex items-center gap-1 bg-[#F5F7FC] px-2.5 py-1 rounded-lg border border-[#E9E2FF]">
-            <Briefcase size={12} className="text-[#4A5578]" />
+          <span className="flex items-center gap-1 bg-[#F7F5F2] px-2.5 py-1 rounded-lg border border-[#E6E1EC]">
+            <Briefcase size={12} className="text-[#575163]" />
             <span>{job.workMode || "Hybrid"}</span>
           </span>
-          <span className="bg-[#F5F7FC] px-2.5 py-1 rounded-lg border border-[#E9E2FF]">
+          <span className="bg-[#F7F5F2] px-2.5 py-1 rounded-lg border border-[#E6E1EC]">
             {job.employmentType || "Full-time"}
           </span>
           {job.salaryDisplay && (
@@ -147,7 +147,7 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
         <div className="pt-2 flex items-center gap-2.5">
           <button
             onClick={onApply}
-            className="flex-1 py-2.5 px-4 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] active:bg-[#0B1D33] text-white text-xs font-semibold transition-colors shadow-xs flex items-center justify-center gap-1.5 cursor-pointer border-none"
+            className="flex-1 py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#28252D] text-white text-xs font-semibold transition-colors shadow-xs flex items-center justify-center gap-1.5 cursor-pointer border-none"
           >
             <span>Apply on Company Site</span>
             <ExternalLink size={13} />
@@ -157,14 +157,14 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
             onClick={onToggleSave}
             className={`py-2.5 px-3.5 rounded-xl border text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
               isSaved
-                ? "bg-[#F5F7FC] border-[#E9E2FF] text-[#120D2B]"
-                : "border-[#E9E2FF] hover:border-[#E9E2FF] hover:bg-[#F5F7FC] text-[#0B1535] bg-white"
+                ? "bg-[#F7F5F2] border-[#E6E1EC] text-[#28252D]"
+                : "border-[#E6E1EC] hover:border-[#E6E1EC] hover:bg-[#F7F5F2] text-[#28252D] bg-[#FFFFFF]"
             }`}
             title={isSaved ? "Saved" : "Save Job"}
           >
             {isSaved ? (
               <>
-                <BookmarkCheck size={14} className="fill-current text-[#120D2B]" />
+                <BookmarkCheck size={14} className="fill-current text-[#28252D]" />
                 <span>Saved</span>
               </>
             ) : (
@@ -177,13 +177,13 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
         </div>
 
         {/* Prepare for this opportunity */}
-        <div className="pt-2 border-t border-[#E9E2FF] space-y-2">
+        <div className="pt-2 border-t border-[#E6E1EC] space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#120D2B] flex items-center gap-1.5">
-              <Sparkles size={12} className="text-[#120D2B]" />
+            <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#28252D] flex items-center gap-1.5">
+              <Sparkles size={12} className="text-[#28252D]" />
               <span>Prepare for this opportunity</span>
             </span>
-            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#EBF1FA] text-[#120D2B]">
+            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#EBF1FA] text-[#28252D]">
               Action Suite
             </span>
           </div>
@@ -191,64 +191,64 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
           <div className="grid grid-cols-2 gap-2 text-left">
             <Link
               href={`/job-tailoring?company=${encodeURIComponent(job.company || "")}&role=${encodeURIComponent(job.title || "")}&jobId=${encodeURIComponent(job.id || "")}`}
-              className="p-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#120D2B] hover:bg-[#F5F7FC] transition flex flex-col justify-between no-underline group bg-white shadow-2xs"
+              className="p-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#000000] hover:bg-[#F7F5F2] transition flex flex-col justify-between no-underline group bg-[#FFFFFF] shadow-2xs"
             >
               <div className="flex items-center gap-1.5 mb-1">
-                <Sliders size={13} className="text-[#120D2B]" />
-                <span className="text-xs font-bold text-[#0B1535] group-hover:text-[#120D2B]">Tailor Resume</span>
+                <Sliders size={13} className="text-[#28252D]" />
+                <span className="text-xs font-bold text-[#28252D] group-hover:text-[#28252D]">Tailor Resume</span>
               </div>
-              <p className="text-[10.5px] text-[#4A5578] leading-tight">Calibrate CV against this JD</p>
+              <p className="text-[10.5px] text-[#575163] leading-tight">Calibrate CV against this JD</p>
             </Link>
 
             <Link
               href={`/career-intelligence/twin?role=${encodeURIComponent(job.title || "")}`}
-              className="p-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#120D2B] hover:bg-[#F5F7FC] transition flex flex-col justify-between no-underline group bg-white shadow-2xs"
+              className="p-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#000000] hover:bg-[#F7F5F2] transition flex flex-col justify-between no-underline group bg-[#FFFFFF] shadow-2xs"
             >
               <div className="flex items-center gap-1.5 mb-1">
-                <BrainCircuit size={13} className="text-[#120D2B]" />
-                <span className="text-xs font-bold text-[#0B1535] group-hover:text-[#120D2B]">Check Role Readiness</span>
+                <BrainCircuit size={13} className="text-[#28252D]" />
+                <span className="text-xs font-bold text-[#28252D] group-hover:text-[#28252D]">Check Role Readiness</span>
               </div>
-              <p className="text-[10.5px] text-[#4A5578] leading-tight">Evaluate fit with Career Twin</p>
+              <p className="text-[10.5px] text-[#575163] leading-tight">Evaluate fit with Career Twin</p>
             </Link>
 
             <Link
               href="/career-intelligence/missions"
-              className="p-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#2F5BFF] hover:bg-[#E8EEFF] transition flex flex-col justify-between no-underline group bg-white shadow-2xs"
+              className="p-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#5F4A8B] hover:bg-[#E8EEFF] transition flex flex-col justify-between no-underline group bg-[#FFFFFF] shadow-2xs"
             >
               <div className="flex items-center gap-1.5 mb-1">
-                <Target size={13} className="text-[#2F5BFF]" />
-                <span className="text-xs font-bold text-[#0B1535] group-hover:text-[#2F5BFF]">Build Missing Skills</span>
+                <Target size={13} className="text-[#5F4A8B]" />
+                <span className="text-xs font-bold text-[#28252D] group-hover:text-[#5F4A8B]">Build Missing Skills</span>
               </div>
-              <p className="text-[10.5px] text-[#4A5578] leading-tight">Active tasks for qualification gaps</p>
+              <p className="text-[10.5px] text-[#575163] leading-tight">Active tasks for qualification gaps</p>
             </Link>
 
             <Link
               href="/career-intelligence/passport"
-              className="p-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#10B981] hover:bg-[#E8F6EF] transition flex flex-col justify-between no-underline group bg-white shadow-2xs"
+              className="p-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#10B981] hover:bg-[#E8F6EF] transition flex flex-col justify-between no-underline group bg-[#FFFFFF] shadow-2xs"
             >
               <div className="flex items-center gap-1.5 mb-1">
                 <ShieldCheck size={13} className="text-[#10B981]" />
-                <span className="text-xs font-bold text-[#0B1535] group-hover:text-[#10B981]">View Skill Passport</span>
+                <span className="text-xs font-bold text-[#28252D] group-hover:text-[#10B981]">View Skill Passport</span>
               </div>
-              <p className="text-[10.5px] text-[#4A5578] leading-tight">Review evidence &amp; badges</p>
+              <p className="text-[10.5px] text-[#575163] leading-tight">Review evidence &amp; badges</p>
             </Link>
           </div>
         </div>
       </div>
 
       {/* Scrollable Content Body */}
-      <div className="p-6 space-y-6 overflow-y-auto max-h-[calc(100vh-280px)] text-xs text-[#4A5578] font-sans leading-relaxed">
+      <div className="p-6 space-y-6 overflow-y-auto max-h-[calc(100vh-280px)] text-xs text-[#575163] font-sans leading-relaxed">
         {/* ── AI MATCH BREAKDOWN ── */}
         {matchDetail && (
-          <div className="p-4 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-3 font-sans">
+          <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-3 font-sans">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-[#0B1535] text-xs uppercase tracking-wider flex items-center gap-1.5 font-mono">
-                <Sparkles size={13} className="text-[#120D2B]" />
+              <span className="font-semibold text-[#28252D] text-xs uppercase tracking-wider flex items-center gap-1.5 font-mono">
+                <Sparkles size={13} className="text-[#28252D]" />
                 <span>Why This Opportunity Aligns</span>
               </span>
               <button
                 onClick={onExplainMatch}
-                className="text-[11px] font-semibold text-[#120D2B] hover:underline cursor-pointer border-none bg-transparent"
+                className="text-[11px] font-semibold text-[#28252D] hover:underline cursor-pointer border-none bg-transparent"
               >
                 Full Breakdown →
               </button>
@@ -257,7 +257,7 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
             {/* Strong Matches */}
             {matchDetail.matchedEvidence && matchDetail.matchedEvidence.length > 0 && (
               <div>
-                <span className="text-[10px] font-mono font-medium text-[#4A5578] uppercase tracking-wider block mb-1">
+                <span className="text-[10px] font-mono font-medium text-[#575163] uppercase tracking-wider block mb-1">
                   Strong Skill Matches:
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -277,7 +277,7 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
             {/* Skill Gaps */}
             {matchDetail.missingSkills && matchDetail.missingSkills.length > 0 && (
               <div>
-                <span className="text-[10px] font-mono font-medium text-[#4A5578] uppercase tracking-wider block mb-1">
+                <span className="text-[10px] font-mono font-medium text-[#575163] uppercase tracking-wider block mb-1">
                   Skill Gaps to Address:
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -299,14 +299,14 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
         {/* ── REQUIRED SKILLS ── */}
         {job.requiredSkills && job.requiredSkills.length > 0 && (
           <div className="space-y-2">
-            <h4 className="font-bold text-[#0B1535] uppercase tracking-wider text-[11px] font-mono">
+            <h4 className="font-bold text-[#28252D] uppercase tracking-wider text-[11px] font-mono">
               Required & Preferred Skills
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {job.requiredSkills.map((skill, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 rounded-lg bg-[#F5F7FC] border border-[#E9E2FF] text-[#0B1535] text-xs font-medium"
+                  className="px-2.5 py-1 rounded-lg bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] text-xs font-medium"
                 >
                   {skill}
                 </span>
@@ -317,10 +317,10 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
 
         {/* ── JOB DESCRIPTION ── */}
         <div className="space-y-2">
-          <h4 className="font-bold text-[#0B1535] uppercase tracking-wider text-[11px] font-mono">
+          <h4 className="font-bold text-[#28252D] uppercase tracking-wider text-[11px] font-mono">
             About the Role & Responsibilities
           </h4>
-          <div className="space-y-2 text-[#4A5578] leading-relaxed whitespace-pre-line">
+          <div className="space-y-2 text-[#575163] leading-relaxed whitespace-pre-line">
             {job.description || "Detailed role specifications available on the employer application page."}
           </div>
         </div>
@@ -328,14 +328,14 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
         {/* ── PREFERRED SKILLS (if present) ── */}
         {job.preferredSkills && job.preferredSkills.length > 0 && (
           <div className="space-y-2">
-            <h4 className="font-bold text-[#0B1535] uppercase tracking-wider text-[11px] font-mono">
+            <h4 className="font-bold text-[#28252D] uppercase tracking-wider text-[11px] font-mono">
               Preferred / Nice-to-Have Skills
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {job.preferredSkills.map((ps, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-0.5 rounded-md bg-[#F5F7FC] text-[#120D2B] border border-[#E9E2FF] text-[11px] font-medium"
+                  className="px-2.5 py-0.5 rounded-md bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC] text-[11px] font-medium"
                 >
                   {ps}
                 </span>
@@ -345,19 +345,19 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
         )}
 
         {/* ── JOB SOURCE & FRESHNESS ── */}
-        <div className="pt-4 border-t border-[#E9E2FF] flex flex-wrap items-center justify-between gap-2 text-[#4A5578] text-[11px]">
+        <div className="pt-4 border-t border-[#E6E1EC] flex flex-wrap items-center justify-between gap-2 text-[#575163] text-[11px]">
           <span>
-            Source: <strong className="text-[#0B1535] font-semibold">{job.source || "Direct Verified Employer"}</strong>
+            Source: <strong className="text-[#28252D] font-semibold">{job.source || "Direct Verified Employer"}</strong>
           </span>
           <span>
-            Posted: <strong className="text-[#0B1535] font-semibold">{job.postedDateFormatted || "Recently"}</strong>
+            Posted: <strong className="text-[#28252D] font-semibold">{job.postedDateFormatted || "Recently"}</strong>
           </span>
         </div>
 
         {/* ── SIMILAR OPPORTUNITIES (Section 28) ── */}
         {similarJobs.length > 0 && (
-          <div className="pt-4 border-t border-[#E9E2FF] space-y-3">
-            <h4 className="font-bold text-[#0B1535] uppercase tracking-wider text-[11px] font-mono">
+          <div className="pt-4 border-t border-[#E6E1EC] space-y-3">
+            <h4 className="font-bold text-[#28252D] uppercase tracking-wider text-[11px] font-mono">
               Similar Opportunities
             </h4>
             <div className="space-y-2">
@@ -365,17 +365,17 @@ export const JobDetailPanel: React.FC<JobDetailPanelProps> = ({
                 <div
                   key={simJob.id}
                   onClick={() => onSelectSimilarJob?.(simJob)}
-                  className="p-3 rounded-xl border border-[#E9E2FF] hover:border-[#E9E2FF] hover:bg-[#F5F7FC] transition cursor-pointer flex items-center justify-between gap-2"
+                  className="p-3 rounded-xl border border-[#E6E1EC] hover:border-[#E6E1EC] hover:bg-[#F7F5F2] transition cursor-pointer flex items-center justify-between gap-2"
                 >
                   <div>
-                    <h5 className="font-bold text-xs text-[#0B1535] hover:text-[#120D2B]">
+                    <h5 className="font-bold text-xs text-[#28252D] hover:text-[#28252D]">
                       {simJob.title}
                     </h5>
-                    <span className="text-[11px] text-[#4A5578]">
+                    <span className="text-[11px] text-[#575163]">
                       {simJob.company} · {simJob.location}
                     </span>
                   </div>
-                  <ArrowRight size={13} className="text-[#4A5578] shrink-0" />
+                  <ArrowRight size={13} className="text-[#575163] shrink-0" />
                 </div>
               ))}
             </div>

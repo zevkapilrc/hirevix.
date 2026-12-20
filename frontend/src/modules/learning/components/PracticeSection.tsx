@@ -33,11 +33,11 @@ export const PracticeSection: React.FC = () => {
     <section className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#0B1535] tracking-tight flex items-center gap-2 m-0">
-            <Code2 size={20} className="text-[#120D2B]" />
+          <h2 className="text-xl font-bold text-[#28252D] tracking-tight flex items-center gap-2 m-0">
+            <Code2 size={20} className="text-[#28252D]" />
             <span>Interactive Code & Architectural Drills</span>
           </h2>
-          <p className="text-xs text-[#4A5578] mt-1 m-0">
+          <p className="text-xs text-[#575163] mt-1 m-0">
             Reinforce theoretical concepts with algorithmic challenges, SQL queries, and system design problems.
           </p>
         </div>
@@ -50,8 +50,8 @@ export const PracticeSection: React.FC = () => {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
                 selectedCategory === cat.id
-                  ? "bg-[#120D2B] text-white border-[#120D2B] shadow-xs"
-                  : "bg-white text-[#4A5578] border-[#E9E2FF] hover:bg-[#F5F7FC]"
+                  ? "bg-[#5F4A8B] text-white border-[#000000] shadow-xs"
+                  : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#F7F5F2]"
               }`}
             >
               {cat.label}
@@ -65,28 +65,28 @@ export const PracticeSection: React.FC = () => {
         {filteredDrills.map((drill) => (
           <div
             key={drill.id}
-            className="p-5 rounded-2xl bg-white border border-[#E9E2FF] hover:border-[#E9E2FF] transition-all shadow-xs space-y-3 flex flex-col justify-between"
+            className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#E6E1EC] transition-all shadow-xs space-y-3 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold font-mono uppercase px-2 py-0.5 rounded bg-[#F5F7FC] border border-[#E9E2FF] text-[#4A5578]">
+                <span className="text-[10px] font-bold font-mono uppercase px-2 py-0.5 rounded bg-[#F7F5F2] border border-[#E6E1EC] text-[#575163]">
                   {drill.category} · {drill.difficulty}
                 </span>
-                <span className="text-[11px] font-semibold text-[#120D2B]">
+                <span className="text-[11px] font-semibold text-[#28252D]">
                   {drill.skill}
                 </span>
               </div>
 
-              <h3 className="text-sm sm:text-base font-bold text-[#0B1535] leading-snug mb-1.5 m-0">
+              <h3 className="text-sm sm:text-base font-bold text-[#28252D] leading-snug mb-1.5 m-0">
                 {drill.title}
               </h3>
 
-              <p className="text-xs text-[#4A5578] leading-relaxed line-clamp-3 mb-3 m-0">
+              <p className="text-xs text-[#575163] leading-relaxed line-clamp-3 mb-3 m-0">
                 {drill.problemStatement}
               </p>
 
               {drill.starterCode && (
-                <pre className="p-3 rounded-xl bg-[#0B1D33] text-[#F5F7FC] text-[11px] font-mono overflow-x-auto leading-relaxed max-h-32 mb-3 border border-[#120D2B]/20">
+                <pre className="p-3 rounded-xl bg-[#28252D] text-[#F7F5F2] text-[11px] font-mono overflow-x-auto leading-relaxed max-h-32 mb-3 border border-[#000000]/20">
                   {drill.starterCode}
                 </pre>
               )}
@@ -96,14 +96,14 @@ export const PracticeSection: React.FC = () => {
                 <div className="pt-1">
                   <button
                     onClick={() => toggleHint(drill.id)}
-                    className="text-[11px] font-bold text-[#4A5578] hover:text-[#120D2B] flex items-center gap-1 cursor-pointer transition bg-transparent border-none p-0"
+                    className="text-[11px] font-bold text-[#575163] hover:text-[#28252D] flex items-center gap-1 cursor-pointer transition bg-transparent border-none p-0"
                   >
                     <HelpCircle size={12} />
                     <span>{revealedHints[drill.id] ? "Hide Hints" : `View Hints (${drill.hints.length})`}</span>
                   </button>
 
                   {revealedHints[drill.id] && (
-                    <ul className="mt-2 p-3 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-1 text-[11px] text-[#4A5578] list-disc pl-5">
+                    <ul className="mt-2 p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1 text-[11px] text-[#575163] list-disc pl-5">
                       {drill.hints.map((hint, hIdx) => (
                         <li key={hIdx}>{hint}</li>
                       ))}
@@ -113,14 +113,14 @@ export const PracticeSection: React.FC = () => {
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between">
-              <span className="text-[10px] text-[#4A5578]">
+            <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between">
+              <span className="text-[10px] text-[#575163]">
                 Platform: {drill.practicePlatform}
               </span>
 
               <button
                 onClick={() => router.push(`/interview?role=${encodeURIComponent(drill.skill)}`)}
-                className="px-3 py-1.5 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] hover:bg-[#F5F7FC] hover:text-[#120D2B] text-[#0B1535] text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] hover:bg-[#F7F5F2] hover:text-[#28252D] text-[#28252D] text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
               >
                 <span>Live Interview Drill</span>
                 <ArrowRight size={11} />

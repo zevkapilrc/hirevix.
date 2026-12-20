@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -58,14 +58,14 @@ export function RightContextualReview({
     selectedSection.charAt(0).toUpperCase() + selectedSection.slice(1);
 
   return (
-    <aside className="w-full lg:w-[28%] xl:w-[30%] shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto bg-white border-l border-[#E7E3F5] p-4 sm:p-5 flex flex-col justify-between space-y-6 select-none">
+    <aside className="w-full lg:w-[28%] xl:w-[30%] shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto bg-[#FFFFFF] border-l border-[#E6E1EC] p-4 sm:p-5 flex flex-col justify-between space-y-6 select-none">
       <div className="space-y-5">
         {/* Header */}
-        <div className="flex items-center justify-between pb-2 border-b border-[#E7E3F5]">
+        <div className="flex items-center justify-between pb-2 border-b border-[#E6E1EC]">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#1C1917]">
             Improve
           </h2>
-          <span className="text-[11px] text-[#51607A]">
+          <span className="text-[11px] text-[#575163]">
             Contextual AI Review
           </span>
         </div>
@@ -76,14 +76,14 @@ export function RightContextualReview({
             <h3 className="text-xs font-bold text-[#1C1917]">
               {sectionDisplayName} Review
             </h3>
-            <span className="text-[11px] text-[#6B6585]">
+            <span className="text-[11px] text-[#7E778B]">
               {openSectionIssues.length}{" "}
               {openSectionIssues.length === 1 ? "improvement" : "improvements"}
             </span>
           </div>
 
           {sectionIssues.length === 0 ? (
-            <div className="p-3 bg-[#FAFAF8] rounded-lg border border-[#E7E3F5] text-xs text-[#6B6585]">
+            <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] text-xs text-[#7E778B]">
               Zero issues identified in {sectionDisplayName}. All checks validated.
             </div>
           ) : (
@@ -98,18 +98,18 @@ export function RightContextualReview({
                     onClick={() => onSelectIssue(iss)}
                     className={`w-full text-left p-2.5 rounded-lg border transition-all flex items-center justify-between text-xs ${
                       isSelected
-                        ? "bg-[#6941F5]/5 border-[#6941F5] shadow-2xs"
-                        : "bg-white border-[#E7E3F5] hover:border-stone-300"
+                        ? "bg-[#5F4A8B]/5 border-[#5F4A8B] shadow-2xs"
+                        : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC]"
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-[10px] text-[#51607A] w-4 font-semibold">
+                      <span className="font-mono text-[10px] text-[#575163] w-4 font-semibold">
                         0{idx + 1}
                       </span>
                       <span
                         className={`truncate ${
                           isApplied
-                            ? "line-through text-[#51607A]"
+                            ? "line-through text-[#575163]"
                             : isSelected
                             ? "font-semibold text-[#1C1917]"
                             : "text-[#1C1917]"
@@ -125,7 +125,7 @@ export function RightContextualReview({
                           Applied
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold text-[#6941F5] bg-[#6941F5]/10 px-1.5 py-0.2 rounded">
+                        <span className="text-[10px] font-bold text-[#5F4A8B] bg-[#5F4A8B]/10 px-1.5 py-0.2 rounded">
                           +{iss.pointsGain} potential
                         </span>
                       )}
@@ -139,22 +139,22 @@ export function RightContextualReview({
 
         {/* 14. Contextual AI Review Panel for Active Issue */}
         {activeIssue && (
-          <div className="rounded-xl border border-[#E7E3F5] bg-[#FAFAF8] p-4 space-y-4">
+          <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6941F5]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#5F4A8B]">
                 {activeIssue.title}
               </span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-[#E7E3F5] text-[#1C1917]">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E6E1EC] text-[#1C1917]">
                 Line {activeIssue.resumeLine}
               </span>
             </div>
 
             {/* Current Text */}
             <div className="space-y-1">
-              <span className="text-[11px] font-medium text-[#51607A] uppercase tracking-wider">
+              <span className="text-[11px] font-medium text-[#575163] uppercase tracking-wider">
                 Current in resume
               </span>
-              <blockquote className="text-xs text-[#6B6585] bg-white p-2.5 rounded-lg border border-[#E7E3F5] italic">
+              <blockquote className="text-xs text-[#7E778B] bg-[#FFFFFF] p-2.5 rounded-lg border border-[#E6E1EC] italic">
                 &ldquo;{activeIssue.currentQuote}&rdquo;
               </blockquote>
             </div>
@@ -164,7 +164,7 @@ export function RightContextualReview({
               <span className="text-[11px] font-semibold text-[#1C1917]">
                 Why this matters
               </span>
-              <p className="text-xs text-[#6B6585] leading-relaxed">
+              <p className="text-xs text-[#7E778B] leading-relaxed">
                 {activeIssue.whyItMatters}
               </p>
             </div>
@@ -187,25 +187,25 @@ export function RightContextualReview({
 
               {activeIssue.isPro ? (
                 /* Elegant Pro preview */
-                <div className="p-3 bg-white rounded-lg border border-[#E7E3F5] space-y-2 text-center">
+                <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] space-y-2 text-center">
                   <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1C1917]">
-                    <Lock className="w-3.5 h-3.5 text-[#6941F5]" />
-                    <span>Hyrevix Pro Recommendation</span>
+                    <Lock className="w-3.5 h-3.5 text-[#5F4A8B]" />
+                    <span>Hirevix. Pro Recommendation</span>
                   </div>
-                  <p className="text-[11px] text-[#6B6585]">
+                  <p className="text-[11px] text-[#7E778B]">
                     Advanced cloud and container infrastructure rewrites are unlocked with Pro.
                   </p>
                   <button
                     onClick={() => alert("Pro membership details are accessible in workspace settings.")}
-                    className="px-3 py-1 bg-[#6941F5] text-white text-xs font-semibold rounded hover:bg-[#5B3FD9]"
+                    className="px-3 py-1 bg-[#5F4A8B] text-white text-xs font-semibold rounded hover:bg-[#392A59]"
                   >
                     Unlock Pro Features
                   </button>
                 </div>
               ) : (
-                <div className="rounded-lg border border-[#E7E3F5] bg-white overflow-hidden text-xs">
+                <div className="rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] overflow-hidden text-xs">
                   {/* Subtle red removed line */}
-                  <div className="bg-[#B42318]/5 text-[#B42318] p-2.5 border-b border-[#E7E3F5] leading-relaxed">
+                  <div className="bg-[#B42318]/5 text-[#B42318] p-2.5 border-b border-[#E6E1EC] leading-relaxed">
                     <span className="line-through">{activeIssue.diff.removed}</span>
                   </div>
 
@@ -217,7 +217,7 @@ export function RightContextualReview({
               )}
 
               {/* Caution note */}
-              <div className="text-[11px] text-[#B45309] flex items-start gap-1.5 pt-1">
+              <div className="text-[11px] text-[#5F4A8B] flex items-start gap-1.5 pt-1">
                 <AlertCircle className="w-3 h-3 shrink-0 mt-0.5" />
                 <span>{activeIssue.cautionNote}</span>
               </div>
@@ -225,7 +225,7 @@ export function RightContextualReview({
 
             {/* Action Buttons */}
             {!activeIssue.isPro && (
-              <div className="pt-2 flex items-center justify-between border-t border-[#E7E3F5]">
+              <div className="pt-2 flex items-center justify-between border-t border-[#E6E1EC]">
                 <div className="flex items-center gap-2">
                   {appliedFixIds.includes(activeIssue.id) ? (
                     <button
@@ -238,7 +238,7 @@ export function RightContextualReview({
                   ) : (
                     <button
                       onClick={() => onApplyFix(activeIssue.id)}
-                      className="px-3.5 py-1.5 bg-[#6941F5] hover:bg-[#5B3FD9] text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
+                      className="px-3.5 py-1.5 bg-[#5F4A8B] hover:bg-[#392A59] text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
                     >
                       Apply suggestion
                     </button>
@@ -246,16 +246,16 @@ export function RightContextualReview({
 
                   <button
                     onClick={() => onEditManually(activeIssue)}
-                    className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#6B6585] hover:text-[#1C1917] bg-white hover:bg-stone-50 border border-[#E7E3F5] flex items-center gap-1"
+                    className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#7E778B] hover:text-[#1C1917] bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] flex items-center gap-1"
                   >
-                    <Edit3 className="w-3 h-3 text-[#51607A]" />
+                    <Edit3 className="w-3 h-3 text-[#575163]" />
                     <span>Edit manually</span>
                   </button>
                 </div>
 
                 <button
                   onClick={() => onIgnoreFix(activeIssue.id)}
-                  className="text-xs text-[#51607A] hover:text-[#1C1917] font-medium"
+                  className="text-xs text-[#575163] hover:text-[#1C1917] font-medium"
                 >
                   Ignore
                 </button>
@@ -268,18 +268,18 @@ export function RightContextualReview({
         <div className="pt-2">
           <button
             onClick={() => setShowAlreadyGood(!showAlreadyGood)}
-            className="w-full flex items-center justify-between text-xs font-semibold text-[#1C1917] pb-1.5 border-b border-[#E7E3F5]"
+            className="w-full flex items-center justify-between text-xs font-semibold text-[#1C1917] pb-1.5 border-b border-[#E6E1EC]"
           >
             <span>What you&apos;re already doing well</span>
             {showAlreadyGood ? (
-              <ChevronUp className="w-3.5 h-3.5 text-[#51607A]" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#575163]" />
             ) : (
-              <ChevronDown className="w-3.5 h-3.5 text-[#51607A]" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#575163]" />
             )}
           </button>
 
           {showAlreadyGood && (
-            <ul className="mt-2.5 space-y-2 text-xs text-[#6B6585]">
+            <ul className="mt-2.5 space-y-2 text-xs text-[#7E778B]">
               {WHATS_ALREADY_GOOD.map((good, idx) => (
                 <li key={idx} className="flex items-start gap-2 leading-relaxed">
                   <span className="text-[#16A34A] font-bold select-none shrink-0">✓</span>
@@ -292,9 +292,9 @@ export function RightContextualReview({
       </div>
 
       {/* Footer Branding */}
-      <div className="pt-4 border-t border-[#E7E3F5] text-[11px] text-[#51607A] flex items-center justify-between">
-        <span>Hyrevix Intelligent Editorial Engine</span>
-        <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
+      <div className="pt-4 border-t border-[#E6E1EC] text-[11px] text-[#575163] flex items-center justify-between">
+        <span>Hirevix. Intelligent Editorial Engine</span>
+        <ShieldCheck className="w-3.5 h-3.5 text-[#5F4A8B]" />
       </div>
     </aside>
   );

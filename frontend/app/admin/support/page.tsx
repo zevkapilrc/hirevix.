@@ -94,10 +94,10 @@ export default function AdminSupportPage() {
             type="button"
             onClick={fetchTickets}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer disabled:opacity-50"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 text-[#6941F5] ${
+              className={`h-3.5 w-3.5 text-[#5F4A8B] ${
                 loading ? "animate-spin" : ""
               }`}
             />
@@ -115,7 +115,7 @@ export default function AdminSupportPage() {
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           aria-label="Filter ticket status"
-          className="h-10 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3 text-xs font-semibold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
         >
           <option value="ALL">All Statuses</option>
           <option value="OPEN">Open</option>
@@ -142,11 +142,11 @@ export default function AdminSupportPage() {
           {filteredTickets.map((t) => (
             <div
               key={t.id}
-              className="rounded-2xl border border-[#E9E2FF] bg-white p-5 shadow-xs space-y-2.5 transition-colors hover:border-[#6941F5]/30"
+              className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 shadow-xs space-y-2.5 transition-colors hover:border-[#5F4A8B]/30"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[#5427D9]">
+                  <span className="font-mono text-xs font-bold text-[#28252D]">
                     {t.id}
                   </span>
                   <ConsoleStatusBadge
@@ -155,35 +155,35 @@ export default function AdminSupportPage() {
                     dot
                   />
                 </div>
-                <span className="text-xs text-[#51607A]">
+                <span className="text-xs text-[#575163]">
                   {t.created_at
                     ? new Date(t.created_at).toLocaleDateString("en-IN")
                     : "Recent"}
                 </span>
               </div>
 
-              <h3 className="m-0 text-sm font-bold text-[#17143F]">
+              <h3 className="m-0 text-sm font-bold text-[#28252D]">
                 {t.subject}
               </h3>
-              <p className="m-0 text-xs leading-relaxed text-[#51607A]">
+              <p className="m-0 text-xs leading-relaxed text-[#575163]">
                 {t.message}
               </p>
-              <div className="text-xs text-[#51607A]">
+              <div className="text-xs text-[#575163]">
                 From:{" "}
-                <span className="font-semibold text-[#17143F]">
+                <span className="font-semibold text-[#28252D]">
                   {t.user_name}
                 </span>{" "}
                 ({t.user_email})
               </div>
 
-              <div className="flex justify-end border-t border-[#E9E2FF] pt-3">
+              <div className="flex justify-end border-t border-[#E6E1EC] pt-3">
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedTicket(t);
                     setReplyText("");
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#6941F5] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#5427D9] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#5F4A8B] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#49376F] cursor-pointer"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   Reply & Resolve
@@ -196,34 +196,34 @@ export default function AdminSupportPage() {
 
       {selectedTicket && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17143F]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/45 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleReplySubmit}
-            className="w-full max-w-lg rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-2xl space-y-4"
+            className="w-full max-w-lg rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-2xl space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[#E9E2FF] pb-3">
-              <h3 className="m-0 text-base font-bold text-[#17143F]">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+              <h3 className="m-0 text-base font-bold text-[#28252D]">
                 Reply to {selectedTicket.user_name}
               </h3>
               <button
                 type="button"
                 onClick={() => setSelectedTicket(null)}
-                className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF]"
+                className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3 text-xs text-[#51607A]">
-              <strong className="text-[#17143F]">Ticket:</strong>{" "}
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3 text-xs text-[#575163]">
+              <strong className="text-[#28252D]">Ticket:</strong>{" "}
               {selectedTicket.subject}
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#17143F]">
+              <label className="text-xs font-semibold text-[#28252D]">
                 Administrator Resolution Response *
               </label>
               <textarea
@@ -232,7 +232,7 @@ export default function AdminSupportPage() {
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder="Type clear, helpful guidance for the candidate..."
-                className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3 text-xs text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3 text-xs text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
               />
             </div>
 
@@ -240,14 +240,14 @@ export default function AdminSupportPage() {
               <button
                 type="button"
                 onClick={() => setSelectedTicket(null)}
-                className="rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#51607A] hover:bg-[#FAF8FF]"
+                className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#575163] hover:bg-[#F7F5F2]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-xl bg-[#6941F5] px-5 py-2 text-xs font-semibold text-white hover:bg-[#5427D9] disabled:opacity-50"
+                className="rounded-xl bg-[#5F4A8B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#49376F] disabled:opacity-50"
               >
                 {submitting ? "Sending..." : "Dispatch Reply"}
               </button>

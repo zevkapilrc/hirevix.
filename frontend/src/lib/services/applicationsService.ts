@@ -1,5 +1,5 @@
-/**
- * Hyrevix Job Applications Service - Client API Layer
+﻿/**
+ * Hirevix. Job Applications Service - Client API Layer
  * Connects frontend to /api/v1/applications with JWT authentication.
  */
 

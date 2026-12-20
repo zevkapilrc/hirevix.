@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -36,10 +36,10 @@ const PIPELINE_11_STAGES = [
   { id: 4, title: "OCR Engine Scan", desc: "Running optical character recognition on embedded images", icon: Eye },
   { id: 5, title: "Layout Understanding", desc: "Segmenting headers, experience blocks & project grids", icon: Layers },
   { id: 6, title: "Structured Resume JSON", desc: "Mapping bullet points into high-dimensional schema", icon: FileCode },
-  { id: 7, title: "Hyrevix ATS Intelligence", desc: "Simulating Workday, Taleo & Greenhouse 28-point audit", icon: Cpu },
-  { id: 8, title: "Hyrevix Recruiter Review", desc: "Simulating 6-second recruiter visual eye-tracking scan", icon: Bot },
-  { id: 9, title: "Hyrevix Trajectory Engine", desc: "Evaluating 3-year & 5-year promotion trajectory", icon: TrendingUp },
-  { id: 10, title: "Hyrevix Job Match Engine", desc: "Matching profile against global FAANG & Unicorn job feeds", icon: Target },
+  { id: 7, title: "Hirevix. ATS Intelligence", desc: "Simulating Workday, Taleo & Greenhouse 28-point audit", icon: Cpu },
+  { id: 8, title: "Hirevix. Recruiter Review", desc: "Simulating 6-second recruiter visual eye-tracking scan", icon: Bot },
+  { id: 9, title: "Hirevix. Trajectory Engine", desc: "Evaluating 3-year & 5-year promotion trajectory", icon: TrendingUp },
+  { id: 10, title: "Hirevix. Job Match Engine", desc: "Matching profile against global FAANG & Unicorn job feeds", icon: Target },
   { id: 11, title: "Executive Report Generation", desc: "Compiling multi-agent JSON metrics into executive dashboard", icon: BarChart },
 ];
 
@@ -141,7 +141,7 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
         ctx.shadowBlur = 8;
-        ctx.shadowColor = "#3D66A8";
+        ctx.shadowColor = "#5F4A8B";
         ctx.fill();
         ctx.shadowBlur = 0;
       });
@@ -165,16 +165,16 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none opacity-40" />
 
       {/* Controlled Ambient Burgundy Glow */}
-      <div className="absolute w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-[#6941F5]/30 via-[#3D66A8]/15 to-transparent blur-[140px] pointer-events-none" />
+      <div className="absolute w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-[#5F4A8B]/30 via-[#5F4A8B]/15 to-transparent blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-3xl w-full mx-4 p-8 sm:p-10 rounded-3xl bg-[#121212]/90 border border-white/[0.12] backdrop-blur-2xl shadow-[0_0_80px_rgba(45, 7, 21,0.35)] space-y-6 text-center">
         
         {/* Recruiter AI Avatar & Pulse Dial */}
         <div className="relative mx-auto w-24 h-24 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#3D66A8]/60 animate-spin" style={{ animationDuration: "10s" }} />
-          <div className="absolute -inset-3 rounded-full bg-[#6941F5]/20 animate-pulse blur-md" />
+          <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#5F4A8B]/60 animate-spin" style={{ animationDuration: "10s" }} />
+          <div className="absolute -inset-3 rounded-full bg-[#5F4A8B]/20 animate-pulse blur-md" />
           
-          <div className="w-18 h-18 rounded-2xl bg-gradient-to-br from-[#6941F5] to-[#3D66A8] p-0.5 shadow-xl flex items-center justify-center">
+          <div className="w-18 h-18 rounded-2xl bg-gradient-to-br from-[#5F4A8B] to-[#5F4A8B] p-0.5 shadow-xl flex items-center justify-center">
             <div className="w-full h-full rounded-[14px] bg-[#0D0D0D] flex flex-col items-center justify-center gap-1">
               <Bot size={26} className="text-rose-400 animate-bounce" />
               <span className="text-[8px] font-mono font-bold text-rose-300 uppercase">Gemini AI</span>
@@ -187,7 +187,7 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
           <div className="flex items-center justify-center gap-2">
             <Sparkles size={15} className="text-amber-300 animate-pulse" />
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose-300">
-              Hyrevix Gemini Multi-Agent Workflow
+              Hirevix. Gemini Multi-Agent Workflow
             </span>
           </div>
 
@@ -200,7 +200,7 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
             {currentStage.title}
           </h2>
 
-          <p className="text-xs text-slate-400 font-normal max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-[#7E778B] font-normal max-w-md mx-auto leading-relaxed">
             {currentStage.desc}
           </p>
         </div>
@@ -209,12 +209,12 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
         <div className="space-y-1.5">
           <div className="h-2 w-full bg-white/[0.08] rounded-full overflow-hidden p-0.5 border border-white/[0.06]">
             <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-[#6941F5] via-[#3D66A8] to-rose-400 shadow-[0_0_20px_rgba(225,29,72,0.8)]"
+              className="h-full rounded-full bg-gradient-to-r from-[#5F4A8B] via-[#5F4A8B] to-rose-400 shadow-[0_0_20px_rgba(225,29,72,0.8)]"
               style={{ width: `${progress}%` }}
               transition={{ ease: "easeOut" }}
             />
           </div>
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#7E778B] px-1">
             <span>File: {fileName}</span>
             <span className="text-rose-300 font-bold">Stage {currentStageIdx + 1} / 11</span>
           </div>
@@ -233,10 +233,10 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
                 title={`${stg.id}. ${stg.title}`}
                 className={`p-1.5 rounded-xl border flex flex-col items-center gap-1 transition-all ${
                   isCurrent
-                    ? "bg-[#6941F5]/40 border-rose-500/70 shadow-[0_0_15px_rgba(178,31,69,0.4)] text-white scale-105"
+                    ? "bg-[#5F4A8B]/40 border-rose-500/70 shadow-[0_0_15px_rgba(178,31,69,0.4)] text-white scale-105"
                     : isCompleted
                     ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                    : "bg-white/[0.03] border-white/[0.06] text-slate-600"
+                    : "bg-white/[0.03] border-white/[0.06] text-[#7E778B]"
                 }`}
               >
                 {isCompleted ? (
@@ -253,7 +253,7 @@ export function CinematicAILoader({ fileName = "Resume.pdf", onComplete }: Cinem
         </div>
 
         {/* Footnote */}
-        <div className="text-[11px] text-slate-400 font-mono flex items-center justify-center gap-1.5 pt-1">
+        <div className="text-[11px] text-[#7E778B] font-mono flex items-center justify-center gap-1.5 pt-1">
           <Activity size={13} className="text-emerald-400 animate-pulse" />
           <span>Multi-Agent Gemini 2.0 Flash Execution Engine</span>
         </div>

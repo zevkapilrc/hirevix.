@@ -83,13 +83,13 @@ export function PracticeWorkspace({
   };
 
   return (
-    <div className="w-full flex flex-col gap-6 sm:gap-8 max-w-4xl mx-auto text-[#111827] dark:text-white">
+    <div className="w-full flex flex-col gap-6 sm:gap-8 max-w-4xl mx-auto text-[#28252D]">
       {/* Introduction */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
+        <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#28252D] leading-tight m-0">
           Focused Practice
         </h1>
-        <p className="text-[14px] text-[#6B7280] dark:text-neutral-400 font-normal m-0">
+        <p className="text-[14px] text-[#7E778B] font-normal m-0">
           Prepare for {targetRole} interviews through progressive drills and interactive evaluations.
         </p>
       </div>
@@ -107,10 +107,10 @@ export function PracticeWorkspace({
       {activeMode === "questions" && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-medium text-[#6B7280] dark:text-neutral-400">
+            <span className="text-[13px] font-medium text-[#7E778B]">
               Interactive question drill
             </span>
-            <span className="text-[12px] text-[#17143F] dark:text-[#E7E3F5] font-medium">
+            <span className="text-[12px] text-[#28252D] font-medium">
               Instant AI evaluation enabled
             </span>
           </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -133,7 +133,7 @@ export function InterviewSessionRoom({
               let x = 0;
               for (let i = 0; i < dataArray.length; i++) {
                 const barHeight = (dataArray[i] / 255) * canvas.height * 0.8;
-                ctx.fillStyle = "#102844";
+                ctx.fillStyle = "#000000";
                 ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
                 x += barWidth;
               }
@@ -288,25 +288,25 @@ export function InterviewSessionRoom({
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#F4F6F9] text-[#172B45] font-sans flex flex-col justify-between selection:bg-[#6941F5] selection:text-white">
+    <div className="min-h-screen w-full bg-[#F7F5F2] text-[#28252D] font-sans flex flex-col justify-between selection:bg-[#5F4A8B] selection:text-white">
       
       {/* ── 1. SESSION TOP BAR ── */}
       <header className="w-full bg-[#FFFFFF] border-b border-[#ECEAE6] h-16 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-40">
         
         {/* Left: Mode Title & Role */}
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#EEE9E0] border border-[#E7E3F5] flex items-center justify-center text-[#17143F]">
+          <div className="w-8 h-8 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] flex items-center justify-center text-[#28252D]">
             <Brain size={16} />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#172B45]">{sessionTitle}</span>
-              <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-[#F4F6F9] border border-[#ECEAE6] text-[#536174]">
+              <span className="text-xs font-bold text-[#28252D]">{sessionTitle}</span>
+              <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-[#F7F5F2] border border-[#ECEAE6] text-[#536174]">
                 {difficulty}
               </span>
             </div>
             <span className="text-[11px] text-[#737373] hidden sm:inline">
-              Target: <strong className="text-[#172B45]">{targetRole}</strong>
+              Target: <strong className="text-[#28252D]">{targetRole}</strong>
             </span>
           </div>
         </div>
@@ -321,7 +321,7 @@ export function InterviewSessionRoom({
                 key={idx}
                 className={`w-2.5 h-2.5 rounded-full transition-all ${
                   isCurrent
-                    ? "bg-[#6941F5] ring-4 ring-[#6941F5]/20 scale-125"
+                    ? "bg-[#5F4A8B] ring-4 ring-[#5F4A8B]/20 scale-125"
                     : isDone
                     ? "bg-[#18794E]"
                     : "bg-[#ECEAE6]"
@@ -337,7 +337,7 @@ export function InterviewSessionRoom({
           <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono font-bold ${
             isLowTime
               ? "bg-[#FDE8E8] text-[#B42318] border-[#F8B4B4] animate-pulse"
-              : "bg-[#F4F6F9] text-[#172B45] border-[#ECEAE6]"
+              : "bg-[#F7F5F2] text-[#28252D] border-[#ECEAE6]"
           }`}>
             <Clock size={14} className={isLowTime ? "text-[#B42318]" : "text-[#737373]"} />
             <span>{formatTimer(timeLeft)}</span>
@@ -345,7 +345,7 @@ export function InterviewSessionRoom({
 
           <button
             onClick={() => setShowExitModal(true)}
-            className="px-3.5 py-1.5 rounded-xl bg-[#F4F6F9] hover:bg-[#F0EEEB] border border-[#ECEAE6] text-xs font-bold text-[#536174] hover:text-[#172B45] transition-all cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-[#F7F5F2] hover:bg-[#F0EEEB] border border-[#ECEAE6] text-xs font-bold text-[#536174] hover:text-[#28252D] transition-all cursor-pointer"
           >
             Save &amp; Exit
           </button>
@@ -362,17 +362,17 @@ export function InterviewSessionRoom({
           {/* AI Interviewer Persona Card */}
           <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#ECEAE6] shadow-xs flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#6941F5] to-[#E7E3F5] p-0.5 relative">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#5F4A8B] to-[#E6E1EC] p-0.5 relative">
                 <img
                   src="https://api.dicebear.com/9.x/avataaars/svg?seed=SeniorInterviewer"
                   alt="Interviewer"
-                  className="w-full h-full rounded-[10px] bg-white object-cover"
+                  className="w-full h-full rounded-[10px] bg-[#FFFFFF] object-cover"
                 />
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#18794E] ring-2 ring-white" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#172B45]">Hyrevix AI Interviewer</span>
+                  <span className="text-xs font-bold text-[#28252D]">Hirevix. AI Interviewer</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EFEBFA] text-[#6352B8] border border-[#DCD6F7] font-semibold">
                     AI Lead
                   </span>
@@ -393,7 +393,7 @@ export function InterviewSessionRoom({
             {/* Question Metadata Top Row */}
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#17143F]">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#28252D]">
                   Question {currentIdx + 1} of {totalQuestions}
                 </span>
                 <span className="text-neutral-300">·</span>
@@ -406,19 +406,19 @@ export function InterviewSessionRoom({
               </div>
 
               <span className="text-[11px] font-mono text-[#737373]">
-                Difficulty: <strong className="text-[#172B45]">{currentQ.difficulty}</strong>
+                Difficulty: <strong className="text-[#28252D]">{currentQ.difficulty}</strong>
               </span>
             </div>
 
             {/* Dominant Question Text */}
-            <h2 className="text-xl sm:text-2xl font-bold text-[#172B45] tracking-tight leading-snug">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#28252D] tracking-tight leading-snug">
               &ldquo;{currentQ.question}&rdquo;
             </h2>
 
             {/* Context Hint / Grounding Alert */}
             {currentQ.contextHint && (
-              <div className="p-3.5 rounded-2xl bg-[#F4F6F9] border border-[#ECEAE6] text-xs text-[#536174] flex items-start gap-2.5">
-                <HelpCircle size={15} className="text-[#17143F] shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-2xl bg-[#F7F5F2] border border-[#ECEAE6] text-xs text-[#536174] flex items-start gap-2.5">
+                <HelpCircle size={15} className="text-[#28252D] shrink-0 mt-0.5" />
                 <span className="leading-relaxed">{currentQ.contextHint}</span>
               </div>
             )}
@@ -427,7 +427,7 @@ export function InterviewSessionRoom({
             <div className="flex items-center flex-wrap gap-2 pt-2 border-t border-[#ECEAE6]">
               <span className="text-[10px] font-mono uppercase text-[#737373] font-bold">Key Focus Areas:</span>
               {currentQ.idealKeywords.map((kw, i) => (
-                <span key={i} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#F4F6F9] border border-[#ECEAE6] text-[#172B45]">
+                <span key={i} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#F7F5F2] border border-[#ECEAE6] text-[#28252D]">
                   {kw}
                 </span>
               ))}
@@ -447,7 +447,7 @@ export function InterviewSessionRoom({
                 <div className="flex items-center justify-between pb-3 border-b border-[#ECEAE6]">
                   <div className="flex items-center gap-2">
                     <Sparkles size={16} className="text-[#6352B8]" />
-                    <span className="text-xs font-bold text-[#172B45]">AI Answer Evaluation</span>
+                    <span className="text-xs font-bold text-[#28252D]">AI Answer Evaluation</span>
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#EFEBFA] text-[#6352B8] font-mono text-xs font-bold border border-[#DCD6F7]">
                     <span>Score:</span>
@@ -457,21 +457,21 @@ export function InterviewSessionRoom({
 
                 {/* 4 Dimension Score Meters */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <div className="p-2.5 rounded-xl bg-[#F4F6F9] border border-[#ECEAE6] flex flex-col gap-0.5">
+                  <div className="p-2.5 rounded-xl bg-[#F7F5F2] border border-[#ECEAE6] flex flex-col gap-0.5">
                     <span className="text-[10px] font-mono uppercase text-[#737373]">Tech Accuracy</span>
-                    <span className="text-sm font-bold text-[#172B45]">{currentEvaluation.technicalAccuracy}%</span>
+                    <span className="text-sm font-bold text-[#28252D]">{currentEvaluation.technicalAccuracy}%</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#F4F6F9] border border-[#ECEAE6] flex flex-col gap-0.5">
+                  <div className="p-2.5 rounded-xl bg-[#F7F5F2] border border-[#ECEAE6] flex flex-col gap-0.5">
                     <span className="text-[10px] font-mono uppercase text-[#737373]">Relevance</span>
-                    <span className="text-sm font-bold text-[#172B45]">{currentEvaluation.relevance}%</span>
+                    <span className="text-sm font-bold text-[#28252D]">{currentEvaluation.relevance}%</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#F4F6F9] border border-[#ECEAE6] flex flex-col gap-0.5">
+                  <div className="p-2.5 rounded-xl bg-[#F7F5F2] border border-[#ECEAE6] flex flex-col gap-0.5">
                     <span className="text-[10px] font-mono uppercase text-[#737373]">Depth</span>
-                    <span className="text-sm font-bold text-[#172B45]">{currentEvaluation.depth}%</span>
+                    <span className="text-sm font-bold text-[#28252D]">{currentEvaluation.depth}%</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#F4F6F9] border border-[#ECEAE6] flex flex-col gap-0.5">
+                  <div className="p-2.5 rounded-xl bg-[#F7F5F2] border border-[#ECEAE6] flex flex-col gap-0.5">
                     <span className="text-[10px] font-mono uppercase text-[#737373]">Structure</span>
-                    <span className="text-sm font-bold text-[#172B45]">{currentEvaluation.structure}%</span>
+                    <span className="text-sm font-bold text-[#28252D]">{currentEvaluation.structure}%</span>
                   </div>
                 </div>
 
@@ -493,7 +493,7 @@ export function InterviewSessionRoom({
                     <span className="text-[10px] font-mono font-bold uppercase text-[#6352B8]">
                       Adaptive Follow-Up from Assessor:
                     </span>
-                    <p className="text-[#172B45] font-semibold italic">
+                    <p className="text-[#28252D] font-semibold italic">
                       &ldquo;{currentEvaluation.adaptiveFollowUp}&rdquo;
                     </p>
                   </div>
@@ -502,7 +502,7 @@ export function InterviewSessionRoom({
                 {/* Continue to Next Question CTA */}
                 <button
                   onClick={handleNextQuestion}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#291B23] hover:from-[#1B1535] hover:to-[#5B3FD9] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer mt-1"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#5F4A8B] to-[#291B23] hover:from-[#000000] hover:to-[#5F4A8B] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer mt-1"
                 >
                   <span>{isLastQuestion ? "Complete Interview & View Report" : "Continue to Next Question"}</span>
                   <ArrowRight size={14} />
@@ -520,15 +520,15 @@ export function InterviewSessionRoom({
             
             {/* Answer Mode Tabs: Text vs Voice */}
             <div className="flex items-center justify-between pb-3 border-b border-[#ECEAE6]">
-              <span className="text-xs font-bold text-[#172B45]">Your Answer</span>
+              <span className="text-xs font-bold text-[#28252D]">Your Answer</span>
 
-              <div className="flex items-center p-1 rounded-xl bg-[#F4F6F9] border border-[#ECEAE6]">
+              <div className="flex items-center p-1 rounded-xl bg-[#F7F5F2] border border-[#ECEAE6]">
                 <button
                   onClick={() => setAnswerMode("text")}
                   className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                     answerMode === "text"
-                      ? "bg-[#6941F5] text-white shadow-xs"
-                      : "text-[#536174] hover:text-[#172B45]"
+                      ? "bg-[#5F4A8B] text-white shadow-xs"
+                      : "text-[#536174] hover:text-[#28252D]"
                   }`}
                 >
                   Text Answer
@@ -537,8 +537,8 @@ export function InterviewSessionRoom({
                   onClick={() => setAnswerMode("voice")}
                   className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                     answerMode === "voice"
-                      ? "bg-[#6941F5] text-white shadow-xs"
-                      : "text-[#536174] hover:text-[#172B45]"
+                      ? "bg-[#5F4A8B] text-white shadow-xs"
+                      : "text-[#536174] hover:text-[#28252D]"
                   }`}
                 >
                   <Mic size={12} />
@@ -549,7 +549,7 @@ export function InterviewSessionRoom({
 
             {/* 1. Voice Answer Interactive Recording Visualizer */}
             {answerMode === "voice" && (
-              <div className="p-6 rounded-2xl bg-[#F4F6F9] border border-[#ECEAE6] flex flex-col items-center justify-center gap-4 text-center">
+              <div className="p-6 rounded-2xl bg-[#F7F5F2] border border-[#ECEAE6] flex flex-col items-center justify-center gap-4 text-center">
                 <canvas ref={canvasRef} width={280} height={60} className="w-full max-w-[280px] h-[60px]" />
 
                 <div className="flex items-center gap-3">
@@ -558,7 +558,7 @@ export function InterviewSessionRoom({
                     className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                       isRecording
                         ? "bg-[#B42318] text-white shadow-md animate-pulse"
-                        : "bg-[#6941F5] text-white shadow-xs hover:bg-[#1B1535]"
+                        : "bg-[#5F4A8B] text-white shadow-xs hover:bg-[#49376F]"
                     }`}
                   >
                     {isRecording ? <Square size={14} /> : <Mic size={14} />}
@@ -590,7 +590,7 @@ export function InterviewSessionRoom({
                 onChange={(e) => setUserAnswer(e.target.value)}
                 disabled={isEvaluating || Boolean(currentEvaluation)}
                 placeholder="Type your response here... (Structure using situation, actions taken, and measured outcomes)"
-                className="w-full min-h-[220px] p-4 text-sm bg-[#F4F6F9] border border-[#ECEAE6] focus:border-[#6941F5] focus:ring-4 focus:ring-[#6941F5]/20/10 rounded-2xl text-[#172B45] placeholder-[#9A9A9A] outline-none transition-all resize-y disabled:bg-[#F6F5F2]"
+                className="w-full min-h-[220px] p-4 text-sm bg-[#F7F5F2] border border-[#ECEAE6] focus:border-[#5F4A8B] focus:ring-4 focus:ring-[#5F4A8B]/20/10 rounded-2xl text-[#28252D] placeholder-[#9A9A9A] outline-none transition-all resize-y disabled:bg-[#F6F5F2]"
               />
 
               <div className="flex items-center justify-between text-[11px] text-[#737373]">
@@ -604,12 +604,12 @@ export function InterviewSessionRoom({
               <button
                 onClick={handleSubmitAnswer}
                 disabled={isEvaluating || !userAnswer.trim()}
-                className="w-full h-12 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#291B23] hover:from-[#1B1535] hover:to-[#5B3FD9] text-white text-xs sm:text-sm font-bold transition-all shadow-[0_4px_16px_rgba(53,37,47,0.2)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full h-12 rounded-xl bg-gradient-to-r from-[#5F4A8B] to-[#291B23] hover:from-[#000000] hover:to-[#5F4A8B] text-white text-xs sm:text-sm font-bold transition-all shadow-[0_4px_16px_rgba(53,37,47,0.2)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isEvaluating ? (
                   <>
-                    <RefreshCw size={16} className="animate-spin text-[#E7E3F5]" />
-                    <span className="text-[#E7E3F5]">Analyzing your response with AI...</span>
+                    <RefreshCw size={16} className="animate-spin text-[#E6E1EC]" />
+                    <span className="text-[#E6E1EC]">Analyzing your response with AI...</span>
                   </>
                 ) : (
                   <>
@@ -635,7 +635,7 @@ export function InterviewSessionRoom({
       {/* ── 3. SAVE & EXIT CONFIRMATION MODAL ── */}
       <AnimatePresence>
         {showExitModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40  p-4">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -647,11 +647,11 @@ export function InterviewSessionRoom({
                   <div className="w-9 h-9 rounded-xl bg-[#FEF7EC] border border-[#F6E0B5] flex items-center justify-center text-[#B7791F]">
                     <AlertTriangle size={18} />
                   </div>
-                  <h3 className="text-lg font-bold text-[#172B45]">Leave Interview?</h3>
+                  <h3 className="text-lg font-bold text-[#28252D]">Leave Interview?</h3>
                 </div>
                 <button
                   onClick={() => setShowExitModal(false)}
-                  className="text-[#737373] hover:text-[#172B45] p-1 cursor-pointer"
+                  className="text-[#737373] hover:text-[#28252D] p-1 cursor-pointer"
                 >
                   <X size={16} />
                 </button>
@@ -664,7 +664,7 @@ export function InterviewSessionRoom({
               <div className="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-[#ECEAE6]">
                 <button
                   onClick={() => setShowExitModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-[#F4F6F9] hover:bg-[#F0EEEB] border border-[#ECEAE6] text-xs font-bold text-[#172B45] transition-all cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#F7F5F2] hover:bg-[#F0EEEB] border border-[#ECEAE6] text-xs font-bold text-[#28252D] transition-all cursor-pointer"
                 >
                   Continue Interview
                 </button>
@@ -676,7 +676,7 @@ export function InterviewSessionRoom({
                       completedAnswers: completedAnswers,
                     });
                   }}
-                  className="flex-1 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                 >
                   Save &amp; Exit
                 </button>

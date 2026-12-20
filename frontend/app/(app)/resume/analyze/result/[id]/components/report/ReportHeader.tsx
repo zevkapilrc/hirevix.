@@ -55,7 +55,7 @@ export function ReportHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 h-14 bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--border)] px-4 sm:px-6 flex items-center justify-between shadow-[var(--shadow-soft)] select-none">
+    <header className="sticky top-0 z-40 h-14 bg-[var(--surface)]/95  border-b border-[var(--border)] px-4 sm:px-6 flex items-center justify-between shadow-[var(--shadow-soft)] select-none">
       
       {/* Left: Back Link & Document File Pill */}
       <div className="flex items-center gap-3 min-w-0">

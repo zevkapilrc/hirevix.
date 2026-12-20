@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -14,8 +14,8 @@ export interface HeroMeshProps {
 }
 
 /**
- * Hyrevix HeroMesh — Official Deep Wine & Warm Ivory Architecture
- * Features Milk Canvas (#FAF8FF), Soft Plum Tints (#F4F6F9), fine borders (#E7E3F5),
+ * Hirevix. HeroMesh — Official Deep Wine & Warm Ivory Architecture
+ * Features Milk Canvas (#F7F5F2), Soft Plum Tints (#F4F6F9), fine borders (#E6E1EC),
  * and architectural hairline curves in restrained rose (#E5457B) & muted gold (#F59E0B).
  */
 export function HeroMesh({

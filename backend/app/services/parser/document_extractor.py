@@ -485,15 +485,13 @@ class DocumentExtractor:
             except Exception as e:
                 print(f"[DocumentExtractor] PyMuPDF OCR error: {e}")
 
-        # Option 3: Gemini Multimodal Vision OCR Fallback (if key is set in environment)
-        gemini_key = os.getenv("GEMINI_API_KEY", "")
-        if gemini_key:
-            try:
-                vision_text = self._gemini_vision_ocr(image_bytes)
-                if vision_text and len(vision_text.split()) > 15:
-                    return vision_text, 0.95, "Gemini Vision OCR"
-            except Exception as e:
-                print(f"[DocumentExtractor] Gemini Vision OCR fallback error: {e}")
+        # Option 3: Centralized AI Core Multimodal Vision OCR Fallback
+        try:
+            vision_text = self._gemini_vision_ocr(image_bytes)
+            if vision_text and len(vision_text.split()) > 15:
+                return vision_text, 0.95, "AI Core Gemini Vision OCR"
+        except Exception as e:
+            print(f"[DocumentExtractor] AI Core Vision OCR fallback error: {e}")
 
         return "", 0.0, "None"
 
@@ -526,42 +524,45 @@ class DocumentExtractor:
         return "", 0.0, "None", {}
 
     def _gemini_vision_ocr(self, image_bytes: bytes) -> str:
-        """High-precision multimodal document extraction using Gemini Flash."""
-        import httpx
-        import ssl
-        key = os.getenv("GEMINI_API_KEY", "")
-        if not key:
+        """High-precision multimodal document extraction routed cleanly through AI Core 2.0."""
+        import asyncio
+        import concurrent.futures
+        from ..ai_core import ai_core_gateway
+        from ..ai_core.types import AIRequest
+
+        if not image_bytes:
             return ""
 
-        model_name = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
-        import base64
-        b64 = base64.b64encode(image_bytes).decode("utf-8")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={key}"
+        prompt = (
+            "Extract ALL resume text verbatim from this document. Maintain exact layout, headings, "
+            "bullet points, companies, and dates. Do not summarize or invent missing text."
+        )
+        req = AIRequest(
+            task_id="resume_parsing_ocr",
+            prompt=prompt,
+            expect_json=False,
+            multimodal_bytes=image_bytes,
+            multimodal_mime="image/png",
+            timeout_seconds=24.0,
+        )
 
-        payload = {
-            "contents": [{
-                "parts": [
-                    {"text": "Extract ALL resume text verbatim from this document. Maintain exact layout, headings, bullet points, companies, and dates. Do not summarize or invent missing text."},
-                    {"inline_data": {"mime_type": "image/png", "data": b64}}
-                ]
-            }],
-            "generationConfig": {"temperature": 0.0, "maxOutputTokens": 4096}
-        }
-
-        try:
-            ssl_ctx = ssl.create_default_context()
-        except Exception:
-            ssl_ctx = True
+        async def _run():
+            res = await ai_core_gateway.execute(req)
+            return str(res.data).strip() if res.success and res.data else ""
 
         try:
-            with httpx.Client(timeout=25.0, verify=ssl_ctx) as client:
-                resp = client.post(url, json=payload)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            loop = asyncio.get_running_loop()
+            if loop.is_running():
+                with concurrent.futures.ThreadPoolExecutor(max_workers=1) as ex:
+                    return ex.submit(asyncio.run, _run()).result(timeout=26.0)
+        except RuntimeError:
+            pass
+
+        try:
+            return asyncio.run(_run())
         except Exception as e:
-            print(f"[DocumentExtractor] Gemini Vision OCR HTTP error: {e}")
-        return ""
+            print(f"[DocumentExtractor] AI Core Vision OCR error: {e}")
+            return ""
 
     def _build_extraction_payload(
         self,

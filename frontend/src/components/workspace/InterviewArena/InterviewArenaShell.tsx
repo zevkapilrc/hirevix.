@@ -51,7 +51,7 @@ export function InterviewArenaShell({ initialView }: Props) {
   const readinessScore = profile?.interviewPrep?.readinessScore || 45;
 
   return (
-    <div className="min-h-screen bg-[#FCFCFD] dark:bg-[#0F0F11] text-[#111827] dark:text-neutral-100 flex flex-col transition-colors selection:bg-[#EEE9E0] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#FCFCFD] text-[#28252D] flex flex-col transition-colors selection:bg-[#F7F5F2] selection:text-[#5F4A8B]">
       <GlobalNavbar />
       {/* Refined Minimal Top Header with 4 Tabs & Breadcrumbs */}
       <InterviewNavHeader

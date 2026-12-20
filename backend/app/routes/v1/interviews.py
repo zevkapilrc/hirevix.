@@ -29,6 +29,8 @@ from ...services.interview.session_manager import interview_session_manager
 from ...services.interview.elevenlabs_service import elevenlabs_service
 from ...services.interview.live_dialogue_controller import live_dialogue_controller
 from ...services.interview.evidence_evaluation_engine import evidence_evaluation_engine
+from ...services import master_profile_service
+from ...models.user import User
 from ...models.application import JobApplication
 from ...models.interview import (
     InterviewSession,
@@ -102,10 +104,27 @@ def create_interview_session(
     If application_id is provided, auto-loads company, role, and JD from the application.
     """
     uid = parse_user_id(user_id)
-    # P10: Pre-populate session from linked job application
+    # P10: Pre-populate session from linked job application and centralized Master User Profile
     target_role = payload.target_role
     target_company = payload.target_company
     target_job = payload.target_job
+    candidate_level = payload.candidate_level
+    projects = payload.projects
+    resume_data = payload.resume_data
+
+    user_obj = db.query(User).filter(User.id == uid).first()
+    if user_obj:
+        interview_proj = master_profile_service.get_feature_projection(db, user_obj, "interview")
+        target_role = target_role or interview_proj.get("target_role")
+        candidate_level = candidate_level or interview_proj.get("career_level")
+        if not projects and interview_proj.get("projects"):
+            projects = interview_proj.get("projects")
+        if not resume_data and interview_proj.get("skills"):
+            resume_data = {
+                "skills": interview_proj.get("skills"),
+                "experience": interview_proj.get("experience"),
+                "education": interview_proj.get("education"),
+            }
 
     if payload.application_id:
         app = (
@@ -136,13 +155,13 @@ def create_interview_session(
         difficulty=payload.difficulty,
         duration_minutes=payload.duration_minutes,
         max_questions=payload.max_questions,
-        candidate_level=payload.candidate_level,
+        candidate_level=candidate_level,
         domain=payload.domain,
         discipline=payload.discipline,
         resume_id=payload.resume_id,
         job_id=payload.job_id,
-        resume_data=payload.resume_data,
-        projects=payload.projects,
+        resume_data=resume_data,
+        projects=projects,
         target_job=target_job,
         skill_gaps=payload.skill_gaps,
         career_dna=payload.career_dna,
@@ -244,6 +263,25 @@ def complete_session(
     )
     if result.get("error"):
         raise HTTPException(status_code=400, detail=result["error"])
+    try:
+        from ...services.career_os_service import CareerOSService
+        CareerOSService.record_activity(
+            db,
+            user_id=uid,
+            event_type="interview_completed",
+            source_page="interview",
+            entity_type="interview_session",
+            entity_id=session_id,
+            title=f"Completed {result.get('mode', 'mock')} interview ({int(result.get('overall_score', 0))}%)",
+            summary=(
+                f"Weak topics: {', '.join((result.get('weak_topics') or [])[:3])}"
+                if result.get("weak_topics")
+                else "No weak topics flagged"
+            ),
+            dedupe_minutes=0,
+        )
+    except Exception:
+        pass
     return {"status": "success", "data": result}
 
 
@@ -771,35 +809,37 @@ def save_or_update_prep_plan(
     db: Session = Depends(get_db),
 ):
     """Generates or updates personalized preparation plan with milestones."""
+    import uuid
     uid = parse_user_id(user_id)
     plan = db.query(JobInterviewPlan).filter_by(user_id=uid).first()
+    plan_payload = {
+        "timeline_days": payload.target_timeline_days,
+        "experience_level": payload.experience_level,
+        "weekly_hours": payload.weekly_hours,
+        "focus_areas": payload.focus_areas or ["Coding & DSA", "System Design", "Behavioral"],
+        "completed_milestones": [],
+        "updated_at": datetime.utcnow().isoformat(),
+    }
     if not plan:
+        plan_payload["created_at"] = datetime.utcnow().isoformat()
         plan = JobInterviewPlan(
+            id=f"plan-{uid}-{uuid.uuid4().hex[:8]}",
             user_id=uid,
             job_title=payload.target_role,
-            interview_preparation={
-                "timeline_days": payload.target_timeline_days,
-                "experience_level": payload.experience_level,
-                "weekly_hours": payload.weekly_hours,
-                "focus_areas": payload.focus_areas or ["Coding & DSA", "System Design", "Behavioral"],
-                "completed_milestones": [],
-                "created_at": datetime.utcnow().isoformat(),
-            }
+            company_name="Personal Career Target",
+            interview_preparation=0.0,
+            responsibilities=plan_payload,
         )
         db.add(plan)
     else:
-        prep_data = plan.interview_preparation or {}
-        prep_data.update({
-            "timeline_days": payload.target_timeline_days,
-            "experience_level": payload.experience_level,
-            "weekly_hours": payload.weekly_hours,
-            "focus_areas": payload.focus_areas or prep_data.get("focus_areas", []),
-            "updated_at": datetime.utcnow().isoformat(),
-        })
+        existing_data = dict(plan.responsibilities or {}) if isinstance(plan.responsibilities, dict) else {}
+        existing_data.update(plan_payload)
+        if not existing_data.get("completed_milestones"):
+            existing_data["completed_milestones"] = []
         plan.job_title = payload.target_role
-        plan.interview_preparation = prep_data
+        plan.responsibilities = existing_data
     db.commit()
-    return {"status": "success", "plan": plan.interview_preparation, "role": plan.job_title}
+    return {"status": "success", "plan": plan.responsibilities, "role": plan.job_title}
 
 
 @router.get("/prep/plan")
@@ -810,7 +850,7 @@ def get_user_prep_plan(
     """Retrieves current personalized preparation plan."""
     uid = parse_user_id(user_id)
     plan = db.query(JobInterviewPlan).filter_by(user_id=uid).first()
-    if not plan or not plan.interview_preparation:
+    if not plan or not isinstance(plan.responsibilities, dict):
         return {
             "status": "success",
             "has_plan": False,
@@ -822,7 +862,7 @@ def get_user_prep_plan(
         "status": "success",
         "has_plan": True,
         "role": plan.job_title,
-        "plan": plan.interview_preparation,
+        "plan": plan.responsibilities,
     }
 
 

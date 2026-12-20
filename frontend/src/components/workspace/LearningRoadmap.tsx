@@ -69,33 +69,33 @@ export function LearningRoadmap() {
   const roadmap = resumeData?.learningRoadmap || DEFAULT_ROADMAP;
 
   return (
-    <div className="p-6 sm:p-8 max-w-[1720px] mx-auto flex flex-col gap-8 text-[#F5F1F2]">
+    <div className="p-6 sm:p-8 max-w-[1720px] mx-auto flex flex-col gap-8 text-[#E8DFF0]">
       {/* Overview Ribbon */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#261A20]">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#160D12] text-[#A91F42] border border-[#542033] mb-2 inline-block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] mb-2 inline-block">
             ✦ Career Growth Milestones
           </span>
-          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#F5F1F2] mb-1">
+          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#28252D] mb-1">
             Learning &amp; Upskilling Roadmap
           </h1>
-          <p className="text-xs text-[#A7A0A3]">
+          <p className="text-xs text-[#575163]">
             Gamified milestone checklist, target assessments, and verified proof-of-work validations.
           </p>
         </div>
 
-        {/* XP Point indicator with Champagne Accent */}
-        <div className="px-4 py-2.5 rounded-[12px] bg-[#141114] border border-[#261A20] flex items-center gap-3.5 shadow-sm">
-          <Trophy size={16} className="text-[#E0C58A]" />
+        {/* XP Point indicator */}
+        <div className="px-4 py-2.5 rounded-[12px] bg-[#FFFFFF] border border-[#E6E1EC] flex items-center gap-3.5 shadow-xs">
+          <Trophy size={16} className="text-[#B77928]" />
           <div>
-            <span className="text-[9px] text-[#706A6D] uppercase font-mono tracking-wider block">Candidate Experience</span>
-            <span className="text-xs font-heading font-bold text-[#E0C58A]">{xp} XP Earned</span>
+            <span className="text-[9px] text-[#7E778B] uppercase font-mono tracking-wider block">Candidate Experience</span>
+            <span className="text-xs font-heading font-bold text-[#5F4A8B]">{xp} XP Earned</span>
           </div>
         </div>
       </div>
 
       {/* Vertical Stepper Roadmap */}
-      <div className="max-w-4xl mx-auto w-full flex flex-col gap-6 relative pl-6 before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-0.5 before:bg-[#261A20]">
+      <div className="max-w-4xl mx-auto w-full flex flex-col gap-6 relative pl-6 before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E6E1EC]">
         {roadmap.map((step: any, idx: number) => {
           const isCompleted = idx === 0 || idx === 1;
           const isActive = idx === 2;
@@ -108,17 +108,17 @@ export function LearningRoadmap() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.05 }}
               className={`relative pl-8 transition-all duration-200 ${
-                isLocked ? "opacity-45" : "opacity-100"
+                isLocked ? "opacity-55" : "opacity-100"
               }`}
             >
               {/* Stepper Node Icon */}
               <div
                 className={`absolute -left-[27px] top-1 w-7 h-7 rounded-full border flex items-center justify-center text-xs transition-all z-10 ${
                   isCompleted
-                    ? "bg-[#22C55E]/15 border-[#22C55E]/40 text-[#22C55E]"
+                    ? "bg-[#ECF5F0] border-[#CBE3D6] text-[#287A55]"
                     : isActive
-                    ? "bg-[#4A0D1C] border-[#7A1830] text-white shadow-[0_0_12px_rgba(169,29,66,0.5)] animate-pulse"
-                    : "bg-[#0D0B0D] border-[#261A20] text-[#706A6D]"
+                    ? "bg-[#5F4A8B] border-[#5F4A8B] text-white shadow-sm"
+                    : "bg-[#F7F5F2] border-[#E6E1EC] text-[#7E778B]"
                 }`}
               >
                 {isCompleted ? (
@@ -134,25 +134,25 @@ export function LearningRoadmap() {
               <div
                 className={`rounded-[14px] p-5 border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 transition-all duration-200 ${
                   isActive
-                    ? "border-[#542033] bg-[#160D12] shadow-[0_0_24px_rgba(169,29,66,0.18)] ring-1 ring-[#7A1830]"
-                    : "border-[#261A20] bg-[#141114] hover:border-[#7A1830]"
+                    ? "border-[#5F4A8B] bg-[#F7F5F2] shadow-sm ring-1 ring-[#E6E1EC]"
+                    : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC]"
                 }`}
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
                     <span className={`text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded-full ${
-                      isActive ? "bg-[#4A0D1C] text-[#F5F1F2] border border-[#7A1830]" : "bg-[#0D0B0D] text-[#A7A0A3] border border-[#261A20]"
+                      isActive ? "bg-[#5F4A8B] text-white" : "bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC]"
                     }`}>
                       Week {step.week}
                     </span>
-                    <span className="text-[10px] text-[#706A6D] font-mono">{step.duration}</span>
-                    <span className="text-[10px] text-[#E0C58A] font-mono font-bold">+{step.xp} XP</span>
+                    <span className="text-[10px] text-[#575163] font-mono">{step.duration}</span>
+                    <span className="text-[10px] text-[#5F4A8B] font-mono font-bold">+{step.xp} XP</span>
                   </div>
 
-                  <h3 className="font-heading font-bold text-sm text-[#F5F1F2] mb-1.5 leading-snug">
+                  <h3 className="font-heading font-bold text-sm text-[#28252D] mb-1.5 leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-[#A7A0A3] leading-relaxed max-w-2xl">
+                  <p className="text-xs text-[#575163] leading-relaxed max-w-2xl">
                     {step.description}
                   </p>
                 </div>
@@ -160,7 +160,7 @@ export function LearningRoadmap() {
                 {/* Right side interaction buttons */}
                 <div className="shrink-0">
                   {isCompleted ? (
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/20 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#287A55] bg-[#ECF5F0] border border-[#CBE3D6] px-2.5 py-1 rounded-full">
                       ✓ Completed
                     </span>
                   ) : isActive ? (
@@ -172,7 +172,7 @@ export function LearningRoadmap() {
                       <span>Start Lesson</span>
                     </button>
                   ) : (
-                    <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-[#706A6D] uppercase tracking-wider bg-[#0D0B0D] px-2.5 py-1 rounded-full border border-[#261A20]">
+                    <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-[#7E778B] uppercase tracking-wider bg-[#F7F5F2] px-2.5 py-1 rounded-full border border-[#E6E1EC]">
                       <Lock size={10} />
                       <span>Locked</span>
                     </div>

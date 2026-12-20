@@ -22,8 +22,8 @@ const STEPS = [
     description:
       "Receive a comprehensive ATS score, keyword analysis, and actionable improvement suggestions in seconds.",
     color: "from-violet-500 to-violet-600",
-    bgLight: "bg-violet-50",
-    textColor: "text-violet-600",
+    bgLight: "bg-[#E8DFF0]",
+    textColor: "text-forest-600",
   },
   {
     number: "03",
@@ -39,7 +39,7 @@ const STEPS = [
 
 export default function EcosystemWorkflowSection() {
   return (
-    <section className="py-24 lg:py-32 bg-slate-50 relative overflow-hidden">
+    <section className="py-24 lg:py-32 bg-[#FFFFFF] relative overflow-hidden">
       {/* Subtle background decoration */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
 
@@ -50,13 +50,13 @@ export default function EcosystemWorkflowSection() {
             <span className="w-1.5 h-1.5 rounded-full bg-burgundy-500" />
             How It Works
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#28252D] tracking-tight leading-[1.1]">
             Three steps to your{" "}
             <span className="bg-gradient-to-r from-navy-900 to-violet-600 bg-clip-text text-transparent">
               perfect resume
             </span>
           </h2>
-          <p className="mt-4 text-lg text-slate-500 leading-relaxed">
+          <p className="mt-4 text-lg text-[#7E778B] leading-relaxed">
             No complex setup. No learning curve. Just upload, analyze, and improve.
           </p>
         </div>
@@ -73,14 +73,14 @@ export default function EcosystemWorkflowSection() {
                     <div className="w-full h-full bg-gradient-to-r from-slate-200 via-slate-300 to-slate-200 rounded-full" />
                     <ArrowRight
                       size={14}
-                      className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 text-slate-300"
+                      className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 text-[#575163]"
                     />
                   </div>
                 )}
 
-                <div className="bg-white rounded-2xl border border-slate-100 p-8 hover:border-slate-200 hover:shadow-lg transition-all duration-300 text-center group-hover:-translate-y-1">
+                <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-8 hover:border-[#E6E1EC] hover:shadow-lg transition-all duration-300 text-center group-hover:-translate-y-1">
                   {/* Step Number */}
-                  <div className="text-xs font-bold text-slate-300 uppercase tracking-widest mb-4">
+                  <div className="text-xs font-bold text-[#575163] uppercase tracking-widest mb-4">
                     Step {step.number}
                   </div>
 
@@ -90,8 +90,8 @@ export default function EcosystemWorkflowSection() {
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-bold text-[#28252D] mb-2">{step.title}</h3>
+                  <p className="text-sm text-[#7E778B] leading-relaxed">{step.description}</p>
                 </div>
               </div>
             );
@@ -102,7 +102,7 @@ export default function EcosystemWorkflowSection() {
         <div className="text-center mt-14">
           <Link
             href="/resume-ai"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-all shadow-sm no-underline group"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-sm font-semibold transition-all shadow-sm no-underline group"
           >
             <span>Try It Now - Free</span>
             <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />

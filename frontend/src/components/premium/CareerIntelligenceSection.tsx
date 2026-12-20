@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -49,10 +49,10 @@ export function CareerIntelligenceSection() {
             className="mt-4 font-heading font-black tracking-tight text-text-primary leading-[1.05]"
             style={{ fontSize: "clamp(2rem,4.3vw,3.3rem)" }}
           >
-            Hyrevix AI learns. <span className="text-gradient">Then it orchestrates.</span>
+            Hirevix. AI learns. <span className="text-gradient">Then it orchestrates.</span>
           </h2>
           <p className="mt-4 text-body text-text-secondary leading-relaxed">
-            Hyrevix isn’t a set of disconnected tools. It’s a connected intelligence layer that powers every screen.
+            Hirevix. isn’t a set of disconnected tools. It’s a connected intelligence layer that powers every screen.
             You upload once. Everything stays synced.
           </p>
 

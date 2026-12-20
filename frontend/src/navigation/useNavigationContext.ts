@@ -35,15 +35,6 @@ export function useNavigationContext() {
       return "admin";
     }
 
-    if (
-      pathname.startsWith("/enterprise") ||
-      pathname.startsWith("/institution") ||
-      pathname.startsWith("/organizations") ||
-      userRole === "organization"
-    ) {
-      return "organization";
-    }
-
     // Public marketing exact matches or sub-routes
     const isPublicRoute =
       pathname === "/" ||

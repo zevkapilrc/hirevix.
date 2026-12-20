@@ -22,12 +22,12 @@ export const CareerPathPanel: React.FC<CareerPathPanelProps> = ({ suggestions = 
   const sortedSuggestions = [...suggestions].sort((a, b) => b.fit_score - a.fit_score);
 
   return (
-    <div className="rounded-2xl bg-[#18181B] border border-[#51607A] p-6 space-y-4 shadow-xl">
+    <div className="rounded-2xl bg-[#18181B] border border-[#28252D] p-6 space-y-4 shadow-xl">
       <div className="border-b border-white/10 pb-4">
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
           <Compass className="w-5 h-5 text-[#A63A5C]" /> Recommended Career Path Progression
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[#7E778B]">
           Optimal target roles mapped from your verified skill profile and experience trajectory.
         </p>
       </div>
@@ -36,11 +36,11 @@ export const CareerPathPanel: React.FC<CareerPathPanelProps> = ({ suggestions = 
         {sortedSuggestions.map((item, idx) => (
           <div
             key={idx}
-            className="p-5 rounded-xl bg-[#0B0B0C] border border-[#51607A] hover:border-[#6941F5]/60 space-y-3 transition-all group"
+            className="p-5 rounded-xl bg-[#0B0B0C] border border-[#28252D] hover:border-[#5F4A8B]/60 space-y-3 transition-all group"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-400 font-mono">Rank #{idx + 1}</span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#6941F5]/30 border border-[#6941F5]/50 text-rose-300 text-xs font-black font-mono">
+              <span className="text-xs font-bold text-[#7E778B] font-mono">Rank #{idx + 1}</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#5F4A8B]/30 border border-[#5F4A8B]/50 text-rose-300 text-xs font-black font-mono">
                 {item.fit_score}% Fit
               </span>
             </div>
@@ -49,7 +49,7 @@ export const CareerPathPanel: React.FC<CareerPathPanelProps> = ({ suggestions = 
               <h3 className="text-base font-bold text-white group-hover:text-rose-300 transition-colors">
                 {item.role}
               </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-sans">{item.reasoning}</p>
+              <p className="text-xs text-[#575163] leading-relaxed font-sans">{item.reasoning}</p>
             </div>
           </div>
         ))}

@@ -1,10 +1,12 @@
-"use client";
+﻿"use client";
 
 import React, { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import GlobalFooter from "@/src/components/layout/GlobalFooter";
+import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { StarBorder } from "@/src/components/ui/StarBorder";
 import { Button, Card, Tag, Badge, SectionHeader } from "@/src/components/ui";
 
 export interface ToolStep {
@@ -20,7 +22,7 @@ export interface RelatedTool {
 }
 
 interface ToolTemplateProps {
-  moduleAccent: string; // e.g. "#6941F5"
+  moduleAccent: string; // e.g. "#5F4A8B"
   moduleTag: string; // e.g. "Career Intelligence"
   title: string;
   promise: string;
@@ -53,44 +55,47 @@ export function ToolTemplate({
   relatedTools,
   ctaHeadline = "Ready to connect your complete career stack?",
   ctaSubcopy = "Experience evidence-backed ATS audits, career radar mapping, and interview simulations in one unified workspace.",
-  ctaButtonText = "Start Free with Hyrevix",
+  ctaButtonText = "Start Free with Hirevix.",
   ctaHref = "/signup",
 }: ToolTemplateProps) {
   return (
-    <div className="min-h-screen bg-white text-[#172B45] flex flex-col font-sans selection:bg-[#FAF8FF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] flex flex-col font-sans selection:bg-[#FFFFFF] selection:text-[#5F4A8B]">
       <MarketingNavbar />
 
       <main className="flex-1">
         {/* ── 01. HERO (Title, 1-line promise) ── */}
-        <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 xl:px-12 w-full max-w-[1720px] mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#CFD7E2] text-[#17143F] text-xs font-mono font-medium mb-4">
-            <span
-              className="w-2 h-2 rounded-full shrink-0"
-              style={{ backgroundColor: moduleAccent }}
-            />
-            <span>{moduleTag}</span>
+        <section className="relative isolate overflow-hidden border-b border-[#E6E1EC] bg-[#F7F5F2] pt-16 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 xl:px-12 w-full">
+          <HomeHeroBackdrop mode="mesh" />
+          <div className="relative z-10 w-full max-w-[1720px] mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF]/90 border border-[#E6E1EC] text-[#28252D] text-xs font-mono font-medium mb-4">
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: moduleAccent }}
+              />
+              <span>{moduleTag}</span>
+            </div>
+
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#28252D] tracking-tight leading-[1.15] max-w-3xl mx-auto mb-4">
+              {title}
+            </h1>
+
+            <p className="text-lg sm:text-xl text-[#575163] max-w-2xl mx-auto leading-relaxed font-sans">
+              {promise}
+            </p>
           </div>
-
-          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#172B45] tracking-tight leading-[1.15] max-w-3xl mx-auto mb-4">
-            {title}
-          </h1>
-
-          <p className="text-lg sm:text-xl text-[#536174] max-w-2xl mx-auto leading-relaxed font-sans">
-            {promise}
-          </p>
         </section>
 
         {/* ── 02. INTERACTIVE SPLIT: Input Panel (Left) / Result Panel (Right) ── */}
         <section className="py-6 pb-20 px-4 sm:px-6 lg:px-8 xl:px-12 w-full max-w-[1720px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Input Panel (Left: 5 cols) */}
-            <div className="lg:col-span-5 bg-white border border-[#E5EAF1] rounded-[16px] p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-5 bg-[#FFFFFF] border border-[#E6E1EC] rounded-[16px] p-6 sm:p-8 shadow-sm">
               <div className="mb-6">
-                <h2 className="font-display font-bold text-xl text-[#172B45] mb-1">
+                <h2 className="font-display font-bold text-xl text-[#28252D] mb-1">
                   {inputTitle}
                 </h2>
                 {inputDescription && (
-                  <p className="text-xs text-[#6B6585] leading-relaxed">
+                  <p className="text-xs text-[#7E778B] leading-relaxed">
                     {inputDescription}
                   </p>
                 )}
@@ -99,14 +104,14 @@ export function ToolTemplate({
             </div>
 
             {/* Result Panel (Right: 7 cols) */}
-            <div className="lg:col-span-7 bg-white border border-[#E5EAF1] rounded-[16px] p-6 sm:p-8 shadow-sm sticky top-24">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E5EAF1] mb-6">
+            <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#E6E1EC] rounded-[16px] p-6 sm:p-8 shadow-sm sticky top-24">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC] mb-6">
                 <div>
-                  <h3 className="font-display font-bold text-xl text-[#172B45]">
+                  <h3 className="font-display font-bold text-xl text-[#28252D]">
                     {resultTitle}
                   </h3>
                   {resultDescription && (
-                    <p className="text-xs text-[#6B6585]">{resultDescription}</p>
+                    <p className="text-xs text-[#7E778B]">{resultDescription}</p>
                   )}
                 </div>
                 <Badge variant="neutral" size="sm">
@@ -119,7 +124,7 @@ export function ToolTemplate({
         </section>
 
         {/* ── 03. HOW IT WORKS (3 Steps) ── */}
-        <section className="py-20 bg-[#F4F6F9] border-y border-[#E5EAF1]">
+        <section className="py-20 bg-[#FFFFFF] border-y border-[#E6E1EC]">
           <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
             <SectionHeader
               eyebrow="The Methodology"
@@ -133,16 +138,16 @@ export function ToolTemplate({
               {howItWorks.map((step, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#E5EAF1] rounded-[16px] p-6 shadow-xs relative flex flex-col justify-between"
+                  className="bg-[#FFFFFF] border border-[#E6E1EC] rounded-[16px] p-6 shadow-xs relative flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-8 h-8 rounded-full bg-[#6941F5] text-white flex items-center justify-center font-mono font-bold text-sm mb-4">
+                    <div className="w-8 h-8 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center font-mono font-bold text-sm mb-4">
                       0{idx + 1}
                     </div>
-                    <h4 className="font-display font-bold text-lg text-[#172B45] mb-2">
+                    <h4 className="font-display font-bold text-lg text-[#28252D] mb-2">
                       {step.title}
                     </h4>
-                    <p className="text-sm text-[#536174] leading-relaxed">
+                    <p className="text-sm text-[#575163] leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -157,7 +162,7 @@ export function ToolTemplate({
           <SectionHeader
             eyebrow="Connected Suite"
             title="Explore companion career tools"
-            description="Every tool feeds your unified Hyrevix profile for holistic growth."
+            description="Every tool feeds your unified Hirevix. profile for holistic growth."
             className="mb-10"
           />
 
@@ -166,21 +171,21 @@ export function ToolTemplate({
               <Link
                 key={idx}
                 href={tool.href}
-                className="group block p-6 rounded-[16px] bg-white border border-[#E5EAF1] hover:border-[#3D66A8] hover:shadow-md transition-all no-underline"
+                className="group block p-6 rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] hover:shadow-md transition-all no-underline"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-mono font-medium text-[#6B6585] uppercase tracking-wider">
+                  <span className="text-[11px] font-mono font-medium text-[#7E778B] uppercase tracking-wider">
                     {tool.tag}
                   </span>
                   <ChevronRight
                     size={16}
-                    className="text-[#6B6585] group-hover:text-[#6941F5] group-hover:translate-x-1 transition-all"
+                    className="text-[#7E778B] group-hover:text-[#5F4A8B] group-hover:translate-x-1 transition-all"
                   />
                 </div>
-                <h4 className="font-display font-bold text-base text-[#172B45] group-hover:text-[#6941F5] transition-colors mb-1.5">
+                <h4 className="font-display font-bold text-base text-[#28252D] group-hover:text-[#5F4A8B] transition-colors mb-1.5">
                   {tool.title}
                 </h4>
-                <p className="text-xs text-[#536174] leading-relaxed">
+                <p className="text-xs text-[#575163] leading-relaxed">
                   {tool.description}
                 </p>
               </Link>
@@ -188,31 +193,40 @@ export function ToolTemplate({
           </div>
         </section>
 
-        {/* ── 05. FINAL CTA BAND (#0B1D33 Dark Wine) ── */}
-        <section className="py-16 bg-[#0B1D33] text-white">
+        {/* ── 05. FINAL CTA BAND (#28252D Dark Wine) ── */}
+        <section className="py-16 bg-[#28252D] text-white">
           <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 text-center space-y-6">
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
               {ctaHeadline}
             </h2>
-            <p className="text-base text-[#CFD7E2] max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base text-[#E6E1EC] max-w-2xl mx-auto leading-relaxed">
               {ctaSubcopy}
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href={ctaHref} className="no-underline">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="bg-white text-[#17143F] hover:bg-[#F4F6F9] font-semibold"
-                >
-                  {ctaButtonText}
-                  <ArrowRight size={16} />
-                </Button>
-              </Link>
+              <StarBorder
+                as={Link}
+                href={ctaHref}
+                data-typography-role="button"
+                theme="dark"
+                backgroundColor="#5F4A8B"
+                textColor="#FFFFFF"
+                borderColor="rgba(255, 255, 255, 0.25)"
+                color="#A7F3D0"
+                trailColor="#E6C280"
+                radius={10}
+                thickness={1.25}
+                glow={0.6}
+                duration={4.2}
+                className="type-button h-11 px-6 rounded-[10px] hover:bg-[#49376F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 no-underline"
+              >
+                <span>{ctaButtonText}</span>
+                <ArrowRight size={16} />
+              </StarBorder>
               <Link href="/resume/analyze" className="no-underline">
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-[#CFD7E2] text-white hover:bg-[#1B1535]"
+                  className="border-[#E6E1EC] text-white hover:bg-[#49376F]"
                 >
                   Audit my resume first
                 </Button>

@@ -1,4 +1,4 @@
-import { ResumeData, DEFAULT_RESUME_DATA } from "@/src/modules/templates/types/template-types";
+﻿import { ResumeData, DEFAULT_RESUME_DATA } from "@/src/modules/templates/types/template-types";
 import { convertAnalysisResultToResumeData, categorizeSkills } from "@/src/modules/templates/utils/resumeDataAdapter";
 
 async function fetchJsonWithTimeout(
@@ -192,7 +192,7 @@ function parseRawTextFallback(rawText: string): ResumeData {
 /**
  * Extracts raw text from an uploaded PDF/DOCX/DOC/TXT/image resume file via /api/resume/parse,
  * then structures every field cleanly via /api/parse-resume and /api/analyze-resume (with fast
- * deterministic fallback) so all sections auto-fill immediately inside Hyrevix Resume Studio.
+ * deterministic fallback) so all sections auto-fill immediately inside Hirevix. Resume Studio.
  */
 export async function extractAndAdaptResumeFile(file: File): Promise<{
   resumeData: ResumeData;

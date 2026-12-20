@@ -31,8 +31,8 @@ export default function HomepageHero() {
           {/* ── LEFT COLUMN (6 Cols): Editorial Headline + CTAs + Trust ── */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             {/* Brand Eyebrow Tag: Soft Violet Tint Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EFFF] text-[#5B3FD9] border border-[#E9E2FF] mb-6 shadow-soft">
-              <span className="w-2 h-2 rounded-full bg-[#5B3FD9]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EFFF] text-[#5F4A8B] border border-[#E6E1EC] mb-6 shadow-soft">
+              <span className="w-2 h-2 rounded-full bg-[#5F4A8B]" />
               <span className="text-xs font-mono tracking-wider uppercase font-medium">
                 AI Career Operating System
               </span>
@@ -53,7 +53,7 @@ export default function HomepageHero() {
               <button
                 type="button"
                 onClick={handleScrollToScan}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white text-sm font-medium tracking-tight transition-all duration-200 shadow-soft hover:shadow-hover active:scale-[0.98] cursor-pointer border border-transparent"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#5F4A8B] hover:bg-[#392A59] active:bg-[#392A59] text-white text-sm font-medium tracking-tight transition-all duration-200 shadow-soft hover:shadow-hover active:scale-[0.98] cursor-pointer border border-transparent"
               >
                 <span>Analyze your resume</span>
                 <ArrowRight className="w-4 h-4 text-white stroke-[1.5]" />
@@ -62,7 +62,7 @@ export default function HomepageHero() {
               <Link href="/resume/builder" className="no-underline">
                 <button
                   type="button"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#FAF8FF] text-[#1B1535] hover:bg-[#F3EFFF] border border-[#E7E3F5] text-sm font-medium tracking-tight transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#FFFFFF] text-[#28252D] hover:bg-[#F3EFFF] border border-[#E6E1EC] text-sm font-medium tracking-tight transition-all duration-200 active:scale-[0.98] cursor-pointer"
                 >
                   Build from scratch
                 </button>
@@ -76,7 +76,7 @@ export default function HomepageHero() {
                 <span>Deterministic 28-point mathematical audit &bull; Zero invented metrics</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-[var(--text-2)]">
-                <Lock className="w-4 h-4 text-[#5B3FD9] stroke-[1.5] shrink-0" />
+                <Lock className="w-4 h-4 text-[#5F4A8B] stroke-[1.5] shrink-0" />
                 <span>Client-evaluated &bull; AES-256 encrypted &bull; Candidate data isolation</span>
               </div>
             </div>
@@ -119,7 +119,7 @@ export default function HomepageHero() {
             {/* Floating GlassChip 3 (Bottom Left Overlap) */}
             <div className="hidden sm:block absolute -bottom-5 -left-4 z-20 pointer-events-none">
               <GlassChip
-                icon={<Compass className="w-4 h-4 text-[#17143F]" />}
+                icon={<Compass className="w-4 h-4 text-[#28252D]" />}
                 label="Career Radar"
                 floatDelayIndex={3}
               />

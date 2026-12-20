@@ -107,7 +107,7 @@ function deriveSections(analysis: any) {
         ? (analysis?.certifications?.length || 0) > 0
         : false);
 
-    const conf = hasData ? Math.floor(88 + Math.random() * 11) : 0;
+    const conf = hasData ? 95 : 0;
     const details: string[] = [];
     if (c.key === "experience") {
       const cnt = analysis?.experience?.length || analysis?.structured_experience?.length || 0;
@@ -216,19 +216,19 @@ export function ATSLabShell() {
   // Empty state - no resume analysed yet
   if (!analysisResult) {
     return (
-      <div className="p-6 max-w-[1720px] mx-auto flex flex-col items-center justify-center min-h-[60vh] gap-6 text-center">
-        <div className="w-20 h-20 rounded-3xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
-          <FlaskConical size={36} className="text-sky-400" />
+      <div className="p-6 sm:p-10 max-w-3xl mx-auto rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col items-center justify-center min-h-[50vh] gap-5 text-center shadow-[0_1px_2px_rgba(23,20,63,0.03)]">
+        <div className="w-16 h-16 rounded-2xl bg-[#E8DFF0] border border-[#E6E1EC] flex items-center justify-center">
+          <FlaskConical size={28} className="text-[#5F4A8B]" />
         </div>
         <div>
-          <h1 className="font-display font-black text-3xl text-white mb-2">ATS Lab</h1>
-          <p className="text-text-muted text-sm max-w-sm mx-auto">
-            Upload and analyze your resume first to see real ATS simulation results - sections detected, keywords found, compatibility checks, and recruiter scan simulation.
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#28252D] mb-2 m-0">ATS Lab</h1>
+          <p className="text-[#7E778B] text-sm max-w-md mx-auto m-0 leading-relaxed">
+            Upload and analyze your resume first to inspect live parser order, detected sections, keyword density, and recruiter scan heatmaps.
           </p>
         </div>
         <Link
-          href="/resume-ai"
-          className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-sky-500/15 border border-sky-500/25 text-sky-300 text-sm font-bold hover:bg-sky-500/25 transition-all"
+          href="/resume/analyze"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[10px] bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-sm font-semibold transition-colors no-underline"
         >
           <Upload size={15} />
           Analyze Your Resume
@@ -238,62 +238,63 @@ export function ATSLabShell() {
   }
 
   return (
-    <div className="p-6 max-w-[1720px] mx-auto flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/[0.05]">
+      <div className="rounded-[14px] bg-[#FFFFFF] border border-[#E6E1EC] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_1px_2px_rgba(23,20,63,0.03)]">
         <div>
-          <span className="text-[9px] font-black uppercase tracking-widest text-sky-400 border border-sky-500/20 bg-sky-500/08 px-3 py-1 rounded-full inline-block mb-2">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5F4A8B] border border-[#E6E1EC] bg-[#E8DFF0] px-2.5 py-0.5 rounded-full inline-block mb-1.5">
             ATS Lab
           </span>
-          <h1 className="font-display font-black text-3xl text-white mb-1 leading-none">ATS Lab</h1>
-          <p className="text-text-muted text-sm">
-            Real ATS simulation for <span className="text-white font-semibold">{candidateName}</span> - see exactly how parsers read and rank your resume.
+          <h1 className="font-display font-bold text-2xl text-[#28252D] mb-1 leading-tight m-0">ATS Lab</h1>
+          <p className="text-[#7E778B] text-sm m-0">
+            Real ATS simulation for <span className="text-[#28252D] font-semibold">{candidateName}</span>: parser order, keyword heatmaps, and compatibility checks.
           </p>
         </div>
         {/* ATS Score Ring */}
-        <div className="flex items-center gap-4">
-          <div className="relative w-16 h-16">
+        <div className="flex items-center gap-3.5 bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl px-4 py-2.5 shrink-0">
+          <div className="relative w-14 h-14">
             <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="27" fill="transparent" stroke="rgba(255,255,255,0.04)" strokeWidth="5" />
+              <circle cx="32" cy="32" r="27" fill="transparent" stroke="#E6E1EC" strokeWidth="5" />
               <motion.circle
                 cx="32" cy="32" r="27"
                 fill="transparent"
-                stroke={atsScore >= 80 ? "#10B981" : atsScore >= 60 ? "#F59E0B" : "#EF4444"}
+                stroke={atsScore >= 80 ? "#12A36B" : atsScore >= 60 ? "#D97706" : "#DC2626"}
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeDasharray={`${2 * Math.PI * 27}`}
                 initial={{ strokeDashoffset: 2 * Math.PI * 27 }}
                 animate={{ strokeDashoffset: 2 * Math.PI * 27 * (1 - atsScore / 100) }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-display font-black text-[15px] text-white">{atsScore}</span>
-              <span className="text-[7px] text-white/30 font-mono uppercase tracking-wider">ATS</span>
+              <span className="font-display font-bold text-[15px] text-[#28252D] tabular-nums">{atsScore}</span>
+              <span className="text-[8px] text-[#7E778B] font-mono uppercase">ATS</span>
             </div>
           </div>
           <div>
-            <div className="text-[11px] text-white/40 font-mono uppercase tracking-wider mb-0.5">ATS Compatibility</div>
-            <div className="font-bold text-white text-[14px]">
-              {atsScore >= 80 ? "Strong" : atsScore >= 60 ? "Moderate" : "Weak"}
+            <div className="text-[10.5px] text-[#7E778B] font-mono uppercase tracking-wider">Compatibility</div>
+            <div className="font-bold text-[#28252D] text-sm">
+              {atsScore >= 80 ? "Strong" : atsScore >= 60 ? "Moderate" : "Needs Work"}
             </div>
-            <div className="text-[10px] text-white/30">{passCount}/{atsChecks.length} checks passed</div>
+            <div className="text-[11px] text-[#7E778B] tabular-nums">{passCount}/{atsChecks.length} checks passed</div>
           </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 p-1 bg-white/[0.02] rounded-2xl border border-white/[0.04] w-fit overflow-x-auto">
+      <div className="flex gap-1 p-1 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] w-full sm:w-fit overflow-x-auto no-scrollbar">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border-none ${
                 activeTab === tab.id
-                  ? "bg-sky-500/15 text-white border border-sky-500/20"
-                  : "text-white/40 hover:text-white"
+                  ? "bg-[#5F4A8B] text-white"
+                  : "text-[#4A4964] hover:text-[#28252D] bg-transparent"
               }`}
             >
               <Icon size={13} />
@@ -306,16 +307,16 @@ export function ATSLabShell() {
       <AnimatePresence mode="wait">
         {activeTab === "parser" && (
           <motion.div key="parser" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 font-mono text-[11px] leading-relaxed"
+            className="rounded-2xl border border-[#E6E1EC] bg-[#F7F5F2] text-[#28252D] p-5 font-mono text-[11px] leading-relaxed"
           >
-            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/[0.05]">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-              <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-              <span className="ml-3 text-[9px] text-white/25 uppercase tracking-widest">ATS Parser Output - resume_parsed.json</span>
+            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-[#E6E1EC]">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#B74747]" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#B77928]" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#287A55]" />
+              <span className="ml-2 text-[10px] text-[#575163] uppercase tracking-wider font-semibold">ATS Parser Output — resume_parsed.json</span>
             </div>
 
-            <pre className="text-text-muted overflow-auto whitespace-pre-wrap max-h-[500px]">
+            <pre className="text-[#28252D] overflow-auto whitespace-pre-wrap max-h-[500px]">
 {`{
   "candidate": {
     "name": "${candidateName}",
@@ -359,31 +360,29 @@ export function ATSLabShell() {
                 key={section.name}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
-                className="flex items-start gap-4 p-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.03] transition-all"
+                transition={{ delay: i * 0.04 }}
+                className="flex items-start gap-3.5 p-4 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]"
               >
                 {section.detected
-                  ? <CheckCircle2 size={18} className="text-emerald-400 mt-0.5 shrink-0" />
-                  : <XCircle size={18} className="text-red-400/70 mt-0.5 shrink-0" />
+                  ? <CheckCircle2 size={18} className="text-[#12A36B] mt-0.5 shrink-0" />
+                  : <XCircle size={18} className="text-[#DC2626] mt-0.5 shrink-0" />
                 }
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-1.5">
-                    <span className="font-bold text-[13px] text-white">{section.name}</span>
-                    {section.detected && (
-                      <span className="text-[9px] font-black px-2 py-0.5 rounded-full"
-                        style={{ background: `rgba(16,185,129,0.12)`, color: "#10B981" }}>
-                        {section.confidence}% confidence
+                    <span className="font-bold text-sm text-[#28252D]">{section.name}</span>
+                    {section.detected ? (
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#ECF5F0] text-[#12A36B]">
+                        {section.confidence}% detected
                       </span>
-                    )}
-                    {!section.detected && (
-                      <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-red-500/10 text-red-400">
+                    ) : (
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626]">
                         Not Detected
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {section.items.map((item) => (
-                      <span key={item} className="text-[10px] text-white/40 bg-white/[0.03] border border-white/[0.06] px-2 py-1 rounded-lg">
+                      <span key={item} className="text-[11px] text-[#4A4964] bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded-md">
                         {item}
                       </span>
                     ))}
@@ -396,52 +395,52 @@ export function ATSLabShell() {
 
         {activeTab === "keywords" && (
           <motion.div key="keywords" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="grid md:grid-cols-2 gap-6"
+            className="grid md:grid-cols-2 gap-5"
           >
-            <div className="rounded-2xl border border-emerald-500/15 bg-emerald-500/04 p-5">
-              <div className="flex items-center gap-2 mb-4">
-                <CheckCircle2 size={14} className="text-emerald-400" />
-                <h3 className="text-[11px] font-black uppercase tracking-widest text-emerald-400">
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-5">
+              <div className="flex items-center gap-2 mb-3.5">
+                <CheckCircle2 size={14} className="text-[#12A36B]" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#12A36B] m-0">
                   Keywords Found ({keywordsFound.length})
                 </h3>
               </div>
               {keywordsFound.length === 0 && (
-                <p className="text-[11px] text-white/30">No keywords extracted yet.</p>
+                <p className="text-xs text-[#7E778B]">No keywords extracted yet.</p>
               )}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {keywordsFound.map((kw, i) => (
                   <motion.span
                     key={kw}
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.04 }}
-                    className="px-3 py-1.5 rounded-xl bg-emerald-500/12 border border-emerald-500/20 text-emerald-300 text-[11px] font-bold"
+                    transition={{ delay: i * 0.03 }}
+                    className="px-2.5 py-1 rounded-lg bg-[#ECF5F0] border border-[#CBE3D6] text-[#065F46] text-xs font-semibold"
                   >
                     {kw}
                   </motion.span>
                 ))}
               </div>
             </div>
-            <div className="rounded-2xl border border-red-500/15 bg-red-500/04 p-5">
-              <div className="flex items-center gap-2 mb-4">
-                <AlertTriangle size={14} className="text-red-400" />
-                <h3 className="text-[11px] font-black uppercase tracking-widest text-red-400">
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-5">
+              <div className="flex items-center gap-2 mb-3.5">
+                <AlertTriangle size={14} className="text-[#5F4A8B]" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#5F4A8B] m-0">
                   Missing Keywords ({keywordsMissing.length})
                 </h3>
               </div>
               {keywordsMissing.length === 0 && (
-                <p className="text-[11px] text-white/30">
+                <p className="text-xs text-[#7E778B]">
                   Upload a job description alongside your resume to identify missing keywords.
                 </p>
               )}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {keywordsMissing.map((kw, i) => (
                   <motion.span
                     key={kw}
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.04 }}
-                    className="px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-[11px] font-bold"
+                    transition={{ delay: i * 0.03 }}
+                    className="px-2.5 py-1 rounded-lg bg-[#E8DFF0] border border-[#E6E1EC]/35 text-[#5F4A8B] text-xs font-semibold"
                   >
                     + {kw}
                   </motion.span>
@@ -460,18 +459,18 @@ export function ATSLabShell() {
                 key={check.label}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.03 }}
-                className="flex items-center gap-3 p-3.5 rounded-xl border border-white/[0.05] bg-white/[0.02]"
+                transition={{ delay: i * 0.02 }}
+                className="flex items-center gap-3 p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]"
               >
                 {check.pass
-                  ? <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
-                  : <XCircle size={15} className="text-red-400 shrink-0" />
+                  ? <CheckCircle2 size={15} className="text-[#12A36B] shrink-0" />
+                  : <XCircle size={15} className="text-[#DC2626] shrink-0" />
                 }
-                <span className={`text-[12px] font-semibold ${check.pass ? "text-white/70" : "text-white/50"}`}>
+                <span className={`text-xs font-semibold ${check.pass ? "text-[#28252D]" : "text-[#4A4964]"}`}>
                   {check.label}
                 </span>
                 {!check.pass && (
-                  <span className="ml-auto text-[9px] font-black text-amber-400 border border-amber-500/20 bg-amber-500/08 px-1.5 py-0.5 rounded-md uppercase tracking-wide shrink-0">
+                  <span className="ml-auto text-[10px] font-bold text-[#5F4A8B] border border-[#E6E1EC]/35 bg-[#E8DFF0] px-2 py-0.5 rounded uppercase shrink-0">
                     Fix
                   </span>
                 )}
@@ -482,22 +481,22 @@ export function ATSLabShell() {
 
         {activeTab === "recruiter" && (
           <motion.div key="recruiter" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6"
+            className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-5"
           >
-            <div className="flex items-center gap-2 mb-5">
-              <Eye size={14} className="text-white/40" />
-              <h3 className="text-[11px] font-black uppercase tracking-widest text-white/40">Recruiter 6-Second Scan Simulation</h3>
+            <div className="flex items-center gap-2 mb-4">
+              <Eye size={14} className="text-[#5F4A8B]" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#28252D] m-0">Recruiter 6-Second Scan Simulation</h3>
             </div>
-            <div className="space-y-3 font-sans">
-              <div className="rounded-xl border border-white/[0.06] bg-black/30 p-5">
+            <div className="space-y-4 font-sans">
+              <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-4">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <div className="text-white font-bold text-[13px]">{candidateName}</div>
-                    <div className="text-white/40 text-[11px]">{candidateTitle}</div>
-                    <div className="text-white/25 text-[10px]">{candidateEmail}</div>
+                    <div className="text-[#28252D] font-bold text-sm">{candidateName}</div>
+                    <div className="text-[#4A4964] text-xs">{candidateTitle}</div>
+                    <div className="text-[#7E778B] text-[11px]">{candidateEmail}</div>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-[#6941F5]/20 border border-[#3D66A8]/20 flex items-center justify-center">
-                    <span className="text-[10px] font-black text-[#3D66A8]">{atsScore}</span>
+                  <div className="w-10 h-10 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] flex items-center justify-center">
+                    <span className="text-xs font-bold text-[#5F4A8B] tabular-nums">{atsScore}</span>
                   </div>
                 </div>
                 {/* Heatmap */}
@@ -508,47 +507,43 @@ export function ATSLabShell() {
                         className="h-2.5 rounded transition-all"
                         style={{
                           background: row.heat === "high"
-                            ? "rgba(196,72,110,0.4)"
+                            ? "#5F4A8B"
                             : row.heat === "medium"
-                            ? "rgba(245,158,11,0.25)"
-                            : "rgba(255,255,255,0.07)",
+                            ? "#5F4A8B"
+                            : "#D5D4E2",
                           width: row.heat === "high" ? "85%" : row.heat === "medium" ? "65%" : "45%",
                         }}
                       />
-                      <span className="text-[9px] text-white/20 whitespace-nowrap">{row.label}</span>
-                      {row.heat === "high" && (
-                        <span className="text-[8px] font-black text-[#3D66A8] whitespace-nowrap">👁️ High attention</span>
-                      )}
+                      <span className="text-[11px] text-[#4A4964] whitespace-nowrap">{row.label}</span>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-3 mt-3">
+              <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: "First Impression", val: String(firstImpression), color: "#10B981" },
-                  { label: "Scan Time",         val: "6 sec",               color: "#F59E0B" },
-                  { label: "Callback Likely",   val: `${callbackPct}%`,     color: "#3D66A8" },
+                  { label: "First Impression", val: String(firstImpression), color: "#12A36B" },
+                  { label: "Scan Time",         val: "6 sec",               color: "#D97706" },
+                  { label: "Callback Likely",   val: `${callbackPct}%`,     color: "#5F4A8B" },
                 ].map((m) => (
-                  <div key={m.label} className="p-3 rounded-xl border border-white/[0.05] bg-white/[0.02] text-center">
-                    <div className="text-[9px] text-white/30 mb-1">{m.label}</div>
-                    <div className="font-display font-black text-[14px]" style={{ color: m.color }}>{m.val}</div>
+                  <div key={m.label} className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-center">
+                    <div className="text-[11px] text-[#7E778B] mb-1">{m.label}</div>
+                    <div className="font-display font-bold text-sm tabular-nums" style={{ color: m.color }}>{m.val}</div>
                   </div>
                 ))}
               </div>
 
-              {/* Recruiter Signals */}
               {(analysisResult?.recruiter?.positiveSignals?.length || analysisResult?.strengths?.length) ? (
-                <div className="grid md:grid-cols-2 gap-3 mt-3">
+                <div className="grid md:grid-cols-2 gap-3">
                   {(analysisResult?.recruiter?.positiveSignals || analysisResult?.strengths || []).slice(0, 3).map((s: string, i: number) => (
-                    <div key={i} className="flex items-start gap-2 p-3 rounded-xl bg-emerald-500/06 border border-emerald-500/12">
-                      <CheckCircle2 size={13} className="text-emerald-400 mt-0.5 shrink-0" />
-                      <span className="text-[11px] text-white/60">{s}</span>
+                    <div key={i} className="flex items-start gap-2 p-3 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6]">
+                      <CheckCircle2 size={14} className="text-[#12A36B] mt-0.5 shrink-0" />
+                      <span className="text-xs text-[#28252D]">{s}</span>
                     </div>
                   ))}
                   {(analysisResult?.recruiter?.hiringConcerns || analysisResult?.weaknesses || []).slice(0, 2).map((w: string, i: number) => (
-                    <div key={i} className="flex items-start gap-2 p-3 rounded-xl bg-red-500/06 border border-red-500/12">
-                      <AlertTriangle size={13} className="text-red-400 mt-0.5 shrink-0" />
-                      <span className="text-[11px] text-white/60">{w}</span>
+                    <div key={i} className="flex items-start gap-2 p-3 rounded-xl bg-[#FEF2F2] border border-[#F2D2D2]/50">
+                      <AlertTriangle size={14} className="text-[#DC2626] mt-0.5 shrink-0" />
+                      <span className="text-xs text-[#28252D]">{w}</span>
                     </div>
                   ))}
                 </div>

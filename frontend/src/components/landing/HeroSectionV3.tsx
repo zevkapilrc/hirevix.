@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -120,7 +120,7 @@ export default function HeroSectionV3() {
   const candidate = SAMPLES[sampleIdx];
 
   return (
-    <section className="relative pt-12 pb-20 sm:pt-20 sm:pb-28 bg-[#FAF8FF] overflow-hidden">
+    <section className="relative pt-12 pb-20 sm:pt-20 sm:pb-28 bg-[#FFFFFF] overflow-hidden">
       {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
       <HeroPatternOverlay opacity={0.18} />
 
@@ -132,23 +132,23 @@ export default function HeroSectionV3() {
           backgroundSize: "48px 48px",
         }}
       />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-tr from-[#6941F5]/10 to-amber-500/10 blur-[100px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-tr from-[#5F4A8B]/10 to-amber-500/10 blur-[100px] pointer-events-none rounded-full" />
 
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 w-full">
         {/* Top Centered Header & Outcome Copy */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
           {/* Trust Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-[#17143F] text-xs font-semibold shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#6941F5] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-semibold shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#5F4A8B] animate-pulse" />
             <span className="tracking-wide uppercase font-mono text-[11px]">
               UNIVERSAL AI CAREER INTELLIGENCE &bull; CALIBRATED FOR EVERY PATH
             </span>
           </div>
 
           {/* Outcome Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight text-[#111827] leading-[1.12] max-w-4xl font-display">
+          <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight text-[#28252D] leading-[1.12] max-w-4xl font-display">
             Your career,{" "}
-            <span className="text-[#17143F]">intelligently understood.</span>
+            <span className="text-[#28252D]">intelligently understood.</span>
           </h1>
 
           {/* Subhead */}
@@ -160,7 +160,7 @@ export default function HeroSectionV3() {
           <div className="flex flex-col sm:flex-row items-center gap-3 pt-2 w-full sm:w-auto">
             <Link
               href="/resume-ai"
-              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-slate-900 hover:bg-[#6941F5] text-white text-sm font-semibold transition-all duration-200 inline-flex items-center justify-center gap-2.5 no-underline shadow-sm hover:shadow hover:scale-[1.01]"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#5F4A8B] hover:bg-[#49376F] text-white text-sm font-semibold transition-all duration-200 inline-flex items-center justify-center gap-2.5 no-underline shadow-sm hover:shadow hover:scale-[1.01]"
             >
               <Upload size={16} />
               <span>Audit my resume free</span>
@@ -169,16 +169,16 @@ export default function HeroSectionV3() {
 
             <Link
               href="/tools"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-[#E5E7EB] hover:border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-[#374151] text-sm font-medium transition-all duration-150 inline-flex items-center justify-center gap-2 no-underline shadow-xs"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-[#E6E1EC] hover:border-[#D1D5DB] bg-[#FFFFFF] hover:bg-[#F9FAFB] text-[#374151] text-sm font-medium transition-all duration-150 inline-flex items-center justify-center gap-2 no-underline shadow-xs"
             >
               <span>Explore 12 Career Engines</span>
-              <ChevronRight size={14} className="text-slate-400" />
+              <ChevronRight size={14} className="text-[#7E778B]" />
             </Link>
           </div>
 
           {/* Interactive Preset Switcher */}
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs text-slate-500 font-mono mr-1 hidden sm:inline">
+            <span className="text-xs text-[#7E778B] font-mono mr-1 hidden sm:inline">
               Instant Live Preview:
             </span>
             {SAMPLES.map((s, idx) => (
@@ -188,8 +188,8 @@ export default function HeroSectionV3() {
                 onClick={() => setSampleIdx(idx)}
                 className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
                   sampleIdx === idx
-                    ? "bg-[#6941F5] text-white font-bold shadow-2xs"
-                    : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                    ? "bg-[#5F4A8B] text-white font-bold shadow-2xs"
+                    : "bg-[#FFFFFF] border border-[#E6E1EC] text-[#7E778B] hover:text-[#28252D] hover:bg-[#FFFFFF]"
                 }`}
               >
                 {s.name} ({s.score}/100)
@@ -200,14 +200,14 @@ export default function HeroSectionV3() {
 
         {/* ── Product UI Mockup (Light, High-Precision, Interactive) ── */}
         <div className="mt-12 sm:mt-14 max-w-5xl mx-auto">
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl shadow-black/[0.04] overflow-hidden">
+          <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] shadow-2xl shadow-black/[0.04] overflow-hidden">
             {/* Window Header */}
-            <div className="h-12 px-4 sm:px-6 bg-[#F9FAFB] border-b border-[#E5E7EB] flex items-center justify-between">
+            <div className="h-12 px-4 sm:px-6 bg-[#F9FAFB] border-b border-[#E6E1EC] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
-                <span className="ml-2 text-xs font-mono text-[#6B7280] hidden sm:inline">
+                <span className="ml-2 text-xs font-mono text-[#7E778B] hidden sm:inline">
                   {candidate.filename}
                 </span>
               </div>
@@ -219,8 +219,8 @@ export default function HeroSectionV3() {
                   onClick={() => setActiveTab("audit")}
                   className={`px-3 py-1 rounded-md transition-all ${
                     activeTab === "audit"
-                      ? "bg-white text-[#111827] shadow-xs font-semibold"
-                      : "text-[#6B7280] hover:text-[#111827]"
+                      ? "bg-[#FFFFFF] text-[#28252D] shadow-xs font-semibold"
+                      : "text-[#7E778B] hover:text-[#28252D]"
                   }`}
                 >
                   28-Point Audit
@@ -230,8 +230,8 @@ export default function HeroSectionV3() {
                   onClick={() => setActiveTab("optimizer")}
                   className={`px-3 py-1 rounded-md transition-all ${
                     activeTab === "optimizer"
-                      ? "bg-white text-[#111827] shadow-xs font-semibold"
-                      : "text-[#6B7280] hover:text-[#111827]"
+                      ? "bg-[#FFFFFF] text-[#28252D] shadow-xs font-semibold"
+                      : "text-[#7E778B] hover:text-[#28252D]"
                   }`}
                 >
                   STAR Optimizer
@@ -241,8 +241,8 @@ export default function HeroSectionV3() {
                   onClick={() => setActiveTab("radar")}
                   className={`px-3 py-1 rounded-md transition-all ${
                     activeTab === "radar"
-                      ? "bg-white text-[#111827] shadow-xs font-semibold"
-                      : "text-[#6B7280] hover:text-[#111827]"
+                      ? "bg-[#FFFFFF] text-[#28252D] shadow-xs font-semibold"
+                      : "text-[#7E778B] hover:text-[#28252D]"
                   }`}
                 >
                   Role Match Radar
@@ -260,12 +260,12 @@ export default function HeroSectionV3() {
               {activeTab === "audit" && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left: Document View with Grounded Evidence Badges */}
-                  <div className="lg:col-span-7 rounded-xl border border-[#E5E7EB] bg-[#FAF8FF] p-5 space-y-4 text-left">
-                    <div className="border-b border-[#E5E7EB] pb-3">
+                  <div className="lg:col-span-7 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 space-y-4 text-left">
+                    <div className="border-b border-[#E6E1EC] pb-3">
                       <div className="flex items-center justify-between">
                         <div>
-                          <h3 className="text-base font-bold text-[#111827]">{candidate.name}</h3>
-                          <p className="text-xs text-[#6B7280]">{candidate.role}</p>
+                          <h3 className="text-base font-bold text-[#28252D]">{candidate.name}</h3>
+                          <p className="text-xs text-[#7E778B]">{candidate.role}</p>
                         </div>
                         <span className="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]">
                           OCR VERIFIED
@@ -275,12 +275,12 @@ export default function HeroSectionV3() {
 
                     {/* Highlighted Work Experience Bullet */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs text-[#6B7280]">
+                      <div className="flex items-center justify-between text-xs text-[#7E778B]">
                         <span className="font-semibold text-[#374151]">Principal Role Highlight</span>
                         <span>Recent Accomplishment</span>
                       </div>
 
-                      <div className="p-3 rounded-lg bg-white border border-[#E5E7EB] space-y-2">
+                      <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
                         <div className="flex items-start gap-2 text-xs leading-relaxed text-[#1F2937]">
                           <span className="text-[#15803D] mt-0.5">&bull;</span>
                           <div>
@@ -292,13 +292,13 @@ export default function HeroSectionV3() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2 pt-1 border-t border-[#F3F4F6] text-[11px] font-mono text-[#6B7280]">
+                        <div className="flex items-center gap-2 pt-1 border-t border-[#F3F4F6] text-[11px] font-mono text-[#7E778B]">
                           <CheckCircle2 size={12} className="text-[#16A34A]" />
                           <span>{candidate.bulletGroundedCitation}</span>
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-lg bg-white border border-[#E5E7EB] space-y-2">
+                      <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
                         <div className="flex items-start gap-2 text-xs leading-relaxed text-[#1F2937]">
                           <span className="text-[#15803D] mt-0.5">&bull;</span>
                           <div>
@@ -311,10 +311,10 @@ export default function HeroSectionV3() {
 
                   {/* Right: 28-Point Deterministic Score Breakdown */}
                   <div className="lg:col-span-5 space-y-4 text-left">
-                    <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E5E7EB] flex items-center justify-between">
+                    <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between">
                       <div>
-                        <div className="text-xs font-medium text-[#6B7280]">Deterministic Score</div>
-                        <div className="text-3xl font-extrabold font-display text-[#111827] tracking-tight mt-0.5">
+                        <div className="text-xs font-medium text-[#7E778B]">Deterministic Score</div>
+                        <div className="text-3xl font-extrabold font-display text-[#28252D] tracking-tight mt-0.5">
                           {candidate.score}<span className="text-sm font-normal text-[#9CA3AF]">/100</span>
                         </div>
                       </div>
@@ -322,7 +322,7 @@ export default function HeroSectionV3() {
                         <span className="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCFCE7] text-[#166534]">
                           {candidate.percentile}
                         </span>
-                        <div className="text-[11px] text-[#6B7280] mt-1">{candidate.checksPassed}</div>
+                        <div className="text-[11px] text-[#7E778B] mt-1">{candidate.checksPassed}</div>
                       </div>
                     </div>
 
@@ -333,28 +333,28 @@ export default function HeroSectionV3() {
                       </div>
 
                       <div className="space-y-2 text-xs">
-                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-white border border-[#E5E7EB]">
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC]">
                           <span className="font-medium text-[#374151]">Layout &amp; ATS OCR Parsing</span>
                           <span className="font-mono font-semibold text-[#166534] flex items-center gap-1">
                             <CheckCircle2 size={12} /> 20/20 pts
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-white border border-[#E5E7EB]">
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC]">
                           <span className="font-medium text-[#374151]">STAR Impact &amp; Metrics</span>
                           <span className="font-mono font-semibold text-[#166534] flex items-center gap-1">
                             <CheckCircle2 size={12} /> 24/25 pts
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-white border border-[#E5E7EB]">
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC]">
                           <span className="font-medium text-[#374151]">Skill Keyword Extraction</span>
                           <span className="font-mono font-semibold text-[#166534] flex items-center gap-1">
                             <CheckCircle2 size={12} /> 20/20 pts
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-white border border-[#FED7AA] bg-[#FFF7ED]">
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#FFFFFF] border border-[#FED7AA] bg-[#FFF7ED]">
                           <span className="font-medium text-[#9A3412]">Brevity &amp; Bullet Density</span>
                           <span className="font-mono font-semibold text-[#C2410C] flex items-center gap-1">
                             <AlertCircle size={12} /> 16/18 pts
@@ -368,7 +368,7 @@ export default function HeroSectionV3() {
 
               {activeTab === "optimizer" && (
                 <div className="space-y-4 text-left">
-                  <div className="text-xs font-medium text-[#6B7280]">
+                  <div className="text-xs font-medium text-[#7E778B]">
                     Evidence-Grounded Bullet Upgrade (Never invents unverified metrics)
                   </div>
 
@@ -391,7 +391,7 @@ export default function HeroSectionV3() {
                     {/* After */}
                     <div className="p-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] space-y-2">
                       <div className="flex items-center justify-between text-xs font-semibold text-[#166534]">
-                        <span>Hyrevix Grounded Rewrite</span>
+                        <span>Hirevix. Grounded Rewrite</span>
                         <span className="text-[11px] font-mono">Score: 98/100</span>
                       </div>
                       <p className="text-xs text-[#14532D] leading-relaxed font-medium">
@@ -410,44 +410,44 @@ export default function HeroSectionV3() {
                 <div className="space-y-4 text-left">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-mono uppercase tracking-wider text-slate-500">
+                      <div className="text-xs font-mono uppercase tracking-wider text-[#7E778B]">
                         Target Role Benchmark
                       </div>
-                      <h4 className="text-sm font-bold text-slate-900 mt-0.5">
+                      <h4 className="text-sm font-bold text-[#28252D] mt-0.5">
                         {candidate.radarRole}
                       </h4>
                     </div>
                     <div className="text-right">
-                      <span className="text-2xl font-extrabold font-mono text-[#17143F] font-display">
+                      <span className="text-2xl font-extrabold font-mono text-[#28252D] font-display">
                         {candidate.radarAlignment}
                       </span>
-                      <div className="text-[11px] text-slate-500">Semantic Alignment</div>
+                      <div className="text-[11px] text-[#7E778B]">Semantic Alignment</div>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-                    <div className="p-3 rounded-xl border border-slate-200 bg-[#FAF8FF] space-y-1">
-                      <div className="text-[11px] font-semibold text-slate-700">Core Stack Match</div>
-                      <div className="text-xs text-emerald-700 font-mono font-medium flex items-center gap-1">
+                    <div className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-1">
+                      <div className="text-[11px] font-semibold text-[#575163]">Core Stack Match</div>
+                      <div className="text-xs text-[#287A55] font-mono font-medium flex items-center gap-1">
                         <CheckCircle2 size={12} /> 100% Match
                       </div>
-                      <p className="text-[11px] text-slate-500">{candidate.skills}</p>
+                      <p className="text-[11px] text-[#7E778B]">{candidate.skills}</p>
                     </div>
 
-                    <div className="p-3 rounded-xl border border-slate-200 bg-[#FAF8FF] space-y-1">
-                      <div className="text-[11px] font-semibold text-slate-700">Seniority Signals</div>
-                      <div className="text-xs text-emerald-700 font-mono font-medium flex items-center gap-1">
+                    <div className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-1">
+                      <div className="text-[11px] font-semibold text-[#575163]">Seniority Signals</div>
+                      <div className="text-xs text-[#287A55] font-mono font-medium flex items-center gap-1">
                         <CheckCircle2 size={12} /> 94% Match
                       </div>
-                      <p className="text-[11px] text-slate-500">Multi-region DR, Tech Lead, RFCs</p>
+                      <p className="text-[11px] text-[#7E778B]">Multi-region DR, Tech Lead, RFCs</p>
                     </div>
 
-                    <div className="p-3 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1">
-                      <div className="text-[11px] font-semibold text-amber-900">Recommended Delta</div>
-                      <div className="text-xs text-amber-700 font-mono font-medium flex items-center gap-1">
+                    <div className="p-3 rounded-xl border border-[#E6E1EC]/35 bg-amber-50/50 space-y-1">
+                      <div className="text-[11px] font-semibold text-[#5F4A8B]">Recommended Delta</div>
+                      <div className="text-xs text-[#5F4A8B] font-mono font-medium flex items-center gap-1">
                         <AlertCircle size={12} /> High-Leverage Delta
                       </div>
-                      <p className="text-[11px] text-amber-800">Add patent citations or SLA breach mitigations</p>
+                      <p className="text-[11px] text-[#5F4A8B]">Add patent citations or SLA breach mitigations</p>
                     </div>
                   </div>
                 </div>
@@ -455,14 +455,14 @@ export default function HeroSectionV3() {
             </div>
 
             {/* Bottom Proof Strip */}
-            <div className="px-5 py-3.5 bg-[#F9FAFB] border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280]">
+            <div className="px-5 py-3.5 bg-[#F9FAFB] border-t border-[#E6E1EC] flex flex-wrap items-center justify-between gap-3 text-xs text-[#7E778B]">
               <div className="flex items-center gap-2">
                 <ShieldCheck size={14} className="text-[#15803D]" />
                 <span className="font-mono text-[11px]">Calibrated vs 10,000+ Fortune 500 Job Descriptions</span>
               </div>
               <Link
                 href="/resume-ai"
-                className="text-[#17143F] hover:text-[#1B1535] font-semibold inline-flex items-center gap-1 no-underline text-xs"
+                className="text-[#28252D] hover:text-[#28252D] font-semibold inline-flex items-center gap-1 no-underline text-xs"
               >
                 <span>Run full audit on your resume</span>
                 <ArrowRight size={12} />

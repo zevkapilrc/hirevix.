@@ -30,7 +30,7 @@ export default function HomepageInterviewPrep() {
         </div>
 
         {/* Realistic Interview Simulator Card */}
-        <div className="max-w-3xl mx-auto bg-white rounded-[var(--hx-radius)] border border-[var(--hx-border)] shadow-[var(--hx-shadow-sm)] p-6 sm:p-8 text-left">
+        <div className="max-w-3xl mx-auto bg-[#FFFFFF] rounded-[var(--hx-radius)] border border-[var(--hx-border)] shadow-[var(--hx-shadow-sm)] p-6 sm:p-8 text-left">
           
           {/* Header */}
           <div className="flex items-center justify-between pb-4 mb-5 border-b border-[var(--hx-border-light)]">

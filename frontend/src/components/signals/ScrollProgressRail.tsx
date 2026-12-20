@@ -32,7 +32,7 @@ export function ScrollProgressRail({
 
       {/* Active Azure fill line following scroll/step */}
       <div
-        className="absolute top-4 w-0.5 bg-[#1F6FEB] left-1/2 -translate-x-1/2 transition-all duration-500 ease-out"
+        className="absolute top-4 w-0.5 bg-[#5F4A8B] left-1/2 -translate-x-1/2 transition-all duration-500 ease-out"
         style={{ height: `${progressPercent}%` }}
       />
 
@@ -47,17 +47,17 @@ export function ScrollProgressRail({
               key={step.id}
               type="button"
               onClick={() => onStepClick?.(idx)}
-              className="flex items-center gap-3 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FEB] rounded-full p-0.5"
+              className="flex items-center gap-3 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B] rounded-full p-0.5"
               aria-current={isActive ? "step" : undefined}
             >
               {/* Node Circle */}
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-300 border-2 ${
                   isActive
-                    ? "bg-[#6941F5] text-white border-[#1F6FEB] shadow-subtle scale-110"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-subtle scale-110"
                     : isCompleted
-                    ? "bg-[#1F6FEB] text-white border-[#1F6FEB]"
-                    : "bg-white text-[#51607A] border-[#DDE4EE] group-hover:border-[#AFC0D9]"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                    : "bg-[#FFFFFF] text-[#575163] border-[#DDE4EE] group-hover:border-[#AFC0D9]"
                 }`}
               >
                 <span>{step.number}</span>
@@ -67,10 +67,10 @@ export function ScrollProgressRail({
               <span
                 className={`hidden md:block text-xs font-sans font-semibold tracking-wide transition-colors ${
                   isActive
-                    ? "text-[#17143F]"
+                    ? "text-[#28252D]"
                     : isCompleted
                     ? "text-[#0E1B2C]"
-                    : "text-[#51607A]"
+                    : "text-[#575163]"
                 }`}
               >
                 {step.label}

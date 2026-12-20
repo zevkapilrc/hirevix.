@@ -42,29 +42,29 @@ export const AnalysisPipeline: React.FC<AnalysisPipelineProps> = ({ onComplete }
     <div className="max-w-4xl mx-auto py-12 px-4 space-y-8">
       {/* Top Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1B1535]/30 border border-[#1B1535]/50 text-rose-300 text-xs font-semibold tracking-wide">
-          <Sparkles className="w-3.5 h-3.5 text-rose-400 animate-spin" />
-          HYREVIX INTELLIGENCE ENGINE V3.0
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] text-xs font-semibold tracking-wide">
+          <Sparkles className="w-3.5 h-3.5 text-[#5F4A8B] animate-spin" />
+          HIREVIX INTELLIGENCE ENGINE V3.0
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#28252D] tracking-tight">
           Executing 15-Stage Evidence Audit
         </h2>
-        <p className="text-slate-400 text-xs sm:text-sm max-w-lg mx-auto">
+        <p className="text-[#575163] text-xs sm:text-sm max-w-lg mx-auto">
           Parsing structure, evaluating ATS compliance, auditing projects, and generating evidence-backed score explanations.
         </p>
       </div>
 
       {/* Main Progress Bar */}
       <div className="space-y-2 max-w-2xl mx-auto">
-        <div className="flex justify-between items-center text-xs text-slate-400">
-          <span className="font-semibold text-rose-300">
+        <div className="flex justify-between items-center text-xs text-[#575163]">
+          <span className="font-semibold text-[#5F4A8B]">
             Stage {activeStepIndex + 1} of {pipelineSteps.length}
           </span>
-          <span className="font-mono font-bold text-white">{progressPct}% Complete</span>
+          <span className="font-mono font-bold text-[#28252D]">{progressPct}% Complete</span>
         </div>
-        <div className="w-full bg-[#120D2B] h-3 rounded-full overflow-hidden border border-white/10 p-0.5">
+        <div className="w-full bg-[#EEE7E9] h-3 rounded-full overflow-hidden border border-[#E6E1EC] p-0.5">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-[#1B1535] via-rose-600 to-rose-400 shadow-[0_0_12px_rgba(166,25,60,0.6)]"
+            className="h-full rounded-full bg-[#5F4A8B]"
             initial={{ width: "0%" }}
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: 0.3 }}
@@ -77,13 +77,13 @@ export const AnalysisPipeline: React.FC<AnalysisPipelineProps> = ({ onComplete }
         key={currentStep.id}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="p-6 rounded-2xl bg-[#0C0C10] border border-[#1B1535]/40 shadow-[0_0_30px_rgba(16, 40, 68,0.2)] text-center space-y-2 max-w-xl mx-auto"
+        className="p-6 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] shadow-xs text-center space-y-2 max-w-xl mx-auto"
       >
-        <div className="flex items-center justify-center gap-2 text-[#B42318] font-semibold text-sm">
+        <div className="flex items-center justify-center gap-2 text-[#5F4A8B] font-semibold text-sm">
           <Loader2 className="w-4 h-4 animate-spin" />
           <span>{currentStep.name}</span>
         </div>
-        <p className="text-xs text-slate-300 leading-relaxed font-mono">
+        <p className="text-xs text-[#575163] leading-relaxed font-mono">
           {currentStep.description}
         </p>
       </motion.div>
@@ -99,28 +99,28 @@ export const AnalysisPipeline: React.FC<AnalysisPipelineProps> = ({ onComplete }
               key={step.id}
               className={`p-3.5 rounded-xl border text-xs flex items-start gap-3 transition-all duration-200 ${
                 isDone
-                  ? "bg-[#0C0C10]/60 border-emerald-500/30 text-slate-300"
+                  ? "bg-[#ECF5F0]/60 border-[#CBE3D6] text-[#28252D]"
                   : isActive
-                  ? "bg-[#120D2B] border-[#1B1535] text-white shadow-[0_0_15px_rgba(16, 40, 68,0.3)]"
-                  : "bg-[#08080C]/40 border-white/5 text-slate-500 opacity-60"
+                  ? "bg-[#5F4A8B] border-[#5F4A8B] text-white shadow-sm"
+                  : "bg-[#F7F5F2] border-[#E6E1EC] text-[#7E778B] opacity-75"
               }`}
             >
               <div className="mt-0.5 shrink-0">
                 {isDone ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-[#287A55]" />
                 ) : isActive ? (
-                  <Loader2 className="w-4 h-4 text-rose-400 animate-spin" />
+                  <Loader2 className="w-4 h-4 text-white animate-spin" />
                 ) : (
-                  <div className="w-4 h-4 rounded-full border border-white/20 flex items-center justify-center text-[9px] font-mono">
+                  <div className="w-4 h-4 rounded-full border border-[#D2C9CD] flex items-center justify-center text-[9px] font-mono">
                     {idx + 1}
                   </div>
                 )}
               </div>
               <div className="space-y-0.5 overflow-hidden">
-                <div className={`font-semibold truncate ${isActive ? "text-rose-300" : isDone ? "text-slate-200" : "text-slate-500"}`}>
+                <div className={`font-semibold truncate ${isActive ? "text-white" : isDone ? "text-[#28252D]" : "text-[#575163]"}`}>
                   {step.name}
                 </div>
-                <div className="text-[10px] text-slate-400 line-clamp-1">
+                <div className="text-[10px] text-[#7E778B] line-clamp-1">
                   {isDone ? "Complete" : isActive ? "Processing..." : "Pending"}
                 </div>
               </div>

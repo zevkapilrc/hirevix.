@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,8 +20,8 @@ export interface DropdownProps {
 }
 
 /**
- * Hyrevix Dropdown Primitive — Locked System v3.0
- * 16px radius, pure white surface, 1px #E5EAF1 border, wine-tinted shadow.
+ * Hirevix. Dropdown Primitive — Locked System v3.0
+ * 16px radius, pure white surface, 1px #E6E1EC border, wine-tinted shadow.
  * Framer-motion 180ms ease-out-expo scale & fade transition.
  */
 export const Dropdown: React.FC<DropdownProps> = ({
@@ -78,7 +78,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -4 }}
             transition={{ duration: 0.18, ease: EASINGS.easeOutExpo }}
-            className={`absolute mt-2 w-56 rounded-card bg-white shadow-navy-md border border-[#E5EAF1] p-1.5 z-40 origin-top ${
+            className={`absolute mt-2 w-56 rounded-card bg-[#FFFFFF] shadow-navy-md border border-[#E6E1EC] p-1.5 z-40 origin-top ${
               align === "right" ? "right-0" : "left-0"
             }`}
           >
@@ -97,10 +97,10 @@ export const Dropdown: React.FC<DropdownProps> = ({
                   }}
                   className={`w-full px-3 py-2 text-xs font-sans rounded-btn text-left flex items-center gap-2.5 transition-colors duration-150 cursor-pointer ${
                     item.disabled
-                      ? "opacity-50 cursor-not-allowed text-[#6B6585]"
+                      ? "opacity-50 cursor-not-allowed text-[#7E778B]"
                       : item.danger
                       ? "text-[#C2272D] hover:bg-[#FCEAEB] active:bg-[#F8D2D5]"
-                      : "text-[#6B6585] hover:text-[#6941F5] hover:bg-[#F4F6F9] active:bg-[#FAF8FF]"
+                      : "text-[#7E778B] hover:text-[#5F4A8B] hover:bg-[#FFFFFF] active:bg-[#FFFFFF]"
                   }`}
                 >
                   {item.icon && (

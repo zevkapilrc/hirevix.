@@ -70,10 +70,10 @@ export function WorkflowDiagram({
               <div
                 className={`flex-1 p-5 rounded-2xl border transition-all text-left relative flex flex-col justify-between ${
                   isCurrent
-                    ? "bg-white border-[#6941F5] shadow-soft-sm ring-1 ring-[#6941F5]"
+                    ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-soft-sm ring-1 ring-[#5F4A8B]"
                     : step.completed
-                    ? "bg-[#FAF8FF] border-[#10B981]/30"
-                    : "bg-white border-[#E9E2FF] hover:border-[#6941F5]/40"
+                    ? "bg-[#FFFFFF] border-[#10B981]/30"
+                    : "bg-[#FFFFFF] border-[#E8DFF0] hover:border-[#5F4A8B]/40"
                 }`}
               >
                 <div>
@@ -81,10 +81,10 @@ export function WorkflowDiagram({
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center font-mono text-xs font-bold ${
                         isCurrent
-                          ? "bg-[#6941F5] text-white"
+                          ? "bg-[#5F4A8B] text-white"
                           : step.completed
                           ? "bg-[#EBF7F0] text-[#10B981]"
-                          : "bg-[#FAF8FF] text-[#51607A]"
+                          : "bg-[#FFFFFF] text-[#51607A]"
                       }`}
                     >
                       {step.completed ? (
@@ -99,7 +99,7 @@ export function WorkflowDiagram({
                         0{step.stepNumber}
                       </span>
                       {step.badge && (
-                        <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5]">
+                        <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B]">
                           {step.badge}
                         </span>
                       )}
@@ -110,7 +110,7 @@ export function WorkflowDiagram({
                     {step.title}
                   </h4>
                   {step.subtitle && (
-                    <div className="font-medium text-xs text-[#6941F5] mt-0.5">
+                    <div className="font-medium text-xs text-[#5F4A8B] mt-0.5">
                       {step.subtitle}
                     </div>
                   )}
@@ -120,10 +120,10 @@ export function WorkflowDiagram({
                 </div>
 
                 {step.href && (
-                  <div className="mt-4 pt-3 border-t border-[#E9E2FF]">
+                  <div className="mt-4 pt-3 border-t border-[#E8DFF0]">
                     <Link
                       href={step.href}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:text-[#5427D9] no-underline group"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5F4A8B] hover:text-[#49376F] no-underline group"
                     >
                       <span>Explore</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

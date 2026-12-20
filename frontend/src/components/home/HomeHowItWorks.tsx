@@ -1,348 +1,310 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { AnimatedContent } from "@/src/components/ui/AnimatedContent";
 import {
-  CheckCircle2,
-  ArrowRight,
-  Mic,
-  Video,
-  FileText,
-  TrendingUp,
-  PhoneCall,
-} from "lucide-react";
+  ArrowRight01Icon,
+  CheckmarkCircle02Icon,
+  Mic01Icon,
+  Search01Icon,
+  Target02Icon,
+  Upload01Icon,
+} from "@hugeicons/core-free-icons";
+
+interface WorkflowStage {
+  id: string;
+  verb: string;
+  title: string;
+  description: string;
+  outcome: string;
+  href: string;
+  cta: string;
+  icon: typeof Upload01Icon;
+  theme: {
+    activeBorder: string;
+    iconActive: string;
+    iconIdle: string;
+    verbColor: string;
+    outcomeColor: string;
+  };
+}
+
+const WORKFLOW_STAGES: readonly WorkflowStage[] = [
+  {
+    id: "import",
+    verb: "Import & Author",
+    title: "Structure a linear A4 resume",
+    description:
+      "Upload an existing PDF or DOCX, or draft inside Hirevix Resume Studio with predictable single-column typography.",
+    outcome: "Canonical baseline stored privately in your workspace",
+    href: "/resume/builder",
+    cta: "Open Resume Studio",
+    icon: Upload01Icon,
+    theme: {
+      activeBorder: "border-[#6D44B8]",
+      iconActive: "border-[#6D44B8] bg-[#6D44B8] text-white",
+      iconIdle: "border-[#CFC7DC] bg-[#EEE8FA] text-[#6D44B8]",
+      verbColor: "text-[#6D44B8]",
+      outcomeColor: "text-[#6D44B8]",
+    },
+  },
+  {
+    id: "audit",
+    verb: "Audit",
+    title: "Inspect 28 deterministic ATS signals",
+    description:
+      "Verify reading sequence, contact parseability, section hierarchy, and quantified metric density identically every run.",
+    outcome: "Zero black-box heuristics or score inflation",
+    href: "/resume/analyze",
+    cta: "Run 28-Point Audit",
+    icon: Search01Icon,
+    theme: {
+      activeBorder: "border-[#0F766E]",
+      iconActive: "border-[#0F766E] bg-[#0F766E] text-white",
+      iconIdle: "border-[#B5DFDA] bg-[#E5F4F2] text-[#0F766E]",
+      verbColor: "text-[#0F766E]",
+      outcomeColor: "text-[#0F766E]",
+    },
+  },
+  {
+    id: "tailor",
+    verb: "Tailor",
+    title: "Calibrate bullets side-by-side to any JD",
+    description:
+      "Compare target role requirements against your experience with approve-first diffs that protect titles and dates.",
+    outcome: "Every revision reviewed before merging",
+    href: "/resume/tailor",
+    cta: "Tailor for a Role",
+    icon: Target02Icon,
+    theme: {
+      activeBorder: "border-[#6D44B8]",
+      iconActive: "border-[#6D44B8] bg-[#6D44B8] text-white",
+      iconIdle: "border-[#D9CEE6] bg-[#F7F5F2] text-[#6D44B8]",
+      verbColor: "text-[#6D44B8]",
+      outcomeColor: "text-[#6D44B8]",
+    },
+  },
+  {
+    id: "rehearse",
+    verb: "Rehearse",
+    title: "Practice live rounds and track pipelines",
+    description:
+      "Run HR and role-calibrated interviews grounded in your actual projects, then organize offers in one Kanban tracker.",
+    outcome: "Synchronized STAR debriefs and Skill Passport",
+    href: "/interview/mock",
+    cta: "Start Interview Practice",
+    icon: Mic01Icon,
+    theme: {
+      activeBorder: "border-[#2B5B84]",
+      iconActive: "border-[#2B5B84] bg-[#2B5B84] text-white",
+      iconIdle: "border-[#BED4EB] bg-[#EAF1F8] text-[#2B5B84]",
+      verbColor: "text-[#2B5B84]",
+      outcomeColor: "text-[#2B5B84]",
+    },
+  },
+] as const;
 
 /**
- * HomeHowItWorks — Royal Lavender Editorial Workflow Walkthrough
+ * HomeHowItWorks - Interactive 4-stage architectural SaaS pipeline with domain-coded badges.
  */
 export function HomeHowItWorks() {
+  const [activeId, setActiveId] = useState<string>(WORKFLOW_STAGES[0].id);
+
   return (
-    <section id="how-it-works" className="bg-hirevix-dotted-soft py-16 sm:py-24 overflow-hidden border-t border-[#E2E8F0]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
-          <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[42px] leading-[1.12] text-[#0F172A] mb-3">
-            Built to elevate every step from resume draft to offer
-          </h2>
-          <p className="text-[15px] sm:text-[17px] text-[#475569] leading-[1.6] m-0">
-            Unlike standalone builders, Hirevix connects your live resume, 1-on-1 HR interview rounds, and role readiness radar in sync.
-          </p>
-        </div>
+    <section
+      id="how-it-works"
+      data-testid="how-it-works-5-section"
+      aria-labelledby="how-it-works-5-heading"
+      className="relative border-b border-[#E6E1EC] bg-[#F7F5F2] py-10 text-left sm:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
+          {/* Left Sticky Masthead + Forest Green & Brushed Brass Showcase Card */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <h2
+              id="how-it-works-5-heading"
+              className="mb-0 type-section-heading font-heading text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] text-[#28252D] sm:text-[42px]"
+            >
+              Four deliberate stages from draft to offer-ready
+            </h2>
 
-        <div className="space-y-20 sm:space-y-28">
-          {/* ROW 1: 1-on-1 Live AI HR Interview Room */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 relative">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-10 -left-10 w-72 h-72 rounded-full blur-3xl opacity-55"
-                style={{
-                  background: "radial-gradient(circle, rgba(13,148,136,0.24), rgba(56,189,248,0.14), transparent 72%)",
-                }}
-              />
-              <div className="relative rounded-[20px] bg-white border border-[#E2E8F0] overflow-hidden shadow-[0_24px_64px_-16px_rgba(15,23,42,0.14)] text-left">
-                {/* Live Video Call Room Preview Frame */}
-                <div className="relative h-56 sm:h-64 w-full bg-[#0F172A] overflow-hidden">
-                  <img
-                    src="/images/home/hr-interview-call.jpg"
-                    alt="Priya Nair, Senior HR Lead hosting a 1-on-1 AI mock interview session"
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/10 to-[#0F172A]/20" />
+            <p className="mt-4 mb-0 text-sm leading-relaxed text-[#575163] sm:text-base">
+              Every module reads from the same verified career profile so your resume structure, job calibrations, and mock interview prep never drift out of sync.
+            </p>
 
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#0F172A] text-[11px] font-bold shadow-xs">
-                      <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
-                      Live 1-on-1 Session
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-white bg-[#0F172A]/85 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/15">
-                      <PhoneCall className="w-3 h-3 text-[#2DD4BF]" />
-                      <span>14:22</span>
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3">
-                    <div>
-                      <div className="text-sm font-display font-bold text-white leading-tight">
-                        Priya Nair, Senior HR Lead
-                      </div>
-                      <div className="text-[11.5px] text-[#CBD5E1]">
-                        Behavioral &amp; System Ownership Screening
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="w-8 h-8 rounded-full bg-[#0F172A]/90 border border-white/20 text-white inline-flex items-center justify-center">
-                        <Mic className="w-3.5 h-3.5" />
-                      </span>
-                      <span className="w-8 h-8 rounded-full bg-[#0D9488] text-white inline-flex items-center justify-center shadow-sm">
-                        <Video className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-5 space-y-4">
-                  <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#0D9488] mb-1">
-                      Current HR Follow-Up Prompt
-                    </div>
-                    <p className="text-[13.5px] font-medium text-[#0F172A] leading-relaxed m-0">
-                      &ldquo;Tell me about a time your engineering proposal faced pushback from product leadership. How did you align stakeholders without delaying release?&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {[
-                      { label: "STAR Clarity", value: "91%", tone: "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]" },
-                      { label: "Pacing & Tone", value: "Ideal", tone: "bg-[#EFF6FF] border-[#BFDBFE] text-[#1E3A8A]" },
-                      { label: "Confidence", value: "Strong", tone: "bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]" },
-                    ].map((stat) => (
-                      <div key={stat.label} className={`p-2.5 sm:p-3 rounded-xl border ${stat.tone}`}>
-                        <div className="text-[10px] font-semibold opacity-85">{stat.label}</div>
-                        <div className="text-[14px] sm:text-[15px] font-bold text-[#0F172A] mt-0.5">{stat.value}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+            {/* Forest Green + Brass Hardware Showcase CTA Module */}
+            <div
+              data-testid="how-it-works-green-cta"
+              className="mt-5 sm:mt-8 rounded-[16px] border border-[#5B34A3] bg-gradient-to-br from-[#192920] via-[#6D44B8] to-[#5B34A3] p-5 text-[#F7F5F2] shadow-[0_24px_55px_-22px_rgba(49,71,58,0.42)] sm:p-7"
+            >
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D4A964]">
+                <HugeiconsIcon icon={CheckmarkCircle02Icon} size={15} strokeWidth={1.8} className="text-[#D4A964]" />
+                <span>Ready in under 5 minutes</span>
               </div>
-            </div>
 
-            <div className="lg:col-span-6 space-y-5 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E] text-xs font-bold">
-                <span>1-on-1 Live AI HR Interviews</span>
-              </div>
-              <h3 className="font-display font-bold tracking-[-0.02em] text-[26px] sm:text-[34px] leading-[1.16] text-[#0F172A]">
-                Rehearse interviews that adapt just like a seasoned HR partner
+              <h3 className="mt-2.5 mb-0 type-section-heading font-heading text-xl font-semibold leading-snug text-white sm:text-2xl">
+                Build your verified A4 baseline for free
               </h3>
-              <p className="text-[15px] sm:text-[16.5px] text-[#475569] leading-[1.65]">
-                Stop memorizing scripted flashcards. Our conversational HR simulator reviews your active resume and target job description to ask realistic follow-up probes and score every STAR answer.
-              </p>
-              <ul className="space-y-2.5 p-0 m-0 list-none text-[14.5px] text-[#0F172A]">
-                {[
-                  "Structured STAR breakdown immediately after each turn",
-                  "Calibration modes from Junior Screenings to Staff Panel",
-                  "Highlights vague statements and missing measurable outcomes",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-1" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-2">
-                <Link
-                  href="/interview"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-sm font-bold shadow-[0_6px_18px_rgba(128,100,216,0.28)] no-underline transition-colors"
-                >
-                  <span>Start Mock Interview</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
 
-          {/* ROW 2: Precision A4 Document Studio */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5 text-left order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-bold">
-                <span>Precision Document Studio</span>
-              </div>
-              <h3 className="font-display font-bold tracking-[-0.02em] text-[26px] sm:text-[34px] leading-[1.16] text-[#0F172A]">
-                Design crisp A4 typography with real-time ATS feedback
-              </h3>
-              <p className="text-[15px] sm:text-[16.5px] text-[#475569] leading-[1.65]">
-                Balance readability in six seconds without breaking recruiter parser rules. Switch column structures, test curated accent themes, and export razor-sharp vector PDFs.
+              <p className="mt-2 mb-0 text-sm leading-relaxed text-[#F7F5F2]/85">
+                Start with Resume Studio authoring and 28-point ATS diagnostics, with zero credit card required and zero fabricated edits.
               </p>
-              <ul className="space-y-2.5 p-0 m-0 list-none text-[14.5px] text-[#0F172A]">
-                {[
-                  "Instant live A4 paper preview as you type or import DOCX/PDF",
-                  "Matched cover letter studio synced from the same experience JSON",
-                  "Zero hidden layout tables or bitmap text compression",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-1" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-2">
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href="/resume/builder"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#CBD5E1] text-sm font-bold no-underline transition-colors"
+                  data-testid="how-it-works-primary-cta"
+                  data-typography-role="button"
+                  className="type-button inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#F7F5F2] hover:bg-[#FFFFFF] px-5 text-sm font-semibold text-[#6D44B8] no-underline shadow-sm transition-colors whitespace-nowrap"
                 >
-                  <FileText className="w-4 h-4 text-[#2563EB]" />
-                  <span>Open Resume Studio</span>
+                  <span>Start Draft Free</span>
+                  <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={1.9} />
                 </Link>
-              </div>
-            </div>
 
-            <div className="lg:col-span-6 relative order-1 lg:order-2">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-8 -right-8 w-80 h-80 rounded-full blur-3xl opacity-50"
-                style={{
-                  background: "radial-gradient(circle, rgba(37,99,235,0.22), rgba(56,189,248,0.14), transparent 72%)",
-                }}
-              />
-              <div className="relative rounded-[20px] bg-white border border-[#E2E8F0] overflow-hidden shadow-[0_24px_64px_-16px_rgba(15,23,42,0.14)] text-left">
-                {/* Editorial Studio Flatlay Visual */}
-                <div className="relative h-60 sm:h-[268px] w-full bg-[#F1F5F9] overflow-hidden border-b border-[#E2E8F0]">
-                  <img
-                    src="/images/home/resume-craft-studio.jpg"
-                    alt="Editorial studio flatlay showing textured A4 stationery, aluminum laptop wireframe, and tactile accent swatches"
-                    className="w-full h-full object-cover object-[center_62%]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-[#E2E8F0] shadow-xs">
-                      <span className="text-[11px] font-bold text-[#0F172A]">Active Swatches</span>
-                      <div className="flex items-center gap-1">
-                        {["#2563EB", "#0D9488", "#0F172A", "#D97706"].map((clr, idx) => (
-                          <span
-                            key={clr}
-                            className={`w-3.5 h-3.5 rounded-full border ${
-                              idx === 0 ? "border-[#0F172A] scale-110" : "border-white shadow-xs"
-                            }`}
-                            style={{ backgroundColor: clr }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#0F172A]/90 text-white text-[10.5px] font-bold">
-                      A4 &amp; US Letter
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-                    <div className="text-[11px] font-bold text-[#0F172A]">Active Sections</div>
-                    {[
-                      { name: "Executive Summary", status: "Ready", tone: "text-[#059669]" },
-                      { name: "Work Experience", status: "4 roles", tone: "text-[#2563EB]" },
-                      { name: "Quantified Outcomes", status: "Verified", tone: "text-[#D97706]" },
-                    ].map((row) => (
-                      <div
-                        key={row.name}
-                        className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white border border-[#E2E8F0] text-xs"
-                      >
-                        <span className="font-semibold text-[#0F172A]">{row.name}</span>
-                        <span className={`text-[10.5px] font-bold ${row.tone}`}>{row.status}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] shadow-xs flex flex-col justify-between space-y-2">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#0F172A]">Vector Export Spec</span>
-                        <span className="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold">
-                          A4 PDF
-                        </span>
-                      </div>
-                      <p className="text-[11.5px] text-[#475569] m-0 leading-relaxed">
-                        Clean selectable text streams, crisp typographic rhythm, and zero compression artifacts.
-                      </p>
-                    </div>
-                    <div className="pt-1 flex items-center gap-1.5 text-[11px] font-bold text-[#059669]">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>100% Machine-Readable PDF</span>
-                    </div>
-                  </div>
-                </div>
+                <Link
+                  href="/resume/analyze"
+                  data-typography-role="button"
+                  className="type-button inline-flex h-11 items-center justify-center rounded-[8px] border border-[#D4A964]/45 bg-white/10 px-4 text-sm font-semibold text-white no-underline transition-colors hover:bg-white/20 whitespace-nowrap"
+                >
+                  <span>Check ATS Score</span>
+                </Link>
               </div>
             </div>
           </div>
 
-          {/* ROW 3: Career Twin OS */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 relative">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-8 left-6 w-72 h-72 rounded-full blur-3xl opacity-45"
-                style={{
-                  background: "radial-gradient(circle, rgba(56,189,248,0.22), rgba(128,100,216,0.16), transparent 72%)",
-                }}
-              />
-              <div className="relative rounded-[20px] bg-hirevix-dotted-dark border border-[#1E293B] overflow-hidden shadow-[0_24px_64px_-16px_rgba(15,23,42,0.26)] text-left text-white">
-                {/* Dark Obsidian 6-Axis Radar Visualization Stage */}
-                <div className="relative h-56 sm:h-64 w-full bg-[linear-gradient(135deg,#102643_0%,#0a1b2f_100%)] flex items-center justify-center overflow-hidden border-b border-white/10">
-                  <img
-                    src="/images/pillar-career.webp"
-                    alt="Career Twin 6-axis competency radar diagnostic"
-                    className="h-full w-auto object-contain scale-[1.16]"
-                  />
-                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0F172A]/85 border border-white/15 text-[10.5px] font-bold text-white backdrop-blur-xs">
-                    <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
-                    Architecture · 88%
-                  </span>
-                  <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0F172A]/85 border border-white/15 text-[10.5px] font-bold text-white backdrop-blur-xs">
-                    <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-                    ATS Fit · 94%
-                  </span>
-                  <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0F172A]/85 border border-white/15 text-[10.5px] font-bold text-white backdrop-blur-xs">
-                    <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
-                    HR Clarity · 82%
-                  </span>
-                  <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-[#0F172A] text-[10.5px] font-bold shadow-sm">
-                    <TrendingUp className="w-3 h-3 text-[#0D9488]" />
-                    Score 87 / 100
-                  </span>
-                </div>
+          {/* Right Column: Interactive Domain-Coded Workflow Stages */}
+          <div className="lg:col-span-7">
+            <AnimatedContent
+              data-testid="how-it-works-steps"
+              distance={40}
+              duration={0.65}
+              ease="power3.out"
+              stagger={0.08}
+              threshold={0.1}
+              className="space-y-4"
+            >
+            {WORKFLOW_STAGES.map((item) => {
+              const isActive = activeId === item.id;
 
-                <div className="p-5 space-y-3 bg-white text-[#0F172A]">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-[#F1F5F9]">
-                    <div>
-                      <div className="text-[10.5px] font-bold text-[#64748B] uppercase tracking-wider">
-                        Career Twin Diagnostic
-                      </div>
-                      <div className="text-sm font-bold text-[#0F172A]">
-                        Target Track: Staff Full-Stack Engineer
-                      </div>
-                    </div>
-                    <span className="text-sm font-display font-bold text-[#059669] bg-[#ECFDF5] px-2.5 py-1 rounded-lg">
-                      Ready Now
-                    </span>
-                  </div>
-
-                  {[
-                    { label: "ATS Resume Match", pct: 94, bar: "bg-[#2563EB]" },
-                    { label: "Architecture & Coding Depth", pct: 88, bar: "bg-[#0D9488]" },
-                    { label: "HR Communication Clarity", pct: 82, bar: "bg-[#D97706]" },
-                  ].map((dim) => (
-                    <div key={dim.label} className="space-y-1">
-                      <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-[#0F172A]">{dim.label}</span>
-                        <span className="text-[#475569] tabular-nums">{dim.pct}%</span>
-                      </div>
-                      <div className="h-2 w-full rounded-full bg-[#F1F5F9] overflow-hidden">
-                        <div className={`h-full rounded-full ${dim.bar}`} style={{ width: `${dim.pct}%` }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 space-y-5 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] text-xs font-bold">
-                <span>Career Twin Intelligence</span>
-              </div>
-              <h3 className="font-display font-bold tracking-[-0.02em] text-[26px] sm:text-[34px] leading-[1.16] text-[#0F172A]">
-                Pinpoint exact competency gaps before your next promotion loop
-              </h3>
-              <p className="text-[15px] sm:text-[16.5px] text-[#475569] leading-[1.65]">
-                Your Career Twin benchmarks your verified resume impact and interview transcripts against industry seniority bands to build a focused weekly action plan.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/career"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-sm font-bold shadow-[0_6px_18px_rgba(128,100,216,0.28)] no-underline transition-colors"
+              return (
+                <div
+                  key={item.id}
+                  data-testid={`how-it-works-step-${item.id}`}
+                  onMouseEnter={() => setActiveId(item.id)}
+                  onFocus={() => setActiveId(item.id)}
+                  className={`group rounded-[12px] border p-4 transition-all duration-200 sm:p-7 ${
+                    isActive
+                      ? `${item.theme.activeBorder} bg-[#FFFFFF] shadow-[0_20px_48px_-28px_rgba(49,71,58,0.22)]`
+                      : "border-[#E6E1EC] bg-[#F7F5F2] hover:border-[#6D44B8]/60 hover:bg-[#FFFFFF]"
+                  }`}
                 >
-                  <span>Explore Career Twin OS</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex items-start gap-4 sm:gap-5">
+                      <div
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border transition-colors ${
+                          isActive ? item.theme.iconActive : item.theme.iconIdle
+                        }`}
+                      >
+                        <HugeiconsIcon icon={item.icon} size={20} strokeWidth={1.8} />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <span className={`font-mono text-[11px] font-semibold uppercase tracking-[0.1em] ${item.theme.verbColor}`}>
+                          {item.verb}
+                        </span>
+
+                        <h3 className="mt-1 mb-0 type-section-heading font-heading text-lg font-semibold tracking-tight text-[#28252D] sm:text-xl">
+                          {item.title}
+                        </h3>
+
+                        <p className="mt-2 mb-0 text-sm leading-relaxed text-[#575163]">
+                          {item.description}
+                        </p>
+
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E1EC] pt-3.5">
+                          <span className={`text-xs font-medium ${item.theme.outcomeColor}`}>
+                            {item.outcome}
+                          </span>
+
+                          <Link
+                            href={item.href}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#28252D] no-underline transition-colors hover:text-[#6D44B8]"
+                          >
+                            <span>{item.cta}</span>
+                            <HugeiconsIcon
+                              icon={ArrowRight01Icon}
+                              size={14}
+                              strokeWidth={1.9}
+                              className="transition-transform duration-150 group-hover:translate-x-0.5"
+                            />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+            </AnimatedContent>
+          </div>
+        </div>
+
+        {/* Complete 10-Step Profile-Powered User Journey */}
+        <div
+          data-testid="ten-step-journey"
+          className="mt-10 sm:mt-14 rounded-2xl border border-[#D9CEE6] bg-white p-5 sm:p-7 shadow-level-1"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E6E1EC]">
+            <div>
+              <span className="type-tech-label text-[10.5px] uppercase tracking-[0.11em] text-[#6D44B8]">
+                End-to-End Profile Flow
+              </span>
+              <h3 className="type-section-heading text-lg sm:text-xl text-[#28252D] m-0 mt-0.5">
+                How your Master Profile powers all ten steps without repeat entry
+              </h3>
             </div>
+            <Link
+              href="/onboarding"
+              data-typography-role="button"
+              className="type-button inline-flex items-center gap-1.5 text-xs text-[#6D44B8] hover:text-[#5B34A3] no-underline shrink-0"
+            >
+              <span>Start Onboarding</span>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={14} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-5 gap-2.5 sm:gap-3">
+            {[
+              { step: "01", label: "Create your account", detail: "Firebase session linked to private workspace" },
+              { step: "02", label: "Complete your profile", detail: "Personal, education, skills & goals stored once" },
+              { step: "03", label: "Build or upload resume", detail: "Import PDF/DOCX or draft inside Studio" },
+              { step: "04", label: "Analyze your resume", detail: "Run 28 deterministic ATS & section checks" },
+              { step: "05", label: "Understand strengths & gaps", detail: "Isolate missing keywords & competencies" },
+              { step: "06", label: "Explore career paths", detail: "Review Career AI & Career Twin roadmaps" },
+              { step: "07", label: "Discover relevant jobs", detail: "Match profile fit & save applications" },
+              { step: "08", label: "Prepare for interviews", detail: "Practice role & STAR defense drills" },
+              { step: "09", label: "Develop skills cleanly", detail: "Follow gap-aligned Learning AI tracks" },
+              { step: "10", label: "Track career progress", detail: "Monitor readiness inside one dashboard" },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] flex flex-col justify-between gap-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="type-tech-label px-2 py-0.5 rounded bg-[#F3EEF8] text-[#6D44B8] text-[10px]">
+                    {item.step}
+                  </span>
+                </div>
+                <div className="type-button text-xs text-[#28252D] leading-snug">
+                  {item.label}
+                </div>
+                <div className="type-body text-[11px] text-[#7E778B] leading-snug">
+                  {item.detail}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

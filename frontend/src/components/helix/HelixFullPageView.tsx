@@ -3,304 +3,248 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
-  Sparkles,
   Send,
   RotateCcw,
   Bot,
   User,
   ArrowRight,
+  AlertCircle,
   ShieldCheck,
-  FileText,
-  Target,
-  ExternalLink,
 } from "lucide-react";
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
-import { EvidenceChip, Tag } from "@/src/components/ui";
+import { AIThinkingIndicator, AIInsightPanel } from "@/src/components/ui";
+import FoldSend from "@/src/components/ui/FoldSend";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
-
-interface ChatMessage {
-  id: string;
-  sender: "user" | "helix";
-  text: string;
-  timestamp: string;
-  evidenceLine?: string;
-  evidenceSection?: string;
-  suggestedAction?: {
-    label: string;
-    href: string;
-  };
-}
+import { useHelixStore } from "@/src/store/useHelixStore";
 
 export function HelixFullPageView() {
   const profile = useCareerProfileStore((s) => s.profile);
-  const targetRole = profile.targetRole || "AI Systems Engineer";
+  const targetRole = profile.targetRole || "your target role";
   const { analysisResult } = useResumeAIStore();
+  const {
+    messages,
+    isLoading,
+    error,
+    sendMessage,
+    clearConversation,
+  } = useHelixStore();
 
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "msg-welcome",
-      sender: "helix",
-      text: `Hello. I am Helix, your truth-preserving Career Copilot. I have loaded your verified candidate evidence (Target: ${targetRole}, ATS Score: ${analysisResult?.overallScore || 88}%). I only reference verified data from your resume and authenticated job listings. If I don't have certain information, I will tell you directly rather than invent facts. How can I help you today?`,
-      timestamp: "Just now",
-      suggestedAction: {
-        label: "Practice Interview Defense",
-        href: "/interview",
-      },
-    },
-  ]);
-  const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isTyping]);
+  }, [messages, isLoading]);
 
-  const handleSend = (textToSend?: string) => {
+  const handleSend = async (textToSend?: string) => {
     const query = (textToSend || input).trim();
-    if (!query) return;
-
-    const userMsg: ChatMessage = {
-      id: `usr-${Date.now()}`,
-      sender: "user",
-      text: query,
-      timestamp: "Just now",
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    setInput("");
-    setIsTyping(true);
-
-    setTimeout(() => {
-      let botResponse: ChatMessage;
-
-      const lower = query.toLowerCase();
-      if (lower.includes("ats") || lower.includes("resume")) {
-        botResponse = {
-          id: `hlx-${Date.now()}`,
-          sender: "helix",
-          text: `Your resume currently verifies 26 of 28 ATS points (88% diagnostic score). The primary items flagged are: (1) Quantifiable metric missing in project 2, and (2) Cloud deployment evidence. To reach 95%+, add numbers showing latency reductions or throughput achieved.`,
-          timestamp: "Just now",
-          evidenceSection: "Experience · Line 18",
-          evidenceLine: "Built API using FastAPI with Docker",
-          suggestedAction: {
-            label: "Open ATS Report",
-            href: "/resume",
-          },
-        };
-      } else if (lower.includes("interview") || lower.includes("question") || lower.includes("stripe")) {
-        botResponse = {
-          id: `hlx-${Date.now()}`,
-          sender: "helix",
-          text: `For ${targetRole} positions at infrastructure-heavy companies like Stripe, the primary technical filter focuses on architecture defense: handling concurrent requests, database connection pooling, and distributed caching invalidation. Your resume claims FastAPI experience, so interviewers will drill into async event loops vs worker processes.`,
-          timestamp: "Just now",
-          evidenceSection: "Skills & Projects",
-          evidenceLine: "Async pipeline architecture",
-          suggestedAction: {
-            label: "Start Mock Interview Drill",
-            href: "/interview?tab=mock",
-          },
-        };
-      } else {
-        botResponse = {
-          id: `hlx-${Date.now()}`,
-          sender: "helix",
-          text: `Based on your profile target of ${targetRole}, your highest leverage move right now is closing the distributed architecture defense gap. Would you like me to walk you through a sample interview answer grounded in your projects?`,
-          timestamp: "Just now",
-          suggestedAction: {
-            label: "Explore Growth Path",
-            href: "/career?tab=growth-path",
-          },
-        };
-      }
-
-      setMessages((prev) => [...prev, botResponse]);
-      setIsTyping(false);
-    }, 800);
+    if (!query || isLoading) return;
+    if (!textToSend) setInput("");
+    await sendMessage(query, "/helix");
   };
+
+  const quickPrompts = [
+    analysisResult?.overallScore
+      ? `Explain my current ${analysisResult.overallScore}% ATS scan and keyword gaps`
+      : "What are the key requirements for a high-scoring ATS resume?",
+    `Generate interview preparation questions tailored to ${targetRole}`,
+    "How can I strengthen my resume achievements using verified metrics?",
+    "Which skill gaps should I close next based on my current profile?",
+  ];
 
   return (
     <HirevixAppShell
       nextBestActionProps={{
-        actionText: "Helix Copilot is active. You can ask for interview defense drills or resume bullet optimization.",
+        actionText: "Helix Copilot queries the centralized Gemini + Groq AI core with your verified profile context.",
         impactLabel: "Evidence Backed",
-        ctaText: "Practice Drill",
-        ctaHref: "/interview",
+        ctaText: "Analyze Resume",
+        ctaHref: "/resume/analyze",
         module: "career",
       }}
     >
-      <div className="max-w-4xl mx-auto space-y-6 pb-16 text-left">
-        
-        {/* ── Top Header & Verified Context Chips ── */}
-        <section className="p-6 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#6941F5] text-white flex items-center justify-center">
-                <Bot className="w-4 h-4" />
+      <div className="max-w-4xl mx-auto space-y-5 pb-16 text-left">
+        {/* Top Header & Verified Context Chips */}
+        <section className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#5F4A8B] text-[#FEF8D4] flex items-center justify-center shrink-0">
+                <Bot className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="font-serif text-xl text-[#120D2B] font-normal m-0">
+                <h1 className="type-page-heading font-heading text-xl font-bold text-[#28252D] m-0">
                   Helix AI Copilot
                 </h1>
-                <p className="font-sans text-xs text-[#6B6585] m-0">
-                  Evidence-only career advisory. No synthetic claims.
+                <p className="type-body text-xs text-[#575163] m-0 mt-0.5">
+                  Grounded guidance across your resume, ATS score, and career roadmap.
                 </p>
               </div>
             </div>
 
             <button
               type="button"
-              onClick={() => {
-                setMessages([
-                  {
-                    id: "msg-welcome",
-                    sender: "helix",
-                    text: `Conversation cleared. I am grounded in your ${targetRole} roadmap. How can I assist?`,
-                    timestamp: "Just now",
-                  },
-                ]);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5EAF1] text-[#6B6585] hover:text-[#120D2B] hover:bg-[#F4F6F9] text-xs font-sans transition-colors cursor-pointer"
+              onClick={clearConversation}
+              className="type-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] hover:bg-[#F3EEF8] text-xs font-semibold transition-colors cursor-pointer bg-[#FFFFFF]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
             </button>
           </div>
 
-          {/* Context Chips Strip */}
-          <div className="pt-2 border-t border-[#E5EAF1] flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[10px] text-[#6B6585] uppercase font-bold">
+          <div className="pt-3 border-t border-[#E6E1EC] flex flex-wrap items-center gap-2">
+            <span className="type-tech-label font-mono text-[10px] text-[#7E778B] uppercase tracking-[0.08em]">
               Active Context:
             </span>
-            <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2]">
-              Resume ATS: {analysisResult?.overallScore || 88}%
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC]">
+              ATS Score: {analysisResult?.overallScore ? `${analysisResult.overallScore}%` : "Not scanned yet"}
             </span>
-            <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF8FF] text-[#6941F5] border border-[#E9E2FF]">
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#F3EEF8] text-[#49376F] border border-[#D9CEE6]">
               Target: {targetRole}
             </span>
-            <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF8FF] text-[#10B981] border border-[#ECFDF5]">
-              Market: India Tech (₹24L–₹38L)
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#FEF8D4] text-[#4A3D18] border border-[#EDE3AE]">
+              <ShieldCheck className="w-3 h-3" />
+              Zero Fabrication
             </span>
           </div>
         </section>
 
-        {/* ── Conversation Stream ── */}
-        <div className="p-6 rounded-2xl bg-white border border-[#E5EAF1] shadow-2xs space-y-5 min-h-[420px] max-h-[580px] overflow-y-auto">
-          {messages.map((msg) => (
-            <div
-              key={msg.id}
-              className={`flex items-start gap-3 ${
-                msg.sender === "user" ? "justify-end" : "justify-start"
-              }`}
-            >
-              {msg.sender === "helix" && (
-                <div className="w-7 h-7 rounded-lg bg-[#6941F5] text-white flex items-center justify-center shrink-0 mt-0.5">
-                  <Bot className="w-4 h-4" />
-                </div>
-              )}
+        {/* Conversation Stream */}
+        <div className="p-5 sm:p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-5 min-h-[420px] max-h-[580px] overflow-y-auto">
+          {messages.map((msg) => {
+            const isUser = msg.role === "user";
+            const evidenceItems = [
+              ...(msg.evidence?.facts || []),
+              ...(msg.evidence?.inferences || []),
+            ].slice(0, 4);
 
+            return (
               <div
-                className={`max-w-xl rounded-2xl p-4 text-xs sm:text-sm font-sans leading-relaxed space-y-2.5 ${
-                  msg.sender === "user"
-                    ? "bg-[#6941F5] text-white rounded-tr-xs"
-                    : "bg-[#F4F6F9] text-[#120D2B] border border-[#E5EAF1] rounded-tl-xs"
-                }`}
+                key={msg.id}
+                className={`flex items-start gap-3 ${isUser ? "justify-end" : "justify-start"}`}
               >
-                <p className="m-0 whitespace-pre-wrap">{msg.text}</p>
-
-                {/* Evidence Chip Attachment */}
-                {msg.evidenceSection && (
-                  <div className="pt-1 border-t border-[#E5EAF1] flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-[#6B6585] uppercase font-bold">
-                      Grounding:
-                    </span>
-                    <EvidenceChip
-                      source={msg.evidenceSection}
-                      quote={msg.evidenceLine || ""}
-                    />
+                {!isUser && (
+                  <div className="w-8 h-8 rounded-lg bg-[#5F4A8B] text-[#FEF8D4] flex items-center justify-center shrink-0 mt-0.5">
+                    <Bot className="w-4 h-4" />
                   </div>
                 )}
 
-                {/* Suggested Action CTA */}
-                {msg.suggestedAction && (
-                  <div className="pt-2">
-                    <Link
-                      href={msg.suggestedAction.href}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E5EAF1] text-[#17143F] font-sans text-xs font-semibold hover:bg-[#FAF8FF] transition-colors no-underline shadow-2xs"
-                    >
-                      <span>{msg.suggestedAction.label}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                <div className="max-w-xl space-y-2.5">
+                  <div
+                    className={`rounded-2xl p-4 text-xs sm:text-sm font-sans leading-relaxed ${
+                      isUser
+                        ? "bg-[#5F4A8B] text-white rounded-tr-xs"
+                        : "bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC] rounded-tl-xs"
+                    }`}
+                  >
+                    <p className="m-0 whitespace-pre-wrap">{msg.content}</p>
+                  </div>
+
+                  {!isUser && evidenceItems.length > 0 && (
+                    <AIInsightPanel
+                      title="Evidence & Context Grounding"
+                      badge={msg.intent || "Grounded"}
+                      status="verified"
+                      summary={msg.evidence?.recommendations?.[0] || "Response calibrated against your current session context."}
+                      evidence={evidenceItems}
+                    />
+                  )}
+
+                  {!isUser && msg.action_links && msg.action_links.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {msg.action_links.map((act) => (
+                        <Link
+                          key={`${msg.id}-${act.href}`}
+                          href={act.href}
+                          className="type-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 text-[#28252D] hover:text-[#49376F] font-sans text-xs font-semibold transition-colors no-underline"
+                        >
+                          <span>{act.label}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {isUser && (
+                  <div className="w-8 h-8 rounded-lg bg-[#28252D] text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <User className="w-4 h-4" />
                   </div>
                 )}
               </div>
+            );
+          })}
 
-              {msg.sender === "user" && (
-                <div className="w-7 h-7 rounded-lg bg-[#6B6585] text-white flex items-center justify-center shrink-0 mt-0.5">
-                  <User className="w-4 h-4" />
-                </div>
-              )}
+          {isLoading && (
+            <div className="flex items-center">
+              <AIThinkingIndicator label="Helix is reasoning over your verified profile" provider="AI Core" />
             </div>
-          ))}
+          )}
 
-          {isTyping && (
-            <div className="flex items-center gap-2 text-xs font-mono text-[#6B6585]">
-              <span className="w-2 h-2 rounded-full bg-[#6941F5] animate-pulse" />
-              <span>Helix is reasoning over candidate profile...</span>
+          {error && (
+            <div className="flex items-center gap-2 rounded-xl border border-[#F0D0D0] bg-[#FCEEEE] px-3.5 py-2.5 text-xs text-[#B34040]">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
             </div>
           )}
 
           <div ref={messagesEndRef} />
         </div>
 
-        {/* ── Prompt Input & Suggestions ── */}
+        {/* Prompt Input & Suggestions */}
         <section className="space-y-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="relative"
+            className="flex items-center gap-2"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              disabled={isLoading}
               placeholder="Ask Helix about your resume gaps, interview questions, or next best step..."
-              className="w-full px-4 py-3.5 pr-14 rounded-2xl bg-white border border-[#E5EAF1] text-xs sm:text-sm font-sans text-[#120D2B] placeholder:text-[#6B6585] shadow-2xs focus:outline-none focus:border-[#3D66A8] focus:ring-2 focus:ring-[#3D66A8]/20 transition"
+              className="flex-1 px-4 py-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs sm:text-sm font-sans text-[#28252D] placeholder:text-[#7E778B] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/20 transition"
             />
-            <button
-              type="submit"
-              disabled={!input.trim()}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white disabled:opacity-40 transition cursor-pointer border-none shadow-xs"
-              title="Send message"
-            >
-              <Send className="w-4 h-4" />
-            </button>
+            <FoldSend
+              onSend={async () => {
+                await handleSend();
+              }}
+              disabled={!input.trim() || isLoading}
+              label="Send"
+              pendingLabel="Sending"
+              successLabel="Sent"
+              retryLabel="Try again"
+              background="#5F4A8B"
+              color="#FFFFFF"
+              successColor="#8cd8b6"
+              errorColor="#f29b91"
+              width={118}
+              height={46}
+              radius={14}
+              foldDuration={380}
+              flightDuration={460}
+              resetDelay={900}
+              className="type-button shrink-0"
+            />
           </form>
 
-          {/* Quick Prompts */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-sans text-[#6B6585]">Suggested prompts:</span>
-            {[
-              "Why is my ATS score 88 instead of 95?",
-              "What questions will Stripe ask for AI Systems role?",
-              "Help me phrase my Docker project using STAR metrics",
-              "Which skill gap should I prioritize next?",
-            ].map((p, pi) => (
+            <span className="text-[11px] font-sans text-[#7E778B]">Suggested prompts:</span>
+            {quickPrompts.map((p) => (
               <button
-                key={pi}
+                key={p}
                 type="button"
+                disabled={isLoading}
                 onClick={() => handleSend(p)}
-                className="px-2.5 py-1 rounded-lg bg-white border border-[#E5EAF1] hover:bg-[#FAF8FF] hover:border-[#CFD7E2] text-[11px] font-sans font-medium text-[#6B6585] hover:text-[#6941F5] transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#D9CEE6] hover:bg-[#F3EEF8] text-[11px] font-sans font-medium text-[#575163] hover:text-[#49376F] transition-colors cursor-pointer"
               >
                 {p}
               </button>
             ))}
           </div>
         </section>
-
       </div>
     </HirevixAppShell>
   );

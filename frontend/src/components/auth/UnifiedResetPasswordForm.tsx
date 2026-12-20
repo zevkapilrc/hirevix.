@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -73,10 +73,10 @@ export function UnifiedResetPasswordForm() {
   const strength = getStrength(password);
   const strengthLabels = ["Too Short", "Minimum", "Fair", "Good", "Strong"];
   const strengthColors = [
-    "bg-[#E9E2FF]",
+    "bg-[#E8DFF0]",
     "bg-[#DC2626]",
     "bg-[#F59E0B]",
-    "bg-[#6941F5]",
+    "bg-[#5F4A8B]",
     "bg-[#10B981]",
   ];
 
@@ -125,26 +125,26 @@ export function UnifiedResetPasswordForm() {
   };
 
   return (
-    <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-xs p-6 sm:p-8 space-y-6 text-left">
+    <div className="w-full bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] shadow-xs p-6 sm:p-8 space-y-6 text-left">
       {/* ── HEADER ── */}
       <div className="space-y-1.5 text-center sm:text-left">
-        <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#17143F] m-0 font-satoshi">
+        <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#28252D] m-0 font-satoshi">
           {submitted ? "Password Updated." : "Set New Password."}
         </h2>
-        <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed font-sans">
+        <p className="text-xs sm:text-sm text-[#575163] m-0 leading-relaxed font-sans">
           {submitted
             ? "Your account password has been successfully reset."
             : userEmail
             ? `Updating credentials for ${userEmail}`
-            : "Choose a strong password to secure your Hyrevix account."}
+            : "Choose a strong password to secure your Hirevix. account."}
         </p>
       </div>
 
       {/* ── LOADING TOKEN STATE ── */}
       {verifyingCode && (
         <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
-          <div className="w-6 h-6 rounded-full border-2 border-[#E9E2FF] border-t-[#6941F5] animate-spin" />
-          <p className="text-xs text-[#51607A] m-0">Verifying secure recovery token...</p>
+          <div className="w-6 h-6 rounded-full border-2 border-[#E6E1EC] border-t-[#5F4A8B] animate-spin" />
+          <p className="text-xs text-[#575163] m-0">Verifying secure recovery token...</p>
         </div>
       )}
 
@@ -161,14 +161,14 @@ export function UnifiedResetPasswordForm() {
           <div className="space-y-2.5">
             <Link
               href="/forgot-password"
-              className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
             >
               <span>Request New Recovery Link</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/login"
-              className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Sign In</span>
@@ -180,15 +180,15 @@ export function UnifiedResetPasswordForm() {
       {/* ── SUCCESS STATE ── */}
       {submitted && (
         <div className="space-y-5 animate-in fade-in duration-200">
-          <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-white border border-[#E9E2FF] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
               <CheckCircle2 className="w-6 h-6 text-[#10B981]" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-bold text-[#17143F]">
+              <div className="text-xs font-bold text-[#28252D]">
                 Security Credentials Synchronized
               </div>
-              <p className="text-[11px] text-[#51607A] m-0">
+              <p className="text-[11px] text-[#575163] m-0">
                 You can now sign in using your new password.
               </p>
             </div>
@@ -196,7 +196,7 @@ export function UnifiedResetPasswordForm() {
 
           <Link
             href="/login"
-            className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
           >
             <span>Proceed to Sign In</span>
             <ArrowRight className="w-4 h-4" />
@@ -218,13 +218,13 @@ export function UnifiedResetPasswordForm() {
           <div className="space-y-1">
             <label
               htmlFor="reset-password"
-              className="block text-xs font-semibold text-[#17143F]"
+              className="block text-xs font-semibold text-[#28252D]"
             >
               New Password
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
-                <Lock className="w-4 h-4 text-[#8E9CB2]" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#575163]">
+                <Lock className="w-4 h-4 text-[#7E778B]" />
               </div>
               <input
                 id="reset-password"
@@ -238,16 +238,16 @@ export function UnifiedResetPasswordForm() {
                 }}
                 placeholder="••••••••••••"
                 disabled={loading}
-                className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-white border ${
+                className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#FFFFFF] border ${
                   fieldErrors.password
                     ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
-                    : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
-                } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+                    : "border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-[#5F4A8B]/20"
+                } text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] transition-all outline-hidden focus:ring-3`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#8E9CB2] hover:text-[#17143F] transition-colors"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#7E778B] hover:text-[#28252D] transition-colors"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -258,15 +258,15 @@ export function UnifiedResetPasswordForm() {
             {password && (
               <div className="pt-1.5 space-y-1">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-[#51607A]">Strength</span>
-                  <span className="font-semibold text-[#17143F]">{strengthLabels[strength]}</span>
+                  <span className="text-[#575163]">Strength</span>
+                  <span className="font-semibold text-[#28252D]">{strengthLabels[strength]}</span>
                 </div>
                 <div className="grid grid-cols-4 gap-1.5 h-1">
                   {[1, 2, 3, 4].map((step) => (
                     <div
                       key={step}
                       className={`h-full rounded-full transition-all duration-300 ${
-                        strength >= step ? strengthColors[strength] : "bg-[#F0ECFF]"
+                        strength >= step ? strengthColors[strength] : "bg-[#E8DFF0]"
                       }`}
                     />
                   ))}
@@ -283,13 +283,13 @@ export function UnifiedResetPasswordForm() {
           <div className="space-y-1">
             <label
               htmlFor="reset-confirm-password"
-              className="block text-xs font-semibold text-[#17143F]"
+              className="block text-xs font-semibold text-[#28252D]"
             >
               Confirm New Password
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
-                <Lock className="w-4 h-4 text-[#8E9CB2]" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#575163]">
+                <Lock className="w-4 h-4 text-[#7E778B]" />
               </div>
               <input
                 id="reset-confirm-password"
@@ -303,16 +303,16 @@ export function UnifiedResetPasswordForm() {
                 }}
                 placeholder="••••••••••••"
                 disabled={loading}
-                className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-white border ${
+                className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#FFFFFF] border ${
                   fieldErrors.confirmPassword
                     ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
-                    : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
-                } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+                    : "border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-[#5F4A8B]/20"
+                } text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] transition-all outline-hidden focus:ring-3`}
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#8E9CB2] hover:text-[#17143F] transition-colors"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#7E778B] hover:text-[#28252D] transition-colors"
                 aria-label={showConfirmPassword ? "Hide password" : "Show password"}
               >
                 {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -326,7 +326,7 @@ export function UnifiedResetPasswordForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md focus:outline-hidden focus:ring-3 focus:ring-[#6941F5]/30"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md focus:outline-hidden focus:ring-3 focus:ring-[#5F4A8B]/30"
           >
             {loading ? (
               <>
@@ -344,7 +344,7 @@ export function UnifiedResetPasswordForm() {
       )}
 
       {/* ── SECURITY GUARANTEE FOOTER ── */}
-      <div className="pt-3 border-t border-[#F0ECFF] flex items-center justify-center gap-2 text-[11px] text-[#8E9CB2]">
+      <div className="pt-3 border-t border-[#E8DFF0] flex items-center justify-center gap-2 text-[11px] text-[#7E778B]">
         <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
         <span>End-to-end encrypted password transmission</span>
       </div>

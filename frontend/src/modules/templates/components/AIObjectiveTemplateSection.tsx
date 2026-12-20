@@ -263,7 +263,7 @@ export function AIObjectiveTemplateSection() {
       {/* ── TOP INTERACTIVE OBJECTIVE WORKSPACE ── */}
       <div className="rounded-2xl border border-[#E4E2DE] bg-[#FFFFFF] shadow-sm overflow-hidden">
         {/* Workspace Header */}
-        <div className="bg-[#FAF9F7] border-b border-[#E4E2DE] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-[#FFFFFF] border-b border-[#E4E2DE] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#3B5998] to-[#6352B8] text-white flex items-center justify-center shadow-md">
               <Target size={20} className="animate-pulse" />
@@ -288,7 +288,7 @@ export function AIObjectiveTemplateSection() {
             <button
               onClick={() => setObjectiveMode("manual")}
               className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all border-none flex items-center gap-1.5 ${
-                objectiveMode === "manual" ? "bg-white text-[#3B5998] shadow-2xs font-bold" : "text-[#5F5F5F] bg-transparent hover:text-[#171717]"
+                objectiveMode === "manual" ? "bg-[#FFFFFF] text-[#3B5998] shadow-2xs font-bold" : "text-[#5F5F5F] bg-transparent hover:text-[#171717]"
               }`}
             >
               <GraduationCap size={13} />
@@ -298,7 +298,7 @@ export function AIObjectiveTemplateSection() {
             <button
               onClick={() => setObjectiveMode("resume_jd")}
               className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all border-none flex items-center gap-1.5 ${
-                objectiveMode === "resume_jd" ? "bg-white text-[#17143F] shadow-2xs font-bold" : "text-[#5F5F5F] bg-transparent hover:text-[#171717]"
+                objectiveMode === "resume_jd" ? "bg-[#FFFFFF] text-[#17143F] shadow-2xs font-bold" : "text-[#5F5F5F] bg-transparent hover:text-[#171717]"
               }`}
             >
               <Target size={13} className="text-[#17143F]" />
@@ -311,7 +311,7 @@ export function AIObjectiveTemplateSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[480px]">
           
           {/* ── LEFT COLUMN: INPUT CONTROLS (7 Cols) ── */}
-          <div className="lg:col-span-7 p-6 space-y-4 border-r border-[#E4E2DE] bg-white">
+          <div className="lg:col-span-7 p-6 space-y-4 border-r border-[#E4E2DE] bg-[#FFFFFF]">
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -321,7 +321,7 @@ export function AIObjectiveTemplateSection() {
                 <select
                   value={careerField}
                   onChange={(e) => setCareerField(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] bg-white outline-none focus:border-[#3B5998]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs text-[#171717] bg-[#FFFFFF] outline-none focus:border-[#3B5998]"
                 >
                   {CAREER_FIELDS.map((f) => (
                     <option key={f} value={f}>
@@ -366,7 +366,7 @@ export function AIObjectiveTemplateSection() {
                 <select
                   value={experienceLevel}
                   onChange={(e) => setExperienceLevel(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs bg-white outline-none focus:border-[#3B5998]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#D5D2CD] text-xs bg-[#FFFFFF] outline-none focus:border-[#3B5998]"
                 >
                   <option value="Fresher">Fresher / Graduate (0 yrs)</option>
                   <option value="Intern">Intern / Entry-Level (0-1 yr)</option>
@@ -463,7 +463,7 @@ export function AIObjectiveTemplateSection() {
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
                   placeholder="Paste the job description from LinkedIn/Indeed to align this objective specifically to their requirements..."
-                  className="w-full p-3 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#F8FAFC]"
+                  className="w-full p-3 rounded-xl border border-[#E7E3F5] text-xs text-[#171717] bg-[#FFFFFF]"
                 />
               </div>
             )}
@@ -492,23 +492,23 @@ export function AIObjectiveTemplateSection() {
           </div>
 
           {/* ── RIGHT COLUMN: LIVE OUTPUT & ACTION SUITE (5 Cols) ── */}
-          <div className="lg:col-span-5 p-6 bg-[#FAF9F7] flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-5 p-6 bg-[#FFFFFF] flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-[#5F5F5F] uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkle size={13} className="text-[#3B5998]" />
                   <span>AI-Generated Career Objective</span>
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] text-[10.5px] font-bold">
                   <ShieldCheck size={12} />
                   <span>{generatedResult.atsScore}% ATS Match</span>
                 </span>
               </div>
 
               {/* Output Box */}
-              <div className="rounded-2xl border border-[#E4E2DE] bg-white p-4 sm:p-5 shadow-2xs relative min-h-[190px] flex flex-col justify-between">
+              <div className="rounded-2xl border border-[#E4E2DE] bg-[#FFFFFF] p-4 sm:p-5 shadow-2xs relative min-h-[190px] flex flex-col justify-between">
                 {isGenerating && (
-                  <div className="absolute inset-0 bg-white/80 backdrop-blur-xs rounded-2xl flex flex-col items-center justify-center gap-2 z-10">
+                  <div className="absolute inset-0 bg-[#FFFFFF]/80 backdrop-blur-xs rounded-2xl flex flex-col items-center justify-center gap-2 z-10">
                     <RefreshCw size={24} className="text-[#3B5998] animate-spin" />
                     <span className="text-xs font-bold text-[#171717]">Synthesizing role-aligned objective...</span>
                   </div>
@@ -536,7 +536,7 @@ export function AIObjectiveTemplateSection() {
                       {generatedResult.targetKeywords.map((kw) => (
                         <span
                           key={kw}
-                          className="px-2 py-0.5 rounded-md bg-[#FAF9F7] text-[#475569] text-[10px] font-medium border border-[#E7E3F5]"
+                          className="px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#575163] text-[10px] font-medium border border-[#E7E3F5]"
                         >
                           ✓ {kw}
                         </span>
@@ -548,15 +548,15 @@ export function AIObjectiveTemplateSection() {
 
               {/* Stats Bar */}
               <div className="grid grid-cols-3 gap-2 text-center text-[10.5px] font-mono text-[#5F5F5F]">
-                <div className="p-2 rounded-lg bg-white border border-[#E4E2DE]">
+                <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E2DE]">
                   <div className="font-bold text-[#171717]">{generatedResult.wordCount}</div>
                   <div className="text-[#94A3B8]">Words</div>
                 </div>
-                <div className="p-2 rounded-lg bg-white border border-[#E4E2DE]">
+                <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E2DE]">
                   <div className="font-bold text-[#171717]">{generatedResult.characterCount}</div>
                   <div className="text-[#94A3B8]">Characters</div>
                 </div>
-                <div className="p-2 rounded-lg bg-white border border-[#E4E2DE]">
+                <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E4E2DE]">
                   <div className="font-bold text-[#171717]">~{generatedResult.readingTimeSeconds}s</div>
                   <div className="text-[#94A3B8]">Read Time</div>
                 </div>
@@ -573,7 +573,7 @@ export function AIObjectiveTemplateSection() {
                     type="button"
                     disabled={isGenerating}
                     onClick={() => handleGenerate("regenerate")}
-                    className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                    className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                   >
                     <RefreshCw size={12} className={activeAction === "regenerate" ? "animate-spin text-[#3B5998]" : "text-[#3B5998]"} />
                     <span>Regenerate</span>
@@ -583,7 +583,7 @@ export function AIObjectiveTemplateSection() {
                     type="button"
                     disabled={isGenerating}
                     onClick={() => handleGenerate("shorten")}
-                    className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                    className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                   >
                     <Scissors size={12} className="text-amber-600" />
                     <span>Make Concise</span>
@@ -593,7 +593,7 @@ export function AIObjectiveTemplateSection() {
                     type="button"
                     disabled={isGenerating}
                     onClick={() => handleGenerate("ats-optimize")}
-                    className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                    className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                   >
                     <ShieldCheck size={12} className="text-emerald-600" />
                     <span>ATS Optimize</span>
@@ -603,7 +603,7 @@ export function AIObjectiveTemplateSection() {
                     type="button"
                     disabled={isGenerating}
                     onClick={() => handleGenerate("change-tone", "Enthusiastic")}
-                    className="p-2 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                    className="p-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-[11px] font-semibold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                   >
                     <Wand2 size={12} className="text-purple-600" />
                     <span>Change Tone</span>
@@ -617,12 +617,12 @@ export function AIObjectiveTemplateSection() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#D5D2CD] text-xs font-bold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                className="flex-1 py-2.5 px-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#D5D2CD] text-xs font-bold text-[#171717] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
               >
                 {copied ? (
                   <>
                     <Check size={14} className="text-emerald-600" />
-                    <span className="text-emerald-700">Copied!</span>
+                    <span className="text-[#287A55]">Copied!</span>
                   </>
                 ) : (
                   <>
@@ -675,12 +675,12 @@ export function AIObjectiveTemplateSection() {
           {OBJECTIVE_PRESET_TEMPLATES.map((tmpl) => (
             <div
               key={tmpl.id}
-              className="p-5 rounded-2xl bg-white border border-[#E4E2DE] hover:border-[#3B5998]/40 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group space-y-3"
+              className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E4E2DE] hover:border-[#3B5998]/40 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group space-y-3"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#171717]">{tmpl.role}</span>
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-[10px] font-bold text-[#287A55] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6]">
                     {tmpl.atsScore}% ATS
                   </span>
                 </div>
@@ -698,7 +698,7 @@ export function AIObjectiveTemplateSection() {
                 <button
                   type="button"
                   onClick={() => handleLoadPreset(tmpl)}
-                  className="flex-1 py-1.5 rounded-lg bg-[#FAF9F7] hover:bg-[#E3E8F8] text-[#3B5998] text-xs font-bold border border-[#E4E2DE] hover:border-[#3B5998]/30 cursor-pointer transition-colors flex items-center justify-center gap-1"
+                  className="flex-1 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#E3E8F8] text-[#3B5998] text-xs font-bold border border-[#E4E2DE] hover:border-[#3B5998]/30 cursor-pointer transition-colors flex items-center justify-center gap-1"
                 >
                   <Wand2 size={12} />
                   <span>Load in Studio</span>
@@ -710,7 +710,7 @@ export function AIObjectiveTemplateSection() {
                     navigator.clipboard.writeText(tmpl.text);
                     alert(`Copied "${tmpl.role}" objective to clipboard!`);
                   }}
-                  className="p-1.5 rounded-lg bg-white hover:bg-[#F6F5F2] text-[#5F5F5F] border border-[#E4E2DE] cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#F6F5F2] text-[#5F5F5F] border border-[#E4E2DE] cursor-pointer"
                   title="Copy Text"
                 >
                   <Copy size={13} />

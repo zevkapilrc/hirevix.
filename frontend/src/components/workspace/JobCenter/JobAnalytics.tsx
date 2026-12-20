@@ -1,156 +1,113 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { Briefcase, BookmarkCheck, TrendingUp, Zap } from "lucide-react";
+import { useSavedJobsStore } from "@/src/store/useSavedJobsStore";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
-  LineChart, Line, AreaChart, Area, CartesianGrid, Cell
-} from "recharts";
-import { TrendingUp, Target, Zap, BarChart3, ArrowUpRight } from "lucide-react";
-
-const funnelData = [
-  { stage: "Applied", count: 24, pct: 100, color: "#818CF8" },
-  { stage: "Viewed",  count: 18, pct: 75,  color: "#38BDF8" },
-  { stage: "Screened",count: 9,  pct: 37,  color: "#FBBF24" },
-  { stage: "Interview",count: 5, pct: 21,  color: "#34D399" },
-  { stage: "Offer",   count: 2,  pct: 8,   color: "#F472B6" },
-];
-
-const weeklyData = [
-  { week: "Wk 1", applied: 3, responses: 1, interviews: 0 },
-  { week: "Wk 2", applied: 5, responses: 3, interviews: 1 },
-  { week: "Wk 3", applied: 8, responses: 4, interviews: 2 },
-  { week: "Wk 4", applied: 8, responses: 10, interviews: 2 },
-];
-
-const salaryData = [
-  { role: "Frontend Dev", avg: 120 },
-  { role: "Full Stack", avg: 145 },
-  { role: "Backend", avg: 135 },
-  { role: "AI/ML", avg: 200 },
-  { role: "DevOps", avg: 130 },
-];
-
-const CUSTOM_TOOLTIP_STYLE = {
-  background: "#0C0C14",
-  border: "1px solid rgba(255,255,255,0.08)",
-  borderRadius: 10,
-  fontSize: 11,
-  color: "#fff",
-};
+  VisualizationCard,
+  ChartHeader,
+  PremiumBarChart,
+  HIREVIX_VIZ_PALETTE,
+} from "@/src/components/visualizations";
 
 export function JobAnalytics() {
+  const savedJobsMap = useSavedJobsStore((s) => s.savedJobs);
+  const records = Object.values(savedJobsMap || {});
+
+  const statusCounts = records.reduce(
+    (acc, item: any) => {
+      const status = String(item?.status || "saved").toLowerCase();
+      if (status.includes("offer")) acc.offer += 1;
+      else if (status.includes("interview")) acc.interview += 1;
+      else if (status.includes("applied") || status.includes("submitted")) acc.applied += 1;
+      else acc.saved += 1;
+      return acc;
+    },
+    { saved: 0, applied: 0, interview: 0, offer: 0 }
+  );
+
+  const totalTracked = records.length;
+  const scoredRecords = records.filter((r: any) => typeof r?.matchScore === "number");
+  const avgMatchScore =
+    scoredRecords.length > 0
+      ? Math.round(
+          scoredRecords.reduce((sum: number, r: any) => sum + Number(r.matchScore || 0), 0) /
+            scoredRecords.length
+        )
+      : null;
+
   const stats = [
-    { label: "Applications",    value: "24",  change: "+8",  icon: Target,    color: "#818CF8" },
-    { label: "Active Applications", value: "14", change: "+3", icon: BarChart3, color: "#34D399" },
-    { label: "Interview Rate",  value: "21%", change: "+4%",  icon: TrendingUp,color: "#FBBF24" },
-    { label: "Avg Match Score", value: "84%", change: "+3%",  icon: Zap,       color: "#3D66A8" },
+    { label: "Saved & Tracked", value: String(totalTracked), icon: BookmarkCheck },
+    { label: "Applied", value: String(statusCounts.applied + statusCounts.interview + statusCounts.offer), icon: Briefcase },
+    { label: "Active Interviews", value: String(statusCounts.interview), icon: TrendingUp },
+    {
+      label: "Avg Match Score",
+      value: avgMatchScore !== null ? `${avgMatchScore}%` : "—",
+      icon: Zap,
+    },
   ];
 
+  const funnelBars =
+    totalTracked > 0
+      ? [
+          { label: "Saved / Shortlisted", value: totalTracked, color: HIREVIX_VIZ_PALETTE.primary },
+          {
+            label: "Submitted Applications",
+            value: statusCounts.applied + statusCounts.interview + statusCounts.offer,
+            color: HIREVIX_VIZ_PALETTE.cobalt,
+          },
+          {
+            label: "Interviews",
+            value: statusCounts.interview + statusCounts.offer,
+            color: HIREVIX_VIZ_PALETTE.teal,
+          },
+          { label: "Offers", value: statusCounts.offer, color: HIREVIX_VIZ_PALETTE.amber },
+        ]
+      : [];
+
   return (
-    <div className="p-6 space-y-6">
-      {/* KPI row */}
-      <div className="grid grid-cols-4 gap-4">
-        {stats.map((s, i) => {
+    <div className="p-4 sm:p-6 space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map((s) => {
           const Icon = s.icon;
           return (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.07 }}
-              className="rounded-2xl bg-[#0A0A12] border border-white/[0.06] p-4"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div
-                  className="w-8 h-8 rounded-xl flex items-center justify-center"
-                  style={{ background: `${s.color}18`, border: `1px solid ${s.color}30` }}
-                >
-                  <Icon size={14} style={{ color: s.color }} />
-                </div>
-                <div className="flex items-center gap-0.5 text-[10px] font-bold text-emerald-400">
-                  <ArrowUpRight size={10} />
-                  {s.change}
+            <VisualizationCard key={s.label} className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="type-tech-label font-mono text-[10px] uppercase tracking-[0.08em] text-[#7E778B]">
+                  {s.label}
+                </span>
+                <div className="w-7 h-7 rounded-lg bg-[#ECF4F1] border border-[#C5DBD2] flex items-center justify-center text-[#5F4A8B]">
+                  <Icon size={13} />
                 </div>
               </div>
-              <div className="text-[24px] font-black text-white leading-none">{s.value}</div>
-              <div className="text-[10px] text-white/35 mt-1 font-medium">{s.label}</div>
-            </motion.div>
+              <div
+                data-numeric="true"
+                data-typography-role="dashboard-number"
+                className="type-dashboard-number font-sans text-2xl sm:text-3xl font-semibold tabular-nums text-[#28252D] leading-none"
+              >
+                {s.value}
+              </div>
+            </VisualizationCard>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        {/* Application Funnel */}
-        <div className="rounded-2xl bg-[#0A0A12] border border-white/[0.06] p-5">
-          <h3 className="text-[12px] font-bold text-white/70 mb-4 uppercase tracking-wider">Application Funnel</h3>
-          <div className="space-y-2.5">
-            {funnelData.map((item, i) => (
-              <div key={item.stage}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] text-white/50 font-medium">{item.stage}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-white/70">{item.count}</span>
-                    <span className="text-[9px] text-white/30">{item.pct}%</span>
-                  </div>
-                </div>
-                <div className="h-1.5 bg-white/[0.04] rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full"
-                    style={{ backgroundColor: item.color }}
-                    initial={{ width: 0 }}
-                    animate={{ width: `${item.pct}%` }}
-                    transition={{ delay: i * 0.1 + 0.3, duration: 0.8, ease: "easeOut" }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Weekly trend */}
-        <div className="rounded-2xl bg-[#0A0A12] border border-white/[0.06] p-5">
-          <h3 className="text-[12px] font-bold text-white/70 mb-4 uppercase tracking-wider">Weekly Activity</h3>
-          <ResponsiveContainer width="100%" height={160}>
-            <AreaChart data={weeklyData}>
-              <defs>
-                <linearGradient id="appliedGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#818CF8" stopOpacity={0.3} />
-                  <stop offset="100%" stopColor="#818CF8" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="responseGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#34D399" stopOpacity={0.3} />
-                  <stop offset="100%" stopColor="#34D399" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="2 4" stroke="rgba(255,255,255,0.03)" />
-              <XAxis dataKey="week" tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={CUSTOM_TOOLTIP_STYLE} cursor={{ stroke: "rgba(255,255,255,0.05)" }} />
-              <Area type="monotone" dataKey="applied" stroke="#818CF8" strokeWidth={2} fill="url(#appliedGrad)" name="Applied" />
-              <Area type="monotone" dataKey="responses" stroke="#34D399" strokeWidth={2} fill="url(#responseGrad)" name="Responses" />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Salary by role */}
-      <div className="rounded-2xl bg-[#0A0A12] border border-white/[0.06] p-5">
-        <h3 className="text-[12px] font-bold text-white/70 mb-4 uppercase tracking-wider">Avg Salary by Target Role ($k)</h3>
-        <ResponsiveContainer width="100%" height={140}>
-          <BarChart data={salaryData} barSize={32}>
-            <CartesianGrid strokeDasharray="2 4" stroke="rgba(255,255,255,0.03)" vertical={false} />
-            <XAxis dataKey="role" tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fontSize: 9, fill: "rgba(255,255,255,0.3)" }} axisLine={false} tickLine={false} domain={[0, 250]} />
-            <Tooltip contentStyle={CUSTOM_TOOLTIP_STYLE} cursor={{ fill: "rgba(255,255,255,0.02)" }} />
-            <Bar dataKey="avg" radius={[6, 6, 0, 0]}>
-              {salaryData.map((_, i) => (
-                <Cell key={i} fill={["#818CF8","#38BDF8","#34D399","#FBBF24","#F472B6"][i]} fillOpacity={0.85} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+      <VisualizationCard ariaLabel="Application Conversion Funnel">
+        <ChartHeader
+          eyebrow="JOB PIPELINE TELEMETRY"
+          title="Application Conversion Funnel"
+          subtitle="Live stage counts derived from your tracked and applied roles."
+          provenance="Verified Evidence"
+        />
+        <PremiumBarChart
+          data={funnelBars}
+          layout="horizontal"
+          primaryLabel="Roles"
+          emptyTitle="No jobs tracked yet"
+          emptyDescription="Save or apply to roles in Job Match to visualize your real pipeline conversion funnel."
+          height={180}
+        />
+      </VisualizationCard>
     </div>
   );
 }

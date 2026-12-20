@@ -33,6 +33,13 @@ from .jsearch_service import jsearch_service
 from .active_jobs_service import active_jobs_service
 from .job_deduplication_engine import job_deduplication_engine
 from .india_geography_resolver import india_geography_resolver, ALL_INDIAN_STATES_AND_UTS
+from .job_persistence_service import (
+    upsert_jobs_to_db,
+    expire_stale_jobs,
+    query_jobs_from_db,
+    get_jobs_stats_from_db,
+)
+from app.services.scheduler_service import start_task_run, finish_task_run
 
 
 # ── BROAD SEED CATEGORIES FOR EMPTY/GENERAL QUERIES ──────────────────
@@ -172,10 +179,51 @@ DISCOVERY_CATEGORIES: Dict[str, Dict[str, Any]] = {
 }
 
 
+INDIA_POOL_SEEDS: List[Tuple[str, int]] = [
+    ("Software Engineer", 1),
+    ("Software Engineer", 2),
+    ("Developer", 1),
+    ("Developer", 2),
+    ("Machine Learning AI Engineer", 1),
+    ("Data Scientist", 1),
+    ("Data Analyst", 1),
+    ("Data Engineer", 1),
+    ("Python Developer", 1),
+    ("Java Developer", 1),
+    ("Full Stack Developer", 1),
+    ("Frontend React Developer", 1),
+    ("Backend Engineer", 1),
+    ("DevOps Cloud Engineer", 1),
+    ("Cybersecurity Engineer", 1),
+    ("UI UX Designer", 1),
+    ("Product Manager", 1),
+    ("Business Analyst", 1),
+    ("Finance Accountant", 1),
+    ("Digital Marketing", 1),
+    ("Sales Executive", 1),
+    ("HR Recruiter", 1),
+    ("Operations Supply Chain", 1),
+    ("Customer Support", 1),
+    ("Embedded Electronics Engineer", 1),
+    ("Mechanical Engineer", 1),
+    ("Civil Electrical Engineer", 1),
+    ("Healthcare Nurse Pharma", 1),
+    ("Biotechnology Research", 1),
+    ("Legal Compliance", 1),
+    ("Education Teacher", 1),
+    ("Consultant", 1),
+]
+
+
 class JobAggregationService:
     def __init__(self):
         self._cache: Dict[str, Tuple[float, List[NormalizedJob], Dict[str, Any]]] = {}
         self.cache_ttl_seconds = 300  # 5-minute TTL
+        self._india_pool_jobs: List[NormalizedJob] = []
+        self._india_pool_ts: float = 0.0
+        self._india_pool_ttl: int = 10800  # 3-hour refreshed India pool
+        self._india_pool_lock: Optional[asyncio.Lock] = None
+        self._bg_sync_task: Optional[asyncio.Task] = None
 
         # Active providers list (ordered by priority & yield)
         self.providers: List[BaseJobProvider] = [
@@ -238,6 +286,137 @@ class JobAggregationService:
 
         return [query, f"{query} Specialist"]
 
+    async def ensure_india_pool(self, force: bool = False, trigger: str = "scheduler") -> List[NormalizedJob]:
+        """Populate and persist the deduplicated multi-domain India + Remote job pool (500+ real jobs)."""
+        now = time.time()
+        if not force and self._india_pool_jobs and (now - self._india_pool_ts < self._india_pool_ttl):
+            return self._india_pool_jobs
+
+        if self._india_pool_lock is None:
+            self._india_pool_lock = asyncio.Lock()
+
+        async with self._india_pool_lock:
+            now = time.time()
+            if not force and self._india_pool_jobs and (now - self._india_pool_ts < self._india_pool_ttl):
+                return self._india_pool_jobs
+
+            task_id = start_task_run("jobs_sync", trigger=trigger, next_interval_hours=6)
+            errors: List[str] = []
+
+            async def _safe_fetch(coro, label: str):
+                try:
+                    return await asyncio.wait_for(coro, timeout=14.0)
+                except asyncio.TimeoutError:
+                    errors.append(f"{label}: timeout")
+                    return []
+                except Exception as exc:
+                    errors.append(f"{label}: {str(exc)[:120]}")
+                    return []
+
+            coroutines: List[Tuple[str, Any]] = []
+            if adzuna_service.is_configured:
+                for seed_q, seed_page in INDIA_POOL_SEEDS:
+                    coroutines.append((
+                        f"adzuna:{seed_q}:p{seed_page}",
+                        adzuna_service.fetch_jobs(
+                            query=seed_q,
+                            location="",
+                            country="India",
+                            page=seed_page,
+                            limit=50,
+                        ),
+                    ))
+            if arbeitnow_service.is_configured:
+                coroutines.append((
+                    "arbeitnow:global",
+                    arbeitnow_service.fetch_jobs(query="Engineer", location="Worldwide", country="Worldwide", page=1, limit=50),
+                ))
+            if remotive_service.is_configured:
+                coroutines.append((
+                    "remotive:global",
+                    remotive_service.fetch_jobs(query="Software", location="Worldwide", country="Worldwide", page=1, limit=50),
+                ))
+            if jobicy_service.is_configured:
+                coroutines.append((
+                    "jobicy:global",
+                    jobicy_service.fetch_jobs(query="Engineer", location="Worldwide", country="Worldwide", page=1, limit=50),
+                ))
+            if jsearch_service.is_configured:
+                coroutines.append((
+                    "jsearch:india",
+                    jsearch_service.fetch_jobs(query="Software Engineer", location="India", country="India", page=1, limit=20),
+                ))
+
+            if not coroutines:
+                finish_task_run(task_id, status="skipped", errors=["No job providers configured"])
+                return self._india_pool_jobs
+
+            collected: List[NormalizedJob] = []
+            batch_size = 6
+            for i in range(0, len(coroutines), batch_size):
+                batch = coroutines[i : i + batch_size]
+                batch_results = await asyncio.gather(
+                    *[_safe_fetch(c, lbl) for lbl, c in batch],
+                    return_exceptions=True,
+                )
+                for res in batch_results:
+                    if isinstance(res, list):
+                        collected.extend(res)
+                if i + batch_size < len(coroutines):
+                    await asyncio.sleep(0.2)
+
+            added = 0
+            updated = 0
+            expired = 0
+            if collected:
+                deduped = job_deduplication_engine.deduplicate(collected)
+                self._india_pool_jobs = deduped
+                self._india_pool_ts = time.time()
+                upsert_res = await asyncio.to_thread(upsert_jobs_to_db, deduped)
+                added = upsert_res.get("added", 0)
+                updated = upsert_res.get("updated", 0)
+                expired = await asyncio.to_thread(expire_stale_jobs, 45)
+                print(
+                    f"[JOBS POOL] Synced {len(deduped)} unique jobs (from {len(collected)} fetched). "
+                    f"DB added={added}, updated={updated}, expired={expired}"
+                )
+            else:
+                if getattr(jsearch_service, "last_error", None):
+                    errors.append(f"jsearch: {jsearch_service.last_error}")
+
+            stats = await asyncio.to_thread(get_jobs_stats_from_db)
+            finish_task_run(
+                task_id,
+                status="completed" if collected else "failed",
+                discovered=len(collected),
+                added=added,
+                updated=updated,
+                expired=expired,
+                errors=errors[:25],
+                meta={"totalActiveInDb": stats.get("totalActive", 0), "byProvider": stats.get("byProvider", {})},
+            )
+            return self._india_pool_jobs
+
+    def start_background_sync(self):
+        """Schedule periodic background warm-up & 6-hour refresh for the live India job pool."""
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return
+
+        if self._bg_sync_task is not None and not self._bg_sync_task.done():
+            return
+
+        async def _sync_loop():
+            while True:
+                try:
+                    await self.ensure_india_pool(force=True)
+                except Exception as exc:
+                    print(f"[JOBS POOL] Background sync error: {exc}")
+                await asyncio.sleep(6 * 3600)
+
+        self._bg_sync_task = loop.create_task(_sync_loop())
+
     async def aggregate_jobs(
         self,
         query: str = "",
@@ -256,34 +435,78 @@ class JobAggregationService:
         Returns: (paginated_jobs, total_matching, active_sources, provider_stats).
         """
         safe_query = query.strip() if query and query.lower() != "all" else ""
-        cache_key = f"{safe_query}:{country}:{location}:{remote_only}:{category}:{source}:{page}:{limit}".lower()
+
+        # ── 1. Fast DB-backed read (never blocks on background sync lock) ──
+        cat_keywords = None
+        if category and category.lower() in DISCOVERY_CATEGORIES:
+            cat_keywords = DISCOVERY_CATEGORIES[category.lower()]["keywords"]
+
+        db_jobs, db_total, db_sources, db_prov_counts = await asyncio.to_thread(
+            query_jobs_from_db,
+            safe_query,
+            location,
+            country,
+            remote_only,
+            getattr(filter_params, "workMode", None) if filter_params else None,
+            getattr(filter_params, "employmentType", None) if filter_params else None,
+            getattr(filter_params, "experienceLevel", None) if filter_params else None,
+            getattr(filter_params, "salaryMin", None) if filter_params else None,
+            category,
+            getattr(filter_params, "industry", None) if filter_params else None,
+            source,
+            getattr(filter_params, "sort", "newest") if filter_params else "newest",
+            page,
+            limit,
+            cat_keywords,
+        )
+
+        # If DB already has good matching results, return immediately with rich provider stats
+        if db_total > 0 and (len(db_jobs) > 0 or page > 1):
+            db_stats: Dict[str, Any] = {
+                "adzuna": {"success": db_prov_counts.get("adzuna", 0) > 0, "count": db_prov_counts.get("adzuna", 0), "error": None if adzuna_service.is_configured else "API key not configured"},
+                "arbeitnow": {"success": db_prov_counts.get("arbeitnow", 0) > 0, "count": db_prov_counts.get("arbeitnow", 0), "error": None},
+                "remotive": {"success": db_prov_counts.get("remotive", 0) > 0, "count": db_prov_counts.get("remotive", 0), "error": None},
+                "jobicy": {"success": db_prov_counts.get("jobicy", 0) > 0, "count": db_prov_counts.get("jobicy", 0), "error": None},
+                "jsearch": {"success": db_prov_counts.get("jsearch", 0) > 0, "count": db_prov_counts.get("jsearch", 0), "error": getattr(jsearch_service, "last_error", None) if jsearch_service.is_configured else "API key not configured"},
+                "active_jobs_db": {"success": db_prov_counts.get("active_jobs_db", 0) > 0, "count": db_prov_counts.get("active_jobs_db", 0), "error": None if active_jobs_service.is_configured else "API key not configured"},
+            }
+            return db_jobs, db_total, db_sources, db_stats
+
+        # ── 2. Fallback to live provider fetch (and persist newly found jobs) ──
+        cache_key = f"{safe_query}:{country}:{location}:{remote_only}:{category}:{source}:{page}:{limit}:{getattr(filter_params, 'workMode', '')}:{getattr(filter_params, 'employmentType', '')}:{getattr(filter_params, 'experienceLevel', '')}:{getattr(filter_params, 'sort', '')}".lower()
         cached = self._get_cache(cache_key)
         if cached:
             cached_jobs, cached_meta = cached
-            print(f"[AGGREGATION] Cache hit for key '{cache_key}': {len(cached_jobs)} jobs")
-            return cached_jobs[:limit], len(cached_jobs), cached_meta.get("sources", ["Cache"]), cached_meta
+            start_idx = (page - 1) * limit
+            page_slice = cached_jobs[start_idx : start_idx + limit] if start_idx < len(cached_jobs) else []
+            return page_slice, len(cached_jobs), cached_meta.get("sources", ["Cache"]), cached_meta.get("providerStats", cached_meta)
 
         all_jobs: List[NormalizedJob] = []
         providers_used: List[str] = []
         provider_stats: Dict[str, Any] = {
-            "adzuna": {"success": False, "count": 0},
-            "arbeitnow": {"success": False, "count": 0},
-            "remotive": {"success": False, "count": 0},
-            "jobicy": {"success": False, "count": 0},
-            "jsearch": {"success": False, "count": 0},
-            "active_jobs_db": {"success": False, "count": 0},
+            "adzuna": {"success": False, "count": 0, "error": None if adzuna_service.is_configured else "API key not configured"},
+            "arbeitnow": {"success": False, "count": 0, "error": None},
+            "remotive": {"success": False, "count": 0, "error": None},
+            "jobicy": {"success": False, "count": 0, "error": None},
+            "jsearch": {"success": False, "count": 0, "error": getattr(jsearch_service, "last_error", None) if jsearch_service.is_configured else "API key not configured"},
+            "active_jobs_db": {"success": False, "count": 0, "error": None if active_jobs_service.is_configured else "API key not configured"},
         }
 
-        # Query Expansion (fetch primary + top semantic variation)
-        queries_to_fetch = self.expand_query(safe_query, category=category)
-        queries_to_fetch = queries_to_fetch[:2] if safe_query or category else BROAD_DISCOVERY_SEEDS[:2]
+        # Clean natural-language query ("Python Developer in Bangalore" -> "Python Developer")
+        search_q_for_provider = safe_query
+        loc_for_provider = location
+        if safe_query:
+            m = re.match(r"^(.*?)\s+in\s+([A-Za-z\s]+)$", safe_query, flags=re.IGNORECASE)
+            if m and len(m.group(1).strip()) >= 2:
+                search_q_for_provider = m.group(1).strip()
+                if not loc_for_provider or loc_for_provider.lower() in ("all", "all india", "all locations", "india", "worldwide"):
+                    loc_for_provider = m.group(2).strip()
 
-        print(f"[AGGREGATION] Starting fetch for queries={queries_to_fetch}, country='{country}', location='{location}', page={page}")
+        queries_to_fetch = self.expand_query(search_q_for_provider, category=category)
+        queries_to_fetch = queries_to_fetch[:2] if search_q_for_provider or category else BROAD_DISCOVERY_SEEDS[:2]
 
         tasks = []
-        task_meta = []  # (provider_name, provider_display, query)
-
-        # Filter active providers if source filter is specified
+        task_meta = []
         target_providers = self.providers
         if source and source.lower() not in ["all", ""]:
             target_providers = [p for p in self.providers if p.name.lower() == source.lower()]
@@ -297,7 +520,7 @@ class JobAggregationService:
                 task = asyncio.create_task(
                     provider.fetch_jobs(
                         query=q,
-                        location=location,
+                        location=loc_for_provider,
                         country=country,
                         page=page,
                         limit=50 if provider.name in ["adzuna", "arbeitnow"] else limit,
@@ -308,9 +531,9 @@ class JobAggregationService:
                 tasks.append(task)
                 task_meta.append((provider.name, provider.display_name, q))
 
-        # Execute all tasks in parallel with 4.5s timeout ceiling for fast response
+        # Generous 11s ceiling for live fallback
         if tasks:
-            done, pending = await asyncio.wait(tasks, timeout=4.5)
+            done, pending = await asyncio.wait(tasks, timeout=11.0)
             for p in pending:
                 p.cancel()
 
@@ -323,51 +546,46 @@ class JobAggregationService:
                         all_jobs.extend(res)
                         if prov_display not in providers_used:
                             providers_used.append(prov_display)
-
                         curr_stat = provider_stats.get(prov_name, {"success": True, "count": 0})
                         curr_stat["success"] = True
                         curr_stat["count"] = curr_stat.get("count", 0) + len(res)
                         provider_stats[prov_name] = curr_stat
-                except Exception as err:
+                except Exception:
                     pass
 
-        raw_count = len(all_jobs)
-        print(f"[AGGREGATION] Combined Raw Count across providers: {raw_count}")
+        if jsearch_service.is_configured and not provider_stats["jsearch"]["success"] and getattr(jsearch_service, "last_error", None):
+            provider_stats["jsearch"]["error"] = jsearch_service.last_error
 
-        # Deduplicate identical listings
         deduped_jobs = job_deduplication_engine.deduplicate(all_jobs)
-        removed_count = raw_count - len(deduped_jobs)
-        print(f"[DEDUP] Raw: {raw_count} -> Duplicates removed: {removed_count} -> Unique remaining: {len(deduped_jobs)}")
+        if deduped_jobs:
+            # Persist newly discovered jobs asynchronously into SQLite/Postgres
+            await asyncio.to_thread(upsert_jobs_to_db, deduped_jobs)
 
-        # Multi-vector filtering applied on the FULL deduped dataset BEFORE pagination slicing
         filtered_jobs = deduped_jobs
         if filter_params:
             filtered_jobs = self.filter_and_sort_jobs(deduped_jobs, filter_params)
         else:
-            # Baseline filtering
             if country and country.lower() not in ["all", "worldwide", ""]:
                 c_low = country.lower()
                 filtered_jobs = [
                     j for j in filtered_jobs
                     if c_low in (j.country or "").lower() or c_low in j.location.lower()
                 ]
-            if location and location.lower() not in ["all", "all locations", "india", "worldwide", ""]:
-                loc_low = location.lower()
+            if loc_for_provider and loc_for_provider.lower() not in ["all", "all locations", "india", "worldwide", ""]:
+                loc_low = loc_for_provider.lower()
                 filtered_jobs = [
                     j for j in filtered_jobs
                     if loc_low in j.location.lower()
                     or (j.city and loc_low in j.city.lower())
                     or (j.state and loc_low in j.state.lower())
-                    or (country and country.lower() == "india" and india_geography_resolver.is_job_in_state(j.state, j.location, location))
+                    or (country and country.lower() == "india" and india_geography_resolver.is_job_in_state(j.state, j.location, loc_for_provider))
                 ]
             if remote_only:
                 filtered_jobs = [j for j in filtered_jobs if j.workMode == "Remote"]
 
         total_matching = len(filtered_jobs)
-
-        # Paginate the filtered results
         start_idx = (page - 1) * limit
-        paginated_slice = filtered_jobs[start_idx : start_idx + limit] if start_idx < total_matching else filtered_jobs[:limit]
+        paginated_slice = filtered_jobs[start_idx : start_idx + limit] if start_idx < total_matching else []
 
         meta = {
             "sources": providers_used,
@@ -375,8 +593,6 @@ class JobAggregationService:
             "totalAvailable": total_matching,
         }
         self._set_cache(cache_key, filtered_jobs, meta)
-
-        print(f"[PAGINATION] Page {page}: Returning {len(paginated_slice)} jobs (Total Matching: {total_matching})")
         return paginated_slice, total_matching, providers_used, provider_stats
 
     def filter_and_sort_jobs(

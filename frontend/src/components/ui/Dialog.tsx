@@ -62,7 +62,7 @@ export function Dialog({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-[#1B1535]/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#000000]/50 "
             onClick={onClose}
             aria-hidden="true"
           />
@@ -74,7 +74,7 @@ export function Dialog({
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              "relative w-full bg-white rounded-2xl shadow-xl border border-[#E7E3F5] p-6 sm:p-7 z-10 text-left flex flex-col gap-4",
+              "relative w-full bg-[#FFFFFF] rounded-2xl shadow-xl border border-[#E6E1EC] p-6 sm:p-7 z-10 text-left flex flex-col gap-4",
               widthStyles[maxWidth],
               className
             )}
@@ -82,12 +82,12 @@ export function Dialog({
             <div className="flex items-start justify-between gap-4">
               <div>
                 {title && (
-                  <h3 className="font-display font-bold text-xl text-[#1B1535] leading-snug">
+                  <h3 className="font-display font-bold text-xl text-[#28252D] leading-snug">
                     {title}
                   </h3>
                 )}
                 {description && (
-                  <p className="text-xs text-[#6B6585] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#7E778B] mt-1 leading-relaxed">
                     {description}
                   </p>
                 )}
@@ -96,7 +96,7 @@ export function Dialog({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="text-[#6B6585] hover:text-[#1B1535] hover:bg-[#FAF8FF] p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9]"
+                className="text-[#7E778B] hover:text-[#28252D] hover:bg-[#FFFFFF] p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B]"
               >
                 <X className="w-4 h-4" />
               </button>

@@ -73,32 +73,32 @@ export function OriginalVsOptimizedDiff({
   const items = bulletRewrites && bulletRewrites.length > 0 ? bulletRewrites : defaultItems;
 
   return (
-    <div id="diff-view" className="bg-white rounded-2xl border border-[#E9E2FF] shadow-xs p-5 sm:p-7 space-y-6">
+    <div id="diff-view" className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-xs p-5 sm:p-7 space-y-6">
       {/* ── Section Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1 rounded-md bg-[#F0ECFF] text-[#6941F5]">
+            <span className="p-1 rounded-md bg-[#E8DFF0] text-[#5F4A8B]">
               <Sparkles className="w-4 h-4" />
             </span>
-            <h3 className="text-base sm:text-lg font-bold text-[#17143F] m-0">
+            <h3 className="text-base sm:text-lg font-bold text-[#28252D] m-0">
               Original vs. AI-Optimized Resume Transformation
             </h3>
           </div>
-          <p className="text-xs text-[#51607A] m-0">
+          <p className="text-xs text-[#575163] m-0">
             Compare extracted resume lines against Google XYZ formula quantified benchmarks.
           </p>
         </div>
 
         {/* View Toggle */}
-        <div className="flex items-center bg-[#FAF8FF] p-1 rounded-xl border border-[#E9E2FF] shrink-0">
+        <div className="flex items-center bg-[#FFFFFF] p-1 rounded-xl border border-[#E6E1EC] shrink-0">
           <button
             type="button"
             onClick={() => setViewMode("side-by-side")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-none ${
               viewMode === "side-by-side"
-                ? "bg-white text-[#6941F5] shadow-2xs"
-                : "bg-transparent text-[#51607A]"
+                ? "bg-[#FFFFFF] text-[#5F4A8B] shadow-2xs"
+                : "bg-transparent text-[#575163]"
             }`}
           >
             Side-by-Side
@@ -108,8 +108,8 @@ export function OriginalVsOptimizedDiff({
             onClick={() => setViewMode("optimized")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-none ${
               viewMode === "optimized"
-                ? "bg-white text-[#6941F5] shadow-2xs"
-                : "bg-transparent text-[#51607A]"
+                ? "bg-[#FFFFFF] text-[#5F4A8B] shadow-2xs"
+                : "bg-transparent text-[#575163]"
             }`}
           >
             Optimized Only
@@ -119,8 +119,8 @@ export function OriginalVsOptimizedDiff({
             onClick={() => setViewMode("original")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-none ${
               viewMode === "original"
-                ? "bg-white text-[#6941F5] shadow-2xs"
-                : "bg-transparent text-[#51607A]"
+                ? "bg-[#FFFFFF] text-[#5F4A8B] shadow-2xs"
+                : "bg-transparent text-[#575163]"
             }`}
           >
             Original Only
@@ -133,14 +133,14 @@ export function OriginalVsOptimizedDiff({
         {items.map((item, idx) => (
           <div
             key={item.id || idx}
-            className="p-4 sm:p-5 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF]/40 hover:border-[#6941F5]/40 transition-all space-y-3"
+            className="p-4 sm:p-5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]/40 hover:border-[#5F4A8B]/40 transition-all space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[#17143F] font-mono">
+              <span className="text-xs font-bold text-[#28252D] font-mono">
                 {item.section}
               </span>
               {item.impactGain && (
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] text-[10px] font-bold">
                   {item.impactGain}
                 </span>
               )}
@@ -151,7 +151,7 @@ export function OriginalVsOptimizedDiff({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {/* Original */}
                 <div className="p-3.5 rounded-xl bg-red-50/50 border border-red-100 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-red-700 font-bold text-[11px] uppercase tracking-wider">
+                  <div className="flex items-center gap-1.5 text-[#B74747] font-bold text-[11px] uppercase tracking-wider">
                     <AlertCircle className="w-3.5 h-3.5" />
                     <span>Original Extracted Text</span>
                   </div>
@@ -161,21 +161,21 @@ export function OriginalVsOptimizedDiff({
                 </div>
 
                 {/* Optimized */}
-                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-[#CBE3D6] space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-emerald-800 font-bold text-[11px] uppercase tracking-wider">
+                    <div className="flex items-center gap-1.5 text-[#287A55] font-bold text-[11px] uppercase tracking-wider">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Optimized (Quantified Outcome)</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopy(item.optimized, item.id)}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:text-emerald-950 cursor-pointer border-none bg-transparent"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#287A55] hover:text-emerald-950 cursor-pointer border-none bg-transparent"
                       title="Copy optimized text"
                     >
                       {copiedId === item.id ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-700" />
+                          <Check className="w-3 h-3 text-[#287A55]" />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -195,15 +195,15 @@ export function OriginalVsOptimizedDiff({
 
             {/* Optimized Only */}
             {viewMode === "optimized" && (
-              <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs">
+              <div className="p-4 rounded-xl bg-emerald-50/70 border border-[#CBE3D6] text-xs">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-emerald-800 font-bold uppercase tracking-wider text-[11px]">
+                  <span className="text-[#287A55] font-bold uppercase tracking-wider text-[11px]">
                     Optimized Achievement
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCopy(item.optimized, item.id)}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 cursor-pointer border-none bg-transparent"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#287A55] cursor-pointer border-none bg-transparent"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{copiedId === item.id ? "Copied" : "Copy"}</span>
@@ -218,7 +218,7 @@ export function OriginalVsOptimizedDiff({
             {/* Original Only */}
             {viewMode === "original" && (
               <div className="p-4 rounded-xl bg-red-50/50 border border-red-100 text-xs">
-                <span className="text-red-700 font-bold uppercase tracking-wider text-[11px] block mb-1.5">
+                <span className="text-[#B74747] font-bold uppercase tracking-wider text-[11px] block mb-1.5">
                   Original Text
                 </span>
                 <p className="text-red-950 leading-relaxed m-0">
@@ -228,7 +228,7 @@ export function OriginalVsOptimizedDiff({
             )}
 
             {/* Reason Pill */}
-            <p className="text-[11px] text-[#51607A] leading-relaxed m-0 italic pt-1">
+            <p className="text-[11px] text-[#575163] leading-relaxed m-0 italic pt-1">
               <strong>Why this works:</strong> {item.reason}
             </p>
           </div>

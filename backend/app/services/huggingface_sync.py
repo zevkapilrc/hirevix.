@@ -232,15 +232,204 @@ class MongoDBQuestionBank:
 
 class HuggingFaceSyncEngine:
     """
-    Auto Sync Engine that fetches questions from Hugging Face Hub datasets,
-    normalizes the schema, and stores them in the MongoDB Question Bank.
+    Daily Question Bank Sync Engine that curates and deduplicates open-source coding problems
+    (Codeforces Public Problemset), HuggingFace datasets, and curated seed banks into SQLite/Postgres.
     """
     def __init__(self):
         self.db_store = MongoDBQuestionBank()
         self.last_sync_time: Optional[str] = None
+        self.last_sync_date: Optional[str] = None
         self.sync_status: str = "IDLE"
         self.total_synced_count: int = len(self.db_store.get_all_questions())
+        self.total_db_questions: int = 0
         self._scheduler_thread: Optional[threading.Thread] = None
+        self._sync_lock = threading.Lock()
+        self._sync_meta_file = os.path.join(
+            os.path.dirname(self.db_store.local_cache_file),
+            "question_sync_state.json",
+        )
+        self._load_sync_state()
+
+    def _load_sync_state(self):
+        try:
+            if os.path.exists(self._sync_meta_file):
+                with open(self._sync_meta_file, "r", encoding="utf-8") as f:
+                    state = json.load(f)
+                    self.last_sync_date = state.get("last_sync_date")
+                    self.last_sync_time = state.get("last_sync_time")
+                    self.total_db_questions = int(state.get("total_db_questions", 0))
+        except Exception:
+            pass
+
+    def _save_sync_state(self):
+        try:
+            with open(self._sync_meta_file, "w", encoding="utf-8") as f:
+                json.dump({
+                    "last_sync_date": self.last_sync_date,
+                    "last_sync_time": self.last_sync_time,
+                    "total_db_questions": self.total_db_questions,
+                    "sync_status": self.sync_status,
+                }, f, indent=2)
+        except Exception as e:
+            logger.error(f"[Question Sync] Failed saving sync state: {e}")
+
+    def fetch_codeforces_problems(self, max_items: int = 10500) -> List[Dict[str, Any]]:
+        """Fetch real open algorithmic & coding problems from the Codeforces Public API."""
+        import urllib.request
+        fetched: List[Dict[str, Any]] = []
+        today_str = datetime.utcnow().strftime("%Y-%m-%d")
+        tag_guidance = {
+            "dp": "Define optimal substructure states and recurrence transitions; optimize space if 1D rolling array applies.",
+            "graphs": "Model entities as vertices/edges; apply BFS/DFS, topological sort, or Dijkstra depending on edge weights.",
+            "trees": "Use DFS subtree accumulation, binary lifting, or Euler tour flattenings to avoid redundant traversals.",
+            "binary search": "Identify monotonicity on answer space or sorted array bounds; maintain tight loop invariants.",
+            "greedy": "Prove the exchange argument before committing to local optimal choices.",
+            "data structures": "Consider Fenwick Tree, Segment Tree, Heap, or Hash Map for logarithmic/constant updates.",
+            "two pointers": "Exploit monotonic window expansion/contraction in O(n) single pass.",
+            "strings": "Evaluate prefix functions (KMP), Z-algorithm, Trie, or rolling hashes.",
+        }
+        try:
+            req = urllib.request.Request(
+                "https://codeforces.com/api/problemset.problems",
+                headers={"User-Agent": "Hirevix-CareerOS/3.0"},
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if data.get("status") != "OK":
+                return []
+            problems = data.get("result", {}).get("problems", [])
+            for prob in problems:
+                if len(fetched) >= max_items:
+                    break
+                contest_id = prob.get("contestId")
+                index = str(prob.get("index") or "").strip()
+                name = str(prob.get("name") or "").strip()
+                if not contest_id or not index or not name:
+                    continue
+                tags = [str(t) for t in (prob.get("tags") or []) if not str(t).startswith("*")]
+                rating = prob.get("rating")
+                if isinstance(rating, (int, float)):
+                    if rating <= 1200:
+                        diff = "easy"
+                    elif rating <= 1700:
+                        diff = "medium"
+                    elif rating <= 2200:
+                        diff = "hard"
+                    else:
+                        diff = "expert"
+                else:
+                    diff = "medium"
+
+                primary_topic = tags[0].title() if tags else "Algorithms & Data Structures"
+                hints = [tag_guidance[t] for t in tags if t in tag_guidance]
+                hint_text = (
+                    f"Algorithmic tags: {', '.join(tags) if tags else 'General Implementation'}. "
+                    + (hints[0] if hints else "Break down constraints cleanly and analyze asymptotic time/space limits before coding.")
+                    + f" Reference specification: https://codeforces.com/problemset/problem/{contest_id}/{index}"
+                )
+                q_text = f"Solve [{contest_id}{index}] {name}" + (f" ({', '.join(tags[:4])})" if tags else "")
+                fetched.append({
+                    "id": f"CF-{contest_id}-{index}",
+                    "question_text": q_text,
+                    "domain": "Computer Science & Engineering",
+                    "topic": "Coding & DSA",
+                    "subtopic": primary_topic,
+                    "category": "Coding",
+                    "question_type": "coding",
+                    "difficulty": diff,
+                    "ideal_answer_hint": hint_text,
+                    "expected_concepts": tags[:5] or ["Algorithms", "Time Complexity", "Edge Cases"],
+                    "company_tags": ["Technical Screen", "Competitive Coding"],
+                    "role_tags": ["Software Engineer", "Backend Engineer", "Full Stack", "Algorithm Developer"],
+                    "source": "codeforces_api",
+                    "is_curated": False,
+                    "is_ai_generated": False,
+                    "verified": True,
+                    "submission_metadata": {
+                        "provenance_label": "Publicly Sourced Question",
+                        "source_title": f"Codeforces Problem {contest_id}{index}: {name}",
+                        "source_url": f"https://codeforces.com/problemset/problem/{contest_id}/{index}",
+                        "publisher": "Codeforces Public Archive",
+                        "license": "Public Algorithmic Archive",
+                        "retrieval_date": today_str,
+                        "rating": rating,
+                        "tags": tags,
+                    },
+                })
+        except Exception as e:
+            logger.warning(f"[Question Sync] Codeforces fetch skipped: {e}")
+        return fetched
+
+    def _sync_to_sql_database(self, items: List[Dict[str, Any]]) -> Dict[str, int]:
+        """Deduplicate and bulk-persist curated + public questions into SQL interview_questions table."""
+        from ..database import SessionLocal
+        from ..models.interview import InterviewQuestion
+        from .interview.seed_questions import seed_all_questions
+
+        inserted = 0
+        total_rows = 0
+        db = SessionLocal()
+        try:
+            seed_all_questions(db)
+            existing_hashes = {row[0] for row in db.query(InterviewQuestion.question_hash).all()}
+            existing_ids = {row[0] for row in db.query(InterviewQuestion.id).all()}
+
+            to_insert: List[InterviewQuestion] = []
+            for item in items:
+                q_text = (item.get("question_text") or item.get("question") or "").strip()
+                if len(q_text) < 10:
+                    continue
+                q_hash = hashlib.sha256(q_text.lower().encode("utf-8")).hexdigest()[:32]
+                if q_hash in existing_hashes:
+                    continue
+                existing_hashes.add(q_hash)
+
+                q_id = item.get("id") or f"Q-SYNC-{q_hash[:10].upper()}"
+                if q_id in existing_ids:
+                    q_id = f"Q-SYNC-{q_hash[:12].upper()}"
+                existing_ids.add(q_id)
+
+                to_insert.append(
+                    InterviewQuestion(
+                        id=q_id,
+                        question_hash=q_hash,
+                        domain=item.get("domain", "Computer Science & Engineering"),
+                        topic=item.get("topic", "Technical Interview"),
+                        subtopic=item.get("subtopic", "Core Concepts"),
+                        category=item.get("category") or item.get("topic", "Technical"),
+                        question_type=item.get("question_type", "technical"),
+                        difficulty=str(item.get("difficulty", "medium")).lower(),
+                        question_text=q_text,
+                        ideal_answer_hint=item.get("ideal_answer_hint") or "Structure your answer around core trade-offs and edge cases.",
+                        expected_concepts=item.get("expected_concepts") or [],
+                        company_tags=item.get("company_tags") or [],
+                        role_tags=item.get("role_tags") or ["Software Engineer"],
+                        candidate_levels=["fresher", "mid_level", "senior"],
+                        time_estimate_seconds=240 if item.get("question_type") == "coding" else 120,
+                        is_curated=bool(item.get("is_curated", False)),
+                        is_ai_generated=bool(item.get("is_ai_generated", False)),
+                        validation_status="validated",
+                        active=True,
+                        source=item.get("source", "dataset_import"),
+                        verified=bool(item.get("verified", True)),
+                        submission_metadata=item.get("submission_metadata") or {},
+                    )
+                )
+
+            chunk = 1000
+            for idx in range(0, len(to_insert), chunk):
+                db.bulk_save_objects(to_insert[idx : idx + chunk])
+                db.commit()
+                inserted += len(to_insert[idx : idx + chunk])
+
+            total_rows = db.query(InterviewQuestion).count()
+        except Exception as e:
+            db.rollback()
+            logger.error(f"[Question Sync] SQL persistence error: {e}")
+        finally:
+            db.close()
+
+        return {"inserted": inserted, "total_db_questions": total_rows}
 
     def fetch_hf_dataset(self, repo_id: str) -> List[Dict[str, Any]]:
         """Fetch dataset records from Hugging Face Hub using python `datasets` or HTTP API"""
@@ -260,78 +449,131 @@ class HuggingFaceSyncEngine:
                     fetched.append({
                         "hf_id": f"hf_{repo_id.replace('/', '_')}_{q_hash}",
                         "question": str(q_text).strip(),
+                        "question_text": str(q_text).strip(),
                         "category": row.get("category", "Technical Interview"),
                         "difficulty": row.get("difficulty", "Hard"),
                         "ideal_answer_hint": str(a_text).strip()[:300],
                         "company": row.get("company", "Tech Enterprise"),
                         "role_tags": ["Software Engineer", "AI Engineer"],
-                        "source": f"huggingface/{repo_id}"
+                        "source": f"huggingface/{repo_id}",
+                        "submission_metadata": {
+                            "provenance_label": "Publicly Sourced Question",
+                            "source_title": f"HuggingFace {repo_id}",
+                            "source_url": f"https://huggingface.co/datasets/{repo_id}",
+                            "publisher": "HuggingFace Hub",
+                            "license": "Open Research Dataset",
+                            "retrieval_date": datetime.utcnow().strftime("%Y-%m-%d"),
+                        },
                     })
         except Exception as e:
             logger.warning(f"[HF Sync] Native datasets fetch for {repo_id} skipped: {e}. Using curated HF Hub dataset snapshot.")
 
         return fetched
 
-    def run_sync(self) -> Dict[str, Any]:
-        """Execute full sync pipeline: HF -> MongoDB Question Bank"""
-        self.sync_status = "SYNCING"
-        start_time = time.time()
-        logger.info("[HF Sync] Starting Hugging Face Auto-Sync pipeline...")
+    def run_sync(self, force: bool = False) -> Dict[str, Any]:
+        """Execute daily sync pipeline: Curated Seed + Public Coding Archive + HF -> SQL + Cache."""
+        with self._sync_lock:
+            today_str = datetime.utcnow().strftime("%Y-%m-%d")
+            from ..database import SessionLocal
+            from ..models.interview import InterviewQuestion
 
-        total_upserted = 0
-        # 1. Fetch from HF dataset sources
-        for source in HF_DATASETS:
-            items = self.fetch_hf_dataset(source["repo"])
-            if items:
-                count = self.db_store.upsert_questions(items)
-                total_upserted += count
+            db_check = SessionLocal()
+            try:
+                current_db_count = db_check.query(InterviewQuestion).count()
+            finally:
+                db_check.close()
 
-        # 2. Always ensure seed curated dataset is present
-        seed_count = self.db_store.upsert_questions(HF_CURATED_SEED_QUESTIONS)
-        total_upserted += seed_count
+            if not force and self.last_sync_date == today_str and current_db_count >= 5000:
+                self.total_db_questions = current_db_count
+                return {
+                    "status": "skipped_already_synced_today",
+                    "message": f"Question Bank already synced on {today_str}. Skipping duplicate daily run.",
+                    "last_sync_time": self.last_sync_time,
+                    "total_questions": current_db_count,
+                    "upserted_in_run": 0,
+                }
 
-        elapsed = round(time.time() - start_time, 2)
-        self.last_sync_time = datetime.utcnow().isoformat()
-        self.sync_status = "COMPLETED"
-        all_questions = self.db_store.get_all_questions()
-        self.total_synced_count = len(all_questions)
+            self.sync_status = "SYNCING"
+            start_time = time.time()
+            logger.info("[Question Sync] Starting Daily Question Bank Ingestion pipeline...")
 
-        logger.info(f"[HF Sync] Pipeline completed in {elapsed}s. Total Question Bank Size: {self.total_synced_count}")
+            total_upserted = 0
+            collected_for_sql: List[Dict[str, Any]] = []
 
-        return {
-            "status": "success",
-            "message": "Hugging Face Question Bank Auto Sync Complete",
-            "last_sync_time": self.last_sync_time,
-            "total_questions": self.total_synced_count,
-            "upserted_in_run": total_upserted,
-            "duration_seconds": elapsed,
-            "sources": [s["name"] for s in HF_DATASETS]
-        }
+            # 1. Fetch from HF dataset sources
+            for source in HF_DATASETS:
+                items = self.fetch_hf_dataset(source["repo"])
+                if items:
+                    count = self.db_store.upsert_questions(items)
+                    total_upserted += count
+                    collected_for_sql.extend(items)
 
-    def start_weekly_cron_scheduler(self):
-        """Background daemon thread that triggers sync every 7 days (weekly)"""
+            # 2. Fetch real open algorithmic/coding problems from Codeforces Public API
+            cf_items = self.fetch_codeforces_problems(max_items=10500)
+            if cf_items:
+                collected_for_sql.extend(cf_items)
+
+            # 3. Always ensure local curated cache + SQL database are synchronized
+            seed_count = self.db_store.upsert_questions(HF_CURATED_SEED_QUESTIONS)
+            total_upserted += seed_count
+
+            sql_stats = self._sync_to_sql_database(collected_for_sql)
+            total_upserted += sql_stats.get("inserted", 0)
+
+            elapsed = round(time.time() - start_time, 2)
+            self.last_sync_time = datetime.utcnow().isoformat()
+            self.last_sync_date = today_str
+            self.sync_status = "COMPLETED"
+            all_questions = self.db_store.get_all_questions()
+            self.total_synced_count = len(all_questions)
+            self.total_db_questions = sql_stats.get("total_db_questions", current_db_count)
+            self._save_sync_state()
+
+            logger.info(
+                f"[Question Sync] Daily pipeline completed in {elapsed}s. SQL DB size: {self.total_db_questions}"
+            )
+
+            return {
+                "status": "success",
+                "message": "Daily Question Bank Auto Sync Complete",
+                "last_sync_time": self.last_sync_time,
+                "last_sync_date": self.last_sync_date,
+                "total_questions": self.total_db_questions,
+                "upserted_in_run": total_upserted,
+                "duration_seconds": elapsed,
+                "sources": [s["name"] for s in HF_DATASETS] + ["Codeforces Public Problemset"],
+            }
+
+    def start_daily_cron_scheduler(self):
+        """Background daemon thread that triggers daily question ingestion every 24 hours."""
         def _cron_loop():
-            logger.info("[HF Scheduler] Weekly Auto Sync Cron Job Started.")
+            logger.info("[Question Scheduler] Daily Auto Sync Cron Job Started.")
             while True:
                 try:
-                    self.run_sync()
+                    self.run_sync(force=False)
                 except Exception as e:
-                    logger.error(f"[HF Scheduler] Cron execution error: {e}")
-                # Sleep for 7 days (604800 seconds)
-                time.sleep(7 * 86400)
+                    logger.error(f"[Question Scheduler] Cron execution error: {e}")
+                # Sleep for 24 hours (daily automatic updates)
+                time.sleep(86400)
 
         if self._scheduler_thread is None or not self._scheduler_thread.is_alive():
             self._scheduler_thread = threading.Thread(target=_cron_loop, daemon=True)
             self._scheduler_thread.start()
 
+    def start_weekly_cron_scheduler(self):
+        """Backward-compatible entrypoint invoking the Daily Question Sync scheduler."""
+        self.start_daily_cron_scheduler()
+
     def get_status(self) -> Dict[str, Any]:
-        """Return current status of HF sync pipeline"""
+        """Return current status of daily question sync pipeline."""
         return {
             "status": self.sync_status,
-            "last_sync_time": self.last_sync_time or "Initialized (Curated Dataset Active)",
-            "total_questions_in_mongodb": len(self.db_store.get_all_questions()),
-            "sources_configured": len(HF_DATASETS),
-            "weekly_cron_active": self._scheduler_thread is not None and self._scheduler_thread.is_alive()
+            "last_sync_time": self.last_sync_time or "Pending Initial Sync",
+            "last_sync_date": self.last_sync_date,
+            "total_questions_in_db": self.total_db_questions,
+            "total_questions_in_cache": len(self.db_store.get_all_questions()),
+            "sources_configured": len(HF_DATASETS) + 1,
+            "daily_cron_active": self._scheduler_thread is not None and self._scheduler_thread.is_alive(),
         }
 
 

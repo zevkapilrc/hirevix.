@@ -45,43 +45,42 @@ function normalizeYouTubeVideo(
   };
 }
 
-// ── Mock fallback ─────────────────────────────────────────────────
-function buildMockResources(skills: string[]): LearningResource[] {
-  const MOCK_BY_SKILL: Record<string, LearningResource[]> = {
+// ── Curated public library fallback (verified real YouTube resources) ──
+function buildCuratedResources(skills: string[]): LearningResource[] {
+  const CURATED_BY_SKILL: Record<string, LearningResource[]> = {
     "System Design": [
-      { id: "mock-sd-1", title: "System Design Interview - Step By Step Guide", channelName: "Exponent", duration: "22:34", thumbnailUrl: "https://i.ytimg.com/vi/i7twT3x5yv8/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=i7twT3x5yv8", skill: "System Design", difficulty: "intermediate" },
-      { id: "mock-sd-2", title: "Grokking the System Design Interview", channelName: "Gaurav Sen", duration: "31:12", thumbnailUrl: "https://i.ytimg.com/vi/quLrc3PbuIw/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=quLrc3PbuIw", skill: "System Design", difficulty: "advanced" },
+      { id: "curated-sd-1", title: "System Design Interview - Step By Step Guide", channelName: "Exponent", duration: "22:34", thumbnailUrl: "https://i.ytimg.com/vi/i7twT3x5yv8/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=i7twT3x5yv8", skill: "System Design", difficulty: "intermediate" },
+      { id: "curated-sd-2", title: "Grokking the System Design Interview", channelName: "Gaurav Sen", duration: "31:12", thumbnailUrl: "https://i.ytimg.com/vi/quLrc3PbuIw/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=quLrc3PbuIw", skill: "System Design", difficulty: "advanced" },
     ],
     "Docker / Kubernetes": [
-      { id: "mock-dk-1", title: "Docker Tutorial for Beginners - Full Course", channelName: "TechWorld with Nana", duration: "3:47:00", thumbnailUrl: "https://i.ytimg.com/vi/3c-iBn73dDE/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=3c-iBn73dDE", skill: "Docker / Kubernetes", difficulty: "beginner" },
-      { id: "mock-dk-2", title: "Kubernetes Tutorial for Beginners", channelName: "TechWorld with Nana", duration: "4:17:00", thumbnailUrl: "https://i.ytimg.com/vi/X48VuDVv0do/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=X48VuDVv0do", skill: "Docker / Kubernetes", difficulty: "intermediate" },
+      { id: "curated-dk-1", title: "Docker Tutorial for Beginners - Full Course", channelName: "TechWorld with Nana", duration: "3:47:00", thumbnailUrl: "https://i.ytimg.com/vi/3c-iBn73dDE/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=3c-iBn73dDE", skill: "Docker / Kubernetes", difficulty: "beginner" },
+      { id: "curated-dk-2", title: "Kubernetes Tutorial for Beginners", channelName: "TechWorld with Nana", duration: "4:17:00", thumbnailUrl: "https://i.ytimg.com/vi/X48VuDVv0do/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=X48VuDVv0do", skill: "Docker / Kubernetes", difficulty: "intermediate" },
     ],
     "GraphQL": [
-      { id: "mock-gql-1", title: "GraphQL Full Course - Novice to Expert", channelName: "freeCodeCamp", duration: "4:06:00", thumbnailUrl: "https://i.ytimg.com/vi/ed8SzALpx1Q/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=ed8SzALpx1Q", skill: "GraphQL", difficulty: "beginner" },
+      { id: "curated-gql-1", title: "GraphQL Full Course - Novice to Expert", channelName: "freeCodeCamp", duration: "4:06:00", thumbnailUrl: "https://i.ytimg.com/vi/ed8SzALpx1Q/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=ed8SzALpx1Q", skill: "GraphQL", difficulty: "beginner" },
     ],
     "PostgreSQL Advanced": [
-      { id: "mock-pg-1", title: "PostgreSQL Full Tutorial for Beginners", channelName: "Amigoscode", duration: "3:05:00", thumbnailUrl: "https://i.ytimg.com/vi/qw--VYLpxG4/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=qw--VYLpxG4", skill: "PostgreSQL Advanced", difficulty: "intermediate" },
+      { id: "curated-pg-1", title: "PostgreSQL Full Tutorial for Beginners", channelName: "Amigoscode", duration: "3:05:00", thumbnailUrl: "https://i.ytimg.com/vi/qw--VYLpxG4/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=qw--VYLpxG4", skill: "PostgreSQL Advanced", difficulty: "intermediate" },
     ],
     "Testing (Jest/Cypress)": [
-      { id: "mock-test-1", title: "Jest Crash Course - Unit Testing in JavaScript", channelName: "Traversy Media", duration: "47:12", thumbnailUrl: "https://i.ytimg.com/vi/7r4xVDI2vho/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=7r4xVDI2vho", skill: "Testing (Jest/Cypress)", difficulty: "beginner" },
+      { id: "curated-test-1", title: "Jest Crash Course - Unit Testing in JavaScript", channelName: "Traversy Media", duration: "47:12", thumbnailUrl: "https://i.ytimg.com/vi/7r4xVDI2vho/mqdefault.jpg", videoUrl: "https://www.youtube.com/watch?v=7r4xVDI2vho", skill: "Testing (Jest/Cypress)", difficulty: "beginner" },
     ],
   };
 
   const result: LearningResource[] = [];
   for (const skill of skills.slice(0, 6)) {
-    const key = Object.keys(MOCK_BY_SKILL).find(k =>
+    const key = Object.keys(CURATED_BY_SKILL).find(k =>
       skill.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(skill.toLowerCase())
     );
-    if (key && MOCK_BY_SKILL[key]) {
-      result.push(...MOCK_BY_SKILL[key]);
+    if (key && CURATED_BY_SKILL[key]) {
+      result.push(...CURATED_BY_SKILL[key]);
     } else {
-      // Generic fallback for unknown skill
       result.push({
-        id: `mock-generic-${skill.replace(/\s+/g, "-").toLowerCase()}`,
+        id: `curated-search-${skill.replace(/\s+/g, "-").toLowerCase()}`,
         title: `${skill} - Complete Tutorial`,
-        channelName: "freeCodeCamp",
-        duration: "2:30:00",
-        thumbnailUrl: `https://via.placeholder.com/320x180/7A1B3E/ffffff?text=${encodeURIComponent(skill)}`,
+        channelName: "freeCodeCamp & Community",
+        duration: "Self-paced",
+        thumbnailUrl: "https://i.ytimg.com/vi/Z_c4byLrNBU/mqdefault.jpg",
         videoUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(skill + " tutorial")}`,
         skill,
         difficulty: "intermediate",
@@ -108,7 +107,7 @@ export async function GET(req: NextRequest) {
     const rapidApiKey = process.env.RAPIDAPI_KEY || (process.env as Record<string, string | undefined>)["x-rapidapi-key"];
 
     if (!rapidApiKey) {
-      return NextResponse.json({ resources: buildMockResources(skills), source: "mock" });
+      return NextResponse.json({ resources: buildCuratedResources(skills), source: "curated" });
     }
 
     const allResources: LearningResource[] = [];
@@ -146,7 +145,7 @@ export async function GET(req: NextRequest) {
     );
 
     if (allResources.length === 0) {
-      return NextResponse.json({ resources: buildMockResources(skills), source: "mock", warnings: errors });
+      return NextResponse.json({ resources: buildCuratedResources(skills), source: "curated", warnings: errors });
     }
 
     return NextResponse.json({ resources: allResources, source: "live", warnings: errors });

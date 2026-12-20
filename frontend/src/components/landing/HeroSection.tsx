@@ -20,7 +20,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 opacity-[0.14] pointer-events-none" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px)", backgroundSize: "32px 32px" }} aria-hidden="true" />
 
       {/* Controlled burgundy radial glow (no visual noise) */}
-      <div className="absolute -top-36 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] rounded-full bg-gradient-to-b from-[#6941F5]/30 via-[#3B0713]/15 to-transparent blur-[160px] pointer-events-none" aria-hidden="true" />
+      <div className="absolute -top-36 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] rounded-full bg-gradient-to-b from-[#5F4A8B]/30 via-[#3B0713]/15 to-transparent blur-[160px] pointer-events-none" aria-hidden="true" />
 
       <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
         
@@ -35,7 +35,7 @@ export default function HeroSection() {
             className="lg:col-span-6 flex flex-col items-start gap-6 text-left"
           >
             {/* Small Product Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6941F5]/20 border border-[#3D66A8]/40 text-xs font-mono font-bold uppercase tracking-[0.12em] text-rose-300 shadow-[0_0_25px_rgba(178,31,69,0.25)] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5F4A8B]/20 border border-[#5F4A8B]/40 text-xs font-mono font-bold uppercase tracking-[0.12em] text-rose-300 shadow-[0_0_25px_rgba(178,31,69,0.25)] ">
               <Sparkles size={14} className="text-amber-300 animate-pulse" />
               <span>Resume Builder + AI Career Intelligence 4.0</span>
             </div>
@@ -43,13 +43,13 @@ export default function HeroSection() {
             {/* Hero Headline */}
             <h1 className="text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-tight font-display leading-[1.02] text-white">
               Build a resume that proves you are{" "}
-              <span className="bg-gradient-to-r from-white via-rose-300 to-[#3D66A8] bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(178,31,69,0.45)] font-black">
+              <span className="bg-gradient-to-r from-[#FFFFFF] via-rose-300 to-[#5F4A8B] bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(178,31,69,0.45)] font-black">
                 ready.
               </span>
             </h1>
 
             {/* Supporting Copy */}
-            <p className="text-base sm:text-lg text-slate-300/90 font-normal leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#575163]/90 font-normal leading-relaxed max-w-xl">
               Create an ATS-friendly resume, analyse every section with AI, prepare for interviews with 3D audio arena, discover skill gaps, and match with global job feeds-all from one intelligent career operating system.
             </p>
 
@@ -57,7 +57,7 @@ export default function HeroSection() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/resume-ai"
-                className="py-4 px-8 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#6941F5] via-[#1B1535] to-[#F59E0B] shadow-[0_0_35px_rgba(178,31,69,0.45)] border border-rose-400/40 transition-all duration-300 no-underline flex items-center gap-2.5 group hover:scale-[1.03] hover:shadow-[0_0_50px_rgba(178,31,69,0.65)]"
+                className="py-4 px-8 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#5F4A8B] via-[#000000] to-[#F59E0B] shadow-[0_0_35px_rgba(178,31,69,0.45)] border border-rose-400/40 transition-all duration-300 no-underline flex items-center gap-2.5 group hover:scale-[1.03] hover:shadow-[0_0_50px_rgba(178,31,69,0.65)]"
               >
                 <Sparkles size={16} className="text-amber-300 group-hover:rotate-12 transition-transform" />
                 <span>{user ? "Go to AI Resume Workspace →" : "Build My Resume Free →"}</span>
@@ -65,7 +65,7 @@ export default function HeroSection() {
 
               <Link
                 href="/resume-ai"
-                className="py-4 px-7 rounded-full text-sm font-bold text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-white/[0.2] transition-all duration-300 no-underline flex items-center gap-2 hover:scale-[1.02] backdrop-blur-md"
+                className="py-4 px-7 rounded-full text-sm font-bold text-[#28252D] bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-white/[0.2] transition-all duration-300 no-underline flex items-center gap-2 hover:scale-[1.02] "
               >
                 <span>Analyse My Resume</span>
               </Link>
@@ -73,11 +73,11 @@ export default function HeroSection() {
 
             {/* Microcopy & Trust Details */}
             <div className="space-y-2 pt-3 border-t border-white/[0.08] w-full max-w-md">
-              <div className="text-xs font-mono text-slate-300 flex items-center gap-2">
+              <div className="text-xs font-mono text-[#575163] flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
                 <span>Start free · Instant Gemini 1.5 Pro AI Audit · No credit card required</span>
               </div>
-              <div className="text-xs text-slate-400 font-mono">
+              <div className="text-xs text-[#7E778B] font-mono">
                 Used by 14,200+ students, engineers, data analysts & professionals.
               </div>
             </div>

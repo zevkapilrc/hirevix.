@@ -59,9 +59,9 @@ export default function FinanceReconciliationPage() {
             type="button"
             onClick={fetchReconciliation}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E9E2FF] bg-white px-3.5 py-2 text-xs font-semibold text-[#17143F] shadow-xs hover:bg-[#FAF8FF] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#28252D] shadow-xs hover:bg-[#F7F5F2] disabled:opacity-50 cursor-pointer"
           >
-            <RefreshCw className={`h-3.5 w-3.5 text-[#6941F5] ${refreshing ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-3.5 w-3.5 text-[#5F4A8B] ${refreshing ? "animate-spin" : ""}`} />
             Re-Sync Now
           </button>
         }
@@ -69,15 +69,15 @@ export default function FinanceReconciliationPage() {
 
       {/* Sync Status Banner */}
       <div className={`rounded-2xl border p-5 flex items-center justify-between ${
-        isSync ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"
+        isSync ? "bg-[#ECF5F0] border-[#CBE3D6] text-emerald-950" : "bg-[#FEF8D4] border-[#E6E1EC]/35 text-amber-950"
       }`}>
         <div className="flex items-center gap-3">
           {isSync ? (
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700">
+            <div className="w-10 h-10 rounded-xl bg-[#ECF5F0] flex items-center justify-center text-[#287A55]">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           ) : (
-            <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700">
+            <div className="w-10 h-10 rounded-xl bg-[#FEF8D4] flex items-center justify-center text-[#5F4A8B]">
               <AlertTriangle className="w-5 h-5" />
             </div>
           )}
@@ -85,7 +85,7 @@ export default function FinanceReconciliationPage() {
             <div className="text-sm font-bold">
               {isSync ? "Gateway Status: Synchronized & Reconciled" : "Gateway Status: Discrepancies Detected"}
             </div>
-            <div className="text-xs text-[#51607A] mt-0.5">
+            <div className="text-xs text-[#575163] mt-0.5">
               Provider: {data?.gateway} • Last verified: {data?.last_synced_at ? new Date(data.last_synced_at).toLocaleString() : "Just now"}
             </div>
           </div>
@@ -130,23 +130,23 @@ export default function FinanceReconciliationPage() {
       </div>
 
       {/* Discrepancy Items / Audit */}
-      <div className="rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-        <h2 className="text-base font-bold text-[#17143F]">
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-sm space-y-4">
+        <h2 className="text-base font-bold text-[#28252D]">
           Discrepancy Log & Variance Analysis
         </h2>
 
         {discrepancies.length === 0 ? (
-          <div className="p-8 text-center bg-[#FAF8FF] rounded-xl border border-dashed border-[#E9E2FF]">
+          <div className="p-8 text-center bg-[#FFFFFF] rounded-xl border border-dashed border-[#E6E1EC]">
             <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
-            <div className="text-xs font-bold text-[#17143F]">Zero Ledger Discrepancies</div>
-            <p className="text-[11px] text-[#51607A] mt-1 max-w-md mx-auto">
+            <div className="text-xs font-bold text-[#28252D]">Zero Ledger Discrepancies</div>
+            <p className="text-[11px] text-[#575163] mt-1 max-w-md mx-auto">
               All internal payment records match the Cashfree / UPI gateway ledger with zero variance.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF8FF] text-[11px] font-bold text-[#51607A] uppercase tracking-wider">
+              <thead className="bg-[#FFFFFF] text-[11px] font-bold text-[#575163] uppercase tracking-wider">
                 <tr>
                   <th className="px-4 py-3">Payment ID</th>
                   <th className="px-4 py-3">Order ID</th>
@@ -155,16 +155,16 @@ export default function FinanceReconciliationPage() {
                   <th className="px-4 py-3">Discrepancy Detail</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E9E2FF]">
+              <tbody className="divide-y divide-[#E6E1EC]">
                 {discrepancies.map((item: any) => (
                   <tr key={item.payment_id}>
-                    <td className="px-4 py-3 font-mono text-[#5427D9]">{item.payment_id}</td>
+                    <td className="px-4 py-3 font-mono text-[#28252D]">{item.payment_id}</td>
                     <td className="px-4 py-3 font-mono">{item.order_id}</td>
                     <td className="px-4 py-3 font-mono font-bold">₹{item.amount}</td>
                     <td className="px-4 py-3">
                       <ConsoleStatusBadge label={item.status} tone="rose" dot />
                     </td>
-                    <td className="px-4 py-3 text-[#51607A]">{item.reason}</td>
+                    <td className="px-4 py-3 text-[#575163]">{item.reason}</td>
                   </tr>
                 ))}
               </tbody>

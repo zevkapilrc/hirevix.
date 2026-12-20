@@ -11,7 +11,7 @@ const STEPS = [
     title: "Upload Your Resume",
     description:
       "Drop any PDF or DOCX file. Our deterministic parser extracts everything in under 10 seconds - no formatting corruption.",
-    accent: "#102844",
+    accent: "#000000",
   },
   {
     number: "02",
@@ -42,7 +42,7 @@ const stepVariant = {
 
 export default function HowItWorksSection() {
   return (
-    <section className="py-20 sm:py-28 bg-white relative">
+    <section className="py-20 sm:py-28 bg-[#FFFFFF] relative">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 flex flex-col gap-14">
         {/* Header */}
         <motion.div
@@ -52,10 +52,10 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto flex flex-col gap-4"
         >
-          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#111827] leading-tight">
-            How it <span className="italic text-[#17143F]">works</span>
+          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#28252D] leading-tight">
+            How it <span className="italic text-[#28252D]">works</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#7E778B] leading-relaxed">
             Three steps from upload to offer. No complexity, no guesswork.
           </p>
         </motion.div>
@@ -80,7 +80,7 @@ export default function HowItWorksSection() {
                 {/* Step Number Circle */}
                 <div className="relative z-10">
                   <div
-                    className="w-[72px] h-[72px] rounded-2xl flex items-center justify-center border-2 bg-white"
+                    className="w-[72px] h-[72px] rounded-2xl flex items-center justify-center border-2 bg-[#FFFFFF]"
                     style={{ borderColor: `${step.accent}30` }}
                   >
                     <div
@@ -101,10 +101,10 @@ export default function HowItWorksSection() {
 
                 {/* Text */}
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-serif text-lg font-bold text-[#111827] tracking-tight">
+                  <h3 className="font-serif text-lg font-bold text-[#28252D] tracking-tight">
                     {step.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed max-w-xs mx-auto">
+                  <p className="text-xs sm:text-sm text-[#7E778B] leading-relaxed max-w-xs mx-auto">
                     {step.description}
                   </p>
                 </div>

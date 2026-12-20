@@ -1,179 +1,220 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Mic,
-  ArrowRight,
-  CheckCircle2,
-  Sparkles,
-  Play,
-  RotateCcw,
-  Volume2,
-  ShieldCheck,
-  Check,
-} from "lucide-react";
+  ArrowRight01Icon,
+  CheckmarkCircle02Icon,
+  Mic01Icon,
+  Shield01Icon,
+} from "@hugeicons/core-free-icons";
 
+interface InterviewMode {
+  id: string;
+  label: string;
+  roundType: string;
+  question: string;
+  promptFocus: string;
+  rubricDimensions: Array<{ name: string; note: string }>;
+}
+
+const INTERVIEW_MODES: readonly InterviewMode[] = [
+  {
+    id: "technical",
+    label: "Technical",
+    roundType: "Core Engineering Depth",
+    question:
+      "Walk through a production database bottleneck from your experience: how did you diagnose it and validate the fix?",
+    promptFocus: "Anchored in uploaded experience bullets",
+    rubricDimensions: [
+      { name: "Root-Cause Specificity", note: "Clear profiling metrics vs generic guess" },
+      { name: "Architecture Tradeoffs", note: "Indexing, caching, or locking consequences" },
+      { name: "Measurable Verification", note: "How latency or error rates changed" },
+    ],
+  },
+  {
+    id: "behavioral",
+    label: "Behavioral STAR",
+    roundType: "Ownership & Conflict Resolution",
+    question:
+      "Describe a project constraint where requirements shifted late before release. What did you own directly?",
+    promptFocus: "Evaluates Situation, Task, Action & Result",
+    rubricDimensions: [
+      { name: "Individual Ownership", note: "Distinguishes your actions from team outcomes" },
+      { name: "Stakeholder Clarity", note: "Risk communication without blame" },
+      { name: "Quantified Result", note: "Grounded closing outcome" },
+    ],
+  },
+  {
+    id: "system",
+    label: "System Design",
+    roundType: "Scalability & Reliability",
+    question:
+      "How would you design idempotent webhook delivery under traffic spikes without dropping downstream jobs?",
+    promptFocus: "Checks failure isolation & storage tradeoffs",
+    rubricDimensions: [
+      { name: "Idempotency & De-dup", note: "Unique request keys & atomic state checks" },
+      { name: "Backpressure Handling", note: "Queue buffering & dead-letter recovery" },
+      { name: "Observability", note: "Structured tracing & alerting thresholds" },
+    ],
+  },
+];
+
+/**
+ * HomeInterviewPreparation - Dark Obsidian Forest Studio (#0E1914) showcase pairing bespoke
+ * acoustic bust dialogue illustration with an interactive role-round & STAR rubric terminal.
+ */
 export function HomeInterviewPreparation() {
+  const [modeId, setModeId] = useState<string>(INTERVIEW_MODES[0].id);
+  const current =
+    INTERVIEW_MODES.find((m) => m.id === modeId) ?? INTERVIEW_MODES[0];
+
   return (
     <section
       id="interview-prep"
-      className="py-20 sm:py-28 bg-lavender-50/40 dark:bg-ink-900/30 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      data-testid="interview-prep-section"
+      className="py-16 sm:py-24 bg-[#F4F7F6] text-[#28252D] border-b border-[#E6E1EC] text-left relative overflow-hidden"
     >
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-15 pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(95, 74, 139, 0.14) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
-            <Mic className="w-3.5 h-3.5" />
-            <span>Section 05 · Interview Preparation</span>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Top Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E6E1EC]">
+          <div className="max-w-2xl space-y-2.5">
+            <h2 className="type-section-heading font-heading text-[30px] sm:text-[42px] leading-[1.09] tracking-[-0.03em] text-[#28252D] m-0">
+              Defend every project with{" "}
+              <span className="text-[#6D44B8]">structured confidence.</span>
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
-            Prepare with purpose.{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-violet-600 to-amber-500 dark:from-amber-400 dark:via-lavender-200 dark:to-amber-300">
-              Interview with confidence.
-            </span>
-          </h2>
-
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-            Practice interview questions, prepare for opportunities and improve your interview readiness.
-          </p>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/interview/mock"
+              data-typography-role="button"
+              className="type-button inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6D44B8] hover:bg-[#113A2E] text-white text-xs sm:text-sm no-underline transition-colors"
+            >
+              <span>Start Mock Practice</span>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={15} />
+            </Link>
+            <Link
+              href="/interview/questions"
+              data-typography-role="button"
+              className="type-button inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] text-xs sm:text-sm no-underline transition-colors"
+            >
+              <span>Question Bank</span>
+            </Link>
+          </div>
         </div>
 
-        {/* 2-Column Product Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* ── LEFT: Content & Capabilities ── */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-4">
-              
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Role-Calibrated Question Banks
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Practice with questions modeled after real hiring loops at Stripe, Google, and Amazon, covering system design, live coding, and behavioral leadership.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Structured STAR Formulator
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Draft and structure answers under simulated pressure with real-time feedback on situation setup, individual contribution, and quantifiable results.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Instant Conceptual Readiness Scoring
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Evaluate key architectural concepts hit in your answers — such as distributed consensus, idempotency, and fault isolation — before you speak with recruiters.
-                  </p>
-                </div>
-              </div>
-
+        {/* Left Framed Dialogue Plate + Right Interactive Session Evaluator */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="lg:col-span-5 rounded-2xl border border-[#E6E1EC] bg-white p-3 flex flex-col justify-between gap-3 shadow-sm">
+            <div className="rounded-xl overflow-hidden aspect-[4/3] bg-[#0E1914]">
+              <img
+                src="/images/editorial/interview-arena-emerald.jpg"
+                alt="Architectural studio dialogue illustration with acoustic emerald resonance waves"
+                className="w-full h-full object-cover block"
+              />
             </div>
 
-            <div className="pt-2">
-              <Link
-                href="/interview"
-                className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm tracking-wide no-underline cursor-pointer group shadow-sm"
-              >
-                <span>Explore Interview Preparation</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+            <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1.5 text-[#6D44B8] font-medium">
+                  <HugeiconsIcon icon={Mic01Icon} size={14} />
+                  Resume-Calibrated Drills
+                </span>
+                <span className="type-tech-label text-[10px] text-[#7E778B]">
+                  HR &middot; Technical &middot; STAR
+                </span>
+              </div>
+              <p className="type-body text-xs text-[#575163] m-0 leading-relaxed">
+                Questions pull directly from your Master Profile and uploaded bullets, scoring structure and completeness honestly for preparation.
+              </p>
             </div>
           </div>
 
-          {/* ── RIGHT: Realistic Interview Workspace ── */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark p-6 sm:p-7 shadow-xl space-y-5">
-              
-              {/* Workspace Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-border-light dark:border-border-dark">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
-                  <span className="text-xs font-mono font-bold text-ink-950 dark:text-white uppercase">
-                    Session 03 · Question 2 of 5
-                  </span>
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E6E1EC] p-5 sm:p-7 flex flex-col justify-between gap-5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E6E1EC]">
+              <div>
+                <div className="type-tech-label text-[10px] uppercase tracking-[0.09em] text-[#6D44B8]">
+                  Interactive Session Preview
                 </div>
-                <span className="text-[11px] font-mono text-ink-400 bg-lavender-50 dark:bg-ink-900 px-2.5 py-1 rounded-full border border-border-light dark:border-border-dark">
-                  Staff Backend Track · 12:45 Elapsed
+                <div className="type-section-heading text-base sm:text-lg text-[#28252D]">
+                  {current.roundType}
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F4F7F6] border border-[#E6E1EC]">
+                {INTERVIEW_MODES.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setModeId(m.id)}
+                    className={`type-button px-2.5 py-1 rounded-lg text-xs border-none cursor-pointer transition-colors ${
+                      modeId === m.id
+                        ? "bg-[#6D44B8] text-white"
+                        : "bg-transparent text-[#575163] hover:text-[#28252D]"
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#F3EEF8] border border-[#D9CEE6] p-5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="type-tech-label text-[10px] uppercase tracking-[0.1em] text-[#6D44B8]">
+                  Simulated Prompt
+                </span>
+                <span className="type-tech-label text-[10px] text-[#575163]">
+                  {current.promptFocus}
+                </span>
+              </div>
+              <p className="type-section-heading text-sm sm:text-lg text-[#28252D] m-0 leading-snug">
+                &ldquo;{current.question}&rdquo;
+              </p>
+            </div>
+
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="type-tech-label text-[10.5px] uppercase tracking-[0.09em] text-[#6D44B8]">
+                  Deterministic + Structured Evaluation Rubric
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] text-[#575163]">
+                  <HugeiconsIcon icon={Shield01Icon} size={13} className="text-[#6D44B8]" />
+                  Practice Guidance Only
                 </span>
               </div>
 
-              {/* Question Card */}
-              <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
-                <div className="text-[10px] font-mono uppercase font-bold text-amber-700 dark:text-amber-300 mb-1">
-                  System Design &amp; Scalability Scenario
-                </div>
-                <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0 leading-snug">
-                  &quot;How would you design an idempotent payment processing webhook pipeline handling 50,000 events/sec with zero duplicate executions?&quot;
-                </h4>
-              </div>
-
-              {/* Answer Formulation Area */}
-              <div className="p-4 rounded-2xl bg-lavender-50/50 dark:bg-ink-900/60 border border-border-light dark:border-border-dark space-y-2.5">
-                <div className="flex items-center justify-between text-[11px] font-mono text-ink-400">
-                  <span>Candidate Response Draft (STAR Structured)</span>
-                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">Concept Coverage: 88%</span>
-                </div>
-                <p className="text-xs text-ink-800 dark:text-ink-200 font-mono leading-relaxed m-0 bg-white dark:bg-ink-950 p-3 rounded-xl border border-border-light dark:border-border-dark">
-                  &quot;I isolate duplicate requests at the gateway using an Idempotency-Key header checked against a distributed Redis cluster with atomic SETNX locks. In-flight requests buffer into Kafka partitions partitioned by merchant ID, and downstream consumers process state transitions inside PostgreSQL serializable transactions...&quot;
-                </p>
-              </div>
-
-              {/* Real-Time Feedback Cockpit */}
-              <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-emerald-950 dark:text-emerald-200">
-                  <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>Real-Time Heuristic Feedback</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {current.rubricDimensions.map((dim) => (
+                  <div
+                    key={dim.name}
+                    className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] space-y-1.5"
+                  >
+                    <div className="inline-flex items-center gap-1.5 type-button text-xs text-[#28252D]">
+                      <HugeiconsIcon icon={CheckmarkCircle02Icon} size={13} className="text-[#6D44B8] shrink-0" />
+                      <span>{dim.name}</span>
+                    </div>
+                    <div className="type-body text-[11px] text-[#575163] leading-snug">
+                      {dim.note}
+                    </div>
                   </div>
-                  <span className="font-mono text-emerald-700 dark:text-emerald-300">Ready for Staff Loop</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-mono font-bold">
-                    ✓ Idempotency Key Mentioned
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-mono font-bold">
-                    ✓ Redis Distributed Locks
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-mono font-bold">
-                    ✓ Partition Ordering Guaranteed
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-[10px] font-mono font-bold">
-                    ! Mention HMAC Signature Validation
-                  </span>
-                </div>
+                ))}
               </div>
-
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

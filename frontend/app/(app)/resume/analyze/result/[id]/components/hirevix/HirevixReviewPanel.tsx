@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -72,16 +72,16 @@ export function HirevixReviewPanel({
     <aside className="w-full lg:w-[42%] xl:w-[40%] shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto bg-slate-50/60 border-l border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between space-y-5 select-none custom-scrollbar">
       <div className="space-y-4">
         {/* Header & Category Filter Tabs */}
-        <div className="space-y-2.5 pb-2 border-b border-slate-200">
+        <div className="space-y-2.5 pb-2 border-b border-[#E6E1EC]">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-              <span>Hyrevix Audit Checks</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-[#6B6585] font-bold border border-slate-200 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#5F4A8B]" />
+              <span>Hirevix. Audit Checks</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#7E778B] font-bold border border-[#E6E1EC] shadow-2xs">
                 {filteredIssues.length} {filteredIssues.length === 1 ? "check" : "checks"}
               </span>
             </h2>
-            <span className="text-[11px] font-semibold text-[#6941F5] bg-[#FAF8FF] px-2 py-0.5 rounded-md border border-[#6941F5]/25">
+            <span className="text-[11px] font-semibold text-[#5F4A8B] bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#5F4A8B]/25">
               1-Click Instant Fixes
             </span>
           </div>
@@ -94,8 +94,8 @@ export function HirevixReviewPanel({
                 onClick={() => setSelectedCategoryTab(c.id)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategoryTab === c.id
-                    ? "bg-slate-900 text-white shadow-2xs"
-                    : "text-slate-600 bg-white border border-slate-200 hover:bg-slate-100/80"
+                    ? "bg-[#5F4A8B] text-white shadow-2xs"
+                    : "text-[#7E778B] bg-[#FFFFFF] border border-[#E6E1EC] hover:bg-slate-100/80"
                 }`}
               >
                 {c.label}
@@ -107,12 +107,12 @@ export function HirevixReviewPanel({
         {/* Issue Card Stack */}
         <div className="space-y-3.5">
           {filteredIssues.length === 0 ? (
-            <div className="p-8 text-center rounded-2xl bg-white border border-slate-200/80 space-y-2.5 shadow-2xs">
-              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="p-8 text-center rounded-2xl bg-[#FFFFFF] border border-slate-200/80 space-y-2.5 shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-[#ECF5F0] text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <div className="text-sm font-bold text-slate-900">All checks in this category resolved!</div>
-              <p className="text-xs text-slate-500 max-w-xs mx-auto">
+              <div className="text-sm font-bold text-[#28252D]">All checks in this category resolved!</div>
+              <p className="text-xs text-[#7E778B] max-w-xs mx-auto">
                 Your resume meets or exceeds the industry benchmarks for this section.
               </p>
             </div>
@@ -128,31 +128,31 @@ export function HirevixReviewPanel({
                   onClick={() => onSelectIssue(iss)}
                   className={`rounded-xl border transition-all p-4 space-y-3 cursor-pointer ${
                     isSelected
-                      ? "ring-2 ring-[#6941F5]/30 border-[#6941F5] bg-white shadow-md"
+                      ? "ring-2 ring-[#5F4A8B]/30 border-[#5F4A8B] bg-[#FFFFFF] shadow-md"
                       : isApplied
-                      ? "border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50/60"
-                      : "border-slate-200 bg-white hover:border-[#E7E3F5] shadow-2xs hover:shadow-xs"
+                      ? "border-[#CBE3D6] bg-emerald-50/40 hover:bg-emerald-50/60"
+                      : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] shadow-2xs hover:shadow-xs"
                   }`}
                 >
                   {/* Card Header: Category + Status Badge */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#FAF8FF] text-navy-900 border border-slate-200">
+                      <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#FFFFFF] text-navy-900 border border-[#E6E1EC]">
                         {iss.groupId.toUpperCase()}
                       </span>
-                      <span className="text-xs font-bold text-[#6B6585]">
+                      <span className="text-xs font-bold text-[#7E778B]">
                         Line {iss.resumeLine}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
                       {isApplied ? (
-                        <span className="text-[11px] font-extrabold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-300">
-                          <Check className="w-3 h-3 text-emerald-700" />
+                        <span className="text-[11px] font-extrabold text-[#287A55] bg-emerald-100/90 px-2 py-0.5 rounded-full flex items-center gap-1 border border-[#CBE3D6]">
+                          <Check className="w-3 h-3 text-[#287A55]" />
                           <span>Applied</span>
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-full border border-[#6941F5]/25">
+                        <span className="text-[10px] font-bold text-[#5F4A8B] bg-[#FFFFFF] px-2.5 py-0.5 rounded-full border border-[#5F4A8B]/25">
                           +{iss.pointsGain} pts potential
                         </span>
                       )}
@@ -161,50 +161,50 @@ export function HirevixReviewPanel({
 
                   {/* Title & Description */}
                   <div className="space-y-1">
-                    <h3 className="text-xs font-bold text-slate-900 leading-snug">
+                    <h3 className="text-xs font-bold text-[#28252D] leading-snug">
                       {iss.title}
                     </h3>
-                    <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    <p className="text-[11.5px] text-[#7E778B] leading-relaxed">
                       {iss.whyItMatters}
                     </p>
                   </div>
 
                   {/* Quote from Resume */}
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/70 space-y-1 text-xs">
-                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-slate-200/70 space-y-1 text-xs">
+                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#7E778B] block">
                       Detected in Resume:
                     </span>
-                    <blockquote className="text-slate-800 italic text-[11px] leading-relaxed">
+                    <blockquote className="text-[#575163] italic text-[11px] leading-relaxed">
                       &ldquo;{iss.currentQuote}&rdquo;
                     </blockquote>
                   </div>
 
                   {/* 1-Click AI Diff Suggestion */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#28252D] flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                       <span>Suggested Optimization:</span>
                     </span>
 
                     {iss.isPro ? (
-                      <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center space-y-1.5">
-                        <div className="flex items-center justify-center gap-1 text-xs font-semibold text-slate-900">
-                          <Lock className="w-3.5 h-3.5 text-[#6941F5]" />
-                          <span>Hyrevix Executive Check</span>
+                      <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] text-center space-y-1.5">
+                        <div className="flex items-center justify-center gap-1 text-xs font-semibold text-[#28252D]">
+                          <Lock className="w-3.5 h-3.5 text-[#5F4A8B]" />
+                          <span>Hirevix. Executive Check</span>
                         </div>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-[#7E778B]">
                           Advanced containerization and cloud infrastructure tailoring.
                         </p>
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-slate-200 bg-white overflow-hidden text-xs shadow-2xs">
+                      <div className="rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] overflow-hidden text-xs shadow-2xs">
                         {/* Red removed line */}
-                        <div className="bg-rose-50 text-rose-800 p-2.5 border-b border-rose-100 text-[11px] leading-relaxed">
+                        <div className="bg-[#FDF0F0] text-[#B74747] p-2.5 border-b border-rose-100 text-[11px] leading-relaxed">
                           <span className="line-through opacity-80">- {iss.diff.removed}</span>
                         </div>
                         {/* Green added line */}
-                        <div className="bg-emerald-50/80 text-slate-900 p-2.5 text-[11px] font-medium leading-relaxed">
-                          <span className="text-emerald-700 font-bold">+ </span>
+                        <div className="bg-emerald-50/80 text-[#28252D] p-2.5 text-[11px] font-medium leading-relaxed">
+                          <span className="text-[#287A55] font-bold">+ </span>
                           <span className="font-semibold text-emerald-950">{iss.diff.added}</span>
                         </div>
                       </div>
@@ -221,7 +221,7 @@ export function HirevixReviewPanel({
                               e.stopPropagation();
                               onApplyFix(iss.id);
                             }}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#7E778B] hover:text-[#B74747] bg-[#FFFFFF] hover:bg-[#E6E1EC] transition-colors cursor-pointer"
                           >
                             <RotateCcw className="w-3 h-3" />
                             <span>Undo fix</span>
@@ -232,11 +232,11 @@ export function HirevixReviewPanel({
                               e.stopPropagation();
                               onApplyFix(iss.id);
                             }}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#6941F5] hover:bg-[#5B3FD9] text-white shadow-xs transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#5F4A8B] hover:bg-[#392A59] text-white shadow-xs transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
                           >
                             <Sparkles className="w-3 h-3 text-[#F59E0B]" />
                             <span>Apply Fix</span>
-                            <span className="text-[10px] text-[#FAF8FF]">(+{iss.pointsGain} pts)</span>
+                            <span className="text-[10px] text-[#F7F5F2]">(+{iss.pointsGain} pts)</span>
                           </button>
                         )}
 
@@ -245,9 +245,9 @@ export function HirevixReviewPanel({
                             e.stopPropagation();
                             onEditManually(iss);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#575163] hover:text-[#28252D] bg-[#FFFFFF] border border-[#E6E1EC] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
                         >
-                          <Edit3 className="w-3 h-3 text-slate-400" />
+                          <Edit3 className="w-3 h-3 text-[#7E778B]" />
                           <span>Customize</span>
                         </button>
                       </div>
@@ -257,7 +257,7 @@ export function HirevixReviewPanel({
                           e.stopPropagation();
                           onIgnoreFix(iss.id);
                         }}
-                        className="text-xs text-slate-400 hover:text-slate-700 font-semibold cursor-pointer"
+                        className="text-xs text-[#7E778B] hover:text-[#575163] font-semibold cursor-pointer"
                       >
                         Dismiss
                       </button>
@@ -269,27 +269,27 @@ export function HirevixReviewPanel({
           )}
         </div>
 
-        {/* "What's already good" (Hyrevix passed checks drawer) */}
+        {/* "What's already good" (Hirevix. passed checks drawer) */}
         <div className="pt-2">
           <button
             onClick={() => setShowAlreadyGood(!showAlreadyGood)}
-            className="w-full flex items-center justify-between text-xs font-bold text-slate-900 pb-2 border-b border-slate-200 cursor-pointer"
+            className="w-full flex items-center justify-between text-xs font-bold text-[#28252D] pb-2 border-b border-[#E6E1EC] cursor-pointer"
           >
             <div className="flex items-center gap-1.5">
               <span className="text-emerald-600 font-bold">✓</span>
               <span>Passed Baseline Checks ({WHATS_ALREADY_GOOD.length})</span>
             </div>
             {showAlreadyGood ? (
-              <ChevronUp className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#7E778B]" />
             ) : (
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#7E778B]" />
             )}
           </button>
 
           {showAlreadyGood && (
-            <ul className="mt-2.5 space-y-2 text-xs text-slate-600">
+            <ul className="mt-2.5 space-y-2 text-xs text-[#7E778B]">
               {WHATS_ALREADY_GOOD.map((good, idx) => (
-                <li key={idx} className="flex items-start gap-2 leading-relaxed bg-white p-2 rounded-lg border border-slate-200/60">
+                <li key={idx} className="flex items-start gap-2 leading-relaxed bg-[#FFFFFF] p-2 rounded-lg border border-slate-200/60">
                   <span className="text-emerald-600 font-bold select-none shrink-0">✓</span>
                   <span>{good}</span>
                 </li>
@@ -300,9 +300,9 @@ export function HirevixReviewPanel({
       </div>
 
       {/* Footer Branding */}
-      <div className="pt-3 border-t border-slate-200 text-[11px] text-[#6B6585] flex items-center justify-between">
-        <span className="font-semibold">Hyrevix Neural Verification Suite</span>
-        <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
+      <div className="pt-3 border-t border-[#E6E1EC] text-[11px] text-[#7E778B] flex items-center justify-between">
+        <span className="font-semibold">Hirevix. Neural Verification Suite</span>
+        <ShieldCheck className="w-3.5 h-3.5 text-[#5F4A8B]" />
       </div>
     </aside>
   );

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -72,7 +72,7 @@ const ACTION_CARDS: ActionCardData[] = [
     diffAfter: "Targeted 3 high-probability postings with 94%+ verified skill receipts and referral paths.",
     meta: [
       { label: "Active Postings", value: "3 Verified Roles" },
-      { label: "Salary Median", value: "₹28.5L — ₹34.0L LPA" },
+      { label: "Salary Median", value: "₹28.5L-₹34.0L LPA" },
       { label: "Interview Odds", value: "4.2x Above Average" },
     ],
   },
@@ -100,20 +100,20 @@ export function HomeNextBestActionShowcase() {
             
             {/* Left Column: Product Promise & Card Selector */}
             <div className="lg:col-span-5 space-y-6 text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-peach text-xs font-mono font-bold tracking-wider uppercase border border-white/10 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F59E0B]/15 text-[#FCD34D] text-xs font-mono font-bold tracking-wider uppercase border border-[#E6E1EC]/35 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-peach" />
                 <span>The Core Operating Promise</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.08] m-0 font-display">
+              <h2 className="type-section-heading font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-[1.08] m-0">
                 Always know what to do{" "}
-                <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-peach via-lavender-200 to-white">
+                <span className="text-[#D4A964]">
                   next.
                 </span>
               </h2>
 
               <p className="text-sm sm:text-base text-ink-300 leading-relaxed m-0 font-medium">
-                Most career platforms give you a static document and wish you luck. Hyrevix continuously analyzes your trajectory and computes the highest-leverage step to move your career forward.
+                Most career platforms give you a static document and wish you luck. Hirevix. continuously analyzes your trajectory and computes the highest-leverage step to move your career forward.
               </p>
 
               {/* Selector Pills */}

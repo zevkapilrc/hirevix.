@@ -32,9 +32,9 @@ export function FloatingFixBar({
           <span className="font-medium text-white">
             {appliedCount} {appliedCount === 1 ? "improvement" : "improvements"} applied
           </span>
-          <span className="text-[#51607A]">•</span>
-          <span className="font-mono text-stone-400 line-through">{initialScore}</span>
-          <span className="text-[#51607A]">→</span>
+          <span className="text-[#575163]">•</span>
+          <span className="font-mono text-[#7E778B] line-through">{initialScore}</span>
+          <span className="text-[#575163]">→</span>
           <span className="font-mono font-bold text-[#16A34A]">{currentScore}</span>
         </div>
 
@@ -61,7 +61,7 @@ export function FloatingFixBar({
 
           <Link
             href="/resume/builder"
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-[#6941F5] hover:bg-[#5B3FD9] px-3.5 py-1 rounded-full shadow-xs transition-all hover:scale-105"
+            className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-[#5F4A8B] hover:bg-[#392A59] px-3.5 py-1 rounded-full shadow-xs transition-all hover:scale-105"
           >
             <span>Open Builder</span>
             <ArrowUpRight className="w-3 h-3" />

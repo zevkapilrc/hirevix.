@@ -35,16 +35,16 @@ export function ScanDetectOverlay({
         return { border: "#10B981", bg: "#E6F7F0", text: "#0C5A35" };
       case "info":
       default:
-        return { border: "#1F6FEB", bg: "#EAF2FF", text: "#0F46A0" };
+        return { border: "#5F4A8B", bg: "#EAF2FF", text: "#0F46A0" };
     }
   };
 
   return (
-    <div className={`relative p-5 bg-white rounded-card border border-[#DDE4EE] shadow-card overflow-hidden ${className}`}>
+    <div className={`relative p-5 bg-[#FFFFFF] rounded-card border border-[#DDE4EE] shadow-card overflow-hidden ${className}`}>
       {/* ── Sample tag if demo ── */}
       {isSample && (
         <div className="absolute top-3 right-3 z-20">
-          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#F4F7FB] border border-[#DDE4EE] text-[#51607A]">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#F4F7FB] border border-[#DDE4EE] text-[#575163]">
             Sample Scan Output
           </span>
         </div>
@@ -53,7 +53,7 @@ export function ScanDetectOverlay({
       {/* ── 2px Horizontal Scan Beam with trailing fade ── */}
       {activeScan && (
         <div
-          className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#1F6FEB] to-transparent z-10 pointer-events-none motion-safe:animate-[scanBeam_4s_ease-in-out_infinite]"
+          className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#5F4A8B] to-transparent z-10 pointer-events-none motion-safe:animate-[scanBeam_4s_ease-in-out_infinite]"
           aria-hidden="true"
         />
       )}
@@ -108,8 +108,8 @@ export function ScanDetectOverlay({
               </div>
 
               {finding.fixSuggestion && (
-                <div className="mt-2 text-[11px] font-sans text-[#51607A] flex items-center gap-1.5 pl-2 border-l-2 border-[#1F6FEB]">
-                  <span className="font-semibold text-[#1F6FEB]">Suggested Fix:</span>
+                <div className="mt-2 text-[11px] font-sans text-[#575163] flex items-center gap-1.5 pl-2 border-l-2 border-[#5F4A8B]">
+                  <span className="font-semibold text-[#5F4A8B]">Suggested Fix:</span>
                   <span>{finding.fixSuggestion}</span>
                 </div>
               )}

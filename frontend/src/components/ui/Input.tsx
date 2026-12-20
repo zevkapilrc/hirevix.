@@ -46,16 +46,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-bold text-[#1B1535] select-none flex items-center justify-between"
+            className="text-xs font-semibold text-ink-950 select-none flex items-center justify-between"
           >
             <span>{label}</span>
-            {hint && <span className="text-[10px] font-mono font-normal text-[#6B6585]">{hint}</span>}
+            {hint && <span className="text-[11px] font-mono font-normal text-ink-500">{hint}</span>}
           </label>
         )}
 
         <div className="relative flex items-center w-full">
           {leftIcon && (
-            <span className="absolute left-3 text-[#6B6585] pointer-events-none inline-flex items-center justify-center [&_svg]:w-4 [&_svg]:h-4">
+            <span className="absolute left-3 text-ink-500 pointer-events-none inline-flex items-center justify-center [&_svg]:w-4 [&_svg]:h-4 [&_svg]:stroke-[1.5]">
               {leftIcon}
             </span>
           )}
@@ -66,36 +66,36 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             type={type}
             disabled={disabled}
             className={cn(
-              "w-full h-11 px-3.5 rounded-lg text-xs sm:text-sm font-sans transition-all duration-150 outline-none",
+              "w-full h-11 px-3.5 rounded-[8px] text-sm font-sans transition-all duration-150 outline-none",
               leftIcon && "pl-9",
               (rightIcon || error || success) && "pr-9",
-              "bg-white border text-[#1B1535] placeholder:text-[#B7B2CC]",
+              "bg-surface border text-ink-950 placeholder:text-ink-300",
               error
-                ? "border-[#DC2626] focus:ring-2 focus:ring-[#DC2626] focus:ring-offset-2"
+                ? "border-danger focus:ring-2 focus:ring-danger/30 focus:ring-offset-2"
                 : success
-                ? "border-[#16A34A] focus:ring-2 focus:ring-[#16A34A] focus:ring-offset-2"
-                : "border-[#E7E3F5] hover:border-[#D9CEFF] focus:border-[#5B3FD9] focus:ring-2 focus:ring-[#7355EA] focus:ring-offset-2",
-              "disabled:bg-[#FAF8FF] disabled:text-[#B7B2CC] disabled:cursor-not-allowed",
+                ? "border-success focus:ring-2 focus:ring-success/30 focus:ring-offset-2"
+                : "border-line hover:border-border-strong focus:border-primary-600 focus:ring-2 focus:ring-primary-600/25 focus:ring-offset-2",
+              "disabled:bg-subtle disabled:text-ink-300 disabled:cursor-not-allowed",
               className
             )}
             {...props}
           />
 
           {rightIcon && !error && !success && (
-            <span className="absolute right-3 text-[#6B6585] pointer-events-none inline-flex items-center justify-center [&_svg]:w-4 [&_svg]:h-4">
+            <span className="absolute right-3 text-ink-500 pointer-events-none inline-flex items-center justify-center [&_svg]:w-4 [&_svg]:h-4 [&_svg]:stroke-[1.5]">
               {rightIcon}
             </span>
           )}
 
           {error && (
-            <span className="absolute right-3 text-[#DC2626] pointer-events-none">
-              <AlertCircle className="w-4 h-4" />
+            <span className="absolute right-3 text-danger pointer-events-none">
+              <AlertCircle className="w-4 h-4" strokeWidth={1.5} />
             </span>
           )}
 
           {success && !error && (
-            <span className="absolute right-3 text-[#16A34A] pointer-events-none">
-              <CheckCircle2 className="w-4 h-4" />
+            <span className="absolute right-3 text-success pointer-events-none">
+              <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
             </span>
           )}
         </div>
@@ -103,8 +103,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {(error || success || helperText) && (
           <p
             className={cn(
-              "text-[11px] font-sans leading-tight mt-0.5",
-              error ? "text-[#DC2626]" : success ? "text-[#16A34A]" : "text-[#6B6585]"
+              "text-xs font-sans leading-tight mt-0.5",
+              error ? "text-danger" : success ? "text-success" : "text-ink-500"
             )}
           >
             {error || success || helperText}

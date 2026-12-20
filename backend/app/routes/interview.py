@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Body, Query, HTTPException, status, Header, Response
+﻿from fastapi import APIRouter, Depends, Body, Query, HTTPException, status, Header, Response
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 from pydantic import BaseModel, Field
@@ -33,7 +33,7 @@ class CrowdsourceQuestionRequest(BaseModel):
     interview_round: Optional[str] = Field("Technical Round", description="Interview stage/round")
 
 
-# ── TAXONOMIZED QUESTION BANK ENDPOINTS ───────────────────────────
+# â”€â”€ TAXONOMIZED QUESTION BANK ENDPOINTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.get("/questions/taxonomy")
 def get_question_taxonomy():
@@ -120,6 +120,14 @@ def seed_canonical_question_bank(
     """Admin / bootstrap endpoint to seed canonical questions into SQLite / Postgres."""
     return question_bank_service.seed_canonical_questions(db)
 
+
+@router.post("/questions/sync")
+def trigger_daily_question_sync(
+    force: bool = Query(False, description="Force sync even if already synced today"),
+):
+    """Trigger the Question Bank ingestion pipeline (Codeforces + HuggingFace + Curated Seeds)."""
+    return hf_sync_engine.run_sync(force=force)
+
 @router.get("/test")
 def interview_test():
     return {
@@ -144,7 +152,7 @@ def get_subjects():
     return {"subjects": question_engine.subjects}
 
 
-# ── QUESTION BANK SEARCH & DETAILS ────────────────────────────────
+# â”€â”€ QUESTION BANK SEARCH & DETAILS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.get("/question-bank")
 def get_question_bank(
@@ -169,7 +177,7 @@ def get_question_bank(
     }
 
 
-# ── ADVANCED MULTI-PASS ANSWER EVALUATION ─────────────────────────
+# â”€â”€ ADVANCED MULTI-PASS ANSWER EVALUATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/evaluate-advanced")
 async def evaluate_answer_advanced(
@@ -193,7 +201,7 @@ async def evaluate_answer_advanced(
         candidate_context=candidate_context
     )
 
-    # ── Reactive Career Intelligence Loop (Phase 3: Item 16) ──
+    # â”€â”€ Reactive Career Intelligence Loop (Phase 3: Item 16) â”€â”€
     try:
         from ..services.graph.career_event_bus import career_event_bus
         eval_score = evaluation.get("overall_score") or evaluation.get("score", 70)
@@ -223,7 +231,7 @@ async def evaluate_answer_advanced(
     return {"status": "success", "evaluation": evaluation}
 
 
-# ── LIVE CONVERSATIONAL TURN GENERATOR ────────────────────────────
+# â”€â”€ LIVE CONVERSATIONAL TURN GENERATOR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/live-turn")
 async def generate_live_turn(
@@ -261,7 +269,7 @@ async def generate_live_turn(
     return {"status": "success", "turn": turn_response}
 
 
-# ── RESUME-GROUNDED INTERVIEW GENERATOR ───────────────────────────
+# â”€â”€ RESUME-GROUNDED INTERVIEW GENERATOR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/resume-questions")
 def get_resume_grounded_questions(
@@ -272,7 +280,7 @@ def get_resume_grounded_questions(
     return {"status": "success", "count": len(questions), "questions": questions}
 
 
-# ── JOB-SPECIFIC INTERVIEW GENERATOR ──────────────────────────────
+# â”€â”€ JOB-SPECIFIC INTERVIEW GENERATOR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/job-questions")
 def get_job_specific_questions(
@@ -535,7 +543,7 @@ def generate_job_war_room(
     }
 
 
-# ── INTERVIEW MEMORY & REFLECTION LOG ENDPOINTS ───────────────────
+# â”€â”€ INTERVIEW MEMORY & REFLECTION LOG ENDPOINTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 # In-memory store for session memories (in production synced to PostgreSQL InterviewFeedback/InterviewSession)
 _INTERVIEW_MEMORIES_STORE: List[Dict[str, Any]] = [
@@ -586,7 +594,7 @@ def add_real_interview_reflection(
     return {"status": "success", "message": "Interview reflection recorded into your personal memory log.", "memory": new_memory}
 
 
-# ── RESUME X-RAY (Point 21: Defense Interrogation of Verified Claims) ────
+# â”€â”€ RESUME X-RAY (Point 21: Defense Interrogation of Verified Claims) â”€â”€â”€â”€
 
 @router.get("/resume-xray")
 def get_resume_xray_claims(
@@ -605,7 +613,7 @@ def get_resume_xray_claims(
             "followup": "What was the baseline latency prior to the migration, and what instrumentation tool collected the telemetry?",
             "deepChallenge": "Could this metric be misleading if p99 latency dropped but median or p50 latency increased due to network hops?",
             "authenticityProbe": "Walk me through the exact database connection pool or caching layer changes you personally authored in that migration.",
-            "verifiedEvidence": "Recorded on Alex Morgan Verified Resume (2022-Present)"
+            "verifiedEvidence": "Recorded on Elsa Verified Resume (2022-Present)"
         },
         {
             "id": "claim-2",
@@ -615,7 +623,7 @@ def get_resume_xray_claims(
             "followup": "How did you prevent the extra validation step from degrading developer build velocity?",
             "deepChallenge": "What were the primary failure modes of the validator when teams introduced dynamic configuration files?",
             "authenticityProbe": "Did you write the AST lint rules from scratch or build upon an open-source static analyzer?",
-            "verifiedEvidence": "Recorded on Alex Morgan Verified Resume (2022-Present)"
+            "verifiedEvidence": "Recorded on Elsa Verified Resume (2022-Present)"
         },
         {
             "id": "claim-3",
@@ -631,7 +639,7 @@ def get_resume_xray_claims(
     return {"status": "success", "count": len(claims), "claims": claims}
 
 
-# ── PROJECT DEFENSE LAB (Point 22: Deep Architectural & Bottleneck Defense) ──
+# â”€â”€ PROJECT DEFENSE LAB (Point 22: Deep Architectural & Bottleneck Defense) â”€â”€
 
 @router.get("/project-defense")
 def get_project_defense_profile(
@@ -675,7 +683,7 @@ def get_project_defense_profile(
     return {"status": "success", "defenseProfile": defense}
 
 
-# ── CANDIDATE DIGITAL TWIN (Point 67: Personalized Interview Twin) ─────────
+# â”€â”€ CANDIDATE DIGITAL TWIN (Point 67: Personalized Interview Twin) â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.get("/digital-twin")
 def get_interview_digital_twin():
@@ -721,7 +729,7 @@ def get_interview_digital_twin():
 
 
 
-# ── INTERVIEW QUIZ ENGINE ─────────────────────────────────────────
+# â”€â”€ INTERVIEW QUIZ ENGINE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.get("/quiz")
 def get_interview_quiz(
@@ -741,7 +749,7 @@ def get_interview_quiz(
     return {"status": "success", "count": len(quizzes), "quizzes": quizzes}
 
 
-# ── CODING TEST CASES & COMPLEXITY ANALYZER ───────────────────────
+# â”€â”€ CODING TEST CASES & COMPLEXITY ANALYZER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/coding/evaluate")
 async def evaluate_coding_submission(
@@ -758,7 +766,7 @@ async def evaluate_coding_submission(
     return {"status": "success", "result": eval_result}
 
 
-# ── RETRY WEAK QUESTIONS REGENERATOR ──────────────────────────────
+# â”€â”€ RETRY WEAK QUESTIONS REGENERATOR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/retry-weak")
 def retry_weak_questions(
@@ -769,7 +777,7 @@ def retry_weak_questions(
     return {"status": "success", "count": len(questions), "questions": questions}
 
 
-# ── HUGGING FACE QUESTION BANK SYNC ENDPOINTS ─────────────────────
+# â”€â”€ HUGGING FACE QUESTION BANK SYNC ENDPOINTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/sync-hf-questions")
 def trigger_hf_sync():
@@ -801,7 +809,7 @@ def get_synced_questions(
     }
 
 
-# ── LEGACY BACKWARD-COMPATIBLE ENDPOINTS ─────────────────────────
+# â”€â”€ LEGACY BACKWARD-COMPATIBLE ENDPOINTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @router.post("/blueprint")
 def generate_blueprint(

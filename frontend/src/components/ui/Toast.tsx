@@ -49,14 +49,14 @@ export function Toast({
     success: <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />,
     error: <AlertCircle className="w-4 h-4 text-[#DC2626] shrink-0" />,
     warning: <AlertCircle className="w-4 h-4 text-[#F59E0B] shrink-0" />,
-    info: <Info className="w-4 h-4 text-[#5B3FD9] shrink-0" />,
+    info: <Info className="w-4 h-4 text-[#5F4A8B] shrink-0" />,
   };
 
   const barColors = {
     success: "bg-[#16A34A]",
     error: "bg-[#DC2626]",
     warning: "bg-[#F59E0B]",
-    info: "bg-[#5B3FD9]",
+    info: "bg-[#5F4A8B]",
   };
 
   return (
@@ -65,17 +65,17 @@ export function Toast({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95, y: 10, transition: { duration: 0.15 } }}
       transition={{ type: "spring", stiffness: 350, damping: 25 }}
-      className="relative w-84 bg-white rounded-2xl border border-[#E7E3F5] shadow-[0_12px_36px_-6px_rgba(18,13,43,0.14)] overflow-hidden p-4 flex items-start gap-3 text-left"
+      className="relative w-84 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-[0_12px_36px_-6px_rgba(18,13,43,0.14)] overflow-hidden p-4 flex items-start gap-3 text-left"
     >
       <div className="mt-0.5">{icons[type]}</div>
       <div className="flex-1 pr-2">
-        <h4 className="text-xs font-bold text-[#1B1535] leading-snug">{title}</h4>
-        {message && <p className="text-[11px] text-[#6B6585] mt-0.5 leading-relaxed">{message}</p>}
+        <h4 className="text-xs font-bold text-[#28252D] leading-snug">{title}</h4>
+        {message && <p className="text-[11px] text-[#7E778B] mt-0.5 leading-relaxed">{message}</p>}
       </div>
       <button
         type="button"
         onClick={() => onDismiss(id)}
-        className="text-[#B7B2CC] hover:text-[#1B1535] p-1 rounded-md transition-colors cursor-pointer border-none bg-transparent"
+        className="text-[#B7B2CC] hover:text-[#28252D] p-1 rounded-md transition-colors cursor-pointer border-none bg-transparent"
         aria-label="Dismiss notification"
       >
         <X className="w-3.5 h-3.5" />

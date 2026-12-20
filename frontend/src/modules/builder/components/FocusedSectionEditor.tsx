@@ -41,6 +41,12 @@ interface FocusedSectionEditorProps {
   onOpenAIAssistant: (text: string, context: string, mode: AIStudioMode, onApply: (newText: string) => void) => void;
   className?: string;
   hideHeader?: boolean;
+  onPrevSection?: () => void;
+  onNextSection?: () => void;
+  prevSectionLabel?: string;
+  nextSectionLabel?: string;
+  stepIndex?: number;
+  totalSteps?: number;
 }
 
 export function FocusedSectionEditor({
@@ -50,6 +56,12 @@ export function FocusedSectionEditor({
   onOpenAIAssistant,
   className = "",
   hideHeader = false,
+  onPrevSection,
+  onNextSection,
+  prevSectionLabel,
+  nextSectionLabel,
+  stepIndex,
+  totalSteps,
 }: FocusedSectionEditorProps) {
   // Metadata for current active section
   const sectionMeta = useMemo(() => {
@@ -200,18 +212,18 @@ export function FocusedSectionEditor({
   };
 
   return (
-    <div className={`flex-1 flex flex-col h-full overflow-hidden bg-white ${className}`}>
+    <div className={`flex-1 flex flex-col h-full overflow-hidden bg-[#F7FAF9] ${className}`}>
       {!hideHeader && (
-        <div className="h-11 px-4 border-b border-[#E2E8F0] bg-white flex items-center justify-between shrink-0">
+        <div className="h-11 px-4 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-6 h-6 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] shrink-0">
-              <Icon className="w-3.5 h-3.5 text-[#0F172A] stroke-[2.2]" />
+            <div className="w-6 h-6 rounded-md bg-[#F7F5F2] border border-[#E6E1EC] flex items-center justify-center text-[#28252D] shrink-0">
+              <Icon className="w-3.5 h-3.5 text-[#28252D] stroke-[2.2]" />
             </div>
             <div className="min-w-0 flex items-center gap-2 flex-1">
-              <h1 data-testid="section-editor-heading" className="text-xs sm:text-[13px] font-bold text-[#0F172A] whitespace-nowrap shrink-0">
+              <h1 data-testid="section-editor-heading" className="text-xs sm:text-[13px] font-bold text-[#28252D] whitespace-nowrap shrink-0">
                 {sectionMeta.title}
               </h1>
-              <span className="text-[11px] text-[#475569] hidden xl:inline truncate">
+              <span className="text-[11px] text-[#575163] hidden xl:inline truncate">
                 • {sectionMeta.description}
               </span>
             </div>
@@ -222,7 +234,7 @@ export function FocusedSectionEditor({
               type="button"
               data-testid="section-ai-polish-btn"
               onClick={handleGlobalSectionAI}
-              className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-[#0F172A] hover:bg-[#6941F5] text-white border border-[#0F172A] text-[11px] font-semibold transition-all shadow-2xs cursor-pointer group shrink-0"
+              className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-[#5F4A8B] hover:bg-[#49376F] text-white border border-[#5F4A8B] text-[11px] font-semibold transition-all shadow-2xs cursor-pointer group shrink-0"
             >
               <Sparkles className="w-3 h-3 text-white transition-colors" />
               <span>AI Polish</span>
@@ -234,7 +246,7 @@ export function FocusedSectionEditor({
       {/* ── Section Editor Form Container ── */}
       <div
         data-lenis-prevent="true"
-        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 max-w-2xl"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2.5 sm:p-3 pb-20 md:pb-5 space-y-2.5 max-w-2xl"
       >
         {activeSection === "personalInfo" && (
           <PersonalInfoEditor
@@ -411,6 +423,34 @@ export function FocusedSectionEditor({
               onOpenAIAssistant(text, "Custom Section", "clarity_concise", onApply)
             }
           />
+        )}
+
+        {(onPrevSection || onNextSection) && (
+          <div className="mt-2 p-2 rounded-xl bg-white border border-[#E6E1EC] flex items-center justify-between gap-2">
+            <button
+              type="button"
+              disabled={!onPrevSection}
+              onClick={onPrevSection}
+              className="h-7 px-2.5 rounded-lg bg-[#FAF8F5] hover:bg-[#EFEBF5] border border-[#E6E1EC] text-[#28252D] text-[11px] font-semibold disabled:opacity-35 inline-flex items-center gap-1 cursor-pointer truncate max-w-[42%] transition-colors"
+            >
+              <span>←</span>
+              <span className="truncate">{prevSectionLabel || "Back"}</span>
+            </button>
+            {typeof stepIndex === "number" && typeof totalSteps === "number" && (
+              <span className="px-2 py-0.5 rounded-full bg-[#FAF8F5] text-[10px] font-semibold text-[#5F4A8B] tabular-nums shrink-0">
+                {stepIndex + 1}/{totalSteps}
+              </span>
+            )}
+            <button
+              type="button"
+              disabled={!onNextSection}
+              onClick={onNextSection}
+              className="h-7 px-3 rounded-lg bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[11px] font-semibold disabled:opacity-35 inline-flex items-center gap-1 cursor-pointer border-none truncate max-w-[46%] transition-colors"
+            >
+              <span className="truncate">{nextSectionLabel || "Next"}</span>
+              <span>→</span>
+            </button>
+          </div>
         )}
       </div>
     </div>

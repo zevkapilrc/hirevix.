@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { useModalScrollLock } from "../hooks/useModalScrollLock";
@@ -90,9 +90,9 @@ export function TemplateCustomizerDrawer({
     resumeData,
   } = useTemplateEngineStore();
 
-  const [hexInput, setHexInput] = useState(customColor || "#6941F5");
+  const [hexInput, setHexInput] = useState(customColor || "#5F4A8B");
   const [signatureText, setSignatureText] = useState(
-    resumeData.personalInfo?.fullName || "Alex Morgan"
+    resumeData.personalInfo?.fullName || "Elsa"
   );
   const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -131,23 +131,23 @@ export function TemplateCustomizerDrawer({
       aria-labelledby="customizer-drawer-title"
       data-lenis-prevent="true"
       onClick={onClose}
-      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-[70] flex justify-end animate-in fade-in duration-200 overscroll-none"
+      className="fixed inset-0 bg-[#0E0C22]/40  z-[70] flex justify-end animate-in fade-in duration-200 overscroll-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full max-w-xl h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none"
+        className="bg-[#FFFFFF] w-full max-w-xl h-full shadow-2xl flex flex-col border-l border-[#E6E1EC] animate-in slide-in-from-right duration-250 select-none"
       >
-        {/* ── Drawer Header ── */}
-        <div className="p-4 sm:p-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between shrink-0">
+        {/* â”€â”€ Drawer Header â”€â”€ */}
+        <div className="p-4 sm:p-5 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#6941F5] flex items-center justify-center text-white shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-[#5F4A8B] flex items-center justify-center text-white shadow-xs">
               <Sliders className="w-5 h-5" />
             </div>
             <div>
-              <h2 id="customizer-drawer-title" className="text-sm font-bold text-[#17143F]">
+              <h2 id="customizer-drawer-title" className="text-sm font-bold text-[#28252D]">
                 Design, Font & Template Studio
               </h2>
-              <p className="text-xs text-[#51607A]">
+              <p className="text-xs text-[#575163]">
                 Full layout formatting, typography & visual styling
               </p>
             </div>
@@ -157,22 +157,22 @@ export function TemplateCustomizerDrawer({
             type="button"
             data-testid="template-drawer-close-btn"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#E9E2FF]/60 transition-colors border-none bg-transparent cursor-pointer"
+            className="p-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#E6E1EC]/60 transition-colors border-none bg-transparent cursor-pointer"
             aria-label="Close customizer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* ── Tab Selector (Matching Reference Video 1) ── */}
-        <div className="px-4 py-2 bg-white border-b border-[#E9E2FF] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
+        {/* â”€â”€ Tab Selector (Matching Reference Video 1) â”€â”€ */}
+        <div className="px-4 py-2 bg-[#FFFFFF] border-b border-[#E6E1EC] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab("templates")}
             className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border whitespace-nowrap ${
               activeTab === "templates"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <LayoutTemplate className="w-3.5 h-3.5" />
@@ -184,8 +184,8 @@ export function TemplateCustomizerDrawer({
             onClick={() => setActiveTab("typography")}
             className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border whitespace-nowrap ${
               activeTab === "typography"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <Type className="w-3.5 h-3.5" />
@@ -197,8 +197,8 @@ export function TemplateCustomizerDrawer({
             onClick={() => setActiveTab("colors")}
             className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border whitespace-nowrap ${
               activeTab === "colors"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <Palette className="w-3.5 h-3.5" />
@@ -210,8 +210,8 @@ export function TemplateCustomizerDrawer({
             onClick={() => setActiveTab("layout")}
             className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border whitespace-nowrap ${
               activeTab === "layout"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <Columns className="w-3.5 h-3.5" />
@@ -223,8 +223,8 @@ export function TemplateCustomizerDrawer({
             onClick={() => setActiveTab("backgrounds")}
             className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border whitespace-nowrap ${
               activeTab === "backgrounds"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -236,8 +236,8 @@ export function TemplateCustomizerDrawer({
             onClick={() => setActiveTab("signature")}
             className={`py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border whitespace-nowrap ${
               activeTab === "signature"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <PenTool className="w-3.5 h-3.5" />
@@ -245,7 +245,7 @@ export function TemplateCustomizerDrawer({
           </button>
         </div>
 
-        {/* ── Content Area ── */}
+        {/* â”€â”€ Content Area â”€â”€ */}
         <div data-lenis-prevent="true" className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
           {/* TAB 1: TEMPLATES */}
           {activeTab === "templates" && (
@@ -259,8 +259,8 @@ export function TemplateCustomizerDrawer({
                     onClick={() => setTemplateCategory(cat.id)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                       templateCategory === cat.id
-                        ? "bg-[#17143F] text-white border-[#17143F]"
-                        : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-gray-400"
+                        ? "bg-[#5F4A8B] text-white border-[#000000]"
+                        : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-gray-400"
                     }`}
                   >
                     {cat.label}
@@ -278,39 +278,38 @@ export function TemplateCustomizerDrawer({
                       onClick={() => onSelectTemplate(t.id)}
                       className={`group p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                         isSelected
-                          ? "bg-[#F0ECFF]/40 border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-sm"
-                          : "bg-white border-[#E9E2FF] hover:border-[#6941F5]/50 hover:shadow-xs"
+                          ? "bg-[#E8DFF0]/40 border-[#5F4A8B] ring-2 ring-[#5F4A8B]/20 shadow-sm"
+                          : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#5F4A8B]/50 hover:shadow-xs"
                       }`}
                     >
                       <div>
                         {/* Visual Template Preview Thumbnail */}
-                        <div className="w-full aspect-[1/1.3] mb-2.5 rounded-lg overflow-hidden border border-[#E9E2FF] bg-[#FAF8FF] relative shadow-2xs group-hover:border-[#6941F5]/40 transition-colors">
+                        <div className="w-full aspect-[1/1.3] mb-2.5 rounded-lg overflow-hidden border border-[#E6E1EC] bg-[#FFFFFF] relative shadow-2xs group-hover:border-[#5F4A8B]/40 transition-colors">
                           <TemplatePreview
                             id={t.id}
                             name={t.name}
                             category="resume"
                             defaultTheme={t.defaultTheme}
                             previewUrl={`/templates/previews/${t.id}.svg`}
-                            forceImage={true}
                           />
                         </div>
 
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold text-[#17143F] truncate">{t.name}</span>
+                          <span className="text-xs font-bold text-[#28252D] truncate">{t.name}</span>
                           {isSelected && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-[#6941F5] text-white text-[9px] font-bold shrink-0">
+                            <span className="px-1.5 py-0.5 rounded-md bg-[#5F4A8B] text-white text-[9px] font-bold shrink-0">
                               Active
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[#51607A] line-clamp-2 leading-relaxed">
+                        <p className="text-[11px] text-[#575163] line-clamp-2 leading-relaxed">
                           {t.tagline || t.aiMatchReason}
                         </p>
                       </div>
 
-                      <div className="mt-2.5 pt-2 border-t border-[#E9E2FF]/80 flex items-center justify-between text-[10px]">
+                      <div className="mt-2.5 pt-2 border-t border-[#E6E1EC]/80 flex items-center justify-between text-[10px]">
                         <span className="font-semibold text-[#10B981]">{t.atsScore}% ATS</span>
-                        <span className="text-[#51607A] font-medium">{t.layoutType}</span>
+                        <span className="text-[#575163] font-medium">{t.layoutType}</span>
                       </div>
                     </div>
                   );
@@ -324,7 +323,7 @@ export function TemplateCustomizerDrawer({
             <div className="space-y-6">
               {/* Font Family Selection */}
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block mb-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block mb-2">
                   Font Family
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -337,17 +336,17 @@ export function TemplateCustomizerDrawer({
                         onClick={() => onSelectFont(f.id)}
                         className={`p-2.5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#F0ECFF]/40 border-[#6941F5] text-[#17143F] ring-1 ring-[#6941F5]/20 font-bold"
-                            : "bg-white border-[#E9E2FF] text-[#51607A] hover:border-[#6941F5]/40"
+                            ? "bg-[#E8DFF0]/40 border-[#5F4A8B] text-[#28252D] ring-1 ring-[#5F4A8B]/20 font-bold"
+                            : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:border-[#5F4A8B]/40"
                         }`}
                       >
                         <div>
                           <span className="text-xs block" style={{ fontFamily: f.id }}>
                             {f.name}
                           </span>
-                          <span className="text-[10px] text-[#51607A]/75">{f.category}</span>
+                          <span className="text-[10px] text-[#28252D]/75">{f.category}</span>
                         </div>
-                        {isSelected && <Check className="w-4 h-4 text-[#6941F5]" />}
+                        {isSelected && <Check className="w-4 h-4 text-[#5F4A8B]" />}
                       </button>
                     );
                   })}
@@ -357,10 +356,10 @@ export function TemplateCustomizerDrawer({
               {/* Font Size Stepper (-A <---> +A) */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F]">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D]">
                     Font Size Scaling
                   </label>
-                  <span className="text-xs font-semibold text-[#6941F5] capitalize">{fontSize}</span>
+                  <span className="text-xs font-semibold text-[#5F4A8B] capitalize">{fontSize}</span>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {(["small", "medium", "standard", "large"] as FontSizeScale[]).map((sz) => (
@@ -370,8 +369,8 @@ export function TemplateCustomizerDrawer({
                       onClick={() => setFontSize(sz)}
                       className={`py-2 px-2.5 rounded-xl border text-xs font-bold capitalize transition-all cursor-pointer text-center ${
                         fontSize === sz
-                          ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                          : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                          : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                       }`}
                     >
                       {sz === "small"
@@ -389,10 +388,10 @@ export function TemplateCustomizerDrawer({
               {/* Line Height Stepper */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F]">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D]">
                     Line Height & Readability
                   </label>
-                  <span className="text-xs font-semibold text-[#6941F5] capitalize">{lineHeight}</span>
+                  <span className="text-xs font-semibold text-[#5F4A8B] capitalize">{lineHeight}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {(
@@ -408,8 +407,8 @@ export function TemplateCustomizerDrawer({
                       onClick={() => setLineHeight(lh.id as LineHeightScale)}
                       className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                         lineHeight === lh.id
-                          ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                          : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                          : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                       }`}
                     >
                       <p className="text-xs font-bold">{lh.label}</p>
@@ -425,8 +424,8 @@ export function TemplateCustomizerDrawer({
           {activeTab === "colors" && (
             <div className="space-y-6">
               {/* Custom Hex Color Picker */}
-              <div className="p-4 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+              <div className="p-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-3">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Custom Hex Accent Color
                 </label>
                 <div className="flex items-center gap-3">
@@ -437,7 +436,7 @@ export function TemplateCustomizerDrawer({
                       setHexInput(e.target.value);
                       setCustomColor(e.target.value);
                     }}
-                    className="w-10 h-10 rounded-xl cursor-pointer border border-[#E9E2FF] p-0.5 bg-white"
+                    className="w-10 h-10 rounded-xl cursor-pointer border border-[#E6E1EC] p-0.5 bg-[#FFFFFF]"
                   />
                   <input
                     type="text"
@@ -448,17 +447,17 @@ export function TemplateCustomizerDrawer({
                         setCustomColor(e.target.value);
                       }
                     }}
-                    placeholder="#6941F5"
-                    className="px-3 py-2 rounded-xl border border-[#E9E2FF] text-xs font-mono font-bold text-[#17143F] bg-white w-28 focus:outline-none focus:ring-1 focus:ring-[#6941F5]"
+                    placeholder="#5F4A8B"
+                    className="px-3 py-2 rounded-xl border border-[#E6E1EC] text-xs font-mono font-bold text-[#28252D] bg-[#FFFFFF] w-28 focus:outline-none focus:ring-1 focus:ring-[#5F4A8B]"
                   />
                   {customColor && (
                     <button
                       type="button"
                       onClick={() => {
                         setCustomColor(undefined);
-                        setHexInput("#6941F5");
+                        setHexInput("#5F4A8B");
                       }}
-                      className="text-xs font-bold text-[#6941F5] hover:underline cursor-pointer border-none bg-transparent"
+                      className="text-xs font-bold text-[#5F4A8B] hover:underline cursor-pointer border-none bg-transparent"
                     >
                       Reset to Theme
                     </button>
@@ -468,7 +467,7 @@ export function TemplateCustomizerDrawer({
 
               {/* Curated Theme Palettes */}
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block mb-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block mb-2">
                   15 Curated Professional Palettes
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -484,8 +483,8 @@ export function TemplateCustomizerDrawer({
                         }}
                         className={`p-3 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#F0ECFF]/30 border-[#6941F5] ring-2 ring-[#6941F5]/20"
-                            : "bg-white border-[#E9E2FF] hover:border-[#6941F5]/50"
+                            ? "bg-[#E8DFF0]/30 border-[#5F4A8B] ring-2 ring-[#5F4A8B]/20"
+                            : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#5F4A8B]/50"
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -493,12 +492,12 @@ export function TemplateCustomizerDrawer({
                             style={{ backgroundColor: th.primary }}
                             className="w-5 h-5 rounded-full border border-black/10 shadow-2xs shrink-0"
                           />
-                          <span className="text-xs font-semibold text-[#17143F] capitalize">
+                          <span className="text-xs font-semibold text-[#28252D] capitalize">
                             {th.name || th.id.replace("-", " ")}
                           </span>
                         </div>
 
-                        {isSelected && <Check className="w-4 h-4 text-[#6941F5]" />}
+                        {isSelected && <Check className="w-4 h-4 text-[#5F4A8B]" />}
                       </button>
                     );
                   })}
@@ -512,7 +511,7 @@ export function TemplateCustomizerDrawer({
             <div className="space-y-6">
               {/* 4-Column Layout Architecture */}
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block mb-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block mb-2">
                   Column Architecture (4 Layout Variants)
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -532,35 +531,35 @@ export function TemplateCustomizerDrawer({
                         onClick={() => setColumnLayout(cl.id as ColumnLayoutVariant)}
                         className={`p-3 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between ${
                           isSelected
-                            ? "bg-[#F0ECFF]/50 border-[#6941F5] ring-1 ring-[#6941F5]"
-                            : "bg-white border-[#E9E2FF] hover:border-[#6941F5]/40"
+                            ? "bg-[#E8DFF0]/50 border-[#5F4A8B] ring-1 ring-[#5F4A8B]"
+                            : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                         }`}
                       >
                         {/* Mini visual icon of column layout */}
-                        <div className="w-12 h-14 bg-white border border-[#E9E2FF] rounded p-1 mb-2 flex gap-1">
-                          {cl.id === "single" && <div className="w-full bg-[#6941F5]/40 rounded-xs" />}
+                        <div className="w-12 h-14 bg-[#FFFFFF] border border-[#E6E1EC] rounded p-1 mb-2 flex gap-1">
+                          {cl.id === "single" && <div className="w-full bg-[#5F4A8B]/40 rounded-xs" />}
                           {cl.id === "two-col-left" && (
                             <>
-                              <div className="w-2/3 bg-[#6941F5]/40 rounded-xs" />
-                              <div className="w-1/3 bg-[#6941F5]/20 rounded-xs" />
+                              <div className="w-2/3 bg-[#5F4A8B]/40 rounded-xs" />
+                              <div className="w-1/3 bg-[#5F4A8B]/20 rounded-xs" />
                             </>
                           )}
                           {cl.id === "two-col-balanced" && (
                             <>
-                              <div className="w-1/2 bg-[#6941F5]/40 rounded-xs" />
-                              <div className="w-1/2 bg-[#6941F5]/20 rounded-xs" />
+                              <div className="w-1/2 bg-[#5F4A8B]/40 rounded-xs" />
+                              <div className="w-1/2 bg-[#5F4A8B]/20 rounded-xs" />
                             </>
                           )}
                           {cl.id === "two-col-right" && (
                             <>
-                              <div className="w-1/3 bg-[#6941F5]/20 rounded-xs" />
-                              <div className="w-2/3 bg-[#6941F5]/40 rounded-xs" />
+                              <div className="w-1/3 bg-[#5F4A8B]/20 rounded-xs" />
+                              <div className="w-2/3 bg-[#5F4A8B]/40 rounded-xs" />
                             </>
                           )}
                         </div>
 
-                        <span className="text-xs font-bold text-[#17143F]">{cl.label}</span>
-                        <span className="text-[10px] text-[#51607A] mt-0.5">{cl.split}</span>
+                        <span className="text-xs font-bold text-[#28252D]">{cl.label}</span>
+                        <span className="text-[10px] text-[#575163] mt-0.5">{cl.split}</span>
                       </button>
                     );
                   })}
@@ -570,10 +569,10 @@ export function TemplateCustomizerDrawer({
               {/* Page Margins */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F]">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D]">
                     Page Margins
                   </label>
-                  <span className="text-xs font-semibold text-[#6941F5] capitalize">{margins}</span>
+                  <span className="text-xs font-semibold text-[#5F4A8B] capitalize">{margins}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {(
@@ -589,8 +588,8 @@ export function TemplateCustomizerDrawer({
                       onClick={() => setMargins(m.id as PageMargins)}
                       className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${
                         margins === m.id
-                          ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                          : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                          : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                       }`}
                     >
                       <p className="text-xs font-bold">{m.label}</p>
@@ -603,10 +602,10 @@ export function TemplateCustomizerDrawer({
               {/* Section Spacing */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F]">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D]">
                     Section Spacing
                   </label>
-                  <span className="text-xs font-semibold text-[#6941F5] capitalize">{currentSpacing}</span>
+                  <span className="text-xs font-semibold text-[#5F4A8B] capitalize">{currentSpacing}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {(["compact", "normal", "relaxed"] as TemplateSpacing[]).map((sp) => (
@@ -616,33 +615,14 @@ export function TemplateCustomizerDrawer({
                       onClick={() => onSelectSpacing(sp)}
                       className={`p-3 rounded-xl border text-center text-xs font-bold capitalize transition-all cursor-pointer ${
                         currentSpacing === sp
-                          ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                          : "bg-white text-[#51607A] border-[#E9E2FF] hover:border-[#6941F5]/40"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                          : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                       }`}
                     >
                       {sp}
                     </button>
                   ))}
                 </div>
-              </div>
-
-              {/* Hyrevix Watermark Branding Toggle */}
-              <div className="p-4 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
-                <div>
-                  <h4 className="text-xs font-bold text-[#17143F]">Hirevix Branding Watermark</h4>
-                  <p className="text-[11px] text-[#51607A]">
-                    Subtle &ldquo;Created with Hirevix&rdquo; footer stamp
-                  </p>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={showWatermark}
-                    onChange={(e) => setShowWatermark(e.target.checked)}
-                    className="sr-only peer"
-                  />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#6941F5]" />
-                </label>
               </div>
             </div>
           )}
@@ -655,33 +635,33 @@ export function TemplateCustomizerDrawer({
           {/* TAB 6: DIGITAL SIGNATURE */}
           {activeTab === "signature" && (
             <div className="space-y-5">
-              <div className="p-4 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-3">
-                <h4 className="text-xs font-bold text-[#17143F]">Digital Signature Verification</h4>
-                <p className="text-xs text-[#51607A] leading-relaxed">
+              <div className="p-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-3">
+                <h4 className="text-xs font-bold text-[#28252D]">Digital Signature Verification</h4>
+                <p className="text-xs text-[#575163] leading-relaxed">
                   Add an executive digital signature to the conclusion of your resume for formal verification.
                 </p>
 
                 {/* Signature Text Input */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#17143F]">Signer Full Name</label>
+                  <label className="text-xs font-semibold text-[#28252D]">Signer Full Name</label>
                   <input
                     type="text"
                     value={signatureText}
                     onChange={(e) => setSignatureText(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-[#E9E2FF] text-xs font-medium bg-white focus:outline-none focus:ring-1 focus:ring-[#6941F5]"
+                    className="w-full p-2.5 rounded-xl border border-[#E6E1EC] text-xs font-medium bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#5F4A8B]"
                   />
                 </div>
 
                 {/* Signature Preview */}
-                <div className="p-4 rounded-xl border border-dashed border-[#6941F5]/40 bg-white text-center">
-                  <span className="text-[10px] uppercase font-bold text-gray-400 block mb-1">
+                <div className="p-4 rounded-xl border border-dashed border-[#5F4A8B]/40 bg-[#FFFFFF] text-center">
+                  <span className="text-[10px] uppercase font-bold text-[#7E778B] block mb-1">
                     Cursive Signature Preview
                   </span>
                   <span
-                    className="text-2xl text-[#17143F] italic font-serif"
+                    className="text-2xl text-[#28252D] italic font-serif"
                     style={{ fontFamily: "'Dancing Script', 'Caveat', cursive, serif" }}
                   >
-                    {signatureText || "Alex Morgan"}
+                    {signatureText || "Elsa"}
                   </span>
                 </div>
 
@@ -692,7 +672,7 @@ export function TemplateCustomizerDrawer({
                       setSignatureType("typed");
                       setSignatureUrl(signatureText);
                     }}
-                    className="flex-1 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition-all cursor-pointer border-none shadow-2xs"
+                    className="flex-1 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] transition-all cursor-pointer border-none shadow-2xs"
                   >
                     Apply Signature to Resume
                   </button>
@@ -703,7 +683,7 @@ export function TemplateCustomizerDrawer({
                         setSignatureType("none");
                         setSignatureUrl(undefined);
                       }}
-                      className="px-3 py-2 rounded-xl border border-red-200 text-red-600 text-xs font-bold hover:bg-red-50 transition-all cursor-pointer bg-white"
+                      className="px-3 py-2 rounded-xl border border-[#F2D2D2]/50 text-[#B74747] text-xs font-bold hover:bg-[#FDF0F0] transition-all cursor-pointer bg-[#FFFFFF]"
                     >
                       Remove
                     </button>
@@ -714,13 +694,13 @@ export function TemplateCustomizerDrawer({
           )}
         </div>
 
-        {/* ── Footer ── */}
-        <div className="p-4 border-t border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between text-xs shrink-0">
-          <span className="text-[#51607A] text-[11px]">All styling updates dynamically with zero data loss</span>
+        {/* â”€â”€ Footer â”€â”€ */}
+        <div className="p-4 border-t border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between text-xs shrink-0">
+          <span className="text-[#575163] text-[11px]">All styling updates dynamically with zero data loss</span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-[#6941F5] text-white font-bold hover:bg-[#5427D9] transition-all cursor-pointer border-none shadow-xs"
+            className="px-4 py-2 rounded-xl bg-[#5F4A8B] text-white font-bold hover:bg-[#49376F] transition-all cursor-pointer border-none shadow-xs"
           >
             Apply & Close
           </button>

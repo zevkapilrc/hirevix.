@@ -34,8 +34,12 @@ import toast from "react-hot-toast";
 import { notifyWarning } from "@/src/components/shared/UiverseStatusToast";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { useResume } from "@/src/context/ResumeContext";
+import { useCareerOSStore } from "@/src/store/useCareerOSStore";
+import { getCareerOSAuthHeaders } from "@/src/lib/services/careerOsClient";
 import { InterviewHubNav } from "./InterviewHubNav";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { EcosystemConnectStrip } from "@/src/components/shared/EcosystemConnectStrip";
+import { StarBorder } from "@/src/components/ui/StarBorder";
 import {
   calculateInterviewReadiness,
   generateResumeDefenseQuestions,
@@ -50,10 +54,7 @@ import {
   LiveInterviewSimulator,
   type SimulatorChannel,
 } from "./LiveInterviewSimulator";
-import {
-  OneOnOneInterviewRoom,
-  type HrRoundPersona,
-} from "./OneOnOneInterviewRoom";
+// Self-paced interview practice (1-on-1 Live Call permanently removed)
 
 const TRACK_OPTIONS = [
   "All",
@@ -86,18 +87,27 @@ const ROLE_PRESETS = [
 export function InterviewOverviewWorkspace() {
   const profile = useCareerProfileStore((s) => s.profile);
   const { resumeData } = useResume();
+  const careerOSContext = useCareerOSStore((s) => s.context);
+  const refreshCareerOS = useCareerOSStore((s) => s.refreshContext);
+
+  useEffect(() => {
+    refreshCareerOS();
+  }, [refreshCareerOS]);
 
   const rawDefaultRole =
-    profile.targetRoles?.[0] || profile.currentRole || "Software Engineer";
+    careerOSContext?.identity?.target_role ||
+    profile.targetRoles?.[0] ||
+    profile.currentRole ||
+    "Software Engineer";
   const defaultRole =
     !rawDefaultRole || rawDefaultRole.trim().toLowerCase() === "candidate"
       ? "Software Engineer"
       : rawDefaultRole;
 
-  // Simulator Configuration State
-  const [studioMode, setStudioMode] = useState<"hr_1on1" | "online_drill">("hr_1on1");
-  const [hrPersona, setHrPersona] = useState<HrRoundPersona>("hr_partner");
-  const [experienceLevel, setExperienceLevel] = useState("Mid-Senior (2–5 yrs)");
+  // Simulator Configuration State (Self-paced practice — 1-on-1 Live Call removed)
+  const [studioMode, setStudioMode] = useState<"hr_1on1" | "online_drill">("online_drill");
+  const [hrPersona, setHrPersona] = useState<string>("hr_partner");
+  const [experienceLevel, setExperienceLevel] = useState("Mid-Senior (2-5 yrs)");
   const [targetRole, setTargetRole] = useState(defaultRole);
   const [companyStyle, setCompanyStyle] = useState("FAANG / Big Tech");
   const [selectedTrack, setSelectedTrack] = useState("All");
@@ -130,6 +140,7 @@ export function InterviewOverviewWorkspace() {
   }, [defaultRole]);
 
   useEffect(() => {
+    const dbSessions = careerOSContext?.interview_summary?.recent_sessions || [];
     if (typeof window !== "undefined") {
       try {
         const storedSaved = localStorage.getItem("hirevix_saved_interview_questions");
@@ -139,10 +150,24 @@ export function InterviewOverviewWorkspace() {
         if (storedDrills) setCompletedDrills(JSON.parse(storedDrills));
 
         const storedMocks = localStorage.getItem("hirevix_completed_mock_interviews");
-        if (storedMocks) setCompletedMocks(JSON.parse(storedMocks));
+        const localParsed = storedMocks ? JSON.parse(storedMocks) : [];
+        const dbMapped = dbSessions.map((s) => ({
+          id: s.id,
+          date: s.started_at || new Date().toISOString(),
+          targetRole: s.target_role || defaultRole,
+          track: s.mode || "mock_interview",
+          difficulty: s.difficulty || "Adaptive",
+          overallScore: Math.round(s.overall_score || 0),
+          weakTopics: s.weak_topics || [],
+        }));
+        const merged = [...dbMapped];
+        for (const loc of localParsed) {
+          if (!merged.some((m) => m.id === loc.id)) merged.push(loc);
+        }
+        setCompletedMocks(merged.slice(0, 15));
       } catch {}
     }
-  }, []);
+  }, [careerOSContext?.interview_summary?.recent_sessions, defaultRole]);
 
   const syncQuestionsOnline = useCallback(
     async (forceRefresh = false) => {
@@ -166,7 +191,7 @@ export function InterviewOverviewWorkspace() {
         }
       } catch {
         if (forceRefresh) {
-          notifyWarning("Live network sync unavailable — using offline calibrated bank.", "Offline Fallback");
+          notifyWarning("Live network sync unavailable-using offline calibrated bank.", "Offline Fallback");
         }
       } finally {
         setIsSyncing(false);
@@ -292,12 +317,17 @@ export function InterviewOverviewWorkspace() {
     launchSimulator([converted, ...onlineQuestions.slice(0, 3)]);
   };
 
-  const handleSimulationComplete = (summary: {
+  const handleSimulationComplete = async (summary: {
     overallScore: number;
     rounds: any[];
     role: string;
     companyStyle: string;
   }) => {
+    const derivedWeakTopics = summary.rounds
+      .filter((r) => (r.evaluation?.overallScore ?? 100) < 70 && r.question?.topic)
+      .map((r) => String(r.question.topic))
+      .slice(0, 5);
+
     const newSession = {
       id: `sim-${Date.now()}`,
       date: new Date().toISOString(),
@@ -306,6 +336,7 @@ export function InterviewOverviewWorkspace() {
       difficulty: selectedDifficulty === "All" ? "Adaptive" : selectedDifficulty,
       overallScore: summary.overallScore,
       roundsCount: summary.rounds.length,
+      weakTopics: derivedWeakTopics,
       evaluations: summary.rounds.map((r, i) => ({
         roundNumber: i + 1,
         overallScore: r.evaluation.overallScore,
@@ -319,7 +350,22 @@ export function InterviewOverviewWorkspace() {
         localStorage.setItem("hirevix_completed_mock_interviews", JSON.stringify(nextMocks));
       } catch {}
     }
-    toast.success(`Simulation saved · Overall score: ${summary.overallScore}%`);
+
+    // Persist session + weak topics to CareerOS activity log
+    await useCareerOSStore.getState().logActivity({
+      event_type: "interview_completed",
+      source_page: "interview",
+      entity_type: "mock_simulation",
+      entity_id: newSession.id,
+      title: `Completed ${summary.role} Mock (${summary.overallScore}%)`,
+      summary:
+        derivedWeakTopics.length > 0
+          ? `Topics to improve in Learning: ${derivedWeakTopics.join(", ")}`
+          : `${summary.rounds.length} rounds completed smoothly`,
+      metadata: { weak_topics: derivedWeakTopics, score: summary.overallScore },
+    });
+
+    toast.success(`Simulation persisted · Score: ${summary.overallScore}%`);
   };
 
   const liveOnlineCount = useMemo(
@@ -369,11 +415,11 @@ export function InterviewOverviewWorkspace() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAFAFB] text-[#09090B]">
+    <div className="min-h-screen bg-page text-ink-950">
       <InterviewHubNav activeTab="overview" />
 
-      {/* SIMULATOR STUDIO HERO (Quiet Atelier Backdrop) */}
-      <section className="relative isolate overflow-hidden bg-white border-b border-[#E4E4EA] px-4 sm:px-6 pt-8 pb-10">
+      {/* SIMULATOR STUDIO HERO */}
+      <section className="relative isolate overflow-hidden bg-surface border-b border-line px-4 sm:px-6 pt-8 pb-10">
         <HomeHeroBackdrop mode="mesh" />
 
         <div className="relative z-10 max-w-7xl mx-auto space-y-6">
@@ -381,10 +427,10 @@ export function InterviewOverviewWorkspace() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-2.5 max-w-2xl">
               <div className="inline-flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[11px] font-mono font-semibold text-[#52525B]">
-                  <span>LIVE INTERVIEW SIMULATOR</span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-[11px] font-mono font-bold text-primary-700">
+                  <span>SELF-PACED INTERVIEW PRACTICE</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-semibold text-emerald-700">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECF5F0] border border-[#CBE3D6] text-[11px] font-mono font-semibold text-[#287A55]">
                   {isSyncing ? (
                     <>
                       <Loader2 size={12} className="animate-spin" />
@@ -403,82 +449,150 @@ export function InterviewOverviewWorkspace() {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] m-0 leading-[1.1]">
-                Practice Real Interviews Like a{" "}
-                <span className="text-[#059669]">Live Engineering Loop</span>
+              <h1 className="type-page-heading text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 m-0 leading-[1.12]">
+                Prepare smarter.{" "}
+                <span className="text-[#174C3C]">Perform better.</span>
               </h1>
-              <p className="text-sm text-[#52525B] leading-relaxed m-0">
-                Autofetched technical, system-design, coding, and STAR behavioral questions pulled
-                live from open engineering repositories, paired with AI voice readout, speech
-                dictation, rubric scoring, and adaptive follow-up probes.
+              <p className="type-body text-sm text-ink-600 leading-relaxed m-0">
+                Practice role-specific questions, strengthen technical skills and build the confidence to succeed in your next interview.
               </p>
+
+              <div className="inline-flex items-start gap-2 px-3 py-2 rounded-[10px] bg-subtle border border-line text-xs text-ink-700">
+                <ShieldCheck size={14} className="text-[#174C3C] shrink-0 mt-0.5" />
+                <span>
+                  Practice guidance only: mock scores evaluate rubric clarity via AI review (not code execution or an official hiring decision).
+                </span>
+              </div>
+
+              {(careerOSContext?.interview_summary?.weak_topics?.length ||
+                careerOSContext?.jobs_summary?.recent_saved?.length) ? (
+                <div className="rounded-xl bg-[#FEF8D4]/65 border border-[#E6E1EC] p-3 space-y-2">
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#49376F]">
+                    Adaptive Loop Sync · Recommended Difficulty:{" "}
+                    {(careerOSContext?.interview_summary?.recommended_difficulty || "medium").toUpperCase()}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(careerOSContext?.interview_summary?.weak_topics || []).slice(0, 4).map((wt) => (
+                      <button
+                        key={wt}
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery(wt);
+                          toast.success(`Filtered questions for weak topic: ${wt}`);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-[#E6E1EC] text-[11px] font-semibold text-[#B74747] hover:border-[#5F4A8B] cursor-pointer"
+                      >
+                        Drill Weak: {wt}
+                      </button>
+                    ))}
+                    {(careerOSContext?.jobs_summary?.recent_saved || []).slice(0, 2).map((jb) => (
+                      <button
+                        key={jb.id}
+                        type="button"
+                        onClick={() => {
+                          setTargetRole(jb.role);
+                          setCompanyStyle(jb.company);
+                          toast.success(`Calibrated simulator for ${jb.role} at ${jb.company}`);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-[#E8DFF0] border border-[#D8CBE8] text-[11px] font-semibold text-[#49376F] cursor-pointer"
+                      >
+                        Prep Saved Job: {jb.role}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
 
-            {/* Online Sync Refresh & Standalone Mock Shortcut */}
+            {/* Primary Interview CTAs */}
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link
+                href="/interview/prep"
+                className="type-button inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#C9DFD2] text-xs font-semibold text-[#174C3C] hover:bg-[#EAF4F0] transition no-underline"
+              >
+                <CalendarCheck size={14} />
+                <span>Continue Preparation</span>
+              </Link>
+
               <button
                 type="button"
                 onClick={() => syncQuestionsOnline(true)}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-white border border-[#E4E4EA] text-xs font-semibold text-[#09090B] hover:border-[#09090B]/30 shadow-2xs transition cursor-pointer disabled:opacity-60"
+                className="type-button inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-line text-xs font-semibold text-ink-950 hover:border-[#174C3C]/40 transition cursor-pointer disabled:opacity-60"
               >
-                <RefreshCw size={14} className={isSyncing ? "animate-spin text-[#5B3FD9]" : ""} />
-                <span>Refresh Online Bank</span>
+                <RefreshCw size={14} className={isSyncing ? "animate-spin text-[#174C3C]" : ""} />
+                <span>Refresh</span>
               </button>
 
-              <Link
-                href="/interview/mock"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#8064D8] text-white text-xs font-bold hover:bg-[#6C4EC7] shadow-[0_6px_18px_rgba(128,100,216,0.26)] transition no-underline"
+              <StarBorder
+                as={Link}
+                href="/interview/questions"
+                data-typography-role="button"
+                theme="dark"
+                backgroundColor="#174C3C"
+                textColor="#FFFFFF"
+                borderColor="rgba(255, 255, 255, 0.22)"
+                color="#CBE3D6"
+                trailColor="#EAF4F0"
+                radius={12}
+                thickness={1.25}
+                glow={0.5}
+                duration={4.2}
+                className="type-button inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white text-xs font-semibold hover:bg-[#123D30] transition no-underline shadow-level-1"
               >
-                <Video size={14} />
-                <span>Full Mock Arena</span>
+                <Compass size={14} />
+                <span>Explore Question Bank</span>
                 <ArrowRight size={13} />
-              </Link>
+              </StarBorder>
             </div>
           </div>
 
           {/* Interactive Simulator Configurator Console */}
-          <div className="rounded-2xl bg-white border border-[#E4E4EA] shadow-[0_1px_2px_rgba(9,9,11,0.04)] p-5 sm:p-6 space-y-5">
-            {/* Primary Mode Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4EA] pb-4">
-              <div className="inline-flex p-1 rounded-[10px] bg-[#F1F5F9] border border-[#E2E8F0] gap-1">
-                <button
-                  type="button"
-                  onClick={() => setStudioMode("hr_1on1")}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
-                    studioMode === "hr_1on1"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-[#475569] hover:text-[#0F172A]"
-                  }`}
-                >
-                  <PhoneCall size={13} />
-                  <span>1-on-1 Live HR Call</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStudioMode("online_drill")}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold transition cursor-pointer ${
-                    studioMode === "online_drill"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-[#475569] hover:text-[#0F172A]"
-                  }`}
-                >
-                  <Zap size={13} />
-                  <span>Online Question Drill</span>
-                </button>
+          <div className="rounded-2xl bg-white border border-[#E6E1EC] shadow-[0_8px_28px_-12px_rgba(40, 37, 45,0.08)] p-4 sm:p-6 space-y-4">
+            {/* Compact Grounded Readiness Strip */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 pb-3.5 border-b border-[#F7F5F2]">
+              <div className="p-2.5 sm:p-3 rounded-xl bg-[#F7F5F2]/70 border border-[#D9CEE6]/70">
+                <span className="type-tech-label text-[9.5px] sm:text-[10px] uppercase text-[#5F4A8B] block">
+                  Question Bank
+                </span>
+                <span className="type-dashboard-number text-base sm:text-lg text-[#28252D]">
+                  {onlineQuestions.length}
+                </span>
+              </div>
+              <div className="p-2.5 sm:p-3 rounded-xl bg-[#EEF2FF]/80 border border-[#C7D2FE]">
+                <span className="type-tech-label text-[9.5px] sm:text-[10px] uppercase text-[#4F46E5] block">
+                  Resume Defense
+                </span>
+                <span className="type-dashboard-number text-base sm:text-lg text-[#28252D]">
+                  {resumeDefenseQuestions.length}
+                </span>
+              </div>
+              <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFBEB]/80 border border-[#FDE68A]">
+                <span className="type-tech-label text-[9.5px] sm:text-[10px] uppercase text-[#D97706] block">
+                  Practice Sessions
+                </span>
+                <span className="type-dashboard-number text-base sm:text-lg text-[#28252D]">
+                  {completedMocks.length}
+                </span>
+              </div>
+            </div>
+
+            {/* Primary Mode Header (Self-Paced Practice) */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#F7F5F2] pb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#EAF4F0] border border-[#C9DFD2] text-[#174C3C] text-xs font-semibold">
+                <Zap size={13} />
+                <span>Self-Paced Interview Practice</span>
               </div>
 
-              <span className="text-[11px] text-[#52525B]">
-                {studioMode === "hr_1on1"
-                  ? "Realistic 6-stage voice or video 1-on-1 conversation with an experienced HR Partner and zero mid-call interruptions."
-                  : "Rapid-fire practice against live autofetched technical, coding, and system-design questions."}
+              <span className="text-[11px] text-[#7E778B]">
+                Practice against role-specific technical, coding, SQL, system-design, aptitude, and behavioral questions.
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
               {/* Target Role */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                   Target Role
                 </label>
                 <select
@@ -486,7 +600,7 @@ export function InterviewOverviewWorkspace() {
                   onChange={(e) => {
                     if (e.target.value !== "custom") setTargetRole(e.target.value);
                   }}
-                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                  className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                 >
                   {!ROLE_PRESETS.includes(targetRole) && (
                     <option value="custom">{targetRole}</option>
@@ -501,13 +615,13 @@ export function InterviewOverviewWorkspace() {
 
               {/* Company Style */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                   Company Calibration
                 </label>
                 <select
                   value={companyStyle}
                   onChange={(e) => setCompanyStyle(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                  className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                 >
                   {COMPANY_STYLES.map((c) => (
                     <option key={c} value={c}>
@@ -521,13 +635,13 @@ export function InterviewOverviewWorkspace() {
                 <>
                   {/* Interviewer Persona */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                       HR Interviewer
                     </label>
                     <select
                       value={hrPersona}
-                      onChange={(e) => setHrPersona(e.target.value as HrRoundPersona)}
-                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                      onChange={(e) => setHrPersona(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                     >
                       <option value="hr_partner">Senior HR Partner (12+ yrs)</option>
                       <option value="hiring_manager">VP Hiring Lead (15+ yrs)</option>
@@ -537,16 +651,16 @@ export function InterviewOverviewWorkspace() {
 
                   {/* Experience Level */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                       Experience Level
                     </label>
                     <select
                       value={experienceLevel}
                       onChange={(e) => setExperienceLevel(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                      className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                     >
-                      <option value="Fresher / Entry (0–1 yr)">Fresher / Entry (0–1 yr)</option>
-                      <option value="Mid-Senior (2–5 yrs)">Mid-Senior (2–5 yrs)</option>
+                      <option value="Fresher / Entry (0-1 yr)">Fresher / Entry (0-1 yr)</option>
+                      <option value="Mid-Senior (2-5 yrs)">Mid-Senior (2-5 yrs)</option>
                       <option value="Senior / Staff (6+ yrs)">Senior / Staff (6+ yrs)</option>
                     </select>
                   </div>
@@ -555,13 +669,13 @@ export function InterviewOverviewWorkspace() {
                 <>
                   {/* Track */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                       Interview Focus
                     </label>
                     <select
                       value={selectedTrack}
                       onChange={(e) => setSelectedTrack(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                      className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                     >
                       {TRACK_OPTIONS.map((t) => (
                         <option key={t} value={t}>
@@ -573,13 +687,13 @@ export function InterviewOverviewWorkspace() {
 
                   {/* Difficulty */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                    <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                       Difficulty
                     </label>
                     <select
                       value={selectedDifficulty}
                       onChange={(e) => setSelectedDifficulty(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                      className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                     >
                       {DIFFICULTY_OPTIONS.map((d) => (
                         <option key={d} value={d}>
@@ -593,10 +707,10 @@ export function InterviewOverviewWorkspace() {
 
               {/* Channel Selector */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+                <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                   Call Mode
                 </label>
-                <div className="grid grid-cols-3 gap-1 h-10 p-1 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
+                <div className="grid grid-cols-3 gap-1 h-10 p-1 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                   {[
                     { id: "voice" as const, icon: Mic, label: "Voice" },
                     { id: "video" as const, icon: Video, label: "Video" },
@@ -609,10 +723,10 @@ export function InterviewOverviewWorkspace() {
                         key={ch.id}
                         type="button"
                         onClick={() => setSelectedChannel(ch.id)}
-                        className={`inline-flex items-center justify-center gap-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                        className={`inline-flex items-center justify-center gap-1 rounded-lg text-[11px] font-bold transition cursor-pointer border-none ${
                           active
-                            ? "bg-[#8064D8] text-white shadow-xs"
-                            : "text-[#51607A] hover:text-[#17143F]"
+                            ? "bg-[#5F4A8B] text-white"
+                            : "bg-transparent text-[#7E778B] hover:text-[#28252D]"
                         }`}
                       >
                         <Icon size={12} />
@@ -625,15 +739,15 @@ export function InterviewOverviewWorkspace() {
             </div>
 
             {/* Bottom Launch Row + Source Telemetry */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#E9E2FF]/80">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#E6E1EC]/80">
               <div className="flex flex-wrap items-center gap-2 text-[11px]">
                 {sourcesStatus.map((src, i) => (
                   <span
                     key={i}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono border ${
                       src.status === "live"
-                        ? "bg-emerald-50/70 border-emerald-200 text-emerald-700"
-                        : "bg-[#FAF8FF] border-[#E9E2FF] text-[#51607A]"
+                        ? "bg-emerald-50/70 border-[#CBE3D6] text-[#287A55]"
+                        : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163]"
                     }`}
                   >
                     <span
@@ -646,76 +760,63 @@ export function InterviewOverviewWorkspace() {
                   </span>
                 ))}
                 {fetchedAt && (
-                  <span className="text-[#51607A] font-mono">
+                  <span className="text-[#575163] font-mono">
                     Synced {new Date(fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </span>
                 )}
               </div>
 
-              {studioMode === "hr_1on1" ? (
-                <button
-                  type="button"
-                  onClick={launchHrCall}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-sm font-extrabold shadow-md hover:opacity-95 transition cursor-pointer shrink-0"
-                >
-                  <PhoneCall size={15} />
-                  <span>
-                    {hrCallActive ? "Restart 1-on-1 HR Interview" : "Join 1-on-1 Live HR Interview"}
-                  </span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => launchSimulator()}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-sm font-extrabold shadow-md hover:opacity-95 transition cursor-pointer shrink-0"
-                >
-                  <Play size={15} className="fill-white" />
-                  <span>
-                    {simulatorActive ? "Restart Practice Drill" : "Start Question Practice Drill"}
-                  </span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => launchSimulator()}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-xs sm:text-sm font-bold transition cursor-pointer shrink-0 border-none"
+              >
+                <Play size={15} className="fill-white" />
+                <span>
+                  {simulatorActive ? "Restart Practice Drill" : "Start Question Practice Drill"}
+                </span>
+              </button>
             </div>
           </div>
 
           {/* 4 Quick Simulator KPIs */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF]/90 border border-[#E6E1EC] flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-mono uppercase text-[#51607A]">Readiness Index</div>
-                <div className="text-2xl font-black text-[#17143F]">{avgRecentScore}%</div>
+                <div className="text-[11px] font-mono uppercase text-[#575163]">Readiness Index</div>
+                <div className="text-2xl font-black text-[#28252D]">{avgRecentScore}%</div>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center">
                 <Target size={18} />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF]/90 border border-[#E6E1EC] flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-mono uppercase text-[#51607A]">Online Feed</div>
-                <div className="text-2xl font-black text-[#17143F]">{onlineQuestions.length}</div>
+                <div className="text-[11px] font-mono uppercase text-[#575163]">Online Feed</div>
+                <div className="text-2xl font-black text-[#28252D]">{onlineQuestions.length}</div>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#ECF5F0] text-emerald-600 flex items-center justify-center">
                 <Globe size={18} />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF]/90 border border-[#E6E1EC] flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-mono uppercase text-[#51607A]">Completed Runs</div>
-                <div className="text-2xl font-black text-[#17143F]">{completedMocks.length}</div>
+                <div className="text-[11px] font-mono uppercase text-[#575163]">Completed Runs</div>
+                <div className="text-2xl font-black text-[#28252D]">{completedMocks.length}</div>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#FEF8D4] text-amber-600 flex items-center justify-center">
                 <Award size={18} />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/90 border border-[#E9E2FF] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF]/90 border border-[#E6E1EC] flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-mono uppercase text-[#51607A]">Bookmarked</div>
-                <div className="text-2xl font-black text-[#17143F]">{savedQuestionIds.length}</div>
+                <div className="text-[11px] font-mono uppercase text-[#575163]">Bookmarked</div>
+                <div className="text-2xl font-black text-[#28252D]">{savedQuestionIds.length}</div>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center">
                 <Bookmark size={18} />
               </div>
             </div>
@@ -725,51 +826,6 @@ export function InterviewOverviewWorkspace() {
 
       {/* MAIN SIMULATOR BODY */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
-        {/* LIVE 1-ON-1 HR INTERVIEW ROOM (Primary True-to-Life 1-on-1 Session) */}
-        {hrCallActive && (
-          <section className="space-y-3">
-            <OneOnOneInterviewRoom
-              key={hrCallKey}
-              candidateName={profile.personalInfo?.name || "there"}
-              targetRole={targetRole}
-              companyStyle={companyStyle}
-              experienceLevel={experienceLevel}
-              persona={hrPersona}
-              resumeSkills={[
-                ...(profile.skills || []),
-                ...(Array.isArray(resumeData?.skills) ? resumeData.skills : []),
-              ]}
-              enableCameraOnStart={selectedChannel === "video"}
-              onExit={() => setHrCallActive(false)}
-              onSessionCompleted={(summary) => {
-                const newSession = {
-                  id: `hr1on1-${Date.now()}`,
-                  date: new Date().toISOString(),
-                  targetRole: summary.role,
-                  track: `1-on-1 ${summary.persona}`,
-                  difficulty: experienceLevel,
-                  overallScore: summary.overallScore,
-                  roundsCount: summary.turnsCount,
-                  evaluations: [],
-                };
-                const nextMocks = [newSession, ...completedMocks].slice(0, 12);
-                setCompletedMocks(nextMocks);
-                if (typeof window !== "undefined") {
-                  try {
-                    localStorage.setItem(
-                      "hirevix_completed_mock_interviews",
-                      JSON.stringify(nextMocks)
-                    );
-                  } catch {}
-                }
-                toast.success(
-                  `1-on-1 Interview Saved · ${summary.verdict} (${summary.overallScore}%)`
-                );
-              }}
-            />
-          </section>
-        )}
-
         {/* IN-PAGE LIVE SIMULATOR COCKPIT (Opens cleanly when user starts a drill or selects a question) */}
         {simulatorActive && (
           <section className="space-y-3">
@@ -788,14 +844,14 @@ export function InterviewOverviewWorkspace() {
         )}
 
         {/* LIVE ONLINE AUTOFETCHED QUESTIONS STREAM */}
-        <section className="space-y-5 p-5 sm:p-7 rounded-3xl border border-[#E6E1F5] bg-hirevix-dotted shadow-2xs">
+        <section className="space-y-5 p-5 sm:p-7 rounded-3xl border border-[#E6E1EC] bg-hirevix-dotted shadow-2xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                 <Zap size={13} />
                 <span>Online Autofetched Interview Feed</span>
               </div>
-              <h2 className="text-2xl font-extrabold text-[#17143F] m-0">
+              <h2 className="text-2xl font-extrabold text-[#28252D] m-0">
                 Real Questions Ready for One-Click Simulation
               </h2>
             </div>
@@ -804,20 +860,20 @@ export function InterviewOverviewWorkspace() {
               <div className="relative">
                 <Search
                   size={14}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#51607A]"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#575163]"
                 />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter topic, skill, source..."
-                  className="h-9 pl-8 pr-3 rounded-xl border border-[#E9E2FF] bg-white text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] w-56"
+                  className="h-9 pl-8 pr-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] w-56"
                 />
               </div>
 
               <Link
                 href="/interview/questions"
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#6941F5] hover:bg-[#F0ECFF] transition"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#5F4A8B] hover:bg-[#E8DFF0] transition"
               >
                 <span>Open Full Bank</span>
                 <ChevronRight size={14} />
@@ -836,8 +892,8 @@ export function InterviewOverviewWorkspace() {
                   onClick={() => setSelectedTrack(track)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
                     active
-                      ? "bg-[#8064D8] text-white shadow-xs"
-                      : "bg-white border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F]"
+                      ? "bg-[#5F4A8B] text-white shadow-xs"
+                      : "bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] hover:text-[#28252D]"
                   }`}
                 >
                   {track}
@@ -848,8 +904,8 @@ export function InterviewOverviewWorkspace() {
 
           {/* Questions Grid */}
           {filteredQuestions.length === 0 ? (
-            <div className="p-10 rounded-[24px] bg-white border border-[#E9E2FF] text-center space-y-2">
-              <p className="text-sm font-bold text-[#17143F] m-0">
+            <div className="p-10 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] text-center space-y-2">
+              <p className="text-sm font-bold text-[#28252D] m-0">
                 No questions matched your current filter.
               </p>
               <button
@@ -859,7 +915,7 @@ export function InterviewOverviewWorkspace() {
                   setSelectedDifficulty("All");
                   setSearchQuery("");
                 }}
-                className="text-xs font-bold text-[#6941F5] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#5F4A8B] hover:underline cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -872,27 +928,27 @@ export function InterviewOverviewWorkspace() {
                 return (
                   <div
                     key={q.id}
-                    className="p-5 rounded-[22px] bg-white border border-[#E9E2FF] shadow-2xs hover:border-[#6941F5]/50 hover:shadow-md transition flex flex-col justify-between gap-4"
+                    className="p-5 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs hover:border-[#5F4A8B]/50 hover:shadow-md transition flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#F0ECFF] text-[#6941F5]">
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E8DFF0] text-[#5F4A8B]">
                             {q.category}
                           </span>
                           <span
                             className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md ${
                               q.difficulty === "Easy"
-                                ? "bg-emerald-50 text-emerald-700"
+                                ? "bg-[#ECF5F0] text-[#287A55]"
                                 : q.difficulty === "Medium"
-                                ? "bg-amber-50 text-amber-700"
-                                : "bg-rose-50 text-rose-700"
+                                ? "bg-[#FEF8D4] text-[#5F4A8B]"
+                                : "bg-[#FDF0F0] text-[#B74747]"
                             }`}
                           >
                             {q.difficulty}
                           </span>
                           {isLiveOnline && (
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                               Online Synced
                             </span>
                           )}
@@ -901,17 +957,17 @@ export function InterviewOverviewWorkspace() {
                         <button
                           type="button"
                           onClick={() => toggleSaveQuestion(q.id)}
-                          className="p-1.5 rounded-lg text-[#51607A] hover:text-[#6941F5] hover:bg-[#FAF8FF] transition cursor-pointer"
+                          className="p-1.5 rounded-lg text-[#575163] hover:text-[#5F4A8B] hover:bg-[#F7F5F2] transition cursor-pointer"
                           title={saved ? "Remove bookmark" : "Save question"}
                         >
                           <Bookmark
                             size={14}
-                            className={saved ? "fill-[#6941F5] text-[#6941F5]" : ""}
+                            className={saved ? "fill-[#5F4A8B] text-[#5F4A8B]" : ""}
                           />
                         </button>
                       </div>
 
-                      <h3 className="text-sm font-extrabold text-[#17143F] leading-snug m-0 line-clamp-3">
+                      <h3 className="text-sm font-extrabold text-[#28252D] leading-snug m-0 line-clamp-3">
                         {q.title}
                       </h3>
 
@@ -919,7 +975,7 @@ export function InterviewOverviewWorkspace() {
                         {q.expectedSkills.slice(0, 3).map((sk, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[#51607A]"
+                            className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163]"
                           >
                             {sk}
                           </span>
@@ -927,8 +983,8 @@ export function InterviewOverviewWorkspace() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-[#E9E2FF]/70 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#51607A] truncate">
+                    <div className="pt-3 border-t border-[#E6E1EC]/70 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#575163] truncate">
                         <Clock size={11} />
                         <span>~{q.estimatedMinutes}m</span>
                         {q.sourceUrl && (
@@ -936,7 +992,7 @@ export function InterviewOverviewWorkspace() {
                             href={q.sourceUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-0.5 text-[#6941F5] hover:underline ml-1"
+                            className="inline-flex items-center gap-0.5 text-[#5F4A8B] hover:underline ml-1"
                             title={q.sourceName}
                           >
                             <span>Source</span>
@@ -953,7 +1009,7 @@ export function InterviewOverviewWorkspace() {
                             ...filteredQuestions.filter((other) => other.id !== q.id).slice(0, 3),
                           ])
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#8064D8] text-white text-[11px] font-bold hover:bg-[#6C4EC7] transition cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#5F4A8B] text-white text-[11px] font-bold hover:bg-[#392A59] transition cursor-pointer shrink-0"
                       >
                         <Play size={11} className="fill-white" />
                         <span>Simulate Now</span>
@@ -970,19 +1026,19 @@ export function InterviewOverviewWorkspace() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: 5D Readiness + Roadmap Shortcuts */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
+            <div className="p-6 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                     Calibration Breakdown
                   </span>
-                  <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+                  <h3 className="text-lg font-extrabold text-[#28252D] m-0">
                     5-Dimensional Readiness Signal
                   </h3>
                 </div>
                 <Link
                   href="/interview/analytics"
-                  className="text-xs font-bold text-[#6941F5] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#5F4A8B] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Full Analytics</span>
                   <ChevronRight size={13} />
@@ -995,18 +1051,18 @@ export function InterviewOverviewWorkspace() {
                   return (
                     <div key={dim.label} className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2 font-bold text-[#17143F]">
-                          <Icon size={14} className="text-[#6941F5]" />
+                        <div className="flex items-center gap-2 font-bold text-[#28252D]">
+                          <Icon size={14} className="text-[#5F4A8B]" />
                           <span>{dim.label}</span>
-                          <span className="text-[11px] font-normal text-[#51607A] hidden sm:inline">
+                          <span className="text-[11px] font-normal text-[#575163] hidden sm:inline">
                             · {dim.desc}
                           </span>
                         </div>
-                        <span className="font-mono font-extrabold text-[#6941F5]">{dim.score}%</span>
+                        <span className="font-mono font-extrabold text-[#5F4A8B]">{dim.score}%</span>
                       </div>
-                      <div className="h-2 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#6941F5] to-[#8F6FFF]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#5F4A8B] to-[#8F6FFF]"
                           style={{ width: `${Math.min(100, dim.score)}%` }}
                         />
                       </div>
@@ -1020,34 +1076,34 @@ export function InterviewOverviewWorkspace() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/interview/prep"
-                className="p-5 rounded-[22px] bg-white border border-[#E9E2FF] hover:border-[#6941F5] transition flex items-start gap-3.5 group"
+                className="p-5 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] transition flex items-start gap-3.5 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center shrink-0">
                   <CalendarCheck size={18} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-extrabold text-[#17143F] group-hover:text-[#6941F5] m-0">
+                  <h4 className="text-sm font-extrabold text-[#28252D] group-hover:text-[#5F4A8B] m-0">
                     21-Day Prep Roadmap
                   </h4>
-                  <p className="text-xs text-[#51607A] mt-1 m-0">
+                  <p className="text-xs text-[#575163] mt-1 m-0">
                     {completedDrills.length} of 21 daily drills completed. Follow your structured sprint.
                   </p>
                 </div>
               </Link>
 
               <Link
-                href="/interview/mock"
-                className="p-5 rounded-[22px] bg-white border border-[#E9E2FF] hover:border-[#6941F5] transition flex items-start gap-3.5 group"
+                href="/interview/questions"
+                className="p-5 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] transition flex items-start gap-3.5 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center shrink-0">
                   <Compass size={18} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-extrabold text-[#17143F] group-hover:text-[#6941F5] m-0">
-                    Dedicated Video Arena
+                  <h4 className="text-sm font-extrabold text-[#28252D] group-hover:text-[#5F4A8B] m-0">
+                    Question Bank & Coding Drills
                   </h4>
-                  <p className="text-xs text-[#51607A] mt-1 m-0">
-                    Full-screen timed webcam panel loop synced with your online role tracks.
+                  <p className="text-xs text-[#575163] mt-1 m-0">
+                    Filter verified interview questions, coding problems, and role-specific prep tracks.
                   </p>
                 </div>
               </Link>
@@ -1057,12 +1113,12 @@ export function InterviewOverviewWorkspace() {
           {/* Right: Resume Defense & Session Log */}
           <div className="lg:col-span-5 space-y-5">
             {resumeDefenseQuestions.length > 0 && (
-              <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3.5">
+              <div className="p-6 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3.5">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                     Personalized From Your Resume
                   </span>
-                  <h3 className="text-base font-extrabold text-[#17143F] m-0">
+                  <h3 className="text-base font-extrabold text-[#28252D] m-0">
                     Resume Defense Drills
                   </h3>
                 </div>
@@ -1070,18 +1126,18 @@ export function InterviewOverviewWorkspace() {
                   {resumeDefenseQuestions.slice(0, 2).map((rq) => (
                     <div
                       key={rq.id}
-                      className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2"
+                      className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2"
                     >
-                      <div className="text-[10px] font-mono font-bold text-[#6941F5]">
+                      <div className="text-[10px] font-mono font-bold text-[#5F4A8B]">
                         {rq.projectOrExperience}
                       </div>
-                      <p className="text-xs font-bold text-[#17143F] m-0 leading-snug">
+                      <p className="text-xs font-bold text-[#28252D] m-0 leading-snug">
                         {rq.question}
                       </p>
                       <button
                         type="button"
                         onClick={() => launchResumeDefenseQuestion(rq)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6941F5] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#5F4A8B] hover:underline cursor-pointer"
                       >
                         <Play size={11} />
                         <span>Simulate This Question</span>
@@ -1092,19 +1148,19 @@ export function InterviewOverviewWorkspace() {
               </div>
             )}
 
-            <div className="p-6 rounded-[24px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3.5">
+            <div className="p-6 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-extrabold text-[#17143F] m-0">
+                <h3 className="text-base font-extrabold text-[#28252D] m-0">
                   Recent Simulated Sessions
                 </h3>
-                <span className="text-[11px] font-mono text-[#51607A]">
+                <span className="text-[11px] font-mono text-[#575163]">
                   {completedMocks.length} Logged
                 </span>
               </div>
 
               {completedMocks.length === 0 ? (
-                <div className="p-5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-center text-xs text-[#51607A] space-y-2">
-                  <CheckCircle2 size={20} className="mx-auto text-[#6941F5]/50" />
+                <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-center text-xs text-[#575163] space-y-2">
+                  <CheckCircle2 size={20} className="mx-auto text-[#5F4A8B]/50" />
                   <p className="m-0">
                     Complete your first simulated round above to unlock turn-by-turn score telemetry.
                   </p>
@@ -1114,18 +1170,18 @@ export function InterviewOverviewWorkspace() {
                   {completedMocks.slice(0, 4).map((sess, idx) => (
                     <div
                       key={sess.id || idx}
-                      className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-[#17143F] truncate">
+                        <div className="text-xs font-extrabold text-[#28252D] truncate">
                           {sess.targetRole} · {sess.track}
                         </div>
-                        <div className="text-[11px] font-mono text-[#51607A]">
+                        <div className="text-[11px] font-mono text-[#575163]">
                           {sess.roundsCount || 1} rounds ·{" "}
                           {sess.date ? new Date(sess.date).toLocaleDateString() : "Recent"}
                         </div>
                       </div>
-                      <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-xs font-mono font-black text-[#6941F5] shrink-0">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-mono font-black text-[#5F4A8B] shrink-0">
                         {sess.overallScore}%
                       </span>
                     </div>
@@ -1135,6 +1191,9 @@ export function InterviewOverviewWorkspace() {
             </div>
           </div>
         </section>
+
+        {/* Connected Career Ecosystem */}
+        <EcosystemConnectStrip current="interview" targetRole={targetRole} />
       </main>
     </div>
   );

@@ -27,15 +27,15 @@ export const InterviewReadinessOverview: React.FC<InterviewReadinessOverviewProp
   const minScore = Math.min(...domains.map((d) => d.score));
 
   return (
-    <section className="bg-white rounded-2xl border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6 select-none">
+    <section className="bg-[#FFFFFF] rounded-2xl border border-[#E8DFF0] p-6 sm:p-8 shadow-xs space-y-6 select-none">
       
       {/* Top Bar: Title & Trend & Methodology Trigger */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E9E2FF] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8DFF0] pb-5">
         <div>
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#120D2B] block mb-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#28252D] block mb-1">
             Interview Analytics & Benchmark
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#0B1535] tracking-tight m-0">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#28252D] tracking-tight m-0">
             Interview Readiness & Preparation Workspace
           </h2>
         </div>
@@ -48,7 +48,7 @@ export const InterviewReadinessOverview: React.FC<InterviewReadinessOverviewProp
 
           <button
             onClick={() => setShowMethodology(!showMethodology)}
-            className="text-xs font-sans font-medium text-[#120D2B] hover:text-[#0A1F5C] flex items-center gap-1 cursor-pointer bg-[#F5F7FC] hover:bg-[#F5F7FC] px-3 py-1.5 rounded-lg border border-[#E9E2FF] transition-colors"
+            className="text-xs font-sans font-medium text-[#5F4A8B] hover:text-[#49376F] flex items-center gap-1 cursor-pointer bg-[#F7F5F2] hover:bg-[#F7F5F2] px-3 py-1.5 rounded-lg border border-[#E8DFF0] transition-colors"
           >
             <HelpCircle size={13} />
             <span>Calculation Logic</span>
@@ -58,12 +58,12 @@ export const InterviewReadinessOverview: React.FC<InterviewReadinessOverviewProp
 
       {/* Methodology Explainer Popover */}
       {showMethodology && (
-        <div className="bg-[#F5F7FC] rounded-xl p-4 border border-[#E9E2FF] space-y-2 text-xs font-sans leading-relaxed">
-          <div className="flex items-center gap-2 text-[#0B1535] font-semibold">
-            <Info size={14} className="text-[#120D2B]" />
+        <div className="bg-[#F7F5F2] rounded-xl p-4 border border-[#E8DFF0] space-y-2 text-xs font-sans leading-relaxed">
+          <div className="flex items-center gap-2 text-[#28252D] font-semibold">
+            <Info size={14} className="text-[#28252D]" />
             <span>Methodology Transparency</span>
           </div>
-          <p className="text-[#4A5578] m-0">
+          <p className="text-[#575163] m-0">
             Readiness scores synthesize your verified resume technical bullets, completed coding problems, system design benchmarks, and mock interview drills against industry hiring committee criteria for <strong>{targetRole}</strong>.
           </p>
         </div>
@@ -73,26 +73,26 @@ export const InterviewReadinessOverview: React.FC<InterviewReadinessOverviewProp
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         
         {/* Left Column: Overall Metric Card */}
-        <div className="lg:col-span-4 bg-[#F5F7FC] rounded-xl border border-[#E9E2FF] p-6 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-4 bg-[#F7F5F2] rounded-xl border border-[#E8DFF0] p-6 flex flex-col justify-between space-y-4">
           <div>
-            <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-[#4A5578] block mb-1">
+            <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-[#575163] block mb-1">
               Readiness Score
             </span>
             <div className="flex items-baseline gap-2">
-              <span className="text-5xl font-mono font-bold text-[#0B1535] tracking-tight">
+              <span className="text-5xl font-mono font-bold text-[#28252D] tracking-tight">
                 {readiness.overallScore}%
               </span>
-              <span className="text-xs font-sans font-semibold text-[#4A5578]">
+              <span className="text-xs font-sans font-semibold text-[#575163]">
                 Benchmarked
               </span>
             </div>
-            <p className="text-xs font-sans text-[#4A5578] mt-2 leading-relaxed m-0">
+            <p className="text-xs font-sans text-[#575163] mt-2 leading-relaxed m-0">
               {readiness.explainableWhy}
             </p>
           </div>
 
-          <div className="pt-3 border-t border-[#E9E2FF] text-[11px] font-sans text-[#4A5578] flex items-center justify-between">
-            <span>Status: <strong className="text-[#0B1535] font-semibold">Interview Ready</strong></span>
+          <div className="pt-3 border-t border-[#E8DFF0] text-[11px] font-sans text-[#575163] flex items-center justify-between">
+            <span>Status: <strong className="text-[#28252D] font-semibold">Interview Ready</strong></span>
             <span>Pacing: <strong className="text-[#10B981] font-semibold">On Schedule</strong></span>
           </div>
         </div>
@@ -107,36 +107,36 @@ export const InterviewReadinessOverview: React.FC<InterviewReadinessOverviewProp
                 className={`rounded-xl p-3.5 border space-y-2 transition shadow-2xs ${
                   isWeakest
                     ? "bg-[#FDF9F0] border-[#FCEECF]"
-                    : "bg-white border-[#E9E2FF] hover:border-[#E9E2FF]"
+                    : "bg-[#FFFFFF] border-[#E8DFF0] hover:border-[#E8DFF0]"
                 }`}
               >
                 <div className="flex items-center justify-between text-xs font-sans">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-[#0B1535]">{d.name}</span>
+                    <span className="font-semibold text-[#28252D]">{d.name}</span>
                     {isWeakest && (
                       <span className="text-[9px] font-mono font-bold text-[#9A6700] bg-[#FDF9F0] px-1.5 py-0.5 rounded border border-[#FCEECF]">
                         Focus Area
                       </span>
                     )}
                   </div>
-                  <span className="font-mono font-bold text-[#0B1535]">{d.score}%</span>
+                  <span className="font-mono font-bold text-[#28252D]">{d.score}%</span>
                 </div>
 
                 {/* Progress bar */}
-                <div className="w-full bg-[#E9E2FF] h-2 rounded-full overflow-hidden">
+                <div className="w-full bg-[#E8DFF0] h-2 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       isWeakest
                         ? "bg-[#9A6700]"
                         : d.score >= 75
                         ? "bg-[#10B981]"
-                        : "bg-[#120D2B]"
+                        : "bg-[#5F4A8B]"
                     }`}
                     style={{ width: `${d.score}%` }}
                   />
                 </div>
 
-                <span className="text-[10px] font-sans text-[#4A5578] block truncate">
+                <span className="text-[10px] font-sans text-[#575163] block truncate">
                   {d.note}
                 </span>
               </div>

@@ -148,16 +148,16 @@ export function RightAIPanel({
   if (!isOpen) return null;
 
   return (
-    <aside className="w-full sm:w-[350px] md:w-[360px] lg:w-[380px] max-w-[100vw] h-full flex flex-col bg-[#FFFFFF] border-l border-[#E9E2FF] shrink-0 z-10 shadow-lg xl:shadow-none overflow-hidden select-none">
+    <aside className="w-full sm:w-[350px] md:w-[360px] lg:w-[380px] max-w-[100vw] h-full flex flex-col bg-[#FFFFFF] border-l border-[#E6E1EC] shrink-0 z-10 shadow-lg xl:shadow-none overflow-hidden select-none">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E9E2FF] bg-[#FFFFFF]">
+      <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E6E1EC] bg-[#FFFFFF]">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-[#F0ECFF] flex items-center justify-center text-[#6941F5] shadow-2xs">
+          <div className="w-7 h-7 rounded-lg bg-[#E8DFF0] flex items-center justify-center text-[#5F4A8B] shadow-2xs">
             <Sliders className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-xs font-bold text-[#17143F]">Resume Assistant & Review</h2>
-            <p className="text-[10px] text-[#51607A]">
+            <h2 className="text-xs font-bold text-[#28252D]">Resume Assistant & Review</h2>
+            <p className="text-[10px] text-[#575163]">
               Recruiter benchmarks, action verbs & alignment
             </p>
           </div>
@@ -166,7 +166,7 @@ export function RightAIPanel({
         <button
           type="button"
           onClick={onClose}
-          className="p-1 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition-colors cursor-pointer border-none bg-transparent"
+          className="p-1 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF] transition-colors cursor-pointer border-none bg-transparent"
           title="Close Panel"
         >
           <X className="w-4 h-4" />
@@ -174,17 +174,17 @@ export function RightAIPanel({
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center border-b border-[#E9E2FF] bg-[#FFFFFF] p-1.5 shrink-0 gap-1">
+      <div className="flex items-center border-b border-[#E6E1EC] bg-[#FFFFFF] p-1.5 shrink-0 gap-1">
         <button
           type="button"
           onClick={() => setActiveTab("ats")}
           className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border-none ${
             activeTab === "ats"
-              ? "bg-[#F0ECFF] text-[#6941F5] font-bold"
-              : "bg-transparent text-[#51607A] hover:text-[#17143F]"
+              ? "bg-[#E8DFF0] text-[#5F4A8B] font-bold"
+              : "bg-transparent text-[#575163] hover:text-[#28252D]"
           }`}
         >
-          <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#5F4A8B]" />
           ATS Review
         </button>
         <button
@@ -192,8 +192,8 @@ export function RightAIPanel({
           onClick={() => setActiveTab("writing")}
           className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border-none ${
             activeTab === "writing"
-              ? "bg-[#F0ECFF] text-[#6941F5] font-bold"
-              : "bg-transparent text-[#51607A] hover:text-[#17143F]"
+              ? "bg-[#E8DFF0] text-[#5F4A8B] font-bold"
+              : "bg-transparent text-[#575163] hover:text-[#28252D]"
           }`}
         >
           <FileEdit className="w-3.5 h-3.5 text-[#245FA8]" />
@@ -204,8 +204,8 @@ export function RightAIPanel({
           onClick={() => setActiveTab("jobTarget")}
           className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border-none ${
             activeTab === "jobTarget"
-              ? "bg-[#F0ECFF] text-[#6941F5] font-bold"
-              : "bg-transparent text-[#51607A] hover:text-[#17143F]"
+              ? "bg-[#E8DFF0] text-[#5F4A8B] font-bold"
+              : "bg-transparent text-[#575163] hover:text-[#28252D]"
           }`}
         >
           <Target className="w-3.5 h-3.5 text-[#9A6700]" />
@@ -219,8 +219,8 @@ export function RightAIPanel({
         {activeTab === "ats" && (
           <div className="space-y-4">
             {/* Overall Score Badge */}
-            <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] text-center relative overflow-hidden shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#51607A]">
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-center relative overflow-hidden shadow-2xs">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#575163]">
                 Deterministic ATS Readiness
               </span>
               <div className="flex items-baseline justify-center gap-1 my-1">
@@ -237,9 +237,9 @@ export function RightAIPanel({
                 >
                   {atsMetrics.overallScore}
                 </span>
-                <span className="text-sm font-semibold text-[#51607A]">/100</span>
+                <span className="text-sm font-semibold text-[#575163]">/100</span>
               </div>
-              <p className="text-xs text-[#51607A] m-0 leading-relaxed">
+              <p className="text-xs text-[#575163] m-0 leading-relaxed">
                 {atsMetrics.overallScore >= 85
                   ? "High readability score across major enterprise applicant tracking systems."
                   : atsMetrics.overallScore >= 70
@@ -249,20 +249,20 @@ export function RightAIPanel({
             </div>
 
             {/* 5 Categories Progress Bars */}
-            <div className="space-y-3 p-3.5 rounded-xl border border-[#E9E2FF] bg-white">
-              <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider m-0">
+            <div className="space-y-3 p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]">
+              <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider m-0">
                 Evaluation Criteria
               </h3>
 
               {/* Compatibility */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#51607A] font-medium">Parsing & Structure</span>
-                  <span className="font-bold text-[#17143F]">{atsMetrics.categories.compatibility}%</span>
+                  <span className="text-[#575163] font-medium">Parsing & Structure</span>
+                  <span className="font-bold text-[#28252D]">{atsMetrics.categories.compatibility}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-[#F0ECFF] rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-[#E8DFF0] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#6941F5] rounded-full transition-all duration-300"
+                    className="h-full bg-[#5F4A8B] rounded-full transition-all duration-300"
                     style={{ width: `${atsMetrics.categories.compatibility}%` }}
                   />
                 </div>
@@ -271,10 +271,10 @@ export function RightAIPanel({
               {/* Content Quality */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#51607A] font-medium">Content Quality</span>
-                  <span className="font-bold text-[#17143F]">{atsMetrics.categories.contentQuality}%</span>
+                  <span className="text-[#575163] font-medium">Content Quality</span>
+                  <span className="font-bold text-[#28252D]">{atsMetrics.categories.contentQuality}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-[#F0ECFF] rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-[#E8DFF0] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#10B981] rounded-full transition-all duration-300"
                     style={{ width: `${atsMetrics.categories.contentQuality}%` }}
@@ -285,10 +285,10 @@ export function RightAIPanel({
               {/* Keyword Match */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#51607A] font-medium">Keyword Indexing</span>
-                  <span className="font-bold text-[#17143F]">{atsMetrics.categories.keywordMatch}%</span>
+                  <span className="text-[#575163] font-medium">Keyword Indexing</span>
+                  <span className="font-bold text-[#28252D]">{atsMetrics.categories.keywordMatch}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-[#F0ECFF] rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-[#E8DFF0] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#245FA8] rounded-full transition-all duration-300"
                     style={{ width: `${atsMetrics.categories.keywordMatch}%` }}
@@ -299,12 +299,12 @@ export function RightAIPanel({
               {/* Impact */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#51607A] font-medium">Quantified Impact</span>
-                  <span className="font-bold text-[#17143F]">{atsMetrics.categories.impact}%</span>
+                  <span className="text-[#575163] font-medium">Quantified Impact</span>
+                  <span className="font-bold text-[#28252D]">{atsMetrics.categories.impact}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-[#F0ECFF] rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-[#E8DFF0] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#6941F5] rounded-full transition-all duration-300"
+                    className="h-full bg-[#5F4A8B] rounded-full transition-all duration-300"
                     style={{ width: `${atsMetrics.categories.impact}%` }}
                   />
                 </div>
@@ -313,10 +313,10 @@ export function RightAIPanel({
               {/* Readability */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#51607A] font-medium">Recruiter Readability</span>
-                  <span className="font-bold text-[#17143F]">{atsMetrics.categories.readability}%</span>
+                  <span className="text-[#575163] font-medium">Recruiter Readability</span>
+                  <span className="font-bold text-[#28252D]">{atsMetrics.categories.readability}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-[#F0ECFF] rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-[#E8DFF0] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#D97706] rounded-full transition-all duration-300"
                     style={{ width: `${atsMetrics.categories.readability}%` }}
@@ -327,35 +327,35 @@ export function RightAIPanel({
 
             {/* Checklist */}
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                 Recruiter Screening Checklist
               </h3>
               <div className="space-y-1.5">
                 {atsMetrics.checks.map((chk) => (
                   <div
                     key={chk.id}
-                    className="p-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs space-y-1 shadow-2xs"
+                    className="p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs space-y-1 shadow-2xs"
                   >
                     <div className="flex items-center gap-2">
                       {chk.pass ? (
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                       ) : (
-                        <AlertTriangle className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-[#5F4A8B] shrink-0" />
                       )}
-                      <span className="font-semibold text-[#17143F] flex-1 truncate">
+                      <span className="font-semibold text-[#28252D] flex-1 truncate">
                         {chk.label}
                       </span>
                       <span
                         className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
                           chk.pass
                             ? "bg-[#F5FAF7] text-[#10B981] border border-[#A8E1CD]"
-                            : "bg-[#FFF9EC] text-amber-700 border border-amber-200"
+                            : "bg-[#FFF9EC] text-[#5F4A8B] border border-[#E6E1EC]/35"
                         }`}
                       >
                         {chk.pass ? "PASS" : "ACTION"}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#51607A] pl-5.5 leading-relaxed">
+                    <p className="text-[11px] text-[#575163] pl-5.5 leading-relaxed">
                       {chk.detail}
                     </p>
                   </div>
@@ -369,31 +369,31 @@ export function RightAIPanel({
         {activeTab === "writing" && (
           <div className="space-y-4">
             {/* STAR Framework Explanation Banner */}
-            <div className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#17143F]">
-                <Info className="w-4 h-4 text-[#6941F5]" />
+            <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#28252D]">
+                <Info className="w-4 h-4 text-[#5F4A8B]" />
                 <span>The STAR / Google XYZ Formula</span>
               </div>
-              <p className="text-[11px] text-[#51607A] leading-relaxed">
+              <p className="text-[11px] text-[#575163] leading-relaxed">
                 Recruiters prioritize bullets structured with quantifiable outcomes:
               </p>
-              <div className="p-2 rounded-lg bg-white border border-[#E9E2FF] text-[11px] text-[#17143F] font-mono leading-relaxed">
-                &ldquo;Accomplished <strong className="text-[#6941F5]">[X]</strong>, as measured by <strong className="text-[#10B981]">[Y]</strong>, by doing <strong className="text-[#245FA8]">[Z]</strong>&rdquo;
+              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] text-[#28252D] font-mono leading-relaxed">
+                &ldquo;Accomplished <strong className="text-[#5F4A8B]">[X]</strong>, as measured by <strong className="text-[#10B981]">[Y]</strong>, by doing <strong className="text-[#245FA8]">[Z]</strong>&rdquo;
               </div>
             </div>
 
             {/* Power Action Verbs by Category */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Power Action Verbs
                 </h3>
-                <span className="text-[10px] text-[#51607A]">Click to copy</span>
+                <span className="text-[10px] text-[#575163]">Click to copy</span>
               </div>
 
               {ACTION_VERB_CATEGORIES.map((catGroup) => (
-                <div key={catGroup.category} className="p-3 rounded-xl border border-[#E9E2FF] bg-white space-y-2 shadow-2xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#51607A]">
+                <div key={catGroup.category} className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-2 shadow-2xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#575163]">
                     {catGroup.category}
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -407,7 +407,7 @@ export function RightAIPanel({
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium transition-all cursor-pointer border ${
                             isCopied
                               ? "bg-[#F5FAF7] border-[#A8E1CD] text-[#10B981]"
-                              : "bg-[#FAF8FF] hover:bg-[#F0ECFF] border-[#E9E2FF] text-[#17143F] hover:text-[#6941F5]"
+                              : "bg-[#FFFFFF] hover:bg-[#E8DFF0] border-[#E6E1EC] text-[#28252D] hover:text-[#5F4A8B]"
                           }`}
                           title={`Copy "${verb}"`}
                         >
@@ -424,19 +424,19 @@ export function RightAIPanel({
             {/* Contextual Recommendations derived from ATS */}
             {atsMetrics.keyRecommendations.length > 0 && (
               <div className="space-y-2 pt-1">
-                <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
                   Improvement Opportunities
                 </h3>
                 {atsMetrics.keyRecommendations.map((rec, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl border border-[#E9E2FF] bg-white shadow-2xs space-y-2"
+                    className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] shadow-2xs space-y-2"
                   >
                     <div className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#F0ECFF] text-[#6941F5] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <p className="text-xs text-[#17143F] font-medium leading-relaxed">
+                      <p className="text-xs text-[#28252D] font-medium leading-relaxed">
                         {rec}
                       </p>
                     </div>
@@ -451,7 +451,7 @@ export function RightAIPanel({
                             );
                           }
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6941F5] text-white text-xs font-semibold hover:bg-[#5427D9] transition-colors shadow-2xs ml-7 cursor-pointer border-none"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold hover:bg-[#49376F] transition-colors shadow-2xs ml-7 cursor-pointer border-none"
                       >
                         <FileEdit className="w-3 h-3 text-white" />
                         Refine Summary Phrasing
@@ -468,7 +468,7 @@ export function RightAIPanel({
         {activeTab === "jobTarget" && (
           <div className="space-y-4">
             <div>
-              <label className="block text-[10px] font-bold text-[#51607A] uppercase tracking-wider mb-1.5">
+              <label className="block text-[10px] font-bold text-[#575163] uppercase tracking-wider mb-1.5">
                 Paste Target Job Description
               </label>
               <textarea
@@ -476,13 +476,13 @@ export function RightAIPanel({
                 value={jobDescription}
                 onChange={(e) => setJobDescription(e.target.value)}
                 placeholder="Paste the target role description, key responsibilities, or required qualifications here..."
-                className="w-full p-2.5 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 resize-none font-medium placeholder:text-[#51607A]/50"
+                className="w-full p-2.5 text-xs rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 resize-none font-medium placeholder:text-[#28252D]/50"
               />
               <button
                 type="button"
                 onClick={handleAnalyzeJobMatch}
                 disabled={!jobDescription.trim() || isAnalyzingJob}
-                className="mt-2.5 w-full py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-semibold hover:bg-[#5427D9] disabled:opacity-50 transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer border-none"
+                className="mt-2.5 w-full py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-semibold hover:bg-[#49376F] disabled:opacity-50 transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer border-none"
               >
                 {isAnalyzingJob ? (
                   <>
@@ -501,20 +501,20 @@ export function RightAIPanel({
             {/* Analysis Results */}
             {jobAnalysis && (
               <div className="space-y-3 pt-2 animate-in fade-in duration-200">
-                <div className="p-3.5 rounded-xl border border-[#E9E2FF] bg-[#FFFFFF] text-center shadow-2xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#51607A]">
+                <div className="p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-center shadow-2xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#575163]">
                     Target Keyword Parity
                   </span>
-                  <div className="text-3xl font-extrabold text-[#6941F5] my-1">
+                  <div className="text-3xl font-extrabold text-[#5F4A8B] my-1">
                     {jobAnalysis.matchPercentage}%
                   </div>
-                  <p className="text-xs text-[#51607A]">
+                  <p className="text-xs text-[#575163]">
                     {jobAnalysis.experienceMatch} match on core competencies.
                   </p>
                 </div>
 
                 {/* Tier 1: Present & Evidenced in Resume */}
-                <div className="p-3 rounded-xl border border-[#E9E2FF] bg-white space-y-1.5 shadow-2xs">
+                <div className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-1.5 shadow-2xs">
                   <label className="block text-[10px] font-bold text-[#10B981] uppercase tracking-wider">
                     1. Present & Evidenced in Resume ({jobAnalysis.matchedSkills.length})
                   </label>
@@ -529,15 +529,15 @@ export function RightAIPanel({
                         </span>
                       ))
                     ) : (
-                      <span className="text-xs text-[#51607A]">No direct skill matches detected.</span>
+                      <span className="text-xs text-[#575163]">No direct skill matches detected.</span>
                     )}
                   </div>
                 </div>
 
                 {/* Tier 2: Potentially Relevant */}
                 {jobAnalysis.potentiallyRelevant && jobAnalysis.potentiallyRelevant.length > 0 && (
-                  <div className="p-3 rounded-xl bg-[#FFF9EC] border border-amber-200 space-y-1.5">
-                    <label className="block text-[10px] font-bold text-amber-800 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl bg-[#FFF9EC] border border-[#E6E1EC]/35 space-y-1.5">
+                    <label className="block text-[10px] font-bold text-[#5F4A8B] uppercase tracking-wider">
                       2. Contextually Mentioned ({jobAnalysis.potentiallyRelevant.length})
                     </label>
                     <p className="text-[11px] text-amber-900/80 leading-relaxed">
@@ -547,7 +547,7 @@ export function RightAIPanel({
                       {jobAnalysis.potentiallyRelevant.map((kw) => (
                         <span
                           key={kw}
-                          className="px-2 py-0.5 rounded-md bg-white text-amber-800 text-[10px] font-semibold border border-amber-300"
+                          className="px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#5F4A8B] text-[10px] font-semibold border border-[#E6E1EC]/35"
                         >
                           {kw}
                         </span>
@@ -558,8 +558,8 @@ export function RightAIPanel({
 
                 {/* Tier 3: Missing Requirements */}
                 {jobAnalysis.missingKeywords.length > 0 && (
-                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-1.5">
-                    <label className="block text-[10px] font-bold text-rose-700 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl bg-[#FDF0F0] border border-[#F2D2D2]/50 space-y-1.5">
+                    <label className="block text-[10px] font-bold text-[#B74747] uppercase tracking-wider">
                       3. Missing Requirements ({jobAnalysis.missingKeywords.length})
                     </label>
                     <p className="text-[11px] text-rose-800/80 leading-relaxed">
@@ -569,7 +569,7 @@ export function RightAIPanel({
                       {jobAnalysis.missingKeywords.map((kw) => (
                         <span
                           key={kw}
-                          className="px-2 py-0.5 rounded-md bg-white text-rose-700 text-[10px] font-medium border border-rose-300"
+                          className="px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#B74747] text-[10px] font-medium border border-[#F2D2D2]/50"
                         >
                           + {kw}
                         </span>

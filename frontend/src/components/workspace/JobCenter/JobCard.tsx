@@ -95,8 +95,8 @@ export function JobCard({ job }: { job: Job }) {
       transition={{ duration: 0.3 }}
       className={`rounded-[14px] border transition-all duration-200 overflow-hidden ${
         expanded
-          ? "border-[#7A1830] bg-[#181215] shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
-          : "border-[#261A20] bg-[#141114] hover:border-[#7A1830] hover:bg-[#181215] shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
+          ? "border-[#5F4A8B] bg-[#FFFFFF] shadow-sm"
+          : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] hover:bg-[#F7F5F2] shadow-2xs"
       }`}
     >
       {/* Card Header */}
@@ -104,8 +104,8 @@ export function JobCard({ job }: { job: Job }) {
         <div className="flex items-start gap-4">
           {/* Company Logo */}
           <div
-            className="w-12 h-12 rounded-[10px] flex items-center justify-center shrink-0 text-[#F5F1F2] font-heading font-bold text-lg border border-[#261A20]"
-            style={{ background: job.companyLogo || "#160D12" }}
+            className="w-12 h-12 rounded-[10px] flex items-center justify-center shrink-0 text-[#5F4A8B] font-heading font-bold text-lg border border-[#E6E1EC]"
+            style={{ background: job.companyLogo || "#E8DFF0" }}
           >
             {job.company[0]}
           </div>
@@ -114,11 +114,11 @@ export function JobCard({ job }: { job: Job }) {
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="font-heading text-[15px] font-bold text-[#F5F1F2] leading-snug">{job.title}</h3>
+                <h3 className="font-heading text-[15px] font-bold text-[#28252D] leading-snug">{job.title}</h3>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-xs text-[#A7A0A3] font-medium">{job.company}</span>
-                  <span className="text-[#302128]">·</span>
-                  <div className="flex items-center gap-1 text-[11px] text-[#706A6D]">
+                  <span className="text-xs text-[#575163] font-medium">{job.company}</span>
+                  <span className="text-[#E6E1EC]">·</span>
+                  <div className="flex items-center gap-1 text-[11px] text-[#7E778B]">
                     <MapPin size={10} />
                     {job.location}
                   </div>
@@ -141,15 +141,15 @@ export function JobCard({ job }: { job: Job }) {
 
             {/* Meta row */}
             <div className="flex flex-wrap items-center gap-3 mt-2.5">
-              <div className="flex items-center gap-1 text-xs text-[#22C55E] font-semibold">
+              <div className="flex items-center gap-1 text-xs text-[#287A55] font-semibold">
                 <DollarSign size={11} />
                 {job.salary}
               </div>
-              <div className="flex items-center gap-1 text-[11px] text-[#706A6D] font-medium">
+              <div className="flex items-center gap-1 text-[11px] text-[#575163] font-medium">
                 <Clock size={11} />
                 {job.posted}
               </div>
-              <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#0D0B0D] border border-[#261A20] text-[#A7A0A3] tracking-wider">
+              <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#F7F5F2] border border-[#E6E1EC] text-[#575163] tracking-wider">
                 {job.type}
               </span>
               <span className={`text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-full border tracking-wider ${DIFFICULTY_COLOR[job.difficulty]}`}>
@@ -160,13 +160,13 @@ export function JobCard({ job }: { job: Job }) {
         </div>
 
         {/* AI Scores strip */}
-        <div className="mt-4 pt-4 border-t border-[#261A20] flex items-center gap-4 overflow-x-auto scrollbar-none">
-          <ScorePill label="Match"    value={job.matchPct}          color="#E0C58A" />
-          <ScorePill label="ATS"      value={job.atsPct}            color="#941D3A" />
-          <ScorePill label="Growth"   value={job.growthScore}       color="#C52A50" />
-          <ScorePill label="Remote"   value={job.remoteScore}       color="#22C55E" />
-          <ScorePill label="Success"  value={job.successProbability} color="#A91F42" />
-          <ScorePill label="AI Conf"  value={job.aiConfidence}      color="#E0C58A" />
+        <div className="mt-4 pt-4 border-t border-[#E6E1EC] flex items-center gap-4 overflow-x-auto scrollbar-none">
+          <ScorePill label="Match"    value={job.matchPct}          color="#5F4A8B" />
+          <ScorePill label="ATS"      value={job.atsPct}            color="#287A55" />
+          <ScorePill label="Growth"   value={job.growthScore}       color="#526C96" />
+          <ScorePill label="Remote"   value={job.remoteScore}       color="#287A55" />
+          <ScorePill label="Success"  value={job.successProbability} color="#5F4A8B" />
+          <ScorePill label="AI Conf"  value={job.aiConfidence}      color="#B77928" />
 
           <div className="ml-auto flex items-center gap-2 shrink-0">
             <BookmarkButton
@@ -177,7 +177,7 @@ export function JobCard({ job }: { job: Job }) {
 
             <button
               onClick={() => setExpanded(v => !v)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#0D0B0D] border border-[#261A20] text-xs text-[#A7A0A3] hover:text-[#F5F1F2] hover:border-[#7A1830] transition-all cursor-pointer font-medium"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#F7F5F2] border border-[#E6E1EC] text-xs text-[#28252D] hover:border-[#5F4A8B] transition-all cursor-pointer font-medium"
             >
               {expanded ? "Collapse" : "AI Details"}
               {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
@@ -187,7 +187,7 @@ export function JobCard({ job }: { job: Job }) {
               onClick={() => setApplied(v => !v)}
               className={`flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer border ${
                 applied
-                  ? "bg-[#22C55E]/10 border-[#22C55E]/30 text-[#22C55E]"
+                  ? "bg-[#ECF5F0] border-[#CBE3D6] text-[#287A55]"
                   : "hirevix-btn-primary h-[34px]"
               }`}
             >
@@ -207,17 +207,17 @@ export function JobCard({ job }: { job: Job }) {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="border-t border-[#261A20]">
+            <div className="border-t border-[#E6E1EC]">
               {/* Detail tabs */}
-              <div className="flex items-center gap-1 px-5 pt-4 pb-0 bg-[#0D0B0D]">
+              <div className="flex items-center gap-1 px-5 pt-4 pb-0 bg-[#F7F5F2]">
                 {(["overview", "skills", "interview", "resume"] as const).map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setActiveDetail(tab)}
                     className={`px-3 py-1.5 rounded-[6px] text-xs font-semibold capitalize transition-all cursor-pointer border-none outline-none ${
                       activeDetail === tab
-                        ? "bg-[#160D12] text-[#A91F42] border border-[#542033]"
-                        : "text-[#706A6D] hover:text-[#F5F1F2] bg-transparent"
+                        ? "bg-[#5F4A8B] text-white"
+                        : "text-[#575163] hover:text-[#28252D] bg-transparent"
                     }`}
                   >
                     {tab === "overview" && "Company Intel"}
@@ -228,31 +228,31 @@ export function JobCard({ job }: { job: Job }) {
                 ))}
               </div>
 
-              <div className="p-5 pt-4 bg-[#0D0B0D]">
+              <div className="p-5 pt-4 bg-[#F7F5F2]">
                 {activeDetail === "overview" && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="rounded-[10px] bg-[#141114] border border-[#261A20] p-4">
+                    <div className="rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC] p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <Building2 size={13} className="text-[#A91F42]" />
-                        <span className="text-[11px] font-mono font-bold text-[#F5F1F2] uppercase tracking-wider">Overview</span>
+                        <Building2 size={13} className="text-[#5F4A8B]" />
+                        <span className="text-[11px] font-mono font-bold text-[#28252D] uppercase tracking-wider">Overview</span>
                       </div>
-                      <p className="text-xs text-[#A7A0A3] leading-relaxed">{job.description}</p>
+                      <p className="text-xs text-[#575163] leading-relaxed">{job.description}</p>
                     </div>
-                    <div className="rounded-[10px] bg-[#141114] border border-[#261A20] p-4">
+                    <div className="rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC] p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <Target size={13} className="text-[#E0C58A]" />
-                        <span className="text-[11px] font-mono font-bold text-[#F5F1F2] uppercase tracking-wider">Recruiter Expects</span>
+                        <Target size={13} className="text-[#B77928]" />
+                        <span className="text-[11px] font-mono font-bold text-[#28252D] uppercase tracking-wider">Recruiter Expects</span>
                       </div>
-                      <p className="text-xs text-[#A7A0A3] leading-relaxed">{job.recruiterExpectations}</p>
+                      <p className="text-xs text-[#575163] leading-relaxed">{job.recruiterExpectations}</p>
                     </div>
-                    <div className="col-span-1 sm:col-span-2 rounded-[10px] bg-[#141114] border border-[#261A20] p-4">
+                    <div className="col-span-1 sm:col-span-2 rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC] p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <Code2 size={13} className="text-[#22C55E]" />
-                        <span className="text-[11px] font-mono font-bold text-[#F5F1F2] uppercase tracking-wider">Tech Stack</span>
+                        <Code2 size={13} className="text-[#287A55]" />
+                        <span className="text-[11px] font-mono font-bold text-[#28252D] uppercase tracking-wider">Tech Stack</span>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {job.techStack.map(t => (
-                          <span key={t} className="text-[11px] font-medium px-2.5 py-0.5 rounded-[6px] bg-[#160D12] border border-[#542033] text-[#F5F1F2]">
+                          <span key={t} className="text-[11px] font-medium px-2.5 py-0.5 rounded-[6px] bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B]">
                             {t}
                           </span>
                         ))}
@@ -263,27 +263,27 @@ export function JobCard({ job }: { job: Job }) {
 
                 {activeDetail === "skills" && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="rounded-[10px] bg-[#141114] border border-[#261A20] p-4">
+                    <div className="rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC] p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle2 size={13} className="text-[#22C55E]" />
-                        <span className="text-[11px] font-mono font-bold text-[#22C55E] uppercase tracking-wider">Verified Skills Match</span>
+                        <CheckCircle2 size={13} className="text-[#287A55]" />
+                        <span className="text-[11px] font-mono font-bold text-[#287A55] uppercase tracking-wider">Verified Skills Match</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {job.requiredSkills.map(s => (
-                          <span key={s} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/20 text-[#22C55E]">
+                          <span key={s} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55]">
                             ✓ {s}
                           </span>
                         ))}
                       </div>
                     </div>
-                    <div className="rounded-[10px] bg-[#141114] border border-[#261A20] p-4">
+                    <div className="rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC] p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <AlertCircle size={13} className="text-[#A91F42]" />
-                        <span className="text-[11px] font-mono font-bold text-[#A91F42] uppercase tracking-wider">Skill Gap Delta</span>
+                        <AlertCircle size={13} className="text-[#B74747]" />
+                        <span className="text-[11px] font-mono font-bold text-[#B74747] uppercase tracking-wider">Skill Gap Delta</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {job.missingSkills.map(s => (
-                          <span key={s} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#4A0D1C]/50 border border-[#7A1830] text-[#F5F1F2]">
+                          <span key={s} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#FDF2F2] border border-[#E7C6C6] text-[#B74747]">
                             ✗ {s}
                           </span>
                         ))}
@@ -295,17 +295,17 @@ export function JobCard({ job }: { job: Job }) {
                 {activeDetail === "interview" && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 mb-2">
-                      <Sparkles size={13} className="text-[#A91F42]" />
-                      <span className="text-[11px] font-mono font-bold text-[#F5F1F2] uppercase tracking-wider">
+                      <Sparkles size={13} className="text-[#5F4A8B]" />
+                      <span className="text-[11px] font-mono font-bold text-[#28252D] uppercase tracking-wider">
                         ✦ Expected Questions · {job.interviewDifficulty} Difficulty
                       </span>
                     </div>
                     {job.interviewQuestions.map((q, i) => (
-                      <div key={i} className="rounded-[10px] bg-[#141114] border border-[#261A20] p-3 flex items-start gap-3">
-                        <span className="text-[10px] font-mono font-bold text-[#A91F42] bg-[#160D12] border border-[#542033] rounded-[6px] w-6 h-6 flex items-center justify-center shrink-0">
+                      <div key={i} className="rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC] p-3 flex items-start gap-3">
+                        <span className="text-[10px] font-mono font-bold text-[#5F4A8B] bg-[#E8DFF0] border border-[#E6E1EC] rounded-[6px] w-6 h-6 flex items-center justify-center shrink-0">
                           Q{i + 1}
                         </span>
-                        <p className="text-xs text-[#A7A0A3] leading-relaxed">{q}</p>
+                        <p className="text-xs text-[#575163] leading-relaxed">{q}</p>
                       </div>
                     ))}
                   </div>
@@ -314,13 +314,13 @@ export function JobCard({ job }: { job: Job }) {
                 {activeDetail === "resume" && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-sm text-[#A91F42]">✦</span>
-                      <span className="text-[11px] font-mono font-bold text-[#F5F1F2] uppercase tracking-wider">Hyrevix AI Resume Suggestions</span>
+                      <span className="text-sm text-[#5F4A8B]">✦</span>
+                      <span className="text-[11px] font-mono font-bold text-[#28252D] uppercase tracking-wider">Hirevix AI Resume Suggestions</span>
                     </div>
                     {job.resumeTips.map((tip, i) => (
-                      <div key={i} className="rounded-[10px] bg-[#141114] border border-[#261A20] p-3 flex items-start gap-3">
-                        <ArrowRight size={12} className="text-[#A91F42] mt-0.5 shrink-0" />
-                        <p className="text-xs text-[#A7A0A3] leading-relaxed">{tip}</p>
+                      <div key={i} className="rounded-[10px] bg-[#FFFFFF] border border-[#E6E1EC] p-3 flex items-start gap-3">
+                        <ArrowRight size={12} className="text-[#5F4A8B] mt-0.5 shrink-0" />
+                        <p className="text-xs text-[#575163] leading-relaxed">{tip}</p>
                       </div>
                     ))}
                   </div>

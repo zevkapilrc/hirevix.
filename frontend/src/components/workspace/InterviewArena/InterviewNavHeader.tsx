@@ -99,7 +99,7 @@ export function InterviewNavHeader({
       : "practice";
 
   return (
-    <header className="w-full bg-white dark:bg-[#141416] border-b border-[#E5E7EB] dark:border-neutral-800 sticky top-0 z-30 transition-colors">
+    <header className="w-full bg-[#FFFFFF] border-b border-[#E6E1EC] sticky top-0 z-30 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Top Header Row */}
         <div className="py-3.5 flex items-center justify-between gap-2 sm:gap-4">
@@ -109,20 +109,20 @@ export function InterviewNavHeader({
               <div className="flex items-center gap-1.5 sm:gap-2 text-[12px] sm:text-[13px] min-w-0">
                 <button
                   onClick={() => onSelectView("overview")}
-                  className="hidden xs:flex items-center gap-1 text-[#6B7280] dark:text-neutral-400 hover:text-[#111827] dark:hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer shrink-0"
+                  className="hidden xs:flex items-center gap-1 text-[#7E778B] hover:text-[#28252D] transition-colors bg-transparent border-none p-0 cursor-pointer shrink-0"
                 >
                   <ArrowLeft size={13} />
                   <span>Interview</span>
                 </button>
-                <ChevronRight size={12} className="hidden xs:inline text-[#9CA3AF] dark:text-neutral-600 shrink-0" />
+                <ChevronRight size={12} className="hidden xs:inline text-[#9CA3AF] shrink-0" />
                 <button
                   onClick={() => onSelectView("practice")}
-                  className="hidden sm:inline text-[#6B7280] dark:text-neutral-400 hover:text-[#111827] dark:hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer shrink-0"
+                  className="hidden sm:inline text-[#7E778B] hover:text-[#28252D] transition-colors bg-transparent border-none p-0 cursor-pointer shrink-0"
                 >
                   Practice
                 </button>
-                <ChevronRight size={12} className="hidden sm:inline text-[#9CA3AF] dark:text-neutral-600 shrink-0" />
-                <span className="font-medium text-[#111827] dark:text-white truncate">
+                <ChevronRight size={12} className="hidden sm:inline text-[#9CA3AF] shrink-0" />
+                <span className="font-medium text-[#28252D] truncate">
                   {getDeepModeLabel(activeView)}
                 </span>
               </div>
@@ -130,14 +130,14 @@ export function InterviewNavHeader({
               <div className="flex items-baseline gap-3">
                 <button
                   onClick={() => onSelectView("overview")}
-                  className="text-lg font-semibold tracking-tight text-[#111827] dark:text-white hover:text-[#6941F5] dark:hover:text-[#E7E3F5] transition-colors border-none bg-transparent p-0 cursor-pointer"
+                  className="text-lg font-semibold tracking-tight text-[#28252D] hover:text-[#5F4A8B] transition-colors border-none bg-transparent p-0 cursor-pointer"
                 >
                   Interview
                 </button>
-                <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[#6B7280] dark:text-neutral-400">
+                <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-[#7E778B]">
                   <span>·</span>
                   <span>Target role:</span>
-                  <span className="font-medium text-[#111827] dark:text-neutral-200">
+                  <span className="font-medium text-[#28252D]">
                     {targetRole}
                   </span>
                 </div>
@@ -150,7 +150,7 @@ export function InterviewNavHeader({
             {isDeepMode ? (
               <button
                 onClick={() => onSelectView("overview")}
-                className="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-medium text-[#4B5563] dark:text-neutral-300 hover:text-[#111827] dark:hover:text-white bg-[#F4F6F9] dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-750 border border-[#E5E7EB] dark:border-neutral-700 transition-colors cursor-pointer shrink-0"
+                className="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-medium text-[#4B5563] hover:text-[#28252D] bg-[#F7F5F2] hover:bg-[#FFFFFF] border border-[#E6E1EC] transition-colors cursor-pointer shrink-0"
               >
                 <span className="hidden sm:inline">Exit to overview</span>
                 <span className="sm:hidden">Exit</span>
@@ -158,13 +158,13 @@ export function InterviewNavHeader({
             ) : (
               <div
                 onClick={() => onSelectView("overview")}
-                className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#FAF9F7] dark:bg-neutral-850 border border-[#E5E2DC] dark:border-neutral-750 cursor-pointer hover:border-[#6941F5]/30 transition-colors"
+                className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E5E2DC] cursor-pointer hover:border-[#5F4A8B]/30 transition-colors"
               >
                 <div className="text-right">
-                  <div className="text-[10px] text-[#6B7280] dark:text-neutral-400 font-medium">
+                  <div className="text-[10px] text-[#7E778B] font-medium">
                     Readiness
                   </div>
-                  <div className="text-[13px] font-semibold text-[#111827] dark:text-white leading-none">
+                  <div className="text-[13px] font-semibold text-[#28252D] leading-none">
                     {readinessScore}
                     <span className="text-[10px] text-[#9CA3AF] font-normal">/100</span>
                   </div>
@@ -177,7 +177,7 @@ export function InterviewNavHeader({
 
         {/* 4-Tab Navigation Bar (Hidden when in deep focused simulation mode) */}
         {!isDeepMode && (
-          <nav className="flex items-center gap-1 border-t border-[#E5E7EB]/70 dark:border-neutral-800/70 pt-1 pb-1.5 -mb-px overflow-x-auto scrollbar-none">
+          <nav className="flex items-center gap-1 border-t border-[#E5E7EB]/70 pt-1 pb-1.5 -mb-px overflow-x-auto scrollbar-none">
             {TABS.map((tab) => {
               const isActive = currentTab === tab.id;
               return (
@@ -191,8 +191,8 @@ export function InterviewNavHeader({
                   }}
                   className={`px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer border-none ${
                     isActive
-                      ? "text-[#17143F] dark:text-[#E7E3F5] bg-[#EEE9E0] dark:bg-[#6941F5]/30"
-                      : "text-[#6B7280] dark:text-neutral-400 hover:text-[#111827] dark:hover:text-white bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                      ? "text-white bg-[#F7F5F2]"
+                      : "text-[#7E778B] hover:text-[#28252D] bg-transparent hover:bg-[#FFFFFF]"
                   }`}
                 >
                   {tab.label}

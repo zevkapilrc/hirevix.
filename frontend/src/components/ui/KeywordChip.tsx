@@ -23,11 +23,11 @@ export function KeywordChip({
 }: KeywordChipProps) {
   const statusStyles = {
     matched:
-      "bg-[#E6F7F0] text-[#12A36B] border-[#C3EEDD] dark:bg-[#0E2E23] dark:text-[#34D399] dark:border-[#1A4B3A]",
+      "bg-[#E6F7F0] text-[#12A36B] border-[#C3EEDD]",
     missing:
-      "bg-[#FFF0E8] text-[#E5484D] border-[#FFE0D0] dark:bg-[#381F17] dark:text-[#F87171] dark:border-[#522D22]",
+      "bg-[#FFF0E8] text-[#E5484D] border-[#FFE0D0]",
     suggested:
-      "bg-[#F1ECFF] text-[#5B3DF5] border-[#E6E1F6] dark:bg-[#241C4A] dark:text-[#A78BFA] dark:border-[#2A2254]",
+      "bg-[#F1ECFF] text-[#5B3DF5] border-[#E6E1F6]",
   }[status];
 
   return (
@@ -55,7 +55,7 @@ export function KeywordChip({
             e.stopPropagation();
             onAdd(keyword);
           }}
-          className="ml-0.5 p-0.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 text-current cursor-pointer"
+          className="ml-0.5 p-0.5 rounded-full hover:bg-black/10 text-current cursor-pointer"
           title={`Add ${keyword} to resume`}
         >
           <Plus className="w-3 h-3" />

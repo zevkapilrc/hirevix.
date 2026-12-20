@@ -52,10 +52,10 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={!!error}
           aria-describedby={error ? errorId : helperText ? helperId : undefined}
           className={cn(
-            "w-full p-3.5 rounded-xl bg-white text-[#1B1535] placeholder:text-[#6B6585]/70 text-sm border transition-all duration-160 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:border-transparent disabled:bg-[#FAF8FF] disabled:text-[#6B6585] disabled:cursor-not-allowed resize-y",
+            "w-full p-3.5 rounded-xl bg-[#FFFFFF] text-[#28252D] placeholder:text-[#575163]/70 text-sm border transition-all duration-160 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B] focus-visible:border-transparent disabled:bg-[#FFFFFF] disabled:text-[#7E778B] disabled:cursor-not-allowed resize-y",
             error
               ? "border-[#DC2626] focus-visible:ring-[#DC2626]"
-              : "border-[#E7E3F5] hover:border-[#D9CEFF]",
+              : "border-[#E6E1EC] hover:border-[#E8DFF0]",
             className
           )}
           {...props}
@@ -66,7 +66,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             {error}
           </p>
         ) : helperText ? (
-          <p id={helperId} className="text-xs text-[#6B6585]">
+          <p id={helperId} className="text-xs text-[#7E778B]">
             {helperText}
           </p>
         ) : null}

@@ -5,7 +5,7 @@ import { DocumentStudioShell } from "@/src/components/workspace/DocumentStudio/D
 
 export default function DocumentStudioPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-xs font-mono text-slate-400">Loading Document Studio...</div>}>
+    <Suspense fallback={<div className="p-8 text-xs font-mono text-[#7E778B]">Loading Document Studio...</div>}>
       <DocumentStudioShell />
     </Suspense>
   );

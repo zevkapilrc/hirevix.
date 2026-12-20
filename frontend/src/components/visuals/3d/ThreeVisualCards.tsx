@@ -39,10 +39,10 @@ function HeroOrbMesh() {
         <MeshWobbleMaterial
           factor={0.4}
           speed={2}
-          color="#3D66A8"
+          color="#5F4A8B"
           roughness={0.1}
           metalness={0.8}
-          emissive="#102844"
+          emissive="#000000"
           emissiveIntensity={0.6}
         />
       </mesh>
@@ -65,7 +65,7 @@ export function Hero3DOrbVisual({ className = "w-full h-[220px]" }: { className?
 
   if (!mounted) {
     return (
-      <div className={`${className} bg-[#6941F5]/10 rounded-2xl flex items-center justify-center border border-white/5`}>
+      <div className={`${className} bg-[#5F4A8B]/10 rounded-2xl flex items-center justify-center border border-white/5`}>
         <div className="w-16 h-16 rounded-full border-2 border-rose-500/30 border-t-rose-500 animate-spin" />
       </div>
     );
@@ -125,7 +125,7 @@ function NeuralMeshScene() {
       {/* Outer Connecting Cage */}
       <mesh>
         <octahedronGeometry args={[2.2, 1]} />
-        <meshBasicMaterial wireframe color="#3D66A8" opacity={0.3} transparent />
+        <meshBasicMaterial wireframe color="#5F4A8B" opacity={0.3} transparent />
       </mesh>
     </group>
   );
@@ -177,7 +177,7 @@ function CareerCubeScene() {
         <MeshWobbleMaterial
           factor={0.3}
           speed={3}
-          color="#3D66A8"
+          color="#5F4A8B"
           emissive="#FF2E55"
           emissiveIntensity={0.8}
         />
@@ -232,7 +232,7 @@ function AudioWave3DScene() {
             <boxGeometry args={[0.2, 1.2, 0.2]} />
             <meshStandardMaterial
               color={i % 2 === 0 ? "#FF2E55" : "#DC2626"}
-              emissive="#102844"
+              emissive="#000000"
               emissiveIntensity={0.7}
               roughness={0.2}
             />
@@ -334,7 +334,7 @@ function TorusKnotScene() {
     <mesh ref={knotRef}>
       <torusKnotGeometry args={[1, 0.3, 100, 16]} />
       <meshStandardMaterial
-        color="#102844"
+        color="#000000"
         roughness={0.2}
         metalness={0.9}
         emissive="#FF2E55"

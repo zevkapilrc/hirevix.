@@ -2,243 +2,296 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  FileText,
-  CheckCircle2,
-  AlertCircle,
-  ArrowRight,
-  Sparkles,
-  ShieldCheck,
-  Zap,
-  Sliders,
-  Check,
-} from "lucide-react";
-import { ScoreRing } from "@/src/components/ui/ScoreRing";
+  AlertCircleIcon,
+  ArrowRight01Icon,
+  CheckmarkCircle02Icon,
+  File01Icon,
+  Search01Icon,
+  Shield01Icon,
+  SparklesIcon,
+} from "@hugeicons/core-free-icons";
+import { ScoreIndicator } from "@/src/components/visualizations/ScoreIndicator";
 
+const PARSED_SECTIONS = [
+  { label: "Contact & Links", state: "Complete", note: "Email, location & GitHub parsed" },
+  { label: "Summary & Objective", state: "Clear", note: "Role alignment & concise scope" },
+  { label: "Work & Internships", state: "Verified", note: "Dates, titles & achievements intact" },
+  { label: "Education & Certs", state: "Complete", note: "Degree, specialization & graduation year" },
+  { label: "Technical & Soft Skills", state: "Indexed", note: "Categorized without keyword stuffing" },
+  { label: "Projects", state: "Parsed", note: "Stack & outcomes preserved cleanly" },
+];
+
+const JD_KEYWORD_SIGNALS = [
+  { term: "REST & Distributed APIs", status: "matched", detail: "Found in Experience" },
+  { term: "PostgreSQL & Migrations", status: "matched", detail: "Found in Projects" },
+  { term: "Structured Testing / CI", status: "partial", detail: "Expand scope in bullets" },
+  { term: "OpenTelemetry Tracing", status: "missing", detail: "Missing from uploaded CV" },
+];
+
+/**
+ * HomeResumeIntelligence - Centered Editorial Masthead + Full-Width Multi-Column
+ * Diagnostic Workbench pairing the precision drafting plate with interactive parser & keyword telemetry.
+ */
 export function HomeResumeIntelligence() {
-  const [activeTab, setActiveTab] = useState<"analysis" | "tailoring">("analysis");
+  const [activeTab, setActiveTab] = useState<"parser" | "keywords">("parser");
 
   return (
     <section
       id="resume-intelligence"
-      className="py-20 sm:py-28 bg-lavender-50/40 dark:bg-ink-900/30 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      data-testid="resume-intelligence-section"
+      className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#E6E1EC] text-left"
     >
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-15 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          
-          {/* ── LEFT: Content & Value Propositions ── */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-100/80 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold uppercase tracking-wider">
-              <FileText className="w-3.5 h-3.5" />
-              <span>Section 03 · Resume Intelligence</span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
-              More than a{" "}
-              <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-500 dark:from-violet-400 dark:via-lavender-200 dark:to-indigo-300">
-                resume score.
-              </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+        {/* Top Focused Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E6E1EC]">
+          <div className="max-w-2xl space-y-2.5">
+            <h2 className="type-section-heading font-heading text-[30px] sm:text-[42px] leading-[1.09] tracking-[-0.03em] text-[#28252D] m-0">
+              Audit every line with{" "}
+              <span className="text-[#6D44B8]">deterministic clarity.</span>
             </h2>
-
-            <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 leading-relaxed m-0 font-medium">
-              Understand your resume through structured analysis, actionable feedback and job-focused improvements.
+            <p className="type-body text-sm text-[#575163] leading-relaxed m-0 max-w-[60ch]">
+              Full PDF and DOCX extraction without arbitrary truncation, 28 deterministic parser checks, and approve-first JD tailoring diffs.
             </p>
+          </div>
 
-            {/* Feature List */}
-            <div className="space-y-4 pt-2">
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Deterministic 28-Point ATS Inspection
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Evaluated against standard Workday, Greenhouse, and Lever parsing heuristics for typography, table traps, and contact formats.
-                  </p>
-                </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/resume/analyze"
+              data-typography-role="button"
+              className="type-button inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs no-underline transition-colors"
+            >
+              <span>Analyze Resume</span>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={14} />
+            </Link>
+            <Link
+              href="/resume/tailor"
+              data-typography-role="button"
+              className="type-button inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] text-xs no-underline transition-colors"
+            >
+              <span>Tailor to JD</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Full-Width 3-Zone Product Workbench */}
+        <div className="rounded-3xl bg-[#FAF8F5] border border-[#D9CEE6] p-4 sm:p-7 shadow-[0_24px_60px_-24px_rgba(95, 74, 139,0.16)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left Zone (4 cols): Document Precision Plate + Deterministic Guarantees */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-4 rounded-2xl bg-white border border-[#E6E1EC] p-4 sm:p-5">
+            <div className="space-y-4">
+              <div className="rounded-xl overflow-hidden border border-[#E6E1EC] aspect-[4/3] bg-[#FAF8F5]">
+                <img
+                  src="/images/editorial/editorial-document-precision.jpg"
+                  alt="Magnifying optical lens auditing crisp typographic grids on A4 document pages"
+                  className="w-full h-full object-cover block"
+                />
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Actionable STAR Bullet Formulation
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Transform passive duty descriptions into quantified impact bullets with verified context, metrics, and outcomes.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Job Requisition Tailoring Preview
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Calibrate your experience against real job descriptions to identify missing keywords and qualification alignment.
-                  </p>
-                </div>
+              <div className="space-y-2.5">
+                {[
+                  {
+                    title: "Complete Multi-Section Parsing",
+                    desc: "Preserves dates, employers, projects, certifications, and bullet hierarchy.",
+                  },
+                  {
+                    title: "Zero Hallucinated Metrics",
+                    desc: "LLMs never invent experience or overwrite algorithmic parser scores.",
+                  },
+                ].map((pt) => (
+                  <div key={pt.title} className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC]">
+                    <div className="inline-flex items-center gap-1.5 type-button text-xs text-[#28252D]">
+                      <HugeiconsIcon icon={CheckmarkCircle02Icon} size={14} className="text-[#6D44B8]" />
+                      {pt.title}
+                    </div>
+                    <p className="type-body text-[11px] text-[#7E778B] m-0 mt-1 leading-relaxed">
+                      {pt.desc}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* CTA */}
-            <div className="pt-4">
-              <Link
-                href="/resume"
-                className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm tracking-wide no-underline cursor-pointer group shadow-sm"
-              >
-                <span>Explore Resume Intelligence</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+            <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between text-[11px] text-[#7E778B]">
+              <span className="inline-flex items-center gap-1.5 text-[#6D44B8] font-medium">
+                <HugeiconsIcon icon={Shield01Icon} size={13} />
+                28-Rule Parser
+              </span>
+              <span className="type-tech-label text-[10px]">PDF &middot; DOCX &middot; OCR</span>
             </div>
           </div>
 
-          {/* ── RIGHT: Authentic Split-Layout Product Preview ── */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark p-5 sm:p-7 shadow-xl space-y-5">
-              
-              {/* Product Cockpit Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-border-light dark:border-border-dark">
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink-950 dark:text-white">
-                    Alex_Chen_Staff_Engineer.pdf
+          {/* Right Zone (8 cols): Interactive Audit Cockpit */}
+          <div className="lg:col-span-8 rounded-2xl bg-white border border-[#E6E1EC] p-4 sm:p-6 flex flex-col justify-between gap-5">
+            {/* Switcher Header */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6E1EC]">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-[#6D44B8] text-[#FEF8D4] inline-flex items-center justify-center">
+                  <HugeiconsIcon icon={activeTab === "parser" ? File01Icon : Search01Icon} size={15} />
+                </span>
+                <div>
+                  <div className="type-tech-label text-[10px] uppercase tracking-[0.09em] text-[#7E778B]">
+                    Illustrative Diagnostic Output
+                  </div>
+                  <div className="type-section-heading text-sm sm:text-base text-[#28252D]">
+                    {activeTab === "parser" ? "28-Point Structural Inspection" : "Target Job Keyword Alignment"}
+                  </div>
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC]">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("parser")}
+                  className={`type-button px-3 py-1.5 rounded-lg text-xs border-none cursor-pointer transition-colors ${
+                    activeTab === "parser"
+                      ? "bg-[#6D44B8] text-white"
+                      : "bg-transparent text-[#575163] hover:text-[#28252D]"
+                  }`}
+                >
+                  Section Audit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("keywords")}
+                  className={`type-button px-3 py-1.5 rounded-lg text-xs border-none cursor-pointer transition-colors ${
+                    activeTab === "keywords"
+                      ? "bg-[#6D44B8] text-white"
+                      : "bg-transparent text-[#575163] hover:text-[#28252D]"
+                  }`}
+                >
+                  JD Keyword Fit
+                </button>
+              </div>
+            </div>
+
+            {activeTab === "parser" ? (
+              <div className="space-y-4">
+                <div className="rounded-xl bg-[#0F2E24] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="rounded-full bg-white p-1 shrink-0">
+                      <ScoreIndicator
+                        score={92}
+                        maxScore={100}
+                        size="sm"
+                        variant="ring"
+                        strokeColor="#6D44B8"
+                        showTierBadge={false}
+                        animate={false}
+                      />
+                    </div>
+                    <div>
+                      <div className="type-tech-label text-[10px] uppercase tracking-[0.1em] text-[#FEF8D4]">
+                        Sample Rubric Benchmark
+                      </div>
+                      <div className="type-section-heading text-sm sm:text-base text-white">
+                        Linear Reading Order &amp; Contact Extraction Pass
+                      </div>
+                    </div>
+                  </div>
+                  <span className="type-tech-label px-3 py-1 rounded-full bg-white/10 border border-[#EEE8FA]/35 text-[10.5px] text-[#EEE8FA] self-start sm:self-auto shrink-0">
+                    Never AI-Inflated
                   </span>
                 </div>
 
-                {/* Tab Switcher */}
-                <div className="flex items-center gap-1 p-1 bg-lavender-50 dark:bg-ink-900 rounded-xl border border-border-light dark:border-border-dark text-xs font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("analysis")}
-                    className={`px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                      activeTab === "analysis"
-                        ? "bg-white dark:bg-ink-950 text-violet-600 font-bold shadow-2xs"
-                        : "text-ink-500 hover:text-ink-950 dark:hover:text-white"
-                    }`}
-                  >
-                    ATS Analysis
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("tailoring")}
-                    className={`px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                      activeTab === "tailoring"
-                        ? "bg-white dark:bg-ink-950 text-violet-600 font-bold shadow-2xs"
-                        : "text-ink-500 hover:text-ink-950 dark:hover:text-white"
-                    }`}
-                  >
-                    Tailoring Preview
-                  </button>
-                </div>
-              </div>
-
-              {activeTab === "analysis" ? (
-                <div className="space-y-4">
-                  {/* Top Score Matrix */}
-                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                    <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
-                      <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Overall Score</div>
-                      <div className="text-2xl font-bold text-violet-600 dark:text-violet-400 pt-0.5">94 / 100</div>
-                      <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">Strong Match</div>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
-                      <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Parseability</div>
-                      <div className="text-2xl font-bold text-ink-950 dark:text-white pt-0.5">98%</div>
-                      <div className="text-[10px] text-ink-500 font-medium">0 Table Traps</div>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
-                      <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Keywords</div>
-                      <div className="text-2xl font-bold text-ink-950 dark:text-white pt-0.5">91%</div>
-                      <div className="text-[10px] text-ink-500 font-medium">21 / 23 Matched</div>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark text-center">
-                      <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Impact Density</div>
-                      <div className="text-2xl font-bold text-ink-950 dark:text-white pt-0.5">88%</div>
-                      <div className="text-[10px] text-ink-500 font-medium">8 Metrics Cited</div>
-                    </div>
-                  </div>
-
-                  {/* Actionable Feedback Panel */}
-                  <div className="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                        <span className="text-xs font-bold text-emerald-950 dark:text-emerald-200">
-                          Verified STAR Formulation
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {PARSED_SECTIONS.map((sec) => (
+                    <div
+                      key={sec.label}
+                      className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] flex flex-col justify-between gap-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="type-button text-xs text-[#28252D]">{sec.label}</span>
+                        <span className="type-tech-label text-[9.5px] px-2 py-0.5 rounded-full bg-[#F3EEF8] border border-[#D9CEE6] text-[#6D44B8]">
+                          {sec.state}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
-                        High Recruiter Impact
-                      </span>
+                      <div className="type-body text-[11px] text-[#7E778B]">
+                        {sec.note}
+                      </div>
                     </div>
-                    <p className="text-xs text-ink-700 dark:text-ink-300 font-medium leading-relaxed m-0">
-                      &quot;Architected distributed event streaming pipeline with Kafka and Go, handling 1.8M req/sec at sub-12ms latency, reducing cluster compute costs by $140,000 annually.&quot;
-                    </p>
-                  </div>
-
-                  {/* Recommendations */}
-                  <div className="p-4 rounded-xl bg-lavender-50/70 dark:bg-ink-900/70 border border-border-light dark:border-border-dark space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-bold text-ink-950 dark:text-white">
-                      <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                      <span>Next Recommended Optimization</span>
-                    </div>
-                    <p className="text-xs text-ink-600 dark:text-ink-300 m-0 leading-relaxed font-medium">
-                      Line 16 describes &apos;Assisted with platform migration&apos;. Replace with active leadership verb and specify migration scale (e.g. &apos;Led cross-functional migration of 42 microservices to Kubernetes&apos;).
-                    </p>
-                  </div>
+                  ))}
                 </div>
-              ) : (
-                <div className="space-y-4">
-                  {/* Tailoring View */}
-                  <div className="p-4 rounded-xl bg-lavender-50/80 dark:bg-ink-900/80 border border-border-light dark:border-border-dark">
-                    <div className="text-[11px] font-mono uppercase font-bold text-ink-400 mb-1">Target Requisition</div>
-                    <div className="text-xs font-bold text-ink-950 dark:text-white">
-                      Principal Infrastructure Architect · Stripe (Distributed Systems Team)
-                    </div>
-                  </div>
-
-                  {/* Keyword Insights Grid */}
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] p-4 flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-bold text-ink-950 dark:text-white mb-2.5 flex items-center justify-between">
-                      <span>Extracted Requisition Keywords</span>
-                      <span className="text-[11px] font-mono text-violet-600 dark:text-violet-400">89% Match Density</span>
+                    <div className="type-tech-label text-[10px] uppercase tracking-[0.09em] text-[#7E778B]">
+                      Sample Target Alignment Trace
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 flex items-center gap-1">
-                        <Check className="w-3 h-3" /> Kubernetes (3 mentions)
-                      </span>
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 flex items-center gap-1">
-                        <Check className="w-3 h-3" /> Go / Golang (2 mentions)
-                      </span>
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 flex items-center gap-1">
-                        <Check className="w-3 h-3" /> Distributed Systems
-                      </span>
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center gap-1">
-                        <AlertCircle className="w-3 h-3" /> eBPF Observability (Recommended)
-                      </span>
+                    <div className="type-section-heading text-sm text-[#28252D] mt-0.5">
+                      Backend Systems Role &middot; Qualification Breakdown
                     </div>
                   </div>
+                  <span className="type-tech-label px-2.5 py-1 rounded-full bg-[#F3EEF8] text-[#6D44B8] text-[10.5px]">
+                    Approve-First Diffs
+                  </span>
                 </div>
-              )}
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {JD_KEYWORD_SIGNALS.map((kw) => {
+                    const badge =
+                      kw.status === "matched"
+                        ? "bg-[#E3F4EC] text-[#6D44B8] border-[#D9CEE6]"
+                        : kw.status === "partial"
+                        ? "bg-[#FEF8D4] text-[#7D5422] border-[#E5D2B0]"
+                        : "bg-[#FBEFEA] text-[#B8563A] border-[#EAC5B8]";
+                    const statusLabel =
+                      kw.status === "matched"
+                        ? "Matched"
+                        : kw.status === "partial"
+                        ? "Partial"
+                        : "Missing Gap";
+                    return (
+                      <div
+                        key={kw.term}
+                        className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] flex items-center justify-between gap-2.5"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <HugeiconsIcon
+                            icon={kw.status === "missing" ? AlertCircleIcon : CheckmarkCircle02Icon}
+                            size={15}
+                            className={
+                              kw.status === "matched"
+                                ? "text-[#6D44B8] shrink-0"
+                                : kw.status === "partial"
+                                ? "text-[#0F766E] shrink-0"
+                                : "text-[#B8563A] shrink-0"
+                            }
+                          />
+                          <div className="min-w-0">
+                            <div className="type-button text-xs text-[#28252D] truncate">
+                              {kw.term}
+                            </div>
+                            <div className="type-body text-[11px] text-[#7E778B]">
+                              {kw.detail}
+                            </div>
+                          </div>
+                        </div>
+                        <span className={`type-tech-label text-[10px] px-2 py-0.5 rounded-full border shrink-0 ${badge}`}>
+                          {statusLabel}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="rounded-xl bg-[#F7F5F2] border border-[#D9CEE6] p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#575163]">
+              <span className="inline-flex items-center gap-1.5 text-[#6D44B8] font-medium">
+                <HugeiconsIcon icon={SparklesIcon} size={14} className="text-[#6D44B8]" />
+                Every edit links directly to lines parsed from your uploaded document.
+              </span>
+              <Link
+                href="/resume/analyze"
+                className="type-button text-[#6D44B8] hover:underline no-underline"
+              >
+                Run Free Check &rarr;
+              </Link>
             </div>
           </div>
-
         </div>
       </div>
     </section>

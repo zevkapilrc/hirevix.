@@ -67,7 +67,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
 
     setIsEvaluating(true);
     try {
-      const res = await fetch("http://localhost:8000/interview/evaluate-advanced", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/evaluate-advanced`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -89,11 +89,11 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#172B45]">
+    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#28252D]">
       {/* Tab Switcher & Topic Selector */}
-      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 bg-[#F4F6F9] p-1 rounded-xl border border-[#E5EAF1]">
+          <div className="flex items-center gap-2 bg-[#F7F5F2] p-1 rounded-xl border border-[#E6E1EC]">
             <button
               onClick={() => {
                 setActiveTab("behavioral");
@@ -102,8 +102,8 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
               }}
               className={`px-4 py-2 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
                 activeTab === "behavioral"
-                  ? "bg-[#6941F5] text-white shadow-sm"
-                  : "text-[#536174] hover:text-[#172B45]"
+                  ? "bg-[#5F4A8B] text-white shadow-sm"
+                  : "text-[#536174] hover:text-[#28252D]"
               }`}
             >
               Behavioral (STAR)
@@ -117,8 +117,8 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
               }}
               className={`px-4 py-2 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
                 activeTab === "hr"
-                  ? "bg-[#6941F5] text-white shadow-sm"
-                  : "text-[#536174] hover:text-[#172B45]"
+                  ? "bg-[#5F4A8B] text-white shadow-sm"
+                  : "text-[#536174] hover:text-[#28252D]"
               }`}
             >
               HR & Culture
@@ -142,8 +142,8 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
               }}
               className={`px-3 py-1.5 rounded-lg text-[12px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                 selectedTopic === topic
-                  ? "bg-[#6941F5]/10 text-[#17143F] border border-[#6941F5]/30"
-                  : "bg-[#F4F6F9] text-[#536174] border border-[#E5EAF1] hover:bg-[#FAF8FF]"
+                  ? "bg-[#5F4A8B]/10 text-white border border-[#5F4A8B]/30"
+                  : "bg-[#F7F5F2] text-[#536174] border border-[#E6E1EC] hover:bg-[#FFFFFF]"
               }`}
             >
               {topic}
@@ -153,22 +153,22 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
       </div>
 
       {/* Question Card */}
-      <div className="bg-[#FFFFFF] p-5 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+      <div className="bg-[#FFFFFF] p-5 sm:p-7 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-[#6941F5]/10 text-[#17143F] px-2.5 py-0.5 rounded-md self-start">
+          <span className="text-[10px] font-bold uppercase tracking-wider bg-[#5F4A8B]/10 text-white px-2.5 py-0.5 rounded-md self-start">
             {selectedTopic}
           </span>
           {activeTab === "behavioral" && (
             <button
               onClick={() => setUseStarHelper(!useStarHelper)}
-              className="text-[11px] font-bold text-[#17143F] hover:underline cursor-pointer self-start sm:self-auto"
+              className="text-[11px] font-bold text-[#28252D] hover:underline cursor-pointer self-start sm:self-auto"
             >
               {useStarHelper ? "Switch to Freeform Text" : "Use Structured STAR Helper Form"}
             </button>
           )}
         </div>
 
-        <h3 className="text-[17px] font-extrabold text-[#172B45] leading-relaxed">
+        <h3 className="text-[17px] font-extrabold text-[#28252D] leading-relaxed">
           {currentQ}
         </h3>
       </div>
@@ -186,7 +186,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
           onRetry={() => setEvaluation(null)}
         />
       ) : (
-        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
           {useStarHelper && activeTab === "behavioral" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
               <div>
@@ -196,7 +196,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
                   value={situationText}
                   onChange={(e) => setSituationText(e.target.value)}
                   placeholder="Set up the scenario, company context, and timeline..."
-                  className="mt-1 w-full p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] resize-none"
+                  className="mt-1 w-full p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] resize-none"
                 />
               </div>
 
@@ -207,7 +207,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
                   value={taskText}
                   onChange={(e) => setTaskText(e.target.value)}
                   placeholder="What was the specific goal, deadline, or constraint?"
-                  className="mt-1 w-full p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] resize-none"
+                  className="mt-1 w-full p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] resize-none"
                 />
               </div>
 
@@ -218,7 +218,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
                   value={actionText}
                   onChange={(e) => setActionText(e.target.value)}
                   placeholder="Detail the technical actions, debugging, and leadership you took..."
-                  className="mt-1 w-full p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] resize-none"
+                  className="mt-1 w-full p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] resize-none"
                 />
               </div>
 
@@ -229,7 +229,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
                   value={resultText}
                   onChange={(e) => setResultText(e.target.value)}
                   placeholder="What was the quantified impact (e.g. 40% latency reduction)?"
-                  className="mt-1 w-full p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] resize-none"
+                  className="mt-1 w-full p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] resize-none"
                 />
               </div>
             </div>
@@ -244,7 +244,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
                 value={userAnswer}
                 onChange={(e) => setUserAnswer(e.target.value)}
                 placeholder="Structure your answer with concrete project examples, measurable impact, and professional reflection..."
-                className="w-full p-4 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] leading-relaxed resize-none"
+                className="w-full p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] leading-relaxed resize-none"
               />
             </div>
           )}
@@ -257,7 +257,7 @@ export function BehavioralHRArena({ initialType = "behavioral" }: Props) {
             <button
               onClick={handleSubmitAnswer}
               disabled={isEvaluating}
-              className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] disabled:opacity-50 text-white text-[13px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] disabled:opacity-50 text-white text-[13px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
             >
               {isEvaluating ? (
                 <span>Evaluating Response...</span>

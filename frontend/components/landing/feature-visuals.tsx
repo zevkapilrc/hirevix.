@@ -70,7 +70,7 @@ export function PremiumComponent() {
             y="15"
             fill="rgba(255,255,255,0.4)"
             fontSize="10"
-            fontFamily="monospace"
+            fontFamily="var(--font-technical-label)"
           >
             SYS.ATS-01
           </text>
@@ -79,7 +79,7 @@ export function PremiumComponent() {
             y="175"
             fill="rgba(255,255,255,0.4)"
             fontSize="10"
-            fontFamily="monospace"
+            fontFamily="var(--font-technical-label)"
           >
             PARSER.AXIS
           </text>

@@ -946,10 +946,17 @@ class ATSEngine:
         if not all_skills:
             if skills_text:
                 raw_items = re.split(r'[,;\n\|•\*\u2022\u2023\u25E6]', skills_text)
+                non_skill_phrases = (
+                    "synergy", "paradigm", "thought leader", "thought leadership",
+                    "best of breed", "best-of-breed", "game changer", "game-changer",
+                    "results-driven", "team player", "strategic vision", "innovation",
+                    "hard worker", "coding", "computers", "problem solving", "teamwork",
+                    "self-starter", "value-add", "bleeding edge", "bleeding-edge",
+                )
                 for item in raw_items:
                     cleaned = re.sub(r'^[a-zA-Z\s]+:\s*', '', item).strip()
                     cleaned_lower = cleaned.lower()
-                    if 2 <= len(cleaned) <= 35 and not any(w in cleaned_lower for w in ["synergy", "paradigm", "thought leader", "best of breed", "game changer", "results-driven", "team player"]):
+                    if 2 <= len(cleaned) <= 35 and not any(w in cleaned_lower for w in non_skill_phrases):
                         if cleaned not in all_skills:
                             all_skills.append(cleaned)
             if len(all_skills) < 5:
@@ -969,7 +976,7 @@ class ATSEngine:
                 for kw in common_kws:
                     if re.search(r'\b' + re.escape(kw) + r'\b', text_lower) and kw.lower() not in [s.lower() for s in all_skills]:
                         all_skills.append(kw.title())
-        if len(all_skills) >= 4 or (skills_text and len(all_skills) >= 1):
+        if len(all_skills) >= 6:
             checks.append({
                 "id": "chk_8_sec_skills",
                 "category": "Section Completeness",
@@ -980,6 +987,18 @@ class ATSEngine:
                 "status": "PASS",
                 "evidence": f"Skills verified ({len(all_skills)} individual skills detected)",
                 "recommendation": "Skills section clearly identified.",
+            })
+        elif len(all_skills) >= 3:
+            checks.append({
+                "id": "chk_8_sec_skills",
+                "category": "Section Completeness",
+                "title": "Skills Section",
+                "description": "Explicit skills or core competencies block.",
+                "max_points": 5.0,
+                "earned_points": 3.0,
+                "status": "WARN",
+                "evidence": f"Moderate skills listed ({len(all_skills)} skills verified).",
+                "recommendation": "List 6-12 concrete technical and domain tools.",
             })
         elif skills_text:
             checks.append({
@@ -1226,9 +1245,18 @@ class ATSEngine:
             })
 
         # ── 4. Keyword Presence & Skills (12 pts total) ──
+        # Evaluate which skills are actively evidenced inside Experience or Projects
+        evidence_corpus = (
+            (exp_text or "") + " " + (self._resolve_section_text(sections, "projects") or "")
+        ).lower()
+        skills_in_context = [
+            s for s in all_skills
+            if len(str(s).strip()) >= 2 and str(s).lower() in evidence_corpus
+        ]
+
         # Check 16: Skills Density (4 pts)
         skills_detected_count = len(all_skills)
-        if skills_detected_count >= 8:
+        if skills_detected_count >= 12 or (skills_detected_count >= 9 and len(skills_in_context) >= 4):
             checks.append({
                 "id": "chk_16_kw_density",
                 "category": "Keyword Presence",
@@ -1237,10 +1265,10 @@ class ATSEngine:
                 "max_points": 4.0,
                 "earned_points": 4.0,
                 "status": "PASS",
-                "evidence": f"{skills_detected_count} skills extracted: {', '.join(all_skills[:6])}",
+                "evidence": f"{skills_detected_count} skills extracted ({len(skills_in_context)} evidenced in experience/projects): {', '.join(all_skills[:6])}",
                 "recommendation": "Strong skills density.",
             })
-        elif skills_detected_count >= 4:
+        elif skills_detected_count >= 6:
             checks.append({
                 "id": "chk_16_kw_density",
                 "category": "Keyword Presence",
@@ -1249,8 +1277,8 @@ class ATSEngine:
                 "max_points": 4.0,
                 "earned_points": 2.5,
                 "status": "WARN",
-                "evidence": f"Moderate skills count ({skills_detected_count} skills)",
-                "recommendation": "Incorporate additional specialized tools and frameworks.",
+                "evidence": f"Moderate skills count ({skills_detected_count} listed, {len(skills_in_context)} evidenced in work history)",
+                "recommendation": "Incorporate additional specialized tools and demonstrate their usage directly inside experience bullets.",
             })
         else:
             checks.append({
@@ -1266,20 +1294,22 @@ class ATSEngine:
             })
 
         # Check 17: Industry Taxonomy Standards (4 pts)
-        has_taxonomy = any(k in text_lower for k in [
+        taxonomy_terms = [
             "python", "java", "sql", "aws", "docker", "react", "node", "git", "api", "rest", "ci/cd",
-            "accounting", "finance", "audit", "tax", "tally", "excel", "gst", "balance sheet",
-            "clinical", "patient care", "nursing", "vital signs", "hospital", "bls", "medication",
+            "kubernetes", "terraform", "linux", "postgresql", "mongodb", "typescript", "javascript",
+            "accounting", "finance", "audit", "tax", "tally", "excel", "gst", "balance sheet", "quickbooks",
+            "clinical", "patient care", "nursing", "vital signs", "hospital", "bls", "medication", "ehr", "fhir",
             "legal", "contract", "compliance", "litigation", "statutory", "pleadings", "moot court",
             "agronomy", "crop", "soil", "fertilizer", "pest management", "irrigation", "horticulture",
-            "figma", "ui/ux", "wireframe", "prototype", "typography", "adobe", "user research",
+            "figma", "ui/ux", "wireframe", "prototype", "typography", "adobe", "user research", "photoshop",
             "curriculum", "lesson plan", "pedagogy", "classroom", "instructional",
-            "marketing", "business development", "operations", "stakeholder", "strategy", "kpi",
+            "marketing", "business development", "operations", "stakeholder", "strategy", "kpi", "hubspot",
             "laboratory", "hplc", "spectroscopy", "titration", "assay", "synthesis",
             "maintenance", "troubleshooting", "safety protocols", "inspection",
             "coordination", "administration", "process improvement", "reporting"
-        ])
-        if has_taxonomy:
+        ]
+        matched_taxonomy = [k for k in taxonomy_terms if re.search(r'\b' + re.escape(k) + r'\b', text_lower)]
+        if len(matched_taxonomy) >= 4:
             checks.append({
                 "id": "chk_17_kw_taxonomy",
                 "category": "Keyword Presence",
@@ -1288,8 +1318,20 @@ class ATSEngine:
                 "max_points": 4.0,
                 "earned_points": 4.0,
                 "status": "PASS",
-                "evidence": "Standard industry terminology verified.",
+                "evidence": f"Standard industry terminology verified ({', '.join(matched_taxonomy[:5])}).",
                 "recommendation": "Terminology matches market standards.",
+            })
+        elif len(matched_taxonomy) >= 2:
+            checks.append({
+                "id": "chk_17_kw_taxonomy",
+                "category": "Keyword Presence",
+                "title": "Industry Standard Taxonomy",
+                "description": "Standardized skill names aligned with job market taxonomies.",
+                "max_points": 4.0,
+                "earned_points": 2.5,
+                "status": "WARN",
+                "evidence": f"Limited industry taxonomy density ({len(matched_taxonomy)} standard terms matched).",
+                "recommendation": "Add recognized industry-standard tools and frameworks for your target domain.",
             })
         else:
             checks.append({
@@ -1298,10 +1340,10 @@ class ATSEngine:
                 "title": "Industry Standard Taxonomy",
                 "description": "Standardized skill names aligned with job market taxonomies.",
                 "max_points": 4.0,
-                "earned_points": 2.0,
+                "earned_points": 1.0,
                 "status": "WARN",
-                "evidence": "Standardized industry terms missing or non-standard.",
-                "recommendation": "Use exact industry terminology instead of proprietary or localized jargon.",
+                "evidence": "Standardized industry terms missing or replaced with vague buzzwords.",
+                "recommendation": "Use exact industry terminology instead of proprietary or vague corporate jargon.",
             })
 
         # Check 18: Job Description Alignment / Domain Breadth (4 pts)
@@ -1337,21 +1379,21 @@ class ATSEngine:
                     "recommendation": "Incorporate key terms and required technologies directly stated in the job description.",
                 })
         else:
-            # Baseline domain breadth when no specific JD is provided (labeled transparently)
-            if skills_detected_count >= 8:
+            # Baseline domain breadth when no specific JD is provided (rewards skills proven in Experience/Projects)
+            if len(skills_in_context) >= 6:
                 checks.append({
                     "id": "chk_18_kw_jd",
                     "pillar": "Keywords & Taxonomy",
                     "category": "Keyword Presence",
                     "title": "General Domain Keyword Breadth",
-                    "description": "Domain skill breadth evaluated in general mode (no target job description supplied).",
+                    "description": "Domain skill breadth and contextual proof evaluated in general mode.",
                     "max_points": 4.0,
                     "earned_points": 4.0,
                     "status": "PASS",
-                    "evidence": f"Broad domain keyword coverage verified ({skills_detected_count} skills). General analysis mode active.",
+                    "evidence": f"{len(skills_in_context)} skills backed by experience/project bullets. General analysis mode active.",
                     "recommendation": "Optionally supply a target job description for precise role-matching gap analysis.",
                 })
-            elif skills_detected_count >= 4:
+            elif len(skills_in_context) >= 3:
                 checks.append({
                     "id": "chk_18_kw_jd",
                     "pillar": "Keywords & Taxonomy",
@@ -1361,8 +1403,21 @@ class ATSEngine:
                     "max_points": 4.0,
                     "earned_points": 2.5,
                     "status": "WARN",
-                    "evidence": f"Moderate keyword baseline ({skills_detected_count} skills). General analysis mode active.",
-                    "recommendation": "Expand your technical and domain skill keywords to improve general searchability.",
+                    "evidence": f"Moderate skills-in-context proof ({len(skills_in_context)} skills cited in experience/projects).",
+                    "recommendation": "Demonstrate more of your listed skills directly inside work experience or project bullets.",
+                })
+            elif skills_detected_count >= 4:
+                checks.append({
+                    "id": "chk_18_kw_jd",
+                    "pillar": "Keywords & Taxonomy",
+                    "category": "Keyword Presence",
+                    "title": "General Domain Keyword Breadth",
+                    "description": "Domain skill breadth evaluated in general mode (no target job description supplied).",
+                    "max_points": 4.0,
+                    "earned_points": 1.5,
+                    "status": "WARN",
+                    "evidence": f"{skills_detected_count} skills listed, but few ({len(skills_in_context)}) are proven inside experience bullets.",
+                    "recommendation": "Connect your listed skills to concrete tasks and outcomes in Experience/Projects.",
                 })
             else:
                 checks.append({
@@ -1372,7 +1427,7 @@ class ATSEngine:
                     "title": "General Domain Keyword Breadth",
                     "description": "Domain skill breadth evaluated in general mode (no target job description supplied).",
                     "max_points": 4.0,
-                    "earned_points": 1.0,
+                    "earned_points": 0.5,
                     "status": "FAIL",
                     "evidence": f"Sparse domain keyword presence ({skills_detected_count} skills).",
                     "recommendation": "Add a dedicated Skills section with industry-standard terminology.",
@@ -1448,8 +1503,11 @@ class ATSEngine:
 
         # ── 6. Quantification & Impact (9 pts total) ──
         # Check 21: Quantified Achievements (5 pts)
-        metrics = re.findall(r'\b\d+%\b|\b\d+x\b|\$[\d,]+|₹[\d,]+|\b\d{2,}\+?\s*(?:users?|requests?|clients?|students?|patients?|records?|stars?|hours?|nodes?)', text_lower)
-        if len(metrics) >= 3:
+        metrics = re.findall(
+            r'(?<!\w)\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?x\b|\$[\d,]+|₹[\d,]+|\b\d{2,}\+?\s*(?:users?|requests?|clients?|students?|patients?|records?|stars?|hours?|nodes?|servers?|microservices?|hospitals?|clinicians?|downloads?|interviews?|accounts?)',
+            text_lower,
+        )
+        if len(metrics) >= 5:
             checks.append({
                 "id": "chk_21_quant_metrics",
                 "category": "Quantification & Impact",
@@ -1461,6 +1519,18 @@ class ATSEngine:
                 "evidence": f"Found {len(metrics)} metrics: {', '.join(metrics[:4])}",
                 "recommendation": "Measurable outcomes present.",
             })
+        elif len(metrics) >= 3:
+            checks.append({
+                "id": "chk_21_quant_metrics",
+                "category": "Quantification & Impact",
+                "title": "Quantified Metrics (%, $, Numbers)",
+                "description": "Measurable business or technical outcomes.",
+                "max_points": 5.0,
+                "earned_points": 3.5,
+                "status": "WARN",
+                "evidence": f"Found {len(metrics)} quantified metrics ({', '.join(metrics[:3])}); target 5+ for senior impact.",
+                "recommendation": "Quantify additional experience bullets with percentages, dollar impact, or operational scale.",
+            })
         elif len(metrics) >= 1:
             checks.append({
                 "id": "chk_21_quant_metrics",
@@ -1468,7 +1538,7 @@ class ATSEngine:
                 "title": "Quantified Metrics (%, $, Numbers)",
                 "description": "Measurable business or technical outcomes.",
                 "max_points": 5.0,
-                "earned_points": 2.5,
+                "earned_points": 2.0,
                 "status": "WARN",
                 "evidence": f"Only {len(metrics)} quantified metric detected ({metrics[0]}).",
                 "recommendation": "Add specific percentages, dollar figures, or scale numbers to show impact.",
@@ -1570,7 +1640,13 @@ class ATSEngine:
             })
 
         # Check 24: Buzzword Elimination (3 pts)
-        found_buzz = [b for b in BUZZWORDS if b in text_lower]
+        buzz_patterns = [
+            r'\bsynerg(?:y|ies)\b', r'\bparadigm(?:\s+shifts?)?\b', r'\bthought\s+leader(?:ship)?\b',
+            r'\bdisrupt(?:ive|ion|ions)\b', r'\bbleeding[- ]edge\b', r'\bbest[- ]of[- ]breed\b',
+            r'\bvalue[- ]add\b', r'\bnext[- ]gen\b', r'\bgame[- ]chang(?:er|ing)\b',
+            r'\bworld[- ]class\b', r'\bbest[- ]in[- ]class\b', r'\bgo[- ]getter\b', r'\bself[- ]starter\b',
+        ]
+        found_buzz = [pat.strip(r'\b').replace(r'[- ]', '-').replace(r'\s+', ' ') for pat in buzz_patterns if re.search(pat, text_lower)]
         if not found_buzz:
             checks.append({
                 "id": "chk_24_read_buzzwords",
@@ -1583,6 +1659,18 @@ class ATSEngine:
                 "evidence": "Zero cliché buzzwords detected.",
                 "recommendation": "Resume is free of fluff jargon.",
             })
+        elif len(found_buzz) >= 4:
+            checks.append({
+                "id": "chk_24_read_buzzwords",
+                "category": "Readability & Tone",
+                "title": "Buzzword Elimination",
+                "description": "Absence of overused corporate jargon and clichés.",
+                "max_points": 3.0,
+                "earned_points": 0.0,
+                "status": "FAIL",
+                "evidence": f"Heavy corporate buzzword stuffing detected ({len(found_buzz)} cliché patterns).",
+                "recommendation": "Replace empty buzzwords with concrete domain tools, deliverables, and measurable outcomes.",
+            })
         else:
             checks.append({
                 "id": "chk_24_read_buzzwords",
@@ -1593,7 +1681,7 @@ class ATSEngine:
                 "earned_points": 1.0,
                 "status": "WARN",
                 "evidence": f"Found corporate buzzwords: {', '.join(found_buzz[:3])}",
-                "recommendation": f"Remove vague terms like '{found_buzz[0]}' — replace with concrete technical contributions.",
+                "recommendation": f"Remove vague clichés — replace with concrete technical contributions.",
             })
 
         # Check 25: Professional Tone (Minimal First-Person) (3 pts)
@@ -1625,7 +1713,7 @@ class ATSEngine:
 
         # ── 8. Structure & Length (6 pts total) ──
         # Check 26: Page Count Suitability (3 pts)
-        if 1 <= page_count <= 2:
+        if 1 <= page_count <= 2 and word_count >= 200:
             checks.append({
                 "id": "chk_26_struct_pages",
                 "category": "Structure & Length",
@@ -1634,8 +1722,20 @@ class ATSEngine:
                 "max_points": 3.0,
                 "earned_points": 3.0,
                 "status": "PASS",
-                "evidence": f"Resume is {page_count} page(s).",
+                "evidence": f"Resume is {page_count} page(s) with balanced length.",
                 "recommendation": "Length is optimal.",
+            })
+        elif 1 <= page_count <= 2:
+            checks.append({
+                "id": "chk_26_struct_pages",
+                "category": "Structure & Length",
+                "title": "Page Length Appropriateness",
+                "description": "Standard 1-2 page length for optimum retention.",
+                "max_points": 3.0,
+                "earned_points": 2.0,
+                "status": "WARN",
+                "evidence": f"Resume is {page_count} page(s) but under-filled ({word_count} words).",
+                "recommendation": "Expand core experience and project details for stronger section balance.",
             })
         else:
             checks.append({

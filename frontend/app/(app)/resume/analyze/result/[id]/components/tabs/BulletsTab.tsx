@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import {
   Check,
   X,
@@ -25,17 +26,17 @@ interface BulletsTabProps {
 }
 
 const PROBLEM_LABELS: Record<string, { label: string; color: string }> = {
-  "no-action-verb": { label: "No action verb", color: "bg-red-100 text-red-700" },
-  "vague": { label: "Vague", color: "bg-amber-100 text-amber-700" },
+  "no-action-verb": { label: "No action verb", color: "bg-[#FDF0F0] text-[#B74747]" },
+  "vague": { label: "Vague", color: "bg-[#FEF8D4] text-[#5F4A8B]" },
   "no-result": { label: "No result", color: "bg-orange-100 text-orange-700" },
-  "too-long": { label: "Too long", color: "bg-blue-100 text-blue-700" },
-  "passive": { label: "Passive voice", color: "bg-purple-100 text-purple-700" },
+  "too-long": { label: "Too long", color: "bg-[#E8DFF0] text-[#5F4A8B]" },
+  "passive": { label: "Passive voice", color: "bg-[#E8DFF0] text-forest-700" },
 };
 
 const STRENGTH_CONFIG = {
-  weak: { label: "Weak", bg: "bg-red-50", text: "text-red-700", border: "border-red-200", barColor: "bg-red-500", barWidth: "w-1/4" },
-  ok: { label: "OK", bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-200", barColor: "bg-amber-500", barWidth: "w-2/3" },
-  strong: { label: "Strong", bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200", barColor: "bg-emerald-500", barWidth: "w-full" },
+  weak: { label: "Weak", bg: "bg-[#FDF0F0]", text: "text-[#B74747]", border: "border-[#F2D2D2]/50", barColor: "bg-red-500", barWidth: "w-1/4" },
+  ok: { label: "OK", bg: "bg-[#FEF8D4]", text: "text-[#5F4A8B]", border: "border-[#E6E1EC]/35", barColor: "bg-amber-500", barWidth: "w-2/3" },
+  strong: { label: "Strong", bg: "bg-[#ECF5F0]", text: "text-[#287A55]", border: "border-[#CBE3D6]", barColor: "bg-emerald-500", barWidth: "w-full" },
 };
 
 export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
@@ -64,9 +65,9 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
       {/* Header with rules */}
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h3 className="text-sm font-bold text-slate-900 m-0 mb-1">Bullet Point Rewriter</h3>
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-            <Info size={12} className="text-slate-400" />
+          <h3 className="text-sm font-bold text-[#28252D] m-0 mb-1">Bullet Point Rewriter</h3>
+          <div className="flex items-center gap-1.5 text-[11px] text-[#7E778B]">
+            <Info size={12} className="text-[#7E778B]" />
             Rewrites use only your facts. Add real numbers where marked [add metric].
           </div>
         </div>
@@ -83,15 +84,11 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
 
       {/* Toggle Diff view */}
       <div className="flex items-center gap-3">
-        <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={showDiff}
-            onChange={(e) => setShowDiff(e.target.checked)}
-            className="w-3.5 h-3.5 rounded text-[var(--hx-primary)] cursor-pointer"
-          />
-          Show diff view
-        </label>
+        <Checkbox
+          checked={showDiff}
+          onChange={(e) => setShowDiff(e.target.checked)}
+          label={<span className="text-xs font-semibold text-[#7E778B]">Show diff view</span>}
+        />
       </div>
 
       {/* Bullets list */}
@@ -106,10 +103,10 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
               key={bullet.id}
               className={`rounded-2xl border transition-all overflow-hidden ${
                 isAccepted
-                  ? "bg-emerald-50/50 border-emerald-200"
+                  ? "bg-emerald-50/50 border-[#CBE3D6]"
                   : isRejected
-                  ? "bg-slate-50 border-slate-200 opacity-60"
-                  : "bg-white border-slate-200 shadow-xs"
+                  ? "bg-[#FFFFFF] border-[#E6E1EC] opacity-60"
+                  : "bg-[#FFFFFF] border-[#E6E1EC] shadow-xs"
               }`}
             >
               <div className="p-4 sm:p-5">
@@ -119,7 +116,7 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${config.bg} ${config.text} border ${config.border}`}>
                       {config.label}
                     </span>
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-100 max-w-[120px]">
+                    <div className="flex-1 h-1.5 rounded-full bg-[#FFFFFF] max-w-[120px]">
                       <div className={`h-full rounded-full ${config.barColor} ${config.barWidth} transition-all`} />
                     </div>
                   </div>
@@ -139,15 +136,15 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
 
                 {/* Original */}
                 <div className="mb-3">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block mb-1">
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-[#7E778B] block mb-1">
                     Original
                   </span>
                   {showDiff && bullet.problems.length > 0 ? (
-                    <p className="text-sm text-red-700 m-0 leading-relaxed bg-red-50 rounded-lg p-2.5 border border-red-100 line-through decoration-red-300">
+                    <p className="text-sm text-[#B74747] m-0 leading-relaxed bg-[#FDF0F0] rounded-lg p-2.5 border border-red-100 line-through decoration-red-300">
                       {bullet.original}
                     </p>
                   ) : (
-                    <p className="text-sm text-slate-700 m-0 leading-relaxed">{bullet.original}</p>
+                    <p className="text-sm text-[#575163] m-0 leading-relaxed">{bullet.original}</p>
                   )}
                 </div>
 
@@ -159,11 +156,11 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
                       STAR Suggested Revision
                     </span>
                     {showDiff ? (
-                      <p className="text-sm text-emerald-800 m-0 leading-relaxed bg-emerald-50 rounded-lg p-2.5 border border-emerald-100">
+                      <p className="text-sm text-[#287A55] m-0 leading-relaxed bg-[#ECF5F0] rounded-lg p-2.5 border border-emerald-100">
                         {bullet.rewrite}
                       </p>
                     ) : (
-                      <p className="text-sm text-slate-800 m-0 leading-relaxed">{bullet.rewrite}</p>
+                      <p className="text-sm text-[#575163] m-0 leading-relaxed">{bullet.rewrite}</p>
                     )}
                   </div>
                 )}
@@ -180,7 +177,7 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
                     </button>
                     <button
                       onClick={() => handleReject(bullet.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors cursor-pointer border border-slate-200"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#7E778B] text-xs font-bold transition-colors cursor-pointer border border-[#E6E1EC]"
                     >
                       <X size={14} />
                       Reject
@@ -188,7 +185,7 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
                     <Link href="/resume/builder" className="no-underline">
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors cursor-pointer border border-slate-200"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#7E778B] text-xs font-bold transition-colors cursor-pointer border border-[#E6E1EC]"
                       >
                         <PenLine size={13} />
                         Edit in Builder
@@ -199,12 +196,12 @@ export function BulletsTab({ bullets: initialBullets }: BulletsTabProps) {
 
                 {/* Status indicator */}
                 {isAccepted && (
-                  <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-bold pt-2">
+                  <div className="flex items-center gap-1.5 text-[#287A55] text-xs font-bold pt-2">
                     <Check size={14} /> Accepted
                   </div>
                 )}
                 {isRejected && (
-                  <div className="flex items-center gap-1.5 text-slate-500 text-xs font-bold pt-2">
+                  <div className="flex items-center gap-1.5 text-[#7E778B] text-xs font-bold pt-2">
                     <X size={14} /> Rejected
                   </div>
                 )}

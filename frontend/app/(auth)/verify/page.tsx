@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -63,7 +63,7 @@ export default function VerifyPage() {
         setIsVerified(true);
         setStatusMessage({
           type: "success",
-          text: "Email address verified successfully. Welcome to Hyrevix!",
+          text: "Email address verified successfully. Welcome to Hirevix.!",
         });
       } else {
         setStatusMessage({
@@ -123,13 +123,13 @@ export default function VerifyPage() {
 
   return (
     <AuthLayout>
-      <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-xs p-6 sm:p-8 space-y-6 text-left">
+      <div className="w-full bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] shadow-xs p-6 sm:p-8 space-y-6 text-left">
         {/* ── HEADER ── */}
         <div className="space-y-1.5 text-center sm:text-left">
-          <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#17143F] m-0 font-satoshi">
+          <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#28252D] m-0 font-satoshi">
             {isVerified ? "Email Verified" : "Verify Your Email"}
           </h2>
-          <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed font-sans">
+          <p className="text-xs sm:text-sm text-[#575163] m-0 leading-relaxed font-sans">
             {isVerified
               ? "Your candidate account is fully verified and activated."
               : `Confirm your email address (${userEmail}) to unlock all features.`}
@@ -145,7 +145,7 @@ export default function VerifyPage() {
                 ? "bg-[#F0FDF4] border-[#86EFAC] text-[#16A34A]"
                 : statusMessage.type === "error"
                 ? "bg-[#FEF2F2] border-[#FCA5A5] text-[#DC2626]"
-                : "bg-[#FAF8FF] border-[#E9E2FF] text-[#6941F5]"
+                : "bg-[#FFFFFF] border-[#E6E1EC] text-[#5F4A8B]"
             }`}
           >
             {statusMessage.type === "success" ? (
@@ -162,23 +162,23 @@ export default function VerifyPage() {
         {/* ── VERIFIED SUCCESS STATE ── */}
         {isVerified ? (
           <div className="space-y-5 animate-in fade-in duration-200">
-            <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-white border border-[#E9E2FF] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
                 <CheckCircle2 className="w-6 h-6 text-[#10B981]" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold text-[#17143F]">
+                <div className="text-xs font-bold text-[#28252D]">
                   Identity Verified
                 </div>
-                <p className="text-[11px] text-[#51607A] m-0">
-                  Your profile is authorized to access all Hyrevix intelligence tools.
+                <p className="text-[11px] text-[#575163] m-0">
+                  Your profile is authorized to access all Hirevix. intelligence tools.
                 </p>
               </div>
             </div>
 
             <Link
               href="/dashboard"
-              className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
             >
               <span>Continue to Career Dashboard</span>
               <ArrowRight className="w-4 h-4" />
@@ -187,22 +187,22 @@ export default function VerifyPage() {
         ) : (
           /* ── PENDING VERIFICATION STATE ── */
           <div className="space-y-5">
-            <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-3">
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-white border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shrink-0 shadow-2xs">
-                  <Mail className="w-5 h-5 text-[#6941F5]" />
+                <div className="w-9 h-9 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center shrink-0 shadow-2xs">
+                  <Mail className="w-5 h-5 text-[#5F4A8B]" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-[#17143F]">
+                  <div className="text-xs font-bold text-[#28252D]">
                     Verification Link Active
                   </div>
-                  <p className="text-[11px] text-[#51607A] m-0 truncate">
-                    Sent to <strong className="text-[#17143F]">{userEmail}</strong>
+                  <p className="text-[11px] text-[#575163] m-0 truncate">
+                    Sent to <strong className="text-[#28252D]">{userEmail}</strong>
                   </p>
                 </div>
               </div>
 
-              <p className="text-xs text-[#51607A] leading-relaxed m-0 border-t border-[#F0ECFF] pt-2.5">
+              <p className="text-xs text-[#575163] leading-relaxed m-0 border-t border-[#E8DFF0] pt-2.5">
                 We sent a secure verification email. Open the link to verify your account, then click Refresh Status below.
               </p>
             </div>
@@ -212,7 +212,7 @@ export default function VerifyPage() {
                 type="button"
                 onClick={handleCheckVerification}
                 disabled={checkingStatus}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm"
               >
                 {checkingStatus ? (
                   <>
@@ -231,25 +231,25 @@ export default function VerifyPage() {
                 type="button"
                 onClick={handleResendVerification}
                 disabled={resendCooldown > 0 || isResending}
-                className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 text-[#17143F] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 text-[#28252D] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
               >
                 {isResending ? (
                   <>
-                    <div className="w-4 h-4 rounded-full border-2 border-[#E9E2FF] border-t-[#6941F5] animate-spin" />
+                    <div className="w-4 h-4 rounded-full border-2 border-[#E6E1EC] border-t-[#5F4A8B] animate-spin" />
                     <span>Sending email...</span>
                   </>
                 ) : resendCooldown > 0 ? (
                   <span>Resend link available in {resendCooldown}s</span>
                 ) : (
                   <>
-                    <Mail className="w-3.5 h-3.5 text-[#6941F5]" />
+                    <Mail className="w-3.5 h-3.5 text-[#5F4A8B]" />
                     <span>Resend Verification Email</span>
                   </>
                 )}
               </button>
             </div>
 
-            <div className="pt-2 flex items-center justify-between text-xs text-[#51607A] border-t border-[#F0ECFF]">
+            <div className="pt-2 flex items-center justify-between text-xs text-[#575163] border-t border-[#E8DFF0]">
               <button
                 type="button"
                 onClick={() => signOut()}
@@ -258,7 +258,7 @@ export default function VerifyPage() {
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign out and switch account</span>
               </button>
-              <Link href="/login" className="hover:text-[#6941F5] transition-colors no-underline">
+              <Link href="/login" className="hover:text-[#5F4A8B] transition-colors no-underline">
                 Return to Login
               </Link>
             </div>
@@ -266,7 +266,7 @@ export default function VerifyPage() {
         )}
 
         {/* ── SECURITY FOOTER ── */}
-        <div className="pt-3 border-t border-[#F0ECFF] flex items-center justify-center gap-2 text-[11px] text-[#8E9CB2]">
+        <div className="pt-3 border-t border-[#E8DFF0] flex items-center justify-center gap-2 text-[11px] text-[#8E9CB2]">
           <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
           <span>Spam prevention & rate-limited delivery active</span>
         </div>

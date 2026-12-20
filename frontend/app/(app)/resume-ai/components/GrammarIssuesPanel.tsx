@@ -26,7 +26,7 @@ export const GrammarIssuesPanel: React.FC<GrammarIssuesPanelProps> = ({ grammar,
             <SpellCheck className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-bold text-white">Grammar, Writing & Layout Audit</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Tone: <strong className="text-white">{tone}</strong> • Length:{" "}
             <strong className="text-white">{formatting?.length_status || "Optimal"}</strong>
           </p>
@@ -35,7 +35,7 @@ export const GrammarIssuesPanel: React.FC<GrammarIssuesPanelProps> = ({ grammar,
         <div className="flex items-center gap-3">
           <div className="text-right">
             <span className="text-2xl font-black text-white font-mono">{score}/100</span>
-            <span className="text-[10px] text-slate-400 block font-mono">Writing Score</span>
+            <span className="text-[10px] text-[#7E778B] block font-mono">Writing Score</span>
           </div>
         </div>
       </div>
@@ -50,7 +50,7 @@ export const GrammarIssuesPanel: React.FC<GrammarIssuesPanelProps> = ({ grammar,
               {passiveCount} Found
             </span>
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-[#7E778B]">
             Passive phrases like &quot;was tasked with&quot; reduce recruiter impact compared to active verbs (&quot;Spearheaded&quot;).
           </p>
         </div>
@@ -106,7 +106,7 @@ export const GrammarIssuesPanel: React.FC<GrammarIssuesPanelProps> = ({ grammar,
             </span>
           </div>
           {typos.length > 0 ? (
-            <div className="space-y-1 text-xs text-slate-300">
+            <div className="space-y-1 text-xs text-[#575163]">
               {typos.map((t, idx) => (
                 <div key={idx} className="flex items-center gap-1.5 font-mono">
                   <span className="text-rose-400 line-through">&quot;{t.found}&quot;</span>

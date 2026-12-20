@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -184,11 +184,11 @@ const TEMPLATES: HeroTemplate[] = [
 ];
 
 const THEME_COLORS = [
-  { id: "burgundy", name: "Executive Burgundy (Primary)", hex: "#102844", lightHex: "#F4F7FC" },
-  { id: "gold", name: "Champagne Gold", hex: "#B45309", lightHex: "#FAF8FF" },
+  { id: "burgundy", name: "Executive Burgundy (Primary)", hex: "#000000", lightHex: "#F4F7FC" },
+  { id: "gold", name: "Champagne Gold", hex: "#B45309", lightHex: "#F7F5F2" },
   { id: "ocean", name: "Sapphire Ocean", hex: "#0369A1", lightHex: "#F0F9FF" },
   { id: "forest", name: "Emerald Forest", hex: "#047857", lightHex: "#ECFDF5" },
-  { id: "midnight", name: "Obsidian Slate", hex: "#0F172A", lightHex: "#F8FAFC" },
+  { id: "midnight", name: "Obsidian Slate", hex: "#000000", lightHex: "#F7F5F2" },
 ];
 
 export default function HirevixHeroSection() {
@@ -200,23 +200,23 @@ export default function HirevixHeroSection() {
   const primaryExp = activeTemplate.experience[0];
 
   return (
-    <section className="relative pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-[#FAFBFD] via-[#FFFFFF] to-[#F9FAFB] overflow-hidden border-b border-[#E5E7EB]">
+    <section className="relative pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-[#FAFBFD] via-[#FFFFFF] to-[#F9FAFB] overflow-hidden border-b border-[#E6E1EC]">
       {/* Calibrated 18% Black Trellis Architectural Pattern Overlay */}
       <HeroPatternOverlay opacity={0.18} />
 
       {/* Ambient background architectural glow blending Sapphire, Indigo & Warm Pearl */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-gradient-to-b from-[#2563EB]/10 via-[#8064D8]/8 to-[#38BDF8]/6 blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-gradient-to-b from-[#5F4A8B]/10 via-[#5F4A8B]/8 to-[#38BDF8]/6 blur-[140px] pointer-events-none -z-10" />
 
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Top Social Trust Bar */}
         <div className="flex flex-col items-center justify-center text-center mb-8">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#E5E7EB] shadow-xs text-xs font-semibold text-[#111827]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs text-xs font-semibold text-[#28252D]">
             <div className="flex items-center gap-0.5 text-amber-500">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} size={13} className="fill-amber-400 text-amber-400" />
               ))}
             </div>
-            <span className="font-bold text-[#111827]">4.9 / 5</span>
+            <span className="font-bold text-[#28252D]">4.9 / 5</span>
             <span className="text-[#9CA3AF]">•</span>
             <span className="text-[#4B5563]">Over 450,000+ resumes crafted</span>
             <span className="hidden sm:inline text-[#9CA3AF]">•</span>
@@ -234,14 +234,14 @@ export default function HirevixHeroSection() {
             
             {/* Primary Magnetic Headline */}
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F4F7FC] border border-[#6941F5]/15 text-[#17143F] text-xs font-bold font-mono uppercase tracking-wider shadow-2xs">
-                <Sparkles size={13} className="text-[#D97706]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F4F7FC] border border-[#5F4A8B]/15 text-[#28252D] text-xs font-bold font-mono uppercase tracking-wider shadow-2xs">
+                <Sparkles size={13} className="text-[#5F4A8B]" />
                 <span>Next-Generation Resume Intelligence</span>
               </div>
               
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-[#111827] leading-[1.1] font-display">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-[#28252D] leading-[1.1] font-display">
                 Only 2% of resumes win.{" "}
-                <span className="bg-gradient-to-r from-[#6941F5] via-[#9F1239] to-[#D97706] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#5F4A8B] via-[#9F1239] to-[#D97706] bg-clip-text text-transparent">
                   Yours will be the one that gets the interview.
                 </span>
               </h1>
@@ -255,7 +255,7 @@ export default function HirevixHeroSection() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
               <Link
                 href="/resume-ai"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#6941F5] hover:bg-[#8B1E3F] text-white text-base font-bold transition-all duration-200 inline-flex items-center justify-center gap-2.5 shadow-lg shadow-[#6941F5]/10/25 hover:shadow-xl hover:shadow-[#6941F5]/10/35 hover:-translate-y-0.5"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#5F4A8B] hover:bg-[#8B1E3F] text-white text-base font-bold transition-all duration-200 inline-flex items-center justify-center gap-2.5 shadow-lg shadow-[#5F4A8B]/10/25 hover:shadow-xl hover:shadow-[#5F4A8B]/10/35 hover:-translate-y-0.5"
               >
                 <span>Create My Resume - Free</span>
                 <ArrowRight size={18} />
@@ -263,15 +263,15 @@ export default function HirevixHeroSection() {
 
               <Link
                 href="/resume-ai?tab=audit"
-                className="w-full sm:w-auto px-6 py-4 rounded-xl bg-white hover:bg-[#F9FAFB] text-[#111827] text-base font-semibold border border-[#D1D5DB] transition-all duration-200 inline-flex items-center justify-center gap-2 shadow-xs hover:border-[#9CA3AF]"
+                className="w-full sm:w-auto px-6 py-4 rounded-xl bg-[#FFFFFF] hover:bg-[#F9FAFB] text-[#28252D] text-base font-semibold border border-[#D1D5DB] transition-all duration-200 inline-flex items-center justify-center gap-2 shadow-xs hover:border-[#9CA3AF]"
               >
-                <Upload size={17} className="text-[#17143F]" />
+                <Upload size={17} className="text-[#28252D]" />
                 <span>Upload & Free ATS Scan</span>
               </Link>
             </div>
 
             {/* Friction Reducers / Trust Signals */}
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-xs text-[#6B7280]">
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-xs text-[#7E778B]">
               <div className="flex items-center gap-1.5">
                 <Check size={14} className="text-[#10B981] stroke-[2.5]" />
                 <span>No credit card required</span>
@@ -288,8 +288,8 @@ export default function HirevixHeroSection() {
 
             {/* Recruiter Placement Endorsement */}
             <div className="pt-4 border-t border-[#E5E7EB]/80 max-w-lg mx-auto lg:mx-0">
-              <p className="text-xs text-[#6B7280] mb-2 font-medium">
-                Hyrevix candidates get hired by top recruiters at:
+              <p className="text-xs text-[#7E778B] mb-2 font-medium">
+                Hirevix. candidates get hired by top recruiters at:
               </p>
               <div className="flex items-center justify-center lg:justify-start gap-5 opacity-75 grayscale hover:grayscale-0 transition-all text-xs font-bold text-[#4B5563]">
                 <span>Google</span>
@@ -309,11 +309,11 @@ export default function HirevixHeroSection() {
           <div className="lg:col-span-6 relative">
             
             {/* Interactive Customization Floating Controls Bar */}
-            <div className="mb-4 bg-white/95 backdrop-blur-md p-2.5 rounded-2xl border border-[#E5E7EB] shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-4 bg-[#FFFFFF]/95  p-2.5 rounded-2xl border border-[#E6E1EC] shadow-md flex flex-wrap items-center justify-between gap-3">
               {/* Template Picker */}
               <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] px-2 py-1 mr-1">
-                  <Layers size={14} className="text-[#17143F]" />
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7E778B] px-2 py-1 mr-1">
+                  <Layers size={14} className="text-[#28252D]" />
                   <span>Layout:</span>
                 </div>
                 {TEMPLATES.map((tmpl) => {
@@ -336,7 +336,7 @@ export default function HirevixHeroSection() {
 
               {/* Color Theme Selector */}
               <div className="flex items-center gap-1.5 px-2">
-                <Palette size={13} className="text-[#6B7280]" />
+                <Palette size={13} className="text-[#7E778B]" />
                 <div className="flex items-center gap-1.5">
                   {THEME_COLORS.map((col) => (
                     <button
@@ -357,7 +357,7 @@ export default function HirevixHeroSection() {
             </div>
 
             {/* Live Interactive Resume Card Container */}
-            <div className="relative rounded-2xl bg-white border border-[#E5E7EB] shadow-2xl p-6 sm:p-8 font-sans text-left transition-all duration-300 overflow-hidden">
+            <div className="relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xl p-6 sm:p-8 font-sans text-left transition-all duration-300 overflow-hidden">
               
               {/* Continuous AI Laser Scanner Line */}
               <motion.div
@@ -369,7 +369,7 @@ export default function HirevixHeroSection() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#5427D9] to-transparent shadow-[0_0_12px_#102844] pointer-events-none z-30 opacity-70"
+                className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#000000] to-transparent shadow-[0_0_12px_#000000] pointer-events-none z-30 opacity-70"
               />
 
               {/* Floating Live Badge 1: Top-Right ATS Score Indicator */}
@@ -381,12 +381,12 @@ export default function HirevixHeroSection() {
                 <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping" />
                 <span className="text-[#10B981] font-bold font-mono">ATS {activeTemplate.atsScore}/100</span>
                 <span className="text-white/60">|</span>
-                <span className="text-[11px] text-slate-200">Workday & Greenhouse Verified</span>
+                <span className="text-[11px] text-[#28252D]">Workday & Greenhouse Verified</span>
               </motion.div>
 
               {/* Resume Header */}
               <div
-                className="pb-4 mb-4 border-b border-[#E5E7EB] transition-colors"
+                className="pb-4 mb-4 border-b border-[#E6E1EC] transition-colors"
                 style={{ borderBottomColor: `${selectedColor.hex}30` }}
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -396,7 +396,7 @@ export default function HirevixHeroSection() {
                   >
                     {activeTemplate.candidateName}
                   </h2>
-                  <span className="text-xs font-semibold text-[#6B7280] font-mono">
+                  <span className="text-xs font-semibold text-[#7E778B] font-mono">
                     {activeTemplate.location}
                   </span>
                 </div>
@@ -420,7 +420,7 @@ export default function HirevixHeroSection() {
                   </h3>
                   <button
                     onClick={() => setShowBulletDiff(!showBulletDiff)}
-                    className="text-[11px] font-bold text-[#17143F] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] font-bold text-[#28252D] hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Sparkles size={12} />
                     <span>{showBulletDiff ? "Hide AI Diff" : "Click to Inspect AI Optimization"}</span>
@@ -431,10 +431,10 @@ export default function HirevixHeroSection() {
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-bold text-[#111827]">{primaryExp.title}</span>
-                      <span className="text-[#6B7280]"> &bull; {primaryExp.company}</span>
+                      <span className="font-bold text-[#28252D]">{primaryExp.title}</span>
+                      <span className="text-[#7E778B]"> &bull; {primaryExp.company}</span>
                     </div>
-                    <span className="text-[#6B7280] font-mono text-[11px]">{primaryExp.period}</span>
+                    <span className="text-[#7E778B] font-mono text-[11px]">{primaryExp.period}</span>
                   </div>
 
                   {/* Highlighted Interactive Bullet Card */}
@@ -467,7 +467,7 @@ export default function HirevixHeroSection() {
                       >
                         ✓ {primaryExp.impactLabel}
                       </span>
-                      <span className="text-[#6B7280] group-hover:text-[#111827] transition-colors flex items-center gap-0.5">
+                      <span className="text-[#7E778B] group-hover:text-[#28252D] transition-colors flex items-center gap-0.5">
                         {showBulletDiff ? "Click to collapse" : "Click to view Before / After"}
                         <ChevronRight size={11} />
                       </span>
@@ -483,16 +483,16 @@ export default function HirevixHeroSection() {
                           transition={{ duration: 0.25 }}
                           className="mt-3 pt-3 border-t border-black/10 space-y-2 text-[11px]"
                         >
-                          <div className="p-2 rounded-lg bg-rose-50 border border-rose-200/80 text-rose-900">
-                            <span className="font-bold uppercase tracking-wider text-[9px] text-rose-700 block mb-0.5">
+                          <div className="p-2 rounded-lg bg-[#FDF0F0] border border-rose-200/80 text-rose-900">
+                            <span className="font-bold uppercase tracking-wider text-[9px] text-[#B74747] block mb-0.5">
                               ❌ Generic Draft (Fails Recruiter Screen):
                             </span>
                             &ldquo;{primaryExp.beforeBullet}&rdquo;
                           </div>
 
-                          <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-900">
-                            <span className="font-bold uppercase tracking-wider text-[9px] text-emerald-700 block mb-0.5">
-                              ✅ Calibrated Hyrevix XYZ Formula:
+                          <div className="p-2 rounded-lg bg-[#ECF5F0] border border-emerald-200/80 text-[#287A55]">
+                            <span className="font-bold uppercase tracking-wider text-[9px] text-[#287A55] block mb-0.5">
+                              ✅ Calibrated Hirevix. XYZ Formula:
                             </span>
                             &ldquo;{primaryExp.afterBullet}&rdquo;
                           </div>
@@ -513,15 +513,15 @@ export default function HirevixHeroSection() {
                 </div>
 
                 {/* Skills Strip */}
-                <div className="pt-3 border-t border-[#E5E7EB]">
-                  <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider block mb-1.5">
+                <div className="pt-3 border-t border-[#E6E1EC]">
+                  <span className="text-[10px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1.5">
                     ATS Calibrated Keywords:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {activeTemplate.skills.map((skill, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 rounded bg-[#F3F4F6] text-[#374151] text-[11px] font-medium border border-[#E5E7EB]"
+                        className="px-2 py-0.5 rounded bg-[#F3F4F6] text-[#374151] text-[11px] font-medium border border-[#E6E1EC]"
                       >
                         {skill}
                       </span>
@@ -531,14 +531,14 @@ export default function HirevixHeroSection() {
               </div>
 
               {/* Floating Bottom Card: Recruiter Seal */}
-              <div className="mt-5 pt-3 border-t border-[#E5E7EB] flex items-center justify-between text-xs text-[#6B7280]">
+              <div className="mt-5 pt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs text-[#7E778B]">
                 <div className="flex items-center gap-1.5 text-[#10B981] font-semibold text-[11px]">
                   <CheckCircle2 size={14} />
                   <span>100% Deterministic Formatting - No Parsing Dropouts</span>
                 </div>
                 <Link
                   href={`/resume-ai?template=${activeTemplate.id}`}
-                  className="font-bold text-[#111827] hover:text-[#6941F5] inline-flex items-center gap-1 transition-colors text-[11px]"
+                  className="font-bold text-[#28252D] hover:text-[#5F4A8B] inline-flex items-center gap-1 transition-colors text-[11px]"
                 >
                   <span>Edit this in Builder</span>
                   <ArrowRight size={12} />

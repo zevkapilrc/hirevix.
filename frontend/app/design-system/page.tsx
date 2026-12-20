@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -102,10 +102,10 @@ export default function DesignSystemPage() {
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[#E7E3F5]">
           <div>
             <Eyebrow dotColor="bg-[#5B3FD9]">AI CAREER OPERATING SYSTEM</Eyebrow>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-[1.1] mt-3">
-              Design System &amp; <span className="font-editorial text-[#5B3FD9]">Living</span> Specimen
+            <h1 className="type-page-heading font-heading text-3xl sm:text-4xl lg:text-5xl text-[#575163] tracking-tight leading-[1.1] mt-3">
+              Design System &amp; <span className="text-[#5F4A8B]">Living</span> Specimen
             </h1>
-            <p className="text-xs sm:text-sm text-[#6B6585] mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#7E778B] mt-2 max-w-2xl leading-relaxed">
               Hand-crafted visual tokens, textures, depth layers, and accessible primitives built by hand.
               No generic UI templates, no fake clipart, 100% WCAG AA compliant.
             </p>
@@ -149,14 +149,14 @@ export default function DesignSystemPage() {
             <section className="space-y-4 text-left">
               <div className="flex items-center justify-between border-b border-[#E7E3F5] pb-3">
                 <div>
-                  <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                  <h2 className="font-display font-bold text-xl text-[#575163]">
                     1. Brand &amp; Neutral Color Tokens
                   </h2>
-                  <p className="text-xs text-[#6B6585]">
+                  <p className="text-xs text-[#7E778B]">
                     80% neutral/lavender canvas, 15% violet primary, 5% feature accents.
                   </p>
                 </div>
-                <span className="text-[10px] font-mono text-[#6B6585] uppercase">
+                <span className="text-[10px] font-mono text-[#7E778B] uppercase">
                   Section 4 Tokens
                 </span>
               </div>
@@ -165,85 +165,85 @@ export default function DesignSystemPage() {
                 {/* Primary Violet 600 */}
                 <div className="card-crafted p-4 space-y-2">
                   <div className="h-14 rounded-xl bg-[#5B3FD9] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Violet 600 (Primary)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#5B3FD9</div>
+                  <div className="text-xs font-bold text-[#575163]">Violet 600 (Primary)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#5B3FD9</div>
                 </div>
 
                 {/* Primary Violet 500 */}
                 <div className="card-crafted p-4 space-y-2">
                   <div className="h-14 rounded-xl bg-[#7355EA] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Violet 500</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#7355EA</div>
+                  <div className="text-xs font-bold text-[#575163]">Violet 500</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#7355EA</div>
                 </div>
 
                 {/* Primary Violet 700 */}
                 <div className="card-crafted p-4 space-y-2">
-                  <div className="h-14 rounded-xl bg-[#4A31B8] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Violet 700 (Hover)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#4A31B8</div>
+                  <div className="h-14 rounded-xl bg-[#392A59] shadow-xs" />
+                  <div className="text-xs font-bold text-[#575163]">Violet 700 (Hover)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#392A59</div>
                 </div>
 
                 {/* Ink 950 */}
                 <div className="card-crafted p-4 space-y-2">
-                  <div className="h-14 rounded-xl bg-[#120D2B] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Ink 950 (Dark Canvas)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#120D2B</div>
+                  <div className="h-14 rounded-xl bg-[#5F4A8B] shadow-xs" />
+                  <div className="text-xs font-bold text-[#575163]">Ink 950 (Dark Canvas)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#28252D</div>
                 </div>
 
                 {/* Ink 900 */}
                 <div className="card-crafted p-4 space-y-2">
-                  <div className="h-14 rounded-xl bg-[#1B1535] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Ink 900 (Headings)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#1B1535</div>
+                  <div className="h-14 rounded-xl bg-[#28252D] shadow-xs" />
+                  <div className="text-xs font-bold text-[#575163]">Ink 900 (Headings)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#28252D</div>
                 </div>
 
                 {/* Lavender 50 */}
                 <div className="card-crafted p-4 space-y-2">
-                  <div className="h-14 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Lavender 50 (Canvas)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#FAF8FF</div>
+                  <div className="h-14 rounded-xl bg-[#FFFFFF] border border-[#E7E3F5] shadow-xs" />
+                  <div className="text-xs font-bold text-[#575163]">Lavender 50 (Canvas)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#FAF8FF</div>
                 </div>
 
                 {/* Lavender 100 */}
                 <div className="card-crafted p-4 space-y-2">
-                  <div className="h-14 rounded-xl bg-[#F3EFFF] border border-[#E9E2FF] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Lavender 100 (Tints)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#F3EFFF</div>
+                  <div className="h-14 rounded-xl bg-[#F3EFFF] border border-[#E8DFF0] shadow-xs" />
+                  <div className="text-xs font-bold text-[#575163]">Lavender 100 (Tints)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#F3EFFF</div>
                 </div>
 
                 {/* Lavender 200 */}
                 <div className="card-crafted p-4 space-y-2">
-                  <div className="h-14 rounded-xl bg-[#E9E2FF] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Lavender 200 (Borders)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#E9E2FF</div>
+                  <div className="h-14 rounded-xl bg-[#E8DFF0] shadow-xs" />
+                  <div className="text-xs font-bold text-[#575163]">Lavender 200 (Borders)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#E8DFF0</div>
                 </div>
 
                 {/* Border Light */}
                 <div className="card-crafted p-4 space-y-2">
                   <div className="h-14 rounded-xl bg-[#E7E3F5] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Hairline Light</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#E7E3F5 (1px)</div>
+                  <div className="text-xs font-bold text-[#575163]">Hairline Light</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#E7E3F5 (1px)</div>
                 </div>
 
                 {/* Status Success */}
                 <div className="card-crafted p-4 space-y-2">
                   <div className="h-14 rounded-xl bg-[#16A34A] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Status Success</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#16A34A</div>
+                  <div className="text-xs font-bold text-[#575163]">Status Success</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#16A34A</div>
                 </div>
 
                 {/* Status Warning */}
                 <div className="card-crafted p-4 space-y-2">
                   <div className="h-14 rounded-xl bg-[#F59E0B] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Status Warning</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#F59E0B</div>
+                  <div className="text-xs font-bold text-[#575163]">Status Warning</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#F59E0B</div>
                 </div>
 
                 {/* Warm Peach Highlight */}
                 <div className="card-crafted p-4 space-y-2">
                   <div className="h-14 rounded-xl bg-[#FFB88A] shadow-xs" />
-                  <div className="text-xs font-bold text-[#1B1535]">Warm Peach (Accent)</div>
-                  <div className="text-[10px] font-mono text-[#6B6585]">#FFB88A (max 1/page)</div>
+                  <div className="text-xs font-bold text-[#575163]">Warm Peach (Accent)</div>
+                  <div className="text-[10px] font-mono text-[#7E778B]">#FFB88A (max 1/page)</div>
                 </div>
               </div>
             </section>
@@ -251,61 +251,61 @@ export default function DesignSystemPage() {
             {/* Feature Accents (Tiny Doses) */}
             <section className="space-y-4 text-left">
               <div className="border-b border-[#E7E3F5] pb-3">
-                <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                <h2 className="font-display font-bold text-xl text-[#575163]">
                   2. Feature Accent Tokens (Tiny Doses Only)
                 </h2>
-                <p className="text-xs text-[#6B6585]">
+                <p className="text-xs text-[#7E778B]">
                   Used exclusively for icon tiles, chart series, and tags. Never as giant background washes.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                 <div className="card-crafted p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#F3EFFF] text-[#7355EA] border border-[#E9E2FF] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#F3EFFF] text-[#7355EA] border border-[#E8DFF0] flex items-center justify-center font-bold">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#1B1535]">Resume</div>
+                    <div className="text-xs font-bold text-[#575163]">Resume</div>
                     <div className="text-[10px] font-mono text-[#7355EA]">#7355EA Violet</div>
                   </div>
                 </div>
 
                 <div className="card-crafted p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] border border-[#E0E7FF] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#E8DFF0] text-[#5F4A8B] border border-[#E0E7FF] flex items-center justify-center font-bold">
                     <Compass className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#1B1535]">Career</div>
-                    <div className="text-[10px] font-mono text-[#4F46E5]">#4F46E5 Indigo</div>
+                    <div className="text-xs font-bold text-[#575163]">Career</div>
+                    <div className="text-[10px] font-mono text-[#5F4A8B]">#5F4A8B Indigo</div>
                   </div>
                 </div>
 
                 <div className="card-crafted p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFF1F2] text-[#E5457B] border border-[#FFE4E6] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#FDF0F0] text-[#E5457B] border border-[#FFE4E6] flex items-center justify-center font-bold">
                     <Mic className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#1B1535]">Interview</div>
+                    <div className="text-xs font-bold text-[#575163]">Interview</div>
                     <div className="text-[10px] font-mono text-[#E5457B]">#E5457B Rose</div>
                   </div>
                 </div>
 
                 <div className="card-crafted p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#F0FDFA] text-[#0D9488] border border-[#CCFBF1] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#ECF5F0] text-[#0D9488] border border-[#CBE3D6] flex items-center justify-center font-bold">
                     <Briefcase className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#1B1535]">Jobs</div>
+                    <div className="text-xs font-bold text-[#575163]">Jobs</div>
                     <div className="text-[10px] font-mono text-[#0D9488]">#0D9488 Teal</div>
                   </div>
                 </div>
 
                 <div className="card-crafted p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF8FF] text-[#F59E0B] border border-[#FEF3C7] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] text-[#F59E0B] border border-[#FEF3C7] flex items-center justify-center font-bold">
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#1B1535]">Learning</div>
+                    <div className="text-xs font-bold text-[#575163]">Learning</div>
                     <div className="text-[10px] font-mono text-[#F59E0B]">#F59E0B Amber</div>
                   </div>
                 </div>
@@ -315,7 +315,7 @@ export default function DesignSystemPage() {
                     <Zap className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#1B1535]">Tools</div>
+                    <div className="text-xs font-bold text-[#575163]">Tools</div>
                     <div className="text-[10px] font-mono text-[#0EA5E9]">#0EA5E9 Sky</div>
                   </div>
                 </div>
@@ -325,74 +325,74 @@ export default function DesignSystemPage() {
             {/* Typography Specimen */}
             <section className="space-y-6 text-left">
               <div className="border-b border-[#E7E3F5] pb-3">
-                <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                <h2 className="type-section-heading font-heading text-xl text-[#575163]">
                   3. Typography System
                 </h2>
-                <p className="text-xs text-[#6B6585]">
-                  Satoshi (Display 600/700), General Sans (Body &amp; Interface 400/500/600), Geist Mono (Code &amp; Hashes), Instrument Serif (Italic Accent).
+                <p className="text-xs text-[#7E778B]">
+                  Manrope (Hero 750, Page Headings 700, Section Headings 600), Inter (Body 400, Navigation 500, Buttons 600, Dashboard Numbers 600), Geist Mono (Technical Labels 400).
                 </p>
               </div>
 
               <div className="card-crafted p-8 space-y-6">
                 <div>
-                  <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
-                    Display 80px (Hero Scale with Serif Accent)
+                  <span className="text-[10px] font-mono text-[#7E778B] uppercase tracking-wider block mb-1">
+                    Hero Heading (Manrope 750)
                   </span>
-                  <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-[#1B1535] tracking-tight leading-[1.08]">
-                    Land the job you <span className="font-editorial text-[#5B3FD9]">actually</span> want.
+                  <h1 data-typography-role="hero" className="type-hero font-hero text-3xl sm:text-5xl lg:text-6xl text-[#575163] tracking-tight leading-[1.08]">
+                    Land the job you <span className="text-[#5F4A8B]">actually</span> want.
                   </h1>
                 </div>
 
                 <div className="border-t border-[#E7E3F5] pt-4">
-                  <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
-                    Heading 32px (Section Display)
+                  <span className="text-[10px] font-mono text-[#7E778B] uppercase tracking-wider block mb-1">
+                    Section Heading (Manrope 600)
                   </span>
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#1B1535] tracking-tight">
-                    Deterministic ATS scoring with <span className="font-editorial text-[#5B3FD9]">zero</span> hallucinations.
+                  <h2 className="type-section-heading font-heading text-2xl sm:text-3xl text-[#575163] tracking-tight">
+                    Deterministic ATS scoring with <span className="text-[#5F4A8B]">zero</span> hallucinations.
                   </h2>
                 </div>
 
                 <div className="border-t border-[#E7E3F5] pt-4">
-                  <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
-                    Body Typography (General Sans 16px / Leading 1.6)
+                  <span className="text-[10px] font-mono text-[#7E778B] uppercase tracking-wider block mb-1">
+                    Body Typography (Inter 400 / Leading 1.6)
                   </span>
-                  <p className="font-sans text-sm sm:text-base text-[#3B3558] leading-relaxed max-w-3xl">
+                  <p className="type-body font-sans text-sm sm:text-base text-[#3B3558] leading-relaxed max-w-3xl">
                     Every year, engineering candidates upload their resumes into automated OCR parsers.
                     Arbitrary column formatting flaws discard qualified applicants before a human recruiter
-                    even opens the file. Hyrevix translates diagnosis into executable Next Best Actions so
+                    even opens the file. Hirevix. translates diagnosis into executable Next Best Actions so
                     you know exactly what to fix and how to verify it.
                   </p>
                 </div>
 
                 <div className="border-t border-[#E7E3F5] pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6">
                   <div>
-                    <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
-                      Tabular Numerals
+                    <span className="text-[10px] font-mono text-[#7E778B] uppercase tracking-wider block mb-1">
+                      Dashboard Numbers (Inter 600)
                     </span>
-                    <div className="font-display font-extrabold text-3xl text-[#1B1535] tabular-nums">
+                    <div data-numeric="true" className="type-dashboard-number font-sans text-3xl text-[#575163] tabular-nums">
                       ₹99 / mo
                     </div>
-                    <span className="text-xs text-[#6B6585] font-mono">100% aligned digits</span>
+                    <span className="text-xs text-[#7E778B] font-mono">100% aligned digits</span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
-                      Geist Mono
+                    <span className="text-[10px] font-mono text-[#7E778B] uppercase tracking-wider block mb-1">
+                      Geist Mono (400)
                     </span>
-                    <div className="font-mono font-bold text-xl text-[#5B3FD9]">
+                    <div className="type-tech-label font-mono text-xl text-[#5F4A8B]">
                       28_POINT_SCAN_OK
                     </div>
-                    <span className="text-xs text-[#6B6585] font-mono">Deterministic code tokens</span>
+                    <span className="text-xs text-[#7E778B] font-mono">Deterministic code tokens</span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono text-[#6B6585] uppercase tracking-wider block mb-1">
+                    <span className="text-[10px] font-mono text-[#7E778B] uppercase tracking-wider block mb-1">
                       Eyebrow Label
                     </span>
                     <div className="mt-1">
                       <Eyebrow>NEXT BEST ACTION</Eyebrow>
                     </div>
-                    <span className="text-xs text-[#6B6585] font-mono block mt-1">12px uppercase tracking .12em</span>
+                    <span className="text-xs text-[#7E778B] font-mono block mt-1">12px uppercase tracking .12em</span>
                   </div>
                 </div>
               </div>
@@ -406,10 +406,10 @@ export default function DesignSystemPage() {
         {activeTab === "surfaces" && (
           <div className="space-y-12 animate-fade-in text-left">
             <div className="border-b border-[#E7E3F5] pb-3">
-              <h2 className="font-display font-bold text-xl text-[#1B1535]">
+              <h2 className="font-display font-bold text-xl text-[#575163]">
                 Master Visual Language: 8 Surface Variants
               </h2>
-              <p className="text-xs text-[#6B6585]">
+              <p className="text-xs text-[#7E778B]">
                 Paper feel noise grain, 24px dot grid, blueprint column lines, mesh blobs, and cursor spotlight.
               </p>
             </div>
@@ -417,21 +417,21 @@ export default function DesignSystemPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Dot Grid Surface */}
               <div className="space-y-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6585]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7E778B]">
                   Variant: &quot;dot-grid&quot; (Hero, Tools, Builder)
                 </span>
                 <Surface variant="dot-grid" className="p-8 rounded-2xl border border-[#E7E3F5] h-64 flex flex-col justify-between">
                   <div>
                     <Eyebrow>DOT GRID SPEC</Eyebrow>
-                    <h3 className="font-display font-bold text-lg text-[#1B1535] mt-2">
+                    <h3 className="font-display font-bold text-lg text-[#575163] mt-2">
                       1px dots · 24px spacing · 12% violet
                     </h3>
-                    <p className="text-xs text-[#6B6585] mt-1">
+                    <p className="text-xs text-[#7E778B] mt-1">
                       Radial-mask fade towards edges prevents flat digital appearance.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-white border border-[#E7E3F5] text-[10px] font-mono text-[#5B3FD9]">
+                    <span className="px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E7E3F5] text-[10px] font-mono text-[#5B3FD9]">
                       mask: radial-gradient(ellipse)
                     </span>
                   </div>
@@ -440,21 +440,21 @@ export default function DesignSystemPage() {
 
               {/* Blueprint Lines Surface */}
               <div className="space-y-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6585]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7E778B]">
                   Variant: &quot;blueprint&quot; (Column Guides)
                 </span>
                 <Surface variant="blueprint" className="p-8 rounded-2xl border border-[#E7E3F5] h-64 flex flex-col justify-between">
                   <div>
                     <Eyebrow>BLUEPRINT SPEC</Eyebrow>
-                    <h3 className="font-display font-bold text-lg text-[#1B1535] mt-2">
+                    <h3 className="font-display font-bold text-lg text-[#575163] mt-2">
                       1px vertical column guides
                     </h3>
-                    <p className="text-xs text-[#6B6585] mt-1">
+                    <p className="text-xs text-[#7E778B] mt-1">
                       Subtle rgba(18,13,43,.04) lines creating architectural layout rhythm.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-white border border-[#E7E3F5] text-[10px] font-mono text-[#5B3FD9]">
+                    <span className="px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E7E3F5] text-[10px] font-mono text-[#5B3FD9]">
                       100px column repeat
                     </span>
                   </div>
@@ -463,20 +463,20 @@ export default function DesignSystemPage() {
 
               {/* Spotlight Card Surface */}
               <div className="space-y-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6585]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7E778B]">
                   Variant: &quot;spotlight-card&quot; (Move Cursor Inside)
                 </span>
                 <Surface variant="spotlight-card" className="h-64 flex flex-col justify-between cursor-pointer">
                   <div>
                     <Eyebrow>SPOTLIGHT SPEC</Eyebrow>
-                    <h3 className="font-display font-bold text-lg text-[#1B1535] mt-2">
+                    <h3 className="font-display font-bold text-lg text-[#575163] mt-2">
                       Dynamic cursor-following radial glow
                     </h3>
-                    <p className="text-xs text-[#6B6585] mt-1">
+                    <p className="text-xs text-[#7E778B] mt-1">
                       Tracks pointer coordinates (--mx, --my) with 12% violet ambient spotlight.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-[#6B6585] pt-2 border-t border-[#E7E3F5]">
+                  <div className="flex items-center justify-between text-xs text-[#7E778B] pt-2 border-t border-[#E7E3F5]">
                     <span>Hover to observe spotlight</span>
                     <ArrowRight className="w-4 h-4 text-[#5B3FD9]" />
                   </div>
@@ -485,21 +485,21 @@ export default function DesignSystemPage() {
 
               {/* Mesh Blobs Surface */}
               <div className="space-y-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6585]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7E778B]">
                   Variant: &quot;mesh-blobs&quot; (Auth, Pricing, Ambient)
                 </span>
                 <Surface variant="mesh-blobs" className="p-8 rounded-2xl border border-[#E7E3F5] h-64 flex flex-col justify-between">
                   <div>
                     <Eyebrow>MESH BLOBS SPEC</Eyebrow>
-                    <h3 className="font-display font-bold text-lg text-[#1B1535] mt-2">
+                    <h3 className="font-display font-bold text-lg text-[#575163] mt-2">
                       3 Blurred Radial Blobs (35s slow drift)
                     </h3>
-                    <p className="text-xs text-[#6B6585] mt-1">
+                    <p className="text-xs text-[#7E778B] mt-1">
                       Violet, peach, and sky blobs blurred to 90px with translation-only motion.
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-white border border-[#E7E3F5] text-[10px] font-mono text-[#5B3FD9]">
+                    <span className="px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E7E3F5] text-[10px] font-mono text-[#5B3FD9]">
                       blur(90px) · opacity 0.35
                     </span>
                   </div>
@@ -509,7 +509,7 @@ export default function DesignSystemPage() {
 
             {/* Dark Hero Panel Section */}
             <div className="space-y-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6585]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7E778B]">
                 Variant: &quot;dark-hero&quot; (Inside-page Rounded 32px Panel)
               </span>
               <Surface variant="dark-hero" className="p-8 sm:p-12">
@@ -518,8 +518,8 @@ export default function DesignSystemPage() {
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FFB88A]" />
                     <span>DARK HERO PANEL SPEC</span>
                   </div>
-                  <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight leading-tight">
-                    Diagonal ink-950 to violet-800 with <span className="font-editorial text-[#FFB88A]">subtle</span> grid lines.
+                  <h3 className="type-section-heading font-heading text-2xl sm:text-4xl text-white tracking-tight leading-tight">
+                    Diagonal ink-950 to violet-800 with <span className="text-[#FFB88A]">subtle</span> grid lines.
                   </h3>
                   <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-xl">
                     Rounded 32px panel placed *inside* the layout (not edge-to-edge), with a 1px top highlight hairline,
@@ -547,10 +547,10 @@ export default function DesignSystemPage() {
             {/* Buttons Showcase */}
             <section className="space-y-4">
               <div className="border-b border-[#E7E3F5] pb-3">
-                <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                <h2 className="font-display font-bold text-xl text-[#575163]">
                   1. Buttons (Primary Sheen, Secondary, Ghost, Danger, Icon)
                 </h2>
-                <p className="text-xs text-[#6B6585]">
+                <p className="text-xs text-[#7E778B]">
                   Radius 12px, hover sheen sweep on primary, active scale 0.98, loading states.
                 </p>
               </div>
@@ -578,7 +578,7 @@ export default function DesignSystemPage() {
                 </div>
 
                 <div className="border-t border-[#E7E3F5] pt-4 flex flex-wrap items-center gap-4">
-                  <span className="text-xs font-mono text-[#6B6585] uppercase">Sizes:</span>
+                  <span className="text-xs font-mono text-[#7E778B] uppercase">Sizes:</span>
                   <Button variant="primary" size="sm">
                     Small (32px)
                   </Button>
@@ -595,10 +595,10 @@ export default function DesignSystemPage() {
             {/* Form Inputs Showcase */}
             <section className="space-y-4">
               <div className="border-b border-[#E7E3F5] pb-3">
-                <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                <h2 className="font-display font-bold text-xl text-[#575163]">
                   2. Form Inputs &amp; Controls
                 </h2>
-                <p className="text-xs text-[#6B6585]">
+                <p className="text-xs text-[#7E778B]">
                   Radius 8px, 2px violet-500 focus ring with 2px offset, inline validation.
                 </p>
               </div>
@@ -628,20 +628,20 @@ export default function DesignSystemPage() {
             {/* Score Ring & Category Score Bars */}
             <section className="space-y-4">
               <div className="border-b border-[#E7E3F5] pb-3">
-                <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                <h2 className="font-display font-bold text-xl text-[#575163]">
                   3. Score Rings &amp; Animated Category Bars
                 </h2>
-                <p className="text-xs text-[#6B6585]">
+                <p className="text-xs text-[#7E778B]">
                   1.4s ease-out SVG arc, color bands: &lt;50 danger, 50-74 amber, 75+ green.
                 </p>
               </div>
 
               <div className="card-crafted p-8 space-y-8">
                 {/* Score Slider Controller */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#FAF8FF] border border-[#E7E3F5]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#FFFFFF] border border-[#E7E3F5]">
                   <div>
-                    <span className="text-xs font-bold text-[#1B1535]">Interactive Score Slider:</span>
-                    <p className="text-[11px] text-[#6B6585]">
+                    <span className="text-xs font-bold text-[#575163]">Interactive Score Slider:</span>
+                    <p className="text-[11px] text-[#7E778B]">
                       Slide to watch the ring and category bars smoothly transition across color bands.
                     </p>
                   </div>
@@ -670,7 +670,7 @@ export default function DesignSystemPage() {
 
                 {/* Category Score Bars */}
                 <div className="space-y-4 pt-4 border-t border-[#E7E3F5]">
-                  <h4 className="text-xs font-bold font-mono uppercase text-[#6B6585]">
+                  <h4 className="text-xs font-bold font-mono uppercase text-[#7E778B]">
                     Deterministic Category Metrics
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -686,10 +686,10 @@ export default function DesignSystemPage() {
             {/* Toasts & Accordion Showcase */}
             <section className="space-y-4">
               <div className="border-b border-[#E7E3F5] pb-3">
-                <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                <h2 className="font-display font-bold text-xl text-[#575163]">
                   4. Toasts &amp; Accordion (Plus Rotates 45° to Cross)
                 </h2>
-                <p className="text-xs text-[#6B6585]">
+                <p className="text-xs text-[#7E778B]">
                   Spring slide-in bottom-right, 4s auto-dismiss with progress hairline.
                 </p>
               </div>
@@ -697,10 +697,10 @@ export default function DesignSystemPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Toast Triggers */}
                 <div className="card-crafted p-6 space-y-4">
-                  <h3 className="font-display font-bold text-base text-[#1B1535]">
+                  <h3 className="font-display font-bold text-base text-[#575163]">
                     Toast Notification Triggers
                   </h3>
-                  <p className="text-xs text-[#6B6585]">
+                  <p className="text-xs text-[#7E778B]">
                     Click any button to trigger a bottom-right toast with animated countdown hairline.
                   </p>
                   <div className="flex flex-wrap gap-2.5 pt-2">
@@ -721,14 +721,14 @@ export default function DesignSystemPage() {
 
                 {/* FAQ Accordion */}
                 <div className="card-crafted p-6 space-y-4">
-                  <h3 className="font-display font-bold text-base text-[#1B1535]">
+                  <h3 className="font-display font-bold text-base text-[#575163]">
                     Frequently Answered Verification Questions
                   </h3>
                   <Accordion
                     items={[
                       {
                         id: "q1",
-                        title: "Why does Hyrevix refuse to hallucinate resume metrics?",
+                        title: "Why does Hirevix. refuse to hallucinate resume metrics?",
                         content:
                           "Generic AI tools write fabricated lines like 'Led team improving latency by 300%' for twenty-year-old interns. In technical interviews, interviewers probe those claims and trust collapses. We help you clarify your real engineering scope instead.",
                       },
@@ -736,7 +736,7 @@ export default function DesignSystemPage() {
                         id: "q2",
                         title: "How does the manual UPI QR verification operate?",
                         content:
-                          "Indian students frequently face overseas credit card declines. Hyrevix allows instant manual UPI QR scan with any Indian payment app (GPay/PhonePe/Paytm). The UTR transaction reference is audited and unlocked within minutes.",
+                          "Indian students frequently face overseas credit card declines. Hirevix. allows instant manual UPI QR scan with any Indian payment app (GPay/PhonePe/Paytm). The UTR transaction reference is audited and unlocked within minutes.",
                       },
                       {
                         id: "q3",
@@ -753,17 +753,17 @@ export default function DesignSystemPage() {
             {/* File Dropzone & Empty State Showcase */}
             <section className="space-y-4">
               <div className="border-b border-[#E7E3F5] pb-3">
-                <h2 className="font-display font-bold text-xl text-[#1B1535]">
+                <h2 className="font-display font-bold text-xl text-[#575163]">
                   5. File Dropzone &amp; Empty State
                 </h2>
-                <p className="text-xs text-[#6B6585]">
+                <p className="text-xs text-[#7E778B]">
                   Radius 28 dashed dropzone, format chips, collapsible JD, and clean product-UI motif empty state.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 <div className="space-y-3">
-                  <span className="text-xs font-mono font-bold uppercase text-[#6B6585]">
+                  <span className="text-xs font-mono font-bold uppercase text-[#7E778B]">
                     FileDropzone (Radius 28)
                   </span>
                   <FileDropzone
@@ -775,7 +775,7 @@ export default function DesignSystemPage() {
                 </div>
 
                 <div className="space-y-3">
-                  <span className="text-xs font-mono font-bold uppercase text-[#6B6585]">
+                  <span className="text-xs font-mono font-bold uppercase text-[#7E778B]">
                     EmptyState (Product-UI Motif)
                   </span>
                   <EmptyState
@@ -796,10 +796,10 @@ export default function DesignSystemPage() {
         {activeTab === "cards" && (
           <div className="space-y-12 animate-fade-in text-left">
             <div className="border-b border-[#E7E3F5] pb-3">
-              <h2 className="font-display font-bold text-xl text-[#1B1535]">
+              <h2 className="font-display font-bold text-xl text-[#575163]">
                 Specialized Cards &amp; In-Code Product Mockups
               </h2>
-              <p className="text-xs text-[#6B6585]">
+              <p className="text-xs text-[#7E778B]">
                 A4 ResumeSheet preview, KanbanCard, ChatBubble, TestimonialCard, and PricingCard.
               </p>
             </div>
@@ -808,10 +808,10 @@ export default function DesignSystemPage() {
             <section className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-display font-bold text-base text-[#1B1535]">
+                  <h3 className="font-display font-bold text-base text-[#575163]">
                     In-Code A4 ResumeSheet Preview (Zero Stock Imagery)
                   </h3>
-                  <p className="text-xs text-[#6B6585]">
+                  <p className="text-xs text-[#7E778B]">
                     Rendered purely in React/CSS with paper shadow, executive typography, and optional scan beam.
                   </p>
                 </div>
@@ -837,7 +837,7 @@ export default function DesignSystemPage() {
             <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
               {/* Kanban Card */}
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold uppercase text-[#6B6585]">
+                <span className="text-xs font-mono font-bold uppercase text-[#7E778B]">
                   KanbanCard (Job Application Tracker)
                 </span>
                 <KanbanCard
@@ -864,7 +864,7 @@ export default function DesignSystemPage() {
 
               {/* Chat Bubble (Mock Drills & Copilot) */}
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold uppercase text-[#6B6585]">
+                <span className="text-xs font-mono font-bold uppercase text-[#7E778B]">
                   ChatBubble (Interview Room &amp; Copilot)
                 </span>
                 <div className="card-crafted p-4 space-y-2">
@@ -885,7 +885,7 @@ export default function DesignSystemPage() {
 
               {/* Testimonial Card */}
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold uppercase text-[#6B6585]">
+                <span className="text-xs font-mono font-bold uppercase text-[#7E778B]">
                   TestimonialCard (Student Outcome)
                 </span>
                 <TestimonialCard
@@ -893,7 +893,7 @@ export default function DesignSystemPage() {
                   role="Placed as SDE-1"
                   institutionOrCompany="College of Engineering, Guindy"
                   verifiedResult="Placed at Cisco"
-                  quote="Other tools added fake buzzwords to my bullets that I couldn't explain. Hyrevix asked me for my actual Redis numbers, anchored the citation, and my recruiter commended the clarity."
+                  quote="Other tools added fake buzzwords to my bullets that I couldn't explain. Hirevix. asked me for my actual Redis numbers, anchored the citation, and my recruiter commended the clarity."
                 />
               </div>
             </section>
@@ -902,23 +902,23 @@ export default function DesignSystemPage() {
             <section className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-display font-bold text-base text-[#1B1535]">
-                    Pricing Cards: Student Free vs Hyrevix Pro
+                  <h3 className="font-display font-bold text-base text-[#575163]">
+                    Pricing Cards: Student Free vs Hirevix. Pro
                   </h3>
-                  <p className="text-xs text-[#6B6585]">
+                  <p className="text-xs text-[#7E778B]">
                     Pro card features top-edge gradient hairline (#7355EA → #5B3FD9 → #FFB88A) and placement badge.
                   </p>
                 </div>
 
                 {/* Monthly / Annual Toggle */}
-                <div className="inline-flex items-center p-1 rounded-xl bg-white border border-[#E7E3F5] shadow-2xs">
+                <div className="inline-flex items-center p-1 rounded-xl bg-[#FFFFFF] border border-[#E7E3F5] shadow-2xs">
                   <button
                     type="button"
                     onClick={() => setBillingCycle("monthly")}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors border-none cursor-pointer ${
                       billingCycle === "monthly"
                         ? "bg-[#5B3FD9] text-white"
-                        : "bg-transparent text-[#6B6585] hover:text-[#1B1535]"
+                        : "bg-transparent text-[#7E778B] hover:text-[#575163]"
                     }`}
                   >
                     Monthly (₹99)
@@ -929,7 +929,7 @@ export default function DesignSystemPage() {
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors border-none cursor-pointer ${
                       billingCycle === "annual"
                         ? "bg-[#5B3FD9] text-white"
-                        : "bg-transparent text-[#6B6585] hover:text-[#1B1535]"
+                        : "bg-transparent text-[#7E778B] hover:text-[#575163]"
                     }`}
                   >
                     Annual (₹199 · Save 25%)
@@ -957,7 +957,7 @@ export default function DesignSystemPage() {
 
                 <PricingCard
                   planId="PRO"
-                  name="Hyrevix Pro"
+                  name="Hirevix. Pro"
                   tagline="Full career operating system for active campus placement drives."
                   priceFormatted={billingCycle === "annual" ? "₹199" : "₹99"}
                   billingPeriod={billingCycle === "annual" ? "/ year (billed ₹199)" : "/ month (billed ₹99)"}
@@ -980,9 +980,9 @@ export default function DesignSystemPage() {
         )}
 
         {/* Footer info */}
-        <footer className="pt-12 border-t border-[#E7E3F5] text-center text-xs text-[#6B6585] space-y-2">
+        <footer className="pt-12 border-t border-[#E7E3F5] text-center text-xs text-[#7E778B] space-y-2">
           <p>
-            Hyrevix Living Design System · Built for Next.js 14 App Router, TypeScript, and Tailwind CSS.
+            Hirevix. Living Design System · Built for Next.js 14 App Router, TypeScript, and Tailwind CSS.
           </p>
           <p className="font-mono text-[11px] text-[#B7B2CC]">
             All systems verified. Zero remote images. 100% in-code SVGs &amp; components.

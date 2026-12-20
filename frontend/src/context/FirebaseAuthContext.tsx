@@ -20,6 +20,10 @@ import { auth } from "@/src/lib/firebase";
 import { useRouter } from "next/navigation";
 import { getPostLoginRedirect, validateRedirectUrl } from "@/src/lib/auth/redirectHelper";
 import { purgeClientSessionData } from "@/src/lib/auth/sessionCleanup";
+import { masterProfileClient } from "@/src/lib/profile/masterProfileClient";
+import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
+import adminService from "@/src/lib/services/adminService";
+import { triggerWelcomeToast } from "@/src/components/auth/WelcomeToast";
 
 interface FirebaseAuthContextType {
   user: User | null;
@@ -81,6 +85,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
             const token = await firebaseUser.getIdToken();
             const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
             document.cookie = `hirevix_session=${token}; path=/; max-age=86400; SameSite=Lax${isSecure}`;
+            void useCareerProfileStore.getState().syncFromMasterBackend(token);
           } catch {
             document.cookie = "hirevix_session=1; path=/; max-age=86400; SameSite=Lax";
           }
@@ -92,20 +97,68 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     return () => unsub();
   }, []);
 
-  const redirectAfterLogin = useCallback((customDest?: string) => {
+  const redirectAfterLogin = useCallback(async (customDest?: string, isNewSignup: boolean = false) => {
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
       const queryRedirect = urlParams.get("redirect") || urlParams.get("from");
       const stored = sessionStorage.getItem(REDIRECT_KEY) || sessionStorage.getItem("hv_auth_redirect");
       sessionStorage.removeItem(REDIRECT_KEY);
       sessionStorage.removeItem("hv_auth_redirect");
-      
-      const validatedCustom = validateRedirectUrl(customDest);
-      const dest = validatedCustom || getPostLoginRedirect({
-        requestedRedirect: queryRedirect,
-        storedRedirect: stored,
-      });
-      router.push(dest);
+
+      // Server-side admin authorization check (NO hardcoded email allowlist in browser).
+      // If Google Sign-In belongs to an authorized active admin, backend verifies the RS256 ID token
+      // and issues a secure admin session -> route directly to Admin Portal (no user welcome toast).
+      if (!isNewSignup && auth.currentUser?.providerData?.some((p) => p.providerId === "google.com")) {
+        try {
+          const idToken = await auth.currentUser.getIdToken();
+          if (idToken) {
+            const admRes = await adminService.loginWithGoogle(idToken);
+            if (admRes?.access_token && admRes?.redirect_url) {
+              router.push(admRes.redirect_url);
+              return;
+            }
+          }
+        } catch {
+          // 401/403 from backend simply means this Google account is a normal user — continue below.
+        }
+      }
+
+      // Guard: never allow a normal user login redirect to enter /admin routes
+      const safeCustom = validateRedirectUrl(customDest);
+      const validatedCustom = safeCustom && !safeCustom.startsWith("/admin") ? safeCustom : null;
+      if (validatedCustom) {
+        triggerWelcomeToast(auth.currentUser?.displayName || auth.currentUser?.email?.split("@")[0]);
+        router.push(validatedCustom);
+        return;
+      }
+
+      const rawExplicit =
+        validateRedirectUrl(queryRedirect) || validateRedirectUrl(stored);
+      const validatedExplicit = rawExplicit && !rawExplicit.startsWith("/admin") ? rawExplicit : null;
+
+      try {
+        const token = await auth.currentUser?.getIdToken();
+        if (token) {
+          void useCareerProfileStore.getState().syncFromMasterBackend(token);
+          if (isNewSignup) {
+            const onboarding = await masterProfileClient.getOnboardingStatus(token);
+            if (!onboarding.is_completed) {
+              triggerWelcomeToast(auth.currentUser?.displayName || auth.currentUser?.email?.split("@")[0]);
+              router.push("/onboarding");
+              return;
+            }
+          }
+          // Normal user login always lands on Home (/) unless returning to a valid non-admin route
+          triggerWelcomeToast(auth.currentUser?.displayName || auth.currentUser?.email?.split("@")[0]);
+          router.push(validatedExplicit || "/");
+          return;
+        }
+      } catch (err) {
+        console.warn("[Auth] Profile sync notice on login:", err);
+      }
+
+      triggerWelcomeToast(auth.currentUser?.displayName || auth.currentUser?.email?.split("@")[0]);
+      router.push(validatedExplicit || "/");
     } else {
       router.push(validateRedirectUrl(customDest) || "/");
     }
@@ -118,7 +171,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
       provider.addScope("email");
       provider.addScope("profile");
       await signInWithPopup(auth, provider);
-      redirectAfterLogin();
+      await redirectAfterLogin();
     } catch (err) {
       setAuthError(getFirebaseErrorMessage(err as AuthError));
     }
@@ -130,7 +183,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
       const provider = new OAuthProvider("microsoft.com");
       provider.addScope("User.Read");
       await signInWithPopup(auth, provider);
-      redirectAfterLogin();
+      await redirectAfterLogin();
     } catch (err) {
       setAuthError(getFirebaseErrorMessage(err as AuthError));
     }
@@ -142,7 +195,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
       const provider = new GithubAuthProvider();
       provider.addScope("read:user");
       await signInWithPopup(auth, provider);
-      redirectAfterLogin();
+      await redirectAfterLogin();
     } catch (err) {
       setAuthError(getFirebaseErrorMessage(err as AuthError));
     }
@@ -152,7 +205,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     setAuthError("");
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      redirectAfterLogin();
+      await redirectAfterLogin();
     } catch (err) {
       setAuthError(getFirebaseErrorMessage(err as AuthError));
     }
@@ -170,9 +223,22 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
           console.warn("Could not update displayName:", nameErr);
         }
       }
-      redirectAfterLogin();
+      // Trigger branded idempotent Resend welcome email in background
+      try {
+        const token = await userCred.user.getIdToken();
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+        void fetch(`${backendUrl}/api/v1/email/auth/welcome`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        }).catch(() => {});
+      } catch {
+        // Non-blocking
+      }
+      await redirectAfterLogin(undefined, true);
     } catch (err) {
-      setAuthError(getFirebaseErrorMessage(err as AuthError));
+      const msg = getFirebaseErrorMessage(err as AuthError);
+      setAuthError(msg);
+      throw new Error(msg);
     }
   }, [redirectAfterLogin]);
 
@@ -194,7 +260,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     setAuthError("");
     try {
       await confirmationResult.confirm(code);
-      redirectAfterLogin();
+      await redirectAfterLogin();
     } catch (err) {
       setAuthError(getFirebaseErrorMessage(err as AuthError));
     }

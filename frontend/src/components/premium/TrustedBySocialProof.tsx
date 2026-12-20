@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -41,10 +41,10 @@ export function TrustedBySocialProof() {
           Trusted signals. Built for outcomes.
         </Badge>
         <h2 className="mt-4 font-heading font-black tracking-tight text-text-primary leading-[1.05]" style={{ fontSize: "clamp(2.1rem,4vw,3.2rem)" }}>
-          Hyrevix runs on <span className="text-gradient">one intelligence graph</span>.
+          Hirevix. runs on <span className="text-gradient">one intelligence graph</span>.
         </h2>
         <p className="mt-4 text-body text-text-secondary leading-relaxed">
-          Upload once. Hyrevix turns your resume into Career Intelligence-then every module reflects the same truth.
+          Upload once. Hirevix. turns your resume into Career Intelligence-then every module reflects the same truth.
         </p>
       </div>
 

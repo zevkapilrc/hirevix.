@@ -99,13 +99,13 @@ export function UnifiedForgotPasswordForm() {
   const activeError = localError || (!submitted ? authError : "");
 
   return (
-    <div className="w-full bg-white rounded-[24px] border border-[#E9E2FF] shadow-xs p-6 sm:p-8 space-y-6 text-left">
+    <div className="w-full bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] shadow-xs p-6 sm:p-8 space-y-6 text-left">
       {/* ── HEADER ── */}
       <div className="space-y-1.5 text-center sm:text-left">
-        <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#17143F] m-0 font-satoshi">
+        <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#28252D] m-0 font-satoshi">
           Reset Your Password.
         </h2>
-        <p className="text-xs sm:text-sm text-[#51607A] m-0 leading-relaxed font-sans">
+        <p className="text-xs sm:text-sm text-[#575163] m-0 leading-relaxed font-sans">
           {submitted
             ? "Recovery instructions have been dispatched to your email."
             : "Enter your registered email address to receive password recovery instructions."}
@@ -129,22 +129,22 @@ export function UnifiedForgotPasswordForm() {
       {/* ── SUCCESS STATE ── */}
       {submitted ? (
         <div className="space-y-5 animate-in fade-in zoom-in-95 duration-200">
-          <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-3">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-white border border-[#E9E2FF] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-9 h-9 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#10B981] flex items-center justify-center shrink-0 shadow-2xs">
                 <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold text-[#17143F]">
+                <div className="text-xs font-bold text-[#28252D]">
                   Recovery Link Dispatched
                 </div>
-                <p className="text-[11px] text-[#51607A] m-0 truncate">
-                  Sent to <strong className="text-[#17143F]">{email}</strong>
+                <p className="text-[11px] text-[#575163] m-0 truncate">
+                  Sent to <strong className="text-[#28252D]">{email}</strong>
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-[#51607A] leading-relaxed m-0 border-t border-[#F0ECFF] pt-2.5">
+            <p className="text-xs text-[#575163] leading-relaxed m-0 border-t border-[#E8DFF0] pt-2.5">
               If an account is associated with this email, you will receive instructions to reset your password shortly. Please inspect your spam or junk folder if it does not appear within 2 minutes.
             </p>
           </div>
@@ -154,18 +154,18 @@ export function UnifiedForgotPasswordForm() {
               type="button"
               onClick={handleResend}
               disabled={resendCooldown > 0 || loading}
-              className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 text-[#17143F] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 text-[#28252D] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
             >
               {loading ? (
                 <>
-                  <div className="w-4 h-4 rounded-full border-2 border-[#E9E2FF] border-t-[#6941F5] animate-spin" />
+                  <div className="w-4 h-4 rounded-full border-2 border-[#E6E1EC] border-t-[#5F4A8B] animate-spin" />
                   <span>Resending...</span>
                 </>
               ) : resendCooldown > 0 ? (
                 <span>Resend link available in {resendCooldown}s</span>
               ) : (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 text-[#6941F5]" />
+                  <RefreshCw className="w-3.5 h-3.5 text-[#5F4A8B]" />
                   <span>Resend Recovery Email</span>
                 </>
               )}
@@ -173,7 +173,7 @@ export function UnifiedForgotPasswordForm() {
 
             <Link
               href="/login"
-              className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Return to Sign In</span>
@@ -186,13 +186,13 @@ export function UnifiedForgotPasswordForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="forgot-email"
-              className="block text-xs font-semibold text-[#17143F]"
+              className="block text-xs font-semibold text-[#28252D]"
             >
               Account Email Address
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#51607A]">
-                <Mail className="w-4 h-4 text-[#8E9CB2]" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#575163]">
+                <Mail className="w-4 h-4 text-[#7E778B]" />
               </div>
               <input
                 ref={emailInputRef}
@@ -206,13 +206,13 @@ export function UnifiedForgotPasswordForm() {
                   setEmail(e.target.value);
                   if (fieldError) setFieldError("");
                 }}
-                placeholder="alex.rivera@example.com"
+                placeholder="Enter your email address"
                 disabled={loading}
-                className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border ${
+                className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FFFFFF] border ${
                   fieldError
                     ? "border-[#EF4444] focus:ring-[#EF4444]/20 focus:border-[#EF4444]"
-                    : "border-[#E9E2FF] focus:border-[#6941F5] focus:ring-[#6941F5]/20"
-                } text-xs sm:text-sm text-[#17143F] placeholder:text-[#8E9CB2] transition-all outline-hidden focus:ring-3`}
+                    : "border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-[#5F4A8B]/20"
+                } text-xs sm:text-sm text-[#28252D] placeholder:text-[#7E778B] transition-all outline-hidden focus:ring-3`}
               />
             </div>
             {fieldError && (
@@ -223,7 +223,7 @@ export function UnifiedForgotPasswordForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5B34E6] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md focus:outline-hidden focus:ring-3 focus:ring-[#6941F5]/30"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md focus:outline-hidden focus:ring-3 focus:ring-[#5F4A8B]/30"
           >
             {loading ? (
               <>
@@ -241,7 +241,7 @@ export function UnifiedForgotPasswordForm() {
           <div className="pt-2 text-center">
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#51607A] hover:text-[#6941F5] transition-colors no-underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#575163] hover:text-[#5F4A8B] transition-colors no-underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Sign In</span>
@@ -251,7 +251,7 @@ export function UnifiedForgotPasswordForm() {
       )}
 
       {/* ── SECURITY NOTE ── */}
-      <div className="pt-3 border-t border-[#F0ECFF] flex items-center justify-center gap-2 text-[11px] text-[#8E9CB2]">
+      <div className="pt-3 border-t border-[#E8DFF0] flex items-center justify-center gap-2 text-[11px] text-[#7E778B]">
         <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
         <span>Cryptographically signed recovery tokens · 15-minute expiration</span>
       </div>

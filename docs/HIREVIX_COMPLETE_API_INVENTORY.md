@@ -58,9 +58,6 @@
 | `GET` | `/api/v1/admin/jobs/telemetry` | Get Jobs Telemetry | `token, authorization` | `200, 422` |
 | `POST` | `/api/v1/admin/notifications/broadcast` | Send Broadcast | `token, authorization + [RequestBody]` | `200, 422` |
 | `GET` | `/api/v1/admin/notifications/broadcasts` | List Broadcasts | `token, authorization` | `200, 422` |
-| `GET` | `/api/v1/admin/organizations` | List Admin Organizations | `token, authorization` | `200, 422` |
-| `POST` | `/api/v1/admin/organizations` | Create Admin Organization | `token, authorization + [RequestBody]` | `200, 422` |
-| `POST` | `/api/v1/admin/organizations/{org_id}/status` | Update Org Status | `org_id, token, authorization + [RequestBody]` | `200, 422` |
 | `GET` | `/api/v1/admin/payments` | List Payments | `status_filter, plan, search, token, authorization` | `200, 422` |
 | `GET` | `/api/v1/admin/payments/config` | Get Payment Config Admin | `token, authorization` | `200, 422` |
 | `POST` | `/api/v1/admin/payments/config` | Update Payment Config Admin | `token, authorization + [RequestBody]` | `200, 422` |
@@ -117,9 +114,6 @@
 | `GET` | `/admin/jobs/telemetry` | Get Jobs Telemetry | `token, authorization` | `200, 422` |
 | `POST` | `/admin/notifications/broadcast` | Send Broadcast | `token, authorization + [RequestBody]` | `200, 422` |
 | `GET` | `/admin/notifications/broadcasts` | List Broadcasts | `token, authorization` | `200, 422` |
-| `GET` | `/admin/organizations` | List Admin Organizations | `token, authorization` | `200, 422` |
-| `POST` | `/admin/organizations` | Create Admin Organization | `token, authorization + [RequestBody]` | `200, 422` |
-| `POST` | `/admin/organizations/{org_id}/status` | Update Org Status | `org_id, token, authorization + [RequestBody]` | `200, 422` |
 | `GET` | `/admin/payments` | List Payments | `status_filter, plan, search, token, authorization` | `200, 422` |
 | `GET` | `/admin/payments/config` | Get Payment Config Admin | `token, authorization` | `200, 422` |
 | `POST` | `/admin/payments/config` | Update Payment Config Admin | `token, authorization + [RequestBody]` | `200, 422` |
@@ -171,9 +165,6 @@
 | `GET` | `/api/admin/jobs/telemetry` | Get Jobs Telemetry | `token, authorization` | `200, 422` |
 | `POST` | `/api/admin/notifications/broadcast` | Send Broadcast | `token, authorization + [RequestBody]` | `200, 422` |
 | `GET` | `/api/admin/notifications/broadcasts` | List Broadcasts | `token, authorization` | `200, 422` |
-| `GET` | `/api/admin/organizations` | List Admin Organizations | `token, authorization` | `200, 422` |
-| `POST` | `/api/admin/organizations` | Create Admin Organization | `token, authorization + [RequestBody]` | `200, 422` |
-| `POST` | `/api/admin/organizations/{org_id}/status` | Update Org Status | `org_id, token, authorization + [RequestBody]` | `200, 422` |
 | `GET` | `/api/admin/payments` | List Payments | `status_filter, plan, search, token, authorization` | `200, 422` |
 | `GET` | `/api/admin/payments/config` | Get Payment Config Admin | `token, authorization` | `200, 422` |
 | `POST` | `/api/admin/payments/config` | Update Payment Config Admin | `token, authorization + [RequestBody]` | `200, 422` |
@@ -385,46 +376,6 @@
 | `POST` | `/api/v1/cover-letter/generate` | Generate Cover Letter | `authorization + [RequestBody]` | `200, 422` |
 | `POST` | `/api/v1/cover-letter/rewrite` | Rewrite Content | `authorization + [RequestBody]` | `200, 422` |
 | `POST` | `/api/v1/cover-letter/shorten` | Shorten Content | `authorization + [RequestBody]` | `200, 422` |
-
-### Tag: `enterprise` (20 Endpoints)
-
-| Method | Path | Summary / Operation | Parameters / Request Body | Status Responses |
-|---|---|---|---|---|
-| `GET` | `/api/enterprise/billing` | Get Enterprise Billing | `-` | `200` |
-| `GET` | `/api/enterprise/integrations` | List Enterprise Integrations | `-` | `200` |
-| `GET` | `/api/enterprise/opportunities` | List Internal Opportunities | `-` | `200` |
-| `GET` | `/api/enterprise/overview` | Get Enterprise Overview | `-` | `200` |
-| `GET` | `/api/enterprise/people` | List Enterprise People | `search, department` | `200, 422` |
-| `POST` | `/api/enterprise/people/{employee_id}/assign-path` | Assign Development Path | `employee_id + [RequestBody]` | `200, 422` |
-| `GET` | `/api/enterprise/settings` | Get Enterprise Settings | `-` | `200` |
-| `POST` | `/api/enterprise/settings` | Update Enterprise Settings | `[RequestBody]` | `200, 422` |
-| `GET` | `/api/enterprise/talent` | Get Talent Intelligence | `-` | `200` |
-| `GET` | `/api/enterprise/teams` | List Enterprise Teams | `-` | `200` |
-| `GET` | `/api/v1/enterprise/billing` | Get Enterprise Billing | `-` | `200` |
-| `GET` | `/api/v1/enterprise/integrations` | List Enterprise Integrations | `-` | `200` |
-| `GET` | `/api/v1/enterprise/opportunities` | List Internal Opportunities | `-` | `200` |
-| `GET` | `/api/v1/enterprise/overview` | Get Enterprise Overview | `-` | `200` |
-| `GET` | `/api/v1/enterprise/people` | List Enterprise People | `search, department` | `200, 422` |
-| `POST` | `/api/v1/enterprise/people/{employee_id}/assign-path` | Assign Development Path | `employee_id + [RequestBody]` | `200, 422` |
-| `GET` | `/api/v1/enterprise/settings` | Get Enterprise Settings | `-` | `200` |
-| `POST` | `/api/v1/enterprise/settings` | Update Enterprise Settings | `[RequestBody]` | `200, 422` |
-| `GET` | `/api/v1/enterprise/talent` | Get Talent Intelligence | `-` | `200` |
-| `GET` | `/api/v1/enterprise/teams` | List Enterprise Teams | `-` | `200` |
-
-### Tag: `enterprise-legacy` (10 Endpoints)
-
-| Method | Path | Summary / Operation | Parameters / Request Body | Status Responses |
-|---|---|---|---|---|
-| `GET` | `/enterprise/billing` | Get Enterprise Billing | `-` | `200` |
-| `GET` | `/enterprise/integrations` | List Enterprise Integrations | `-` | `200` |
-| `GET` | `/enterprise/opportunities` | List Internal Opportunities | `-` | `200` |
-| `GET` | `/enterprise/overview` | Get Enterprise Overview | `-` | `200` |
-| `GET` | `/enterprise/people` | List Enterprise People | `search, department` | `200, 422` |
-| `POST` | `/enterprise/people/{employee_id}/assign-path` | Assign Development Path | `employee_id + [RequestBody]` | `200, 422` |
-| `GET` | `/enterprise/settings` | Get Enterprise Settings | `-` | `200` |
-| `POST` | `/enterprise/settings` | Update Enterprise Settings | `[RequestBody]` | `200, 422` |
-| `GET` | `/enterprise/talent` | Get Talent Intelligence | `-` | `200` |
-| `GET` | `/enterprise/teams` | List Enterprise Teams | `-` | `200` |
 
 ### Tag: `gamification` (3 Endpoints)
 

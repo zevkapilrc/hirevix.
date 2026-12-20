@@ -355,7 +355,11 @@ class CrossValidator:
             extraction_quality = 48.0
 
         # 2. OCR Quality (0 - 100)
-        ocr_qual = (ocr_confidence * 100.0) if ocr_used else 98.0
+        if ocr_used:
+            raw_ocr_conf = float(ocr_confidence) if ocr_confidence is not None else 0.85
+            ocr_qual = min(100.0, raw_ocr_conf * 100.0 if raw_ocr_conf <= 1.0 else raw_ocr_conf)
+        else:
+            ocr_qual = 98.0
 
         # 3. Evidence Coverage (Ratio of structured sections found with text evidence)
         sections_found = sum([

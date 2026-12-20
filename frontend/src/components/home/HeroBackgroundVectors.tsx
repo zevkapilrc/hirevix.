@@ -17,7 +17,7 @@ export function HeroBackgroundVectors({ zClass = "-z-10" }: { zClass?: string })
       aria-hidden="true"
     >
       <svg
-        className="w-full h-full min-h-[700px] min-w-[1200px] opacity-35 dark:opacity-20"
+        className="w-full h-full min-h-[700px] min-w-[1200px] opacity-35"
         viewBox="0 0 1440 850"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -25,9 +25,9 @@ export function HeroBackgroundVectors({ zClass = "-z-10" }: { zClass?: string })
       >
         <defs>
           <linearGradient id={gradPrimaryId} x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#09090B" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.02" />
             <stop offset="50%" stopColor="#5B3FD9" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#09090B" stopOpacity="0.03" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.03" />
           </linearGradient>
         </defs>
 

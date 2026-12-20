@@ -20,12 +20,12 @@ function WritingToolsRouter() {
 
 export default function WritingToolsPage() {
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] flex flex-col font-sans">
       <MarketingNavbar />
       <div className="flex-1">
         <Suspense
           fallback={
-            <div className="min-h-[60vh] flex items-center justify-center font-mono text-xs text-[#51607A]">
+            <div className="min-h-[60vh] flex items-center justify-center font-mono text-xs text-[#575163]">
               Loading Writing Studio...
             </div>
           }

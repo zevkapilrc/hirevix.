@@ -67,7 +67,7 @@ export function Combobox({
   return (
     <div ref={containerRef} className="w-full flex flex-col gap-1.5 text-left relative">
       {label && (
-        <label className="text-xs font-bold text-[#1B1535] select-none">
+        <label className="text-xs font-bold text-[#28252D] select-none">
           {label}
         </label>
       )}
@@ -78,13 +78,13 @@ export function Combobox({
           {selected.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F3EFFF] text-[#5B3FD9] text-xs font-semibold border border-[#E9E2FF]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8DFF0] text-[#5F4A8B] text-xs font-semibold border border-[#E6E1EC]"
             >
               <span>{item}</span>
               <button
                 type="button"
                 onClick={() => removeOption(item)}
-                className="hover:text-[#3A2692] p-0.5 rounded-full hover:bg-[#D9CEFF] transition-colors"
+                className="hover:text-[#392A59] p-0.5 rounded-full hover:bg-[#E8DFF0] transition-colors"
                 aria-label={`Remove ${item}`}
               >
                 <X className="w-3 h-3" />
@@ -112,14 +112,14 @@ export function Combobox({
           }}
           placeholder={placeholder}
           className={cn(
-            "w-full h-10 px-3.5 pr-10 rounded-xl bg-white text-[#1B1535] placeholder:text-[#6B6585]/70 text-xs sm:text-sm border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:ring-offset-2",
-            error ? "border-[#DC2626]" : "border-[#E7E3F5] hover:border-[#D9CEFF]"
+            "w-full h-10 px-3.5 pr-10 rounded-xl bg-[#FFFFFF] text-[#28252D] placeholder:text-[#575163]/70 text-xs sm:text-sm border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B] focus-visible:ring-offset-2",
+            error ? "border-[#DC2626]" : "border-[#E6E1EC] hover:border-[#E8DFF0]"
           )}
         />
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B6585]"
+          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7E778B]"
           tabIndex={-1}
         >
           <ChevronDown className="w-4 h-4" />
@@ -128,7 +128,7 @@ export function Combobox({
 
       {/* Dropdown list */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-[#E7E3F5] rounded-xl shadow-lg z-50 p-1.5 flex flex-col gap-0.5">
+        <div className="absolute top-full left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl shadow-lg z-50 p-1.5 flex flex-col gap-0.5">
           {filteredOptions.length > 0 ? (
             filteredOptions.map((opt) => {
               const isSelected = selected.includes(opt);
@@ -140,23 +140,23 @@ export function Combobox({
                   className={cn(
                     "w-full px-3 py-2 text-left text-xs sm:text-sm rounded-lg flex items-center justify-between transition-colors",
                     isSelected
-                      ? "bg-[#F3EFFF] text-[#5B3FD9] font-medium"
-                      : "text-[#1B1535] hover:bg-[#FAF8FF]"
+                      ? "bg-[#E8DFF0] text-[#5F4A8B] font-medium"
+                      : "text-[#28252D] hover:bg-[#FFFFFF]"
                   )}
                 >
                   <span>{opt}</span>
-                  {isSelected && <Check className="w-4 h-4 text-[#5B3FD9]" />}
+                  {isSelected && <Check className="w-4 h-4 text-[#5F4A8B]" />}
                 </button>
               );
             })
           ) : (
-            <div className="p-3 text-xs text-[#6B6585] text-center">
+            <div className="p-3 text-xs text-[#7E778B] text-center">
               No matching options.
               {allowCustom && query.trim() && (
                 <button
                   type="button"
                   onClick={addCustomOption}
-                  className="mt-1.5 w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-md bg-[#F3EFFF] text-[#5B3FD9] font-medium hover:bg-[#E9E2FF] transition-colors"
+                  className="mt-1.5 w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-md bg-[#E8DFF0] text-[#5F4A8B] font-medium hover:bg-[#E8DFF0] transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add &quot;{query.trim()}&quot;</span>
@@ -170,7 +170,7 @@ export function Combobox({
       {error ? (
         <p className="text-xs text-[#DC2626] font-medium">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-[#6B6585]">{helperText}</p>
+        <p className="text-xs text-[#7E778B]">{helperText}</p>
       ) : null}
     </div>
   );

@@ -1,5 +1,5 @@
-/**
- * Hyrevix Question Intelligence Client Service
+﻿/**
+ * Hirevix. Question Intelligence Client Service
  * Interfacing the 35,000+ Curated Question Bank, Blueprint Generator, & Adaptive Follow-Up Engine.
  */
 
@@ -43,7 +43,11 @@ export interface AnswerEvaluationResult {
   recruiter_notes: string;
 }
 
-const API_BASE = "http://localhost:8000/api/interview";
+const API_BASE = `${
+  process.env.NEXT_PUBLIC_BACKEND_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://127.0.0.1:8000"
+}/api/v1/interview`;
 
 export async function fetchBlueprint(
   resumeText: string,

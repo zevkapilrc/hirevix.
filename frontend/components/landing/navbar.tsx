@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { GithubIcon, NewTwitterIcon, Menu01Icon, Cancel01Icon } from "hugeicons-react";
+import { Code2, Globe, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LogoIcon from "@/assets/logo-icon";
 
@@ -69,7 +69,7 @@ export default function Navbar() {
               className="flex items-center justify-center h-10 w-10 border border-[#E8DDE3] bg-[#FFFAF4] text-[#6F626B] hover:text-[#371931] hover:bg-[#F1E7EF] transition-all rounded"
               aria-label="GitHub"
             >
-              <GithubIcon className="w-4 h-4" />
+              <Code2 className="w-4 h-4" />
             </a>
             <a
               href="https://x.com"
@@ -78,7 +78,7 @@ export default function Navbar() {
               className="flex items-center justify-center h-10 w-10 border border-[#E8DDE3] bg-[#FFFAF4] text-[#6F626B] hover:text-[#371931] hover:bg-[#F1E7EF] transition-all rounded"
               aria-label="Twitter"
             >
-              <NewTwitterIcon className="w-4 h-4" />
+              <Globe className="w-4 h-4" />
             </a>
           </div>
           <Link
@@ -96,7 +96,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <Cancel01Icon className="w-6 h-6" /> : <Menu01Icon className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
@@ -129,10 +129,10 @@ export default function Navbar() {
           </nav>
           <div className="flex items-center justify-center gap-6 p-3 border-t border-[#E8DDE3] mt-2">
             <a href="https://github.com" className="text-[#6F626B] hover:text-[#371931]">
-              <GithubIcon className="w-5 h-5" />
+              <Code2 className="w-5 h-5" />
             </a>
             <a href="https://x.com" className="text-[#6F626B] hover:text-[#371931]">
-              <NewTwitterIcon className="w-5 h-5" />
+              <Globe className="w-5 h-5" />
             </a>
           </div>
           <Link

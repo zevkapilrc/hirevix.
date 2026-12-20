@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -50,15 +50,15 @@ export default function HomepageJobIntelligence() {
         
         {/* Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6941F5]/10 border border-[#6941F5]/20 text-[#17143F] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            <Target size={13} className="text-[#17143F]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5F4A8B]/10 border border-[#5F4A8B]/20 text-white text-xs font-mono font-bold uppercase tracking-wider mb-4">
+            <Target size={13} className="text-[#28252D]" />
             <span>Opportunity Intelligence</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#1B1535] tracking-tight leading-[1.15] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#28252D] tracking-tight leading-[1.15] mb-4">
             Find opportunities that fit you.
           </h2>
-          <p className="text-base sm:text-lg text-[#6B6585] leading-relaxed">
-            Hyrevix parses the semantic distance between your verified resume skills and real hiring requisitions to deliver calibrated match scores.
+          <p className="text-base sm:text-lg text-[#7E778B] leading-relaxed">
+            Hirevix. parses the semantic distance between your verified resume skills and real hiring requisitions to deliver calibrated match scores.
           </p>
         </div>
 
@@ -67,37 +67,37 @@ export default function HomepageJobIntelligence() {
           {jobs.map((job) => (
             <div
               key={job.role}
-              className="bg-white rounded-2xl border border-[#E7E3F5] p-6 shadow-xs hover:shadow-md hover:border-[#6941F5]/40 transition-all duration-200 text-left flex flex-col justify-between group"
+              className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs hover:shadow-md hover:border-[#5F4A8B]/40 transition-all duration-200 text-left flex flex-col justify-between group"
             >
               <div>
                 {/* Top Row: Role + Match Pill */}
                 <div className="flex items-start justify-between gap-3 mb-2.5">
                   <div>
-                    <h3 className="text-base font-bold text-[#1B1535] group-hover:text-[#6941F5] transition-colors">
+                    <h3 className="text-base font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition-colors">
                       {job.role}
                     </h3>
-                    <p className="text-xs font-semibold text-[#6B6585] flex items-center gap-1.5 mt-0.5">
-                      <Building2 size={13} className="text-[#17143F]" />
+                    <p className="text-xs font-semibold text-[#7E778B] flex items-center gap-1.5 mt-0.5">
+                      <Building2 size={13} className="text-[#28252D]" />
                       {job.company}
                     </p>
                   </div>
 
-                  <div className="px-3 py-1 rounded-lg bg-[#6941F5]/10 border border-[#6941F5]/20 text-[#17143F] flex items-center gap-1.5 shrink-0">
+                  <div className="px-3 py-1 rounded-lg bg-[#5F4A8B]/10 border border-[#5F4A8B]/20 text-white flex items-center gap-1.5 shrink-0">
                     <Target size={13} />
                     <span className="font-mono font-bold text-xs">{job.matchScore}% Match</span>
                   </div>
                 </div>
 
                 {/* Location & Salary Info */}
-                <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-[#6B6585] mb-4">
+                <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-[#7E778B] mb-4">
                   <span className="flex items-center gap-1">
-                    <MapPin size={12} className="text-[#6B6585]" />
+                    <MapPin size={12} className="text-[#7E778B]" />
                     {job.location}
                   </span>
                   <span>·</span>
                   <span>{job.type}</span>
                   <span>·</span>
-                  <span className="font-semibold text-[#1B1535]">{job.salary}</span>
+                  <span className="font-semibold text-[#28252D]">{job.salary}</span>
                 </div>
 
                 {/* Skills Tags */}
@@ -105,7 +105,7 @@ export default function HomepageJobIntelligence() {
                   {job.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#FFFCF7] border border-[#E7E3F5] text-[#1B1535]"
+                      className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D]"
                     >
                       {skill}
                     </span>
@@ -114,14 +114,14 @@ export default function HomepageJobIntelligence() {
               </div>
 
               {/* Bottom Row: Actions */}
-              <div className="pt-4 border-t border-[#E7E3F5] flex items-center justify-between">
+              <div className="pt-4 border-t border-[#E6E1EC] flex items-center justify-between">
                 <span className="text-[11px] text-[#16A34A] font-mono flex items-center gap-1">
                   <CheckCircle2 size={12} className="text-[#16A34A]" />
                   Tailored resume ready
                 </span>
                 <Link
                   href="/interview"
-                  className="no-underline px-4 py-2 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-xs"
+                  className="no-underline px-4 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-xs"
                 >
                   <span>Prepare for Interview</span>
                   <ArrowRight size={12} />
@@ -135,9 +135,9 @@ export default function HomepageJobIntelligence() {
         <div className="mt-12 text-center">
           <Link
             href="/jobs"
-            className="no-underline inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#6941F5]/10 text-[#17143F] border border-[#E7E3F5] text-sm font-semibold tracking-tight transition-all shadow-xs"
+            className="no-underline inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC] text-sm font-semibold tracking-tight transition-all shadow-xs"
           >
-            <Briefcase size={16} className="text-[#17143F]" />
+            <Briefcase size={16} className="text-[#28252D]" />
             <span>Explore All Verified Roles & Market Trends</span>
             <ArrowRight size={15} />
           </Link>

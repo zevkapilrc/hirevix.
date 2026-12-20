@@ -1,9 +1,10 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import {
   Brain,
   Sparkles,
@@ -472,7 +473,7 @@ LIMIT 3;`
   // AI Interview Copilot State
   const [isCopilotOpen, setIsCopilotOpen] = useState(false);
   const [copilotMessages, setCopilotMessages] = useState<Array<{ sender: "user" | "copilot"; text: string }>>([
-    { sender: "copilot", text: `Hello! I am your Hyrevix Interview Intelligence Copilot for ${selectedJob.title} at ${selectedJob.company}. Ask me to quiz you on this job, explain complex trade-offs, or review your resume defense!` }
+    { sender: "copilot", text: `Hello! I am your Hirevix. Interview Intelligence Copilot for ${selectedJob.title} at ${selectedJob.company}. Ask me to quiz you on this job, explain complex trade-offs, or review your resume defense!` }
   ]);
   const [copilotInput, setCopilotInput] = useState("");
 
@@ -846,7 +847,7 @@ LIMIT 3;`
         feedback: fallbackEval.whatYouDidWell[0],
       },
     ]);
-    toast.success("Answer evaluated against Hyrevix rubric!");
+    toast.success("Answer evaluated against Hirevix. rubric!");
   };
 
   // Add Real Interview Reflection
@@ -899,9 +900,9 @@ LIMIT 3;`
 
   return (
     <div
-      className="dark bg-[#0F0B0C] text-[#FFFCF7] min-h-screen flex flex-col font-sans selection:bg-[#6941F5] selection:text-white pb-20 relative overflow-hidden"
+      className="dark bg-[#0F0B0C] text-white min-h-screen flex flex-col font-sans selection:bg-[#5F4A8B] selection:text-white pb-20 relative overflow-hidden"
       style={{
-        background: "radial-gradient(ellipse at 50% 0%, #0B1D33 0%, #0F0B0C 68%)",
+        background: "radial-gradient(ellipse at 50% 0%, #28252D 0%, #0F0B0C 68%)",
       }}
     >
       {/* Subtle Ambient Plum Glows */}
@@ -921,7 +922,7 @@ LIMIT 3;`
       />
       
       {/* ── STICKY TARGET JOB BAR (Req 3, 60) ── */}
-      <header className="w-full bg-[#0F0B0C]/95 backdrop-blur-md border-b border-white/10 sticky top-0 z-40 shadow-lg">
+      <header className="w-full bg-[#0F0B0C]/95  border-b border-white/10 sticky top-0 z-40 shadow-lg">
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           
           {/* Left: Selected Job Title & Target Details */}
@@ -929,18 +930,18 @@ LIMIT 3;`
             <div
               className="w-10 h-10 rounded-2xl text-white flex items-center justify-center font-bold text-sm shadow-md shadow-[#0F0B0C]/80 shrink-0 border border-white/15"
               style={{
-                background: "linear-gradient(135deg, #0B1D33 0%, #102844 100%)",
+                background: "linear-gradient(135deg, #28252D 0%, #000000 100%)",
               }}
             >
               {selectedJob.company.charAt(0)}
             </div>
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#E7E3F5] tracking-wider">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#E6E1EC] tracking-wider">
                   INTERVIEW WAR ROOM
                 </span>
                 <span className="text-white/30">·</span>
-                <span className="text-xs font-semibold text-[#FFFCF7]/90">{selectedJob.company}</span>
+                <span className="text-xs font-semibold text-white/90">{selectedJob.company}</span>
               </div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-extrabold text-white tracking-tight leading-tight">
@@ -948,12 +949,12 @@ LIMIT 3;`
                 </h1>
                 <button
                   onClick={() => setIsChooseJobModalOpen(true)}
-                  className="text-xs font-bold text-[#E7E3F5] hover:text-white hover:underline flex items-center gap-0.5 ml-1 transition-colors"
+                  className="text-xs font-bold text-[#E6E1EC] hover:text-white hover:underline flex items-center gap-0.5 ml-1 transition-colors"
                 >
                   [Switch Target]
                 </button>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-[#E7E3F5]/80 mt-0.5">
+              <div className="flex items-center gap-2 text-[11px] text-[#E6E1EC]/80 mt-0.5">
                 <span>{selectedJob.location}</span>
                 <span>•</span>
                 <span>{selectedJob.workMode}</span>
@@ -967,7 +968,7 @@ LIMIT 3;`
           <div className="flex items-center gap-4 sm:gap-6 self-end sm:self-center">
             {/* Profile Alignment */}
             <div className="flex flex-col items-end">
-              <span className="text-[10px] font-mono text-[#E7E3F5]/80 uppercase font-bold">Profile Alignment</span>
+              <span className="text-[10px] font-mono text-[#E6E1EC]/80 uppercase font-bold">Profile Alignment</span>
               <div className="flex items-baseline gap-1">
                 <span className="text-sm font-mono font-extrabold text-[#2F6B57]">{selectedJob.profileAlignment}%</span>
                 <span className="text-[10px] text-[#2F6B57] font-semibold">Matched</span>
@@ -976,9 +977,9 @@ LIMIT 3;`
 
             {/* Interview Readiness */}
             <div className="flex flex-col items-end">
-              <span className="text-[10px] font-mono text-[#E7E3F5]/80 uppercase font-bold">Interview Readiness</span>
+              <span className="text-[10px] font-mono text-[#E6E1EC]/80 uppercase font-bold">Interview Readiness</span>
               <div className="flex items-baseline gap-1">
-                <span className="text-sm font-mono font-extrabold text-[#E7E3F5]">{selectedJob.interviewPrepScore}%</span>
+                <span className="text-sm font-mono font-extrabold text-[#E6E1EC]">{selectedJob.interviewPrepScore}%</span>
                 <span className="text-[10px] text-[#B7791F] font-semibold">In Progress</span>
               </div>
             </div>
@@ -988,7 +989,7 @@ LIMIT 3;`
               onClick={() => setActiveTab("mock_interview")}
               className="px-4 py-2 rounded-xl text-white text-xs font-bold transition-all shadow-md shadow-[#0F0B0C]/80 hover:brightness-110 flex items-center gap-1.5 border border-white/15 cursor-pointer"
               style={{
-                background: "linear-gradient(135deg, #0B1D33 0%, #102844 100%)",
+                background: "linear-gradient(135deg, #28252D 0%, #000000 100%)",
               }}
             >
               <Play size={13} />
@@ -999,7 +1000,7 @@ LIMIT 3;`
       </header>
 
       {/* ── 10-STAGE COMMAND CENTER NAVIGATION TABS (Req 3) ── */}
-      <nav className="w-full bg-[#0F0B0C]/85 backdrop-blur-md border-b border-white/10 sticky top-[69px] z-30 overflow-x-auto scrollbar-none py-2 px-4 sm:px-6 lg:px-8">
+      <nav className="w-full bg-[#0F0B0C]/85  border-b border-white/10 sticky top-[69px] z-30 overflow-x-auto scrollbar-none py-2 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1720px] mx-auto flex items-center gap-1.5 min-w-max text-xs font-bold">
           {[
             { id: "command_center", label: "War Room Overview", badge: "Hub" },
@@ -1023,18 +1024,18 @@ LIMIT 3;`
                 className={`px-3 py-1.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
                   isActive
                     ? "text-white font-semibold shadow-md shadow-[#0F0B0C]/80 border border-white/20"
-                    : "bg-[#0B1D33]/70 border border-white/10 text-[#FFFCF7]/75 hover:border-white/25 hover:text-white"
+                    : "bg-[#28252D]/70 border border-white/10 text-white/75 hover:border-white/25 hover:text-white"
                 }`}
                 style={
                   isActive
-                    ? { background: "linear-gradient(135deg, #0B1D33 0%, #102844 100%)" }
+                    ? { background: "linear-gradient(135deg, #28252D 0%, #000000 100%)" }
                     : {}
                 }
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[9px] font-mono px-1.5 py-0.2 rounded-full ${
-                    isActive ? "bg-white/20 text-white" : "bg-black/30 text-[#E7E3F5]"
+                    isActive ? "bg-[#5F4A8B] text-white" : "bg-black/30 text-[#E6E1EC]"
                   }`}
                 >
                   {tab.badge}
@@ -1082,7 +1083,7 @@ LIMIT 3;`
                 </h1>
 
                 <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                  Hyrevix has reverse-engineered this exact {selectedJob.title} requisition at {selectedJob.company}. Follow the 10 stages below to build, practice, and verify your interview readiness.
+                  Hirevix. has reverse-engineered this exact {selectedJob.title} requisition at {selectedJob.company}. Follow the 10 stages below to build, practice, and verify your interview readiness.
                 </p>
 
                 {/* Accelerated Mode Quick Selector (Req 12, 13, 14) */}
@@ -1272,7 +1273,7 @@ LIMIT 3;`
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setActiveTab("learn_hub")}
-                    className="px-3.5 py-1.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:bg-white"
+                    className="px-3.5 py-1.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:bg-[#FFFFFF]"
                   >
                     View Resource Hub →
                   </button>
@@ -1314,7 +1315,7 @@ LIMIT 3;`
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => setActiveTab("learn_hub")}
-                          className="px-2.5 py-1 rounded-lg bg-white border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
+                          className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--brand-primary)]"
                         >
                           Learn
                         </button>
@@ -1389,7 +1390,7 @@ LIMIT 3;`
                     </span>
                     <span className="text-xs text-[var(--text-muted)]">Job Interview Graph</span>
                   </div>
-                  <h3 className="text-lg font-bold text-[var(--text-primary)]">HOW HYREVIX PREPARES YOU</h3>
+                  <h3 className="text-lg font-bold text-[var(--text-primary)]">HOW Hirevix. PREPARES YOU</h3>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     Interactive path from job requisition to verified candidate readiness.
                   </p>
@@ -1781,7 +1782,7 @@ LIMIT 3;`
                 },
                 {
                   title: "Production Docker & Kubernetes Interview Cheat Sheet",
-                  provider: "Hyrevix Curated Technical Library",
+                  provider: "Hirevix. Curated Technical Library",
                   type: "Cheat Sheet",
                   freeStatus: "FREE",
                   duration: "10 min",
@@ -1914,7 +1915,7 @@ LIMIT 3;`
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="bg-[var(--surface-subtle)] p-5 rounded-2xl border border-[var(--border)] flex flex-col gap-3 text-xs text-[var(--text-secondary)]">
                   <h3 className="text-base font-bold text-[var(--text-primary)]">{codingProblem.title}</h3>
-                  <p>Given an array of integers <code className="bg-white px-1.5 py-0.5 rounded border border-[var(--border)]">nums</code> and an integer <code className="bg-white px-1.5 py-0.5 rounded border border-[var(--border)]">target</code>, return indices of the two numbers such that they add up to <code className="bg-white px-1.5 py-0.5 rounded border border-[var(--border)]">target</code>.</p>
+                  <p>Given an array of integers <code className="bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[var(--border)]">nums</code> and an integer <code className="bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[var(--border)]">target</code>, return indices of the two numbers such that they add up to <code className="bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[var(--border)]">target</code>.</p>
                   <div className="bg-[var(--surface)] p-3 rounded-xl border border-[var(--border)]">
                     <strong className="text-[var(--text-primary)] block mb-1">Constraints:</strong>
                     <ul className="list-disc pl-4 space-y-0.5">
@@ -2017,7 +2018,7 @@ LIMIT 3;`
                     <h3 className="text-base font-bold text-[var(--text-primary)]">Architect: High-Throughput Inference Service</h3>
                     <p className="text-[var(--text-secondary)]">Design a microservice handling 5,000 QPS with sub-50ms p99 latency.</p>
                   </div>
-                  <span className="text-xs font-mono font-bold bg-white px-3 py-1 rounded-lg border border-[var(--border)]">
+                  <span className="text-xs font-mono font-bold bg-[#FFFFFF] px-3 py-1 rounded-lg border border-[var(--border)]">
                     Status: Verified Topology
                   </span>
                 </div>
@@ -2052,7 +2053,7 @@ LIMIT 3;`
                     onClick={() => {
                       toast.success("Loaded verified milestone from your resume!");
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-white border border-[var(--border)] text-xs font-bold text-[var(--brand-primary)]"
+                    className="px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[var(--border)] text-xs font-bold text-[var(--brand-primary)]"
                   >
                     [Use Resume Evidence]
                   </button>
@@ -2065,7 +2066,7 @@ LIMIT 3;`
                       rows={2}
                       value={starStory.situation}
                       onChange={(e) => setStarStory({ ...starStory, situation: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-white text-xs text-[var(--text-primary)]"
+                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-[#FFFFFF] text-xs text-[var(--text-primary)]"
                     />
                   </div>
                   <div>
@@ -2074,7 +2075,7 @@ LIMIT 3;`
                       rows={2}
                       value={starStory.task}
                       onChange={(e) => setStarStory({ ...starStory, task: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-white text-xs text-[var(--text-primary)]"
+                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-[#FFFFFF] text-xs text-[var(--text-primary)]"
                     />
                   </div>
                   <div>
@@ -2083,7 +2084,7 @@ LIMIT 3;`
                       rows={2}
                       value={starStory.action}
                       onChange={(e) => setStarStory({ ...starStory, action: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-white text-xs text-[var(--text-primary)]"
+                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-[#FFFFFF] text-xs text-[var(--text-primary)]"
                     />
                   </div>
                   <div>
@@ -2092,7 +2093,7 @@ LIMIT 3;`
                       rows={2}
                       value={starStory.result}
                       onChange={(e) => setStarStory({ ...starStory, result: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-white text-xs text-[var(--text-primary)]"
+                      className="w-full p-2.5 rounded-xl border border-[var(--border)] bg-[#FFFFFF] text-xs text-[var(--text-primary)]"
                     />
                   </div>
                 </div>
@@ -2110,7 +2111,7 @@ LIMIT 3;`
                         key={d}
                         onClick={() => setPitchDuration(d)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                          pitchDuration === d ? "bg-[var(--brand-primary)] text-white" : "bg-white border border-[var(--border)] text-[var(--text-muted)]"
+                          pitchDuration === d ? "bg-[var(--brand-primary)] text-white" : "bg-[#FFFFFF] border border-[var(--border)] text-[var(--text-muted)]"
                         }`}
                       >
                         {d}
@@ -2119,7 +2120,7 @@ LIMIT 3;`
                   </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-xl border border-[var(--border)] text-xs text-[var(--text-primary)] leading-relaxed">
+                <div className="bg-[#FFFFFF] p-4 rounded-xl border border-[var(--border)] text-xs text-[var(--text-primary)] leading-relaxed">
                   &ldquo;I am a software engineer with verified experience building scalable distributed systems and AI inference pipelines. Most recently, I architected an asynchronous data processing pipeline using FastAPI, Kafka, and Redis, successfully dropping p99 latency to 38ms. I am particularly excited about {selectedJob.company}&apos;s mission in {selectedJob.industry} because it allows me to directly apply my containerization and low-latency API background to accelerate your enterprise infrastructure.&rdquo;
                 </div>
               </div>
@@ -2140,7 +2141,7 @@ LIMIT 3;`
                 {/* Flip Card */}
                 <div
                   onClick={() => setIsFlashcardFlipped(!isFlashcardFlipped)}
-                  className="w-full max-w-lg min-h-[160px] bg-white border border-[var(--border)] rounded-2xl p-6 shadow-xs flex flex-col justify-center items-center text-center cursor-pointer hover:border-[var(--brand-primary)] transition-all"
+                  className="w-full max-w-lg min-h-[160px] bg-[#FFFFFF] border border-[var(--border)] rounded-2xl p-6 shadow-xs flex flex-col justify-center items-center text-center cursor-pointer hover:border-[var(--brand-primary)] transition-all"
                 >
                   <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase mb-2">
                     {isFlashcardFlipped ? "Answer" : "Question (Click to flip)"}
@@ -2158,7 +2159,7 @@ LIMIT 3;`
                       setIsFlashcardFlipped(false);
                       setCurrentFlashcardIdx((prev) => (prev > 0 ? prev - 1 : flashcardDeck.length - 1));
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white font-bold"
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[#FFFFFF] font-bold"
                   >
                     Previous
                   </button>
@@ -2270,7 +2271,7 @@ LIMIT 3;`
                 </div>
 
                 {isVoiceActive ? (
-                  <div className="bg-white p-5 rounded-2xl border border-[var(--border)] flex flex-col items-center gap-3">
+                  <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[var(--border)] flex flex-col items-center gap-3">
                     <canvas ref={canvasRef} width={400} height={50} className="w-full max-w-md h-14 bg-[var(--surface-subtle)] rounded-xl" />
                     <button
                       onClick={toggleRecording}
@@ -2290,14 +2291,14 @@ LIMIT 3;`
                     value={mockAnswerText}
                     onChange={(e) => setMockAnswerText(e.target.value)}
                     placeholder="Type your structured answer here. Include context, technical choices, and measurable results..."
-                    className="w-full p-4 rounded-2xl border border-[var(--border)] bg-white text-xs text-[var(--text-primary)] focus:outline-hidden focus:ring-1 focus:ring-[var(--brand-primary)] leading-relaxed"
+                    className="w-full p-4 rounded-2xl border border-[var(--border)] bg-[#FFFFFF] text-xs text-[var(--text-primary)] focus:outline-hidden focus:ring-1 focus:ring-[var(--brand-primary)] leading-relaxed"
                   />
                 )}
               </div>
 
               {/* Evaluation Breakdown Box */}
               {mockEvaluation && (
-                <div className="bg-white p-5 rounded-2xl border border-[var(--border)] flex flex-col gap-3">
+                <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[var(--border)] flex flex-col gap-3">
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
                     <span className="text-xs font-mono font-bold uppercase text-[var(--success)] bg-[var(--success-soft)] px-2 py-0.5 rounded-md">
                       AI Answer Evaluation
@@ -2656,10 +2657,16 @@ LIMIT 3;`
                   "Company mission & 'Why this company?' pitch fresh in mind",
                   "Glass of water ready beside workstation"
                 ].map((item, idx) => (
-                  <label key={idx} className="flex items-center gap-2 p-2.5 bg-white rounded-xl border border-[var(--border)] cursor-pointer">
-                    <input type="checkbox" defaultChecked className="rounded text-[var(--success)]" />
-                    <span className="text-[var(--text-primary)] text-[11px] font-medium">{item}</span>
-                  </label>
+                  <div key={idx} className="flex items-center gap-2 p-2.5 bg-[#FFFFFF] rounded-xl border border-[var(--border)]">
+                    <Checkbox
+                      defaultChecked
+                      label={
+                        <span className="text-[var(--text-primary)] text-[11px] font-medium">
+                          {item}
+                        </span>
+                      }
+                    />
+                  </div>
                 ))}
               </div>
             </div>
@@ -2693,7 +2700,7 @@ LIMIT 3;`
 
       {/* ── MODAL 1: CHOOSE OR SWITCH TARGET JOB ── */}
       {isChooseJobModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
           <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 max-w-xl w-full border border-[var(--border)] shadow-xl flex flex-col gap-5 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div>
@@ -2718,7 +2725,7 @@ LIMIT 3;`
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
                     selectedJob.id === j.id
                       ? "border-[var(--brand-primary)] bg-[var(--surface-subtle)] ring-1 ring-[var(--brand-primary)]"
-                      : "border-[var(--border)] bg-white hover:border-[var(--color-navy)]"
+                      : "border-[var(--border)] bg-[#FFFFFF] hover:border-[var(--color-navy)]"
                   }`}
                 >
                   <div>
@@ -2779,7 +2786,7 @@ LIMIT 3;`
 
       {/* ── MODAL 2: LOG REAL INTERVIEW REFLECTION ── */}
       {isAddRealInterviewModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/40  flex items-center justify-center p-4">
           <div className="bg-[var(--surface)] rounded-3xl p-6 sm:p-8 max-w-md w-full border border-[var(--border)] shadow-xl flex flex-col gap-4">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <h3 className="text-base font-bold text-[var(--text-primary)]">Log Real Interview Question</h3>
@@ -2789,7 +2796,7 @@ LIMIT 3;`
             </div>
 
             <p className="text-xs text-[var(--text-secondary)]">
-              Hyrevix will convert questions asked in real interviews into targeted future practice topics.
+              Hirevix. will convert questions asked in real interviews into targeted future practice topics.
             </p>
 
             <div className="space-y-2 text-xs">

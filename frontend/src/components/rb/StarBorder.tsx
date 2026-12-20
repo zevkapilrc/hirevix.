@@ -24,14 +24,14 @@ export function StarBorder({
       <div
         className="absolute inset-[-100%] pointer-events-none animate-[spin_5s_linear_infinite] opacity-75 group-hover:opacity-100 transition-opacity"
         style={{
-          background: `conic-gradient(from 0deg, transparent 0%, transparent 65%, ${color} 85%, #E7E3F5 95%, transparent 100%)`,
+          background: `conic-gradient(from 0deg, transparent 0%, transparent 65%, ${color} 85%, #E6E1EC 95%, transparent 100%)`,
           animationDuration: speed,
         }}
         aria-hidden="true"
       />
 
       {/* ── Content Container (Masks inner area) ── */}
-      <div className="relative rounded-[14px] bg-[#FFFCF7] h-full w-full z-10">
+      <div className="relative rounded-[14px] bg-[#FFFFFF] h-full w-full z-10">
         {children}
       </div>
     </div>

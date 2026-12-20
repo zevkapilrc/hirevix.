@@ -32,7 +32,7 @@ export default function HirevixBadge({
     case "brand":
       return (
         <span
-          className={`inline-flex items-center gap-1.5 rounded border border-[#E5E7EB] bg-[#F4F7FC] px-2 py-0.5 text-xs font-medium text-[#111827] ${className}`}
+          className={`inline-flex items-center gap-1.5 rounded border border-[#E6E1EC] bg-[#F4F7FC] px-2 py-0.5 text-xs font-medium text-[#28252D] ${className}`}
         >
           <span>{label || "Career Intelligence"}</span>
         </span>
@@ -64,7 +64,7 @@ export default function HirevixBadge({
     case "analytics":
       return (
         <span
-          className={`inline-flex items-center gap-1.5 rounded border border-[#E5E7EB] bg-[#F3F4F6] px-2 py-0.5 text-xs font-medium text-[#111827] ${className}`}
+          className={`inline-flex items-center gap-1.5 rounded border border-[#E6E1EC] bg-[#F3F4F6] px-2 py-0.5 text-xs font-medium text-[#28252D] ${className}`}
         >
           <span>{label || "Intelligence"}</span>
         </span>
@@ -92,7 +92,7 @@ export default function HirevixBadge({
     default:
       return (
         <span
-          className={`inline-flex items-center gap-1 rounded border border-[#E5E7EB] bg-[#FFFFFF] px-2 py-0.5 text-xs font-medium text-[#6B7280] ${className}`}
+          className={`inline-flex items-center gap-1 rounded border border-[#E6E1EC] bg-[#FFFFFF] px-2 py-0.5 text-xs font-medium text-[#7E778B] ${className}`}
         >
           <span>{label}</span>
         </span>

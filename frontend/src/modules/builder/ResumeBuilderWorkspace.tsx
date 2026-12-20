@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
@@ -159,7 +159,7 @@ export function ResumeBuilderWorkspace() {
               <td style="font-size: 10pt; color: #626262; font-style: italic; text-align: right;">${exp.startDate} – ${exp.current ? "Present" : exp.endDate}</td>
             </tr>
             <tr>
-              <td style="font-size: 10.5pt; font-weight: 600; color: #0F172A; text-align: left;">${exp.company}</td>
+              <td style="font-size: 10.5pt; font-weight: 600; color: #000000; text-align: left;">${exp.company}</td>
               <td style="font-size: 10pt; color: #626262; text-align: right;">${exp.location || ""}</td>
             </tr>
           </table>
@@ -179,7 +179,7 @@ export function ResumeBuilderWorkspace() {
               <td style="font-size: 10pt; color: #626262; font-style: italic; text-align: right;">${edu.startDate} – ${edu.endDate}</td>
             </tr>
             <tr>
-              <td style="font-size: 10pt; color: #102844; font-weight: 600;">${edu.institution}${edu.location ? ` – ${edu.location}` : ""}</td>
+              <td style="font-size: 10pt; color: #000000; font-weight: 600;">${edu.institution}${edu.location ? ` – ${edu.location}` : ""}</td>
               <td style="font-size: 10pt; color: #626262; text-align: right;">${edu.grade ? `Grade: ${edu.grade}` : ""}</td>
             </tr>
           </table>
@@ -220,10 +220,10 @@ export function ResumeBuilderWorkspace() {
       <style>
         @page { size: A4; margin: 0.75in; }
         body { font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #171717; line-height: 1.35; margin: 0; padding: 0; }
-        h1 { font-size: 22pt; color: #0B1220; margin: 0 0 2pt 0; font-weight: bold; letter-spacing: 0.5pt; }
-        .title { font-size: 12pt; color: #102844; font-weight: 600; margin-bottom: 4pt; }
-        .contact { font-size: 9.5pt; color: #555555; margin-bottom: 12pt; border-bottom: 1pt solid #E7E3F5; padding-bottom: 6pt; }
-        h2 { font-size: 12pt; color: #0B1220; border-bottom: 1.5pt solid #102844; margin-top: 12pt; margin-bottom: 6pt; text-transform: uppercase; letter-spacing: 0.8pt; padding-bottom: 2pt; font-weight: bold; }
+        h1 { font-size: 22pt; color: #000000; margin: 0 0 2pt 0; font-weight: bold; letter-spacing: 0.5pt; }
+        .title { font-size: 12pt; color: #000000; font-weight: 600; margin-bottom: 4pt; }
+        .contact { font-size: 9.5pt; color: #555555; margin-bottom: 12pt; border-bottom: 1pt solid #E6E1EC; padding-bottom: 6pt; }
+        h2 { font-size: 12pt; color: #000000; border-bottom: 1.5pt solid #000000; margin-top: 12pt; margin-bottom: 6pt; text-transform: uppercase; letter-spacing: 0.8pt; padding-bottom: 2pt; font-weight: bold; }
         p { margin: 3pt 0 6pt 0; }
       </style>
     </head>
@@ -311,7 +311,7 @@ ${skillsText}
   // JSON Export
   const handleExportJSON = () => {
     const exportPayload = {
-      version: "Hyrevix-4.0",
+      version: "Hirevix.-4.0",
       exportedAt: new Date().toISOString(),
       metadata: {
         title: docTitle,
@@ -390,7 +390,7 @@ ${skillsText}
           />
         </div>
 
-        {/* RIGHT PANEL: Hyrevix AI Copilot & ATS Evaluation */}
+        {/* RIGHT PANEL: Hirevix. AI Copilot & ATS Evaluation */}
         {/* Responsive containment: Cannot overflow right side of the screen */}
         <div
           className={`h-full ${

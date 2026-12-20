@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useModalScrollLock } from "../hooks/useModalScrollLock";
 import {
@@ -17,12 +17,19 @@ import {
   MousePointerClick,
   Plus,
   EyeOff,
+  Sparkles,
+  FileCheck2,
+  Minimize2,
+  Undo2,
+  CheckCircle2,
+  Info,
 } from "lucide-react";
 import {
   useTemplateEngineStore,
   DEFAULT_LEFT_SECTIONS,
   DEFAULT_RIGHT_SECTIONS,
 } from "@/src/modules/templates/store/useTemplateEngineStore";
+import { findResumeTemplateById } from "@/src/modules/templates/registry/template-registry";
 import {
   hasSummary,
   hasExperience,
@@ -46,6 +53,14 @@ import {
   ResumeData,
 } from "@/src/modules/templates/types/template-types";
 import { CANONICAL_SECTION_METAS } from "./SectionNavRail";
+import {
+  ArrangeExecutionResult,
+  ArrangeLayoutConfigSnapshot,
+  ArrangeMode,
+  classifyCandidateProfile,
+  computeArrangePlan,
+  measureLiveResumeSheet,
+} from "../layoutArrangeEngine";
 
 interface RearrangeSectionsModalProps {
   isOpen: boolean;
@@ -54,6 +69,7 @@ interface RearrangeSectionsModalProps {
   onReorder: (newOrder: string[]) => void;
   hiddenSections: string[];
   onToggleVisibility: (sectionKey: string) => void;
+  onBeforeArrangeCommit?: () => void;
   onEnableOnSheetRearrange?: () => void;
 }
 
@@ -189,16 +205,26 @@ export function RearrangeSectionsModal({
   hiddenSections,
   onToggleVisibility,
   onReorder,
+  onBeforeArrangeCommit,
   onEnableOnSheetRearrange,
 }: RearrangeSectionsModalProps) {
   const {
     resumeData,
     templateId,
     spacing,
+    setSpacing,
+    spacingLevel,
+    setSpacingLevel,
     margins,
-    fontSize,
+    setMargins,
     marginLevel,
+    setMarginLevel,
     lineHeightLevel,
+    setLineHeightLevel,
+    paragraphSpacing,
+    setParagraphSpacing,
+    fontSize,
+    setFontSize,
     leftSections,
     rightSections,
     columnLayout,
@@ -218,18 +244,39 @@ export function RearrangeSectionsModal({
   } | null>(null);
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
   const [dragOverCol, setDragOverCol] = useState<"left" | "right" | null>(null);
+  const [arrangeResult, setArrangeResult] = useState<ArrangeExecutionResult | null>(null);
+  const [previousLayoutSnapshot, setPreviousLayoutSnapshot] =
+    useState<ArrangeLayoutConfigSnapshot | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
   useModalScrollLock(isOpen, onClose, overlayRef);
+
+  const tplMeta = useMemo(() => findResumeTemplateById(templateId), [templateId]);
+  const supportedLayouts = tplMeta?.supportedColumnLayouts || [
+    "single",
+    "two-col-left",
+    "two-col-balanced",
+    "two-col-right",
+  ];
+  const candidateProfile = useMemo(() => classifyCandidateProfile(resumeData), [resumeData]);
+
+  // Reset comparison panel freshly on modal open
+  useEffect(() => {
+    if (isOpen) {
+      setArrangeResult(null);
+      setPreviousLayoutSnapshot(null);
+    }
+  }, [isOpen]);
 
   const totalPages = useMemo(() => {
     const pages = paginateResumeData(resumeData, templateId, spacing, margins, {
       fontSize,
       marginLevel,
       lineHeightLevel,
+      paragraphSpacing,
     });
     return Math.max(1, pages.length || (shouldPaginateResume(resumeData) ? 2 : 1));
-  }, [resumeData, templateId, spacing, margins, fontSize, marginLevel, lineHeightLevel]);
+  }, [resumeData, templateId, spacing, margins, fontSize, marginLevel, lineHeightLevel, paragraphSpacing]);
 
   if (!isOpen) return null;
 
@@ -245,7 +292,82 @@ export function RearrangeSectionsModal({
     ]);
   };
 
-  // Active populated + unhidden sections shown inside the A4 wireframe
+  const applyLayoutConfigSnapshot = (cfg: ArrangeLayoutConfigSnapshot) => {
+    setSpacing(cfg.spacing);
+    setSpacingLevel(cfg.spacingLevel);
+    setMargins(cfg.margins);
+    setMarginLevel(cfg.marginLevel);
+    setLineHeightLevel(cfg.lineHeightLevel);
+    setParagraphSpacing(cfg.paragraphSpacing);
+    setFontSize(cfg.fontSize);
+    setColumnLayout(cfg.columnLayout);
+    setLeftSections(cfg.leftSections);
+    setRightSections(cfg.rightSections);
+    syncSectionOrder(cfg.leftSections, cfg.rightSections);
+  };
+
+  const handleRunArrangeMode = (mode: ArrangeMode) => {
+    onBeforeArrangeCommit?.();
+    const currentSnapshot: ArrangeLayoutConfigSnapshot = {
+      spacing,
+      spacingLevel,
+      margins,
+      marginLevel,
+      lineHeightLevel,
+      paragraphSpacing,
+      fontSize,
+      columnLayout,
+      leftSections: [...leftSections],
+      rightSections: [...rightSections],
+    };
+
+    if (!previousLayoutSnapshot) {
+      setPreviousLayoutSnapshot(currentSnapshot);
+    }
+
+    const domMeasurement = measureLiveResumeSheet();
+    const plan = computeArrangePlan({
+      mode,
+      resumeData,
+      templateId,
+      currentConfig: currentSnapshot,
+      domMeasurement,
+    });
+
+    applyLayoutConfigSnapshot(plan.nextConfig);
+
+    // Re-measure live rendered DOM on next frame so comparison reflects actual pixels too
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        const afterDom = measureLiveResumeSheet();
+        const actualAfterPages = Math.max(1, afterDom.pageCountRendered);
+        const isOnePage = actualAfterPages === 1;
+        setArrangeResult({
+          ...plan,
+          fittedOnOnePage: isOnePage,
+          usedTwoPageException: actualAfterPages > 1,
+          comparison: {
+            ...plan.comparison,
+            afterPages: actualAfterPages,
+            afterFillPct: afterDom.fillPercent,
+            afterOverflowPx: afterDom.overflowPx <= 20 ? 0 : afterDom.overflowPx,
+          },
+          validation: {
+            ...plan.validation,
+            noClippedText: !afterDom.horizontalClip,
+          },
+        });
+      }, 120);
+    });
+  };
+
+  const handleRestorePrevious = () => {
+    if (!previousLayoutSnapshot) return;
+    applyLayoutConfigSnapshot(previousLayoutSnapshot);
+    setArrangeResult(null);
+    setPreviousLayoutSnapshot(null);
+  };
+
   const filterVisiblePopulated = (keys: string[]) =>
     keys.filter((k) => {
       const visKey = getVisibilityKey(k);
@@ -255,7 +377,6 @@ export function RearrangeSectionsModal({
 
   const visibleLeft = filterVisiblePopulated(leftSections);
   const visibleRight = filterVisiblePopulated(rightSections);
-
   const singleList = [...visibleLeft, ...visibleRight];
 
   const handleDropOnCard = (
@@ -270,6 +391,7 @@ export function RearrangeSectionsModal({
       return;
     }
 
+    onBeforeArrangeCommit?.();
     if (dragState.column === targetCol) {
       reorderSectionInColumn(targetCol, dragState.index, targetIndexInStore);
       const list = [...(targetCol === "left" ? leftSections : rightSections)];
@@ -296,6 +418,7 @@ export function RearrangeSectionsModal({
     setDragOverKey(null);
     setDragOverCol(null);
     if (!dragState) return;
+    onBeforeArrangeCommit?.();
     moveSectionBetweenColumns(dragState.sectionKey, targetCol);
     const nextLeft = leftSections.filter((k) => k !== dragState.sectionKey);
     const nextRight = rightSections.filter((k) => k !== dragState.sectionKey);
@@ -312,6 +435,7 @@ export function RearrangeSectionsModal({
     const targetVisIdx = visIdx + delta;
     if (visIdx < 0 || targetVisIdx < 0 || targetVisIdx >= visibleArr.length) return;
 
+    onBeforeArrangeCommit?.();
     const neighborKey = visibleArr[targetVisIdx];
     const storeCol = isSingle
       ? leftSections.includes(neighborKey)
@@ -320,7 +444,6 @@ export function RearrangeSectionsModal({
       : col;
 
     if (isSingle && col !== storeCol) {
-      // Crossed boundary between stored leftSections and rightSections while in single mode
       const targetList = storeCol === "left" ? leftSections : rightSections;
       const toIdx = targetList.indexOf(neighborKey);
       moveSectionBetweenColumns(secKey, storeCol, toIdx >= 0 ? toIdx : targetList.length);
@@ -348,6 +471,7 @@ export function RearrangeSectionsModal({
   };
 
   const handleQuickSwapColumn = (secKey: string, currentCol: "left" | "right") => {
+    onBeforeArrangeCommit?.();
     const targetCol = currentCol === "left" ? "right" : "left";
     moveSectionBetweenColumns(secKey, targetCol);
     const nextLeft = leftSections.filter((k) => k !== secKey);
@@ -358,6 +482,7 @@ export function RearrangeSectionsModal({
   };
 
   const handleSwapAllColumns = () => {
+    onBeforeArrangeCommit?.();
     const nextLeft = [...rightSections];
     const nextRight = [...leftSections];
     setLeftSections(nextLeft);
@@ -365,52 +490,6 @@ export function RearrangeSectionsModal({
     syncSectionOrder(nextLeft, nextRight);
   };
 
-  const handleAutoBalanceColumns = () => {
-    const allKeys = Array.from(new Set([...leftSections, ...rightSections]));
-    const activeKeys = allKeys.filter((k) => {
-      const visKey = getVisibilityKey(k);
-      return !hiddenSections.includes(k) && !hiddenSections.includes(visKey) && getSectionStats(k, resumeData).hasData;
-    });
-    const inactiveKeys = allKeys.filter((k) => !activeKeys.includes(k));
-
-    // Greedy two-bucket weight balancer
-    const nextLeft: string[] = [];
-    const nextRight: string[] = [];
-    let leftWeight = 0;
-    let rightWeight = 0;
-
-    // Keep summary & experience in primary column first
-    for (const k of activeKeys) {
-      const w = getSectionStats(k, resumeData).weight;
-      if (k === "summary" || k === "experience") {
-        nextLeft.push(k);
-        leftWeight += w;
-      } else if (leftWeight <= rightWeight + 1) {
-        nextLeft.push(k);
-        leftWeight += w;
-      } else {
-        nextRight.push(k);
-        rightWeight += w;
-      }
-    }
-
-    // Preserve remaining inactive defaults in right/left
-    inactiveKeys.forEach((k) => {
-      if (DEFAULT_RIGHT_SECTIONS.includes(k)) nextRight.push(k);
-      else nextLeft.push(k);
-    });
-
-    setLeftSections(nextLeft);
-    setRightSections(nextRight);
-    syncSectionOrder(nextLeft, nextRight);
-  };
-
-  const handleReset = () => {
-    resetSectionPlacement();
-    syncSectionOrder([...DEFAULT_LEFT_SECTIONS], [...DEFAULT_RIGHT_SECTIONS]);
-  };
-
-  // Hidden sections (user explicitly hid them)
   const hiddenList = Array.from(new Set([...leftSections, ...rightSections])).filter((k) => {
     const visKey = getVisibilityKey(k);
     return (
@@ -430,21 +509,19 @@ export function RearrangeSectionsModal({
     const isActive = selectedKey === secKey;
     const isDragSource = dragState?.sectionKey === secKey;
     const isHovered = dragOverKey === secKey && !isDragSource;
-    const visKey = getVisibilityKey(secKey);
 
     const storeList = col === "left" ? leftSections : rightSections;
     const actualIdx = storeList.indexOf(secKey);
     const visibleList = isSingle ? singleList : col === "left" ? visibleLeft : visibleRight;
     const visIdx = visibleList.indexOf(secKey);
 
-    // Proportional card height matching content weight smoothly
     const minHeightPx =
       stats.weight >= 5
-        ? 86
+        ? 82
         : stats.weight >= 3
-        ? 60
+        ? 56
         : stats.weight === 2
-        ? 42
+        ? 40
         : 34;
 
     return (
@@ -478,62 +555,33 @@ export function RearrangeSectionsModal({
         onDrop={(e: any) => {
           e.preventDefault();
           e.stopPropagation();
-          handleDropOnCard(col, actualIdx >= 0 ? actualIdx : 0, secKey);
+          handleDropOnCard(col, actualIdx >= 0 ? actualIdx : storeList.length, secKey);
         }}
         style={{ minHeight: `${minHeightPx}px` }}
-        className={`group relative rounded-md px-2 py-1.5 flex flex-col items-center justify-center cursor-grab active:cursor-grabbing select-none transition-colors ${
-          isDragSource ? "opacity-45 scale-[0.98]" : ""
-        } ${
-          isActive
-            ? "bg-[#6941F5] text-white shadow-md ring-2 ring-[#6941F5]/30"
-            : "bg-[#F1F5F9] hover:bg-[#E9E2FF]/70 text-[#17143F] border border-[#E2E8F0]"
+        className={`relative rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing transition-all select-none ${
+          isDragSource
+            ? "opacity-45 scale-[0.98] border-2 border-dashed border-[#5F4A8B] bg-[#F1F0EE]"
+            : isActive
+            ? "bg-[#5F4A8B] text-white shadow-[0_6px_16px_-4px_rgba(95,74,139,0.45)] ring-2 ring-[#5F4A8B]/25"
+            : isHovered
+            ? "bg-[#E8DFF0] text-[#28252D] border border-dashed border-[#5F4A8B]"
+            : "bg-[#F4F3F6] hover:bg-[#ECEAF2] text-[#28252D] border border-[#E6E1EC]"
         }`}
       >
-        {/* Insertion Bar Highlight when dragging over */}
-        {isHovered && (
-          <div className="absolute -top-1.5 left-1 right-1 h-1 rounded-full bg-[#6941F5] shadow-[0_0_8px_rgba(105,65,245,0.65)] pointer-events-none z-20" />
-        )}
-
-        <div className="w-full flex items-center justify-between gap-1">
-          <GripVertical
-            className={`w-3 h-3 shrink-0 ${
-              isActive ? "text-white/85" : "text-[#64748B]"
-            }`}
-          />
-
-          <span className="flex-1 min-w-0 text-[10.5px] sm:text-[11px] font-semibold leading-tight text-center">
-            {label}
-          </span>
-
-          <div className="flex items-center gap-0.5 shrink-0">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <GripVertical className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-white/80" : "text-[#7E778B]"}`} />
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold truncate leading-tight">{label}</div>
             {stats.countLabel && (
-              <span
-                className={`text-[8.5px] font-mono px-1.5 py-0.2 rounded-full leading-tight ${
-                  isActive ? "hidden sm:inline-block bg-white/20 text-white" : "bg-white text-[#64748B] border border-[#E2E8F0]"
-                }`}
-              >
+              <div className={`text-[9.5px] font-medium ${isActive ? "text-white/80" : "text-[#7E778B]"}`}>
                 {stats.countLabel}
-              </span>
-            )}
-            {isActive && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggleVisibility(visKey);
-                }}
-                className="p-0.5 text-white/85 hover:text-white bg-transparent border-none cursor-pointer leading-none rounded"
-                title={`Hide ${label}`}
-                aria-label={`Hide ${label}`}
-              >
-                <X className="w-3 h-3 stroke-[2.5]" />
-              </button>
+              </div>
             )}
           </div>
         </div>
 
         {isActive && (
-          <div className="flex items-center gap-1 mt-1">
+          <div className="flex items-center gap-0.5 shrink-0">
             <button
               type="button"
               disabled={visIdx <= 0}
@@ -585,35 +633,176 @@ export function RearrangeSectionsModal({
       aria-labelledby="rearrange-sections-title"
       data-lenis-prevent="true"
       onClick={onClose}
-      className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[70] flex items-center justify-center p-3 sm:p-4 overscroll-none"
+      className="fixed inset-0 bg-[#000000]/45 z-[70] flex items-center justify-center p-3 sm:p-4 overscroll-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full max-w-[640px] rounded-2xl shadow-2xl border border-[#E9E2FF] flex flex-col max-h-[92vh] overflow-hidden select-none relative"
+        className="bg-[#FFFFFF] w-full max-w-[700px] rounded-2xl shadow-2xl border border-[#E6E1EC] flex flex-col max-h-[92vh] overflow-hidden select-none relative"
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-[#64748B] hover:text-[#17143F] hover:bg-[#F0ECFF] transition-colors border-none bg-transparent cursor-pointer z-10"
+          className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-[#7E778B] hover:text-[#28252D] hover:bg-[#E8DFF0] transition-colors border-none bg-transparent cursor-pointer z-10"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* Modal Header */}
-        <div className="pt-5 pb-3 px-10 sm:px-12 text-center border-b border-[#F1F5F9]">
-          <h2
-            id="rearrange-sections-title"
-            className="text-[17px] sm:text-[19px] font-bold text-[#17143F] tracking-tight"
-          >
-            Hold &amp; Drag boxes to rearrange sections
-          </h2>
-          <p className="text-[11px] text-[#64748B] mt-0.5">
-            Changes sync live to your resume layout • Page {totalPages > 1 ? `1–${totalPages} of ${totalPages}` : "1 of 1"}
-          </p>
+        {/* Modal Header + 4 Auto Arrange Modes */}
+        <div className="pt-4 pb-3 px-5 sm:px-7 border-b border-[#E6E1EC] bg-[#FAF8FC] space-y-3">
+          <div className="text-center pr-6">
+            <h2
+              id="rearrange-sections-title"
+              className="text-[16px] sm:text-[18px] font-bold text-[#28252D] tracking-tight"
+            >
+              Intelligent One-Page Layout &amp; Section Arrange
+            </h2>
+            <p className="text-[11px] text-[#575163] mt-0.5">
+              A4 Target (210×297mm) · Page {totalPages > 1 ? `1–${totalPages} of ${totalPages}` : "1 of 1"} · Profile:{" "}
+              <span className="font-semibold capitalize text-[#5F4A8B]">{candidateProfile} Priority</span>
+            </p>
+          </div>
 
-          {/* Quick Layout & Smart Actions Strip */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+          {/* 4 Core Arrange Actions */}
+          <div
+            data-testid="arrange-modes-bar"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+          >
+            <button
+              type="button"
+              data-testid="arrange-mode-smart"
+              onClick={() => handleRunArrangeMode("smart")}
+              className="px-3 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer border-none"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#FEF8D4]" />
+              <span>Smart Arrange</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="arrange-mode-one-page"
+              onClick={() => handleRunArrangeMode("one_page")}
+              className="px-3 py-2 rounded-xl bg-[#FEF8D4] hover:bg-[#FCEEAE] text-[#49376F] border border-[#DFD18F] text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+            >
+              <Minimize2 className="w-3.5 h-3.5" />
+              <span>One-Page Fit</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="arrange-mode-balance"
+              onClick={() => handleRunArrangeMode("balance")}
+              className="px-3 py-2 rounded-xl bg-white hover:bg-[#F2ECF9] text-[#28252D] border border-[#DDD4E6] text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+            >
+              <Scale className="w-3.5 h-3.5 text-[#5F4A8B]" />
+              <span>Balance Layout</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="arrange-mode-reset"
+              onClick={() => handleRunArrangeMode("reset")}
+              className="px-3 py-2 rounded-xl bg-white hover:bg-[#FAF8FC] text-[#575163] border border-[#E6E1EC] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset Layout</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Body */}
+        <div
+          data-lenis-prevent="true"
+          className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 bg-[#FAF9FB] flex flex-col items-center space-y-4"
+        >
+          {/* Before vs After Comparison Report (Shown after running Arrange) */}
+          {arrangeResult && (
+            <div
+              data-testid="arrange-comparison-card"
+              className="w-full rounded-xl border border-[#D8CBE8] bg-[#FFFFFF] p-3.5 space-y-2.5 shadow-2xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <FileCheck2 className="w-4 h-4 text-[#287A55]" />
+                  <span className="text-xs font-bold text-[#28252D]">
+                    {arrangeResult.fittedOnOnePage
+                      ? "Optimized to Fit 1 ISO A4 Page"
+                      : "Balanced Clean 2-Page Exception Layout"}
+                  </span>
+                </div>
+
+                {previousLayoutSnapshot && (
+                  <button
+                    type="button"
+                    data-testid="arrange-restore-previous-btn"
+                    onClick={handleRestorePrevious}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF8FC] hover:bg-[#F2ECF9] text-[#5F4A8B] border border-[#D8CBE8] text-[11px] font-bold cursor-pointer"
+                  >
+                    <Undo2 className="w-3 h-3" />
+                    <span>Restore Previous Layout</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                <div className="p-2.5 rounded-lg bg-[#FAF8FC] border border-[#EFEAF4]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#716A6D] block">
+                    Before
+                  </span>
+                  <div className="font-semibold text-[#28252D] mt-0.5">
+                    {arrangeResult.comparison.beforePages} Page(s) · Fill {arrangeResult.comparison.beforeFillPct}%
+                    {arrangeResult.comparison.beforeOverflowPx > 0
+                      ? ` (+${arrangeResult.comparison.beforeOverflowPx}px overflow)`
+                      : ""}
+                  </div>
+                  <div className="text-[#575163]">{arrangeResult.comparison.beforeSpacingLabel}</div>
+                </div>
+
+                <div className="p-2.5 rounded-lg bg-[#ECF5F0]/60 border border-[#CBE3D6]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#287A55] block">
+                    After ({arrangeResult.mode.replace("_", " ")})
+                  </span>
+                  <div className="font-semibold text-[#28252D] mt-0.5">
+                    {arrangeResult.comparison.afterPages} Page(s) · Fill {arrangeResult.comparison.afterFillPct}%
+                    {arrangeResult.comparison.afterOverflowPx === 0 ? " (No overflow)" : ""}
+                  </div>
+                  <div className="text-[#065F46]">{arrangeResult.comparison.afterSpacingLabel}</div>
+                </div>
+              </div>
+
+              {arrangeResult.twoPageReason && (
+                <div className="p-2.5 rounded-lg bg-[#FEF8D4]/75 border border-[#E5D89B] flex items-start gap-2 text-[11px] text-[#59471A]">
+                  <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#92621A]" />
+                  <span>{arrangeResult.twoPageReason}</span>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2 text-[10.5px] text-[#287A55]">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] font-semibold">
+                  <CheckCircle2 className="w-3 h-3" /> All Content Preserved
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] font-semibold">
+                  <CheckCircle2 className="w-3 h-3" /> Readability &gt;= 9.5pt Protected
+                </span>
+                {arrangeResult.validation.noClippedText && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] font-semibold">
+                    <CheckCircle2 className="w-3 h-3" /> Zero Clipping
+                  </span>
+                )}
+              </div>
+
+              {arrangeResult.appliedSteps.length > 0 && (
+                <ul className="text-[11px] text-[#575163] list-disc pl-4 space-y-0.5">
+                  {arrangeResult.appliedSteps.map((st, idx) => (
+                    <li key={idx}>{st}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
+          {/* Column Layout Switcher */}
+          <div className="w-full flex flex-wrap items-center justify-center gap-1.5">
             {(
               [
                 { id: "single", label: "1 Column", icon: RectangleVertical },
@@ -621,76 +810,56 @@ export function RearrangeSectionsModal({
                 { id: "two-col-balanced", label: "50 / 50", icon: Columns2 },
                 { id: "two-col-right", label: "2-Col Right", icon: Columns2 },
               ] as { id: ColumnLayoutVariant; label: string; icon: React.ComponentType<any> }[]
-            ).map((opt) => {
-              const Icon = opt.icon;
-              const active = columnLayout === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setColumnLayout(opt.id)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                      : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:border-[#6941F5]/50 hover:text-[#17143F]"
-                  }`}
-                >
-                  <Icon className="w-3 h-3" />
-                  <span>{opt.label}</span>
-                </button>
-              );
-            })}
+            )
+              .filter((opt) => supportedLayouts.includes(opt.id))
+              .map((opt) => {
+                const Icon = opt.icon;
+                const active = columnLayout === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      onBeforeArrangeCommit?.();
+                      setColumnLayout(opt.id);
+                    }}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                        : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/50 hover:text-[#28252D]"
+                    }`}
+                  >
+                    <Icon className="w-3 h-3" />
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
 
             {!isSingle && (
-              <>
-                <button
-                  type="button"
-                  data-testid="rearrange-swap-columns-btn"
-                  onClick={handleSwapAllColumns}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF] hover:bg-[#E4DCFF] transition-colors cursor-pointer"
-                  title="Swap all Left and Right sections"
-                >
-                  <ArrowLeftRight className="w-3 h-3" />
-                  <span>Swap Columns</span>
-                </button>
-                <button
-                  type="button"
-                  data-testid="rearrange-auto-balance-btn"
-                  onClick={handleAutoBalanceColumns}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-white text-[#17143F] border border-[#E2E8F0] hover:border-[#6941F5]/50 transition-colors cursor-pointer"
-                  title="Auto-balance section sizes across both columns"
-                >
-                  <Scale className="w-3 h-3 text-[#6941F5]" />
-                  <span>Auto Balance</span>
-                </button>
-              </>
+              <button
+                type="button"
+                data-testid="rearrange-swap-columns-btn"
+                onClick={handleSwapAllColumns}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] hover:bg-[#E4DCFF] transition-colors cursor-pointer"
+                title="Swap all Left and Right sections"
+              >
+                <ArrowLeftRight className="w-3 h-3" />
+                <span>Swap Columns</span>
+              </button>
             )}
           </div>
-        </div>
 
-        {/* Scrollable Mini A4 Sheet Wireframe */}
-        <div
-          data-lenis-prevent="true"
-          className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 flex flex-col items-center bg-[#F8FAFC]"
-          style={{
-            backgroundImage: "radial-gradient(#CBD5E1 1.1px, transparent 1.1px)",
-            backgroundSize: "16px 16px",
-          }}
-        >
-          <div className="w-full max-w-[380px] bg-white border border-[#CBD5E1]/80 rounded-xl shadow-[0_6px_24px_rgba(15,23,42,0.07)] p-3 space-y-2.5">
-            {/* Locked Header Bar */}
-            <div className="relative rounded-md bg-[#E2E8F0]/80 text-[#334155] py-2 px-3 flex items-center justify-center border border-[#CBD5E1]/60">
-              <Lock className="w-3 h-3 text-[#64748B] absolute left-2.5 top-2" />
+          {/* Mini A4 Wireframe Page Canvas */}
+          <div className="w-full max-w-[400px] bg-[#FFFFFF] border border-[#CBD5E1]/80 rounded-xl shadow-[0_6px_24px_rgba(15,23,42,0.07)] p-3 space-y-2.5">
+            <div className="relative rounded-md bg-[#E6E1EC]/80 text-[#575163] py-2 px-3 flex items-center justify-center border border-[#CBD5E1]/60">
+              <Lock className="w-3 h-3 text-[#7E778B] absolute left-2.5 top-2" />
               <span className="text-[11px] font-bold tracking-wide uppercase">
                 Header • Locked
               </span>
             </div>
 
             {isSingle ? (
-              <div
-                data-testid="rearrange-modal-single-col"
-                className="space-y-1.5 min-h-[120px]"
-              >
+              <div data-testid="rearrange-modal-single-col" className="space-y-1.5 min-h-[120px]">
                 {singleList.map((secKey) =>
                   renderSectionCard(secKey, leftSections.includes(secKey) ? "left" : "right")
                 )}
@@ -718,7 +887,7 @@ export function RearrangeSectionsModal({
                   style={{ order: isRightPrimary ? 2 : 1 }}
                   className={`space-y-1.5 min-h-[120px] rounded-lg p-1 transition-all ${
                     dragOverCol === "left"
-                      ? "bg-[#F0ECFF]/60 ring-2 ring-dashed ring-[#6941F5]/55"
+                      ? "bg-[#E8DFF0]/60 ring-2 ring-dashed ring-[#5F4A8B]/55"
                       : ""
                   }`}
                 >
@@ -739,7 +908,7 @@ export function RearrangeSectionsModal({
                   style={{ order: isRightPrimary ? 1 : 2 }}
                   className={`space-y-1.5 min-h-[120px] rounded-lg p-1 transition-all ${
                     dragOverCol === "right"
-                      ? "bg-[#F0ECFF]/60 ring-2 ring-dashed ring-[#6941F5]/55"
+                      ? "bg-[#E8DFF0]/60 ring-2 ring-dashed ring-[#5F4A8B]/55"
                       : ""
                   }`}
                 >
@@ -754,15 +923,15 @@ export function RearrangeSectionsModal({
 
           {/* Touch & Precision Action Dock for Selected Section */}
           {selectedIsVisible && (
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs">
-              <span className="text-[10.5px] font-bold text-[#6941F5] mr-1">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs">
+              <span className="text-[10.5px] font-bold text-[#5F4A8B] mr-1">
                 {SECTION_NAMES[selectedKey] || selectedKey}:
               </span>
               <button
                 type="button"
                 disabled={selectedVisIdx <= 0}
                 onClick={() => handleQuickReorder(selectedCol, selectedKey, -1)}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F8FAFC] hover:bg-[#F0ECFF] disabled:opacity-35 text-[#17143F] border border-[#E2E8F0] text-[10px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FFFFFF] hover:bg-[#E8DFF0] disabled:opacity-35 text-[#28252D] border border-[#E6E1EC] text-[10px] font-semibold cursor-pointer"
               >
                 <ArrowUp className="w-3 h-3" />
                 Up
@@ -771,7 +940,7 @@ export function RearrangeSectionsModal({
                 type="button"
                 disabled={selectedVisIdx >= selectedVisibleArr.length - 1}
                 onClick={() => handleQuickReorder(selectedCol, selectedKey, 1)}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F8FAFC] hover:bg-[#F0ECFF] disabled:opacity-35 text-[#17143F] border border-[#E2E8F0] text-[10px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FFFFFF] hover:bg-[#E8DFF0] disabled:opacity-35 text-[#28252D] border border-[#E6E1EC] text-[10px] font-semibold cursor-pointer"
               >
                 <ArrowDown className="w-3 h-3" />
                 Down
@@ -780,16 +949,16 @@ export function RearrangeSectionsModal({
                 <button
                   type="button"
                   onClick={() => handleQuickSwapColumn(selectedKey, selectedCol)}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F8FAFC] hover:bg-[#F0ECFF] text-[#17143F] border border-[#E2E8F0] text-[10px] font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#28252D] border border-[#E6E1EC] text-[10px] font-semibold cursor-pointer"
                 >
-                  <ArrowLeftRight className="w-3 h-3 text-[#6941F5]" />
+                  <ArrowLeftRight className="w-3 h-3 text-[#5F4A8B]" />
                   {selectedCol === "left" ? "To Right" : "To Left"}
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => onToggleVisibility(getVisibilityKey(selectedKey))}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F8FAFC] hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-[#475569] border border-[#E2E8F0] text-[10px] font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FFFFFF] hover:bg-[#FDF0F0] hover:text-[#B74747] hover:border-[#F2D2D2]/50 text-[#575163] border border-[#E6E1EC] text-[10px] font-semibold cursor-pointer"
               >
                 <EyeOff className="w-3 h-3" />
                 Hide
@@ -799,8 +968,8 @@ export function RearrangeSectionsModal({
 
           {/* Hidden Sections Restore Tray */}
           {hiddenList.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
-              <span className="text-[10px] font-semibold text-[#64748B]">Hidden:</span>
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <span className="text-[10px] font-semibold text-[#7E778B]">Hidden:</span>
               {hiddenList.map((hk) => {
                 const label =
                   SECTION_NAMES[hk] ||
@@ -811,7 +980,7 @@ export function RearrangeSectionsModal({
                     key={hk}
                     type="button"
                     onClick={() => onToggleVisibility(getVisibilityKey(hk))}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF] text-[10px] font-semibold cursor-pointer hover:bg-[#E4DCFF]"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] text-[10px] font-semibold cursor-pointer hover:bg-[#E4DCFF]"
                   >
                     <Plus className="w-2.5 h-2.5" />
                     {label}
@@ -823,17 +992,8 @@ export function RearrangeSectionsModal({
         </div>
 
         {/* Footer Controls */}
-        <div className="py-3.5 px-5 sm:px-6 border-t border-[#F1F5F9] bg-white flex flex-wrap items-center justify-between gap-2">
+        <div className="py-3 px-5 sm:px-6 border-t border-[#E6E1EC] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64748B] hover:text-[#6941F5] bg-transparent border-none cursor-pointer px-1.5 py-1 rounded-md hover:bg-[#F8FAFC]"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Layout</span>
-            </button>
-
             {onEnableOnSheetRearrange && (
               <button
                 type="button"
@@ -842,9 +1002,9 @@ export function RearrangeSectionsModal({
                   onEnableOnSheetRearrange();
                   onClose();
                 }}
-                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] bg-[#F8FAFC] hover:bg-[#F0ECFF] border border-[#E2E8F0] px-2.5 py-1 rounded-lg cursor-pointer transition-colors"
+                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] px-2.5 py-1 rounded-lg cursor-pointer transition-colors"
               >
-                <MousePointerClick className="w-3.5 h-3.5 text-[#6941F5]" />
+                <MousePointerClick className="w-3.5 h-3.5 text-[#5F4A8B]" />
                 <span>Drag Directly on A4</span>
               </button>
             )}
@@ -853,7 +1013,7 @@ export function RearrangeSectionsModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none"
+            className="px-6 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none"
           >
             Continue Editing
           </button>

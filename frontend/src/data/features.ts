@@ -1,4 +1,4 @@
-export interface FeatureDetail {
+﻿export interface FeatureDetail {
   slug: string;
   name: string;
   shortDesc: string;
@@ -17,7 +17,7 @@ export const featuresData: Record<string, FeatureDetail> = {
     icon: "📄",
     tagline: "AI-powered ATS resume builder & optimizer",
     shortDesc: "Automated analysis, spelling checks, dynamic impact metrics generator, and rewrite recommendations.",
-    description: "Our core AI scanner evaluates formatting consistency, grammar precision, ATS keyword optimizations, missing skills, and professional terminology using Hyrevix AI. Upgrade your presentation layout to stand out.",
+    description: "Our core AI scanner evaluates formatting consistency, grammar precision, ATS keyword optimizations, missing skills, and professional terminology using Hirevix. AI. Upgrade your presentation layout to stand out.",
     benefits: [
       "99% accurate ATS parser compatible with common screening software",
       "One-click smart rewrite recommendations with active verb highlights",
@@ -26,12 +26,12 @@ export const featuresData: Record<string, FeatureDetail> = {
     ],
     workflow: [
       { step: "01", title: "Upload Profile", desc: "Drag and drop your PDF/DOCX resume file." },
-      { step: "02", title: "Deep Scan", desc: "Hyrevix AI parses every skill, project, and experience detail." },
+      { step: "02", title: "Deep Scan", desc: "Hirevix. AI parses every skill, project, and experience detail." },
       { step: "03", title: "Analyze & Optimize", desc: "View detailed suggestions and missing keyword metrics." },
       { step: "04", title: "Deploy Update", desc: "Generate a perfectly formatted, high-performance resume." }
     ],
     faq: [
-      { q: "Is the ATS score compatible with standard screeners?", a: "Yes. Hyrevix matches formatting protocols of enterprise tools like Workday, Taleo, and Greenhouse." },
+      { q: "Is the ATS score compatible with standard screeners?", a: "Yes. Hirevix. matches formatting protocols of enterprise tools like Workday, Taleo, and Greenhouse." },
       { q: "Can I download my resume as PDF?", a: "Yes, you can export your optimized profile in standard PDF format with one click." }
     ]
   },

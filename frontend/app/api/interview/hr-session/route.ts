@@ -1,12 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { callBackendAICore } from "@/src/lib/ai/aiCoreClient";
 
 export const dynamic = "force-dynamic";
-
-const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const BACKEND_URL =
-  process.env.BACKEND_API_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://127.0.0.1:8000";
 
 export type HrRoundPersona = "hr_partner" | "hiring_manager" | "executive_panel";
 
@@ -322,9 +317,6 @@ async function tryGroqHrTurn(params: {
   history: ConversationTurn[];
   followUpUsedOnStage: boolean;
 }) {
-  const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey) return null;
-
   const currentStage = INTERVIEW_STAGES[Math.min(params.stageIndex, INTERVIEW_STAGES.length - 1)];
   const nextStage = INTERVIEW_STAGES[Math.min(params.stageIndex + 1, INTERVIEW_STAGES.length - 1)];
 
@@ -363,28 +355,19 @@ Candidate's latest spoken/typed reply:
 Generate the next realistic 1-on-1 interviewer response JSON.`;
 
   try {
-    const res = await fetch(GROQ_API_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "openai/gpt-oss-120b",
-        temperature: 0.45,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-      }),
-      signal: AbortSignal.timeout(5500),
+    const aiRes = await callBackendAICore<Record<string, any>>({
+      task_id: "interview_hr_session",
+      prompt: userPrompt,
+      system_instruction: systemPrompt,
+      mode: "fast",
+      expect_json: true,
+      expected_keys: ["interviewerMessage"],
+      temperature: 0.4,
+      max_tokens: 1024,
+      timeout_seconds: 8,
+      bypass_cache: true,
     });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const content = data?.choices?.[0]?.message?.content;
-    if (!content) return null;
-    const parsed = JSON.parse(content);
+    const parsed = aiRes.success ? aiRes.data : null;
     if (!parsed?.interviewerMessage) return null;
 
     const advance = currentStage.id === "candidate_questions" ? true : Boolean(parsed.shouldAdvanceStage);

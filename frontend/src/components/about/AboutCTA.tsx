@@ -14,7 +14,7 @@ import {
 
 export default function AboutCTA() {
   return (
-    <section className="py-24 sm:py-36 bg-gradient-to-b from-white via-[#FAF8FF] to-slate-50 text-slate-900 relative overflow-hidden border-t border-slate-200/80">
+    <section className="py-24 sm:py-36 bg-gradient-to-b from-[#FFFFFF] via-[#F7F5F2] to-slate-50 text-[#28252D] relative overflow-hidden border-t border-slate-200/80">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-rose-100/40 rounded-full blur-[150px] pointer-events-none" />
 
@@ -26,9 +26,9 @@ export default function AboutCTA() {
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-[#120D2B] text-xs font-mono font-bold uppercase tracking-wider shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#28252D] text-xs font-mono font-bold uppercase tracking-wider shadow-xs"
           >
-            <Sparkles size={13} className="text-[#120D2B]" />
+            <Sparkles size={13} className="text-[#28252D]" />
             <span>START TODAY</span>
           </motion.div>
 
@@ -38,10 +38,10 @@ export default function AboutCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 font-display leading-[1.08]"
+            className="text-4xl sm:text-6xl font-black tracking-tight text-[#28252D] font-display leading-[1.08]"
           >
             Your next career move{" "}
-            <span className="bg-gradient-to-r from-[#6941F5] via-[#1B1535] to-[#F59E0B] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#5F4A8B] via-[#000000] to-[#F59E0B] bg-clip-text text-transparent">
               should be intentional.
             </span>
           </motion.h2>
@@ -52,7 +52,7 @@ export default function AboutCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto"
+            className="text-lg sm:text-xl text-[#7E778B] font-normal leading-relaxed max-w-2xl mx-auto"
           >
             Understand where you stand. Discover where you can go. Build the verified path between them.
           </motion.p>
@@ -67,7 +67,7 @@ export default function AboutCTA() {
           >
             <Link
               href="/resume-ai"
-              className="no-underline px-9 py-4 rounded-full text-sm font-bold text-white bg-[#6941F5] hover:bg-[#1B1535] shadow-[0_4px_20px_rgba(45, 7, 21,0.35)] transition-all duration-300 flex items-center gap-2.5 group cursor-pointer"
+              className="no-underline px-9 py-4 rounded-full text-sm font-bold text-white bg-[#5F4A8B] hover:bg-[#49376F] shadow-[0_4px_20px_rgba(45, 7, 21,0.35)] transition-all duration-300 flex items-center gap-2.5 group cursor-pointer"
             >
               <span>Start Your Career Intelligence</span>
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -75,7 +75,7 @@ export default function AboutCTA() {
 
             <Link
               href="/features"
-              className="no-underline px-8 py-4 rounded-full text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-xs"
+              className="no-underline px-8 py-4 rounded-full text-sm font-bold text-[#575163] bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#E6E1EC] transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-xs"
             >
               <span>Explore Features</span>
             </Link>
@@ -87,7 +87,7 @@ export default function AboutCTA() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="pt-8 border-t border-slate-200 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-500"
+            className="pt-8 border-t border-[#E6E1EC] flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-[#7E778B]"
           >
             <span>• No Credit Card Required</span>
             <span>• Instant 10-Category ATS Audit</span>

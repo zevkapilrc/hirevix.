@@ -83,16 +83,54 @@ export interface AdminDashboardData {
   metrics: {
     total_users: number;
     active_users: number;
+    new_registrations_7d?: number;
+    new_registrations_30d?: number;
+    free_users?: number;
     pro_users: number;
     pro_plus_users: number;
+    total_paid_users?: number;
     resumes_analyzed: number;
+    total_payments?: number;
     pending_payments: number;
     verified_payments_count: number;
+    approved_payments?: number;
+    rejected_payments?: number;
+    refunded_payments?: number;
     total_revenue_inr: number;
     today_revenue_inr: number;
+    monthly_revenue_inr?: number;
+    mrr_inr?: number;
     jobs_indexed: number;
     open_support_tickets: number;
+    ai_total_requests?: number;
+    ai_total_tokens?: number;
+    ai_gemini_requests?: number;
+    ai_groq_requests?: number;
+    ai_error_rate_pct?: number;
+    ai_cost_usd?: number;
     plan_breakdown_revenue?: Record<string, number>;
+  };
+  trends?: {
+    user_growth: Array<{ date: string; new_users: number; total_users: number }>;
+    revenue_trend: Array<{ date: string; revenue_inr: number; transactions: number }>;
+    ai_usage_trend: Array<{ date: string; gemini: number; groq: number; total: number }>;
+    subscription_distribution: Array<{ label: string; count: number; color?: string }>;
+    payment_status_distribution: Array<{ label: string; count: number; color?: string }>;
+  };
+  ai_providers?: Record<string, {
+    provider?: string;
+    configured?: boolean;
+    enabled?: boolean;
+    available?: boolean;
+    default_model?: string;
+    failures?: number;
+    circuit_open?: boolean;
+  }>;
+  system_health_summary?: {
+    overall_status?: string;
+    database?: string;
+    gemini_configured?: boolean;
+    groq_configured?: boolean;
   };
   recent_payments: AdminPayment[];
   recent_audit_logs: Array<{
@@ -210,6 +248,30 @@ export const adminService = {
       if (data.refresh_token) sessionStorage.setItem(ADMIN_REFRESH_KEY, data.refresh_token);
       if (data.admin) sessionStorage.setItem(ADMIN_USER_KEY, JSON.stringify(data.admin));
       sessionStorage.setItem(LAST_ACTIVITY_KEY, Date.now().toString());
+      const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `hv_admin_jwt=${data.access_token}; path=/; max-age=900; SameSite=Lax${isSecure}`;
+    }
+    return data;
+  },
+
+  async loginWithGoogle(idToken: string): Promise<any> {
+    const res = await fetch(`${BACKEND_URL}/api/admin/auth/google`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id_token: idToken }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Google administrator sign-in denied" }));
+      throw new Error(err.detail || `Google sign-in failed (${res.status})`);
+    }
+    const data = await res.json();
+    if (typeof window !== "undefined" && data.access_token) {
+      sessionStorage.setItem(ADMIN_TOKEN_KEY, data.access_token);
+      if (data.refresh_token) sessionStorage.setItem(ADMIN_REFRESH_KEY, data.refresh_token);
+      if (data.admin) sessionStorage.setItem(ADMIN_USER_KEY, JSON.stringify(data.admin));
+      sessionStorage.setItem(LAST_ACTIVITY_KEY, Date.now().toString());
+      const isSecure = window.location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `hv_admin_jwt=${data.access_token}; path=/; max-age=900; SameSite=Lax${isSecure}`;
     }
     return data;
   },
@@ -299,8 +361,8 @@ export const adminService = {
   },
 
   // ── DASHBOARD ──
-  async getDashboard(): Promise<AdminDashboardData> {
-    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/dashboard`);
+  async getDashboard(days: number = 14): Promise<AdminDashboardData> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/dashboard?days=${days}`);
     if (!res.ok) throw new Error("Failed to load admin dashboard");
     return res.json();
   },
@@ -547,6 +609,58 @@ export const adminService = {
     return res.json();
   },
 
+  async toggleAiProvider(providerId: "gemini" | "groq", enabled: boolean): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/ai/providers/${providerId}/toggle`, {
+      method: "POST",
+      body: JSON.stringify({ enabled }),
+    });
+    if (!res.ok) throw new Error(`Failed to toggle AI provider ${providerId}`);
+    return res.json();
+  },
+
+  async resetAiCircuit(providerId: "gemini" | "groq"): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/ai/providers/${providerId}/reset-circuit`, {
+      method: "POST",
+    });
+    if (!res.ok) throw new Error(`Failed to reset circuit for ${providerId}`);
+    return res.json();
+  },
+
+  async updateAiRouting(payload: {
+    default_provider?: string;
+    fallback_priority?: string[];
+    dual_verification_enabled?: boolean;
+    consensus_enabled?: boolean;
+    task_id?: string;
+    task_preferred_provider?: string;
+    task_default_mode?: string;
+    task_gemini_model?: string;
+    task_groq_model?: string;
+    task_allow_dual_verification?: boolean;
+  }): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/ai/routing`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error("Failed to update AI routing policy");
+    return res.json();
+  },
+
+  async updateAiLimits(payload: {
+    gemini_daily_requests?: number;
+    groq_daily_requests?: number;
+    gemini_daily_tokens?: number;
+    groq_daily_tokens?: number;
+    user_daily_requests?: number;
+  }): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/ai/limits`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error("Failed to update AI quota limits");
+    return res.json();
+  },
+
   // ── SETTINGS & PRICING CONFIG ──
   async getSettings(): Promise<any> {
     const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/settings`);
@@ -622,41 +736,6 @@ export const adminService = {
       const err = await res.json().catch(() => ({ detail: "Failed to delete admin" }));
       throw new Error(err.detail || "Failed to delete admin");
     }
-    return res.json();
-  },
-
-  // ── ORGANIZATIONS MANAGEMENT (Part 9) ──
-  async getOrganizations(): Promise<any[]> {
-    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/organizations`);
-    if (!res.ok) throw new Error("Failed to load organizations");
-    return res.json();
-  },
-
-  async createOrganization(data: {
-    name: string;
-    slug: string;
-    domain?: string;
-    type?: string;
-    subscription_tier?: string;
-    monthly_token_quota?: number;
-  }): Promise<any> {
-    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/organizations`, {
-      method: "POST",
-      body: JSON.stringify(data),
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ detail: "Failed to create organization" }));
-      throw new Error(err.detail || "Failed to create organization");
-    }
-    return res.json();
-  },
-
-  async updateOrganizationStatus(orgId: number, status: "ACTIVE" | "SUSPENDED", reason: string = "Administrative review"): Promise<any> {
-    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/organizations/${orgId}/status`, {
-      method: "POST",
-      body: JSON.stringify({ status, reason }),
-    });
-    if (!res.ok) throw new Error("Failed to update organization status");
     return res.json();
   },
 
@@ -751,8 +830,9 @@ export const adminService = {
   },
 
   // ── DEDICATED FINANCE OPERATIONS (FINANCE_ADMIN & SUPER_ADMIN) ──
-  async getFinanceOverview(): Promise<{
+  async getFinanceOverview(days: number = 14): Promise<{
     success: boolean;
+    range_days?: number;
     metrics: {
       total_revenue_inr: number;
       monthly_revenue_inr: number;
@@ -769,13 +849,18 @@ export const adminService = {
       subscribers: {
         free: number;
         pro: number;
-        enterprise: number;
+        pro_99?: number;
+        pro_199?: number;
         total_active_accounts: number;
       };
     };
+    trends?: {
+      revenue_daily: Array<{ date: string; revenue_inr: number; transactions: number }>;
+      payment_status_distribution: Array<{ label: string; count: number; color?: string }>;
+    };
     recent_transactions: any[];
   }> {
-    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/overview`);
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/overview?days=${days}`);
     if (!res.ok) throw new Error("Failed to load financial overview");
     return res.json();
   },
@@ -793,6 +878,24 @@ export const adminService = {
   async getFinanceSubscriptions(): Promise<any[]> {
     const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/subscriptions`);
     if (!res.ok) throw new Error("Failed to load customer subscription records");
+    return res.json();
+  },
+
+  async activateSubscription(payload: {
+    user_email: string;
+    plan_id: "PRO_99" | "PRO_199";
+    duration_days?: number;
+    utr_reference?: string;
+    reason: string;
+  }): Promise<any> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/admin/finance/subscriptions/activate`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Failed to activate subscription" }));
+      throw new Error(err.detail || "Failed to activate subscription");
+    }
     return res.json();
   },
 
@@ -886,6 +989,62 @@ export const adminService = {
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: "Failed to update cookie configuration" }));
       throw new Error(err.detail || "Failed to update cookie configuration");
+    }
+    return res.json();
+  },
+
+  // ── RESEND EMAIL LOGS & DELIVERY TELEMETRY ──
+  async getEmailLogs(params: {
+    statusFilter?: string;
+    emailType?: string;
+    search?: string;
+    days?: number;
+    page?: number;
+    limit?: number;
+  } = {}): Promise<{
+    logs: Array<{
+      id: string;
+      email_type: string;
+      category: string;
+      recipient_email: string;
+      subject: string;
+      status: string;
+      provider: string;
+      provider_message_id?: string;
+      attempt_count: number;
+      failure_reason?: string;
+      related_entity_id?: string;
+      created_at?: string;
+      delivered_at?: string;
+    }>;
+    total: number;
+    summary: Record<string, number>;
+    config_status: {
+      resend_configured: boolean;
+      webhook_configured: boolean;
+      email_from: string;
+      support_email: string;
+    };
+  }> {
+    const qs = new URLSearchParams();
+    if (params.statusFilter) qs.set("status_filter", params.statusFilter);
+    if (params.emailType) qs.set("email_type", params.emailType);
+    if (params.search) qs.set("search", params.search);
+    if (params.days) qs.set("days", String(params.days));
+    if (params.page) qs.set("page", String(params.page));
+    if (params.limit) qs.set("limit", String(params.limit));
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/v1/admin/email-logs?${qs.toString()}`);
+    if (!res.ok) throw new Error("Failed to load Resend email logs");
+    return res.json();
+  },
+
+  async retryEmailLog(logId: string): Promise<{ success: boolean; log_id?: string; status?: string }> {
+    const res = await authenticatedFetch(`${BACKEND_URL}/api/v1/admin/email-logs/${encodeURIComponent(logId)}/retry`, {
+      method: "POST",
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: "Failed to retry email delivery" }));
+      throw new Error(err.detail || "Failed to retry email delivery");
     }
     return res.json();
   },

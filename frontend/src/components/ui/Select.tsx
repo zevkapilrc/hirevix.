@@ -58,10 +58,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             aria-invalid={!!error}
             aria-describedby={error ? errorId : helperText ? helperId : undefined}
             className={cn(
-              "w-full h-10 px-3.5 pr-10 rounded-xl bg-white text-[#1B1535] text-xs sm:text-sm border appearance-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FD9] focus-visible:border-transparent disabled:bg-[#FAF8FF] disabled:text-[#6B6585] disabled:cursor-not-allowed cursor-pointer",
+              "w-full h-10 px-3.5 pr-10 rounded-xl bg-[#FFFFFF] text-[#28252D] text-xs sm:text-sm border appearance-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B] focus-visible:border-transparent disabled:bg-[#FFFFFF] disabled:text-[#7E778B] disabled:cursor-not-allowed cursor-pointer",
               error
                 ? "border-[#DC2626] focus-visible:ring-[#DC2626]"
-                : "border-[#E7E3F5] hover:border-[#D9CEFF]",
+                : "border-[#E6E1EC] hover:border-[#E8DFF0]",
               className
             )}
             {...props}
@@ -73,7 +73,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ))}
           </select>
 
-          <ChevronDown className="w-4 h-4 text-[#6B6585] absolute right-3.5 pointer-events-none" />
+          <ChevronDown className="w-4 h-4 text-[#7E778B] absolute right-3.5 pointer-events-none" />
         </div>
 
         {error ? (
@@ -81,7 +81,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             {error}
           </p>
         ) : helperText ? (
-          <p id={helperId} className="text-xs text-[#6B6585]">
+          <p id={helperId} className="text-xs text-[#7E778B]">
             {helperText}
           </p>
         ) : null}

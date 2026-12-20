@@ -121,7 +121,7 @@ export function SkillDNAWorkspace() {
             <motion.path
               d={dataPath}
               fill="rgba(196,72,110,0.14)"
-              stroke="#3D66A8"
+              stroke="#5F4A8B"
               strokeWidth="2.5"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -138,7 +138,7 @@ export function SkillDNAWorkspace() {
                     cx={pt.x}
                     cy={pt.y}
                     r={isSelected ? 6 : 4}
-                    fill={isSelected ? "#3D66A8" : "#ffffff"}
+                    fill={isSelected ? "#5F4A8B" : "#ffffff"}
                     className="transition-all hover:r-6"
                   />
                 </g>
@@ -159,7 +159,7 @@ export function SkillDNAWorkspace() {
                   key={item.key}
                   x={p.x}
                   y={p.y + 4}
-                  fill={isSelected ? "#3D66A8" : "#8E8E93"}
+                  fill={isSelected ? "#5F4A8B" : "#8E8E93"}
                   fontSize="8.5"
                   fontWeight={isSelected ? "900" : "500"}
                   textAnchor={textAnchor}

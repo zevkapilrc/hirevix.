@@ -52,7 +52,7 @@ export default function TemplateShowcase() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-2.5 rounded-full text-xs font-bold font-mono transition-all cursor-pointer whitespace-nowrap border ${
                   isActive
-                    ? "bg-[#6941F5] text-white border-rose-400/40 shadow-lg shadow-[#6941F5]/10/30"
+                    ? "bg-[#5F4A8B] text-white border-rose-400/40 shadow-lg shadow-[#5F4A8B]/10/30"
                     : "bg-white/[0.04] text-[#B9B2B4] hover:text-white border-white/[0.08] hover:bg-white/[0.08]"
                 }`}
               >
@@ -70,7 +70,7 @@ export default function TemplateShowcase() {
               className="p-6 rounded-3xl bg-[#101010] border border-white/[0.09] hover:border-rose-500/40 transition-all duration-300 space-y-5 flex flex-col justify-between shadow-xl group relative overflow-hidden"
             >
               {/* Template Realistic Layout Representation Card */}
-              <div className="relative rounded-2xl bg-[#161313] border border-white/[0.08] p-5 space-y-3 font-sans text-xs text-slate-300 aspect-[1/1.2] flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl bg-[#161313] border border-white/[0.08] p-5 space-y-3 font-sans text-xs text-[#575163] aspect-[1/1.2] flex flex-col justify-between overflow-hidden">
                 <div className="space-y-1">
                   <div className="h-4 w-28 bg-white/20 rounded" />
                   <div className="h-2.5 w-40 bg-rose-400/40 rounded" />
@@ -95,7 +95,7 @@ export default function TemplateShowcase() {
                 </div>
 
                 {/* Hover overlay actions */}
-                <div className="absolute inset-0 bg-[#050505]/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3 p-6">
+                <div className="absolute inset-0 bg-[#050505]/80  opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3 p-6">
                   <button
                     onClick={() => setSelectedTemplate(template)}
                     className="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold font-mono transition-colors flex items-center justify-center gap-2 cursor-pointer border border-white/20"
@@ -106,7 +106,7 @@ export default function TemplateShowcase() {
 
                   <Link
                     href="/resume-ai"
-                    className="w-full py-2.5 rounded-full bg-[#6941F5] hover:bg-[#961D3B] text-white text-xs font-bold font-mono transition-colors flex items-center justify-center gap-2 no-underline"
+                    className="w-full py-2.5 rounded-full bg-[#5F4A8B] hover:bg-[#961D3B] text-white text-xs font-bold font-mono transition-colors flex items-center justify-center gap-2 no-underline"
                   >
                     <span>Use Template</span>
                     <ArrowRight size={14} />
@@ -141,7 +141,7 @@ export default function TemplateShowcase() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setSelectedTemplate(null)}
-                className="fixed inset-0 bg-black/80 backdrop-blur-md"
+                className="fixed inset-0 bg-black/80 "
               />
 
               <motion.div
@@ -163,18 +163,18 @@ export default function TemplateShowcase() {
                   </button>
                 </div>
 
-                <p className="text-xs text-slate-300 leading-relaxed font-sans">{selectedTemplate.description}</p>
+                <p className="text-xs text-[#575163] leading-relaxed font-sans">{selectedTemplate.description}</p>
 
                 <div className="pt-2 flex items-center justify-end gap-3">
                   <button
                     onClick={() => setSelectedTemplate(null)}
-                    className="py-2.5 px-5 rounded-full text-xs font-bold text-slate-300 hover:text-white bg-transparent border border-white/10 cursor-pointer"
+                    className="py-2.5 px-5 rounded-full text-xs font-bold text-[#575163] hover:text-white bg-transparent border border-white/10 cursor-pointer"
                   >
                     Close
                   </button>
                   <Link
                     href={`/resume/builder?template=${selectedTemplate.id}`}
-                    className="py-2.5 px-6 rounded-full text-xs font-bold text-white bg-[#6941F5] hover:bg-[#961D3B] no-underline flex items-center gap-2"
+                    className="py-2.5 px-6 rounded-full text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#961D3B] no-underline flex items-center gap-2"
                   >
                     <span>Use this template</span>
                     <ArrowRight size={14} />

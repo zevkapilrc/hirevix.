@@ -12,7 +12,6 @@ Validates the strict two-role architectural model:
 import os
 import sys
 import uuid
-import pytest
 from datetime import datetime, timedelta
 
 # Ensure backend root is on sys.path
@@ -52,7 +51,20 @@ def override_get_db():
         db.close()
 
 
-app.dependency_overrides[get_db] = override_get_db
+import pytest
+@pytest.fixture(autouse=True)
+def _isolate_get_db_override():
+    prev = app.dependency_overrides.get(get_db)
+    app.dependency_overrides[get_db] = override_get_db
+    try:
+        yield
+    finally:
+        if prev is None:
+            app.dependency_overrides.pop(get_db, None)
+        else:
+            app.dependency_overrides[get_db] = prev
+
+
 client = TestClient(app)
 
 
@@ -311,29 +323,62 @@ def test_finance_admin_denied_on_admin_management():
     assert r.status_code == 403
 
 
-# ── TEST 7: FINANCE ADMIN CANNOT APPROVE PAYMENT OVERRIDE (403) ──
-def test_finance_admin_cannot_approve_payment_override():
+# ── TEST 7: FINANCE ADMIN PAYMENT VERIFICATION + SUBSCRIPTION ACTIVATION + SUPER-ADMIN CONFIG ISOLATION ──
+def test_finance_admin_payment_workflow_and_superadmin_isolation():
     """
-    CRITICAL FINANCIAL SECURITY TEST:
-    Finance Admin must NEVER be permitted to manually convert an unverified payment into verified (HTTP 403).
-    Only Super Admin holds payments:override authority.
+    Verify Finance Admin CAN verify UTRs / approve / reject payments and manage subscriptions
+    (preventing duplicate approvals), while remaining strictly blocked (403) from Super Admin
+    payment config mutation, user management, AI settings, and security endpoints.
     """
     seed_rbac_environment()
+    db = TestingSessionLocal()
+    pending_payment = Payment(
+        id=702,
+        payment_id="pay_test_pending",
+        order_id="order_test_pending",
+        user_id=501,
+        user_email="alice@example.com",
+        user_name="Alice Candidate",
+        amount=99.0,
+        currency="INR",
+        plan_id="PRO_99",
+        selected_plan="Pro Monthly",
+        payment_status="submitted",
+        verification_status="pending",
+        transaction_reference="UTR123456789012",
+        created_at=datetime.utcnow(),
+    )
+    db.add(pending_payment)
+    db.commit()
+    db.close()
+
     headers = get_headers_for("finance@hirevix.com", AdminRole.FINANCE_ADMIN)
 
-    r = client.post(
-        "/api/admin/payments/pay_test_01/approve",
+    # Finance Admin CAN approve submitted payment with valid UTR
+    r_approve = client.post(
+        "/api/admin/payments/pay_test_pending/approve",
         headers=headers,
-        json={"admin_note": "Finance manual approve attempt"},
+        json={"admin_note": "Finance UTR verified cleanly"},
     )
-    assert r.status_code == 403, f"Expected 403 Forbidden for manual payment approval by finance admin, got {r.status_code}"
+    assert r_approve.status_code == 200, f"Expected 200 for Finance Admin payment verification, got {r_approve.status_code}: {r_approve.text}"
 
-    r_reject = client.post(
-        "/api/admin/payments/pay_test_01/reject",
+    # Duplicate approval MUST be rejected (400)
+    r_dup = client.post(
+        "/api/admin/payments/pay_test_pending/approve",
         headers=headers,
-        json={"reason": "Finance manual reject attempt"},
+        json={"admin_note": "Duplicate click attempt"},
     )
-    assert r_reject.status_code == 403
+    assert r_dup.status_code == 400, f"Expected 400 on duplicate approval, got {r_dup.status_code}"
+
+    # Finance Admin CANNOT access or modify Super Admin payment gateway configuration (403)
+    r_cfg = client.get("/api/admin/payments/config", headers=headers)
+    assert r_cfg.status_code == 403
+    r_cfg_post = client.post(
+        "/api/admin/payments/config",
+        headers=headers,
+        json={"upi_id": "hijack@upi"},
+    )
+    assert r_cfg_post.status_code == 403
 
 
 # ── TEST 8: UNAUTHENTICATED / NORMAL USER REJECTED (401/403) ──

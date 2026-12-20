@@ -82,16 +82,16 @@ PROGRAMMING_AND_WEB_COURSES: List[Dict[str, Any]] = [
                 "section": "1. Computational Fundamentals",
                 "lessons": [
                     {"id": "l-cs50p-1", "title": "Functions & Variables in Python", "duration": "2h 30m", "type": "video", "video_id": "nLRL_NcnK-4"},
-                    {"id": "l-cs50p-2", "title": "Conditionals and Branching Logic", "duration": "2h", "type": "video", "video_id": "mJ_qhzbgkLE"},
-                    {"id": "l-cs50p-3", "title": "Loops and Iterative Computation", "duration": "2h 15m", "type": "video", "video_id": "0B0P85qg0qA"}
+                    {"id": "l-cs50p-2", "title": "Conditionals and Branching Logic", "duration": "2h", "type": "video", "video_id": "_b6NgY_pMdw"},
+                    {"id": "l-cs50p-3", "title": "Loops and Iterative Computation", "duration": "2h 15m", "type": "video", "video_id": "-7xg8pGcP6w"}
                 ]
             },
             {
                 "section": "2. Reliability and File Engineering",
                 "lessons": [
-                    {"id": "l-cs50p-4", "title": "Exceptions & Error Recovery", "duration": "2h", "type": "video", "video_id": "f5k6V4kHh7s"},
-                    {"id": "l-cs50p-5", "title": "Unit Testing with pytest", "duration": "2h 30m", "type": "video", "video_id": "40_C6qX1s1Y"},
-                    {"id": "l-cs50p-6", "title": "File I/O: Reading and Writing CSV/JSON", "duration": "3h", "type": "video", "video_id": "b3r4Yw8Fp7I"}
+                    {"id": "l-cs50p-4", "title": "Exceptions & Error Recovery", "duration": "2h", "type": "video", "video_id": "LW7g1169v7w"},
+                    {"id": "l-cs50p-5", "title": "Unit Testing with pytest", "duration": "2h 30m", "type": "video", "video_id": "tIrcxwLqzjQ"},
+                    {"id": "l-cs50p-6", "title": "File I/O: Reading and Writing CSV/JSON", "duration": "3h", "type": "video", "video_id": "KD-Yoel6EVQ"}
                 ]
             }
         ],

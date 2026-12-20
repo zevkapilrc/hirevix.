@@ -1,4 +1,4 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 import {
   AppNotification,
   NotificationPreferences,
@@ -67,7 +67,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
         });
       }
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to fetch notifications:", err);
+      console.error("[Hirevix. Store] Failed to fetch notifications:", err);
     } finally {
       set({ loading: false });
     }
@@ -90,7 +90,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
         body: JSON.stringify({ userId, notificationId }),
       });
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to mark as read:", err);
+      console.error("[Hirevix. Store] Failed to mark as read:", err);
     }
   },
 
@@ -108,7 +108,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
         body: JSON.stringify({ userId, markAll: true }),
       });
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to mark all as read:", err);
+      console.error("[Hirevix. Store] Failed to mark all as read:", err);
     }
   },
 
@@ -124,7 +124,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
         method: "DELETE",
       });
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to delete notification:", err);
+      console.error("[Hirevix. Store] Failed to delete notification:", err);
     }
   },
 
@@ -136,7 +136,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
         set({ preferences: data.preferences });
       }
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to fetch preferences:", err);
+      console.error("[Hirevix. Store] Failed to fetch preferences:", err);
     }
   },
 
@@ -156,7 +156,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
         set({ preferences: data.preferences });
       }
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to update preferences:", err);
+      console.error("[Hirevix. Store] Failed to update preferences:", err);
     }
   },
 
@@ -168,7 +168,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
         set({ registeredDevices: data.subscriptions || [] });
       }
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to fetch devices:", err);
+      console.error("[Hirevix. Store] Failed to fetch devices:", err);
     }
   },
 
@@ -204,7 +204,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
       });
       await get().fetchRegisteredDevices(userId);
     } catch (err) {
-      console.error("[Hyrevix Store] Failed to revoke device:", err);
+      console.error("[Hirevix. Store] Failed to revoke device:", err);
     }
   },
 

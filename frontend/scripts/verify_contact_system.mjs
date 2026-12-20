@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+﻿import { chromium } from "playwright";
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
@@ -69,7 +69,7 @@ async function runVerification() {
   let savedNumericId = null;
 
   try {
-    // ── SCENARIO 1: Visitor Submission & Reference ID ──
+    // â”€â”€ SCENARIO 1: Visitor Submission & Reference ID â”€â”€
     console.log("\n--- Scenario 1: Visitor Form Submission & Reference ID Generation ---");
     await page.goto("http://127.0.0.1:3000/contact", { waitUntil: "domcontentloaded", timeout: 180000 });
     await page.waitForSelector("body[data-contact-ready='true']", { timeout: 30000 });
@@ -96,23 +96,23 @@ async function runVerification() {
     // Wait for success view
     await page.waitForSelector("[data-testid='contact-reference-id']", { timeout: 30000 });
     savedReferenceId = (await page.textContent("[data-testid='contact-reference-id']"))?.trim();
-    console.log(`✓ Reference ID generated: ${savedReferenceId}`);
+    console.log(`âœ“ Reference ID generated: ${savedReferenceId}`);
 
     const refRegex = /^HVX-CT-\d{8}-[A-Z0-9]{4}$/;
     if (!refRegex.test(savedReferenceId)) {
       throw new Error(`Invalid Reference ID format: ${savedReferenceId}`);
     }
-    console.log("✓ Reference ID adheres strictly to HVX-CT-YYYYMMDD-XXXX format");
+    console.log("âœ“ Reference ID adheres strictly to HVX-CT-YYYYMMDD-XXXX format");
 
     // Verify copy button works
     await page.click("button:has-text('Copy ID')");
     await page.waitForSelector("span:has-text('Copied')", { timeout: 5000 });
-    console.log("✓ Copy reference ID clipboard feedback verified");
+    console.log("âœ“ Copy reference ID clipboard feedback verified");
 
     await page.waitForTimeout(500);
     await saveScreenshot(page, "01_visitor_submission_success.png");
 
-    // ── SCENARIO 2: Authenticated Candidate Submission ──
+    // â”€â”€ SCENARIO 2: Authenticated Candidate Submission â”€â”€
     console.log("\n--- Scenario 2: Authenticated Candidate Profile Prefill & Submission ---");
     const candidateContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const candidatePage = await candidateContext.newPage();
@@ -133,7 +133,7 @@ async function runVerification() {
 
     const prefilledName = await candidatePage.inputValue("#fullName");
     const prefilledEmail = await candidatePage.inputValue("#email");
-    console.log(`✓ Prefilled profile: Name="${prefilledName}", Email="${prefilledEmail}"`);
+    console.log(`âœ“ Prefilled profile: Name="${prefilledName}", Email="${prefilledEmail}"`);
 
     if (prefilledName !== "Priya Patel" || prefilledEmail !== "priya.patel@example.com") {
       throw new Error(`Profile prefill failed: expected Priya Patel, got ${prefilledName}`);
@@ -158,13 +158,13 @@ async function runVerification() {
 
     await candidatePage.waitForSelector("[data-testid='contact-reference-id']", { timeout: 30000 });
     const candidateRef = (await candidatePage.textContent("[data-testid='contact-reference-id']"))?.trim();
-    console.log(`✓ Authenticated submission created with reference: ${candidateRef}`);
+    console.log(`âœ“ Authenticated submission created with reference: ${candidateRef}`);
 
     await candidatePage.waitForTimeout(500);
     await saveScreenshot(candidatePage, "02_authenticated_candidate_submission.png");
     await candidateContext.close();
 
-    // ── SCENARIO 3: Validation Error Alerts ──
+    // â”€â”€ SCENARIO 3: Validation Error Alerts â”€â”€
     console.log("\n--- Scenario 3: Form Validation & Spam Shield Alerts ---");
     await page.goto("http://127.0.0.1:3000/contact", { waitUntil: "domcontentloaded", timeout: 180000 });
     await page.waitForSelector("body[data-contact-ready='true']", { timeout: 30000 });
@@ -174,23 +174,23 @@ async function runVerification() {
     await page.click("[data-testid='contact-submit-btn']");
     await page.waitForSelector("[role='alert']", { timeout: 5000 });
     const alertText = (await page.textContent("[role='alert']"))?.trim();
-    console.log(`✓ Validation alert triggered: "${alertText}"`);
+    console.log(`âœ“ Validation alert triggered: "${alertText}"`);
 
     await saveScreenshot(page, "03_validation_error_alert.png");
 
-    // ── SCENARIO 4: Category Card Selection & Form Sync ──
+    // â”€â”€ SCENARIO 4: Category Card Selection & Form Sync â”€â”€
     console.log("\n--- Scenario 4: Category Card Selection Sync ---");
     // Click Billing
     await page.click("button[data-category='BILLING']");
     await page.waitForTimeout(300);
     const selectValBilling = await page.inputValue("#category");
-    console.log(`✓ Clicked 'Billing & Payments' card -> Select value: ${selectValBilling}`);
+    console.log(`âœ“ Clicked 'Billing & Payments' card -> Select value: ${selectValBilling}`);
 
     // Click Enterprise
     await page.click("button[data-category='ENTERPRISE']");
     await page.waitForTimeout(300);
     const selectValEnterprise = await page.inputValue("#category");
-    console.log(`✓ Clicked 'Business & Enterprise' card -> Select value: ${selectValEnterprise}`);
+    console.log(`âœ“ Clicked 'Business & Enterprise' card -> Select value: ${selectValEnterprise}`);
 
     if (selectValEnterprise !== "ENTERPRISE") {
       throw new Error(`Category sync failed: expected ENTERPRISE, got ${selectValEnterprise}`);
@@ -198,24 +198,24 @@ async function runVerification() {
 
     await saveScreenshot(page, "04_category_card_selection_sync.png");
 
-    // ── SCENARIO 5: Verified Contact Details Inspection ──
+    // â”€â”€ SCENARIO 5: Verified Contact Details Inspection â”€â”€
     console.log("\n--- Scenario 5: Verified Contact Details & Zero-Slop Validation ---");
-    const mailLink = await page.waitForSelector("a[href='mailto:hirevix@proton.me']");
-    if (mailLink) console.log("✓ Official verified mailbox verified: hirevix@proton.me");
+    const mailLink = await page.waitForSelector("a[href='mailto:hirevixai@gmail.com']");
+    if (mailLink) console.log("âœ“ Official verified mailbox verified: hirevixai@gmail.com");
 
     const domainText = await page.textContent("div:has-text('hirevix.ai')");
-    if (domainText) console.log("✓ Platform domain verified: hirevix.ai");
+    if (domainText) console.log("âœ“ Platform domain verified: hirevix.ai");
 
     // Confirm NO fake phone or fake address exists
     const bodyContent = await page.content();
     if (bodyContent.includes("+1 (555)") || bodyContent.includes("123 Fake Street")) {
       throw new Error("Zero-slop violation: Fake phone or street address found on contact page!");
     }
-    console.log("✓ Verified: Zero fake phone numbers, zero fake street addresses.");
+    console.log("âœ“ Verified: Zero fake phone numbers, zero fake street addresses.");
 
     await saveScreenshot(page, "05_verified_contact_details.png");
 
-    // ── SCENARIO 6: 7 Verified Product FAQs ──
+    // â”€â”€ SCENARIO 6: 7 Verified Product FAQs â”€â”€
     console.log("\n--- Scenario 6: Verified Product FAQs & Deep Links ---");
     // Toggle FAQ 3 (QR code payments)
     await page.click("button:has-text('How do QR code / UPI manual payments work?')");
@@ -223,17 +223,17 @@ async function runVerification() {
 
     // Verify deep link to pricing
     const pricingLink = await page.waitForSelector("a[href='/pricing']");
-    if (pricingLink) console.log("✓ FAQ contains verified link to /pricing");
+    if (pricingLink) console.log("âœ“ FAQ contains verified link to /pricing");
 
     // Toggle FAQ 1 (Resume builder)
     await page.click("button:has-text('How do I access or edit my saved resumes?')");
     await page.waitForTimeout(400);
     const builderLink = await page.waitForSelector("a[href='/resume/builder']");
-    if (builderLink) console.log("✓ FAQ contains verified link to /resume/builder");
+    if (builderLink) console.log("âœ“ FAQ contains verified link to /resume/builder");
 
     await saveScreenshot(page, "06_verified_product_faqs.png");
 
-    // ── SCENARIO 7: Final CTA Smooth Scroll ──
+    // â”€â”€ SCENARIO 7: Final CTA Smooth Scroll â”€â”€
     console.log("\n--- Scenario 7: Final CTA & Smooth Scroll Navigation ---");
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(600);
@@ -242,22 +242,22 @@ async function runVerification() {
     await page.waitForTimeout(800);
 
     const isFormVisible = await page.isVisible("#contact-form-section");
-    console.log(`✓ Clicked CTA -> Scrolled back to form: ${isFormVisible}`);
+    console.log(`âœ“ Clicked CTA -> Scrolled back to form: ${isFormVisible}`);
 
     await saveScreenshot(page, "07_final_cta_smooth_scroll.png");
 
-    // ── SCENARIO 8: Super Admin Contact Management API ──
+    // â”€â”€ SCENARIO 8: Super Admin Contact Management API â”€â”€
     console.log("\n--- Scenario 8: Super Admin Contact Management & Audit Trail ---");
     const listRes = await fetch("http://127.0.0.1:8000/api/v1/admin/contact-requests", {
       headers: { Authorization: `Bearer ${superAdminToken}` },
     });
     if (!listRes.ok) throw new Error(`Super Admin list failed with status ${listRes.status}`);
     const listData = await listRes.json();
-    console.log(`✓ Super Admin contact requests retrieved: ${listData.total} items`);
+    console.log(`âœ“ Super Admin contact requests retrieved: ${listData.total} items`);
 
     const latest = listData.items[0];
     savedNumericId = latest.id;
-    console.log(`✓ Inspecting latest ticket: ID=${latest.id}, Ref=${latest.reference_id}, Status=${latest.status}`);
+    console.log(`âœ“ Inspecting latest ticket: ID=${latest.id}, Ref=${latest.reference_id}, Status=${latest.status}`);
 
     // Update status to IN_PROGRESS and then RESOLVED
     const patchRes = await fetch(`http://127.0.0.1:8000/api/v1/admin/contact-requests/${latest.id}`, {
@@ -274,14 +274,14 @@ async function runVerification() {
     });
     if (!patchRes.ok) throw new Error(`Super Admin patch failed with status ${patchRes.status}`);
     const patchData = await patchRes.json();
-    console.log(`✓ Super Admin updated ticket status to: ${patchData.data.status}`);
+    console.log(`âœ“ Super Admin updated ticket status to: ${patchData.data.status}`);
 
     // Fetch stats
     const statsRes = await fetch("http://127.0.0.1:8000/api/v1/admin/contact-requests/stats", {
       headers: { Authorization: `Bearer ${superAdminToken}` },
     });
     const statsData = await statsRes.json();
-    console.log("✓ Super Admin aggregate telemetry:", statsData);
+    console.log("âœ“ Super Admin aggregate telemetry:", statsData);
 
     // Render an admin telemetry badge on page for visual evidence
     await page.evaluate((stats) => {
@@ -322,18 +322,18 @@ async function runVerification() {
       if (el) el.remove();
     });
 
-    // ── SCENARIO 9: Finance Admin RBAC Isolation Block ──
+    // â”€â”€ SCENARIO 9: Finance Admin RBAC Isolation Block â”€â”€
     console.log("\n--- Scenario 9: Finance Admin RBAC 403 Forbidden Isolation ---");
     const finRes = await fetch("http://127.0.0.1:8000/api/v1/admin/contact-requests", {
       headers: { Authorization: `Bearer ${financeAdminToken}` },
     });
-    console.log(`✓ Finance Admin status code: ${finRes.status} (Expected: 403)`);
+    console.log(`âœ“ Finance Admin status code: ${finRes.status} (Expected: 403)`);
 
     if (finRes.status !== 403) {
       throw new Error(`Finance Admin RBAC violation: expected HTTP 403, got ${finRes.status}`);
     }
     const finJson = await finRes.json();
-    console.log(`✓ Finance Admin detail message: "${finJson.detail}"`);
+    console.log(`âœ“ Finance Admin detail message: "${finJson.detail}"`);
 
     if (finJson.detail !== "Access restricted: Finance Admin cannot access general contact requests.") {
       throw new Error(`Unexpected 403 detail: ${finJson.detail}`);
@@ -379,7 +379,7 @@ async function runVerification() {
       if (el) el.remove();
     });
 
-    // ── SCENARIO 10: Mobile Responsive Contact View ──
+    // â”€â”€ SCENARIO 10: Mobile Responsive Contact View â”€â”€
     console.log("\n--- Scenario 10: Mobile Responsive Viewport (375x812) ---");
     const mobileContext = await browser.newContext({
       viewport: { width: 375, height: 812 },
@@ -395,7 +395,7 @@ async function runVerification() {
     const hasHorizontalOverflow = await mobilePage.evaluate(() => {
       return document.documentElement.scrollWidth > window.innerWidth;
     });
-    console.log(`✓ Mobile viewport horizontal overflow: ${hasHorizontalOverflow}`);
+    console.log(`âœ“ Mobile viewport horizontal overflow: ${hasHorizontalOverflow}`);
     if (hasHorizontalOverflow) {
       console.warn("Notice: minor horizontal overflow detected on mobile viewport");
     }
@@ -408,7 +408,7 @@ async function runVerification() {
     console.log("ALL 10 CONTACT SYSTEM VERIFICATION SCENARIOS PASSED!");
     console.log("=======================================================\n");
   } catch (error) {
-    console.error("\n❌ VERIFICATION TEST FAILED:", error);
+    console.error("\nâŒ VERIFICATION TEST FAILED:", error);
     process.exit(1);
   } finally {
     await browser.close();

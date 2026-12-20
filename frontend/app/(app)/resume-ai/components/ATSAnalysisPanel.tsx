@@ -28,13 +28,13 @@ export const ATSAnalysisPanel: React.FC<ATSAnalysisPanelProps> = ({ data }) => {
   return (
     <div className="space-y-6">
       {/* ATS Status Banner */}
-      <div className="p-6 rounded-3xl bg-[#0C0C10] border border-[#1B1535]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-[#0C0C10] border border-[#000000]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-bold text-white">ATS Parser Simulation Audit</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Simulates text extraction across Workday, Taleo, Greenhouse, Lever, and iCIMS.
           </p>
         </div>
@@ -42,7 +42,7 @@ export const ATSAnalysisPanel: React.FC<ATSAnalysisPanelProps> = ({ data }) => {
         <div className="flex items-center gap-3">
           <div className="text-right">
             <span className="text-2xl font-black text-white font-mono">{scores.ats || 70}/100</span>
-            <span className="text-[10px] text-slate-400 block font-mono">ATS Score</span>
+            <span className="text-[10px] text-[#7E778B] block font-mono">ATS Score</span>
           </div>
           <span
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
@@ -67,7 +67,7 @@ export const ATSAnalysisPanel: React.FC<ATSAnalysisPanelProps> = ({ data }) => {
           return (
             <div key={idx} className="p-4 rounded-2xl bg-[#0C0C10] border border-white/5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-200">{cat.name}</span>
+                <span className="text-xs font-bold text-[#28252D]">{cat.name}</span>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded ${
                     isPass
@@ -90,7 +90,7 @@ export const ATSAnalysisPanel: React.FC<ATSAnalysisPanelProps> = ({ data }) => {
                 />
               </div>
 
-              <div className="flex justify-between items-center text-[10px] text-slate-500 font-mono">
+              <div className="flex justify-between items-center text-[10px] text-[#7E778B] font-mono">
                 <span>Score: {cat.score}/100</span>
                 <span>Weight: {cat.weight}</span>
               </div>
@@ -101,11 +101,11 @@ export const ATSAnalysisPanel: React.FC<ATSAnalysisPanelProps> = ({ data }) => {
 
       {/* Verified ATS Recommendations */}
       {atsExp?.recommendations && atsExp.recommendations.length > 0 && (
-        <div className="p-5 rounded-2xl bg-[#1B1535]/15 border border-[#1B1535]/30 space-y-2">
+        <div className="p-5 rounded-2xl bg-[#000000]/15 border border-[#000000]/30 space-y-2">
           <span className="text-xs font-bold text-rose-300 uppercase tracking-wider block">
             Priority ATS Compliance Fixes
           </span>
-          <ul className="space-y-1.5 text-xs text-slate-300">
+          <ul className="space-y-1.5 text-xs text-[#575163]">
             {atsExp.recommendations.map((rec, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />

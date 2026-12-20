@@ -247,13 +247,13 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
   return (
     <div
       className={cn(
-        "relative rounded-[22px] bg-[#FFFFFF] border border-slate-200 shadow-[0_12px_32px_-4px_rgba(48, 37, 42,0.08),0_4px_12px_-2px_rgba(48, 37, 42,0.04)] overflow-hidden",
+        "relative rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-[0_12px_32px_-4px_rgba(48, 37, 42,0.08),0_4px_12px_-2px_rgba(48, 37, 42,0.04)] overflow-hidden",
         "transition-all duration-300 text-navy-900",
         className
       )}
     >
       {/* Top subtle hairline divider */}
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-slate-200 pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-[#E6E1EC] pointer-events-none" />
 
       {/* ── Hidden File Input ── */}
       <input
@@ -270,32 +270,32 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
       {scanState === "idle" && (
         <div className="p-6 sm:p-7 flex flex-col space-y-5">
           {/* Header & Tabs */}
-          <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+          <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-navy-50 text-[#17143F] border border-slate-200 flex items-center justify-center shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-navy-50 text-[#28252D] border border-[#E6E1EC] flex items-center justify-center shadow-xs">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
                 <h3 className="font-ui font-bold text-base text-navy-900 tracking-tight flex items-center gap-2">
                   <span>Instant ATS Resume Audit</span>
-                  <span className="text-[10px] font-mono uppercase bg-navy-50 text-[#17143F] border border-slate-200 px-1.5 py-0.5 rounded font-bold">10 Sec</span>
+                  <span className="text-[10px] font-mono uppercase bg-navy-50 text-[#28252D] border border-[#E6E1EC] px-1.5 py-0.5 rounded font-bold">10 Sec</span>
                 </h3>
-                <p className="font-ui text-xs text-[#6B6585]">
+                <p className="font-ui text-xs text-[#7E778B]">
                   28 diagnostic checks • Free preview • Zero signup
                 </p>
               </div>
             </div>
 
             {/* Pill Tab Switcher */}
-            <div className="flex items-center p-0.5 rounded-lg bg-[#FAF8FF] border border-slate-200 text-xs font-ui font-medium">
+            <div className="flex items-center p-0.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-ui font-medium">
               <button
                 type="button"
                 onClick={() => setActiveTab("file")}
                 className={cn(
                   "px-3 py-1 rounded-md transition-all",
                   activeTab === "file"
-                    ? "bg-[#6941F5] text-white shadow-xs font-semibold"
-                    : "text-[#6B6585] hover:text-navy-900"
+                    ? "bg-[#5F4A8B] text-white shadow-xs font-semibold"
+                    : "text-[#7E778B] hover:text-navy-900"
                 )}
               >
                 File Upload
@@ -306,8 +306,8 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
                 className={cn(
                   "px-3 py-1 rounded-md transition-all",
                   activeTab === "paste"
-                    ? "bg-[#6941F5] text-white shadow-xs font-semibold"
-                    : "text-[#6B6585] hover:text-navy-900"
+                    ? "bg-[#5F4A8B] text-white shadow-xs font-semibold"
+                    : "text-[#7E778B] hover:text-navy-900"
                 )}
               >
                 Paste Text
@@ -328,18 +328,18 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
               className={cn(
                 "group relative rounded-[16px] border-2 border-dashed p-7 sm:p-9 text-center cursor-pointer transition-all select-none bg-[#FFFFFF]",
                 isDragging
-                  ? "border-[#6941F5] bg-navy-50 shadow-md"
-                  : "border-[#D9CDD6] hover:border-[#6941F5] hover:bg-[#FFFFFF]"
+                  ? "border-[#5F4A8B] bg-navy-50 shadow-md"
+                  : "border-[#E6E1EC] hover:border-[#5F4A8B] hover:bg-[#FFFFFF]"
               )}
             >
-              <div className="w-12 h-12 rounded-xl bg-navy-50 text-[#17143F] border border-slate-200 flex items-center justify-center mx-auto mb-3.5 transition-transform group-hover:scale-110 shadow-xs">
-                <UploadCloud className="w-6 h-6 text-[#17143F]" />
+              <div className="w-12 h-12 rounded-xl bg-navy-50 text-[#28252D] border border-[#E6E1EC] flex items-center justify-center mx-auto mb-3.5 transition-transform group-hover:scale-110 shadow-xs">
+                <UploadCloud className="w-6 h-6 text-[#28252D]" />
               </div>
 
               <p className="font-ui font-semibold text-sm text-navy-900 mb-1">
-                Drag & drop your resume here, or <span className="text-[#17143F] font-bold underline decoration-[#102844]/60 underline-offset-2">browse file</span>
+                Drag & drop your resume here, or <span className="text-[#28252D] font-bold underline decoration-[#000000]/60 underline-offset-2">browse file</span>
               </p>
-              <p className="font-ui text-xs text-[#6B6585]">
+              <p className="font-ui text-xs text-[#7E778B]">
                 Supports PDF, DOCX, DOC up to 10MB
               </p>
             </div>
@@ -353,12 +353,12 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
                 onChange={(e) => setPastedText(e.target.value)}
                 placeholder="Paste your resume content, experience bullets, or summary here..."
                 rows={5}
-                className="w-full p-3.5 rounded-[12px] bg-[#FFFFFF] border border-[#D9CDD6] font-mono text-xs text-navy-900 focus:outline-none focus:ring-2 focus:ring-[#2B5A8F] focus:border-[#6941F5] placeholder:text-[#8E828A] resize-none"
+                className="w-full p-3.5 rounded-[12px] bg-[#FFFFFF] border border-[#E6E1EC] font-mono text-xs text-navy-900 focus:outline-none focus:ring-2 focus:ring-[#2B5A8F] focus:border-[#5F4A8B] placeholder:text-[#8E828A] resize-none"
               />
               <button
                 type="button"
                 onClick={handlePasteSubmit}
-                className="w-full py-2.5 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white font-ui text-xs font-semibold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 rounded-lg bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#28252D] text-white font-ui text-xs font-semibold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>Analyze Pasted Content</span>
                 <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -367,18 +367,18 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
           )}
 
           {/* Fallback Sample Action */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#E6E1EC]">
             <button
               type="button"
               onClick={handleSampleResume}
-              className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#17143F] hover:text-[#1B1535] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#28252D] hover:text-[#28252D] transition-colors cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5 text-[#17143F]" />
+              <FileText className="w-3.5 h-3.5 text-[#28252D]" />
               <span>Try with sample Software Engineer resume</span>
             </button>
 
             {/* Privacy Tag */}
-            <div className="flex items-center gap-1.5 text-[11px] font-ui text-[#6B6585]">
+            <div className="flex items-center gap-1.5 text-[11px] font-ui text-[#7E778B]">
               <Lock className="w-3 h-3 text-[#246342]" />
               <span>Private Evaluation • Zero Public LLM Training</span>
             </div>
@@ -391,18 +391,18 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
           ══════════════════════════════════════════════════ */}
       {scanState === "validating" && (
         <div className="p-8 sm:p-10 flex flex-col items-center justify-center text-center space-y-4">
-          <div className="w-12 h-12 rounded-xl bg-navy-50 border border-slate-200 flex items-center justify-center shadow-xs">
-            <RefreshCw className="w-5 h-5 text-[#17143F] animate-spin" />
+          <div className="w-12 h-12 rounded-xl bg-navy-50 border border-[#E6E1EC] flex items-center justify-center shadow-xs">
+            <RefreshCw className="w-5 h-5 text-[#28252D] animate-spin" />
           </div>
           <div>
             <h4 className="font-ui font-bold text-base text-navy-900">
               Validating Document Geometry
             </h4>
-            <p className="font-mono text-xs text-[#17143F] mt-1 font-semibold">
+            <p className="font-mono text-xs text-[#28252D] mt-1 font-semibold">
               {fileName} ({fileSizeStr})
             </p>
           </div>
-          <p className="font-ui text-xs text-[#6B6585] max-w-xs">
+          <p className="font-ui text-xs text-[#7E778B] max-w-xs">
             Checking font glyph encodings and text extraction layers...
           </p>
         </div>
@@ -413,8 +413,8 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
           ══════════════════════════════════════════════════ */}
       {scanState === "uploading" && (
         <div className="p-8 sm:p-10 flex flex-col items-center justify-center text-center space-y-4">
-          <div className="w-12 h-12 rounded-xl bg-navy-50 text-[#17143F] border border-slate-200 flex items-center justify-center shadow-xs">
-            <FileUp className="w-6 h-6 animate-bounce text-[#17143F]" />
+          <div className="w-12 h-12 rounded-xl bg-navy-50 text-[#28252D] border border-[#E6E1EC] flex items-center justify-center shadow-xs">
+            <FileUp className="w-6 h-6 animate-bounce text-[#28252D]" />
           </div>
 
           <div className="w-full max-w-sm space-y-2">
@@ -422,18 +422,18 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
               <span className="text-navy-900 font-semibold truncate max-w-[200px]">
                 {fileName}
               </span>
-              <span className="text-[#17143F] font-bold">{uploadProgress}%</span>
+              <span className="text-[#28252D] font-bold">{uploadProgress}%</span>
             </div>
             {/* Progress bar */}
-            <div className="h-2 w-full bg-navy-50 border border-slate-200 rounded-full overflow-hidden">
+            <div className="h-2 w-full bg-navy-50 border border-[#E6E1EC] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#6941F5] transition-all duration-300 rounded-full"
+                className="h-full bg-[#5F4A8B] transition-all duration-300 rounded-full"
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
           </div>
 
-          <p className="font-ui text-xs text-[#6B6585]">
+          <p className="font-ui text-xs text-[#7E778B]">
             Encrypting and transmitting payload to client-side parser...
           </p>
         </div>
@@ -445,20 +445,20 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
       {scanState === "scanning" && (
         <div className="p-6 sm:p-7 space-y-5">
           {/* Top Ticker Bar */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
             <div className="flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-full bg-[#246342] animate-ping" />
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-navy-900">
                 EVALUATING {checksCount} OF 28 CHECKS
               </span>
             </div>
-            <span className="font-mono text-xs text-[#17143F] font-bold">
+            <span className="font-mono text-xs text-[#28252D] font-bold">
               {Math.round((checksCount / 28) * 100)}%
             </span>
           </div>
 
           {/* Visual Scanline Stage */}
-          <div className="relative rounded-xl bg-[#FFFFFF] border border-slate-200 p-5 overflow-hidden">
+          <div className="relative rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] p-5 overflow-hidden">
             {/* Animated Laser Scanline */}
             <div
               className="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#E5457B] to-transparent shadow-[0_0_10px_rgba(182,107,133,0.5)] animate-[scanline_2s_ease-in-out_infinite]"
@@ -479,17 +479,17 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
                     key={idx}
                     className={cn(
                       "flex items-center gap-3 font-ui text-xs transition-opacity duration-200",
-                      isPassed ? "text-[#246342]" : isCurrent ? "text-navy-900 font-bold" : "text-[#6B6585] opacity-60"
+                      isPassed ? "text-[#246342]" : isCurrent ? "text-navy-900 font-bold" : "text-[#7E778B] opacity-60"
                     )}
                   >
                     <div
                       className={cn(
                         "w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0 font-mono font-bold",
                         isPassed
-                          ? "bg-[#E8F3EA] text-[#246342] border border-[#B4D8C1]"
+                          ? "bg-[#E8DFF0] text-[#246342] border border-[#B4D8C1]"
                           : isCurrent
-                          ? "bg-[#6941F5] text-white shadow-xs"
-                          : "bg-[#FAF8FF] text-[#8E828A]"
+                          ? "bg-[#5F4A8B] text-white shadow-xs"
+                          : "bg-[#FFFFFF] text-[#8E828A]"
                       )}
                     >
                       {isPassed ? <Check className="w-3 h-3 stroke-[2.5]" /> : idx + 1}
@@ -509,11 +509,11 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
           </div>
 
           {/* Bottom Telemetry Chip */}
-          <div className="p-3 rounded-lg bg-navy-50 border border-slate-200 flex items-center justify-between text-xs">
-            <span className="font-mono text-[#17143F] font-bold">
+          <div className="p-3 rounded-lg bg-navy-50 border border-[#E6E1EC] flex items-center justify-between text-xs">
+            <span className="font-mono text-[#28252D] font-bold">
               PARSER: WORKDAY & GREENHOUSE CALIBRATED
             </span>
-            <span className="font-ui text-[#6B6585] text-[11px]">Instant audit</span>
+            <span className="font-ui text-[#7E778B] text-[11px]">Instant audit</span>
           </div>
         </div>
       )}
@@ -524,7 +524,7 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
       {scanState === "result_teaser" && (
         <div className="p-6 sm:p-7 space-y-6">
           {/* Header & Score Summary */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pb-5 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pb-5 border-b border-[#E6E1EC]">
             <div className="flex items-center gap-4">
               <ScoreGauge score={SAMPLE_RESUME_DATA.overallScore} size="md" />
               <div>
@@ -534,7 +534,7 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
                 <h4 className="font-ui font-bold text-lg text-navy-900 tracking-tight mt-1">
                   {SAMPLE_RESUME_DATA.overallScore} / 100 ATS Score
                 </h4>
-                <p className="font-ui text-xs text-[#6B6585]">
+                <p className="font-ui text-xs text-[#7E778B]">
                   {SAMPLE_RESUME_DATA.parsedRole}
                 </p>
               </div>
@@ -543,7 +543,7 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 font-ui text-xs text-[#6B6585] hover:text-navy-900 p-1.5 rounded-md hover:bg-navy-50 transition-colors"
+              className="inline-flex items-center gap-1 font-ui text-xs text-[#7E778B] hover:text-navy-900 p-1.5 rounded-md hover:bg-navy-50 transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Scan another</span>
@@ -553,9 +553,9 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
           {/* 4 Category Telemetry Bars */}
           <div className="grid grid-cols-2 gap-3">
             {SAMPLE_RESUME_DATA.categories.map((cat, idx) => (
-              <div key={idx} className="p-3 rounded-xl bg-[#FFFFFF] border border-slate-200">
+              <div key={idx} className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                 <div className="flex justify-between items-center text-[11px] font-mono mb-1.5">
-                  <span className="text-[#6B6585] truncate pr-1">{cat.name}</span>
+                  <span className="text-[#7E778B] truncate pr-1">{cat.name}</span>
                   <span className={cn("font-bold shrink-0", cat.score >= 80 ? "text-[#246342]" : cat.score >= 60 ? "text-[#80500D]" : "text-[#A32F2F]")}>{cat.score}%</span>
                 </div>
                 <div className="h-1.5 w-full bg-navy-50 rounded-full overflow-hidden">
@@ -582,7 +582,7 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
                 return (
                   <div
                     key={issue.id}
-                    className="p-3.5 rounded-xl border border-slate-200 bg-[#FFFFFF] transition-all space-y-2"
+                    className="p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] transition-all space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-1.5">
@@ -596,28 +596,28 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
                           {issue.title}
                         </span>
                       </div>
-                      <span className="font-mono text-[10px] font-bold text-[#246342] bg-[#E8F3EA] px-1.5 py-0.5 rounded border border-[#B4D8C1] shrink-0">
+                      <span className="font-mono text-[10px] font-bold text-[#246342] bg-[#E8DFF0] px-1.5 py-0.5 rounded border border-[#B4D8C1] shrink-0">
                         +{issue.pointsGain} pts
                       </span>
                     </div>
 
                     {/* Quote vs Suggested Fix Toggle */}
-                    <div className="text-xs font-mono p-2 rounded-lg bg-[#FAF8FF] border border-slate-200">
+                    <div className="text-xs font-mono p-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC]">
                       {isFixed ? (
                         <div className="text-[#246342]">
                           <span className="text-[10px] font-bold uppercase block text-[#246342] mb-0.5">Optimized:</span>
                           &ldquo;{issue.suggested}&rdquo;
                         </div>
                       ) : (
-                        <div className="text-[#6B6585]">
-                          <span className="text-[10px] font-bold uppercase block text-[#6B6585] mb-0.5">Current line:</span>
+                        <div className="text-[#7E778B]">
+                          <span className="text-[10px] font-bold uppercase block text-[#7E778B] mb-0.5">Current line:</span>
                           <span className="italic line-through decoration-[#A32F2F]">&ldquo;{issue.quote}&rdquo;</span>
                         </div>
                       )}
                     </div>
 
                     <div className="flex items-center justify-between pt-1 text-[11px]">
-                      <span className="font-ui text-[#6B6585]">
+                      <span className="font-ui text-[#7E778B]">
                         {isFixed ? "Fix preview applied" : "Click to test fix"}
                       </span>
                       <button
@@ -626,8 +626,8 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
                         className={cn(
                           "px-2.5 py-1 rounded text-xs font-ui font-semibold transition-colors cursor-pointer",
                           isFixed
-                            ? "bg-[#E8F3EA] text-[#246342] border border-[#B4D8C1]"
-                            : "bg-navy-50 text-[#17143F] border border-slate-200 hover:bg-[#F1EAE5]"
+                            ? "bg-[#E8DFF0] text-[#246342] border border-[#B4D8C1]"
+                            : "bg-navy-50 text-[#28252D] border border-[#E6E1EC] hover:bg-[#F1EAE5]"
                         )}
                       >
                         {isFixed ? "Undo Fix" : "Preview 1-Click Fix"}
@@ -644,12 +644,12 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
             <button
               type="button"
               onClick={handleViewFullAudit}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white font-ui text-sm font-semibold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+              className="w-full py-3.5 px-6 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#28252D] text-white font-ui text-sm font-semibold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
             >
               <span>View Full 28-Point Audit & Fix All</span>
               <ArrowRight className="w-4 h-4 text-white stroke-[2.5]" />
             </button>
-            <p className="font-ui text-[11px] text-[#6B6585] text-center mt-2">
+            <p className="font-ui text-[11px] text-[#7E778B] text-center mt-2">
               No credit card required • Instant detailed PDF report • Free tier included
             </p>
           </div>
@@ -681,14 +681,14 @@ export function QuickScanCard({ className, onScanComplete, compact = false }: Qu
             <button
               type="button"
               onClick={handleReset}
-              className="px-4 py-2 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] text-white font-ui text-xs font-semibold transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-ui text-xs font-semibold transition-colors"
             >
               Try Again
             </button>
             <button
               type="button"
               onClick={handleSampleResume}
-              className="px-4 py-2 rounded-lg bg-[#FFFFFF] border border-slate-200 text-navy-900 font-ui text-xs font-semibold hover:bg-[#F1EAE5] transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-navy-900 font-ui text-xs font-semibold hover:bg-[#F1EAE5] transition-colors"
             >
               Load Sample Resume
             </button>

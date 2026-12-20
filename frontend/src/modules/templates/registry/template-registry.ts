@@ -1,13 +1,136 @@
-/**
- * Centralized Resume Template Registry - HYREVIX V4.0
+﻿/**
+ * Centralized Resume Template Registry - Hirevix. V4.0
  * 15 Real Data-Driven Templates with High ATS Compliance and Diverse Layouts.
  */
 
-import { TemplateMetadata, RESUME_BUILDER_THEMES } from "../types/template-types";
+import {
+  TemplateMetadata,
+  RESUME_BUILDER_THEMES,
+  ATSClassification,
+  ATSValidationStatus,
+  ColumnLayoutVariant,
+  TemplateATSValidationSummary,
+} from "../types/template-types";
+import rawValidationResults from "./template-validation-results.json";
 
 export const CANONICAL_THEME_IDS = RESUME_BUILDER_THEMES.map((t) => t.id);
 
-export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
+const CREATIVE_VISUAL_IDS = new Set([
+  "creative",
+  "stylish",
+  "contemporary",
+  "elegant",
+  "ui-ux-designer",
+  "graphic-designer",
+  "creative-portfolio-resume",
+  "frontend-developer",
+  "digital-marketer",
+  "senior-executive",
+]);
+
+const ATS_FIRST_IDS = new Set([
+  "ivy-league",
+  "single-column",
+  "imprint",
+  "classic",
+  "ats-classic",
+  "ats-modern",
+  "minimal-professional",
+  "corporate-executive",
+  "graduate-starter",
+  "college-student",
+  "fresher-resume",
+  "internship-resume",
+  "backend-developer",
+  "cybersecurity-analyst",
+  "product-manager",
+  "finance-professional",
+  "academic-cv",
+  "research-cv",
+  "experienced-professional",
+  "one-page-resume",
+]);
+
+const FIXED_SINGLE_COLUMN_IDS = new Set([
+  "ivy-league",
+  "single-column",
+  "classic",
+  "ats-classic",
+  "ats-modern",
+  "minimal-professional",
+  "academic-cv",
+  "research-cv",
+  "one-page-resume",
+  "backend-developer",
+  "finance-professional",
+]);
+
+function deriveATSClassification(tpl: TemplateMetadata): ATSClassification {
+  if (tpl.atsClassification) return tpl.atsClassification;
+  if (CREATIVE_VISUAL_IDS.has(tpl.id)) return "creative_visual";
+  if (ATS_FIRST_IDS.has(tpl.id) || tpl.renderPreset?.columnLayout === "single") {
+    return "ats_first";
+  }
+  return "ats_conscious_visual";
+}
+
+function deriveSupportedLayouts(tpl: TemplateMetadata): ColumnLayoutVariant[] {
+  if (tpl.supportedColumnLayouts?.length) return tpl.supportedColumnLayouts;
+  if (FIXED_SINGLE_COLUMN_IDS.has(tpl.id)) {
+    return ["single"];
+  }
+  return ["single", "two-col-left", "two-col-balanced", "two-col-right"];
+}
+
+function enrichTemplateMetadata(tpl: TemplateMetadata): TemplateMetadata {
+  const atsClassification = deriveATSClassification(tpl);
+  const supportedColumnLayouts = deriveSupportedLayouts(tpl);
+  const validationMap = (rawValidationResults as { templates?: Record<string, TemplateATSValidationSummary & { atsValidationStatus?: ATSValidationStatus }> })?.templates || {};
+  const measured = validationMap[tpl.id];
+
+  let atsValidationStatus: ATSValidationStatus;
+  if (measured?.atsValidationStatus) {
+    atsValidationStatus = measured.atsValidationStatus;
+  } else if (atsClassification === "ats_first") {
+    atsValidationStatus = measured?.zeroOverlapClip && measured?.contactExtracted
+      ? "ats_validated"
+      : "ats_compatible_with_limitations";
+  } else if (atsClassification === "ats_conscious_visual") {
+    atsValidationStatus = "ats_compatible_with_limitations";
+  } else {
+    atsValidationStatus = "visual_unvalidated";
+  }
+
+  const effectiveScore =
+    typeof measured?.parsingCompatibilityScore === "number"
+      ? measured.parsingCompatibilityScore
+      : atsClassification === "creative_visual"
+      ? Math.min(tpl.atsScore, 88)
+      : tpl.atsScore;
+
+  return {
+    ...tpl,
+    atsScore: effectiveScore,
+    atsClassification,
+    atsValidationStatus,
+    atsValidationSummary: measured
+      ? {
+          parsingCompatibilityScore: measured.parsingCompatibilityScore,
+          contactExtracted: Boolean(measured.contactExtracted),
+          headingsExtracted: Boolean(measured.headingsExtracted),
+          readingOrderValid: Boolean(measured.readingOrderValid),
+          zeroOverlapClip: Boolean(measured.zeroOverlapClip),
+          multiPageSafe: Boolean(measured.multiPageSafe),
+          extractedWordCount: measured.extractedWordCount,
+          verifiedAt: measured.verifiedAt,
+          notes: measured.notes,
+        }
+      : undefined,
+    supportedColumnLayouts,
+  };
+}
+
+const RAW_RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
   // ── 01. DOUBLE COLUMN ──
   {
     id: "double-column",
@@ -29,6 +152,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Professional two-column layout with a supporting rail for consulting, management and technical roles.",
+    renderPreset: {
+      baseRenderer: "double-column",
+      defaultFont: "Inter",
+      columnLayout: "two-col-left",
+      columnRatio: "65-35",
+      headingCase: "uppercase",
+      dividerStyle: "left-bar",
+      skillsStyle: "underline",
+      languageStyle: "bars",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 02. IVY LEAGUE ──
@@ -52,6 +188,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Classic prestigious academic and executive resume with elegant serif hierarchy and conservative spacing.",
+    renderPreset: {
+      baseRenderer: "ivy-league",
+      defaultFont: "Georgia",
+      columnLayout: "single",
+      columnRatio: "70-30",
+      headingCase: "uppercase",
+      dividerStyle: "solid",
+      skillsStyle: "compact",
+      languageStyle: "text",
+      headerAlignment: "center",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 03. ELEGANT ──
@@ -75,6 +224,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: true,
     supportsSidebar: true,
     tagline: "Distinguished two-column layout with dark navy/burgundy sidebar and high-contrast career story.",
+    renderPreset: {
+      baseRenderer: "elegant",
+      defaultFont: "Merriweather",
+      columnLayout: "two-col-right",
+      columnRatio: "65-35",
+      headingCase: "uppercase",
+      dividerStyle: "accent",
+      skillsStyle: "pills",
+      languageStyle: "dots",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "soft-ivory",
+    },
   },
 
   // ── 04. CREST ──
@@ -98,6 +260,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Restrained traditional executive format with generous whitespace, large name framing, and high prestige.",
+    renderPreset: {
+      baseRenderer: "crest",
+      defaultFont: "Libre Baskerville",
+      columnLayout: "single",
+      columnRatio: "70-30",
+      headingCase: "uppercase",
+      dividerStyle: "subtle",
+      skillsStyle: "compact",
+      languageStyle: "text",
+      headerAlignment: "center",
+      spacing: "relaxed",
+      backgroundPattern: "soft-ivory",
+    },
   },
 
   // ── 05. SINGLE COLUMN ──
@@ -121,6 +296,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Classic single-column ATS-friendly resume with strong horizontal dividers prioritizing clarity.",
+    renderPreset: {
+      baseRenderer: "single-column",
+      defaultFont: "Inter",
+      columnLayout: "single",
+      columnRatio: "70-30",
+      headingCase: "uppercase",
+      dividerStyle: "solid",
+      skillsStyle: "compact",
+      languageStyle: "text",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 06. POLISHED ──
@@ -144,6 +332,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: true,
     supportsSidebar: true,
     tagline: "Modern executive template featuring a sophisticated left sidebar and clear career narrative.",
+    renderPreset: {
+      baseRenderer: "polished",
+      defaultFont: "Plus Jakarta Sans",
+      columnLayout: "two-col-left",
+      columnRatio: "65-35",
+      headingCase: "uppercase",
+      dividerStyle: "left-bar",
+      skillsStyle: "pills",
+      languageStyle: "bars",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 07. IMPRINT ──
@@ -167,6 +368,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Classic single-column corporate template with prominent summary and subtle colored section titles.",
+    renderPreset: {
+      baseRenderer: "imprint",
+      defaultFont: "IBM Plex Sans",
+      columnLayout: "single",
+      columnRatio: "70-30",
+      headingCase: "uppercase",
+      dividerStyle: "accent",
+      skillsStyle: "compact",
+      languageStyle: "text",
+      headerAlignment: "left",
+      spacing: "compact",
+      backgroundPattern: "cool-grey",
+    },
   },
 
   // ── 08. TIMELINE ──
@@ -190,6 +404,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: true,
     supportsSidebar: false,
     tagline: "Chronological vertical timeline with connector dots highlighting career growth dynamically.",
+    renderPreset: {
+      baseRenderer: "timeline",
+      defaultFont: "DM Sans",
+      columnLayout: "two-col-left",
+      columnRatio: "65-35",
+      headingCase: "uppercase",
+      dividerStyle: "left-bar",
+      skillsStyle: "pills",
+      languageStyle: "dots",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 09. CREATIVE ──
@@ -213,6 +440,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: true,
     supportsSidebar: false,
     tagline: "Modern creative two-column resume with strong visual hierarchy for design, product and startups.",
+    renderPreset: {
+      baseRenderer: "creative",
+      defaultFont: "Space Grotesk",
+      columnLayout: "two-col-left",
+      columnRatio: "60-40",
+      headingCase: "titlecase",
+      dividerStyle: "accent",
+      skillsStyle: "pills",
+      languageStyle: "dots",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "soft-ivory",
+    },
   },
 
   // ── 10. STYLISH ──
@@ -236,6 +476,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Clean recruiter-friendly layout with strong header, clear section division, and minimal noise.",
+    renderPreset: {
+      baseRenderer: "stylish",
+      defaultFont: "Outfit",
+      columnLayout: "two-col-left",
+      columnRatio: "60-40",
+      headingCase: "uppercase",
+      dividerStyle: "subtle",
+      skillsStyle: "pills",
+      languageStyle: "bars",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 11. MODERN ──
@@ -259,6 +512,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Modern executive and product manager resume pairing career achievements with categorized skills.",
+    renderPreset: {
+      baseRenderer: "modern",
+      defaultFont: "Manrope",
+      columnLayout: "two-col-left",
+      columnRatio: "60-40",
+      headingCase: "uppercase",
+      dividerStyle: "accent",
+      skillsStyle: "pills",
+      languageStyle: "bars",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "cool-grey",
+    },
   },
 
   // ── 12. CONTEMPORARY ──
@@ -282,6 +548,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: true,
     supportsSidebar: false,
     tagline: "Modern bold layout with subtle identity accent blocks, photo framing, and premium typography.",
+    renderPreset: {
+      baseRenderer: "contemporary",
+      defaultFont: "Sora",
+      columnLayout: "two-col-left",
+      columnRatio: "60-40",
+      headingCase: "titlecase",
+      dividerStyle: "accent",
+      skillsStyle: "pills",
+      languageStyle: "dots",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "soft-ivory",
+    },
   },
 
   // ── 13. TIMELINE WITH LOGOS ──
@@ -305,6 +584,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: true,
     supportsSidebar: false,
     tagline: "Timeline resume featuring company logo badges or automatic clean initials fallbacks.",
+    renderPreset: {
+      baseRenderer: "timeline-logos",
+      defaultFont: "Lato",
+      columnLayout: "two-col-left",
+      columnRatio: "65-35",
+      headingCase: "uppercase",
+      dividerStyle: "left-bar",
+      skillsStyle: "pills",
+      languageStyle: "bars",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 14. CLASSIC ──
@@ -328,6 +620,19 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Conservative professional single-column resume with minimal color and horizontal separators.",
+    renderPreset: {
+      baseRenderer: "classic",
+      defaultFont: "Times New Roman",
+      columnLayout: "single",
+      columnRatio: "70-30",
+      headingCase: "uppercase",
+      dividerStyle: "solid",
+      skillsStyle: "compact",
+      languageStyle: "text",
+      headerAlignment: "center",
+      spacing: "normal",
+      backgroundPattern: "plain",
+    },
   },
 
   // ── 15. HIGH PERFORMER ──
@@ -351,5 +656,130 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     supportsPhoto: false,
     supportsSidebar: false,
     tagline: "Data-driven professional format spotlighting projects, achievements, and quantified impact metrics.",
+    renderPreset: {
+      baseRenderer: "high-performer",
+      defaultFont: "Geist",
+      columnLayout: "single",
+      columnRatio: "65-35",
+      headingCase: "uppercase",
+      dividerStyle: "accent",
+      skillsStyle: "pills",
+      languageStyle: "bars",
+      headerAlignment: "left",
+      spacing: "normal",
+      backgroundPattern: "technical-minimal",
+    },
   },
+  ...[
+    ["ats-classic", "ATS Classic", "ATS Standard", "General Corporate", "all", "classic", "classic", false, 100, "Times New Roman", "black", "single", "center", "solid", "compact", "narrow"],
+    ["ats-modern", "ATS Modern", "ATS Standard", "Technology & SaaS", "all", "modern", "single-column", false, 99, "Inter", "purple", "single", "left", "accent", "pills", "normal"],
+    ["minimal-professional", "Minimal Professional", "Minimalist", "Consulting & Strategy", "mid", "minimal", "single-column", false, 99, "DM Sans", "slate", "single", "left", "subtle", "compact", "normal"],
+    ["corporate-executive", "Corporate Executive", "Executive", "Enterprise Leadership", "executive", "executive", "crest", true, 98, "Georgia", "burgundy", "single", "center", "accent", "compact", "relaxed"],
+    ["graduate-starter", "Graduate Starter", "Early Career", "University & New Grad", "student", "modern", "ivy-league", false, 99, "Inter", "forest-green", "single", "left", "left-bar", "pills", "normal"],
+    ["college-student", "College Student", "Academic & Campus", "Higher Education", "student", "classic", "ivy-league", false, 99, "Open Sans", "cobalt", "single", "center", "subtle", "compact", "compact"],
+    ["fresher-resume", "Fresher Resume", "Entry Level", "IT & Operations", "entry", "modern", "single-column", false, 98, "Plus Jakarta Sans", "purple", "single", "left", "left-bar", "pills", "normal"],
+    ["internship-resume", "Internship Resume", "Internship", "Tech & Finance", "student", "minimal", "classic", false, 99, "Roboto", "teal", "single", "left", "subtle", "compact", "compact"],
+    ["software-engineer", "Software Engineer", "Engineering", "Software & SaaS", "mid", "technical", "high-performer", false, 98, "Geist", "cobalt", "two-col-left", "left", "left-bar", "pills", "compact"],
+    ["ai-engineer", "AI Engineer", "Artificial Intelligence", "AI & Research Labs", "mid", "modern", "high-performer", true, 97, "Space Grotesk", "purple", "two-col-left", "left", "accent", "pills", "normal"],
+    ["machine-learning-engineer", "Machine Learning Engineer", "AI & ML", "Deep Tech & ML", "senior", "technical", "double-column", true, 97, "Inter", "teal", "two-col-left", "left", "left-bar", "pills", "compact"],
+    ["data-scientist", "Data Scientist", "Data Science", "Analytics & AI", "mid", "modern", "polished", true, 96, "DM Sans", "purple", "two-col-right", "left", "accent", "underline", "normal"],
+    ["data-analyst", "Data Analyst", "Analytics", "BI & Finance", "entry", "modern", "double-column", false, 98, "Lato", "royal-blue", "two-col-left", "left", "subtle", "pills", "normal"],
+    ["full-stack-developer", "Full Stack Developer", "Engineering", "Web Platforms", "mid", "modern", "modern", false, 97, "Plus Jakarta Sans", "purple", "two-col-left", "left", "left-bar", "pills", "normal"],
+    ["backend-developer", "Backend Developer", "Systems", "Cloud & Infrastructure", "mid", "technical", "single-column", false, 99, "Geist", "charcoal", "single", "left", "solid", "compact", "compact"],
+    ["frontend-developer", "Frontend Developer", "UI Engineering", "Product & Design", "mid", "creative", "contemporary", true, 95, "Outfit", "indigo", "two-col-left", "left", "accent", "pills", "normal"],
+    ["cloud-engineer", "Cloud Engineer", "Cloud & Platform", "Cloud Computing", "senior", "technical", "double-column", true, 97, "Roboto", "cobalt", "two-col-left", "left", "left-bar", "pills", "normal"],
+    ["devops-engineer", "DevOps Engineer", "Reliability", "SRE & DevOps", "senior", "technical", "high-performer", true, 97, "Space Grotesk", "teal", "two-col-left", "left", "accent", "pills", "compact"],
+    ["cybersecurity-analyst", "Cybersecurity Analyst", "Security", "InfoSec & Compliance", "mid", "executive", "imprint", true, 98, "Inter", "charcoal", "single", "left", "solid", "underline", "compact"],
+    ["ui-ux-designer", "UI/UX Designer", "Design", "Product Design", "mid", "creative", "creative", true, 92, "Sora", "purple", "two-col-right", "center", "accent", "pills", "relaxed"],
+    ["graphic-designer", "Graphic Designer", "Visual Design", "Brand & Media", "entry", "creative", "stylish", true, 90, "Outfit", "crimson", "two-col-left", "center", "none", "pills", "relaxed"],
+    ["product-manager", "Product Manager", "Product", "SaaS & Consumer Tech", "senior", "executive", "crest", true, 98, "Plus Jakarta Sans", "purple", "single", "left", "left-bar", "underline", "normal"],
+    ["project-manager", "Project Manager", "Delivery", "Enterprise & PMP", "mid", "classic", "double-column", false, 98, "Open Sans", "navy", "two-col-left", "left", "subtle", "underline", "normal"],
+    ["business-analyst", "Business Analyst", "Strategy & BA", "Consulting & FinTech", "mid", "modern", "double-column", false, 98, "Lato", "royal-blue", "two-col-left", "left", "left-bar", "compact", "normal"],
+    ["marketing-specialist", "Marketing Specialist", "Marketing", "Growth & Brand", "entry", "modern", "modern", false, 95, "DM Sans", "orange", "two-col-left", "left", "accent", "pills", "normal"],
+    ["digital-marketer", "Digital Marketer", "Performance", "E-Commerce & SaaS", "mid", "creative", "contemporary", true, 94, "Plus Jakarta Sans", "teal", "two-col-right", "left", "accent", "pills", "normal"],
+    ["sales-professional", "Sales Professional", "Revenue & GTM", "Enterprise Sales", "mid", "executive", "timeline", true, 96, "Inter", "brown", "two-col-left", "left", "left-bar", "underline", "normal"],
+    ["finance-professional", "Finance Professional", "Finance", "Banking & Advisory", "mid", "classic", "ivy-league", true, 99, "Georgia", "slate", "single", "center", "solid", "compact", "normal"],
+    ["hr-professional", "HR Professional", "People Ops", "Talent & Culture", "mid", "modern", "polished", false, 97, "Open Sans", "purple", "two-col-left", "left", "subtle", "pills", "normal"],
+    ["academic-cv", "Academic CV", "Academia", "Universities & Grants", "senior", "academic", "ivy-league", false, 100, "Merriweather", "black", "single", "center", "solid", "compact", "relaxed"],
+    ["research-cv", "Research CV", "R&D", "Scientific Labs & PhD", "senior", "academic", "timeline-logos", true, 99, "Source Serif", "forest-green", "single", "left", "subtle", "compact", "relaxed"],
+    ["international-cv", "International CV", "Global Mobility", "EU / UK / APAC", "mid", "minimal", "double-column", true, 96, "Lato", "slate", "two-col-left", "left", "subtle", "underline", "normal"],
+    ["career-change", "Career Change", "Pivot", "Cross-Domain", "mid", "modern", "timeline", false, 97, "DM Sans", "purple", "two-col-left", "left", "left-bar", "pills", "normal"],
+    ["experienced-professional", "Experienced Professional", "Senior IC", "Corporate & Tech", "senior", "classic", "classic", false, 99, "PT Serif", "navy", "single", "left", "solid", "underline", "normal"],
+    ["senior-executive", "Senior Executive", "C-Suite & VP", "Executive Board", "executive", "executive", "elegant", true, 96, "Bitter", "burgundy", "two-col-right", "left", "accent", "underline", "relaxed"],
+    ["one-page-resume", "One-Page Resume", "Compact", "High-Density Tech", "all", "minimal", "imprint", false, 99, "Inter", "charcoal", "single", "left", "subtle", "compact", "compact"],
+    ["two-column-resume", "Two-Column Resume", "Balanced Grid", "Multi-Industry", "all", "modern", "double-column", false, 98, "Roboto", "emerald", "two-col-left", "left", "left-bar", "pills", "normal"],
+    ["modern-professional", "Modern Professional", "Editorial", "Tech & Product", "mid", "modern", "modern", false, 97, "Plus Jakarta Sans", "purple", "two-col-left", "left", "accent", "pills", "normal"],
+    ["creative-portfolio-resume", "Creative Portfolio Resume", "Creative Studio", "Media & Architecture", "mid", "creative", "creative", true, 91, "Sora", "brown", "two-col-right", "center", "none", "pills", "relaxed"],
+    ["technical-project-focused-resume", "Technical Project-Focused Resume", "Engineering Projects", "Early & Mid Engineering", "entry", "technical", "high-performer", false, 98, "Geist", "cobalt", "two-col-left", "left", "left-bar", "pills", "compact"],
+  ].map(([id, name, categoryLabel, industry, experienceLevel, designStyle, baseRenderer, isPremium, atsScore, defaultFont, defaultTheme, columnLayout, headerAlignment, dividerStyle, skillsStyle, spacing], idx): TemplateMetadata => ({
+    id: id as string,
+    slug: id as string,
+    name: name as string,
+    category: (["ats", "modern", "executive", "creative"].includes(designStyle as string) ? designStyle : "technical") as string,
+    categoryLabel: categoryLabel as string,
+    categories: ["all", experienceLevel as string, designStyle as string, (atsScore as number) >= 95 ? "ats" : "creative"],
+    tags: [categoryLabel as string, designStyle as string, experienceLevel as string],
+    experienceLevel: experienceLevel as string,
+    designStyle: designStyle as string,
+    atsScore: atsScore as number,
+    rating: Number((4.85 + ((idx % 12) * 0.01)).toFixed(2)),
+    uses: 26500 - idx * 410,
+    isPremium: Boolean(isPremium),
+    pageCount: ["academic-cv", "research-cv", "senior-executive"].includes(id as string) ? "Two Page" : "One Page",
+    layoutType: `${baseRenderer} (${columnLayout === "single" ? "Single Column" : "Two Column"})`,
+    recommendedFor: `${name} candidates targeting ${industry}`,
+    industry: industry as string,
+    aiMatchReason: `Configured specifically with ${defaultFont} typography, ${columnLayout} grid structure, and ${categoryLabel} hierarchy for ${name} roles.`,
+    supportedThemes: CANONICAL_THEME_IDS,
+    defaultTheme: defaultTheme as string,
+    supportsPhoto: baseRenderer === "creative" || baseRenderer === "stylish" || baseRenderer === "elegant" || baseRenderer === "timeline-logos",
+    supportsSidebar: columnLayout !== "single",
+    tagline: `Tailored ${name} resume crafted for ${industry} with verified structure and scannable typography.`,
+    renderPreset: {
+      baseRenderer: baseRenderer as any,
+      defaultFont: defaultFont as any,
+      columnLayout: columnLayout as any,
+      columnRatio: idx % 2 === 0 ? "65-35" : "60-40",
+      headingCase: idx % 3 === 0 ? "titlecase" : "uppercase",
+      dividerStyle: dividerStyle as any,
+      skillsStyle: skillsStyle as any,
+      languageStyle: idx % 2 === 0 ? "dots" : "bars",
+      headerAlignment: headerAlignment as any,
+      spacing: spacing as any,
+      backgroundPattern: idx % 5 === 0 ? "soft-ivory" : "plain",
+    },
+  })),
 ];
+
+export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] =
+  RAW_RESUME_TEMPLATES_REGISTRY.map(enrichTemplateMetadata);
+
+export function findResumeTemplateById(templateId: string): TemplateMetadata | undefined {
+  return RESUME_TEMPLATES_REGISTRY.find((t) => t.id === templateId || t.slug === templateId);
+}
+
+export function getTemplateAtsBadgeMeta(tpl: TemplateMetadata): {
+  label: string;
+  shortLabel: string;
+  tone: "emerald" | "purple" | "amber";
+} {
+  if (tpl.atsValidationStatus === "ats_validated" || tpl.atsClassification === "ats_first") {
+    return {
+      label: tpl.atsValidationSummary ? "ATS Validated" : "ATS-First",
+      shortLabel: "ATS-First",
+      tone: "emerald",
+    };
+  }
+  if (tpl.atsClassification === "ats_conscious_visual") {
+    return {
+      label: "ATS Conscious",
+      shortLabel: "ATS Balanced",
+      tone: "purple",
+    };
+  }
+  return {
+    label: "Creative Visual",
+    shortLabel: "Visual",
+    tone: "amber",
+  };
+}

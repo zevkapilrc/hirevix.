@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect } from "react";
 import Link from "next/link";
@@ -25,7 +25,6 @@ import {
   JOBS_DROPDOWN_CONFIG,
   INTERVIEW_DROPDOWN_CONFIG,
   CAREER_DROPDOWN_CONFIG,
-  ORGANIZATIONS_DROPDOWN_CONFIG,
 } from "../config";
 import { NavigationMode } from "../types";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
@@ -90,7 +89,7 @@ export function MobileNavigation({
     <div className="lg:hidden fixed inset-0 z-50 flex flex-col justify-start">
       {/* ── Backdrop ── */}
       <div
-        className="fixed inset-0 bg-[var(--hx-dark)]/50 backdrop-blur-xs transition-opacity duration-200"
+        className="fixed inset-0 bg-[var(--hx-dark)]/50  transition-opacity duration-200"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -147,7 +146,6 @@ export function MobileNavigation({
             {!isProductMode && (
               <>
                 <MobileAccordion section={TEMPLATES_DROPDOWN_CONFIG} onNavigate={onClose} />
-                <MobileAccordion section={ORGANIZATIONS_DROPDOWN_CONFIG} onNavigate={onClose} />
                 
                 {/* Direct links with luxury icons */}
                 <div className="py-1">
@@ -156,7 +154,7 @@ export function MobileNavigation({
                     onClick={onClose}
                     className="flex items-center gap-3 py-2.5 px-3 rounded-[11px] text-[14.5px] font-semibold text-[var(--hx-text)] hover:text-[var(--hx-primary)] hover:bg-[var(--hx-bg-alt)] transition-colors no-underline group"
                   >
-                    <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-white flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
+                    <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-[#FFFFFF] flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
                       <Gem size={16} strokeWidth={2} />
                     </div>
                     <span>Pricing</span>
@@ -171,7 +169,7 @@ export function MobileNavigation({
                         onClick={onClose}
                         className="flex items-center gap-3 py-2.5 px-3 rounded-[11px] text-[14.5px] font-semibold text-[var(--hx-text)] hover:text-[var(--hx-primary)] hover:bg-[var(--hx-bg-alt)] transition-colors no-underline group"
                       >
-                        <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-white flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
+                        <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-[#FFFFFF] flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
                           <Briefcase size={16} strokeWidth={2} />
                         </div>
                         <span>Jobs</span>
@@ -181,7 +179,7 @@ export function MobileNavigation({
                         onClick={onClose}
                         className="flex items-center gap-3 py-2.5 px-3 rounded-[11px] text-[14.5px] font-semibold text-[var(--hx-text)] hover:text-[var(--hx-primary)] hover:bg-[var(--hx-bg-alt)] transition-colors no-underline group"
                       >
-                        <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-white flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
+                        <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-[#FFFFFF] flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
                           <GraduationCap size={16} strokeWidth={2} />
                         </div>
                         <span>Learning</span>
@@ -191,7 +189,7 @@ export function MobileNavigation({
                         onClick={onClose}
                         className="flex items-center gap-3 py-2.5 px-3 rounded-[11px] text-[14.5px] font-semibold text-[var(--hx-text)] hover:text-[var(--hx-primary)] hover:bg-[var(--hx-bg-alt)] transition-colors no-underline group"
                       >
-                        <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-white flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
+                        <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-[#FFFFFF] flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
                           <Compass size={16} strokeWidth={2} />
                         </div>
                         <span>Career Path</span>
@@ -203,10 +201,10 @@ export function MobileNavigation({
                       onClick={onClose}
                       className="flex items-center gap-3 py-2.5 px-3 rounded-[11px] text-[14.5px] font-semibold text-[var(--hx-text)] hover:text-[var(--hx-primary)] hover:bg-[var(--hx-bg-alt)] transition-colors no-underline group"
                     >
-                      <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-white flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
+                      <div className="w-8 h-8 rounded-[8px] bg-[var(--hx-bg-alt)] text-[var(--hx-text-muted)] group-hover:text-[var(--hx-primary)] group-hover:bg-[#FFFFFF] flex items-center justify-center border border-[var(--hx-border)] shrink-0 transition-colors">
                         <Building2 size={16} strokeWidth={2} />
                       </div>
-                      <span>About Hyrevix</span>
+                      <span>About Hirevix.</span>
                     </Link>
                   )}
                 </div>
@@ -219,18 +217,18 @@ export function MobileNavigation({
             <Link
               href="/resume-ai"
               onClick={onClose}
-              className="flex items-center justify-between p-3.5 rounded-[12px] bg-[#FAF8FF] border border-[#E7E3F5]/50 text-[#1B1535] no-underline group shadow-2xs"
+              className="flex items-center justify-between p-3.5 rounded-[12px] bg-[#FFFFFF] border border-[#E6E1EC]/50 text-[#28252D] no-underline group shadow-2xs"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-[7px] bg-[#6941F5] text-white flex items-center justify-center shadow-2xs">
-                  <Zap size={14} className="text-[#E7E3F5]" />
+                <div className="w-7 h-7 rounded-[7px] bg-[#5F4A8B] text-white flex items-center justify-center shadow-2xs">
+                  <Zap size={14} className="text-[#E6E1EC]" />
                 </div>
                 <div>
-                  <span className="text-[13px] font-bold block leading-tight text-[#1B1535]">Hyrevix AI Copilot</span>
-                  <span className="text-[11px] text-[#6B6585] font-medium">Real-time career intelligence</span>
+                  <span className="text-[13px] font-bold block leading-tight text-[#28252D]">Hirevix. AI Copilot</span>
+                  <span className="text-[11px] text-[#7E778B] font-medium">Real-time career intelligence</span>
                 </div>
               </div>
-              <ArrowRight size={15} className="text-[#17143F] group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={15} className="text-[#28252D] group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
@@ -256,7 +254,7 @@ export function MobileNavigation({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--hx-error-bg)] text-[var(--hx-error)] text-[12px] font-semibold hover:bg-red-100 transition-colors cursor-pointer border border-[var(--hx-error)]/20"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--hx-error-bg)] text-[var(--hx-error)] text-[12px] font-semibold hover:bg-[#FDF0F0] transition-colors cursor-pointer border border-[var(--hx-error)]/20"
               >
                 <LogOut size={13} />
                 <span>Sign Out</span>
@@ -267,7 +265,7 @@ export function MobileNavigation({
               <Link
                 href="/login"
                 onClick={onClose}
-                className="h-[42px] rounded-[11px] border border-[var(--hx-border)] bg-white text-[var(--hx-text)] hover:text-[var(--hx-primary)] hover:bg-[var(--hx-primary-soft)] text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-all no-underline shadow-2xs"
+                className="h-[42px] rounded-[11px] border border-[var(--hx-border)] bg-[#FFFFFF] text-[var(--hx-text)] hover:text-[var(--hx-primary)] hover:bg-[var(--hx-primary-soft)] text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-all no-underline shadow-2xs"
               >
                 <LogIn size={15} />
                 <span>Sign In</span>

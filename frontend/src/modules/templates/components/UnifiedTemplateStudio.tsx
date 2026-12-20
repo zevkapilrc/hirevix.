@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -51,7 +51,13 @@ import {
   PROFESSIONAL_SUMMARIES_REGISTRY,
   PersonalBrandingTemplate,
 } from "../registry/personal-branding-registry";
+import {
+  CAREER_DOCUMENTS_REGISTRY,
+  type CareerDocumentTemplate,
+} from "../registry/career-documents-registry";
 import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
+import { exportResumeSheetsToSelectablePdf } from "@/src/modules/builder/utils/exportSelectablePdf";
+import toast from "react-hot-toast";
 
 type EditorTab = "header" | "summary" | "body" | "bullets" | "tags" | "closing";
 
@@ -73,7 +79,7 @@ const SAMPLE_VARS: Record<string, string> = {
   "candidate.primarySkill": "Distributed Systems & Cloud Architecture",
   "candidate.skills": "TypeScript, Go, Kubernetes, PostgreSQL, Redis, Kafka",
   "candidate.topProject": "multi-region payment routing mesh (99.99% uptime)",
-  "candidate.email": "arjun.sharma@hyrevix.io",
+  "candidate.email": "arjun.sharma@hirevix.io",
   "candidate.phone": "+91 98765 43210",
   "candidate.linkedinUrl": "linkedin.com/in/arjun-sharma",
   "candidate.portfolioUrl": "github.com/arjun-systems",
@@ -105,7 +111,7 @@ function jdToDoc(jd: JobDescriptionTemplate): UniversalStudioDocument {
       ...jd.evaluationRubric.map((r) => `${r.stage} (${r.weightPercent}%): ${r.criteria}`),
     ],
     tags: [...jd.hardSkills.slice(0, 6), ...jd.atsKeywords.slice(0, 4)],
-    closingNote: `Department hiring rubric verified via Hyrevix Talent Standards (${jd.level}).`,
+    closingNote: `Department hiring rubric verified via Hirevix. Talent Standards (${jd.level}).`,
   };
 }
 
@@ -145,10 +151,31 @@ function brandingToDoc(tpl: PersonalBrandingTemplate, kind: UniversalDocKind): U
   };
 }
 
+function careerDocToDoc(cd: CareerDocumentTemplate): UniversalStudioDocument {
+  return {
+    kind: "career-document",
+    documentKind: cd.documentKind,
+    title: cd.sampleStructuredData.title,
+    subtitle: cd.sampleStructuredData.subtitle,
+    authorOrOrg: cd.sampleStructuredData.authorOrOrg,
+    metaLine1: cd.sampleStructuredData.metaLine1,
+    metaLine2: cd.sampleStructuredData.metaLine2,
+    summary: cd.sampleStructuredData.summary,
+    bodyParagraphs: [...cd.sampleStructuredData.bodyParagraphs],
+    bullets: [...cd.sampleStructuredData.bullets],
+    tags: [...cd.sampleStructuredData.tags],
+    closingNote: cd.sampleStructuredData.closingNote,
+    portfolioItems: cd.sampleStructuredData.portfolioItems ? [...cd.sampleStructuredData.portfolioItems] : undefined,
+    referenceItems: cd.sampleStructuredData.referenceItems ? [...cd.sampleStructuredData.referenceItems] : undefined,
+    skillGroups: cd.sampleStructuredData.skillGroups ? [...cd.sampleStructuredData.skillGroups] : undefined,
+  };
+}
+
 const KIND_TABS: { id: UniversalDocKind; label: string; icon: React.ComponentType<any> }[] = [
+  { id: "career-document", label: "Career Docs", icon: FileText },
+  { id: "professional-branding", label: "Branding", icon: Award },
   { id: "job-description", label: "Job Specs", icon: Briefcase },
   { id: "job-application", label: "Outreach & Apps", icon: Mail },
-  { id: "professional-branding", label: "Branding", icon: Award },
   { id: "professional-summary", label: "Summaries", icon: Target },
 ];
 
@@ -169,6 +196,7 @@ export function UnifiedTemplateStudio() {
   const initialIdParam = searchParams.get("id");
 
   const validKinds: UniversalDocKind[] = [
+    "career-document",
     "job-description",
     "job-application",
     "professional-branding",
@@ -177,39 +205,46 @@ export function UnifiedTemplateStudio() {
   const initialKind: UniversalDocKind =
     initialKindParam && validKinds.includes(initialKindParam)
       ? initialKindParam
-      : "job-description";
+      : "professional-branding";
 
   const [docKind, setDocKind] = useState<UniversalDocKind>(initialKind);
-  const [selectedThemeId, setSelectedThemeId] = useState<string>("indigo");
+  const [selectedThemeId, setSelectedThemeId] = useState<string>("forest-green");
 
   const presetsByKind: Record<UniversalDocKind, TemplatePresetItem[]> = useMemo(
     () => ({
+      "career-document": CAREER_DOCUMENTS_REGISTRY.map((cd) => ({
+        id: cd.id,
+        name: cd.name,
+        badge: cd.categoryLabel,
+        themeId: cd.defaultTheme || "forest-green",
+        doc: careerDocToDoc(cd),
+      })),
       "job-description": JOB_DESCRIPTIONS_REGISTRY.map((jd, i) => ({
         id: jd.id,
         name: jd.title,
         badge: jd.level,
-        themeId: ["indigo", "obsidian", "emerald", "cerulean"][i % 4],
+        themeId: ["forest-green", "obsidian", "cobalt", "teal"][i % 4],
         doc: jdToDoc(jd),
       })),
       "job-application": JOB_APPLICATIONS_REGISTRY.map((sc) => ({
         id: sc.id,
         name: sc.name,
         badge: sc.subcategoryLabel,
-        themeId: sc.defaultTheme || "indigo",
+        themeId: sc.defaultTheme || "forest-green",
         doc: scriptToDoc(sc),
       })),
       "professional-branding": PERSONAL_BRANDING_REGISTRY.map((pb) => ({
         id: pb.id,
         name: pb.name,
         badge: pb.subcategoryLabel,
-        themeId: pb.defaultTheme || "violet",
+        themeId: pb.defaultTheme || "forest-green",
         doc: brandingToDoc(pb, "professional-branding"),
       })),
       "professional-summary": PROFESSIONAL_SUMMARIES_REGISTRY.map((ps) => ({
         id: ps.id,
         name: ps.name,
         badge: ps.subcategoryLabel,
-        themeId: ps.defaultTheme || "indigo",
+        themeId: ps.defaultTheme || "forest-green",
         doc: brandingToDoc(ps, "professional-summary"),
       })),
     }),
@@ -272,6 +307,29 @@ export function UnifiedTemplateStudio() {
     setSelectedThemeId(preset.themeId);
   };
 
+  const handleExportPdf = async () => {
+    const canvasEl = document.getElementById("hirevix-universal-doc-canvas");
+    if (!canvasEl) {
+      window.print();
+      return;
+    }
+    const cleanTitle = (docTitle || "Hirevix_Document")
+      .replace(/[^a-zA-Z0-9_\-\s]/g, "")
+      .trim()
+      .replace(/\s+/g, "_");
+    const showWatermark = useTemplateEngineStore.getState().showWatermark;
+    try {
+      await exportResumeSheetsToSelectablePdf(
+        [canvasEl],
+        `${cleanTitle || "Hirevix_Document"}.pdf`,
+        { showWatermark }
+      );
+      toast.success("Document PDF exported!");
+    } catch {
+      window.print();
+    }
+  };
+
   const handleCopyPlaintext = () => {
     const text = [
       docState.title,
@@ -282,6 +340,8 @@ export function UnifiedTemplateStudio() {
       ...docState.bodyParagraphs,
       "",
       ...docState.bullets.map((b) => `- ${b}`),
+      ...(docState.portfolioItems || []).map((p) => `${p.title} (${p.roleOrOrg}): ${p.summary} ${p.outcome}`),
+      ...(docState.referenceItems || []).map((r) => `${r.name} — ${r.role}, ${r.organization} (${r.contact})`),
       "",
       docState.closingNote,
     ].join("\n");
@@ -321,58 +381,34 @@ export function UnifiedTemplateStudio() {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#F1F5F9] overflow-hidden print:h-auto print:w-auto print:overflow-visible print:block print:bg-white font-sans text-[#0F172A]">
-      {/* ── STUDIO HEADER (2 ROWS, MATCHING RESUME STUDIO 1:1) ── */}
-      <header className="bg-white border-b border-[#E2E8F0] select-none z-30 shrink-0 print:hidden">
+    <div className="h-screen w-screen flex flex-col bg-[#F8F8FC] overflow-hidden print:h-auto print:w-auto print:overflow-visible print:block print:bg-[#FFFFFF] font-sans text-[#17143F]">
+      {/* ── STUDIO HEADER (COMPACT 2-ROW, UNIFIED Hirevix. TOKENS) ── */}
+      <header className="bg-[#FFFFFF] border-b border-[#E9E8F0] select-none z-30 shrink-0 print:hidden">
         {/* Row 1 */}
-        <div className="h-12 px-4 sm:px-5 border-b border-[#F1F5F9] flex items-center justify-between gap-3">
+        <div className="h-10 px-4 sm:px-5 border-b border-[#F1F0F8] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/dashboard"
-              className="w-8 h-8 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center text-[#475569] hover:text-[#0F172A] transition-colors shrink-0"
+              className="w-7 h-7 rounded-lg bg-[#F8F8FC] hover:bg-[#E8DFF0] border border-[#E9E8F0] flex items-center justify-center text-[#17143F] transition-colors shrink-0"
               title="Back to Dashboard"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-3.5 h-3.5" />
             </Link>
 
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90"
-              title="Hyrevix Unified Studio"
+              className="flex items-center gap-2 shrink-0 transition-opacity hover:opacity-90 no-underline"
+              title="Hirevix. Unified Studio"
             >
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#2563EB] to-[#6941F5] flex items-center justify-center text-white shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 fill-white/20" />
+              <div className="w-6 h-6 rounded-md bg-[#5F4A8B] flex items-center justify-center text-white">
+                <Sparkles className="w-3.5 h-3.5" />
               </div>
-              <span className="hidden sm:inline text-xs font-extrabold tracking-tight text-[#0F172A]">
-                HYREVIX
+              <span className="hidden sm:inline text-xs font-bold tracking-tight text-[#17143F]">
+                Hirevix.
               </span>
             </Link>
 
-            <span className="w-px h-4 bg-[#E2E8F0] hidden sm:block" />
-
-            {/* Studio Switcher */}
-            <div className="hidden md:flex items-center gap-0.5 p-0.5 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0]">
-              <Link
-                href="/resume/builder"
-                className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#475569] hover:text-[#0F172A] whitespace-nowrap transition-colors"
-              >
-                Resume
-              </Link>
-              <Link
-                href="/cover-letter"
-                className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#475569] hover:text-[#0F172A] whitespace-nowrap transition-colors"
-              >
-                Cover Letter
-              </Link>
-              <Link
-                href="/templates/studio"
-                className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#6941F5] shadow-2xs whitespace-nowrap"
-              >
-                All Templates
-              </Link>
-            </div>
-
-            <span className="w-px h-4 bg-[#E2E8F0] hidden lg:block" />
+            <span className="w-px h-4 bg-[#E9E8F0] hidden sm:block" />
 
             {isEditingTitle ? (
               <form
@@ -388,19 +424,19 @@ export function UnifiedTemplateStudio() {
                   autoFocus
                   onBlur={() => setIsEditingTitle(false)}
                   onChange={(e) => setDocTitle(e.target.value)}
-                  className="px-2 py-0.5 text-xs font-bold text-[#0F172A] border border-[#6941F5] rounded-md bg-white focus:outline-none max-w-[200px]"
+                  className="px-2 py-0.5 text-sm font-semibold text-[#17143F] border border-[#5F4A8B] rounded-md bg-[#FFFFFF] focus:outline-none max-w-[200px]"
                 />
               </form>
             ) : (
               <div
                 onClick={() => setIsEditingTitle(true)}
-                className="group flex items-center gap-1.5 cursor-pointer max-w-[160px] sm:max-w-[240px] py-1 px-2 rounded-lg hover:bg-[#F8FAFC] transition-colors shrink-0"
+                className="group flex items-center gap-1.5 cursor-pointer max-w-[160px] sm:max-w-[240px] py-0.5 px-2 rounded-lg hover:bg-[#F8F8FC] transition-colors shrink-0"
                 title="Rename studio document"
               >
-                <h1 className="text-[13px] font-bold text-[#0F172A] truncate whitespace-nowrap">
+                <h1 className="text-sm font-semibold text-[#17143F] truncate whitespace-nowrap m-0">
                   {docTitle}
                 </h1>
-                <Edit2 className="w-3 h-3 text-[#94A3B8] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                <Edit2 className="w-3 h-3 text-[#73738A] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
               </div>
             )}
           </div>
@@ -409,25 +445,25 @@ export function UnifiedTemplateStudio() {
             <button
               type="button"
               onClick={handleCopyPlaintext}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] text-xs font-semibold transition-all cursor-pointer"
+              className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg bg-[#FFFFFF] hover:bg-[#F8F8FC] text-[#17143F] border border-[#E9E8F0] text-xs font-semibold transition-all cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#6941F5]" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#5F4A8B]" />}
               <span>{copied ? "Copied!" : "Copy Text"}</span>
             </button>
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handleExportPdf}
               data-testid="unified-studio-export-pdf-btn"
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold border-none transition-all cursor-pointer shadow-2xs"
+              className="h-7 inline-flex items-center gap-1.5 px-3 rounded-lg bg-[#174C3C] hover:bg-[#113A2D] text-white text-xs font-semibold border-none transition-all cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Print / PDF</span>
+              <span className="hidden sm:inline">Export PDF</span>
             </button>
           </div>
         </div>
 
         {/* Row 2: Action Ribbon */}
-        <div className="hidden md:flex h-11 px-4 sm:px-5 items-center justify-between gap-3 bg-[#FCFCFD]">
+        <div className="hidden md:flex h-9 px-4 sm:px-5 items-center justify-between gap-3 bg-[#F8F8FC]">
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -436,10 +472,10 @@ export function UnifiedTemplateStudio() {
                 setIsFocusExpanded(false);
                 setIsLeftOpen((prev) => !prev);
               }}
-              className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap ${
+              className={`h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap ${
                 isLeftOpen && !isFocusExpanded
-                  ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]"
-                  : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
+                  ? "bg-[#E8DFF0] text-[#5F4A8B] border-[#E8DFF0]"
+                  : "bg-[#FFFFFF] hover:bg-[#F8F8FC] text-[#17143F] border-[#E9E8F0]"
               }`}
             >
               <PanelLeft className="w-3.5 h-3.5" />
@@ -458,10 +494,10 @@ export function UnifiedTemplateStudio() {
                   type="button"
                   data-testid={`unified-kind-tab-${kt.id}`}
                   onClick={() => handleSelectKind(kt.id)}
-                  className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs transition-all cursor-pointer border whitespace-nowrap ${
+                  className={`h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs transition-all cursor-pointer border whitespace-nowrap ${
                     isAct
-                      ? "bg-[#FAF8FF] text-[#6941F5] border-[#DDD6FE] font-bold"
-                      : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] font-medium"
+                      ? "bg-[#E8DFF0] text-[#5F4A8B] border-[#E8DFF0] font-semibold"
+                      : "bg-[#FFFFFF] hover:bg-[#F8F8FC] text-[#17143F] border-[#E9E8F0] font-medium"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -470,7 +506,7 @@ export function UnifiedTemplateStudio() {
               );
             })}
 
-            <span className="w-px h-4 bg-[#E2E8F0] mx-0.5" />
+            <span className="w-px h-4 bg-[#E9E8F0] mx-0.5" />
 
             <button
               type="button"
@@ -480,13 +516,13 @@ export function UnifiedTemplateStudio() {
                 setIsRightOpen(true);
                 setRightTab("templates");
               }}
-              className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
+              className={`h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs transition-all cursor-pointer border ${
                 isRightOpen && rightTab === "templates" && !isFocusExpanded
-                  ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] font-bold"
-                  : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] font-medium"
+                  ? "bg-[#E8DFF0] text-[#5F4A8B] border-[#E8DFF0] font-semibold"
+                  : "bg-[#FFFFFF] hover:bg-[#F8F8FC] text-[#17143F] border-[#E9E8F0] font-medium"
               }`}
             >
-              <LayoutTemplate className="w-3.5 h-3.5 text-[#2563EB]" />
+              <LayoutTemplate className="w-3.5 h-3.5 text-[#5F4A8B]" />
               <span>Templates</span>
             </button>
 
@@ -498,19 +534,19 @@ export function UnifiedTemplateStudio() {
                 setIsRightOpen(true);
                 setRightTab("design");
               }}
-              className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs transition-all cursor-pointer border ${
+              className={`h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs transition-all cursor-pointer border ${
                 isRightOpen && rightTab === "design" && !isFocusExpanded
-                  ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] font-bold"
-                  : "bg-white hover:bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] font-medium"
+                  ? "bg-[#E8DFF0] text-[#5F4A8B] border-[#E8DFF0] font-semibold"
+                  : "bg-[#FFFFFF] hover:bg-[#F8F8FC] text-[#17143F] border-[#E9E8F0] font-medium"
               }`}
             >
-              <Palette className="w-3.5 h-3.5 text-[#2563EB]" />
+              <Palette className="w-3.5 h-3.5 text-[#5F4A8B]" />
               <span>Design &amp; Font</span>
             </button>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#2563EB]">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E9E8F0] text-[10px] font-semibold text-[#73738A]">
               A4 • 210×297mm
             </span>
           </div>
@@ -524,19 +560,19 @@ export function UnifiedTemplateStudio() {
           <aside
             data-testid="unified-left-sidebar"
             data-lenis-prevent="true"
-            className="w-[310px] xl:w-[340px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10 print:hidden"
+            className="w-[310px] xl:w-[340px] shrink-0 border-r border-[#E6E1EC] bg-[#FFFFFF] flex flex-col h-full min-h-0 overflow-hidden select-none z-10 print:hidden"
           >
             {/* Header */}
-            <div className="px-4 py-3 border-b border-[#F1F5F9] flex items-center justify-between bg-gradient-to-r from-[#FAF8FF] to-white shrink-0">
+            <div className="px-4 py-3 border-b border-[#E6E1EC] flex items-center justify-between bg-gradient-to-r from-[#FAF8FF] to-[#FFFFFF] shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-[#0F172A] text-white flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[#5F4A8B] text-white flex items-center justify-center shrink-0">
                   <FileText className="w-3.5 h-3.5 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-[12px] font-extrabold text-[#0F172A] tracking-tight leading-none">
+                  <h2 className="text-[12px] font-extrabold text-[#28252D] tracking-tight leading-none">
                     Document Editor
                   </h2>
-                  <p className="text-[10px] text-[#64748B] font-medium mt-0.5 leading-none">
+                  <p className="text-[10px] text-[#7E778B] font-medium mt-0.5 leading-none">
                     All sections auto-sync to A4 preview
                   </p>
                 </div>
@@ -544,7 +580,7 @@ export function UnifiedTemplateStudio() {
               <button
                 type="button"
                 onClick={() => setIsLeftOpen(false)}
-                className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg text-[#7E778B] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer border-none bg-transparent"
                 title="Hide Editor"
               >
                 <X className="w-4 h-4" />
@@ -552,11 +588,11 @@ export function UnifiedTemplateStudio() {
             </div>
 
             {/* Horizontal Sliding Tabs */}
-            <div className="px-2 py-2 border-b border-[#E2E8F0] flex items-center gap-1 bg-[#F8FAFC] shrink-0">
+            <div className="px-2 py-2 border-b border-[#E6E1EC] flex items-center gap-1 bg-[#FFFFFF] shrink-0">
               <button
                 type="button"
                 onClick={() => tabsScrollRef.current?.scrollBy({ left: -140, behavior: "smooth" })}
-                className="w-6 h-7 rounded-md bg-white border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
+                className="w-6 h-7 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center text-[#28252D] hover:bg-[#F7F5F2] shrink-0 cursor-pointer"
                 aria-label="Scroll left"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -576,11 +612,11 @@ export function UnifiedTemplateStudio() {
                       onClick={() => setActiveEditorTab(t.id)}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 cursor-pointer border transition-all whitespace-nowrap ${
                         active
-                          ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                          : "bg-white text-[#0F172A] border-[#E2E8F0] hover:border-[#6941F5]/40"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                          : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                       }`}
                     >
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-white" : "text-[#0F172A]"}`} />
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-white" : "text-[#28252D]"}`} />
                       <span>{t.label}</span>
                     </button>
                   );
@@ -590,7 +626,7 @@ export function UnifiedTemplateStudio() {
               <button
                 type="button"
                 onClick={() => tabsScrollRef.current?.scrollBy({ left: 140, behavior: "smooth" })}
-                className="w-6 h-7 rounded-md bg-white border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
+                className="w-6 h-7 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center text-[#28252D] hover:bg-[#F7F5F2] shrink-0 cursor-pointer"
                 aria-label="Scroll right"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -602,48 +638,48 @@ export function UnifiedTemplateStudio() {
               {activeEditorTab === "header" && (
                 <div className="space-y-3">
                   <div>
-                    <label className="text-[11px] font-bold text-[#0F172A] block mb-1">Document Title</label>
+                    <label className="text-[11px] font-bold text-[#28252D] block mb-1">Document Title</label>
                     <input
                       type="text"
                       value={docState.title}
                       onChange={(e) => setDocState({ ...docState, title: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-[#0F172A] block mb-1">Subtitle / Subject</label>
+                    <label className="text-[11px] font-bold text-[#28252D] block mb-1">Subtitle / Subject</label>
                     <input
                       type="text"
                       value={docState.subtitle}
                       onChange={(e) => setDocState({ ...docState, subtitle: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-[#0F172A] block mb-1">Author / Organization</label>
+                    <label className="text-[11px] font-bold text-[#28252D] block mb-1">Author / Organization</label>
                     <input
                       type="text"
                       value={docState.authorOrOrg}
                       onChange={(e) => setDocState({ ...docState, authorOrOrg: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-[#0F172A] block mb-1">Metadata Line 1</label>
+                    <label className="text-[11px] font-bold text-[#28252D] block mb-1">Metadata Line 1</label>
                     <input
                       type="text"
                       value={docState.metaLine1}
                       onChange={(e) => setDocState({ ...docState, metaLine1: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-[#0F172A] block mb-1">Metadata Line 2</label>
+                    <label className="text-[11px] font-bold text-[#28252D] block mb-1">Metadata Line 2</label>
                     <input
                       type="text"
                       value={docState.metaLine2}
                       onChange={(e) => setDocState({ ...docState, metaLine2: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none"
                     />
                   </div>
                 </div>
@@ -651,12 +687,12 @@ export function UnifiedTemplateStudio() {
 
               {activeEditorTab === "summary" && (
                 <div className="space-y-3">
-                  <label className="text-[11px] font-bold text-[#0F172A] block">Overview / Value Proposition</label>
+                  <label className="text-[11px] font-bold text-[#28252D] block">Overview / Value Proposition</label>
                   <textarea
                     rows={7}
                     value={docState.summary}
                     onChange={(e) => setDocState({ ...docState, summary: e.target.value })}
-                    className="w-full p-3 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none leading-relaxed resize-y"
+                    className="w-full p-3 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none leading-relaxed resize-y"
                   />
                 </div>
               )}
@@ -664,20 +700,20 @@ export function UnifiedTemplateStudio() {
               {activeEditorTab === "body" && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-[#0F172A]">Body Paragraphs</span>
+                    <span className="text-[11px] font-bold text-[#28252D]">Body Paragraphs</span>
                     <button
                       type="button"
                       onClick={handleAddParagraph}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FAF8FF] text-[#6941F5] border border-[#DDD6FE] text-[11px] font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FFFFFF] text-[#5F4A8B] border border-[#E6E1EC] text-[11px] font-bold cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       Add
                     </button>
                   </div>
                   {docState.bodyParagraphs.map((para, idx) => (
-                    <div key={idx} className="space-y-1 p-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
+                    <div key={idx} className="space-y-1 p-2.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF]">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-[#64748B]">Paragraph {idx + 1}</span>
+                        <span className="text-[10px] font-bold text-[#7E778B]">Paragraph {idx + 1}</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -686,7 +722,7 @@ export function UnifiedTemplateStudio() {
                               bodyParagraphs: prev.bodyParagraphs.filter((_, i) => i !== idx),
                             }))
                           }
-                          className="text-[#64748B] hover:text-red-600 cursor-pointer border-none bg-transparent p-0.5"
+                          className="text-[#7E778B] hover:text-[#B74747] cursor-pointer border-none bg-transparent p-0.5"
                           aria-label="Remove paragraph"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -700,7 +736,7 @@ export function UnifiedTemplateStudio() {
                           next[idx] = e.target.value;
                           setDocState({ ...docState, bodyParagraphs: next });
                         }}
-                        className="w-full p-2 text-xs rounded border border-[#E2E8F0] bg-white focus:border-[#6941F5] outline-none leading-relaxed resize-y"
+                        className="w-full p-2 text-xs rounded border border-[#E6E1EC] bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none leading-relaxed resize-y"
                       />
                     </div>
                   ))}
@@ -710,11 +746,11 @@ export function UnifiedTemplateStudio() {
               {activeEditorTab === "bullets" && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-[#0F172A]">Key Highlights &amp; Criteria</span>
+                    <span className="text-[11px] font-bold text-[#28252D]">Key Highlights &amp; Criteria</span>
                     <button
                       type="button"
                       onClick={handleAddBullet}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FAF8FF] text-[#6941F5] border border-[#DDD6FE] text-[11px] font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FFFFFF] text-[#5F4A8B] border border-[#E6E1EC] text-[11px] font-bold cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       Add Bullet
@@ -730,7 +766,7 @@ export function UnifiedTemplateStudio() {
                           next[idx] = e.target.value;
                           setDocState({ ...docState, bullets: next });
                         }}
-                        className="flex-1 p-2 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none leading-relaxed resize-y"
+                        className="flex-1 p-2 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#174C3C] outline-none leading-relaxed resize-y"
                       />
                       <button
                         type="button"
@@ -740,19 +776,104 @@ export function UnifiedTemplateStudio() {
                             bullets: prev.bullets.filter((_, i) => i !== idx),
                           }))
                         }
-                        className="p-1.5 text-[#64748B] hover:text-red-600 cursor-pointer border-none bg-transparent"
+                        className="p-1.5 text-[#7E778B] hover:text-[#B74747] cursor-pointer border-none bg-transparent"
                         aria-label="Remove bullet"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   ))}
+
+                  {docState.portfolioItems && docState.portfolioItems.length > 0 && (
+                    <div className="pt-3 border-t border-[#E6E1EC] space-y-2.5">
+                      <div className="text-[11px] font-bold text-[#174C3C] uppercase tracking-wide">
+                        Portfolio Case Studies ({docState.portfolioItems.length})
+                      </div>
+                      {docState.portfolioItems.map((entry, pIdx) => (
+                        <div key={pIdx} className="p-2.5 rounded-lg border border-[#E6E1EC] bg-[#FAF9F6] space-y-1.5">
+                          <input
+                            type="text"
+                            value={entry.title}
+                            onChange={(e) => {
+                              const next = [...(docState.portfolioItems || [])];
+                              next[pIdx] = { ...next[pIdx], title: e.target.value };
+                              setDocState({ ...docState, portfolioItems: next });
+                            }}
+                            className="w-full px-2 py-1 text-xs font-bold rounded border border-[#E6E1EC] bg-white"
+                          />
+                          <textarea
+                            rows={2}
+                            value={entry.summary}
+                            onChange={(e) => {
+                              const next = [...(docState.portfolioItems || [])];
+                              next[pIdx] = { ...next[pIdx], summary: e.target.value };
+                              setDocState({ ...docState, portfolioItems: next });
+                            }}
+                            className="w-full p-2 text-xs rounded border border-[#E6E1EC] bg-white"
+                          />
+                          <input
+                            type="text"
+                            value={entry.outcome}
+                            onChange={(e) => {
+                              const next = [...(docState.portfolioItems || [])];
+                              next[pIdx] = { ...next[pIdx], outcome: e.target.value };
+                              setDocState({ ...docState, portfolioItems: next });
+                            }}
+                            placeholder="Verified outcome..."
+                            className="w-full px-2 py-1 text-xs rounded border border-[#E6E1EC] bg-white"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {docState.referenceItems && docState.referenceItems.length > 0 && (
+                    <div className="pt-3 border-t border-[#E6E1EC] space-y-2.5">
+                      <div className="text-[11px] font-bold text-[#174C3C] uppercase tracking-wide">
+                        Verified Referees ({docState.referenceItems.length})
+                      </div>
+                      {docState.referenceItems.map((refItem, rIdx) => (
+                        <div key={rIdx} className="p-2.5 rounded-lg border border-[#E6E1EC] bg-[#FAF9F6] space-y-1.5">
+                          <input
+                            type="text"
+                            value={refItem.name}
+                            onChange={(e) => {
+                              const next = [...(docState.referenceItems || [])];
+                              next[rIdx] = { ...next[rIdx], name: e.target.value };
+                              setDocState({ ...docState, referenceItems: next });
+                            }}
+                            className="w-full px-2 py-1 text-xs font-bold rounded border border-[#E6E1EC] bg-white"
+                          />
+                          <input
+                            type="text"
+                            value={refItem.role}
+                            onChange={(e) => {
+                              const next = [...(docState.referenceItems || [])];
+                              next[rIdx] = { ...next[rIdx], role: e.target.value };
+                              setDocState({ ...docState, referenceItems: next });
+                            }}
+                            className="w-full px-2 py-1 text-xs rounded border border-[#E6E1EC] bg-white"
+                          />
+                          <input
+                            type="text"
+                            value={refItem.contact}
+                            onChange={(e) => {
+                              const next = [...(docState.referenceItems || [])];
+                              next[rIdx] = { ...next[rIdx], contact: e.target.value };
+                              setDocState({ ...docState, referenceItems: next });
+                            }}
+                            className="w-full px-2 py-1 text-xs rounded border border-[#E6E1EC] bg-white"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 
               {activeEditorTab === "tags" && (
                 <div className="space-y-3">
-                  <label className="text-[11px] font-bold text-[#0F172A] block">Keywords &amp; Competencies</label>
+                  <label className="text-[11px] font-bold text-[#28252D] block">Keywords &amp; Competencies</label>
                   <div className="flex gap-1.5">
                     <input
                       type="text"
@@ -760,12 +881,12 @@ export function UnifiedTemplateStudio() {
                       onChange={(e) => setNewTagInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleAddTag()}
                       placeholder="Add keyword..."
-                      className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none"
+                      className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none"
                     />
                     <button
                       type="button"
                       onClick={handleAddTag}
-                      className="px-3 py-1.5 rounded-lg bg-[#6941F5] text-white text-xs font-bold border-none cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-xs font-bold border-none cursor-pointer"
                     >
                       Add
                     </button>
@@ -774,7 +895,7 @@ export function UnifiedTemplateStudio() {
                     {docState.tags.map((tg, idx) => (
                       <span
                         key={idx}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-semibold text-[#0F172A]"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-semibold text-[#28252D]"
                       >
                         <span>{tg}</span>
                         <button
@@ -785,7 +906,7 @@ export function UnifiedTemplateStudio() {
                               tags: prev.tags.filter((_, i) => i !== idx),
                             }))
                           }
-                          className="text-[#64748B] hover:text-red-600 border-none bg-transparent cursor-pointer p-0"
+                          className="text-[#7E778B] hover:text-[#B74747] border-none bg-transparent cursor-pointer p-0"
                         >
                           ×
                         </button>
@@ -797,12 +918,12 @@ export function UnifiedTemplateStudio() {
 
               {activeEditorTab === "closing" && (
                 <div className="space-y-3">
-                  <label className="text-[11px] font-bold text-[#0F172A] block">Closing Note &amp; Attribution</label>
+                  <label className="text-[11px] font-bold text-[#28252D] block">Closing Note &amp; Attribution</label>
                   <textarea
                     rows={4}
                     value={docState.closingNote}
                     onChange={(e) => setDocState({ ...docState, closingNote: e.target.value })}
-                    className="w-full p-3 text-xs rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white focus:border-[#6941F5] outline-none leading-relaxed"
+                    className="w-full p-3 text-xs rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:border-[#5F4A8B] outline-none leading-relaxed"
                   />
                 </div>
               )}
@@ -814,45 +935,45 @@ export function UnifiedTemplateStudio() {
         <main
           data-testid="unified-canvas-backdrop"
           style={{
-            backgroundColor: "#F8FAFC",
+            backgroundColor: "#F7F5F2",
             backgroundImage: "radial-gradient(#CBD5E1 1.2px, transparent 1.2px)",
             backgroundSize: "18px 18px",
           }}
-          className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden relative print:block print:overflow-visible print:bg-white print:[background-image:none]"
+          className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden relative print:block print:overflow-visible print:bg-[#FFFFFF] print:[background-image:none]"
         >
           {/* Canvas Toolbar */}
-          <div className="h-10 px-4 border-b border-[#E2E8F0] bg-white/80 backdrop-blur-xs flex items-center justify-between gap-2 shrink-0 select-none print:hidden">
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#475569]">
-              <span className="px-2 py-0.5 rounded bg-[#FAF8FF] text-[#6941F5] border border-[#DDD6FE] font-bold uppercase text-[10px]">
+          <div className="h-10 px-4 border-b border-[#E6E1EC] bg-[#FFFFFF]/80 backdrop-blur-xs flex items-center justify-between gap-2 shrink-0 select-none print:hidden">
+            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#575163]">
+              <span className="px-2 py-0.5 rounded bg-[#FFFFFF] text-[#5F4A8B] border border-[#E6E1EC] font-bold uppercase text-[10px]">
                 {docKind.replace("-", " ")}
               </span>
               <span className="hidden sm:inline">Live A4 Sheet • Permanent 794×1123px</span>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#F8FAFC] px-1.5 py-0.5 rounded-lg border border-[#E2E8F0]">
+            <div className="flex items-center gap-1 bg-[#FFFFFF] px-1.5 py-0.5 rounded-lg border border-[#E6E1EC]">
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.max(50, z - 10))}
-                className="p-1 text-[#64748B] hover:text-[#0F172A] border-none bg-transparent cursor-pointer"
+                className="p-1 text-[#7E778B] hover:text-[#28252D] border-none bg-transparent cursor-pointer"
                 title="Zoom out"
               >
                 <ZoomOut className="w-3 h-3" />
               </button>
-              <span className="text-[10px] font-bold text-[#0F172A] min-w-[34px] text-center">{zoom}%</span>
+              <span className="text-[10px] font-bold text-[#28252D] min-w-[34px] text-center">{zoom}%</span>
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.min(130, z + 10))}
-                className="p-1 text-[#64748B] hover:text-[#0F172A] border-none bg-transparent cursor-pointer"
+                className="p-1 text-[#7E778B] hover:text-[#28252D] border-none bg-transparent cursor-pointer"
                 title="Zoom in"
               >
                 <ZoomIn className="w-3 h-3" />
               </button>
-              <span className="w-px h-3 bg-[#E2E8F0] mx-0.5" />
+              <span className="w-px h-3 bg-[#E8DFF0] mx-0.5" />
               <button
                 type="button"
                 onClick={() => setZoom(85)}
                 className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border-none cursor-pointer ${
-                  zoom === 85 ? "bg-[#2563EB] text-white" : "text-[#64748B] bg-transparent hover:bg-white"
+                  zoom === 85 ? "bg-[#5F4A8B] text-white" : "text-[#7E778B] bg-transparent hover:bg-[#FFFFFF]"
                 }`}
               >
                 Fit
@@ -861,7 +982,7 @@ export function UnifiedTemplateStudio() {
                 type="button"
                 onClick={() => setZoom(100)}
                 className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border-none cursor-pointer ${
-                  zoom === 100 ? "bg-[#2563EB] text-white" : "text-[#64748B] bg-transparent hover:bg-white"
+                  zoom === 100 ? "bg-[#5F4A8B] text-white" : "text-[#7E778B] bg-transparent hover:bg-[#FFFFFF]"
                 }`}
               >
                 100%
@@ -895,12 +1016,12 @@ export function UnifiedTemplateStudio() {
                 {/* Floating Side Strip */}
                 <div
                   data-html2pdf-ignore="true"
-                  className="hidden sm:flex flex-col gap-1.5 absolute -right-12 top-2 bg-white p-1 rounded-xl shadow-sm border border-[#E2E8F0] z-20 print:hidden select-none"
+                  className="hidden sm:flex flex-col gap-1.5 absolute -right-12 top-2 bg-[#FFFFFF] p-1 rounded-xl shadow-sm border border-[#E6E1EC] z-20 print:hidden select-none"
                 >
                   <button
                     type="button"
                     onClick={() => setIsFocusExpanded((prev) => !prev)}
-                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#F8FAFC] text-[#0F172A] flex items-center justify-center border-none cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#28252D] flex items-center justify-center border-none cursor-pointer"
                     title={isFocusExpanded ? "Show sidebars" : "Focus preview"}
                   >
                     <Eye className="w-4 h-4" />
@@ -908,7 +1029,7 @@ export function UnifiedTemplateStudio() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#0F172A] hover:text-[#6941F5] flex items-center justify-center border-none cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#28252D] hover:text-[#5F4A8B] flex items-center justify-center border-none cursor-pointer"
                     title="Download PDF"
                   >
                     <Download className="w-4 h-4" />
@@ -916,7 +1037,7 @@ export function UnifiedTemplateStudio() {
                   <button
                     type="button"
                     onClick={handleCopyPlaintext}
-                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#0F172A] hover:text-[#6941F5] flex items-center justify-center border-none cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#28252D] hover:text-[#5F4A8B] flex items-center justify-center border-none cursor-pointer"
                     title="Copy document text"
                   >
                     <Copy className="w-4 h-4" />
@@ -928,13 +1049,13 @@ export function UnifiedTemplateStudio() {
                       setIsRightOpen(true);
                       setRightTab("design");
                     }}
-                    className="w-8 h-8 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#2563EB] flex items-center justify-center border-none cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#2563EB] flex items-center justify-center border-none cursor-pointer"
                     title="Customize Layout & Style"
                   >
                     <Sparkles className="w-4 h-4" />
                   </button>
-                  <div className="w-6 h-px bg-[#E2E8F0] mx-auto my-0.5" />
-                  <div className="w-8 h-7 rounded-md bg-[#F8FAFC] text-[#475569] font-bold text-[10px] flex items-center justify-center">
+                  <div className="w-6 h-px bg-[#E8DFF0] mx-auto my-0.5" />
+                  <div className="w-8 h-7 rounded-md bg-[#FFFFFF] text-[#575163] font-bold text-[10px] flex items-center justify-center">
                     1/1
                   </div>
                 </div>
@@ -954,21 +1075,21 @@ export function UnifiedTemplateStudio() {
           <aside
             data-testid="unified-right-sidebar"
             data-lenis-prevent="true"
-            className="w-[290px] xl:w-[320px] shrink-0 border-l border-[#E2E8F0] bg-white flex flex-col h-full min-h-0 overflow-hidden select-none z-10 print:hidden"
+            className="w-[290px] xl:w-[320px] shrink-0 border-l border-[#E6E1EC] bg-[#FFFFFF] flex flex-col h-full min-h-0 overflow-hidden select-none z-10 print:hidden"
           >
-            <div className="h-11 px-2.5 border-b border-[#E2E8F0] flex items-center justify-between gap-1.5 shrink-0 bg-white">
-              <div className="flex-1 inline-flex items-center bg-[#F1F5F9] p-0.5 rounded-lg border border-[#E2E8F0]">
+            <div className="h-11 px-2.5 border-b border-[#E6E1EC] flex items-center justify-between gap-1.5 shrink-0 bg-[#FFFFFF]">
+              <div className="flex-1 inline-flex items-center bg-[#F7F5F2] p-0.5 rounded-lg border border-[#E6E1EC]">
                 <button
                   type="button"
                   data-testid="unified-right-design-tab"
                   onClick={() => setRightTab("design")}
                   className={`flex-1 h-7 inline-flex items-center justify-center gap-1.5 px-2 rounded-md text-[11px] transition-all cursor-pointer border-none whitespace-nowrap ${
                     rightTab === "design"
-                      ? "bg-white text-[#0F172A] font-bold shadow-2xs"
-                      : "bg-transparent text-[#64748B] hover:text-[#0F172A] font-medium"
+                      ? "bg-[#FFFFFF] text-[#28252D] font-bold shadow-2xs"
+                      : "bg-transparent text-[#7E778B] hover:text-[#28252D] font-medium"
                   }`}
                 >
-                  <Sliders className={`w-3.5 h-3.5 ${rightTab === "design" ? "text-[#2563EB]" : "text-[#64748B]"}`} />
+                  <Sliders className={`w-3.5 h-3.5 ${rightTab === "design" ? "text-[#2563EB]" : "text-[#7E778B]"}`} />
                   <span>Design</span>
                 </button>
                 <button
@@ -977,18 +1098,18 @@ export function UnifiedTemplateStudio() {
                   onClick={() => setRightTab("templates")}
                   className={`flex-1 h-7 inline-flex items-center justify-center gap-1.5 px-2 rounded-md text-[11px] transition-all cursor-pointer border-none whitespace-nowrap ${
                     rightTab === "templates"
-                      ? "bg-white text-[#0F172A] font-bold shadow-2xs"
-                      : "bg-transparent text-[#64748B] hover:text-[#0F172A] font-medium"
+                      ? "bg-[#FFFFFF] text-[#28252D] font-bold shadow-2xs"
+                      : "bg-transparent text-[#7E778B] hover:text-[#28252D] font-medium"
                   }`}
                 >
-                  <LayoutTemplate className={`w-3.5 h-3.5 ${rightTab === "templates" ? "text-[#2563EB]" : "text-[#64748B]"}`} />
+                  <LayoutTemplate className={`w-3.5 h-3.5 ${rightTab === "templates" ? "text-[#2563EB]" : "text-[#7E778B]"}`} />
                   <span>Templates ({activePresets.length})</span>
                 </button>
               </div>
               <button
                 type="button"
                 onClick={() => setIsRightOpen(false)}
-                className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer border-none bg-transparent"
+                className="p-1 rounded-md text-[#7E778B] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer border-none bg-transparent"
                 aria-label="Hide right panel"
               >
                 <X className="w-4 h-4" />
@@ -1010,10 +1131,10 @@ export function UnifiedTemplateStudio() {
                         className="group text-left cursor-pointer flex flex-col bg-transparent border-none p-0 focus:outline-none"
                       >
                         <div
-                          className={`w-full aspect-[794/1123] overflow-hidden rounded-lg border bg-white flex items-start justify-center transition-all ${
+                          className={`w-full aspect-[794/1123] overflow-hidden rounded-lg border bg-[#FFFFFF] flex items-start justify-center transition-all ${
                             isSel
-                              ? "border-[#6941F5] ring-2 ring-[#6941F5]/20 shadow-xs"
-                              : "border-[#E2E8F0] group-hover:border-[#6941F5]/50"
+                              ? "border-[#5F4A8B] ring-2 ring-[#5F4A8B]/20 shadow-xs"
+                              : "border-[#E6E1EC] group-hover:border-[#5F4A8B]/50"
                           }`}
                         >
                           <UniversalTemplateDocRenderer
@@ -1024,7 +1145,7 @@ export function UnifiedTemplateStudio() {
                             syncWithDesignStore={false}
                           />
                         </div>
-                        <p className={`mt-1.5 text-[10.5px] truncate m-0 ${isSel ? "font-bold text-[#6941F5]" : "font-semibold text-[#1E293B]"}`}>
+                        <p className={`mt-1.5 text-[10.5px] truncate m-0 ${isSel ? "font-bold text-[#5F4A8B]" : "font-semibold text-[#575163]"}`}>
                           {preset.name}
                         </p>
                       </button>

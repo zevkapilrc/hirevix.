@@ -51,37 +51,37 @@ export const Badge: React.FC<BadgeProps> = ({
   children,
   ...props
 }) => {
-  const base = "inline-flex items-center justify-center font-bold rounded-full select-none border transition-colors";
+  const base = "inline-flex items-center justify-center rounded-full select-none border transition-colors";
 
   const variantMap: Record<BadgeVariant, { bg: string; dot: string }> = {
-    // Feature Accents (Section 4)
-    resume:    { bg: "bg-[#F3EFFF] text-[#5B3FD9] border-[#E9E2FF]", dot: "bg-[#5B3FD9]" },
-    career:    { bg: "bg-[#EEF2FF] text-[#4F46E5] border-[#E0E7FF]", dot: "bg-[#4F46E5]" },
-    interview: { bg: "bg-[#FFF1F2] text-[#E5457B] border-[#FFE4E6]", dot: "bg-[#E5457B]" },
-    jobs:      { bg: "bg-[#F0FDFA] text-[#0D9488] border-[#CCFBF1]", dot: "bg-[#0D9488]" },
-    learning:  { bg: "bg-[#FAF8FF] text-[#F59E0B] border-[#FEF3C7]", dot: "bg-[#F59E0B]" },
-    tools:     { bg: "bg-[#F0F9FF] text-[#0EA5E9] border-[#E0F2FE]", dot: "bg-[#0EA5E9]" },
-    radar:     { bg: "bg-[#EEF2FF] text-[#4F46E5] border-[#E0E7FF]", dot: "bg-[#4F46E5]" },
-    skills:    { bg: "bg-[#F0FDFA] text-[#0D9488] border-[#CCFBF1]", dot: "bg-[#0D9488]" },
+    // Domain Accents (Curated Jewel Pigments on Ivory/White × Black × Burgundy)
+    resume:    { bg: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]", dot: "bg-[#5F4A8B]" },
+    career:    { bg: "bg-[#E8DFF0] text-[#3730A3] border-[#E6E1EC]", dot: "bg-[#4338CA]" },
+    interview: { bg: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]/35", dot: "bg-[#D97706]" },
+    jobs:      { bg: "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]", dot: "bg-[#059669]" },
+    learning:  { bg: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]", dot: "bg-[#2563EB]" },
+    tools:     { bg: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]", dot: "bg-[#6D28D9]" },
+    radar:     { bg: "bg-[#FDF0F0] text-[#B74747] border-[#F2D2D2]/60", dot: "bg-[#E11D48]" },
+    skills:    { bg: "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]", dot: "bg-[#0D9488]" },
 
     // Status / Semantics
-    success:   { bg: "bg-[#F0FDF4] text-[#16A34A] border-[#DCFCE7]", dot: "bg-[#16A34A]" },
-    warning:   { bg: "bg-[#FAF8FF] text-[#F59E0B] border-[#FEF3C7]", dot: "bg-[#F59E0B]" },
-    danger:    { bg: "bg-[#FEF2F2] text-[#DC2626] border-[#FEE2E2]", dot: "bg-[#DC2626]" },
-    info:      { bg: "bg-[#EFF6FF] text-[#2563EB] border-[#DBEAFE]", dot: "bg-[#2563EB]" },
+    success:   { bg: "bg-[#EDF5F0] text-[#1F6E4A] border-[#C9E2D4]", dot: "bg-[#1F6E4A]" },
+    warning:   { bg: "bg-[#FEF8D4] text-[#A15C07] border-[#F4DFBA]", dot: "bg-[#A15C07]" },
+    danger:    { bg: "bg-[#FEF3F2] text-[#B42318] border-[#FECACA]", dot: "bg-[#B42318]" },
+    info:      { bg: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]", dot: "bg-[#5F4A8B]" },
 
     // Neutrals
-    neutral:   { bg: "bg-[#FAF8FF] text-[#1B1535] border-[#E7E3F5]", dot: "bg-[#6B6585]" },
-    default:   { bg: "bg-[#FAF8FF] text-[#1B1535] border-[#E7E3F5]", dot: "bg-[#6B6585]" },
-    outline:   { bg: "bg-transparent text-[#1B1535] border-[#E7E3F5]", dot: "bg-[#6B6585]" },
-    primary:   { bg: "bg-[#5B3FD9] text-white border-transparent", dot: "bg-white" },
-    wine:      { bg: "bg-[#F3EFFF] text-[#5B3FD9] border-[#E9E2FF]", dot: "bg-[#5B3FD9]" },
-    burgundy:  { bg: "bg-[#F3EFFF] text-[#5B3FD9] border-[#E9E2FF]", dot: "bg-[#5B3FD9]" },
-    navy:      { bg: "bg-[#FAF8FF] text-[#1B1535] border-[#E7E3F5]", dot: "bg-[#1B1535]" },
-    secondary: { bg: "bg-[#FAF8FF] text-[#1B1535] border-[#E7E3F5]", dot: "bg-[#6B6585]" },
-    error:     { bg: "bg-[#FEF2F2] text-[#DC2626] border-[#FEE2E2]", dot: "bg-[#DC2626]" },
-    ai:        { bg: "bg-[#F3EFFF] text-[#5B3FD9] border-[#E9E2FF]", dot: "bg-[#5B3FD9]" },
-    skillgap:  { bg: "bg-[#FFF1F2] text-[#E5457B] border-[#FFE4E6]", dot: "bg-[#E5457B]" },
+    neutral:   { bg: "bg-subtle text-ink-950 border-line", dot: "bg-ink-500" },
+    default:   { bg: "bg-subtle text-ink-950 border-line", dot: "bg-ink-500" },
+    outline:   { bg: "bg-transparent text-ink-950 border-line", dot: "bg-ink-500" },
+    primary:   { bg: "bg-primary-600 text-white border-transparent", dot: "bg-[#FFFFFF]" },
+    wine:      { bg: "bg-primary-100 text-primary-700 border-primary-200", dot: "bg-primary-600" },
+    burgundy:  { bg: "bg-primary-100 text-primary-700 border-primary-200", dot: "bg-primary-600" },
+    navy:      { bg: "bg-subtle text-ink-950 border-line", dot: "bg-ink-950" },
+    secondary: { bg: "bg-subtle text-ink-950 border-line", dot: "bg-ink-500" },
+    error:     { bg: "bg-tint-rose text-[#B74747] border-[#F2D2D2]/50", dot: "bg-rose-600" },
+    ai:        { bg: "bg-primary-100 text-primary-700 border-primary-200", dot: "bg-primary-600" },
+    skillgap:  { bg: "bg-tint-rose text-[#B74747] border-[#F2D2D2]/50", dot: "bg-rose-600" },
   };
 
   const current = variantMap[variant] || variantMap.neutral;
@@ -98,7 +98,7 @@ export const Badge: React.FC<BadgeProps> = ({
         base,
         current.bg,
         sizeMap,
-        mono ? "font-mono" : "font-sans",
+        mono ? "type-tech-label font-mono font-normal" : "font-sans font-medium",
         className
       )}
       {...props}

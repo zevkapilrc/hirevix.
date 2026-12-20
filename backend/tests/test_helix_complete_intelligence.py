@@ -48,7 +48,7 @@ import app.models.career_profile  # noqa: E402,F401
 import app.models.career_intelligence_system  # noqa: E402,F401
 import app.models.resume  # noqa: E402,F401
 import app.models.application  # noqa: E402,F401
-import app.models.organization  # noqa: E402,F401
+import app.models.telemetry  # noqa: E402,F401
 
 Base.metadata.create_all(bind=test_engine)
 

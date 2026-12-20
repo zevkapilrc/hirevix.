@@ -17,7 +17,7 @@ import { fadeInUp, scaleUp } from "@/src/lib/animations/framer-variants";
 const skillCategories = [
   { name: "Technical", color: "#7a1730", skills: ["JavaScript", "TypeScript", "React", "Node.js", "Python", "AWS"] },
   { name: "Soft Skills", color: "#c9975a", skills: ["Communication", "Leadership", "Teamwork", "Problem Solving"] },
-  { name: "Design", color: "#6D001A", skills: ["UI/UX", "Figma", "CSS", "Animation"] },
+  { name: "Design", color: "#5F4A8B", skills: ["UI/UX", "Figma", "CSS", "Animation"] },
   { name: "Business", color: "#C0506A", skills: ["Strategy", "Analytics", "Project Management"] },
 ];
 

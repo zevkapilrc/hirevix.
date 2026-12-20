@@ -22,7 +22,8 @@ export async function speak(text: string, voiceId: string = "21m00Tcm4TlvDq8ikWA
       body: JSON.stringify({ text, voiceId }),
     });
 
-    if (res.ok) {
+    const contentType = res.headers.get("content-type") || "";
+    if (res.ok && contentType.includes("audio")) {
       const blob = await res.blob();
       const audioUrl = URL.createObjectURL(blob);
       audioCache.set(cacheKey, audioUrl);

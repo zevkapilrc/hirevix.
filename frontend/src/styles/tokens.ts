@@ -1,99 +1,106 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- * HYREVIX DESIGN TOKENS — TypeScript (Canonical Single Source of Truth)
- * White Canvas · Soft Lavender · Royal Purple Accents
+ * HIREVIX DESIGN TOKENS — TypeScript (Canonical Single Source of Truth)
+ * Primary Purple (#5F4A8B) · Deep Purple (#49376F) · Soft Purple (#7966A0)
+ * Signature Butter Cream (#FEF8D4) · Lavender Tint (#E8DFF0)
+ * Pure White (#FFFFFF) · Warm Neutral (#F7F5F2) · Soft Charcoal (#28252D)
  * ═══════════════════════════════════════════════════════════════
  */
 
-/* ── 1. PRIMARY ROYAL PURPLE SCALE ─────────────────────────── */
-export const BRAND_PURPLE = {
-  950: "#2E1065",
-  900: "#3B0764",
-  800: "#431DB5",
-  700: "#5427D9", // Primary Purple Hover
-  600: "#6941F5", // PRIMARY BRAND ACTION
-  500: "#7C3AED",
-  400: "#8B5CF6",
-  300: "#A78BFA",
-  200: "#C4B5FD",
-  100: "#DDD6FE", // Lavender border
-  50:  "#F0ECFF", // Soft lavender tint
+/* ── 1. OFFICIAL ROYAL PURPLE BRAND SCALE ─────────────────────── */
+export const BRAND_FOREST = {
+  950: "#2D2147",
+  900: "#392A59",
+  800: "#49376F",
+  700: "#49376F", // Deep Purple / Primary Hover
+  600: "#5F4A8B", // OFFICIAL PRIMARY BRAND PURPLE
+  500: "#7966A0", // Soft Purple
+  400: "#9484B5",
+  300: "#B8ACCA",
+  200: "#D9CEE6",
+  100: "#E8DFF0", // Lavender Tint
+  50:  "#F7F5F2", // Warm Neutral Canvas
 } as const;
 
-export const PURPLE = BRAND_PURPLE;
-export const PRIMARY_PURPLE = "#6941F5";
-export const PRIMARY_PURPLE_HOVER = "#5427D9";
-export const PRIMARY_PURPLE_TINT = "#F0ECFF";
-export const PRIMARY_PURPLE_DEEP = "#431DB5";
+export const BRAND_AUBERGINE = BRAND_FOREST;
+export const BRAND_PURPLE = BRAND_FOREST;
+export const PURPLE = BRAND_FOREST;
+export const BUTTER_CREAM = "#FEF8D4";
+export const WARM_NEUTRAL = "#F7F5F2";
+export const SOFT_CHARCOAL = "#28252D";
+export const PRIMARY_PURPLE = "#5F4A8B";
+export const PRIMARY_PURPLE_HOVER = "#49376F";
+export const PRIMARY_PURPLE_TINT = "#E8DFF0";
+export const PRIMARY_PURPLE_DEEP = "#49376F";
 
 /* Backward compatibility scales */
 export const BRAND_NAVY = {
-  950: "#0F172A",
-  900: "#1E293B",
-  800: "#334155",
-  700: "#475569",
-  600: "#5427D9",
-  500: "#6941F5",
-  400: "#8B5CF6",
-  300: "#C4B5FD",
-  200: "#DDD6FE",
-  100: "#F0ECFF",
-  50:  "#F8F7FF",
+  950: "#2D2147",
+  900: "#28252D",
+  800: "#392A59",
+  700: "#49376F",
+  600: "#5F4A8B",
+  500: "#7966A0",
+  400: "#7E778B",
+  300: "#AEA7BA",
+  200: "#E6E1EC",
+  100: "#E8DFF0",
+  50:  "#F7F5F2",
 } as const;
 
 export const NAVY = BRAND_NAVY;
-export const PRIMARY_NAVY = "#6941F5";
-export const PRIMARY_HOVER = "#5427D9";
-export const PRIMARY_ACTIVE = "#431DB5";
+export const PRIMARY_NAVY = "#5F4A8B";
+export const PRIMARY_HOVER = "#49376F";
+export const PRIMARY_ACTIVE = "#392A59";
 
-export const WINE = BRAND_PURPLE;
-export const BRAND_BLUE = BRAND_PURPLE;
-export const COBALT_SCALE = BRAND_PURPLE;
-export const NAVY_SCALE = BRAND_PURPLE;
-export const BURGUNDY_SCALE = BRAND_PURPLE;
+export const WINE = BRAND_FOREST;
+export const BRAND_BLUE = BRAND_FOREST;
+export const COBALT_SCALE = BRAND_FOREST;
+export const NAVY_SCALE = BRAND_FOREST;
+export const BURGUNDY_SCALE = BRAND_FOREST;
 
 export const ACTION_AZURE = {
-  500:   "#6941F5",
-  600:   "#5427D9",
-  400:   "#8B5CF6",
-  tint:  "#F0ECFF",
+  500:   "#5F4A8B",
+  600:   "#49376F",
+  400:   "#7966A0",
+  tint:  "#E8DFF0",
 } as const;
 
-export const PRIMARY_BLUE = "#6941F5";
-export const PRIMARY_BLUE_HOVER = "#5427D9";
+export const PRIMARY_BLUE = "#5F4A8B";
+export const PRIMARY_BLUE_HOVER = "#49376F";
 
-/* ── 2. FEATURE ACCENTS ───────────────────────────────────────── */
+/* ── 2. HARMONIZED BRAND FEATURE ACCENTS ───────────────────────── */
 export const FEATURE_COLORS = {
-  resume:    "#6941F5", // Royal Purple
-  ats:       "#10B981", // Emerald ATS
-  career:    "#7C3AED", // Violet Career
-  interview: "#F59E0B", // Amber Interview
-  jobs:      "#10B981", // Green Jobs
-  tools:     "#8B5CF6", // Purple Tools
-  amber:     "#F59E0B",
+  resume:    "#5F4A8B",
+  ats:       "#49376F",
+  career:    "#7966A0",
+  interview: "#5F4A8B",
+  jobs:      "#247A57",
+  tools:     "#49376F",
+  amber:     "#9C6B21",
 } as const;
 
 export const FEATURE_ACCENTS = {
-  resume:    { main: "#6941F5", tint: "#F0ECFF" },
-  skills:    { main: "#10B981", tint: "#ECFDF5" },
-  ats:       { main: "#10B981", tint: "#ECFDF5" },
-  radar:     { main: "#7C3AED", tint: "#F0ECFF" },
-  career:    { main: "#7C3AED", tint: "#F0ECFF" },
-  interview: { main: "#F59E0B", tint: "#FAF8FF" },
-  jobs:      { main: "#10B981", tint: "#ECFDF5" },
-  tools:     { main: "#8B5CF6", tint: "#F0ECFF" },
-  amber:     { main: "#F59E0B", tint: "#FAF8FF" },
+  resume:    { main: "#5F4A8B", tint: "#E8DFF0" },
+  skills:    { main: "#49376F", tint: "#E8DFF0" },
+  ats:       { main: "#5F4A8B", tint: "#FEF8D4" },
+  radar:     { main: "#7966A0", tint: "#E8DFF0" },
+  career:    { main: "#5F4A8B", tint: "#FEF8D4" },
+  interview: { main: "#49376F", tint: "#E8DFF0" },
+  jobs:      { main: "#247A57", tint: "#E7F4EE" },
+  tools:     { main: "#7966A0", tint: "#FEF8D4" },
+  amber:     { main: "#9C6B21", tint: "#FEF8D4" },
 } as const;
 
-export const HIGHLIGHT_AMBER = "#F59E0B";
-export const AMBER = "#F59E0B";
+export const HIGHLIGHT_AMBER = "#FEF8D4";
+export const AMBER = "#9C6B21";
 
-/* ── 3. SEMANTIC STATUS (WCAG AA COMPLIANT) ───────────────────── */
+/* ── 3. SEMANTIC STATUS ────────────────────────────────────────── */
 export const SEMANTIC = {
-  success: { main: "#10B981", tint: "#ECFDF5", text: "#065F46" },
-  warning: { main: "#F59E0B", tint: "#FAF8FF", text: "#D97706" },
-  danger:  { main: "#EF4444", tint: "#FEF2F2", text: "#991B1B" },
-  info:    { main: "#6941F5", tint: "#F0ECFF", text: "#431DB5" },
+  success: { main: "#247A57", tint: "#E7F4EE", text: "#247A57" },
+  warning: { main: "#9C6B21", tint: "#FEF8D4", text: "#7D5417" },
+  danger:  { main: "#B34040", tint: "#FCEEEE", text: "#B34040" },
+  info:    { main: "#4D5E8C", tint: "#EDF1FA", text: "#4D5E8C" },
 } as const;
 
 /* Deterministic score color helper for ScoreGauge */
@@ -108,88 +115,112 @@ export interface ScoreColorInfo {
 export function getScoreColor(score: number): ScoreColorInfo {
   if (score >= 80) {
     return {
-      hex: "#10B981",
-      bgClass: "bg-[#ECFDF5]",
-      textClass: "text-[#065F46]",
-      borderClass: "border-[#ECFDF5]",
+      hex: "#1E6B4F",
+      bgClass: "bg-[#E3F2EC]",
+      textClass: "text-[#1E6B4F]",
+      borderClass: "border-[#B8D9CC]",
       label: "Excellent",
     };
   }
   if (score >= 60) {
     return {
-      hex: "#6941F5",
-      bgClass: "bg-[#F0ECFF]",
-      textClass: "text-[#431DB5]",
-      borderClass: "border-[#DDD6FE]",
+      hex: "#31473A",
+      bgClass: "bg-[#E1ECE8]",
+      textClass: "text-[#31473A]",
+      borderClass: "border-[#CFDCD7]",
       label: "Good",
     };
   }
   if (score >= 40) {
     return {
-      hex: "#F59E0B",
-      bgClass: "bg-[#FAF8FF]",
-      textClass: "text-[#D97706]",
-      borderClass: "border-[#FDE68A]",
+      hex: "#8F6224",
+      bgClass: "bg-[#F5EFE2]",
+      textClass: "text-[#8F6224]",
+      borderClass: "border-[#DFCFAF]",
       label: "Needs Attention",
     };
   }
   return {
-    hex: "#EF4444",
-    bgClass: "bg-[#FEF2F2]",
-    textClass: "text-[#991B1B]",
-    borderClass: "border-[#FECACA]",
+    hex: "#A63A3A",
+    bgClass: "bg-[#F8EBEB]",
+    textClass: "text-[#A63A3A]",
+    borderClass: "border-[#E2C1C1]",
     label: "Critical Issues",
   };
 }
 
-/* ── 4. WHITE CANVAS & SOFT LAVENDER SURFACES ─────────────────── */
+/* ── 4. MIST GRAY CANVAS & ARCHITECTURAL SURFACES ─────────────── */
 export const NEUTRALS = {
-  ink:         "#0F172A", // Primary typography (Slate 900)
-  muted:       "#475569", // Secondary text (Slate 600)
-  onDarkMuted: "#94A3B8",
-  border:      "#E5E9F0", // Clean subtle border
-  lavenderBorder: "#E9E2FF",
-  surface:     "#F8F7FF", // Soft lavender bento background
-  white:       "#FFFFFF", // Pure white card surface
+  ink:            "#141F19",
+  muted:          "#3E5046",
+  onDarkMuted:    "#9EB7A8",
+  border:         "#CFDCD7",
+  lavenderBorder: "#CFDCD7",
+  surface:        "#EDF4F2",
+  white:          "#FFFFFF",
 } as const;
 
-/* Legacy Theme Compatibility Objects */
 export const BRAND_COLORS = {
-  primary: "#6941F5",
-  primaryHover: "#5427D9",
-  primaryActive: "#431DB5",
-  primarySubtle: "#F0ECFF",
-  text: "#0F172A",
-  textSecondary: "#475569",
-  border: "#E5E9F0",
-  borderStrong: "#E9E2FF",
-  surfaceSecondary: "#F8F7FF",
-  brass: "#F59E0B",
-  brassSoft: "#FAF8FF",
+  primary: "#31473A",
+  primaryHover: "#26382E",
+  primaryActive: "#1D2D24",
+  primarySubtle: "#E1ECE8",
+  text: "#141F19",
+  textSecondary: "#3E5046",
+  border: "#CFDCD7",
+  borderStrong: "#B4C7C0",
+  surfaceSecondary: "#E1ECE8",
+  warmIvory: "#EDF4F2",
+  softRose: "#CFDCD7",
+  champagne: "#4A6B58",
+  champagneSoft: "#E5EFEA",
+  charcoal: "#141F19",
+  brass: "#4A6B58",
+  brassSoft: "#E5EFEA",
 };
 
 export const LIGHT_SURFACES = {
-  pageBg: "#FFFFFF",
+  pageBg: "#EDF4F2",
   surface: "#FFFFFF",
-  surfaceSecondary: "#F8F7FF",
-  textPrimary: "#0F172A",
-  textSecondary: "#475569",
-  textMuted: "#51607A",
-  border: "#E5E9F0",
-  borderStrong: "#E9E2FF",
+  surfaceSecondary: "#E1ECE8",
+  softSurface: "#F5F9F8",
+  mutedSurface: "#D6E4DF",
+  textPrimary: "#141F19",
+  textSecondary: "#3E5046",
+  textMuted: "#5E7166",
+  border: "#CFDCD7",
+  borderStrong: "#B4C7C0",
 };
 
 export const WARM_NEUTRALS = {
   paper: "#FFFFFF",
-  subtle: "#F8F7FF",
-  border: "#E5E9F0",
+  subtle: "#EDF4F2",
+  border: "#CFDCD7",
 };
 
-/* ── 5. UNIFORM 20PX RADII & PILL BUTTONS ─────────────────────── */
 export const RADII = {
-  card:      "20px",
-  modal:     "24px",
-  button:    "9999px",
-  input:     "12px",
+  card:      "12px",
+  modal:     "16px",
+  button:    "8px",
+  input:     "8px",
   pill:      "9999px",
+} as const;
+
+/* ── 5. GLOBAL TYPOGRAPHY TOKENS ──────────────────────────────── */
+export const TYPOGRAPHY_FAMILIES = {
+  bricolageGrotesque: "var(--font-bricolage-grotesque), 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif",
+  manrope: "var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  inter: "var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  geistMono: "var(--font-geist-mono), 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+} as const;
+
+export const TYPOGRAPHY_ROLES = {
+  heroHeading:     { fontFamily: TYPOGRAPHY_FAMILIES.bricolageGrotesque, fontWeight: 750 },
+  pageHeading:     { fontFamily: TYPOGRAPHY_FAMILIES.bricolageGrotesque, fontWeight: 700 },
+  sectionHeading:  { fontFamily: TYPOGRAPHY_FAMILIES.bricolageGrotesque, fontWeight: 600 },
+  bodyText:        { fontFamily: TYPOGRAPHY_FAMILIES.inter,              fontWeight: 400 },
+  button:          { fontFamily: TYPOGRAPHY_FAMILIES.inter,              fontWeight: 600 },
+  navigation:      { fontFamily: TYPOGRAPHY_FAMILIES.inter,              fontWeight: 500 },
+  dashboardNumber: { fontFamily: TYPOGRAPHY_FAMILIES.inter,              fontWeight: 600 },
+  technicalLabel:  { fontFamily: TYPOGRAPHY_FAMILIES.geistMono,          fontWeight: 400 },
 } as const;

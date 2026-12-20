@@ -1,12 +1,13 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ExecutiveCartTieLogo } from "@/src/components/shared/HirevixLogo";
 import { useNavigationContext } from "@/src/navigation/useNavigationContext";
 import { MarketingNavbar } from "@/src/navigation/components/MarketingNavbar";
+import { PUBLIC_NAVIGATION_ITEMS } from "@/src/navigation/config/navigation";
 import { ProductNavbar } from "@/src/navigation/components/ProductNavbar";
 import { ContextNavbar } from "@/src/navigation/components/ContextNavbar";
-import { OrganizationNavbar, AdminNavbar } from "@/src/navigation/components/RoleNavbars";
+import { AdminNavbar } from "@/src/navigation/components/RoleNavbars";
 import CareerIntelligenceBar from "@/src/components/shared/CareerIntelligenceBar";
 
 /* ── Backward Compatibility Exports ── */
@@ -18,13 +19,11 @@ export interface GlobalNavLink {
   badge?: string;
 }
 
-export const GLOBAL_NAV_LINKS: GlobalNavLink[] = [
-  { label: "Resume", href: "/resume-ai", hasDropdown: true, dropdownId: "resume" },
-  { label: "Templates", href: "/templates", hasDropdown: true, dropdownId: "templates", badge: "30+" },
-  { label: "Tools", href: "/tools", hasDropdown: true, dropdownId: "tools" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-];
+export const GLOBAL_NAV_LINKS: GlobalNavLink[] = PUBLIC_NAVIGATION_ITEMS.map((item) => ({
+  label: item.label,
+  href: item.href,
+  hasDropdown: false,
+}));
 
 export function isRouteActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -34,7 +33,7 @@ export function isRouteActive(pathname: string, href: string): boolean {
 export const BrandMark = ExecutiveCartTieLogo;
 
 /* ═══════════════════════════════════════════════════════════════
-   HYREVIX CONTEXT-AWARE INTELLIGENT NAVIGATION SYSTEM
+   Hirevix. CONTEXT-AWARE INTELLIGENT NAVIGATION SYSTEM
    Mode A: Marketing / Public Navbar (Home, Pricing, About, etc.)
    Mode B: Product / Career Navbar (Resume, Career, Learning, Jobs, Interview, Tools)
    + Page-level Contextual Secondary Navigation
@@ -42,19 +41,13 @@ export const BrandMark = ExecutiveCartTieLogo;
    ═══════════════════════════════════════════════════════════════ */
 
 export default function GlobalNavbar() {
-  const { mode, activeProductArea, contextNav, isAuthenticated, userRole, pathname } = useNavigationContext();
+  const { mode, userRole } = useNavigationContext();
 
   if (mode === "admin") {
     return <AdminNavbar />;
   }
 
-  if (mode === "organization") {
-    return <OrganizationNavbar />;
-  }
-
-  // UNIFIED MASTER 8-PILLAR NAVIGATION:
-  // Render the canonical 8-pillar navbar across all user-facing product and marketing routes
-  return <MarketingNavbar isAuthenticated={isAuthenticated} userRole={userRole} />;
+  return <MarketingNavbar userRole={userRole} />;
 }
 
-export { MarketingNavbar, ProductNavbar, ContextNavbar, OrganizationNavbar, AdminNavbar };
+export { MarketingNavbar, ProductNavbar, ContextNavbar, AdminNavbar };

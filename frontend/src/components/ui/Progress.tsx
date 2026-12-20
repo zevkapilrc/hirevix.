@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -17,8 +17,8 @@ export interface ProgressProps {
 }
 
 /**
- * Hyrevix Progress Primitive — Locked System v3.0
- * Smooth spring/ease fill on track #F4F6F9.
+ * Hirevix. Progress Primitive — Locked System v3.0
+ * Smooth spring/ease fill on track #F7F5F2.
  */
 export const Progress: React.FC<ProgressProps> = ({
   value,
@@ -35,14 +35,14 @@ export const Progress: React.FC<ProgressProps> = ({
   const shouldShowValue = showValue ?? showLabel ?? false;
 
   const variantMap: Record<string, string> = {
-    default: "bg-[#6941F5]",
-    navy: "bg-[#6941F5]",
-    wine: "bg-[#6941F5]",
+    default: "bg-[#5F4A8B]",
+    navy: "bg-[#5F4A8B]",
+    wine: "bg-[#5F4A8B]",
     success: "bg-[#1F8A5B]",
     warning: "bg-[#C98A1B]",
     danger: "bg-[#C2272D]",
-    info: "bg-[#6941F5]",
-    career: "bg-[#6941F5]",
+    info: "bg-[#5F4A8B]",
+    career: "bg-[#5F4A8B]",
     jobs: "bg-[#10B981]",
     learning: "bg-[#7A4FC2]",
   };
@@ -61,15 +61,15 @@ export const Progress: React.FC<ProgressProps> = ({
     <div className={`w-full ${className}`}>
       {(shouldShowValue || label) && (
         <div className="flex justify-between items-center mb-1.5 text-xs">
-          {label && <span className="font-sans text-xs text-[#6B6585]">{label}</span>}
+          {label && <span className="font-sans text-xs text-[#7E778B]">{label}</span>}
           {shouldShowValue && (
-            <span className="font-mono text-xs font-semibold text-[#120D2B] tabular-nums">
+            <span className="font-mono text-xs font-semibold text-[#28252D] tabular-nums">
               {Math.round(percentage)}%
             </span>
           )}
         </div>
       )}
-      <div className={`w-full bg-[#F4F6F9] border border-[#E5EAF1] rounded-chip overflow-hidden ${height}`}>
+      <div className={`w-full bg-[#FFFFFF] border border-[#E6E1EC] rounded-chip overflow-hidden ${height}`}>
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${percentage}%` }}

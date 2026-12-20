@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
@@ -75,18 +75,18 @@ import { CareerGrowthReportModal } from "@/src/modules/career-growth/components/
 // Local storage key for persistent roadmap milestone tracking
 const STORAGE_KEY = "hirevix_career_path_progress_v2";
 
-// ── DEMO EXPLORATION PROFILE (Used when user hasn't uploaded resume yet) ─────
+// â”€â”€ DEMO EXPLORATION PROFILE (Used when user hasn't uploaded resume yet) â”€â”€â”€â”€â”€
 const DEMO_AI_PROFILE: CareerProfile = {
   ...EMPTY_CAREER_PROFILE,
   personalInfo: {
-    name: "Alex Morgan",
-    email: "alex.morgan@university.edu",
+    name: "Elsa",
+    email: "elsa@university.edu",
     phone: "+1 (555) 234-8901",
     location: "San Francisco, CA / Remote",
     links: {
-      github: "https://github.com/alexmorgan-ai",
-      linkedin: "https://linkedin.com/in/alexmorgan-ai",
-      portfolio: "https://alexmorgan.dev",
+      github: "https://github.com/elsa-ai",
+      linkedin: "https://linkedin.com/in/elsa-ai",
+      portfolio: "https://elsa.dev",
     },
     summary:
       "AI & Data Science undergraduate focusing on applied machine learning, exploratory data science, and scalable backend pipelines.",
@@ -188,7 +188,7 @@ const DEMO_AI_PROFILE: CareerProfile = {
   careerInterests: ["Production AI", "LLM Systems", "Data Infrastructure"],
   preferredLocations: ["San Francisco, CA", "Bengaluru", "Remote"],
   preferredWorkMode: "Hybrid",
-  salaryExpectation: { current: "Fresher / Intern", target: "₹14L - ₹22L / $110k - $145k", currency: "INR/USD" },
+  salaryExpectation: { current: "Fresher / Intern", target: "â‚¹14L - â‚¹22L / $110k - $145k", currency: "INR/USD" },
   jobPreferences: {
     roles: ["AI Engineer", "ML Engineer", "Data Scientist"],
     industries: ["AI SaaS", "Healthcare AI", "FinTech"],
@@ -236,7 +236,7 @@ export function CareerPathIntelligenceView() {
       storeProfile.skills &&
       storeProfile.skills.length > 0 &&
       storeProfile.personalInfo?.name &&
-      storeProfile.personalInfo.name !== "Alex Morgan"
+      storeProfile.personalInfo.name !== "Elsa"
   );
 
   // Active Profile State
@@ -453,10 +453,10 @@ export function CareerPathIntelligenceView() {
   const actualRoadmapProgress = Math.min(100, Math.round((completedMilestoneCount / totalMilestonesCount) * 100));
 
   return (
-    <div className="text-[#0B1535] space-y-8 font-sans selection:bg-[#E8EEFF] selection:text-[#120D2B] overflow-x-hidden w-full min-w-0">
-      {/* ── TOP ANNOUNCEMENT / DEMO NOTICE BANNER ── */}
+    <div className="text-[#28252D] space-y-8 font-sans selection:bg-[#E8EEFF] selection:text-[#28252D] overflow-x-hidden w-full min-w-0">
+      {/* â”€â”€ TOP ANNOUNCEMENT / DEMO NOTICE BANNER â”€â”€ */}
       {isDemo && (
-        <div className="bg-[#120D2B] text-white text-xs px-4 py-3 rounded-2xl border border-[#0A1F5C] shadow-xs">
+        <div className="bg-[#5F4A8B] text-white text-xs px-4 py-3 rounded-2xl border border-[#5F4A8B] shadow-xs">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div className="flex items-center gap-2.5">
               <span className="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-[#E8EEFF]">
@@ -475,7 +475,7 @@ export function CareerPathIntelligenceView() {
               </button>
               <Link
                 href="/resume/analyze"
-                className="px-3.5 py-1.5 rounded-lg bg-white text-[#120D2B] text-xs font-bold hover:bg-[#F5F7FC] transition-colors shadow-2xs no-underline flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#28252D] text-xs font-bold hover:bg-[#F7F5F2] transition-colors shadow-2xs no-underline flex items-center gap-1.5"
               >
                 <Upload size={13} /> Upload My Resume
               </Link>
@@ -484,7 +484,7 @@ export function CareerPathIntelligenceView() {
         </div>
       )}
 
-      {/* ── NEW EVIDENCE ALERT ── */}
+      {/* â”€â”€ NEW EVIDENCE ALERT â”€â”€ */}
       <AnimatePresence>
         {newEvidenceAlert && (
           <motion.div
@@ -502,32 +502,32 @@ export function CareerPathIntelligenceView() {
                 onClick={() => setNewEvidenceAlert(null)}
                 className="text-white/80 hover:text-white font-bold text-sm ml-4"
               >
-                ✕
+                âœ•
               </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* ── SECTION 1: PAGE HEADER & ACTION BAR ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 1: PAGE HEADER & ACTION BAR â”€â”€ */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-xs bg-[#120D2B] border border-[#0A1F5C] shrink-0">
+          <div className="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-xs bg-[#5F4A8B] border border-[#5F4A8B] shrink-0">
             <Compass size={22} className="text-white" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1535] tracking-tight m-0">
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#28252D] tracking-tight m-0">
                 Your Career Path
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#E8EEFF] text-[#120D2B] border border-[#E9E2FF]">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#E8EEFF] text-[#28252D] border border-[#E6E1EC]">
                 Target: {targetRole}
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#F5F7FC] text-[#4A5578] border border-[#E9E2FF] capitalize">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC] capitalize">
                 Domain: {domain.replace("_", " ")}
               </span>
             </div>
-            <p className="text-xs text-[#4A5578] mt-1 m-0">
+            <p className="text-xs text-[#575163] mt-1 m-0">
               Turn your career goal into a practical plan of skills, projects, learning, and job-readiness milestones.
             </p>
           </div>
@@ -536,7 +536,7 @@ export function CareerPathIntelligenceView() {
         {/* Header Actions */}
         <div className="flex flex-wrap items-center gap-2 max-w-full">
           {/* Career Mode Selector */}
-          <div className="bg-white p-1 rounded-xl border border-[#E9E2FF] shadow-2xs flex items-center gap-1 overflow-x-auto max-w-full no-scrollbar">
+          <div className="bg-[#FFFFFF] p-1 rounded-xl border border-[#E6E1EC] shadow-2xs flex items-center gap-1 overflow-x-auto max-w-full no-scrollbar">
             {(
               [
                 { id: "standard", label: "Standard" },
@@ -550,8 +550,8 @@ export function CareerPathIntelligenceView() {
                 onClick={() => setCareerMode(mode.id)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                   careerMode === mode.id
-                    ? "bg-[#120D2B] text-white shadow-xs"
-                    : "text-[#4A5578] hover:text-[#0B1535] hover:bg-[#F5F7FC]"
+                    ? "bg-[#5F4A8B] text-white shadow-xs"
+                    : "text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2]"
                 }`}
               >
                 {mode.label}
@@ -562,7 +562,7 @@ export function CareerPathIntelligenceView() {
           {/* Update Goal CTA */}
           <button
             onClick={() => setIsEditGoalOpen(true)}
-            className="py-1.5 px-3.5 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#120D2B] text-[#120D2B] text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="py-1.5 px-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#000000] text-[#28252D] text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <Target size={13} /> Update Goal
           </button>
@@ -570,7 +570,7 @@ export function CareerPathIntelligenceView() {
           {/* AI Advisory CTA */}
           <button
             onClick={() => setIsCopilotOpen(true)}
-            className="py-1.5 px-3.5 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] text-[#120D2B] hover:bg-[#E8EEFF] text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="py-1.5 px-3.5 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] hover:bg-[#E8EEFF] text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <Bot size={13} /> AI Advisory
           </button>
@@ -578,19 +578,19 @@ export function CareerPathIntelligenceView() {
           {/* Export PDF CTA */}
           <button
             onClick={() => setIsReportModalOpen(true)}
-            className="py-1.5 px-3 rounded-xl bg-white border border-[#E9E2FF] text-[#4A5578] hover:bg-[#F5F7FC] text-xs font-medium transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="py-1.5 px-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] hover:bg-[#F7F5F2] text-xs font-medium transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <Printer size={13} /> Export PDF
           </button>
         </div>
       </div>
 
-      {/* ── MAKE YOUR CAREER PLAN ACTIONABLE (CAREER INTELLIGENCE INTEGRATION) ── */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs space-y-5 border-l-4 border-l-[#120D2B] text-left">
+      {/* â”€â”€ MAKE YOUR CAREER PLAN ACTIONABLE (CAREER INTELLIGENCE INTEGRATION) â”€â”€ */}
+      <div className="p-5 sm:p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-5 border-l-4 border-l-[#000000] text-left">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#120D2B] bg-[#E8EEFF] px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#28252D] bg-[#E8EEFF] px-2 py-0.5 rounded-full">
                 Career Intelligence Connected
               </span>
               <span className="text-xs font-semibold text-[#10B981] flex items-center gap-1">
@@ -598,32 +598,32 @@ export function CareerPathIntelligenceView() {
                 Synced with {targetRole}
               </span>
             </div>
-            <h3 className="font-display font-extrabold text-base text-[#0B1535] m-0">
+            <h3 className="font-display font-extrabold text-base text-[#28252D] m-0">
               Make your career plan actionable
             </h3>
-            <p className="text-xs text-[#4A5578] max-w-2xl m-0 leading-relaxed">
-              Turn your selected career path into practical milestones, verified evidence, and real-time readiness scoring with Hyrevix Career Intelligence.
+            <p className="text-xs text-[#575163] max-w-2xl m-0 leading-relaxed">
+              Turn your selected career path into practical milestones, verified evidence, and real-time readiness scoring with Hirevix. Career Intelligence.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link
               href={`/career-intelligence/twin?role=${encodeURIComponent(targetRole)}`}
-              className="px-3.5 py-2 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-semibold transition-all no-underline shadow-xs flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold transition-all no-underline shadow-xs flex items-center gap-1.5"
             >
               <BrainCircuit className="w-3.5 h-3.5" />
               <span>Open Career Twin</span>
             </Link>
             <Link
               href="/career-intelligence/missions"
-              className="px-3.5 py-2 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#120D2B] text-[#120D2B] text-xs font-semibold transition-all no-underline shadow-2xs flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#000000] text-[#28252D] text-xs font-semibold transition-all no-underline shadow-2xs flex items-center gap-1.5"
             >
-              <Target className="w-3.5 h-3.5 text-[#2F5BFF]" />
+              <Target className="w-3.5 h-3.5 text-[#5F4A8B]" />
               <span>Career Missions</span>
             </Link>
             <Link
               href="/career-intelligence/passport"
-              className="px-3.5 py-2 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#120D2B] text-[#120D2B] text-xs font-semibold transition-all no-underline shadow-2xs flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#000000] text-[#28252D] text-xs font-semibold transition-all no-underline shadow-2xs flex items-center gap-1.5"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
               <span>Skill Passport</span>
@@ -631,92 +631,92 @@ export function CareerPathIntelligenceView() {
           </div>
         </div>
 
-        {/* ── Visual Career Progression Chain ── */}
-        <div className="pt-4 border-t border-[#E9E2FF] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        {/* â”€â”€ Visual Career Progression Chain â”€â”€ */}
+        <div className="pt-4 border-t border-[#E6E1EC] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
           {/* Node 1: Current Baseline */}
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F5F7FC] border border-[#CAD5EE] w-full sm:w-auto flex-1">
-            <div className="w-6 h-6 rounded-lg bg-[#120D2B] text-white flex items-center justify-center font-mono text-[10px] font-bold">
+          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F7F5F2] border border-[#CAD5EE] w-full sm:w-auto flex-1">
+            <div className="w-6 h-6 rounded-lg bg-[#5F4A8B] text-white flex items-center justify-center font-mono text-[10px] font-bold">
               01
             </div>
             <div className="min-w-0">
-              <span className="font-bold text-[#0B1535] block truncate">Current Role</span>
-              <span className="text-[10px] text-[#4A5578] font-mono block truncate">{profile.currentRole || "Emerging Specialist"}</span>
+              <span className="font-bold text-[#28252D] block truncate">Current Role</span>
+              <span className="text-[10px] text-[#575163] font-mono block truncate">{profile.currentRole || "Emerging Specialist"}</span>
             </div>
           </div>
 
           <DirectionalConnector direction="horizontal" variant="subtle" size="sm" className="hidden sm:flex" />
 
           {/* Node 2: Competency Gaps */}
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F5F7FC] border border-[#CAD5EE] w-full sm:w-auto flex-1">
+          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F7F5F2] border border-[#CAD5EE] w-full sm:w-auto flex-1">
             <div className="w-6 h-6 rounded-lg bg-amber-600 text-white flex items-center justify-center font-mono text-[10px] font-bold">
               02
             </div>
             <div className="min-w-0">
-              <span className="font-bold text-[#0B1535] block truncate">Identified Gaps</span>
-              <span className="text-[10px] text-[#4A5578] font-mono block truncate">{careerGaps.length} areas to close</span>
+              <span className="font-bold text-[#28252D] block truncate">Identified Gaps</span>
+              <span className="text-[10px] text-[#575163] font-mono block truncate">{careerGaps.length} areas to close</span>
             </div>
           </div>
 
           <DirectionalConnector direction="horizontal" variant="subtle" size="sm" className="hidden sm:flex" />
 
           {/* Node 3: Learning Curricula */}
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F5F7FC] border border-[#CAD5EE] w-full sm:w-auto flex-1">
-            <div className="w-6 h-6 rounded-lg bg-[#120D2B] text-white flex items-center justify-center font-mono text-[10px] font-bold">
+          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F7F5F2] border border-[#CAD5EE] w-full sm:w-auto flex-1">
+            <div className="w-6 h-6 rounded-lg bg-[#5F4A8B] text-white flex items-center justify-center font-mono text-[10px] font-bold">
               03
             </div>
             <div className="min-w-0">
-              <span className="font-bold text-[#0B1535] block truncate">Curated Learning</span>
-              <span className="text-[10px] text-[#4A5578] font-mono block truncate">Verified Courses</span>
+              <span className="font-bold text-[#28252D] block truncate">Curated Learning</span>
+              <span className="text-[10px] text-[#575163] font-mono block truncate">Verified Courses</span>
             </div>
           </div>
 
           <DirectionalConnector direction="horizontal" variant="subtle" size="sm" className="hidden sm:flex" />
 
           {/* Node 4: Capstone Projects */}
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F5F7FC] border border-[#CAD5EE] w-full sm:w-auto flex-1">
+          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F7F5F2] border border-[#CAD5EE] w-full sm:w-auto flex-1">
             <div className="w-6 h-6 rounded-lg bg-[#10B981] text-white flex items-center justify-center font-mono text-[10px] font-bold">
               04
             </div>
             <div className="min-w-0">
-              <span className="font-bold text-[#0B1535] block truncate">Capstone Proof</span>
-              <span className="text-[10px] text-[#4A5578] font-mono block truncate">{roadmap.length} Milestones</span>
+              <span className="font-bold text-[#28252D] block truncate">Capstone Proof</span>
+              <span className="text-[10px] text-[#575163] font-mono block truncate">{roadmap.length} Milestones</span>
             </div>
           </div>
 
           <DirectionalConnector direction="horizontal" variant="subtle" size="sm" className="hidden sm:flex" />
 
           {/* Node 5: Next Target Role */}
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 w-full sm:w-auto flex-1">
+          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6] w-full sm:w-auto flex-1">
             <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono text-[10px] font-bold">
               05
             </div>
             <div className="min-w-0">
               <span className="font-bold text-emerald-950 block truncate">Target Role</span>
-              <span className="text-[10px] text-emerald-700 font-mono block truncate">{targetRole}</span>
+              <span className="text-[10px] text-[#287A55] font-mono block truncate">{targetRole}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── SECTION 2: CAREER OVERVIEW DIAGNOSTIC SUMMARY ── */}
+      {/* â”€â”€ SECTION 2: CAREER OVERVIEW DIAGNOSTIC SUMMARY â”€â”€ */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs space-y-1">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-1">
           <span className="text-[10px] font-mono uppercase text-[#758196] block font-semibold">
             Target Goal
           </span>
-          <span className="text-sm font-bold text-[#120D2B] block truncate">
+          <span className="text-sm font-bold text-[#28252D] block truncate">
             {targetRole}
           </span>
-          <span className="text-[11px] text-[#4A5578] block truncate">
+          <span className="text-[11px] text-[#575163] block truncate">
             {profile.careerLevel || "Early Career"}
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs space-y-1">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-1">
           <span className="text-[10px] font-mono uppercase text-[#758196] block font-semibold">
             Baseline Position
           </span>
-          <span className="text-sm font-bold text-[#0B1535] block truncate">
+          <span className="text-sm font-bold text-[#28252D] block truncate">
             {profile.currentRole || "Emerging Specialist"}
           </span>
           <span className="text-[11px] text-[#10B981] block font-medium">
@@ -724,23 +724,23 @@ export function CareerPathIntelligenceView() {
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs space-y-1">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-1">
           <span className="text-[10px] font-mono uppercase text-[#758196] block font-semibold">
             Active Stage
           </span>
-          <span className="text-sm font-bold text-[#120D2B] block truncate">
-            Stage 02 • Core Skills
+          <span className="text-sm font-bold text-[#28252D] block truncate">
+            Stage 02 â€¢ Core Skills
           </span>
-          <span className="text-[11px] text-[#4A5578] block">
+          <span className="text-[11px] text-[#575163] block">
             In Progress
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs space-y-1">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-1">
           <span className="text-[10px] font-mono uppercase text-[#758196] block font-semibold">
             Milestones Tracked
           </span>
-          <span className="text-sm font-bold text-[#0B1535] block">
+          <span className="text-sm font-bold text-[#28252D] block">
             {completedMilestoneCount} of {totalMilestonesCount} Done
           </span>
           <span className="text-[11px] text-[#10B981] block font-medium">
@@ -748,62 +748,62 @@ export function CareerPathIntelligenceView() {
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs space-y-1">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-1">
           <span className="text-[10px] font-mono uppercase text-[#758196] block font-semibold">
             Study Velocity
           </span>
-          <span className="text-sm font-bold text-[#0B1535] block">
+          <span className="text-sm font-bold text-[#28252D] block">
             {weeklyHours} Hours / Week
           </span>
-          <span className="text-[11px] text-[#4A5578] block">
+          <span className="text-[11px] text-[#575163] block">
             {dailyTimeMinutes}m Daily Dedication
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs space-y-1">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-1">
           <span className="text-[10px] font-mono uppercase text-[#758196] block font-semibold">
             Next Milestone
           </span>
-          <span className="text-sm font-bold text-[#120D2B] block truncate">
+          <span className="text-sm font-bold text-[#28252D] block truncate">
             {careerGaps[0]?.targetSkill || "Docker"}
           </span>
-          <a href="#next-best-move" className="text-[11px] text-[#120D2B] hover:underline block font-semibold">
+          <a href="#next-best-move" className="text-[11px] text-[#28252D] hover:underline block font-semibold">
             Jump to Action &darr;
           </a>
         </div>
       </div>
 
-      {/* ── SECTION 3: STEPPED VISUAL TRAJECTORY MAP ── */}
-      <section className="bg-white rounded-2xl p-6 sm:p-7 border border-[#E9E2FF] shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 3: STEPPED VISUAL TRAJECTORY MAP â”€â”€ */}
+      <section className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-7 border border-[#E6E1EC] shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6E1EC]">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#120D2B] flex items-center gap-1.5 mb-1">
-              <Route size={14} className="text-[#120D2B]" />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#28252D] flex items-center gap-1.5 mb-1">
+              <Route size={14} className="text-[#28252D]" />
               Visual Trajectory Timeline
             </span>
-            <h2 className="text-xl font-bold text-[#0B1535] tracking-tight m-0">
+            <h2 className="text-xl font-bold text-[#28252D] tracking-tight m-0">
               {profile.currentRole || "Emerging Specialist"} &rarr; {targetRole}
             </h2>
-            <p className="text-xs text-[#4A5578] mt-0.5 m-0">
+            <p className="text-xs text-[#575163] mt-0.5 m-0">
               Structured sequence of milestones connecting current verified evidence to your target career qualification.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-[#F5F7FC] border border-[#E9E2FF] p-3 rounded-xl shrink-0">
+          <div className="flex items-center gap-3 bg-[#F7F5F2] border border-[#E6E1EC] p-3 rounded-xl shrink-0">
             <div>
               <span className="text-[10px] font-mono font-medium text-[#758196] uppercase block">
                 Evidence Score
               </span>
-              <span className="font-mono text-xl font-bold text-[#0B1535]">
+              <span className="font-mono text-xl font-bold text-[#28252D]">
                 {profile.careerReadiness || 64}%
               </span>
             </div>
-            <div className="h-7 w-px bg-[#E9E2FF]" />
+            <div className="h-7 w-px bg-[#E8DFF0]" />
             <div>
               <span className="text-[10px] font-mono font-medium text-[#758196] uppercase block">
                 Active Gap
               </span>
-              <span className="text-xs font-bold text-[#120D2B] truncate block max-w-[120px]">
+              <span className="text-xs font-bold text-[#28252D] truncate block max-w-[120px]">
                 {careerGaps[0]?.targetSkill || "Docker"} Verification
               </span>
             </div>
@@ -813,116 +813,113 @@ export function CareerPathIntelligenceView() {
         {/* Stepped Visual Path */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
           {/* Node 1: Current Baseline */}
-          <div className="p-4 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#10B981]">
                 01 &bull; Baseline
               </span>
               <CheckCircle2 size={14} className="text-[#10B981]" />
             </div>
-            <div className="font-bold text-xs text-[#0B1535]">
+            <div className="font-bold text-xs text-[#28252D]">
               {profile.currentRole || "Emerging Specialist"}
             </div>
-            <p className="text-[11px] text-[#4A5578] m-0">
+            <p className="text-[11px] text-[#575163] m-0">
               Verified foundations with {profile.skills.length} demonstrated skills.
             </p>
           </div>
 
           {/* Node 2: Skill Acceleration (Active Journey) */}
-          <div className="p-4 rounded-xl bg-[#E8EEFF] border-2 border-[#120D2B] space-y-1.5 shadow-2xs">
+          <div className="p-4 rounded-xl bg-[#E8EEFF] border-2 border-[#000000] space-y-1.5 shadow-2xs">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#120D2B]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#28252D]">
                 02 &bull; In Progress
               </span>
-              <span className="w-2 h-2 rounded-full bg-[#120D2B] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#5F4A8B] animate-pulse" />
             </div>
-            <div className="font-bold text-xs text-[#120D2B]">
+            <div className="font-bold text-xs text-[#28252D]">
               Skill Acceleration
             </div>
-            <p className="text-[11px] text-[#4A5578] m-0">
+            <p className="text-[11px] text-[#575163] m-0">
               Closing gap on {careerGaps[0]?.targetSkill || "Docker"} & packaging.
             </p>
           </div>
 
           {/* Node 3: Junior Benchmark */}
-          <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#758196]">
                 03 &bull; Bridge
               </span>
               <CircleDot size={14} className="text-[#758196]" />
             </div>
-            <div className="font-bold text-xs text-[#0B1535]">
+            <div className="font-bold text-xs text-[#28252D]">
               Associate {targetRole}
             </div>
-            <p className="text-[11px] text-[#4A5578] m-0">
+            <p className="text-[11px] text-[#575163] m-0">
               Demonstrable code & initial project evidence.
             </p>
           </div>
 
           {/* Node 4: Target Role */}
-          <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#120D2B]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#28252D]">
                 04 &bull; Target
               </span>
-              <Target size={14} className="text-[#120D2B]" />
+              <Target size={14} className="text-[#28252D]" />
             </div>
-            <div className="font-bold text-xs text-[#0B1535]">
+            <div className="font-bold text-xs text-[#28252D]">
               Full {targetRole}
             </div>
-            <p className="text-[11px] text-[#4A5578] m-0">
+            <p className="text-[11px] text-[#575163] m-0">
               Comprehensive role qualification benchmark.
             </p>
           </div>
 
           {/* Node 5: Horizon */}
-          <div className="p-4 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#758196]">
                 05 &bull; Horizon
               </span>
               <Sparkles size={14} className="text-[#758196]" />
             </div>
-            <div className="font-bold text-xs text-[#0B1535]">
+            <div className="font-bold text-xs text-[#28252D]">
               Senior / Lead Track
             </div>
-            <p className="text-[11px] text-[#4A5578] m-0">
+            <p className="text-[11px] text-[#575163] m-0">
               System architecture & technical direction.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ── SECTION 4: NEXT BEST ACTION (HERO PRIORITY CARD) ── */}
+      {/* â”€â”€ SECTION 4: NEXT BEST ACTION (HERO PRIORITY CARD) â”€â”€ */}
       <section
         id="next-best-move"
-        className="rounded-2xl p-6 sm:p-7 text-white shadow-md relative overflow-hidden border border-[#0A1F5C]"
-        style={{
-          background: "linear-gradient(135deg, #120D2B 0%, #0A1F5C 60%, #0B1D33 100%)",
-        }}
+        className="rounded-2xl p-6 sm:p-7 bg-[#F7F5F2] text-[#28252D] shadow-sm relative overflow-hidden border border-[#E6E1EC]"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-[#E8EEFF] border border-white/20">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#5F4A8B] text-[10px] font-mono font-bold uppercase tracking-wider text-white">
                 Next Best Action
               </span>
-              <span className="text-xs text-white/70 font-mono">
+              <span className="text-xs text-[#575163] font-mono">
                 Estimated Effort: ~4 Hours
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight m-0">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#28252D] tracking-tight m-0">
               Complete: {careerGaps[0]?.targetSkill || "Docker"} Fundamentals
             </h2>
-            <p className="text-xs sm:text-sm text-[#E8EEFF]/90 leading-relaxed font-normal m-0">
-              Your target <strong className="text-white">{targetRole}</strong> path requires containerized deployment skills. In our employer demand analysis, 78% of active job postings require Docker container packaging to verify production readiness.
+            <p className="text-xs sm:text-sm text-[#575163] leading-relaxed font-normal m-0">
+              Your target <strong className="text-[#28252D]">{targetRole}</strong> path requires containerized deployment skills. In our employer demand analysis, 78% of active job postings require Docker container packaging to verify production readiness.
             </p>
-            <div className="flex flex-wrap items-center gap-2 text-xs pt-1 text-white/80">
-              <span className="font-semibold text-white">Recommended Prerequisites:</span>
-              <span className="bg-white/10 px-2 py-0.5 rounded text-white text-[11px]">Command Line Basics</span>
-              <span className="bg-white/10 px-2 py-0.5 rounded text-white text-[11px]">Python / Scripting</span>
-              <span className="bg-white/10 px-2 py-0.5 rounded text-white text-[11px]">Git Version Control</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs pt-1 text-[#575163]">
+              <span className="font-semibold text-[#28252D]">Recommended Prerequisites:</span>
+              <span className="bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded text-[#28252D] text-[11px]">Command Line Basics</span>
+              <span className="bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded text-[#28252D] text-[11px]">Python / Scripting</span>
+              <span className="bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded text-[#28252D] text-[11px]">Git Version Control</span>
             </div>
           </div>
 
@@ -932,14 +929,14 @@ export function CareerPathIntelligenceView() {
                 const course = VERIFIED_FREE_COURSES.find((c) => c.skill === (careerGaps[0]?.targetSkill || "Docker")) || VERIFIED_FREE_COURSES[1];
                 setActiveCourseModal(course);
               }}
-              className="py-2.5 px-5 rounded-xl bg-white hover:bg-[#F5F7FC] text-[#120D2B] text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+              className="py-2.5 px-5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer border-none"
             >
               <BookOpen size={15} />
               Start Free Learning Track
             </button>
             <button
               onClick={() => setActiveQuizSkill(careerGaps[0]?.targetSkill || "Docker")}
-              className="py-2.5 px-5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              className="py-2.5 px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-[#28252D] text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <FileText size={14} />
               Already Know It? Take Quiz
@@ -948,23 +945,23 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 5: PROFILE DIAGNOSTIC & VERIFIED EVIDENCE ── */}
+      {/* â”€â”€ SECTION 5: PROFILE DIAGNOSTIC & VERIFIED EVIDENCE â”€â”€ */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left: Your Verified Profile (2 Columns) */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+        <div className="lg:col-span-2 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
             <div>
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#758196] block">
                 Evidence Diagnostics
               </span>
-              <h3 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
-                <Target size={16} className="text-[#120D2B]" />
+              <h3 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
+                <Target size={16} className="text-[#28252D]" />
                 Your Verified Career Profile
               </h3>
             </div>
             <button
               onClick={() => setIsEditGoalOpen(true)}
-              className="py-1 px-3 rounded-lg border border-[#E9E2FF] hover:bg-[#F5F7FC] text-[#120D2B] text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="py-1 px-3 rounded-lg border border-[#E6E1EC] hover:bg-[#F7F5F2] text-[#28252D] text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
               Update Goal
             </button>
@@ -973,19 +970,19 @@ export function CareerPathIntelligenceView() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
             <div>
               <span className="text-[#758196] block mb-0.5 text-[11px]">Current Stage</span>
-              <span className="font-bold text-[#0B1535] block truncate">
+              <span className="font-bold text-[#28252D] block truncate">
                 {profile.currentRole || "Student / Early Career"}
               </span>
             </div>
             <div>
               <span className="text-[#758196] block mb-0.5 text-[11px]">Primary Domain</span>
-              <span className="font-bold text-[#0B1535] block truncate capitalize">
+              <span className="font-bold text-[#28252D] block truncate capitalize">
                 {domain.replace("_", " ")}
               </span>
             </div>
             <div>
               <span className="text-[#758196] block mb-0.5 text-[11px]">Target Objective</span>
-              <span className="font-bold text-[#120D2B] block truncate">{targetRole}</span>
+              <span className="font-bold text-[#28252D] block truncate">{targetRole}</span>
             </div>
             <div>
               <span className="text-[#758196] block mb-0.5 text-[11px]">Profile Confidence</span>
@@ -996,10 +993,10 @@ export function CareerPathIntelligenceView() {
           </div>
 
           {/* Education & Experience Credentials */}
-          <div className="p-4 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] text-xs space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-xs space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-[#0B1535] flex items-center gap-1.5">
-                <GraduationCap size={14} className="text-[#120D2B]" />
+              <span className="font-bold text-[#28252D] flex items-center gap-1.5">
+                <GraduationCap size={14} className="text-[#28252D]" />
                 {profile.education?.[0]?.degree || "B.S. in Computer Science / AI"}
               </span>
               <button
@@ -1007,15 +1004,15 @@ export function CareerPathIntelligenceView() {
                   handleOpenEvidence(
                     profile.education?.[0]?.degree || "Education Credentials",
                     "Education",
-                    `Degree: ${profile.education?.[0]?.degree || "B.S. Artificial Intelligence"} • Institution: ${profile.education?.[0]?.institution || "Accredited University"}`
+                    `Degree: ${profile.education?.[0]?.degree || "B.S. Artificial Intelligence"} â€¢ Institution: ${profile.education?.[0]?.institution || "Accredited University"}`
                   )
                 }
-                className="text-[#120D2B] hover:underline text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                className="text-[#28252D] hover:underline text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
               >
                 View Evidence <ExternalLink size={11} />
               </button>
             </div>
-            <p className="text-[#4A5578] text-[11px] m-0">
+            <p className="text-[#575163] text-[11px] m-0">
               {profile.education?.[0]?.institution || "Institute of Technology"} &bull; GPA {profile.education?.[0]?.gpa || "3.85 / 4.0"}
             </p>
           </div>
@@ -1040,7 +1037,7 @@ export function CareerPathIntelligenceView() {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-[#FDE68A] bg-[#FEFBE8]/40">
+            <div className="p-3.5 rounded-xl border border-[#E6E1EC]/35 bg-[#FEFBE8]/40">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#9A6700] block mb-2">
                 In-Progress Competencies
               </span>
@@ -1048,7 +1045,7 @@ export function CareerPathIntelligenceView() {
                 {["Docker", "FastAPI Deployment", "Cloud Telemetry"].map((sk) => (
                   <span
                     key={sk}
-                    className="px-2 py-0.5 rounded bg-[#FEF08A]/70 text-[#9A6700] text-[11px] font-semibold border border-[#FDE68A]"
+                    className="px-2 py-0.5 rounded bg-[#FEF08A]/70 text-[#9A6700] text-[11px] font-semibold border border-[#E6E1EC]/35"
                   >
                     &uarr; {sk}
                   </span>
@@ -1059,16 +1056,16 @@ export function CareerPathIntelligenceView() {
         </div>
 
         {/* Right: Role Benchmark & Career Readiness Pillar */}
-        <div className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs flex flex-col justify-between space-y-4">
+        <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#758196] block">
                   Role Benchmark
                 </span>
-                <h3 className="text-base font-bold text-[#0B1535] m-0">Target Readiness</h3>
+                <h3 className="text-base font-bold text-[#28252D] m-0">Target Readiness</h3>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E8EEFF] text-[#120D2B] border border-[#E9E2FF]">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E8EEFF] text-[#28252D] border border-[#E6E1EC]">
                 {targetRole}
               </span>
             </div>
@@ -1076,18 +1073,18 @@ export function CareerPathIntelligenceView() {
             {/* Readiness Pillars */}
             <div className="space-y-3 mt-4 text-xs">
               {[
-                { label: "Technical Competence", val: 78, color: "bg-[#120D2B]" },
-                { label: "Hands-On Projects", val: 65, color: "bg-[#10B981]" },
-                { label: "Resume ATS Match", val: profile.atsScore || 82, color: "bg-[#120D2B]" },
+                { label: "Technical Competence", val: 78, color: "bg-[#5F4A8B]" },
+                { label: "Hands-On Projects", val: 65, color: "bg-[#287A55]" },
+                { label: "Resume ATS Match", val: profile.atsScore || 82, color: "bg-[#5F4A8B]" },
                 { label: "Interview Preparation", val: 58, color: "bg-[#9A6700]" },
-                { label: "Role Alignment", val: 84, color: "bg-[#0A1F5C]" },
+                { label: "Role Alignment", val: 84, color: "bg-[#49376F]" },
               ].map((item) => (
                 <div key={item.label}>
-                  <div className="flex justify-between text-[#4A5578] mb-1">
+                  <div className="flex justify-between text-[#575163] mb-1">
                     <span className="font-medium">{item.label}</span>
-                    <span className="font-bold text-[#0B1535]">{item.val}%</span>
+                    <span className="font-bold text-[#28252D]">{item.val}%</span>
                   </div>
-                  <div className="w-full bg-[#F5F7FC] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-[#F7F5F2] h-2 rounded-full overflow-hidden">
                     <div className={`${item.color} h-full rounded-full`} style={{ width: `${item.val}%` }} />
                   </div>
                 </div>
@@ -1096,29 +1093,29 @@ export function CareerPathIntelligenceView() {
           </div>
 
           {/* Ethical Grounding */}
-          <div className="p-3.5 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] text-[11px] text-[#4A5578] leading-relaxed">
-            <span className="font-bold text-[#120D2B] flex items-center gap-1 mb-0.5">
-              <ShieldCheck size={13} className="text-[#120D2B]" />
+          <div className="p-3.5 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[11px] text-[#575163] leading-relaxed">
+            <span className="font-bold text-[#28252D] flex items-center gap-1 mb-0.5">
+              <ShieldCheck size={13} className="text-[#28252D]" />
               Ethical Grounding:
             </span>
-            Hyrevix measures demonstrable progress and verified qualifications. It does not fabricate guarantees or promise job placement.
+            Hirevix. measures demonstrable progress and verified qualifications. It does not fabricate guarantees or promise job placement.
           </div>
         </div>
       </div>
 
-      {/* ── SECTION 6: STRUCTURED CAREER ROADMAP (DYNAMIC BY DOMAIN) ── */}
-      <section id="roadmap" className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 6: STRUCTURED CAREER ROADMAP (DYNAMIC BY DOMAIN) â”€â”€ */}
+      <section id="roadmap" className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E6E1EC]">
           <div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#120D2B] block">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#28252D] block">
               Ordered Curricula
             </span>
-            <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
-              <Route size={16} className="text-[#120D2B]" />
+            <h2 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
+              <Route size={16} className="text-[#28252D]" />
               Structured Career Roadmap: {domain.toUpperCase().replace("_", " ")}
             </h2>
           </div>
-          <span className="text-xs text-[#4A5578]">
+          <span className="text-xs text-[#575163]">
             Select any stage below to inspect verified resources, exercises, and deliverables.
           </span>
         </div>
@@ -1136,8 +1133,8 @@ export function CareerPathIntelligenceView() {
                 onClick={() => setSelectedRoadmapStageId(stage.id)}
                 className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? "bg-[#E8EEFF] border-[#120D2B] ring-1 ring-[#120D2B] shadow-xs"
-                    : "bg-white border-[#E9E2FF] hover:border-[#E9E2FF] hover:bg-[#F5F7FC]"
+                    ? "bg-[#E8EEFF] border-[#000000] ring-1 ring-[#000000] shadow-xs"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC] hover:bg-[#F7F5F2]"
                 }`}
               >
                 <div>
@@ -1150,25 +1147,25 @@ export function CareerPathIntelligenceView() {
                         isCompleted
                           ? "bg-[#D1FADF] text-[#10B981]"
                           : isInProgress
-                          ? "bg-[#E8EEFF] text-[#120D2B] border border-[#E9E2FF]"
-                          : "bg-[#F5F7FC] text-[#4A5578]"
+                          ? "bg-[#E8EEFF] text-[#28252D] border border-[#E6E1EC]"
+                          : "bg-[#F7F5F2] text-[#575163]"
                       }`}
                     >
                       {stage.status}
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold text-[#0B1535] mb-1">{stage.name}</h3>
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-[#120D2B] block mb-2 font-semibold">
+                  <h3 className="text-sm font-bold text-[#28252D] mb-1">{stage.name}</h3>
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-[#28252D] block mb-2 font-semibold">
                     {stage.type}
                   </span>
-                  <p className="text-[11px] text-[#4A5578] line-clamp-2 leading-relaxed m-0">
+                  <p className="text-[11px] text-[#575163] line-clamp-2 leading-relaxed m-0">
                     {stage.description}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#E9E2FF] flex items-center justify-between text-xs">
+                <div className="mt-4 pt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs">
                   <span className="text-[#758196] text-[11px]">Readiness</span>
-                  <span className="font-bold text-[#0B1535]">{stage.readinessScore}%</span>
+                  <span className="font-bold text-[#28252D]">{stage.readinessScore}%</span>
                 </div>
               </div>
             );
@@ -1176,31 +1173,31 @@ export function CareerPathIntelligenceView() {
         </div>
 
         {/* Selected Stage Detail Panel */}
-        <div className="p-5 rounded-2xl bg-[#F5F7FC] border border-[#E9E2FF] text-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E9E2FF]">
+        <div className="p-5 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] text-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E6E1EC]">
             <div>
-              <span className="text-[10px] font-mono text-[#120D2B] font-bold block uppercase">
+              <span className="text-[10px] font-mono text-[#28252D] font-bold block uppercase">
                 Stage {selectedRoadmapStage.stageNumber} Overview
               </span>
-              <h3 className="text-base font-bold text-[#0B1535] m-0">
+              <h3 className="text-base font-bold text-[#28252D] m-0">
                 {selectedRoadmapStage.name}
               </h3>
             </div>
-            <span className="text-xs text-[#4A5578] italic">
+            <span className="text-xs text-[#575163] italic">
               {selectedRoadmapStage.evidenceBasis}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <span className="font-bold text-[#0B1535] block mb-1.5 flex items-center gap-1">
+              <span className="font-bold text-[#28252D] block mb-1.5 flex items-center gap-1">
                 <CheckCircle2 size={13} className="text-[#10B981]" /> Focus Competencies
               </span>
               <div className="flex flex-wrap gap-1">
                 {selectedRoadmapStage.skillsInFocus.map((s) => (
                   <span
                     key={s}
-                    className="px-2 py-0.5 rounded bg-white text-[#0B1535] border border-[#E9E2FF] text-[11px] font-semibold"
+                    className="px-2 py-0.5 rounded bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC] text-[11px] font-semibold"
                   >
                     {s}
                   </span>
@@ -1209,14 +1206,14 @@ export function CareerPathIntelligenceView() {
             </div>
 
             <div>
-              <span className="font-bold text-[#0B1535] block mb-1.5 flex items-center gap-1">
-                <BookOpen size={13} className="text-[#120D2B]" /> Recommended Free Resources
+              <span className="font-bold text-[#28252D] block mb-1.5 flex items-center gap-1">
+                <BookOpen size={13} className="text-[#28252D]" /> Recommended Free Resources
               </span>
               <div className="space-y-1">
                 {selectedRoadmapStage.recommendedCourses.map((c, i) => (
                   <div
                     key={i}
-                    className="p-2 rounded-lg bg-white border border-[#E9E2FF] font-medium text-[#0B1535]"
+                    className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] font-medium text-[#28252D]"
                   >
                     {c}
                   </div>
@@ -1225,14 +1222,14 @@ export function CareerPathIntelligenceView() {
             </div>
 
             <div>
-              <span className="font-bold text-[#0B1535] block mb-1.5 flex items-center gap-1">
-                <FolderGit2 size={13} className="text-[#120D2B]" /> Suggested Deliverable
+              <span className="font-bold text-[#28252D] block mb-1.5 flex items-center gap-1">
+                <FolderGit2 size={13} className="text-[#28252D]" /> Suggested Deliverable
               </span>
-              <div className="p-2 rounded-lg bg-white border border-[#E9E2FF] space-y-0.5">
-                <strong className="text-[#0B1535] block font-semibold text-xs">
+              <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] space-y-0.5">
+                <strong className="text-[#28252D] block font-semibold text-xs">
                   {selectedRoadmapStage.suggestedProjects[0]?.title}
                 </strong>
-                <p className="text-[11px] text-[#4A5578] m-0">
+                <p className="text-[11px] text-[#575163] m-0">
                   {selectedRoadmapStage.suggestedProjects[0]?.description}
                 </p>
               </div>
@@ -1240,8 +1237,8 @@ export function CareerPathIntelligenceView() {
           </div>
 
           {/* Interactive Milestone Completion Checklist for Selected Stage */}
-          <div className="pt-2 border-t border-[#E9E2FF]/70">
-            <span className="font-mono text-[11px] font-bold text-[#120D2B] uppercase block mb-2">
+          <div className="pt-2 border-t border-[#E6E1EC]/70">
+            <span className="font-mono text-[11px] font-bold text-[#28252D] uppercase block mb-2">
               Milestone Checklist &bull; Stage {selectedRoadmapStage.stageNumber}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1259,14 +1256,14 @@ export function CareerPathIntelligenceView() {
                     className={`p-2.5 rounded-xl border flex items-center gap-2.5 cursor-pointer transition-all ${
                       isChecked
                         ? "bg-[#ECFDF3] border-[#A6F4C5] text-[#10B981]"
-                        : "bg-white border-[#E9E2FF] text-[#0B1535] hover:bg-[#F5F7FC]"
+                        : "bg-[#FFFFFF] border-[#E6E1EC] text-[#28252D] hover:bg-[#F7F5F2]"
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
                         isChecked
                           ? "bg-[#10B981] border-[#10B981] text-white"
-                          : "border-[#E9E2FF] bg-white"
+                          : "border-[#E6E1EC] bg-[#FFFFFF]"
                       }`}
                     >
                       {isChecked && <Check size={11} />}
@@ -1282,29 +1279,29 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 7: WHAT IS HOLDING YOUR CAREER BACK? (SKILL GAP ANALYSIS) ── */}
-      <section className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 7: WHAT IS HOLDING YOUR CAREER BACK? (SKILL GAP ANALYSIS) â”€â”€ */}
+      <section className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E6E1EC]">
           <div>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#758196] block">
               Deficit Matrix
             </span>
-            <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
+            <h2 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
               <AlertTriangle size={16} className="text-[#9A6700]" />
               Skill Gap Analysis & Required Evidence
             </h2>
           </div>
 
           {/* Priority Filter Tabs */}
-          <div className="flex items-center gap-1 bg-[#F5F7FC] p-1 rounded-xl border border-[#E9E2FF]">
+          <div className="flex items-center gap-1 bg-[#F7F5F2] p-1 rounded-xl border border-[#E6E1EC]">
             {(["ALL", "DO NEXT", "DO SOON", "DO LATER"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveGapFilter(tab)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                   activeGapFilter === tab
-                    ? "bg-[#120D2B] text-white shadow-2xs"
-                    : "text-[#4A5578] hover:text-[#0B1535]"
+                    ? "bg-[#5F4A8B] text-white shadow-2xs"
+                    : "text-[#575163] hover:text-[#28252D]"
                 }`}
               >
                 {tab}
@@ -1317,7 +1314,7 @@ export function CareerPathIntelligenceView() {
           {filteredGaps.map((gap) => (
             <div
               key={gap.id}
-              className="p-4 rounded-xl border border-[#E9E2FF] bg-white hover:border-[#E9E2FF] transition-all flex flex-col justify-between space-y-3"
+              className="p-4 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] transition-all flex flex-col justify-between space-y-3"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -1329,22 +1326,22 @@ export function CareerPathIntelligenceView() {
                       gap.priority === "DO NEXT"
                         ? "bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA]"
                         : gap.priority === "DO SOON"
-                        ? "bg-[#FEFBE8] text-[#9A6700] border border-[#FDE68A]"
-                        : "bg-[#F5F7FC] text-[#4A5578] border border-[#E9E2FF]"
+                        ? "bg-[#FEFBE8] text-[#9A6700] border border-[#E6E1EC]/35"
+                        : "bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]"
                     }`}
                   >
                     {gap.priority}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-[#0B1535] mb-1">{gap.title}</h3>
-                <p className="text-xs text-[#4A5578] leading-relaxed mb-2 m-0">{gap.whyItMatters}</p>
-                <div className="p-2 rounded bg-[#F5F7FC] border border-[#E9E2FF] text-[11px] text-[#4A5578] font-mono">
+                <h3 className="text-sm font-bold text-[#28252D] mb-1">{gap.title}</h3>
+                <p className="text-xs text-[#575163] leading-relaxed mb-2 m-0">{gap.whyItMatters}</p>
+                <div className="p-2 rounded bg-[#F7F5F2] border border-[#E6E1EC] text-[11px] text-[#575163] font-mono">
                   <strong>Evidence: </strong>
                   {gap.evidence}
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between">
+              <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between">
                 <span className="text-[11px] text-[#758196]">
                   Est. effort: {gap.effortHours ? `${gap.effortHours}h` : "Self-paced"}
                 </span>
@@ -1352,7 +1349,7 @@ export function CareerPathIntelligenceView() {
                   {gap.targetSkill && (
                     <button
                       onClick={() => setActiveQuizSkill(gap.targetSkill!)}
-                      className="text-xs font-semibold text-[#4A5578] hover:text-[#0B1535]"
+                      className="text-xs font-semibold text-[#575163] hover:text-[#28252D]"
                     >
                       Quiz
                     </button>
@@ -1364,7 +1361,7 @@ export function CareerPathIntelligenceView() {
                         setActiveCourseModal(course);
                       }
                     }}
-                    className="text-xs font-bold text-[#120D2B] hover:text-[#0A1F5C] flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-[#28252D] hover:text-[#49376F] flex items-center gap-1 cursor-pointer"
                   >
                     {gap.actionCta} <ArrowRight size={12} />
                   </button>
@@ -1375,21 +1372,21 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 8: VERIFIED FREE LEARNING ENGINE (HYREVIX LEARN INTEGRATION) ── */}
-      <section id="learning-path" className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 8: VERIFIED FREE LEARNING ENGINE (Hirevix. LEARN INTEGRATION) â”€â”€ */}
+      <section id="learning-path" className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E6E1EC]">
           <div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#120D2B] block">
-              Hyrevix Learn Ecosystem
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#28252D] block">
+              Hirevix. Learn Ecosystem
             </span>
-            <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
-              <BookOpen size={16} className="text-[#120D2B]" />
+            <h2 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
+              <BookOpen size={16} className="text-[#28252D]" />
               Verified Free Learning Resources
             </h2>
           </div>
           <Link
             href="/learning"
-            className="text-xs font-bold text-[#120D2B] hover:underline flex items-center gap-1 no-underline"
+            className="text-xs font-bold text-[#28252D] hover:underline flex items-center gap-1 no-underline"
           >
             Explore Complete 35+ Catalog &rarr;
           </Link>
@@ -1399,42 +1396,42 @@ export function CareerPathIntelligenceView() {
           {VERIFIED_FREE_COURSES.slice(0, 6).map((course) => (
             <div
               key={course.id}
-              className="p-5 rounded-2xl border border-[#E9E2FF] bg-white hover:border-[#E9E2FF] transition-all flex flex-col justify-between space-y-4 shadow-2xs"
+              className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] transition-all flex flex-col justify-between space-y-4 shadow-2xs"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E8EEFF] text-[#120D2B] border border-[#E9E2FF]">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E8EEFF] text-[#28252D] border border-[#E6E1EC]">
                     {course.provider}
                   </span>
                   <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#ECFDF3] text-[#10B981] border border-[#D1FADF]">
                     {course.freeStatus}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#F5F7FC] text-[#4A5578] border border-[#E9E2FF]">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]">
                     {course.difficulty}
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-[#0B1535] leading-snug mb-1">
+                <h3 className="text-sm font-bold text-[#28252D] leading-snug mb-1">
                   {course.title}
                 </h3>
                 <div className="flex items-center gap-2 text-[11px] text-[#758196] mb-2 font-mono">
                   <span>{course.duration}</span> &bull; <span>{course.skill}</span>
                 </div>
-                <p className="text-xs text-[#4A5578] leading-relaxed line-clamp-2 m-0">
+                <p className="text-xs text-[#575163] leading-relaxed line-clamp-2 m-0">
                   {course.learningOutcomes[0]}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between gap-2">
                 <button
                   onClick={() => setActiveQuizSkill(course.skill)}
-                  className="text-xs font-bold text-[#4A5578] hover:text-[#0B1535] cursor-pointer"
+                  className="text-xs font-bold text-[#575163] hover:text-[#28252D] cursor-pointer"
                 >
                   Verify Quiz
                 </button>
                 <button
                   onClick={() => setActiveCourseModal(course)}
-                  className="py-1.5 px-3 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
+                  className="py-1.5 px-3 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
                 >
                   View Details <ArrowRight size={12} />
                 </button>
@@ -1444,19 +1441,19 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 9: PROOF-OF-WORK PROJECTS (LEARN &rarr; PRACTICE &rarr; BUILD) ── */}
-      <section className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 9: PROOF-OF-WORK PROJECTS (LEARN &rarr; PRACTICE &rarr; BUILD) â”€â”€ */}
+      <section className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E6E1EC]">
           <div>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#10B981] block">
               Verifiable Evidence
             </span>
-            <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
+            <h2 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
               <FolderGit2 size={16} className="text-[#10B981]" />
               Portfolio Projects: Prove Your Competence
             </h2>
           </div>
-          <span className="text-xs text-[#4A5578]">
+          <span className="text-xs text-[#575163]">
             Build production deliverables that directly satisfy employer qualifications.
           </span>
         </div>
@@ -1468,7 +1465,7 @@ export function CareerPathIntelligenceView() {
             return (
               <div
                 key={proj.id}
-                className="p-5 rounded-2xl border border-[#E9E2FF] bg-white hover:border-[#E9E2FF] transition-all flex flex-col justify-between space-y-4 shadow-2xs"
+                className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] transition-all flex flex-col justify-between space-y-4 shadow-2xs"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
@@ -1483,7 +1480,7 @@ export function CareerPathIntelligenceView() {
                           [proj.id]: e.target.value as any,
                         }))
                       }
-                      className="text-[11px] font-bold py-1 px-2.5 rounded-lg border border-[#E9E2FF] bg-[#F5F7FC] text-[#0B1535]"
+                      className="text-[11px] font-bold py-1 px-2.5 rounded-lg border border-[#E6E1EC] bg-[#F7F5F2] text-[#28252D]"
                     >
                       <option value="Planning">Planning</option>
                       <option value="Building">Building</option>
@@ -1491,8 +1488,8 @@ export function CareerPathIntelligenceView() {
                     </select>
                   </div>
 
-                  <h3 className="text-sm font-bold text-[#0B1535] mb-1">{proj.title}</h3>
-                  <p className="text-xs text-[#4A5578] leading-relaxed mb-3 m-0">
+                  <h3 className="text-sm font-bold text-[#28252D] mb-1">{proj.title}</h3>
+                  <p className="text-xs text-[#575163] leading-relaxed mb-3 m-0">
                     {proj.description}
                   </p>
 
@@ -1500,22 +1497,22 @@ export function CareerPathIntelligenceView() {
                     {proj.skillsRequired.map((sk) => (
                       <span
                         key={sk}
-                        className="px-2 py-0.5 rounded bg-[#E8EEFF] text-[#120D2B] text-[10px] font-bold border border-[#E9E2FF]"
+                        className="px-2 py-0.5 rounded bg-[#E8EEFF] text-[#28252D] text-[10px] font-bold border border-[#E6E1EC]"
                       >
                         {sk}
                       </span>
                     ))}
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] text-[11px] text-[#4A5578] space-y-1">
-                    <span className="font-bold text-[#120D2B] block text-[10px] uppercase tracking-wider font-mono">
+                  <div className="p-2.5 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[11px] text-[#575163] space-y-1">
+                    <span className="font-bold text-[#28252D] block text-[10px] uppercase tracking-wider font-mono">
                       Resume Bullet Output:
                     </span>
                     &ldquo;{proj.deliverables.resumeBulletPoint}&rdquo;
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between">
+                <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between">
                   <span className="text-[11px] text-[#758196]">
                     Deliverables: GitHub + Live Demo URL
                   </span>
@@ -1528,7 +1525,7 @@ export function CareerPathIntelligenceView() {
                     }}
                     className="py-1.5 px-3 rounded-lg bg-[#ECFDF3] text-[#10B981] hover:bg-[#D1FADF] text-xs font-bold border border-[#A6F4C5] transition-colors cursor-pointer"
                   >
-                    {status === "Completed" ? "✓ Verified on Profile" : "Mark as Completed"}
+                    {status === "Completed" ? "âœ“ Verified on Profile" : "Mark as Completed"}
                   </button>
                 </div>
               </div>
@@ -1537,17 +1534,17 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 10: JOB MARKET DEMAND & INTERVIEW SIMULATION ── */}
+      {/* â”€â”€ SECTION 10: JOB MARKET DEMAND & INTERVIEW SIMULATION â”€â”€ */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Card 1: Job Market Feedback */}
-        <div className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+        <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
             <div>
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#758196] block">
                 Employer Demand Scan
               </span>
-              <h3 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
-                <Briefcase size={16} className="text-[#120D2B]" />
+              <h3 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
+                <Briefcase size={16} className="text-[#28252D]" />
                 Job Market Intelligence
               </h3>
             </div>
@@ -1557,7 +1554,7 @@ export function CareerPathIntelligenceView() {
             </div>
           </div>
 
-          <p className="text-xs text-[#4A5578] leading-relaxed m-0">
+          <p className="text-xs text-[#575163] leading-relaxed m-0">
             Current live requisitions for <strong>{jobStats.role}</strong>. Employer frequency vs your verified skills:
           </p>
 
@@ -1565,7 +1562,7 @@ export function CareerPathIntelligenceView() {
             {jobStats.topSkills.map((sk) => (
               <div
                 key={sk.name}
-                className="flex items-center justify-between p-2 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] text-xs"
+                className="flex items-center justify-between p-2 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-xs"
               >
                 <div className="flex items-center gap-2">
                   <span
@@ -1577,7 +1574,7 @@ export function CareerPathIntelligenceView() {
                         : "bg-[#B42318]"
                     }`}
                   />
-                  <span className="font-semibold text-[#0B1535]">{sk.name}</span>
+                  <span className="font-semibold text-[#28252D]">{sk.name}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-[#758196] text-[11px]">
@@ -1593,9 +1590,9 @@ export function CareerPathIntelligenceView() {
                     }`}
                   >
                     {sk.userStatus === "verified"
-                      ? "✓ You Have It"
+                      ? "âœ“ You Have It"
                       : sk.userStatus === "developing"
-                      ? "↑ In Progress"
+                      ? "â†‘ In Progress"
                       : "Gap"}
                   </span>
                 </div>
@@ -1604,12 +1601,12 @@ export function CareerPathIntelligenceView() {
           </div>
 
           <div className="pt-2 flex items-center justify-between text-xs">
-            <span className="text-[#4A5578]">
-              Salary Benchmark: <strong className="text-[#0B1535]">{jobStats.commonSalaryRange}</strong>
+            <span className="text-[#575163]">
+              Salary Benchmark: <strong className="text-[#28252D]">{jobStats.commonSalaryRange}</strong>
             </span>
             <Link
               href="/jobs"
-              className="py-1.5 px-3 rounded-lg bg-[#120D2B] hover:bg-[#0A1F5C] text-white font-bold no-underline transition-all shadow-xs"
+              className="py-1.5 px-3 rounded-lg bg-[#5F4A8B] hover:bg-[#49376F] text-white font-bold no-underline transition-all shadow-xs"
             >
               Explore Live Roles &rarr;
             </Link>
@@ -1617,44 +1614,44 @@ export function CareerPathIntelligenceView() {
         </div>
 
         {/* Card 2: Interview Readiness */}
-        <div className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs flex flex-col justify-between space-y-4">
+        <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#120D2B] block">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#28252D] block">
                   Scenario Readiness
                 </span>
-                <h3 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
-                  <Brain size={16} className="text-[#120D2B]" />
+                <h3 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
+                  <Brain size={16} className="text-[#28252D]" />
                   Role-Specific Interview Prep
                 </h3>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E8EEFF] text-[#120D2B] border border-[#E9E2FF]">
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E8EEFF] text-[#28252D] border border-[#E6E1EC]">
                 58% Ready
               </span>
             </div>
 
             <div className="space-y-3 mt-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-1">
-                <span className="text-[10px] uppercase font-mono font-bold text-[#120D2B] block">
+              <div className="p-3.5 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1">
+                <span className="text-[10px] uppercase font-mono font-bold text-[#28252D] block">
                   Upcoming Technical Question
                 </span>
-                <p className="font-bold text-[#0B1535] leading-snug m-0">
+                <p className="font-bold text-[#28252D] leading-snug m-0">
                   &ldquo;Explain the difference between a Docker image layer and a running container. Why is layer caching critical in CI/CD?&rdquo;
                 </p>
-                <p className="text-[11px] text-[#4A5578] leading-relaxed m-0">
+                <p className="text-[11px] text-[#575163] leading-relaxed m-0">
                   Framework: Explain read-only UnionFS layers, Dockerfile instruction order, and volume mounts.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] space-y-1">
+              <div className="p-3.5 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1">
                 <span className="text-[10px] uppercase font-mono font-bold text-[#10B981] block">
                   STAR Behavioral Scenario
                 </span>
-                <p className="font-bold text-[#0B1535] leading-snug m-0">
+                <p className="font-bold text-[#28252D] leading-snug m-0">
                   &ldquo;Tell me about a time your machine learning model performed well on validation data but degraded in production.&rdquo;
                 </p>
-                <p className="text-[11px] text-[#4A5578] leading-relaxed m-0">
+                <p className="text-[11px] text-[#575163] leading-relaxed m-0">
                   Framework: Focus on diagnosing data leakage and implementing isolated cross-validation.
                 </p>
               </div>
@@ -1663,37 +1660,37 @@ export function CareerPathIntelligenceView() {
 
           <Link
             href="/interview"
-            className="w-full py-2.5 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-bold text-center no-underline transition-all shadow-xs flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold text-center no-underline transition-all shadow-xs flex items-center justify-center gap-1.5"
           >
             <Users size={14} /> Practice Mock Interview in AI Arena &rarr;
           </Link>
         </div>
       </div>
 
-      {/* ── SECTION 11: WEEKLY CAREER PLAN & DAILY HABIT ── */}
-      <section className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 11: WEEKLY CAREER PLAN & DAILY HABIT â”€â”€ */}
+      <section className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E6E1EC]">
           <div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#120D2B] block">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#28252D] block">
               Structured Execution
             </span>
-            <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
-              <Calendar size={16} className="text-[#120D2B]" />
+            <h2 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
+              <Calendar size={16} className="text-[#28252D]" />
               This Week&apos;s Focused Learning Plan
             </h2>
           </div>
 
           {/* Time dedication selector */}
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#4A5578] font-medium">Daily Dedication:</span>
+            <span className="text-[#575163] font-medium">Daily Dedication:</span>
             {[30, 45, 60, 120].map((mins) => (
               <button
                 key={mins}
                 onClick={() => setDailyTimeMinutes(mins)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                   dailyTimeMinutes === mins
-                    ? "bg-[#120D2B] text-white shadow-2xs"
-                    : "bg-[#F5F7FC] text-[#4A5578] hover:bg-[#E8EEFF]"
+                    ? "bg-[#5F4A8B] text-white shadow-2xs"
+                    : "bg-[#F7F5F2] text-[#575163] hover:bg-[#E8EEFF]"
                 }`}
               >
                 {mins >= 60 ? `${mins / 60}h/day` : `${mins}m/day`}
@@ -1709,15 +1706,15 @@ export function CareerPathIntelligenceView() {
               onClick={() => handleToggleTask(task.id)}
               className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
                 task.completed
-                  ? "bg-[#F5F7FC] border-[#E9E2FF] opacity-60 line-through text-[#758196]"
-                  : "bg-white border-[#E9E2FF] hover:border-[#E9E2FF] shadow-2xs text-[#0B1535]"
+                  ? "bg-[#F7F5F2] border-[#E6E1EC] opacity-60 line-through text-[#758196]"
+                  : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC] shadow-2xs text-[#28252D]"
               }`}
             >
               <div
                 className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
                   task.completed
                     ? "bg-[#10B981] border-[#10B981] text-white"
-                    : "border-[#E9E2FF] bg-white"
+                    : "border-[#E6E1EC] bg-[#FFFFFF]"
                 }`}
               >
                 {task.completed && <Check size={12} />}
@@ -1725,7 +1722,7 @@ export function CareerPathIntelligenceView() {
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] font-mono font-bold text-[#120D2B] uppercase">
+                  <span className="text-[10px] font-mono font-bold text-[#28252D] uppercase">
                     {task.day} &bull; {task.type}
                   </span>
                   <span className="text-[10px] text-[#758196]">{task.durationMinutes} min</span>
@@ -1737,14 +1734,14 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 12: CAREER READINESS & EVIDENCE CHECKLIST ── */}
-      <section className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 12: CAREER READINESS & EVIDENCE CHECKLIST â”€â”€ */}
+      <section className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
           <div>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#758196] block">
               Readiness Check
             </span>
-            <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
+            <h2 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
               <ShieldCheck size={16} className="text-[#10B981]" />
               Career Readiness & Evidence Checklist
             </h2>
@@ -1799,15 +1796,15 @@ export function CareerPathIntelligenceView() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-3.5 rounded-xl border border-[#E9E2FF] bg-[#F5F7FC] flex flex-col justify-between space-y-2"
+              className="p-3.5 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] flex flex-col justify-between space-y-2"
             >
               <div>
-                <span className="font-bold text-[#0B1535] block">{item.title}</span>
-                <p className="text-[11px] text-[#4A5578] m-0 leading-relaxed mt-0.5">{item.desc}</p>
+                <span className="font-bold text-[#28252D] block">{item.title}</span>
+                <p className="text-[11px] text-[#575163] m-0 leading-relaxed mt-0.5">{item.desc}</p>
               </div>
-              <div className="pt-2 border-t border-[#E9E2FF] flex items-center justify-between">
+              <div className="pt-2 border-t border-[#E6E1EC] flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold text-[#10B981]">{item.status}</span>
-                <Link href={item.href} className="text-xs font-bold text-[#120D2B] hover:underline no-underline">
+                <Link href={item.href} className="text-xs font-bold text-[#28252D] hover:underline no-underline">
                   {item.cta} &rarr;
                 </Link>
               </div>
@@ -1816,19 +1813,19 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── SECTION 13: ADJACENT ALTERNATIVE CAREER PATHS ── */}
-      <section className="bg-white rounded-2xl border border-[#E9E2FF] p-6 shadow-xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+      {/* â”€â”€ SECTION 13: ADJACENT ALTERNATIVE CAREER PATHS â”€â”€ */}
+      <section className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 shadow-xs space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
           <div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#120D2B] block">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#28252D] block">
               Adjacent Trajectories
             </span>
-            <h2 className="text-base font-bold text-[#0B1535] flex items-center gap-2 m-0">
-              <Compass size={16} className="text-[#120D2B]" />
+            <h2 className="text-base font-bold text-[#28252D] flex items-center gap-2 m-0">
+              <Compass size={16} className="text-[#28252D]" />
               Explore Alternative Career Directions
             </h2>
           </div>
-          <span className="text-xs text-[#4A5578]">
+          <span className="text-xs text-[#575163]">
             Click any path to switch trajectory and recalibrate recommendations.
           </span>
         </div>
@@ -1848,14 +1845,14 @@ export function CareerPathIntelligenceView() {
               }}
               className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                 targetRole === alt.role
-                  ? "bg-[#E8EEFF] border-[#120D2B] ring-1 ring-[#120D2B]"
-                  : "bg-white border-[#E9E2FF] hover:border-[#E9E2FF] hover:bg-[#F5F7FC]"
+                  ? "bg-[#E8EEFF] border-[#000000] ring-1 ring-[#000000]"
+                  : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC] hover:bg-[#F7F5F2]"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-bold text-[#0B1535] truncate">{alt.role}</span>
+                <span className="text-xs font-bold text-[#28252D] truncate">{alt.role}</span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-[#4A5578]">
+              <div className="flex items-center justify-between text-[11px] text-[#575163]">
                 <span className="text-[#10B981] font-bold">{alt.match} Match</span>
                 <span>{alt.delta}</span>
               </div>
@@ -1864,7 +1861,7 @@ export function CareerPathIntelligenceView() {
         </div>
       </section>
 
-      {/* ── MODALS & DRAWERS ── */}
+      {/* â”€â”€ MODALS & DRAWERS â”€â”€ */}
       <EvidenceDrawer
         isOpen={Boolean(evidenceModalItem)}
         onClose={() => setEvidenceModalItem(null)}

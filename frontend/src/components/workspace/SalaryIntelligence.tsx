@@ -60,8 +60,8 @@ export function SalaryIntelligence() {
       {/* Overview Ribbon */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/[0.04]">
         <div>
-          <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-1.5 inline-flex items-center gap-1.5 bg-violet-500/10 text-violet-300 border border-violet-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
+          <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mb-1.5 inline-flex items-center gap-1.5 bg-sage-500/10 text-forest-300 border border-sage-500/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-sage-400" />
             Sample Benchmark Model (Indicative)
           </span>
           <h1 className="font-display font-black text-3xl text-white mb-2 leading-none">Salary Intelligence</h1>
@@ -70,8 +70,8 @@ export function SalaryIntelligence() {
       </div>
 
       {/* Honest Sample Model Disclaimer */}
-      <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-violet-500/20 bg-violet-500/05 text-[11px] text-violet-200/90">
-        <Sparkles size={15} className="shrink-0 text-violet-400" />
+      <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-sage-500/20 bg-sage-500/05 text-[11px] text-forest-200/90">
+        <Sparkles size={15} className="shrink-0 text-forest-400" />
         <span>
           <strong className="font-semibold text-white">Sample Benchmark Model:</strong> Percentiles and skill premiums shown are computed benchmark estimates. Actual offers depend on candidate interview tier and company band.
         </span>
@@ -79,15 +79,15 @@ export function SalaryIntelligence() {
 
       {/* Salary Overview cards */}
       <div className="grid sm:grid-cols-3 gap-5">
-        <div className="card-glass rounded-2xl p-5 border border-white/[0.05] bg-[#120D2B]/35">
+        <div className="card-glass rounded-2xl p-5 border border-white/[0.05] bg-[#000000]/35">
           <span className="text-[10px] text-text-muted font-mono uppercase tracking-wider block mb-1">Current Base</span>
           <h3 className="text-2xl font-display font-black text-white">{formattedBase}</h3>
         </div>
-        <div className="card-glass rounded-2xl p-5 border border-white/[0.05] bg-[#120D2B]/35">
+        <div className="card-glass rounded-2xl p-5 border border-white/[0.05] bg-[#000000]/35">
           <span className="text-[10px] text-text-muted font-mono uppercase tracking-wider block mb-1">Market Standard</span>
           <h3 className="text-2xl font-display font-black text-sky-400">{formattedExpected}</h3>
         </div>
-        <div className="card-glass rounded-2xl p-5 border border-white/[0.05] bg-[#120D2B]/35 relative overflow-hidden">
+        <div className="card-glass rounded-2xl p-5 border border-white/[0.05] bg-[#000000]/35 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-[radial-gradient(circle,rgba(196,72,110,0.1)_0%,transparent_70%)] blur-[20px]" />
           <span className="text-[10px] text-burgundy-light font-mono uppercase tracking-wider block mb-1 flex items-center gap-1">
             <Sparkles size={11} className="animate-pulse" />
@@ -107,8 +107,8 @@ export function SalaryIntelligence() {
             <AreaChart data={chartData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="salaryGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3D66A8" stopOpacity={0.35} />
-                  <stop offset="100%" stopColor="#3D66A8" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#5F4A8B" stopOpacity={0.35} />
+                  <stop offset="100%" stopColor="#5F4A8B" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <XAxis dataKey="year" tick={{ fill: "#6E6E78", fontSize: 10 }} axisLine={false} tickLine={false} />
@@ -119,11 +119,11 @@ export function SalaryIntelligence() {
                 tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`}
               />
               <Tooltip
-                contentStyle={{ background: "#120D2B", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 12, fontSize: 11 }}
+                contentStyle={{ background: "#000000", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 12, fontSize: 11 }}
                 formatter={(val: number) => [`₹${(val / 100000).toFixed(1)} LPA`, ""]}
               />
               <Area type="monotone" dataKey="market" stroke="rgba(255,255,255,0.2)" strokeWidth={1.5} fill="none" />
-              <Area type="monotone" dataKey="optimized" stroke="#3D66A8" strokeWidth={2.5} fill="url(#salaryGrad)" />
+              <Area type="monotone" dataKey="optimized" stroke="#5F4A8B" strokeWidth={2.5} fill="url(#salaryGrad)" />
             </AreaChart>
           </ResponsiveContainer>
         </div>

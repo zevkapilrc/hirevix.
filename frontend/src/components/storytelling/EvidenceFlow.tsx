@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -43,7 +43,7 @@ const DEFAULT_NODES: EvidenceNode[] = [
       metrics: "38% p99 latency cut, JSONB indexes",
     },
     assessment: {
-      name: "Hyrevix System DB Audit",
+      name: "Hirevix. System DB Audit",
       score: "94th percentile",
       date: "Oct 2026",
     },
@@ -88,15 +88,15 @@ export function EvidenceFlow({
 }: EvidenceFlowProps) {
   return (
     <div
-      className={`w-full bg-white rounded-3xl border border-[#E5EAF1] p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(16,40,68,0.04)] text-left ${className}`}
+      className={`w-full bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(16,40,68,0.04)] text-left ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-6 border-b border-[#E5EAF1]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-6 border-b border-[#E6E1EC]">
         <div className="max-w-xl space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#17143F] bg-[#FAF8FF] px-2.5 py-1 rounded-full">
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#17143F] bg-[#FFFFFF] px-2.5 py-1 rounded-full">
             <ShieldCheck className="w-3.5 h-3.5 text-[#17143F]" />
             <span>Proof-of-Skill Passport</span>
           </div>
-          <h3 className="font-bold text-2xl sm:text-3xl text-[#172B45] tracking-tight m-0">
+          <h3 className="font-bold text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
             {title}
           </h3>
           <p className="text-sm text-[#536174] leading-relaxed m-0">
@@ -107,7 +107,7 @@ export function EvidenceFlow({
         {showAction && (
           <Link
             href="/career-intelligence/passport"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-semibold no-underline shadow-xs shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#28252D] text-white text-xs font-semibold no-underline shadow-xs shrink-0 transition-colors"
           >
             <span>Open Skill Passport</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -120,17 +120,17 @@ export function EvidenceFlow({
         {nodes.map((node, idx) => (
           <div
             key={idx}
-            className="p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E5EAF1] space-y-4"
+            className="p-5 sm:p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-4"
           >
             {/* 4-Stage Horizontal Pipeline (Stack on Mobile) */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center relative">
               
               {/* STAGE 1: SKILL CLAIM */}
-              <div className="p-3.5 rounded-xl bg-white border border-[#E5EAF1] text-left">
+              <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-left">
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#758196]">
                   01. Skill Claim
                 </span>
-                <div className="font-bold text-xs sm:text-sm text-[#172B45] mt-1">
+                <div className="font-bold text-xs sm:text-sm text-[#28252D] mt-1">
                   {node.skill}
                 </div>
                 <div className="text-[11px] text-[#536174] mt-0.5">
@@ -139,12 +139,12 @@ export function EvidenceFlow({
               </div>
 
               {/* STAGE 2: PRODUCTION PROJECT */}
-              <div className="p-3.5 rounded-xl bg-white border border-[#E5EAF1] text-left">
+              <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-left">
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#17143F] flex items-center gap-1">
                   <FolderGit2 className="w-3 h-3 text-[#17143F]" />
                   <span>02. Real Project</span>
                 </span>
-                <div className="font-bold text-xs sm:text-sm text-[#172B45] mt-1 truncate">
+                <div className="font-bold text-xs sm:text-sm text-[#28252D] mt-1 truncate">
                   {node.project.title}
                 </div>
                 <div className="font-mono text-[10px] text-[#536174] mt-0.5 truncate">
@@ -153,12 +153,12 @@ export function EvidenceFlow({
               </div>
 
               {/* STAGE 3: ASSESSMENT EVALUATION */}
-              <div className="p-3.5 rounded-xl bg-white border border-[#E5EAF1] text-left">
+              <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-left">
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#125955] flex items-center gap-1">
                   <Award className="w-3 h-3 text-[#125955]" />
                   <span>03. Assessment</span>
                 </span>
-                <div className="font-bold text-xs sm:text-sm text-[#172B45] mt-1 truncate">
+                <div className="font-bold text-xs sm:text-sm text-[#28252D] mt-1 truncate">
                   {node.assessment.name}
                 </div>
                 <div className="font-mono text-[10px] text-[#18794E] font-semibold mt-0.5">
@@ -172,7 +172,7 @@ export function EvidenceFlow({
                   <CheckCircle2 className="w-3 h-3 text-[#18794E]" />
                   <span>04. Passport Proof</span>
                 </span>
-                <div className="font-bold text-xs sm:text-sm text-[#172B45] mt-1">
+                <div className="font-bold text-xs sm:text-sm text-[#28252D] mt-1">
                   {node.evidenceRecord.trustLevel}
                 </div>
                 <div className="font-mono text-[10px] text-[#536174] mt-0.5">

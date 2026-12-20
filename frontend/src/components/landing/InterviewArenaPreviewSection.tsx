@@ -163,24 +163,24 @@ export default function InterviewArenaPreviewSection() {
   }, [isPlayingAudio]);
 
   return (
-    <section className="py-20 lg:py-24 bg-[#F5F1E9] border-b border-[#E7E3F5] select-none">
+    <section className="py-20 lg:py-24 bg-[#F5F1E9] border-b border-[#E6E1EC] select-none">
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* ── TOP SECTION HEADER ── */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF8FF] border border-[#E7E3F5]/30 text-[#6B6585] text-xs font-mono font-bold uppercase tracking-wider mb-3.5 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#6B6585] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC]/30 text-[#7E778B] text-xs font-mono font-bold uppercase tracking-wider mb-3.5 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#575163] animate-pulse" />
             <span>AI Mock Interview Simulator</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight text-[#1B1535] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight text-[#28252D] leading-[1.12] mb-4">
             Practice under real hiring pressure.{" "}
-            <span className="text-[#17143F]">
+            <span className="text-[#28252D]">
               Instant AI grading.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-[#6B6585] leading-relaxed font-normal max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-[#7E778B] leading-relaxed font-normal max-w-2xl mx-auto">
             No cookie-cutter question lists. Adaptive AI interviewers probe your exact resume claims, test architecture trade-offs, and score your spoken delivery in real time.
           </p>
 
@@ -198,11 +198,11 @@ export default function InterviewArenaPreviewSection() {
                   }}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
                     isSelected
-                      ? "bg-[#6941F5] text-[#FFFCF7] border-[#6941F5] shadow-sm"
-                      : "bg-[#FFFCF7] text-[#6B6585] border-[#E7E3F5] hover:border-[#6941F5]/40 hover:text-[#1B1535]"
+                      ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-sm"
+                      : "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] hover:border-[#5F4A8B]/40 hover:text-[#28252D]"
                   }`}
                 >
-                  <span className={`font-mono text-[11px] mr-1.5 ${isSelected ? "text-[#FAF8FF]" : "text-[#6B6585]"}`}>
+                  <span className={`font-mono text-[11px] mr-1.5 ${isSelected ? "text-[#F7F5F2]" : "text-[#7E778B]"}`}>
                     {track.company}:
                   </span>
                   <span>{track.name.split(" ")[0]} {track.name.split(" ")[1]}</span>
@@ -213,29 +213,29 @@ export default function InterviewArenaPreviewSection() {
         </div>
 
         {/* ── MASTER SIMULATION SUITE CARD (Clean & Premium) ── */}
-        <div className="max-w-5xl mx-auto bg-[#FFFCF7] rounded-3xl border border-[#E7E3F5] shadow-sm overflow-hidden text-left">
+        <div className="max-w-5xl mx-auto bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] shadow-sm overflow-hidden text-left">
           
           {/* Top Telemetry Bar */}
-          <div className="flex flex-wrap items-center justify-between px-6 py-3.5 border-b border-[#E7E3F5] bg-[#EEE9E0] text-xs font-mono">
+          <div className="flex flex-wrap items-center justify-between px-6 py-3.5 border-b border-[#E6E1EC] bg-[#F7F5F2] text-xs font-mono">
             <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5 text-[#17143F] font-bold">
-                <span className="w-2 h-2 rounded-full bg-[#6B6585] animate-pulse" />
+              <span className="flex items-center gap-1.5 text-[#28252D] font-bold">
+                <span className="w-2 h-2 rounded-full bg-[#575163] animate-pulse" />
                 <span>INTERVIEW IN PROGRESS</span>
               </span>
-              <span className="text-[#E7E3F5] hidden sm:inline">•</span>
-              <span className="text-[#6B6585] hidden sm:inline">Track: {activeTrack.company}</span>
-              <span className="px-2 py-0.5 rounded bg-[#FAF8FF] text-[#6B6585] text-[10px] font-bold border border-[#E7E3F5]/30">
+              <span className="text-[#E6E1EC] hidden sm:inline">•</span>
+              <span className="text-[#7E778B] hidden sm:inline">Track: {activeTrack.company}</span>
+              <span className="px-2 py-0.5 rounded bg-[#FFFFFF] text-[#7E778B] text-[10px] font-bold border border-[#E6E1EC]/30">
                 {activeTrack.difficulty}
               </span>
             </div>
 
             <div className="flex items-center gap-3 sm:gap-4 mt-2 sm:mt-0">
-              <span className="flex items-center gap-1.5 text-[#D97706] font-bold">
+              <span className="flex items-center gap-1.5 text-[#5F4A8B] font-bold">
                 <Clock size={13} />
                 <span>08:42 / 20:00</span>
               </span>
-              <span className="text-[#E7E3F5]">|</span>
-              <span className="text-[#6B6585] font-semibold">
+              <span className="text-[#E6E1EC]">|</span>
+              <span className="text-[#7E778B] font-semibold">
                 Round 3 of 5
               </span>
             </div>
@@ -245,20 +245,20 @@ export default function InterviewArenaPreviewSection() {
           <div className="p-6 sm:p-8 space-y-6">
             
             {/* 1. Interviewer Question Station */}
-            <div className="p-5 rounded-2xl bg-[#EEE9E0] border border-[#E7E3F5] space-y-3">
+            <div className="p-5 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-3">
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] text-[#17143F] font-black text-xs font-mono flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] font-black text-xs font-mono flex items-center justify-center">
                     {activeTrack.interviewer.avatar}
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#1B1535] flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-[#28252D] flex items-center gap-1.5">
                       <span>{activeTrack.interviewer.name}</span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#FAF8FF] text-[#6B6585] font-semibold border border-[#E7E3F5]/30">
+                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#FFFFFF] text-[#7E778B] font-semibold border border-[#E6E1EC]/30">
                         Bar Raiser
                       </span>
                     </div>
-                    <div className="text-[11px] text-[#6B6585] font-mono">
+                    <div className="text-[11px] text-[#7E778B] font-mono">
                       {activeTrack.interviewer.role}
                     </div>
                   </div>
@@ -268,10 +268,10 @@ export default function InterviewArenaPreviewSection() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setIsPlayingAudio(!isPlayingAudio)}
-                    className="px-2.5 py-1 rounded-lg bg-[#FFFCF7] border border-[#E7E3F5] hover:border-[#6941F5]/30 text-[#1B1535] transition-colors cursor-pointer flex items-center gap-1.5 text-[11px] font-mono shadow-xs"
+                    className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/30 text-[#28252D] transition-colors cursor-pointer flex items-center gap-1.5 text-[11px] font-mono shadow-xs"
                     title={isPlayingAudio ? "Mute Audio" : "Play Audio"}
                   >
-                    {isPlayingAudio ? <Volume2 size={13} className="text-[#17143F]" /> : <VolumeX size={13} />}
+                    {isPlayingAudio ? <Volume2 size={13} className="text-[#28252D]" /> : <VolumeX size={13} />}
                     <span className="font-semibold">{isPlayingAudio ? "Speaking" : "Muted"}</span>
                   </button>
 
@@ -281,10 +281,10 @@ export default function InterviewArenaPreviewSection() {
                         key={i}
                         className={`flex-1 rounded-full transition-all duration-150 ${
                           i % 3 === 0
-                            ? "bg-[#6941F5]"
+                            ? "bg-[#5F4A8B]"
                             : i % 3 === 1
-                            ? "bg-[#6B6585]"
-                            : "bg-[#E7E3F5]"
+                            ? "bg-[#575163]"
+                            : "bg-[#E8DFF0]"
                         }`}
                         style={{ height: isPlayingAudio ? `${h}%` : "15%" }}
                       />
@@ -295,22 +295,22 @@ export default function InterviewArenaPreviewSection() {
 
               {/* Question Text */}
               <div className="pt-1">
-                <p className="text-sm sm:text-base font-semibold text-[#1B1535] leading-relaxed m-0 italic">
+                <p className="text-sm sm:text-base font-semibold text-[#28252D] leading-relaxed m-0 italic">
                   &ldquo;{showFollowUp ? activeTrack.followUp : activeTrack.question}&rdquo;
                 </p>
               </div>
 
               {/* Action Buttons Inside Question Card */}
-              <div className="flex items-center justify-between pt-2 border-t border-[#E7E3F5] text-xs">
+              <div className="flex items-center justify-between pt-2 border-t border-[#E6E1EC] text-xs">
                 <button
                   onClick={() => setShowFollowUp(!showFollowUp)}
-                  className="text-xs font-mono font-bold text-[#17143F] hover:text-[#1B1535] flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                  className="text-xs font-mono font-bold text-[#28252D] hover:text-[#28252D] flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
                 >
                   <RotateCcw size={12} />
                   <span>{showFollowUp ? "Show Initial Question" : "Trigger Hard Follow-up Probe"}</span>
                 </button>
 
-                <span className="text-[11px] font-mono text-[#6B6585]">
+                <span className="text-[11px] font-mono text-[#7E778B]">
                   Target Competency: Architecture Tradeoffs
                 </span>
               </div>
@@ -322,99 +322,99 @@ export default function InterviewArenaPreviewSection() {
               {/* Left Column (7 Cols): Candidate Spoken Response Transcript */}
               <div className="lg:col-span-7 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="text-xs font-mono uppercase tracking-wider font-bold text-[#6B6585] flex items-center gap-1.5">
+                  <div className="text-xs font-mono uppercase tracking-wider font-bold text-[#7E778B] flex items-center gap-1.5">
                     <Mic size={13} className="text-[#16A34A]" />
                     <span>Candidate Live Speech Stream (STAR Rubric):</span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#16A34A] font-bold bg-[#FAF8FF] px-2 py-0.5 rounded border border-[#E7E3F5]/30">
+                  <span className="text-[10px] font-mono text-[#16A34A] font-bold bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E6E1EC]/30">
                     {activeTrack.metrics.pacingWpm} WPM · Optimal Pacing
                   </span>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#EEE9E0] border border-[#E7E3F5] text-xs sm:text-[13px] leading-relaxed space-y-3 font-mono">
+                <div className="p-5 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] text-xs sm:text-[13px] leading-relaxed space-y-3 font-mono">
                   <p className="m-0">
-                    <span className="px-1.5 py-0.5 rounded bg-[#E7E3F5] text-[#D97706] font-bold text-[10px] mr-1 border border-[#B39A72]/30">
+                    <span className="px-1.5 py-0.5 rounded bg-[#E8DFF0] text-[#5F4A8B] font-bold text-[10px] mr-1 border border-[#B39A72]/30">
                       Situation &amp; Constraint
                     </span>
-                    <span className="text-[#1B1535]">{activeTrack.candidateResponse.situation}</span>
+                    <span className="text-[#28252D]">{activeTrack.candidateResponse.situation}</span>
                   </p>
                   <p className="m-0">
-                    <span className="px-1.5 py-0.5 rounded bg-[#E5DED3] text-[#17143F] font-bold text-[10px] mr-1 border border-[#E7E3F5]">
+                    <span className="px-1.5 py-0.5 rounded bg-[#E5DED3] text-[#28252D] font-bold text-[10px] mr-1 border border-[#E6E1EC]">
                       Architecture Action
                     </span>
-                    <span className="text-[#1B1535]">{activeTrack.candidateResponse.action}</span>
+                    <span className="text-[#28252D]">{activeTrack.candidateResponse.action}</span>
                   </p>
                   <p className="m-0">
-                    <span className="px-1.5 py-0.5 rounded bg-[#FAF8FF] text-[#16A34A] font-bold text-[10px] mr-1 border border-[#E7E3F5]/30">
+                    <span className="px-1.5 py-0.5 rounded bg-[#FFFFFF] text-[#16A34A] font-bold text-[10px] mr-1 border border-[#E6E1EC]/30">
                       Quantified Result
                     </span>
-                    <span className="text-[#1B1535] font-semibold">{activeTrack.candidateResponse.result}</span>
+                    <span className="text-[#28252D] font-semibold">{activeTrack.candidateResponse.result}</span>
                   </p>
                 </div>
               </div>
 
-              {/* Right Column (5 Cols): Live AI STAR Evaluation Telemetry (Surface Inverse Deluxe) */}
+              {/* Right Column (5 Cols): Live AI STAR Evaluation Telemetry */}
               <div
-                className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#1B1535] border border-[#6941F5] shadow-[0_12px_32px_rgba(37,35,38,0.25)] space-y-4 text-[#FFFCF7] relative overflow-hidden"
+                className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] shadow-sm space-y-4 text-[#28252D] relative overflow-hidden"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-white/10 relative z-10">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC] relative z-10">
                   <div className="flex items-center gap-2">
-                    <Award size={16} className="text-[#B39A72]" />
-                    <span className="text-xs font-bold uppercase font-mono tracking-wider text-[#FFFCF7]">
+                    <Award size={16} className="text-[#5F4A8B]" />
+                    <span className="text-xs font-bold uppercase font-mono tracking-wider text-[#28252D]">
                       Instant Evaluation
                     </span>
                   </div>
                   <div className="text-right">
-                    <div className="text-xl font-black font-mono text-[#E7E3F5]">
+                    <div className="text-xl font-black font-mono text-[#5F4A8B]">
                       {activeTrack.metrics.overall}/100
                     </div>
-                    <div className="text-[10px] font-mono text-[#E7E3F5]">Top 2% Percentile</div>
+                    <div className="text-[10px] font-mono text-[#575163]">Top 2% Percentile</div>
                   </div>
                 </div>
 
                 {/* Metric Bars */}
                 <div className="space-y-3 text-xs relative z-10">
                   <div>
-                    <div className="flex justify-between text-[#E7E3F5] mb-1">
+                    <div className="flex justify-between text-[#575163] mb-1">
                       <span>Technical Rigor &amp; Tradeoffs</span>
-                      <span className="font-mono font-bold text-[#E7E3F5]">{activeTrack.metrics.depth}%</span>
+                      <span className="font-mono font-bold text-[#28252D]">{activeTrack.metrics.depth}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#EEE7E9] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#E7E3F5] rounded-full"
+                        className="h-full bg-[#5F4A8B] rounded-full"
                         style={{ width: `${activeTrack.metrics.depth}%` }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-[#E7E3F5] mb-1">
+                    <div className="flex justify-between text-[#575163] mb-1">
                       <span>STAR Framework Density</span>
-                      <span className="font-mono font-bold text-[#FFFCF7]">{activeTrack.metrics.starPurity}%</span>
+                      <span className="font-mono font-bold text-[#28252D]">{activeTrack.metrics.starPurity}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#EEE7E9] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#B39A72] rounded-full"
+                        className="h-full bg-[#287A55] rounded-full"
                         style={{ width: `${activeTrack.metrics.starPurity}%` }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-[#E7E3F5] mb-1">
+                    <div className="flex justify-between text-[#575163] mb-1">
                       <span>Filler Words &amp; Hesitation</span>
-                      <span className="font-mono font-bold text-[#E7E3F5]">0 Flags</span>
+                      <span className="font-mono font-bold text-[#E6E1EC]">0 Flags</span>
                     </div>
                     <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                      <div className="h-full bg-[#E7E3F5] rounded-full w-full" />
+                      <div className="h-full bg-[#E8DFF0] rounded-full w-full" />
                     </div>
                   </div>
                 </div>
 
                 {/* Recommendation Note */}
-                <div className="p-3.5 rounded-xl bg-white/[0.06] border border-white/10 text-[11px] text-[#FFFCF7] space-y-1 backdrop-blur-sm relative z-10">
-                  <div className="font-bold text-[#FFFCF7] flex items-center gap-1.5">
-                    <CheckCircle2 size={13} className="text-[#E7E3F5]" />
+                <div className="p-3.5 rounded-xl bg-white/[0.06] border border-white/10 text-[11px] text-white space-y-1  relative z-10">
+                  <div className="font-bold text-white flex items-center gap-1.5">
+                    <CheckCircle2 size={13} className="text-[#E6E1EC]" />
                     <span>Bar Raiser Recommendation:</span>
                   </div>
                   <p className="m-0 leading-relaxed text-[#E5DED3]">
@@ -426,11 +426,11 @@ export default function InterviewArenaPreviewSection() {
                 <div className="pt-2 relative z-10">
                   <Link
                     href="/interview"
-                    className="w-full py-3.5 rounded-xl bg-[#FFFCF7] text-[#17143F] hover:bg-[#EEE9E0] text-xs font-bold inline-flex items-center justify-center gap-2 transition-all no-underline shadow-[0_4px_16px_rgba(37,35,38,0.2)] cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-[#FFFFFF] text-[#28252D] hover:bg-[#F7F5F2] text-xs font-bold inline-flex items-center justify-center gap-2 transition-all no-underline shadow-[0_4px_16px_rgba(37,35,38,0.2)] cursor-pointer"
                   >
                     <Play size={13} fill="currentColor" />
                     <span>Start Mock Interview (Free)</span>
-                    <ArrowRight size={13} className="text-[#17143F]" />
+                    <ArrowRight size={13} className="text-[#28252D]" />
                   </Link>
                 </div>
               </div>
@@ -440,7 +440,7 @@ export default function InterviewArenaPreviewSection() {
           </div>
 
           {/* Bottom Telemetry Footer Strip */}
-          <div className="px-6 py-4 bg-[#EEE9E0] border-t border-[#E7E3F5] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#6B6585]">
+          <div className="px-6 py-4 bg-[#F7F5F2] border-t border-[#E6E1EC] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#7E778B]">
             <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={13} className="text-[#16A34A]" />
@@ -458,7 +458,7 @@ export default function InterviewArenaPreviewSection() {
 
             <Link
               href="/interview"
-              className="text-[#17143F] hover:text-[#1B1535] font-bold transition-colors no-underline flex items-center gap-1"
+              className="text-[#28252D] hover:text-[#28252D] font-bold transition-colors no-underline flex items-center gap-1"
             >
               <span>Explore all mock tracks</span>
               <ChevronRight size={14} />

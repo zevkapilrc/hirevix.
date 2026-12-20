@@ -13,31 +13,31 @@ export function AtsParsingDetailsModal({ isOpen, onClose }: AtsParsingDetailsMod
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-2xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 space-y-5 animate-in fade-in-50 zoom-in-95 select-none">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+      <div className="bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] shadow-2xl max-w-2xl w-full p-6 space-y-5 animate-in fade-in-50 zoom-in-95 select-none">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
           <div className="flex items-center gap-2">
-            <FileCode className="w-4 h-4 text-[#6941F5]" />
+            <FileCode className="w-4 h-4 text-[#5F4A8B]" />
             <h3 className="text-sm font-serif font-bold text-navy-900">
               ATS Plain-Text Stream & Section Mappings
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-md text-[#6B6585] hover:text-navy-900"
+            className="p-1 rounded-md text-[#7E778B] hover:text-navy-900"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="space-y-3 text-xs">
-          <div className="p-3 bg-[#FAF8FF] rounded-lg border border-slate-200 flex items-center justify-between">
+          <div className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] flex items-center justify-between">
             <span className="font-semibold text-navy-900">Extraction Confidence Score</span>
             <span className="font-mono font-bold text-[#16A34A]">94% Verified</span>
           </div>
 
           <div className="space-y-1">
             <span className="font-semibold text-navy-900">Extracted Token Stream</span>
-            <pre className="p-3.5 bg-[#FAF8FF] rounded-lg border border-slate-200 font-mono text-[11px] text-navy-900 leading-relaxed max-h-60 overflow-y-auto select-text">
+            <pre className="p-3.5 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] font-mono text-[11px] text-navy-900 leading-relaxed max-h-60 overflow-y-auto select-text">
 {`[PARSER]: UTF-8 Vector Extraction
 [CONTACT]: Kapil Sharma | Bengaluru, India | kapil.sharma@email.com | +91 98765 43210
 [SUMMARY]: AI & Data Science Engineer with practical experience designing machine learning pipelines...
@@ -51,10 +51,10 @@ export function AtsParsingDetailsModal({ isOpen, onClose }: AtsParsingDetailsMod
           </div>
         </div>
 
-        <div className="pt-2 flex justify-end border-t border-slate-200">
+        <div className="pt-2 flex justify-end border-t border-[#E6E1EC]">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-navy-900 hover:bg-[#1B1535] text-white rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 bg-navy-900 hover:bg-[#5F4A8B] text-white rounded-lg text-xs font-semibold cursor-pointer"
           >
             Close Details
           </button>

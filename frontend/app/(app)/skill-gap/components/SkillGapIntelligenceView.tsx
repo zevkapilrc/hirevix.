@@ -186,7 +186,7 @@ export function SkillGapIntelligenceView() {
   }, [analysis, searchQuery, statusFilter, priorityFilter, categoryFilter, sortBy]);
 
   return (
-    <div className="bg-[#F5F1E9] text-[#1B1535] min-h-screen pb-24 font-body selection:bg-[#E7E3F5] selection:text-[#1B1535]">
+    <div className="bg-[#F5F1E9] text-[#575163] min-h-screen pb-24 font-body selection:bg-[#E7E3F5] selection:text-[#575163]">
       
       {/* ── EXPANSIVE CONTAINER (Max-width 1720px) ── */}
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pt-8 pb-12 space-y-8">
@@ -208,15 +208,15 @@ export function SkillGapIntelligenceView() {
         />
 
         {/* Global Toolbar Action to Compare Careers */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] px-5 py-3 shadow-2xs font-ui">
-          <div className="flex items-center gap-2 text-xs text-[#6B6585]">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FFFFFF] rounded-xl border border-[#E7E3F5] px-5 py-3 shadow-2xs font-ui">
+          <div className="flex items-center gap-2 text-xs text-[#7E778B]">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-            <span>Active Benchmark: <strong className="text-[#1B1535]">{targetRole}</strong></span>
+            <span>Active Benchmark: <strong className="text-[#575163]">{targetRole}</strong></span>
           </div>
 
           <button
             onClick={() => setIsComparisonOpen(true)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B1535] hover:text-[#1B1535] bg-[#EEE9E0] hover:bg-[#E5DED3] px-3.5 py-1.5 rounded-lg border border-[#E7E3F5] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#575163] hover:text-[#575163] bg-[#F7F5F2] hover:bg-[#E5DED3] px-3.5 py-1.5 rounded-lg border border-[#E7E3F5] transition cursor-pointer"
           >
             <ArrowLeftRight size={13} />
             <span>Compare Across Career Paths</span>
@@ -246,10 +246,10 @@ export function SkillGapIntelligenceView() {
             <section className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#1B1535] tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#575163] tracking-tight">
                     Comprehensive Competency Matrix
                   </h3>
-                  <p className="text-xs text-[#6B6585] mt-0.5">
+                  <p className="text-xs text-[#7E778B] mt-0.5">
                     Full breakdown of required, recommended, and optional competencies for {targetRole}.
                   </p>
                 </div>

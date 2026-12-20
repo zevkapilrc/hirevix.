@@ -7,7 +7,7 @@ import { JDAnalyzerWorkspace } from "@/src/components/tools/JDAnalyzerWorkspace"
 
 export default function JdAnalyzerToolPage() {
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] flex flex-col font-sans">
       <MarketingNavbar />
       <div className="flex-1">
         <JDAnalyzerWorkspace />

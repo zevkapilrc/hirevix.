@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Sliders, Sparkles, ArrowRight, CheckCircle2, X } from "lucide-react";
@@ -44,7 +44,7 @@ export default function BeforeAfterSection() {
           </h2>
 
           <p className="text-sm sm:text-base text-[#B9B2B4] font-normal leading-relaxed">
-            See how Hyrevix reframes weak bullet points, project descriptions, and summaries into clear, compelling professional statements.
+            See how Hirevix. reframes weak bullet points, project descriptions, and summaries into clear, compelling professional statements.
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export default function BeforeAfterSection() {
               onClick={() => setActiveIdx(i)}
               className={`px-4 py-2.5 rounded-full text-xs font-bold font-mono transition-all cursor-pointer whitespace-nowrap border ${
                 activeIdx === i
-                  ? "bg-[#6941F5] text-white border-rose-400/40 shadow-lg shadow-[#6941F5]/10/30"
+                  ? "bg-[#5F4A8B] text-white border-rose-400/40 shadow-lg shadow-[#5F4A8B]/10/30"
                   : "bg-white/[0.04] text-[#B9B2B4] hover:text-white border-white/[0.08]"
               }`}
             >
@@ -76,7 +76,7 @@ export default function BeforeAfterSection() {
                   <X size={14} /> Before (Weak / Generic)
                 </span>
               </div>
-              <p className="text-sm font-sans text-slate-300 italic leading-relaxed">
+              <p className="text-sm font-sans text-[#575163] italic leading-relaxed">
                 &quot;{currentExample.before}&quot;
               </p>
             </div>
@@ -85,7 +85,7 @@ export default function BeforeAfterSection() {
             <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-emerald-400 font-bold uppercase flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> After (Hyrevix Optimized)
+                  <CheckCircle2 size={14} /> After (Hirevix. Optimized)
                 </span>
               </div>
               <p className="text-sm font-sans text-emerald-200 font-semibold leading-relaxed">
@@ -97,7 +97,7 @@ export default function BeforeAfterSection() {
 
           {/* Annotations Strip */}
           <div className="pt-4 border-t border-white/[0.08] space-y-3 font-mono text-xs">
-            <span className="text-slate-400 uppercase font-bold">Optimization Annotations:</span>
+            <span className="text-[#7E778B] uppercase font-bold">Optimization Annotations:</span>
             <div className="flex flex-wrap gap-3 font-sans">
               {currentExample.annotations.map((ann) => (
                 <div key={ann} className="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-rose-300 flex items-center gap-2">

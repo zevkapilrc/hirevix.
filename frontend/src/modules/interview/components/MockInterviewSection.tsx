@@ -26,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { InterviewFeedbackReport } from "@/src/components/workspace/InterviewArena/InterviewFeedbackReport";
+import SignalOrb from "@/src/components/ui/SignalOrb";
 
 interface MockInterviewSectionProps {
   targetRole: string;
@@ -144,7 +145,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
 
           for (let i = 0; i < bufferLength; i++) {
             const barHeight = (dataArray[i] / 255) * canvas.height;
-            cCtx.fillStyle = "#120D2B";
+            cCtx.fillStyle = "#28252D";
             cCtx.fillRect(x, canvas.height - barHeight, barWidth - 1, barHeight);
             x += barWidth;
           }
@@ -243,7 +244,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
     // 1. Create real session in database
     let createdSessionId = `IS-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
     try {
-      const res = await fetch("http://localhost:8000/api/v1/interviews/sessions", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/api/v1/interviews/sessions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -329,7 +330,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
     // Call backend contextual follow-up generator
     let followUpText = "";
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/interviews/sessions/${sessionId || "active"}/live-turn`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/api/v1/interviews/sessions/${sessionId || "active"}/live-turn`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -399,7 +400,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
     // If candidate answered at least 1 turn, evaluate via 10-dimension evidence engine
     let evalReport: any = null;
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/interviews/sessions/${sessionId || "IS-SAMPLE"}/complete`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/api/v1/interviews/sessions/${sessionId || "IS-SAMPLE"}/complete`, {
         method: "POST",
       });
       if (res.ok) {
@@ -454,24 +455,24 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
   };
 
   return (
-    <section className="bg-white rounded-3xl border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6 text-left">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E8DFF0] p-6 sm:p-8 shadow-xs space-y-6 text-left">
       
-      {/* ── HEADER ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E9E2FF] pb-5">
+      {/* -- HEADER -- */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8DFF0] pb-5">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#120D2B] bg-[#120D2B]/8 px-2 py-0.5 rounded-full border border-[#120D2B]/20 flex items-center gap-1">
-              <Radio size={11} className={sessionState === "active" ? "text-emerald-600 animate-pulse" : "text-[#120D2B]"} />
+            <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#28252D] bg-[#5F4A8B]/8 px-2 py-0.5 rounded-full border border-[#28252D]/20 flex items-center gap-1">
+              <Radio size={11} className={sessionState === "active" ? "text-emerald-600 animate-pulse" : "text-[#28252D]"} />
               <span>AI Interview Studio Arena</span>
             </span>
-            <span className="text-xs text-[#4A5578]">•</span>
-            <span className="text-xs text-[#4A5578] font-semibold">{targetRole}</span>
+            <span className="text-xs text-[#575163]">�</span>
+            <span className="text-xs text-[#575163] font-semibold">{targetRole}</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1535] tracking-tight m-0">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#28252D] tracking-tight m-0">
             Real-Time AI Interview Studio
           </h2>
-          <p className="text-xs text-[#4A5578] mt-1 m-0">
+          <p className="text-xs text-[#575163] mt-1 m-0">
             Bidirectional real-time voice & text assessment with adaptive follow-ups and evidence-grounded evaluation.
           </p>
         </div>
@@ -479,24 +480,24 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
         {/* Live Status Pill & Timer */}
         {sessionState === "active" && (
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-semibold">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] text-xs font-mono font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
               <span>LIVE INTERVIEW</span>
             </div>
-            <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F5F7FC] border border-[#E9E2FF] text-[#0B1535] text-xs font-mono font-bold">
-              <Clock size={13} className="text-[#4A5578]" />
+            <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F7F5F2] border border-[#E8DFF0] text-[#28252D] text-xs font-mono font-bold">
+              <Clock size={13} className="text-[#575163]" />
               <span>{formatTimer(secondsRemaining)}</span>
             </div>
           </div>
         )}
       </div>
 
-      {/* ── IDLE / SETUP LAUNCHER ── */}
+      {/* -- IDLE / SETUP LAUNCHER -- */}
       {sessionState === "idle" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Left: Interviewer Card */}
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-[#F8FAFC] border border-[#E9E2FF] space-y-4 text-center">
-            <div className="relative w-24 h-24 mx-auto rounded-full bg-[#120D2B] text-white flex items-center justify-center shadow-md">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E8DFF0] space-y-4 text-center">
+            <div className="relative w-24 h-24 mx-auto rounded-full bg-[#5F4A8B] text-white flex items-center justify-center shadow-md">
               <Bot size={44} />
               <div className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center">
                 <CheckCircle2 size={12} className="text-white" />
@@ -504,22 +505,22 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-[#0B1535] m-0">Rachel (Senior AI Interviewer)</h3>
-              <p className="text-xs text-[#4A5578] mt-0.5 m-0">Hyrevix Principal Technical Assessment Persona</p>
+              <h3 className="text-base font-bold text-[#28252D] m-0">Rachel (Senior AI Interviewer)</h3>
+              <p className="text-xs text-[#575163] mt-0.5 m-0">Hirevix. Principal Technical Assessment Persona</p>
             </div>
 
-            <div className="p-3 rounded-xl bg-white border border-[#E9E2FF] text-xs text-left space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] text-[#4A5578]">
+            <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E8DFF0] text-xs text-left space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] text-[#575163]">
                 <span>Voice Transport:</span>
-                <span className="font-mono font-bold text-[#120D2B]">ElevenLabs Conversational AI</span>
+                <span className="font-mono font-bold text-[#28252D]">ElevenLabs Conversational AI</span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-[#4A5578]">
+              <div className="flex items-center justify-between text-[11px] text-[#575163]">
                 <span>Adaptive Probing:</span>
-                <span className="font-bold text-emerald-700">Verbatim Grounded Follow-Ups</span>
+                <span className="font-bold text-[#287A55]">Verbatim Grounded Follow-Ups</span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-[#4A5578]">
+              <div className="flex items-center justify-between text-[11px] text-[#575163]">
                 <span>Rubric Dimensions:</span>
-                <span className="font-bold text-[#0B1535]">10 Evaluated Vectors</span>
+                <span className="font-bold text-[#28252D]">10 Evaluated Vectors</span>
               </div>
             </div>
           </div>
@@ -527,22 +528,22 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
           {/* Right: Quick Configuration */}
           <div className="lg:col-span-7 space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#0B1535] block">Target Role</label>
+              <label className="text-xs font-bold text-[#28252D] block">Target Role</label>
               <input
                 type="text"
                 readOnly
                 value={targetRole}
-                className="w-full py-2 px-3 rounded-xl border border-[#D5DCE5] bg-[#F8FAFC] text-xs font-bold text-[#0B1535]"
+                className="w-full py-2 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="space-y-1.5">
-                <label className="font-bold text-[#0B1535] block">Interview Round</label>
+                <label className="font-bold text-[#28252D] block">Interview Round</label>
                 <select
                   value={roundType}
                   onChange={(e) => setRoundType(e.target.value)}
-                  className="w-full py-2 px-3 rounded-xl border border-[#D5DCE5] bg-white font-semibold text-[#0B1535] outline-none"
+                  className="w-full py-2 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-semibold text-[#28252D] outline-none"
                 >
                   <option value="Comprehensive Mixed">Comprehensive Technical & STAR</option>
                   <option value="Technical Fundamentals">Technical Fundamentals</option>
@@ -553,11 +554,11 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-bold text-[#0B1535] block">Duration</label>
+                <label className="font-bold text-[#28252D] block">Duration</label>
                 <select
                   value={durationMinutes}
                   onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                  className="w-full py-2 px-3 rounded-xl border border-[#D5DCE5] bg-white font-semibold text-[#0B1535] outline-none"
+                  className="w-full py-2 px-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-semibold text-[#28252D] outline-none"
                 >
                   <option value={15}>15 Minutes (Rapid)</option>
                   <option value={20}>20 Minutes (Standard)</option>
@@ -567,10 +568,10 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E9E2FF] flex items-center justify-between text-xs">
+            <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E8DFF0] flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <Mic size={15} className="text-[#120D2B]" />
-                <span className="font-bold text-[#0B1535]">Audio Microphone Mode</span>
+                <Mic size={15} className="text-[#28252D]" />
+                <span className="font-bold text-[#28252D]">Audio Microphone Mode</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -578,8 +579,8 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
                   onClick={() => setMode("voice")}
                   className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition ${
                     mode === "voice"
-                      ? "bg-[#120D2B] text-white"
-                      : "bg-white text-[#4A5578] border border-[#D5DCE5]"
+                      ? "bg-[#5F4A8B] text-white"
+                      : "bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC]"
                   }`}
                 >
                   Voice
@@ -589,8 +590,8 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
                   onClick={() => setMode("text")}
                   className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition ${
                     mode === "text"
-                      ? "bg-[#120D2B] text-white"
-                      : "bg-white text-[#4A5578] border border-[#D5DCE5]"
+                      ? "bg-[#5F4A8B] text-white"
+                      : "bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC]"
                   }`}
                 >
                   Text Only
@@ -600,7 +601,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
 
             <button
               onClick={handleStartSession}
-              className="w-full py-3.5 rounded-2xl bg-[#120D2B] hover:bg-[#0c1f35] text-white font-extrabold text-sm transition shadow-sm flex items-center justify-center gap-2 cursor-pointer border-0"
+              className="w-full py-3.5 rounded-2xl bg-[#5F4A8B] hover:bg-[#392A59] text-white font-extrabold text-sm transition shadow-sm flex items-center justify-center gap-2 cursor-pointer border-0"
             >
               <Play size={16} fill="white" />
               <span>Enter Live Interview Room</span>
@@ -609,42 +610,47 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
         </div>
       )}
 
-      {/* ── ACTIVE INTERVIEW ROOM ── */}
+      {/* -- ACTIVE INTERVIEW ROOM -- */}
       {(sessionState === "active" || sessionState === "paused") && (
         <div className="space-y-6">
           {/* Top Bar: Visualizer, Avatar & Speaking State */}
-          <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E9E2FF] flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E8DFF0] flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Interviewer identity & speaking state */}
-            <div className="flex items-center gap-3.5">
-              <div className="relative w-14 h-14 rounded-full bg-[#120D2B] text-white flex items-center justify-center shrink-0 shadow-sm">
-                <Bot size={26} />
-                {interviewerState === "speaking" && (
-                  <span className="absolute -top-1 -right-1 flex h-4 w-4">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span>
-                  </span>
-                )}
+            <div className="flex items-center gap-4">
+              <div className="relative shrink-0 flex items-center justify-center">
+                <SignalOrb
+                  state={interviewerState}
+                  level={
+                    interviewerState === "listening"
+                      ? Math.min(1, audioLevel / 100)
+                      : undefined
+                  }
+                  size={64}
+                  color="#5F4A8B"
+                  highlight="#FEF8D4"
+                  ariaLabel={`Interviewer ${interviewerState}`}
+                />
               </div>
 
               <div>
-                <h4 className="text-sm font-bold text-[#0B1535] m-0">Rachel (Interviewer)</h4>
+                <h4 className="text-sm font-bold text-[#28252D] m-0">Rachel (Interviewer)</h4>
                 <div className="flex items-center gap-2 mt-0.5">
                   <span
                     className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
                       interviewerState === "speaking"
-                        ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                        ? "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]"
                         : interviewerState === "listening"
-                        ? "bg-blue-50 text-blue-800 border-blue-200"
-                        : "bg-amber-50 text-amber-800 border-amber-200"
+                        ? "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]"
+                        : "bg-[#FEF8D4] text-[#5F4A8B] border-[#E6E1EC]/35"
                     }`}
                   >
                     {interviewerState === "speaking"
-                      ? "● Speaking question..."
+                      ? "? Speaking question..."
                       : interviewerState === "listening"
-                      ? "● Listening to candidate..."
-                      : "● Analyzing response..."}
+                      ? "? Listening to candidate..."
+                      : "? Analyzing response..."}
                   </span>
-                  <span className="text-xs text-[#4A5578]">Turn {turnIndex}</span>
+                  <span className="text-xs text-[#575163]">Turn {turnIndex}</span>
                 </div>
               </div>
             </div>
@@ -652,14 +658,14 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
             {/* Live Audio Frequency Meter */}
             <div className="flex items-center gap-3">
               <div className="text-right hidden sm:block">
-                <span className="text-[10px] font-mono text-[#4A5578] block">MIC INPUT LEVEL</span>
-                <span className="text-xs font-bold text-[#0B1535] font-mono">{audioLevel}%</span>
+                <span className="text-[10px] font-mono text-[#575163] block">MIC INPUT LEVEL</span>
+                <span className="text-xs font-bold text-[#28252D] font-mono">{audioLevel}%</span>
               </div>
               <canvas
                 ref={canvasRef}
                 width={140}
                 height={28}
-                className="rounded-lg bg-white border border-[#D5DCE5] shadow-2xs"
+                className="rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs"
               />
             </div>
 
@@ -668,7 +674,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setSessionState(sessionState === "active" ? "paused" : "active")}
-                className="p-2.5 rounded-xl border border-[#D5DCE5] bg-white hover:bg-[#F5F7FC] text-[#4A5578] transition cursor-pointer"
+                className="p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#575163] transition cursor-pointer"
                 title={sessionState === "active" ? "Pause session" : "Resume session"}
               >
                 {sessionState === "active" ? <Pause size={14} /> : <Play size={14} />}
@@ -677,7 +683,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setShowExitConfirm(true)}
-                className="py-2 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
+                className="py-2 px-3.5 rounded-xl bg-[#FDF0F0] hover:bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
               >
                 <Square size={12} fill="currentColor" />
                 <span>Finish & Evaluate</span>
@@ -686,27 +692,27 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
           </div>
 
           {/* Current Question Banner */}
-          <div className="p-5 rounded-2xl bg-[#EBF1FA] border border-[#120D2B]/20 space-y-2">
+          <div className="p-5 rounded-2xl bg-[#EBF1FA] border border-[#28252D]/20 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#120D2B] flex items-center gap-1">
+              <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#28252D] flex items-center gap-1">
                 <HelpCircle size={11} />
                 <span>Active Question</span>
               </span>
-              <span className="text-[10px] font-mono text-[#4A5578]">Round: {roundType}</span>
+              <span className="text-[10px] font-mono text-[#575163]">Round: {roundType}</span>
             </div>
-            <p className="text-sm sm:text-base font-bold text-[#0B1535] leading-relaxed m-0">
+            <p className="text-sm sm:text-base font-bold text-[#28252D] leading-relaxed m-0">
               {currentQuestion}
             </p>
           </div>
 
           {/* Live Transcript Stream */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E9E2FF] max-h-72 overflow-y-auto space-y-3 text-xs">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E8DFF0] max-h-72 overflow-y-auto space-y-3 text-xs">
             {transcript.map((t) => {
               const isAi = t.sender === "interviewer";
               return (
                 <div key={t.id} className={`flex gap-3 ${isAi ? "justify-start" : "justify-end"}`}>
                   {isAi && (
-                    <div className="w-7 h-7 rounded-full bg-[#120D2B] text-white flex items-center justify-center shrink-0 text-[10px] font-bold">
+                    <div className="w-7 h-7 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center shrink-0 text-[10px] font-bold">
                       AI
                     </div>
                   )}
@@ -714,8 +720,8 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
                   <div
                     className={`max-w-[80%] p-3 rounded-2xl leading-relaxed ${
                       isAi
-                        ? "bg-white text-[#0B1535] border border-[#E9E2FF] shadow-2xs rounded-tl-none"
-                        : "bg-[#120D2B] text-white rounded-tr-none"
+                        ? "bg-[#FFFFFF] text-[#28252D] border border-[#E8DFF0] shadow-2xs rounded-tl-none"
+                        : "bg-[#5F4A8B] text-white rounded-tr-none"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3 text-[10px] opacity-70 mb-1">
@@ -739,11 +745,11 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
           {/* Candidate Response Input & Mic Controls */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-[#0B1535] flex items-center gap-1.5">
-                <Mic size={13} className={candidateDraft ? "text-emerald-600 animate-pulse" : "text-[#4A5578]"} />
+              <span className="font-bold text-[#28252D] flex items-center gap-1.5">
+                <Mic size={13} className={candidateDraft ? "text-emerald-600 animate-pulse" : "text-[#575163]"} />
                 <span>Your Answer Response</span>
               </span>
-              <span className="text-[#4A5578] text-[11px]">
+              <span className="text-[#575163] text-[11px]">
                 {candidateDraft.split(" ").filter(Boolean).length} words
               </span>
             </div>
@@ -754,7 +760,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
                 onChange={(e) => setCandidateDraft(e.target.value)}
                 placeholder="Speak into your microphone or type your response here. Rachel will analyze your actual claims and ask contextual follow-ups..."
                 rows={3}
-                className="w-full p-3.5 rounded-2xl border border-[#D5DCE5] bg-white text-xs font-medium text-[#0B1535] outline-none focus:border-[#120D2B] resize-none"
+                className="w-full p-3.5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-medium text-[#28252D] outline-none focus:border-[#28252D] resize-none"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
@@ -766,7 +772,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
                 type="button"
                 onClick={handleAnswerSubmit}
                 disabled={!candidateDraft.trim() || interviewerState === "thinking"}
-                className="absolute right-3 bottom-3 py-2 px-3.5 rounded-xl bg-[#120D2B] hover:bg-[#0c1f35] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed border-0 shadow-xs"
+                className="absolute right-3 bottom-3 py-2 px-3.5 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed border-0 shadow-xs"
               >
                 <span>Submit Answer</span>
                 <Send size={12} />
@@ -776,27 +782,27 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
         </div>
       )}
 
-      {/* ── EVALUATING STATE ── */}
+      {/* -- EVALUATING STATE -- */}
       {sessionState === "evaluating" && (
         <div className="p-16 text-center space-y-4">
           <div className="relative w-16 h-16 mx-auto">
-            <div className="w-16 h-16 rounded-full border-4 border-[#E9E2FF] border-t-[#120D2B] animate-spin" />
-            <Sparkles size={20} className="absolute inset-0 m-auto text-[#120D2B]" />
+            <div className="w-16 h-16 rounded-full border-4 border-[#E8DFF0] border-t-[#28252D] animate-spin" />
+            <Sparkles size={20} className="absolute inset-0 m-auto text-[#28252D]" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#0B1535] m-0">Evaluating Interview Intelligence</h3>
-            <p className="text-xs text-[#4A5578] mt-1 m-0">
+            <h3 className="text-lg font-bold text-[#28252D] m-0">Evaluating Interview Intelligence</h3>
+            <p className="text-xs text-[#575163] mt-1 m-0">
               Correlating verbatim transcript evidence across 10 evaluation rubrics and generating recommendations...
             </p>
           </div>
         </div>
       )}
 
-      {/* ── COMPLETED REPORT STATE ── */}
+      {/* -- COMPLETED REPORT STATE -- */}
       {sessionState === "completed" && reportData && (
         <div className="space-y-6">
-          <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2 text-emerald-800 font-bold">
+          <div className="p-4 rounded-2xl bg-[#ECF5F0] border border-[#CBE3D6] flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2 text-[#287A55] font-bold">
               <CheckCircle2 size={16} />
               <span>Assessment Completed & Persisted</span>
             </div>
@@ -807,7 +813,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
                 setTranscript([]);
                 setCurrentQuestion("");
               }}
-              className="py-1.5 px-3 rounded-xl bg-white border border-emerald-300 text-emerald-800 font-bold hover:bg-emerald-100 transition cursor-pointer"
+              className="py-1.5 px-3 rounded-xl bg-[#FFFFFF] border border-[#CBE3D6] text-[#287A55] font-bold hover:bg-[#ECF5F0] transition cursor-pointer"
             >
               Start Another Interview
             </button>
@@ -824,16 +830,16 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
         </div>
       )}
 
-      {/* ── EXIT CONFIRMATION MODAL ── */}
+      {/* -- EXIT CONFIRMATION MODAL -- */}
       {showExitConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#120D2B]/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl border border-[#E9E2FF] shadow-2xl max-w-sm w-full p-6 space-y-4 text-left">
-            <div className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#5F4A8B]/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-[#FFFFFF] rounded-3xl border border-[#E8DFF0] shadow-2xl max-w-sm w-full p-6 space-y-4 text-left">
+            <div className="w-10 h-10 rounded-full bg-[#FEF8D4] text-amber-600 flex items-center justify-center border border-[#E6E1EC]/35">
               <AlertTriangle size={20} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#0B1535] m-0">Finish and Generate Report?</h3>
-              <p className="text-xs text-[#4A5578] mt-1 m-0">
+              <h3 className="text-base font-bold text-[#28252D] m-0">Finish and Generate Report?</h3>
+              <p className="text-xs text-[#575163] mt-1 m-0">
                 Ending the live interview will finalize your session transcript and calculate your evidence-grounded performance report.
               </p>
             </div>
@@ -841,7 +847,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setShowExitConfirm(false)}
-                className="py-2 px-3.5 rounded-xl border border-[#D5DCE5] text-xs font-semibold text-[#4A5578] hover:bg-[#F5F7FC] cursor-pointer bg-white"
+                className="py-2 px-3.5 rounded-xl border border-[#E6E1EC] text-xs font-semibold text-[#575163] hover:bg-[#F7F5F2] cursor-pointer bg-[#FFFFFF]"
               >
                 Continue Interview
               </button>
@@ -851,7 +857,7 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
                   setShowExitConfirm(false);
                   handleCompleteInterview();
                 }}
-                className="py-2 px-4 rounded-xl bg-[#120D2B] text-white text-xs font-bold hover:bg-[#0c1f35] cursor-pointer border-0"
+                className="py-2 px-4 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#392A59] cursor-pointer border-0"
               >
                 Yes, Finish Session
               </button>
@@ -860,51 +866,51 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
         </div>
       )}
 
-      {/* ── ELEVENLABS TRUTHFUL SETUP MODAL ── */}
+      {/* -- ELEVENLABS TRUTHFUL SETUP MODAL -- */}
       {elevenLabsSetupModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#120D2B]/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl border border-[#E9E2FF] shadow-2xl max-w-md w-full p-6 space-y-4 text-left">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#5F4A8B]/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-[#FFFFFF] rounded-3xl border border-[#E8DFF0] shadow-2xl max-w-md w-full p-6 space-y-4 text-left">
             <div className="flex items-start justify-between">
-              <div className="w-9 h-9 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+              <div className="w-9 h-9 rounded-full bg-[#FEF8D4] text-amber-600 flex items-center justify-center border border-[#E6E1EC]/35">
                 <AlertTriangle size={18} />
               </div>
               <button
                 onClick={() => setElevenLabsSetupModal(null)}
-                className="w-7 h-7 rounded-full bg-[#F5F7FC] text-[#4A5578] hover:text-[#0B1535] flex items-center justify-center border-0 cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#F7F5F2] text-[#575163] hover:text-[#28252D] flex items-center justify-center border-0 cursor-pointer"
               >
                 <X size={14} />
               </button>
             </div>
 
             <div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#FEF8D4] px-2 py-0.5 rounded-md border border-[#E6E1EC]/35">
                 Setup Notice
               </span>
-              <h3 className="text-base font-extrabold text-[#0B1535] mt-1.5 m-0">
+              <h3 className="text-base font-extrabold text-[#28252D] mt-1.5 m-0">
                 ElevenLabs Conversational AI Setup
               </h3>
-              <p className="text-xs text-[#4A5578] mt-1 m-0">
+              <p className="text-xs text-[#575163] mt-1 m-0">
                 {elevenLabsSetupModal.message}
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E9E2FF] space-y-1.5 text-xs text-[#334155]">
-              <span className="font-bold text-[#0B1535] block">Quick Setup Instructions:</span>
-              <ol className="list-decimal pl-4 space-y-1 m-0 text-[11px] text-[#4A5578]">
+            <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E8DFF0] space-y-1.5 text-xs text-[#575163]">
+              <span className="font-bold text-[#28252D] block">Quick Setup Instructions:</span>
+              <ol className="list-decimal pl-4 space-y-1 m-0 text-[11px] text-[#575163]">
                 <li>Create an Agent in ElevenLabs Console (https://elevenlabs.io/app/conversational-ai).</li>
-                <li>Set <code className="font-mono bg-white px-1 py-0.5 rounded border border-[#E9E2FF]">ELEVENLABS_AGENT_ID</code> in server environment.</li>
-                <li>Set <code className="font-mono bg-white px-1 py-0.5 rounded border border-[#E9E2FF]">ELEVENLABS_API_KEY</code> in server environment.</li>
+                <li>Set <code className="font-mono bg-[#FFFFFF] px-1 py-0.5 rounded border border-[#E8DFF0]">ELEVENLABS_AGENT_ID</code> in server environment.</li>
+                <li>Set <code className="font-mono bg-[#FFFFFF] px-1 py-0.5 rounded border border-[#E8DFF0]">ELEVENLABS_API_KEY</code> in server environment.</li>
               </ol>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+            <div className="p-2.5 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6] text-xs text-[#287A55] flex items-center gap-2">
               <CheckCircle2 size={14} className="shrink-0" />
               <span>Interactive voice and text studio is active right now.</span>
             </div>
 
             <button
               onClick={() => setElevenLabsSetupModal(null)}
-              className="w-full py-2.5 rounded-xl bg-[#120D2B] text-white font-bold text-xs cursor-pointer border-0 hover:bg-[#0c1f35]"
+              className="w-full py-2.5 rounded-xl bg-[#5F4A8B] text-white font-bold text-xs cursor-pointer border-0 hover:bg-[#392A59]"
             >
               Continue with Interactive Studio
             </button>

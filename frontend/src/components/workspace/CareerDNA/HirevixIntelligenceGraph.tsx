@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -98,7 +98,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
       metrics: [`Target: ${targetRole}`, `Mode: ${isTransition ? "Active Transition" : "Direct Alignment"}`],
     },
     intelligence_engine: {
-      title: "Hyrevix Intelligence Engine",
+      title: "Hirevix. Intelligence Engine",
       subtitle: "Multi-vector calibration layer",
       desc: `Understands how your ${streamName} background maps directly to ${targetRole} requirements without generic ATS matching.`,
       metrics: ["Deterministic 28-Point Audit", "Branch Calibration", "9-Vector Health Scoring"],
@@ -159,31 +159,31 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
     <div className="space-y-8">
       
       {/* ── HEADER EXPLANATION ── */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6E1EC] pb-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] text-[#17143F] text-xs font-semibold mb-2">
-              <BrainCircuit size={13} className="text-[#17143F]" />
-              <span>Hyrevix Career Intelligence Architecture</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-semibold mb-2">
+              <BrainCircuit size={13} className="text-[#28252D]" />
+              <span>Hirevix. Career Intelligence Architecture</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#111827] tracking-tight">
-              The Hyrevix Intelligence Graph
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#28252D] tracking-tight">
+              The Hirevix. Intelligence Graph
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 bg-[#FAF9F7] px-3.5 py-1.5 rounded-xl border border-[#ECEAE6] text-xs">
+          <div className="flex items-center gap-2 bg-[#FFFFFF] px-3.5 py-1.5 rounded-xl border border-[#ECEAE6] text-xs">
             <ShieldCheck size={14} className="text-[#3F6B4A]" />
             <span className="text-[#374151] font-medium">Persistent Context · Never Resets</span>
           </div>
         </div>
 
         <p className="text-sm text-[#4B5563] leading-relaxed max-w-4xl">
-          Hyrevix doesn&apos;t simply offer isolated tools. Every module reads from your <strong>Universal Career Profile</strong>, processes your verified evidence through our branch-calibrated <strong>Intelligence Engine</strong>, dynamically adapts all 5 operational suites, and continuously calculates your single <strong>Next Best Action</strong>.
+          Hirevix. doesn&apos;t simply offer isolated tools. Every module reads from your <strong>Universal Career Profile</strong>, processes your verified evidence through our branch-calibrated <strong>Intelligence Engine</strong>, dynamically adapts all 5 operational suites, and continuously calculates your single <strong>Next Best Action</strong>.
         </p>
       </div>
 
       {/* ── INTERACTIVE GRAPH CANVAS (3-TIER HIERARCHY) ── */}
-      <div className="bg-[#FAF9F7] rounded-3xl border border-[#ECEAE6] p-6 sm:p-10 space-y-8 relative overflow-hidden">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#ECEAE6] p-6 sm:p-10 space-y-8 relative overflow-hidden">
         
         {/* TIER 1: USER / CAREER PROFILE ROOT */}
         <div className="flex flex-col items-center">
@@ -191,12 +191,12 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
             onClick={() => setActiveNode("user_profile")}
             className={`p-4 sm:p-5 rounded-2xl border transition-all text-center max-w-md w-full shadow-xs cursor-pointer ${
               activeNode === "user_profile"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-md ring-4 ring-[#6941F5]/15"
-                : "bg-white text-[#111827] border-[#E5E7EB] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-md ring-4 ring-[#5F4A8B]/15"
+                : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <span className={`text-[10.5px] font-mono font-bold uppercase tracking-wider block ${
-              activeNode === "user_profile" ? "text-white/80" : "text-[#17143F]"
+              activeNode === "user_profile" ? "text-white/80" : "text-[#28252D]"
             }`}>
               Central Intelligence Source
             </span>
@@ -204,7 +204,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
               USER / CAREER PROFILE
             </h3>
             <p className={`text-xs mt-1 truncate ${
-              activeNode === "user_profile" ? "text-white/80" : "text-[#6B7280]"
+              activeNode === "user_profile" ? "text-white/80" : "text-[#7E778B]"
             }`}>
               {dna.professionalIdentity?.name} · {streamName}
             </p>
@@ -220,7 +220,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
         {/* TIER 2: 5 ENTITIES (Education, Skills, Projects, Experience, Goals) */}
         <div className="space-y-2">
           <div className="text-center">
-            <span className="text-[11px] font-mono uppercase font-bold text-[#6B7280] tracking-wider">
+            <span className="text-[11px] font-mono uppercase font-bold text-[#7E778B] tracking-wider">
               Profile Evidence Entities
             </span>
           </div>
@@ -242,13 +242,13 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
                   className={`p-3.5 rounded-xl border transition-all text-center flex flex-col items-center justify-between gap-1.5 cursor-pointer ${
                     isSelected
                       ? "bg-[#111827] text-white border-[#111827] shadow-sm ring-2 ring-[#111827]/20"
-                      : "bg-white text-[#111827] border-[#E5E7EB] hover:border-[#6941F5]/40"
+                      : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                   }`}
                 >
-                  <Icon size={16} className={isSelected ? "text-white" : "text-[#17143F]"} />
+                  <Icon size={16} className={isSelected ? "text-white" : "text-[#28252D]"} />
                   <span className="text-xs font-bold font-mono tracking-tight">{ent.label}</span>
                   <span className={`text-[10px] truncate max-w-full ${
-                    isSelected ? "text-white/80" : "text-[#6B7280]"
+                    isSelected ? "text-white/80" : "text-[#7E778B]"
                   }`}>
                     {ent.sub}
                   </span>
@@ -270,18 +270,18 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
             onClick={() => setActiveNode("intelligence_engine")}
             className={`p-4 sm:p-5 rounded-2xl border transition-all text-center max-w-lg w-full shadow-xs cursor-pointer ${
               activeNode === "intelligence_engine"
-                ? "bg-[#6941F5] text-white border-[#6941F5] shadow-md ring-4 ring-[#6941F5]/15"
-                : "bg-white text-[#111827] border-[#E5E7EB] hover:border-[#6941F5]/40"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-md ring-4 ring-[#5F4A8B]/15"
+                : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
             }`}
           >
             <div className="flex items-center justify-center gap-2">
-              <Sparkles size={16} className={activeNode === "intelligence_engine" ? "text-white" : "text-[#17143F]"} />
+              <Sparkles size={16} className={activeNode === "intelligence_engine" ? "text-white" : "text-[#28252D]"} />
               <h3 className="font-serif text-lg sm:text-xl font-normal">
                 INTELLIGENCE ENGINE
               </h3>
             </div>
             <p className={`text-xs mt-1 ${
-              activeNode === "intelligence_engine" ? "text-white/80" : "text-[#6B7280]"
+              activeNode === "intelligence_engine" ? "text-white/80" : "text-[#7E778B]"
             }`}>
               Calibrating {streamName} &rarr; {targetRole} ({isTransition ? "Seamless Transition" : "Direct Match"})
             </p>
@@ -297,7 +297,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
         {/* TIER 4: 5 ADAPTIVE OUTPUT MODULES */}
         <div className="space-y-2">
           <div className="text-center">
-            <span className="text-[11px] font-mono uppercase font-bold text-[#6B7280] tracking-wider">
+            <span className="text-[11px] font-mono uppercase font-bold text-[#7E778B] tracking-wider">
               Connected Operational Suites (All adapt to context)
             </span>
           </div>
@@ -319,13 +319,13 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
                   className={`p-3.5 rounded-xl border transition-all text-center flex flex-col items-center justify-between gap-1.5 cursor-pointer ${
                     isSelected
                       ? "bg-[#111827] text-white border-[#111827] shadow-sm ring-2 ring-[#111827]/20"
-                      : "bg-white text-[#111827] border-[#E5E7EB] hover:border-[#6941F5]/40"
+                      : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
                   }`}
                 >
-                  <Icon size={16} className={isSelected ? "text-white" : "text-[#17143F]"} />
+                  <Icon size={16} className={isSelected ? "text-white" : "text-[#28252D]"} />
                   <span className="text-xs font-bold font-mono tracking-tight">{mod.label}</span>
                   <span className={`text-[10px] truncate max-w-full ${
-                    isSelected ? "text-white/80" : "text-[#6B7280]"
+                    isSelected ? "text-white/80" : "text-[#7E778B]"
                   }`}>
                     {mod.sub}
                   </span>
@@ -347,14 +347,14 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
             onClick={() => setActiveNode("next_best_action")}
             className={`p-5 rounded-2xl border transition-all text-center max-w-lg w-full shadow-md cursor-pointer ${
               activeNode === "next_best_action"
-                ? "bg-[#6941F5] text-white border-[#6941F5] ring-4 ring-[#6941F5]/20"
-                : "bg-white text-[#111827] border-[#CFD7E2] hover:border-[#6941F5]"
+                ? "bg-[#5F4A8B] text-white border-[#5F4A8B] ring-4 ring-[#5F4A8B]/20"
+                : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:border-[#5F4A8B]"
             }`}
           >
             <div className="flex items-center justify-center gap-1.5">
-              <Zap size={16} className={activeNode === "next_best_action" ? "text-amber-300" : "text-[#17143F]"} />
+              <Zap size={16} className={activeNode === "next_best_action" ? "text-amber-300" : "text-[#28252D]"} />
               <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${
-                activeNode === "next_best_action" ? "text-white/90" : "text-[#17143F]"
+                activeNode === "next_best_action" ? "text-white/90" : "text-[#28252D]"
               }`}>
                 Action Convergence
               </span>
@@ -363,7 +363,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
               NEXT BEST ACTION
             </h3>
             <p className={`text-xs mt-1 font-semibold ${
-              activeNode === "next_best_action" ? "text-white/95" : "text-[#111827]"
+              activeNode === "next_best_action" ? "text-white/95" : "text-[#28252D]"
             }`}>
               {dna.nextBestAction?.title || "Add deployment evidence to your strongest project"}
             </p>
@@ -373,16 +373,16 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
       </div>
 
       {/* ── INSPECTION PANEL (Shows details of whichever node is clicked) ── */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6E1EC] pb-4">
           <div>
-            <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+            <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
               Graph Node Inspection
             </span>
-            <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#111827] tracking-tight">
+            <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#28252D] tracking-tight">
               {currentDetail.title}
             </h3>
-            <p className="text-xs text-[#6B7280]">
+            <p className="text-xs text-[#7E778B]">
               {currentDetail.subtitle}
             </p>
           </div>
@@ -406,7 +406,7 @@ export function HirevixIntelligenceGraph({ careerDNA, onSelectAction }: Intellig
           {currentDetail.metrics.map((m, i) => (
             <span
               key={i}
-              className="text-xs px-3 py-1 rounded-md bg-[#FAF9F7] text-[#111827] font-medium border border-[#ECEAE6]"
+              className="text-xs px-3 py-1 rounded-md bg-[#FFFFFF] text-[#28252D] font-medium border border-[#ECEAE6]"
             >
               {m}
             </span>

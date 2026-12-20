@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -54,13 +54,13 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
       accreditedStatus: "Verified",
     },
     professionalIdentity: {
-      name: "Kapil Varma",
-      currentRole: "3rd Year Student / Fresher",
+      name: "Sample Candidate Profile",
+      currentRole: "Final-Year Student",
       careerStage: "Student / Fresher",
       verifiedTenureYears: 0.5,
       primaryDomain: "Electronics & Communication Engineering",
       isFresher: true,
-      location: "San Francisco, CA / India",
+      location: "India / Remote",
     },
     skillIdentity: {
       strong: ["C", "Embedded C", "Microcontrollers", "RTOS", "UART/SPI"],
@@ -172,9 +172,18 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
     setIsSimulatingEvent(true);
     try {
       // Call backend mutation endpoint
-      const res = await fetch("http://localhost:8000/api/v1/career-dna/event", {
+      const backendUrl =
+        process.env.NEXT_PUBLIC_BACKEND_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        "http://127.0.0.1:8000";
+      const { auth } = await import("@/src/lib/firebase");
+      const token = await auth.currentUser?.getIdToken().catch(() => null);
+      const res = await fetch(`${backendUrl}/api/v1/career-dna/event`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           event_type: eventType,
           payload: payload,
@@ -282,38 +291,38 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
   const isTransition = intent.isTransition;
 
   return (
-    <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 bg-[#F4F6F9] text-[#111827] overflow-x-hidden">
+    <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 bg-[#F7F5F2] text-[#28252D] overflow-x-hidden">
       
       {/* ── TOP HERO BANNER ── */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-5 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-5 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] text-[#17143F] text-xs font-semibold">
-            <Sparkles size={13} className="text-[#17143F]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-semibold">
+            <Sparkles size={13} className="text-[#28252D]" />
             <span>Continuously Evolving Professional Identity</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-normal text-[#111827] tracking-tight">
-            Hyrevix Career DNA
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal text-[#28252D] tracking-tight">
+            Hirevix. Career DNA
           </h1>
 
-          <p className="text-sm sm:text-base text-[#6B7280] max-w-2xl font-sans">
+          <p className="text-sm sm:text-base text-[#7E778B] max-w-2xl font-sans">
             Your career is not a static document. Your Career DNA updates every time you complete a project, practice an interview, or change directions.
           </p>
         </div>
 
         {/* View Switcher Tabs: Career DNA vs Intelligence Graph */}
-        <div className="flex items-center p-1.5 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] text-xs font-semibold self-start lg:self-auto overflow-x-auto max-w-full no-scrollbar">
+        <div className="flex items-center p-1.5 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] text-xs font-semibold self-start lg:self-auto overflow-x-auto max-w-full no-scrollbar">
           <button
             onClick={() => setActiveTab("flow")}
             className={`px-3 sm:px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === "flow"
-                ? "bg-white text-[#111827] shadow-xs border border-[#E5E7EB]"
-                : "text-[#6B7280] hover:text-[#111827]"
+                ? "bg-[#FFFFFF] text-[#28252D] shadow-xs border border-[#E6E1EC]"
+                : "text-[#7E778B] hover:text-[#28252D]"
             }`}
           >
-            <Workflow size={13} className={activeTab === "flow" ? "text-[#17143F]" : "text-neutral-500"} />
+            <Workflow size={13} className={activeTab === "flow" ? "text-[#28252D]" : "text-[#7E778B]"} />
             <span>Evidence Relationship Graph</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono border border-emerald-200/60">
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#ECF5F0] text-[#287A55] font-mono border border-emerald-200/60">
               New
             </span>
           </button>
@@ -321,8 +330,8 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
             onClick={() => setActiveTab("dna")}
             className={`px-3 sm:px-4 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === "dna"
-                ? "bg-white text-[#111827] shadow-xs border border-[#E5E7EB]"
-                : "text-[#6B7280] hover:text-[#111827]"
+                ? "bg-[#FFFFFF] text-[#28252D] shadow-xs border border-[#E6E1EC]"
+                : "text-[#7E778B] hover:text-[#28252D]"
             }`}
           >
             10-Facet Identity
@@ -331,12 +340,12 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
             onClick={() => setActiveTab("graph")}
             className={`px-3 sm:px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === "graph"
-                ? "bg-white text-[#111827] shadow-xs border border-[#E5E7EB]"
-                : "text-[#6B7280] hover:text-[#111827]"
+                ? "bg-[#FFFFFF] text-[#28252D] shadow-xs border border-[#E6E1EC]"
+                : "text-[#7E778B] hover:text-[#28252D]"
             }`}
           >
             <span>Platform Graph</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FAF8FF] text-[#17143F] font-mono">
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FFFFFF] text-[#28252D] font-mono">
               3-Tier
             </span>
           </button>
@@ -365,12 +374,12 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
         <div className="space-y-8">
           
           {/* ── LIVE MUTATION ACTIONS STRIP (The continuous evolution trigger) ── */}
-          <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 shadow-xs space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3">
-              <span className="text-xs uppercase tracking-wider text-[#17143F] font-bold">
+          <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E6E1EC] pb-3">
+              <span className="text-xs uppercase tracking-wider text-[#28252D] font-bold">
                 Continuous Evolution Actions
               </span>
-              <span className="text-xs text-[#6B7280]">
+              <span className="text-xs text-[#7E778B]">
                 Click an activity to simulate how Career DNA updates in real-time
               </span>
             </div>
@@ -381,7 +390,7 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
                 onClick={() => triggerEvent("project_completed", { title: "CAN Bus Telemetry Unit", techStack: ["C", "FreeRTOS", "STM32"] })}
                 className="hirevix-btn-secondary h-[36px] px-3.5 text-xs font-medium flex items-center gap-1.5"
               >
-                <Plus size={13} className="text-[#17143F]" />
+                <Plus size={13} className="text-[#28252D]" />
                 <span>Complete Project</span>
               </button>
 
@@ -390,7 +399,7 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
                 onClick={() => triggerEvent("interview_practiced", { category: "Embedded Systems Mock", score: 88 })}
                 className="hirevix-btn-secondary h-[36px] px-3.5 text-xs font-medium flex items-center gap-1.5"
               >
-                <Code2 size={13} className="text-[#17143F]" />
+                <Code2 size={13} className="text-[#28252D]" />
                 <span>Practice Interview</span>
               </button>
 
@@ -399,7 +408,7 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
                 onClick={() => triggerEvent("certification_added", { name: "ARM Cortex-M Architecture" })}
                 className="hirevix-btn-secondary h-[36px] px-3.5 text-xs font-medium flex items-center gap-1.5"
               >
-                <Award size={13} className="text-[#17143F]" />
+                <Award size={13} className="text-[#28252D]" />
                 <span>Add Certification</span>
               </button>
 
@@ -432,48 +441,48 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {/* FACET 1: ACADEMIC IDENTITY */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">1. Academic Identity</span>
-                <GraduationCap size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">1. Academic Identity</span>
+                <GraduationCap size={16} className="text-[#28252D]" />
               </div>
               <div className="space-y-2 text-xs">
-                <div className="font-semibold text-sm text-[#111827]">{dna.academicIdentity?.degree}</div>
-                <div className="text-[#6B7280]">{dna.academicIdentity?.streamName}</div>
-                <div className="p-2.5 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] text-[#374151]">
+                <div className="font-semibold text-sm text-[#28252D]">{dna.academicIdentity?.degree}</div>
+                <div className="text-[#7E778B]">{dna.academicIdentity?.streamName}</div>
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] text-[#374151]">
                   Specialization: <strong>{dna.academicIdentity?.specialization}</strong>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[#6B7280]">Academic Rigor:</span>
+                  <span className="text-[#7E778B]">Academic Rigor:</span>
                   <span className="font-mono font-bold text-[#3F6B4A]">{dna.academicIdentity?.academicRigorRating}/100</span>
                 </div>
               </div>
             </div>
 
             {/* FACET 2: PROFESSIONAL IDENTITY */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">2. Professional Identity</span>
-                <Briefcase size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">2. Professional Identity</span>
+                <Briefcase size={16} className="text-[#28252D]" />
               </div>
               <div className="space-y-2 text-xs">
-                <div className="font-semibold text-sm text-[#111827]">{dna.professionalIdentity?.name}</div>
-                <div className="text-[#6B7280]">Stage: {dna.professionalIdentity?.careerStage}</div>
-                <div className="p-2.5 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] text-[#374151]">
+                <div className="font-semibold text-sm text-[#28252D]">{dna.professionalIdentity?.name}</div>
+                <div className="text-[#7E778B]">Stage: {dna.professionalIdentity?.careerStage}</div>
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] text-[#374151]">
                   Current Status: <strong>{dna.professionalIdentity?.currentRole}</strong>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[#6B7280]">Verified Tenure:</span>
-                  <span className="font-mono font-bold text-[#111827]">{dna.professionalIdentity?.verifiedTenureYears} Years</span>
+                  <span className="text-[#7E778B]">Verified Tenure:</span>
+                  <span className="font-mono font-bold text-[#28252D]">{dna.professionalIdentity?.verifiedTenureYears} Years</span>
                 </div>
               </div>
             </div>
 
             {/* FACET 3: SKILL IDENTITY */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">3. Skill Identity</span>
-                <Award size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">3. Skill Identity</span>
+                <Award size={16} className="text-[#28252D]" />
               </div>
               <div className="space-y-2.5 text-xs">
                 <div>
@@ -487,10 +496,10 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
                   </div>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#17143F] font-bold uppercase block mb-1">Missing for Target</span>
+                  <span className="text-[10px] text-[#28252D] font-bold uppercase block mb-1">Missing for Target</span>
                   <div className="flex flex-wrap gap-1">
                     {dna.skillIdentity?.missingForTarget?.slice(0, 3).map((s: string, i: number) => (
-                      <span key={i} className="px-2 py-0.5 rounded bg-[#FAF8FF] text-[#17143F] font-medium border border-[#CFD7E2]">
+                      <span key={i} className="px-2 py-0.5 rounded bg-[#FFFFFF] text-[#28252D] font-medium border border-[#E6E1EC]">
                         {s}
                       </span>
                     ))}
@@ -500,42 +509,42 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
             </div>
 
             {/* FACET 4: PROJECT IDENTITY */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">4. Project Identity</span>
-                <Code2 size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">4. Project Identity</span>
+                <Code2 size={16} className="text-[#28252D]" />
               </div>
               <div className="space-y-2 text-xs">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="p-2.5 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] text-center">
-                    <span className="text-[10px] text-[#6B7280] block">Total Projects</span>
-                    <span className="font-mono text-base font-bold text-[#111827]">{dna.projectIdentity?.totalProjects}</span>
+                  <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] text-center">
+                    <span className="text-[10px] text-[#7E778B] block">Total Projects</span>
+                    <span className="font-mono text-base font-bold text-[#28252D]">{dna.projectIdentity?.totalProjects}</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] text-center">
-                    <span className="text-[10px] text-[#6B7280] block">Technical Depth</span>
-                    <span className="font-mono text-base font-bold text-[#17143F]">{dna.projectIdentity?.avgTechnicalDepth}%</span>
+                  <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] text-center">
+                    <span className="text-[10px] text-[#7E778B] block">Technical Depth</span>
+                    <span className="font-mono text-base font-bold text-[#28252D]">{dna.projectIdentity?.avgTechnicalDepth}%</span>
                   </div>
                 </div>
-                <div className="text-[#6B7280] pt-1">
-                  Live Deployments: <strong className="text-[#111827]">{dna.projectIdentity?.deploymentEvidenceCount}</strong>
+                <div className="text-[#7E778B] pt-1">
+                  Live Deployments: <strong className="text-[#28252D]">{dna.projectIdentity?.deploymentEvidenceCount}</strong>
                 </div>
               </div>
             </div>
 
             {/* FACET 5: CAREER INTENT & TRANSITION */}
             <div className={`p-6 rounded-3xl border shadow-xs space-y-4 ${
-              isTransition ? "bg-[#F0FDF4] border-[#BBF7D0]" : "bg-white border-[#E5E7EB]"
+              isTransition ? "bg-[#F0FDF4] border-[#BBF7D0]" : "bg-[#FFFFFF] border-[#E6E1EC]"
             }`}>
               <div className="flex items-center justify-between border-b border-inherit pb-3">
                 <span className={`text-[11px] font-mono font-bold uppercase ${
-                  isTransition ? "text-[#15803D]" : "text-[#17143F]"
+                  isTransition ? "text-[#15803D]" : "text-[#28252D]"
                 }`}>
                   5. Career Intent {isTransition && "· Transition Active"}
                 </span>
-                <Compass size={16} className={isTransition ? "text-[#15803D]" : "text-[#17143F]"} />
+                <Compass size={16} className={isTransition ? "text-[#15803D]" : "text-[#28252D]"} />
               </div>
               <div className="space-y-2 text-xs">
-                <div className="font-semibold text-sm text-[#111827]">
+                <div className="font-semibold text-sm text-[#28252D]">
                   {intent.intentRole}
                 </div>
                 {isTransition ? (
@@ -544,49 +553,49 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
                     <p className="text-[11px] text-[#15803D]">Transferable strengths identified · Zero context reset</p>
                   </div>
                 ) : (
-                  <p className="text-[#6B7280]">Direct alignment with core branch credentials.</p>
+                  <p className="text-[#7E778B]">Direct alignment with core branch credentials.</p>
                 )}
               </div>
             </div>
 
             {/* FACET 6: CAREER READINESS */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">6. Career Readiness</span>
-                <Activity size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">6. Career Readiness</span>
+                <Activity size={16} className="text-[#28252D]" />
               </div>
               <div className="flex items-baseline gap-2 font-serif">
-                <span className="text-4xl font-normal text-[#111827]">
+                <span className="text-4xl font-normal text-[#28252D]">
                   {dna.careerReadiness?.compositeScore}
                 </span>
-                <span className="text-sm text-[#6B7280] font-sans">/ 100</span>
+                <span className="text-sm text-[#7E778B] font-sans">/ 100</span>
                 <span className="text-xs font-mono font-bold text-[#3F6B4A] ml-auto">
                   {dna.careerReadiness?.readinessTier}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-1.5 text-[10.5px]">
-                <div className="p-1.5 rounded bg-[#FAF9F7] text-center border border-[#ECEAE6]">
+                <div className="p-1.5 rounded bg-[#FFFFFF] text-center border border-[#ECEAE6]">
                   Resume: <strong>{dna.careerReadiness?.breakdown?.resumeHealth}</strong>
                 </div>
-                <div className="p-1.5 rounded bg-[#FAF9F7] text-center border border-[#ECEAE6]">
+                <div className="p-1.5 rounded bg-[#FFFFFF] text-center border border-[#ECEAE6]">
                   Projects: <strong>{dna.careerReadiness?.breakdown?.projectDepth}</strong>
                 </div>
-                <div className="p-1.5 rounded bg-[#FAF9F7] text-center border border-[#ECEAE6]">
+                <div className="p-1.5 rounded bg-[#FFFFFF] text-center border border-[#ECEAE6]">
                   Domain: <strong>{dna.careerReadiness?.breakdown?.domainRelevance}</strong>
                 </div>
               </div>
             </div>
 
             {/* FACET 7: TARGET ROLES */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">7. Target Roles</span>
-                <Target size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">7. Target Roles</span>
+                <Target size={16} className="text-[#28252D]" />
               </div>
               <div className="space-y-2 text-xs">
                 {dna.targetRoles?.slice(0, 3).map((r: any, i: number) => (
-                  <div key={i} className="p-2 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] flex items-center justify-between">
-                    <span className="font-semibold text-[#111827]">{r.role}</span>
+                  <div key={i} className="p-2 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] flex items-center justify-between">
+                    <span className="font-semibold text-[#28252D]">{r.role}</span>
                     <span className="font-mono text-[#3F6B4A] font-bold">{r.matchPct}%</span>
                   </div>
                 ))}
@@ -594,14 +603,14 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
             </div>
 
             {/* FACET 8: SKILL GAPS */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">8. Skill Gaps</span>
-                <AlertTriangle size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">8. Skill Gaps</span>
+                <AlertTriangle size={16} className="text-[#28252D]" />
               </div>
               <div className="space-y-2 text-xs">
-                <div className="text-[#6B7280]">
-                  Immediate Blocker: <strong className="text-[#17143F]">{dna.skillGaps?.immediateBlockers?.[0] || "CAN Protocol"}</strong>
+                <div className="text-[#7E778B]">
+                  Immediate Blocker: <strong className="text-[#28252D]">{dna.skillGaps?.immediateBlockers?.[0] || "CAN Protocol"}</strong>
                 </div>
                 <div className="space-y-1">
                   {dna.skillGaps?.roadmapOrder?.slice(0, 3).map((s: any, i: number) => (
@@ -614,14 +623,14 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
             </div>
 
             {/* FACET 9: CAREER TRAJECTORY */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-[11px] font-mono font-bold uppercase text-[#17143F]">9. Career Trajectory</span>
-                <TrendingUp size={16} className="text-[#17143F]" />
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-[11px] font-mono font-bold uppercase text-[#28252D]">9. Career Trajectory</span>
+                <TrendingUp size={16} className="text-[#28252D]" />
               </div>
               <div className="space-y-1.5 text-xs">
-                <div className="text-[#6B7280]">Next Milestone:</div>
-                <div className="font-semibold text-[#111827]">{dna.careerTrajectory?.nextMilestone}</div>
+                <div className="text-[#7E778B]">Next Milestone:</div>
+                <div className="font-semibold text-[#28252D]">{dna.careerTrajectory?.nextMilestone}</div>
                 <div className="text-[11px] text-[#3F6B4A] pt-1">
                   3-Yr Horizon: <strong>{dna.careerTrajectory?.growthHorizon3Yr}</strong>
                 </div>
@@ -629,17 +638,17 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
             </div>
 
             {/* FACET 10: EVIDENCE CONFIDENCE */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E5E7EB] shadow-xs space-y-4 lg:col-span-3">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+            <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4 lg:col-span-3">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
                 <span className="text-[11px] font-mono font-bold uppercase text-[#3F6B4A]">10. Evidence Confidence</span>
                 <ShieldCheck size={18} className="text-[#3F6B4A]" />
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                 <div>
-                  <div className="font-semibold text-sm text-[#111827]">
+                  <div className="font-semibold text-sm text-[#28252D]">
                     {dna.evidenceConfidence?.confidencePct}% Document Grounded
                   </div>
-                  <p className="text-[#6B7280] mt-0.5">
+                  <p className="text-[#7E778B] mt-0.5">
                     {dna.evidenceConfidence?.auditMethodology} · {dna.evidenceConfidence?.verifiedClaimsCount} verified claims.
                   </p>
                 </div>
@@ -653,15 +662,15 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
           </div>
 
           {/* ── LIVE CAREER DNA EVENT HISTORY LOG ── */}
-          <div className="bg-white rounded-3xl border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-4">
+          <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-7 sm:p-9 shadow-[0_2px_12px_rgba(34,26,28,0.03)] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
               <div className="flex items-center gap-2">
-                <History size={16} className="text-[#17143F]" />
-                <h3 className="font-serif text-xl font-normal text-[#111827]">
+                <History size={16} className="text-[#28252D]" />
+                <h3 className="font-serif text-xl font-normal text-[#28252D]">
                   Career DNA Evolution Timeline
                 </h3>
               </div>
-              <span className="text-xs text-[#6B7280]">
+              <span className="text-xs text-[#7E778B]">
                 {dna.eventHistory?.length || 1} Events Recorded
               </span>
             </div>
@@ -670,11 +679,11 @@ export function HirevixCareerDNAStudio({ initialDNA }: CareerDNAStudioProps) {
               {dna.eventHistory?.slice(-5).reverse().map((ev: any, idx: number) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#FAF9F7] border border-[#ECEAE6] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                  className="p-4 rounded-xl bg-[#FFFFFF] border border-[#ECEAE6] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-semibold text-[#111827]">{ev.title}</div>
-                    <div className="text-[#17143F] font-medium">{ev.impact}</div>
+                    <div className="font-semibold text-[#28252D]">{ev.title}</div>
+                    <div className="text-[#28252D] font-medium">{ev.impact}</div>
                   </div>
                   <span className="text-[11px] font-mono text-[#9CA3AF]">
                     {new Date(ev.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}

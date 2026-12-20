@@ -119,7 +119,7 @@ export function TemplateCard({ template, onSelect, className }: TemplateCardProp
           </Link>
           <Link
             href={`/resume/preview?template=${template.id}`}
-            className="p-2 rounded-full bg-white/90 text-[var(--text-1)] hover:bg-white transition-colors shadow-soft"
+            className="p-2 rounded-full bg-[#FFFFFF]/90 text-[var(--text-1)] hover:bg-[#FFFFFF] transition-colors shadow-soft"
             title="Preview template"
           >
             <Eye size={15} strokeWidth={1.5} className="text-[var(--text-1)]" />

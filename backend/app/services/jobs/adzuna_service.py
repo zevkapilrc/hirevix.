@@ -119,43 +119,59 @@ class AdzunaService(BaseJobProvider):
         return "On-site"
 
     def _determine_industry_and_category(self, title: str, category_tag: str, desc: str) -> Tuple[str, str]:
-        """Categorize job by discipline/industry."""
-        text = f"{title} {category_tag} {desc}".lower()
-        
-        if any(k in text for k in ["accounting", "finance", "auditing", "tax", "banking", "financial", "cpa", "ca"]):
-            return "Finance & Banking", "Finance"
-        if any(k in text for k in ["marketing", "pr", "advertising", "seo", "content", "social media", "copywriting"]):
-            return "Marketing & Media", "Marketing"
-        if any(k in text for k in ["design", "ui/ux", "graphic", "art", "creative", "figma", "animator"]):
-            return "Design & Creative", "Design"
-        if any(k in text for k in ["legal", "law", "attorney", "counsel", "compliance", "paralegal"]):
-            return "Legal & Compliance", "Legal"
-        if any(k in text for k in ["healthcare", "nurse", "medical", "pharmacy", "clinical", "biotech", "doctor"]):
-            return "Healthcare & Life Sciences", "Healthcare"
-        if any(k in text for k in ["hr", "human resources", "talent", "recruitment", "people ops"]):
-            return "Human Resources", "Human Resources"
-        if any(k in text for k in ["logistics", "supply chain", "procurement", "operations", "warehouse"]):
-            return "Operations & Supply Chain", "Operations"
-        if any(k in text for k in ["teaching", "education", "tutor", "curriculum", "professor", "instructor"]):
-            return "Education & Academia", "Education"
-        if any(k in text for k in ["hospitality", "hotel", "travel", "chef", "tourism", "front desk"]):
-            return "Hospitality & Travel", "Hospitality"
-        if any(k in text for k in ["sales", "account executive", "bdr", "sdr", "business development"]):
-            return "Sales & Business Development", "Sales"
-        if any(k in text for k in ["software", "developer", "engineer", "data", "cloud", "security", "ai", "machine learning", "it", "tech"]):
-            return "Technology & Software", "Technology"
+        """Categorize job cleanly using word-boundary regex prioritizing title & Adzuna category tag."""
+        primary = f"{title} {category_tag}".lower()
+        fallback = f"{primary} {(desc or '')[:400]}".lower()
+
+        rules = [
+            (["ai engineer", "machine learning", "deep learning", "nlp", "llm", "generative ai", "computer vision", "pytorch", "tensorflow"], "AI & Machine Learning", "AI & ML"),
+            (["data scientist", "data analyst", "data engineer", "analytics", "business intelligence", "power bi", "tableau", "sql"], "Data Science & Analytics", "Data Science"),
+            (["cybersecurity", "security engineer", "infosec", "soc analyst", "penetration tester", "ethical hacker", "iam"], "Cybersecurity", "Cybersecurity"),
+            (["devops", "sre", "site reliability", "kubernetes", "cloud engineer", "aws", "azure", "gcp", "terraform", "docker"], "Cloud & DevOps", "Cloud & DevOps"),
+            (["software engineer", "software developer", "full stack", "fullstack", "frontend", "front end", "backend", "back end", "react", "node", "python", "java", "golang", "developer", "programmer", "sde", "android", "ios", "flutter"], "Technology & Software", "Software Engineering"),
+            (["embedded", "firmware", "vlsi", "fpga", "semiconductor", "electronics", "iot", "hardware engineer"], "Electronics & Embedded", "Electronics & Embedded"),
+            (["mechanical", "civil", "electrical engineer", "cad", "manufacturing", "production engineer", "plant engineer"], "Core Engineering", "Core Engineering"),
+            (["product manager", "product owner", "scrum master", "technical program manager"], "Product Management", "Product Management"),
+            (["ui/ux", "ux designer", "ui designer", "graphic designer", "product designer", "figma", "animator", "creative"], "Design & Creative", "Design"),
+            (["business analyst", "management consultant", "strategy", "project manager"], "Business & Consulting", "Business & Consulting"),
+            (["healthcare", "nurse", "medical", "pharmacy", "pharma", "clinical", "biotech", "biotechnology", "doctor", "hospital"], "Healthcare & Life Sciences", "Healthcare"),
+            (["accounting", "accountant", "finance", "financial", "auditing", "auditor", "tax", "banking", "fintech", "cpa", "chartered accountant"], "Finance & Banking", "Finance"),
+            (["marketing", "digital marketing", "advertising", "seo", "content writer", "social media", "copywriter", "brand manager", "public relations"], "Marketing & Media", "Marketing"),
+            (["legal", "lawyer", "attorney", "counsel", "compliance", "paralegal"], "Legal & Compliance", "Legal"),
+            (["human resources", "hr manager", "hr executive", "talent acquisition", "recruiter", "recruitment", "people ops"], "Human Resources", "Human Resources"),
+            (["logistics", "supply chain", "procurement", "operations manager", "operations executive", "warehouse"], "Operations & Supply Chain", "Operations"),
+            (["customer support", "customer service", "technical support", "helpdesk", "client success"], "Customer Support", "Customer Support"),
+            (["teacher", "teaching", "education", "tutor", "curriculum", "professor", "instructor", "lecturer"], "Education & Academia", "Education"),
+            (["hospitality", "hotel", "travel", "chef", "tourism", "front desk"], "Hospitality & Travel", "Hospitality"),
+            (["sales", "account executive", "bdr", "sdr", "business development"], "Sales & Business Development", "Sales"),
+        ]
+
+        for source_text in (primary, fallback):
+            for keywords, industry, category in rules:
+                for kw in keywords:
+                    if re.search(r"\b" + re.escape(kw) + r"\b", source_text):
+                        return industry, category
 
         return "Cross-Functional", "General"
 
     def _determine_experience_level(self, title: str, desc: str) -> str:
         text = f"{title} {desc}".lower()
-        if any(k in text for k in ["lead", "principal", "director", "head of", "architect", "manager"]):
-            return "Senior"
-        if any(k in text for k in ["senior", "sr.", "sr ", "5+ years", "6+ years", "7+ years", "8+ years"]):
-            return "Senior"
-        if any(k in text for k in ["junior", "jr.", "jr ", "entry", "intern", "trainee", "fresher", "graduate"]):
+        t_low = (title or "").lower()
+        if any(k in t_low for k in ["intern", "internship", "trainee", "fresher", "graduate", "apprentice"]):
             return "Entry-Level"
-        return "Mid-Level"
+        if any(k in t_low for k in ["lead", "principal", "director", "head of", "architect", "staff ", "vp "]):
+            return "Senior"
+        if any(k in t_low for k in ["senior", "sr.", "sr "]):
+            return "Senior"
+        if any(k in t_low for k in ["junior", "jr.", "jr ", "entry level", "entry-level", "associate"]):
+            return "Entry-Level"
+        if any(k in text for k in ["5+ years", "6+ years", "7+ years", "8+ years", "10+ years"]):
+            return "Senior"
+        if any(k in text for k in ["2+ years", "3+ years", "4+ years", "2-5 years", "3-5 years", "2-4 years", "3-6 years", "mid-level", "mid level"]):
+            return "Mid-Level"
+        if any(k in text for k in ["0-1 year", "0-2 year", "fresher", "no experience", "entry-level", "entry level", "internship"]):
+            return "Entry-Level"
+        return "Not specified"
 
     def _extract_skills(self, text: str) -> Tuple[List[str], List[str]]:
         SKILL_LIST = [
@@ -192,7 +208,7 @@ class AdzunaService(BaseJobProvider):
             if currency == "INR":
                 return f"{curr_symbol}{min_val/100000:.1f}L+ / yr"
             return f"{curr_symbol}{int(min_val):,} / yr"
-        return "Competitive Salary"
+        return "Not disclosed"
 
     def normalize(self, raw: Dict[str, Any], idx: int = 0, country_code: str = "in") -> NormalizedJob:
         job_id = str(raw.get("id") or f"adzuna-{idx}")
@@ -211,9 +227,9 @@ class AdzunaService(BaseJobProvider):
         currency = COUNTRY_CURRENCY_MAP.get(country_code, "INR")
 
         if country_code == "in":
-            # High-precision State & City Resolution via IndiaGeographyResolver
+            # Resolve strictly from location display + title to avoid false description city matches
             resolved_city, resolved_state, normalized_loc = india_geography_resolver.resolve_city_and_state(
-                loc_display, f"{title} {desc}"
+                loc_display, title
             )
         else:
             normalized_loc = loc_display or country_name
@@ -227,8 +243,11 @@ class AdzunaService(BaseJobProvider):
         work_mode = self._determine_work_mode(raw)
         contract_type = raw.get("contract_type")
         contract_time = raw.get("contract_time")
+        title_low = title.lower()
         employment_type = "Full-time"
-        if contract_time == "part_time":
+        if any(k in title_low for k in ["intern", "internship", "summer trainee", "apprentice"]):
+            employment_type = "Internship"
+        elif contract_time == "part_time":
             employment_type = "Part-time"
         elif contract_type == "contract":
             employment_type = "Contract"
@@ -348,6 +367,8 @@ class AdzunaService(BaseJobProvider):
         loc_input = (location or "").strip().lower()
 
         # Resolve country code from explicit country parameter or location
+        if c_input in ("worldwide", "global"):
+            return []
         country_code = "in"
         if c_input in COUNTRY_CODE_MAP:
             country_code = COUNTRY_CODE_MAP[c_input]

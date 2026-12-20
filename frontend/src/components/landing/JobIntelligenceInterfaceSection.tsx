@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import {
   Briefcase,
   Search,
@@ -72,12 +73,12 @@ export default function JobIntelligenceInterfaceSection() {
   const activeJob = SAMPLE_JOBS.find((j) => j.id === selectedJobId) || SAMPLE_JOBS[0];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF9F7] text-[#171719] border-b border-[#E7E4E1]">
+    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#171719] border-b border-[#E7E4E1]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="max-w-3xl mb-12 text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F8ECEF] border border-[#6941F5]/20 text-xs font-bold font-mono uppercase tracking-wider text-[#17143F] mb-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F8ECEF] border border-[#5F4A8B]/20 text-xs font-bold font-mono uppercase tracking-wider text-[#28252D] mb-2.5">
             <Briefcase size={12} />
             <span>Job Intelligence Interface</span>
           </div>
@@ -94,42 +95,39 @@ export default function JobIntelligenceInterfaceSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* LEFT: Quick Filter Presets (3 Cols) */}
-          <div className="lg:col-span-3 bg-white rounded-[12px] border border-[#E7E4E1] p-4 text-left space-y-4">
+          <div className="lg:col-span-3 bg-[#FFFFFF] rounded-[12px] border border-[#E7E4E1] p-4 text-left space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#E7E4E1]">
               <span className="text-xs font-bold uppercase tracking-wider text-[#171719] font-mono flex items-center gap-1.5">
                 <Filter size={13} />
                 <span>Filters</span>
               </span>
-              <span className="text-[10px] text-[#17143F] font-semibold cursor-pointer">Reset</span>
+              <span className="text-[10px] text-[#28252D] font-semibold cursor-pointer">Reset</span>
             </div>
 
             <div className="space-y-3 text-xs">
               <div>
                 <label className="text-[11px] font-semibold text-[#5F6065] block mb-1">Role Track</label>
-                <div className="p-2 rounded bg-[#FAF9F7] border border-[#E7E4E1] font-medium text-[#171719]">
+                <div className="p-2 rounded bg-[#FFFFFF] border border-[#E7E4E1] font-medium text-[#171719]">
                   Infrastructure / Systems
                 </div>
               </div>
 
               <div>
                 <label className="text-[11px] font-semibold text-[#5F6065] block mb-1">Seniority Level</label>
-                <div className="space-y-1">
+                <div className="space-y-1.5 flex flex-col">
                   {["Staff / Principal", "Senior", "Lead / Manager"].map((lvl, idx) => (
-                    <label key={lvl} className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        defaultChecked={idx === 0}
-                        className="rounded border-[#E7E4E1] text-[#17143F] focus:ring-[#6941F5]/20"
-                      />
-                      <span className="text-[#171719]">{lvl}</span>
-                    </label>
+                    <Checkbox
+                      key={lvl}
+                      defaultChecked={idx === 0}
+                      label={<span className="text-xs font-normal text-[#171719]">{lvl}</span>}
+                    />
                   ))}
                 </div>
               </div>
 
               <div>
                 <label className="text-[11px] font-semibold text-[#5F6065] block mb-1">Minimum Match %</label>
-                <div className="flex items-center justify-between font-mono font-bold text-xs text-[#17143F]">
+                <div className="flex items-center justify-between font-mono font-bold text-xs text-[#28252D]">
                   <span>80%+ Match</span>
                   <span className="text-[10px] text-[#217A52]">High Alignment</span>
                 </div>
@@ -151,8 +149,8 @@ export default function JobIntelligenceInterfaceSection() {
                   onClick={() => setSelectedJobId(job.id)}
                   className={`p-3.5 rounded-[10px] border transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-white border-[#6941F5] shadow-xs"
-                      : "bg-white border-[#E7E4E1] hover:bg-[#FAF9F7]"
+                      ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-xs"
+                      : "bg-[#FFFFFF] border-[#E7E4E1] hover:bg-[#FFFFFF]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -187,9 +185,9 @@ export default function JobIntelligenceInterfaceSection() {
           </div>
 
           {/* RIGHT: Detailed Spec & 1-Click Tailor Drawer (4 Cols) */}
-          <div className="lg:col-span-4 bg-white rounded-[12px] border border-[#E7E4E1] p-5 text-left shadow-xs">
+          <div className="lg:col-span-4 bg-[#FFFFFF] rounded-[12px] border border-[#E7E4E1] p-5 text-left shadow-xs">
             <div className="pb-3 mb-3 border-b border-[#E7E4E1]">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#17143F] font-bold">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#28252D] font-bold">
                 Live Alignment Diagnostic
               </span>
               <h3 className="text-sm font-bold text-[#171719] mt-0.5">
@@ -243,7 +241,7 @@ export default function JobIntelligenceInterfaceSection() {
             <div className="mt-5 pt-3 border-t border-[#E7E4E1]">
               <Link
                 href={`/job-tailoring?job=${activeJob.id}`}
-                className="w-full py-2.5 px-3 rounded-lg bg-[#6941F5] hover:bg-[#521025] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors no-underline shadow-xs"
+                className="w-full py-2.5 px-3 rounded-lg bg-[#5F4A8B] hover:bg-[#521025] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors no-underline shadow-xs"
               >
                 <Sparkles size={12} />
                 <span>Tailor Resume to {activeJob.company}</span>

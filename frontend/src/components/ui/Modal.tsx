@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,8 +16,8 @@ export interface ModalProps {
 }
 
 /**
- * Hyrevix Modal Primitive — Locked System v3.0
- * 24px panel radius, pure white surface, 1px #E5EAF1 line border, wine-tinted shadow.
+ * Hirevix. Modal Primitive — Locked System v3.0
+ * 24px panel radius, pure white surface, 1px #E6E1EC line border, wine-tinted shadow.
  * Motion: 200ms backdrop fade, panel spring from 12px offset (y: 12 -> 0).
  */
 export const Modal: React.FC<ModalProps> = ({
@@ -69,7 +69,7 @@ export const Modal: React.FC<ModalProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#120D2B]/55 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#000000]/55 "
             aria-hidden="true"
           />
 
@@ -81,18 +81,18 @@ export const Modal: React.FC<ModalProps> = ({
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={SPRINGS.snappy}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full ${sizeClasses[size] || sizeClasses.md} bg-white rounded-2xl overflow-hidden shadow-soft-md border border-[#E9E2FF] z-10`}
+            className={`relative w-full ${sizeClasses[size] || sizeClasses.md} bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-level-3 border border-[#E6E1EC] z-10`}
           >
             {/* Header */}
-            <div className="flex items-start justify-between px-6 sm:px-8 py-5 sm:py-6 border-b border-[#E9E2FF]">
+            <div className="flex items-start justify-between px-6 sm:px-8 py-5 sm:py-6 border-b border-[#E6E1EC]">
               <div>
                 {title && (
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0B1535] tracking-tight">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#28252D] tracking-tight">
                     {title}
                   </h3>
                 )}
                 {description && (
-                  <p className="text-xs sm:text-sm text-[#4A5578] mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#575163] mt-1 leading-relaxed">
                     {description}
                   </p>
                 )}
@@ -100,7 +100,7 @@ export const Modal: React.FC<ModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#7A85A4] hover:text-[#0B1535] hover:bg-[#F5F7FC] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5BFF] cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#7E778B] hover:text-[#28252D] hover:bg-[#F7F5F2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B] cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4 stroke-[1.75]" />
@@ -108,13 +108,13 @@ export const Modal: React.FC<ModalProps> = ({
             </div>
 
             {/* Content */}
-            <div className="p-6 sm:p-8 overflow-y-auto max-h-[70vh] text-xs sm:text-sm text-[#4A5578] leading-relaxed">
+            <div className="p-6 sm:p-8 overflow-y-auto max-h-[70vh] text-xs sm:text-sm text-[#575163] leading-relaxed">
               {children}
             </div>
 
             {/* Footer */}
             {footer !== undefined ? (
-              <div className="px-6 sm:px-8 py-4 sm:py-5 border-t border-[#E9E2FF] flex items-center justify-end gap-3 bg-[#F5F7FC]">
+              <div className="px-6 sm:px-8 py-4 sm:py-5 border-t border-[#E6E1EC] flex items-center justify-end gap-3 bg-[#FFFFFF]">
                 {footer}
               </div>
             ) : null}

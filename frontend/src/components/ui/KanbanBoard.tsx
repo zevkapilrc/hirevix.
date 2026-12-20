@@ -52,19 +52,19 @@ export function KanbanBoard({
         return (
           <div
             key={col.id}
-            className="flex flex-col rounded-[20px] bg-[#FAF8FF] dark:bg-[#15112B] border border-[#E6E1F6] dark:border-[#2A2254] p-3 min-w-[240px]"
+            className="flex flex-col rounded-[20px] bg-[#FFFFFF] border border-[#E6E1F6] p-3 min-w-[240px]"
           >
             {/* Column Header */}
-            <div className="flex items-center justify-between pb-3 px-1 border-b border-[#E6E1F6] dark:border-[#2A2254] mb-3">
+            <div className="flex items-center justify-between pb-3 px-1 border-b border-[#E6E1F6] mb-3">
               <div className="flex items-center gap-2">
                 <span
                   className="w-2.5 h-2.5 rounded-full"
                   style={{ backgroundColor: col.color }}
                 />
-                <span className="text-xs font-bold text-[#1A1535] dark:text-[#F6F4FF]">
+                <span className="text-xs font-bold text-[#1A1535]">
                   {col.label}
                 </span>
-                <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-full bg-[#EFEAFF] dark:bg-[#211B44] text-[#5B3DF5] dark:text-[#A78BFA] font-bold">
+                <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5B3DF5] font-bold">
                   {colItems.length}
                 </span>
               </div>
@@ -73,7 +73,7 @@ export function KanbanBoard({
                 <button
                   type="button"
                   onClick={() => onAddItem(col.id)}
-                  className="w-6 h-6 rounded-lg hover:bg-white dark:hover:bg-[#211B44] text-[#625D7E] flex items-center justify-center cursor-pointer border-none bg-transparent"
+                  className="w-6 h-6 rounded-lg hover:bg-[#FFFFFF] text-[#625D7E] flex items-center justify-center cursor-pointer border-none bg-transparent"
                   title={`Add application to ${col.label}`}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -85,7 +85,7 @@ export function KanbanBoard({
             <div className="flex-1 space-y-2.5 min-h-[300px]">
               {colItems.length === 0 ? (
                 <div className="h-full flex items-center justify-center text-center p-4">
-                  <p className="text-[11px] text-[#625D7E] dark:text-[#9E98C2] m-0">
+                  <p className="text-[11px] text-[#625D7E] m-0">
                     No applications in {col.label}
                   </p>
                 </div>
@@ -94,14 +94,14 @@ export function KanbanBoard({
                   <div
                     key={item.id}
                     onClick={() => onItemClick && onItemClick(item)}
-                    className="p-3.5 rounded-[14px] bg-white dark:bg-[#211B44] border border-[#E6E1F6] dark:border-[#2A2254] shadow-xs hover:shadow-sm hover:border-[#5B3DF5]/40 transition-all cursor-pointer space-y-2 text-left"
+                    className="p-3.5 rounded-[14px] bg-[#FFFFFF] border border-[#E6E1F6] shadow-xs hover:shadow-sm hover:border-[#5B3DF5]/40 transition-all cursor-pointer space-y-2 text-left"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-[11px] font-semibold text-[#625D7E] dark:text-[#9E98C2]">
+                        <div className="text-[11px] font-semibold text-[#625D7E]">
                           {item.company}
                         </div>
-                        <h5 className="text-xs font-bold text-[#1A1535] dark:text-[#F6F4FF] m-0 mt-0.5">
+                        <h5 className="text-xs font-bold text-[#1A1535] m-0 mt-0.5">
                           {item.role}
                         </h5>
                       </div>
@@ -113,12 +113,12 @@ export function KanbanBoard({
                     </div>
 
                     {item.salary && (
-                      <div className="text-[11px] font-mono text-[#5B3DF5] dark:text-[#A78BFA] font-medium">
+                      <div className="text-[11px] font-mono text-[#5B3DF5] font-medium">
                         {item.salary}
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between text-[10px] text-[#625D7E] pt-1 border-t border-[#E6E1F6]/60 dark:border-[#2A2254]/60">
+                    <div className="flex items-center justify-between text-[10px] text-[#625D7E] pt-1 border-t border-[#E6E1F6]/60">
                       <span>{item.appliedDate || "Saved"}</span>
                       {onMoveItem && (
                         <select
@@ -127,7 +127,7 @@ export function KanbanBoard({
                             e.stopPropagation();
                             onMoveItem(item.id, e.target.value as KanbanItem["stage"]);
                           }}
-                          className="text-[10px] bg-[#FAF8FF] dark:bg-[#15112B] border border-[#E6E1F6] dark:border-[#2A2254] rounded-md px-1 py-0.5 outline-none cursor-pointer text-[#1A1535] dark:text-[#F6F4FF]"
+                          className="text-[10px] bg-[#FFFFFF] border border-[#E6E1F6] rounded-md px-1 py-0.5 outline-none cursor-pointer text-[#1A1535]"
                         >
                           {DEFAULT_COLUMNS.map((c) => (
                             <option key={c.id} value={c.id}>

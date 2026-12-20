@@ -306,32 +306,32 @@ export function PremiumResumeBuilder() {
                       style={{ transform: `scale(${zoom / 100})` }}
                       className="origin-top"
                     >
-                      <div className="bg-white rounded-lg shadow-2xl overflow-hidden">
+                      <div className="bg-[#FFFFFF] rounded-lg shadow-2xl overflow-hidden">
                         {/* Resume Preview */}
                         <div className="p-8 space-y-6">
-                          <div className="text-center border-b-2 border-gray-200 pb-6">
-                            <h1 className="text-2xl font-bold text-gray-900">John Doe</h1>
-                            <p className="text-lg text-gray-600">Senior Software Engineer</p>
-                            <div className="flex justify-center gap-4 mt-2 text-sm text-gray-500">
+                          <div className="text-center border-b-2 border-[#E6E1EC] pb-6">
+                            <h1 className="text-2xl font-bold text-[#28252D]">John Doe</h1>
+                            <p className="text-lg text-[#7E778B]">Senior Software Engineer</p>
+                            <div className="flex justify-center gap-4 mt-2 text-sm text-[#7E778B]">
                               <span>john@example.com</span>
                               <span>+1 555 123 4567</span>
                             </div>
                           </div>
                           
                           <div>
-                            <h2 className="text-lg font-bold text-gray-900 mb-3">Professional Summary</h2>
-                            <p className="text-sm text-gray-600 leading-relaxed">
+                            <h2 className="text-lg font-bold text-[#28252D] mb-3">Professional Summary</h2>
+                            <p className="text-sm text-[#7E778B] leading-relaxed">
                               Experienced software engineer with a passion for building scalable applications and leading high-performing teams.
                             </p>
                           </div>
                           
                           <div>
-                            <h2 className="text-lg font-bold text-gray-900 mb-3">Experience</h2>
+                            <h2 className="text-lg font-bold text-[#28252D] mb-3">Experience</h2>
                             <div className="space-y-4">
                               <div>
-                                <h3 className="text-base font-bold text-gray-900">Senior Developer</h3>
-                                <p className="text-sm text-gray-600">TechCorp • 2020 - Present</p>
-                                <p className="text-sm text-gray-500 mt-1">Led development of core platform features</p>
+                                <h3 className="text-base font-bold text-[#28252D]">Senior Developer</h3>
+                                <p className="text-sm text-[#7E778B]">TechCorp • 2020 - Present</p>
+                                <p className="text-sm text-[#7E778B] mt-1">Led development of core platform features</p>
                               </div>
                             </div>
                           </div>

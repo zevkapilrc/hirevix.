@@ -73,18 +73,18 @@ export default function AdminSystemHealthPage() {
 
   const getCategoryIcon = (name: string) => {
     if (name.includes("API"))
-      return <Server className="h-4 w-4 text-[#6941F5]" />;
+      return <Server className="h-4 w-4 text-[#5F4A8B]" />;
     if (name.includes("Database"))
-      return <Database className="h-4 w-4 text-[#6941F5]" />;
+      return <Database className="h-4 w-4 text-[#5F4A8B]" />;
     if (name.includes("Authentication"))
       return <ShieldCheck className="h-4 w-4 text-emerald-600" />;
     if (name.includes("AI") || name.includes("Engine"))
-      return <Cpu className="h-4 w-4 text-[#5427D9]" />;
+      return <Cpu className="h-4 w-4 text-[#28252D]" />;
     if (name.includes("Job"))
       return <Briefcase className="h-4 w-4 text-amber-600" />;
     if (name.includes("Payment"))
-      return <CreditCard className="h-4 w-4 text-[#6941F5]" />;
-    return <HardDrive className="h-4 w-4 text-[#51607A]" />;
+      return <CreditCard className="h-4 w-4 text-[#5F4A8B]" />;
+    return <HardDrive className="h-4 w-4 text-[#575163]" />;
   };
 
   if (loading && !healthData) {
@@ -130,17 +130,17 @@ export default function AdminSystemHealthPage() {
         }
         actions={
           <div className="flex items-center gap-3">
-            <span className="hidden font-mono text-[11px] text-[#51607A] sm:inline">
+            <span className="hidden font-mono text-[11px] text-[#575163] sm:inline">
               Auto-refresh · 30s
             </span>
             <button
               type="button"
               onClick={fetchHealth}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer disabled:opacity-50"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-[#6941F5] ${
+                className={`h-3.5 w-3.5 text-[#5F4A8B] ${
                   loading ? "animate-spin" : ""
                 }`}
               />
@@ -151,14 +151,14 @@ export default function AdminSystemHealthPage() {
       />
 
       {/* Summary Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-sm sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-600">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#CBE3D6] bg-[#ECF5F0] text-emerald-600">
             <Activity className="h-5 w-5" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="m-0 text-base font-bold text-[#17143F]">
+              <h2 className="m-0 text-base font-bold text-[#28252D]">
                 {operationalCount === services.length && services.length > 0
                   ? "All Core Services Operational"
                   : `${operationalCount} of ${services.length} Services Operational`}
@@ -170,7 +170,7 @@ export default function AdminSystemHealthPage() {
                 />
               )}
             </div>
-            <p className="mt-1 m-0 text-xs text-[#51607A]">
+            <p className="mt-1 m-0 text-xs text-[#575163]">
               Last verified:{" "}
               {healthData?.last_checked
                 ? new Date(healthData.last_checked).toLocaleTimeString()
@@ -179,16 +179,16 @@ export default function AdminSystemHealthPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-6 border-t border-[#E9E2FF] pt-3 font-mono text-xs sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
+        <div className="flex items-center gap-6 border-t border-[#E6E1EC] pt-3 font-mono text-xs sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
           <div>
-            <span className="block text-[10px] text-[#51607A]">AVG LATENCY</span>
-            <span className="font-bold text-[#17143F]">
-              {avgLatency !== null ? `${avgLatency} ms` : "—"}
+            <span className="block text-[10px] text-[#575163]">AVG LATENCY</span>
+            <span className="font-bold text-[#28252D]">
+              {avgLatency !== null ? `${avgLatency} ms` : "-"}
             </span>
           </div>
           <div>
-            <span className="block text-[10px] text-[#51607A]">SERVICES</span>
-            <span className="font-bold text-[#17143F]">
+            <span className="block text-[10px] text-[#575163]">SERVICES</span>
+            <span className="font-bold text-[#28252D]">
               {operationalCount}/{services.length} OK
             </span>
           </div>
@@ -200,18 +200,18 @@ export default function AdminSystemHealthPage() {
         {services.map((svc, idx) => (
           <div
             key={svc.name + idx}
-            className="rounded-2xl border border-[#E9E2FF] bg-white p-5 shadow-xs space-y-3 transition-colors hover:border-[#6941F5]/40"
+            className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 shadow-xs space-y-3 transition-colors hover:border-[#5F4A8B]/40"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-2.5">
+                <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-2.5">
                   {getCategoryIcon(svc.name)}
                 </div>
                 <div>
-                  <h3 className="m-0 text-sm font-bold text-[#17143F]">
+                  <h3 className="m-0 text-sm font-bold text-[#28252D]">
                     {svc.name}
                   </h3>
-                  <span className="font-mono text-[11px] text-[#51607A]">
+                  <span className="font-mono text-[11px] text-[#575163]">
                     {svc.category}
                   </span>
                 </div>
@@ -229,26 +229,26 @@ export default function AdminSystemHealthPage() {
               />
             </div>
 
-            <div className="grid grid-cols-3 gap-2 border-t border-[#E9E2FF] pt-3 font-mono text-[11px]">
+            <div className="grid grid-cols-3 gap-2 border-t border-[#E6E1EC] pt-3 font-mono text-[11px]">
               <div>
-                <span className="block text-[10px] text-[#51607A]">
+                <span className="block text-[10px] text-[#575163]">
                   RESPONSE TIME
                 </span>
-                <span className="font-bold text-[#17143F]">
+                <span className="font-bold text-[#28252D]">
                   {svc.response_time_ms} ms
                 </span>
               </div>
               <div>
-                <span className="block text-[10px] text-[#51607A]">
+                <span className="block text-[10px] text-[#575163]">
                   ERROR RATE
                 </span>
-                <span className="font-bold text-emerald-700">
+                <span className="font-bold text-[#287A55]">
                   {svc.error_rate}
                 </span>
               </div>
               <div>
-                <span className="block text-[10px] text-[#51607A]">CHECKED</span>
-                <span className="text-[#51607A]">
+                <span className="block text-[10px] text-[#575163]">CHECKED</span>
+                <span className="text-[#575163]">
                   {svc.last_checked
                     ? new Date(svc.last_checked).toLocaleTimeString()
                     : "Just now"}
@@ -258,11 +258,11 @@ export default function AdminSystemHealthPage() {
 
             {svc.active_providers && svc.active_providers.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[10px] text-[#51607A]">Providers:</span>
+                <span className="text-[10px] text-[#575163]">Providers:</span>
                 {svc.active_providers.map((p) => (
                   <span
                     key={p}
-                    className="rounded-md border border-[#E9E2FF] bg-[#FAF8FF] px-2 py-0.5 font-mono text-[10px] text-[#17143F]"
+                    className="rounded-md border border-[#E6E1EC] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] text-[#28252D]"
                   >
                     {p}
                   </span>

@@ -128,7 +128,7 @@ export function BillingWorkspace() {
 
     if (s === "action_required" || v === "action_required") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35">
           <AlertCircle className="w-3 h-3 text-amber-600" />
           <span>Action Required</span>
         </span>
@@ -137,7 +137,7 @@ export function BillingWorkspace() {
 
     if (s === "verified" || v === "approved") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8FF] text-[#10B981] border border-[#10B981]/20">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFFFFF] text-[#10B981] border border-[#10B981]/20">
           <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
           <span>Verified</span>
         </span>
@@ -154,7 +154,7 @@ export function BillingWorkspace() {
     }
 
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8FF] text-[#B45309] border border-[#F59E0B]/30">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFFFFF] text-[#5F4A8B] border border-[#F59E0B]/30">
         <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
         <span>Under Review</span>
       </span>
@@ -185,14 +185,14 @@ export function BillingWorkspace() {
 
         <div className="space-y-8">
           {/* Header */}
-          <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-2xs">
+          <section className="relative isolate overflow-hidden rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] p-6 sm:p-8 shadow-2xs">
             <HomeHeroBackdrop />
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+                <h1 className="text-2xl sm:text-3xl font-bold text-[#28252D] tracking-tight m-0">
                   Subscription, Billing &amp; Payments
                 </h1>
-                <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0 max-w-2xl">
+                <p className="text-xs sm:text-sm text-[#575163] mt-1 m-0 max-w-2xl">
                   Server-verified plan status, UPI payment submissions, transaction references (UTR), and renewal details.
                 </p>
               </div>
@@ -202,11 +202,11 @@ export function BillingWorkspace() {
                   type="button"
                   onClick={fetchBillingData}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] cursor-pointer"
                 >
                   <RefreshCw
                     className={`w-3.5 h-3.5 ${
-                      loading ? "animate-spin text-[#6941F5]" : "text-[#51607A]"
+                      loading ? "animate-spin text-[#5F4A8B]" : "text-[#575163]"
                     }`}
                   />
                   <span>Refresh</span>
@@ -214,7 +214,7 @@ export function BillingWorkspace() {
 
                 <Link
                   href="/usage"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] no-underline"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] no-underline"
                 >
                   <Activity className="w-3.5 h-3.5" />
                   <span>Usage &amp; Quotas</span>
@@ -225,14 +225,14 @@ export function BillingWorkspace() {
 
           {/* Action Required Alert Banner */}
           {actionRequiredPayment && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-start gap-3 text-amber-900">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#FEF8D4] border border-[#E6E1EC]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3 text-[#5F4A8B]">
                 <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-sm font-bold block text-amber-950">
                     Clarification Required on Payment ({actionRequiredPayment.order_id || actionRequiredPayment.payment_id})
                   </strong>
-                  <p className="text-xs text-amber-900 mt-0.5 m-0 font-medium">
+                  <p className="text-xs text-[#5F4A8B] mt-0.5 m-0 font-medium">
                     &ldquo;{actionRequiredPayment.action_required_note || "Our finance team requested clarification or updated payment proof."}&rdquo;
                   </p>
                 </div>
@@ -265,14 +265,14 @@ export function BillingWorkspace() {
                 <button
                   type="button"
                   onClick={fetchBillingData}
-                  className="px-4 py-2 rounded-full bg-white border border-[#DC2626]/30 text-[#DC2626] font-semibold cursor-pointer shrink-0"
+                  className="px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#DC2626]/30 text-[#DC2626] font-semibold cursor-pointer shrink-0"
                 >
                   Retry Connection
                 </button>
               ) : (
                 <Link
                   href="/login?redirect=/billing"
-                  className="px-4 py-2 rounded-full bg-[#6941F5] text-white font-semibold no-underline shrink-0"
+                  className="px-4 py-2 rounded-full bg-[#5F4A8B] text-white font-semibold no-underline shrink-0"
                 >
                   Sign In
                 </Link>
@@ -282,31 +282,31 @@ export function BillingWorkspace() {
 
           {/* ── 1. Current Plan & Authoritative Subscription Card ── */}
           {!loadError && (
-            <section className="p-6 sm:p-8 rounded-[24px] bg-white border border-[#E9E2FF] shadow-2xs space-y-6">
+            <section className="p-6 sm:p-8 rounded-[24px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-6">
               {loading ? (
                 <div className="space-y-3 animate-pulse">
-                  <div className="h-5 bg-[#FAF8FF] rounded w-1/4" />
-                  <div className="h-8 bg-[#FAF8FF] rounded w-1/3" />
-                  <div className="h-12 bg-[#FAF8FF] rounded-xl" />
+                  <div className="h-5 bg-[#FFFFFF] rounded w-1/4" />
+                  <div className="h-8 bg-[#FFFFFF] rounded w-1/3" />
+                  <div className="h-12 bg-[#FFFFFF] rounded-xl" />
                 </div>
               ) : (
                 <>
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                         Current Authoritative Plan
                       </span>
                       <div className="flex flex-wrap items-center gap-3">
-                        <h2 className="text-2xl font-bold text-[#17143F] m-0">
+                        <h2 className="text-2xl font-bold text-[#28252D] m-0">
                           {activePlan.displayName}
                         </h2>
                         {subState === "PRO_ACTIVE" && (
-                          <span className="px-3 py-0.5 rounded-full bg-[#FAF8FF] text-[#10B981] border border-[#10B981]/25 text-xs font-bold">
+                          <span className="px-3 py-0.5 rounded-full bg-[#FFFFFF] text-[#10B981] border border-[#10B981]/25 text-xs font-bold">
                             Active Subscription
                           </span>
                         )}
                         {subState === "PAYMENT_PENDING" && (
-                          <span className="px-3 py-0.5 rounded-full bg-[#FAF8FF] text-[#B45309] border border-[#F59E0B]/30 text-xs font-bold">
+                          <span className="px-3 py-0.5 rounded-full bg-[#FFFFFF] text-[#5F4A8B] border border-[#F59E0B]/30 text-xs font-bold">
                             Awaiting Admin Verification
                           </span>
                         )}
@@ -316,17 +316,17 @@ export function BillingWorkspace() {
                           </span>
                         )}
                         {subState === "PRO_EXPIRED" && (
-                          <span className="px-3 py-0.5 rounded-full bg-[#FAF8FF] text-[#51607A] border border-[#E9E2FF] text-xs font-bold">
+                          <span className="px-3 py-0.5 rounded-full bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] text-xs font-bold">
                             Expired
                           </span>
                         )}
                         {subState === "FREE" && (
-                          <span className="px-3 py-0.5 rounded-full bg-[#FAF8FF] text-[#6941F5] border border-[#E9E2FF] text-xs font-bold">
+                          <span className="px-3 py-0.5 rounded-full bg-[#FFFFFF] text-[#5F4A8B] border border-[#E6E1EC] text-xs font-bold">
                             Community Tier
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#51607A] m-0">
+                      <p className="text-xs text-[#575163] m-0">
                         {subDetails.message || "Standard account access."}
                       </p>
                     </div>
@@ -335,7 +335,7 @@ export function BillingWorkspace() {
                       <button
                         type="button"
                         onClick={() => handleOpenUpgrade("PRO_99")}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs cursor-pointer border-none shrink-0"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold shadow-xs cursor-pointer border-none shrink-0"
                       >
                         <span>
                           {subState === "PRO_EXPIRED"
@@ -348,12 +348,12 @@ export function BillingWorkspace() {
                   </div>
 
                   {/* Authoritative Metadata Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs">
                     <div>
-                      <span className="text-[11px] text-[#51607A] block">
+                      <span className="text-[11px] text-[#575163] block">
                         Plan Rate
                       </span>
-                      <strong className="text-sm text-[#17143F] font-mono">
+                      <strong className="text-sm text-[#28252D] font-mono">
                         ₹{activePlan.price}{" "}
                         {activePlan.billingInterval === "forever"
                           ? "Forever"
@@ -362,14 +362,14 @@ export function BillingWorkspace() {
                     </div>
 
                     <div>
-                      <span className="text-[11px] text-[#51607A] block">
+                      <span className="text-[11px] text-[#575163] block">
                         {subState === "PRO_ACTIVE"
                           ? "Subscription Expires"
                           : subState === "PAYMENT_PENDING"
                           ? "Order Reference"
                           : "Verification Engine"}
                       </span>
-                      <strong className="text-xs text-[#17143F] font-mono">
+                      <strong className="text-xs text-[#28252D] font-mono">
                         {subState === "PRO_ACTIVE" && subDetails.expires_at
                           ? new Date(subDetails.expires_at).toLocaleDateString(
                               "en-IN",
@@ -382,10 +382,10 @@ export function BillingWorkspace() {
                     </div>
 
                     <div>
-                      <span className="text-[11px] text-[#51607A] block">
+                      <span className="text-[11px] text-[#575163] block">
                         Subscription Reference
                       </span>
-                      <strong className="text-xs text-[#17143F] font-mono">
+                      <strong className="text-xs text-[#28252D] font-mono">
                         {subDetails.sub_id || subDetails.payment_id || "FREE_TIER"}
                       </strong>
                     </div>
@@ -393,7 +393,7 @@ export function BillingWorkspace() {
 
                   {/* State-specific Callouts (Never simulates success client-side) */}
                   {subState === "PAYMENT_PENDING" && (
-                    <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#F59E0B]/30 text-xs text-[#B45309] flex items-start gap-2.5">
+                    <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#F59E0B]/30 text-xs text-[#5F4A8B] flex items-start gap-2.5">
                       <Clock className="w-4 h-4 shrink-0 mt-0.5" />
                       <div>
                         <strong className="block">
@@ -428,15 +428,15 @@ export function BillingWorkspace() {
           {/* ── 2. Canonical Plans Comparison (Backend-Synced Tiers) ── */}
           <section className="space-y-4">
             <div>
-              <h2 className="text-lg font-bold text-[#17143F] m-0">
+              <h2 className="text-lg font-bold text-[#28252D] m-0">
                 Available Plans
               </h2>
-              <p className="text-xs text-[#51607A] m-0 mt-0.5">
+              <p className="text-xs text-[#575163] m-0 mt-0.5">
                 Transparent candidate pricing enforced on the server. Direct UPI payment with zero recurring lock-in.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {CANONICAL_PLANS.map((plan) => {
                 const isCurrent =
                   activePlan.id === plan.id &&
@@ -446,22 +446,22 @@ export function BillingWorkspace() {
                 return (
                   <div
                     key={plan.id}
-                    className={`p-6 rounded-[20px] bg-white border flex flex-col justify-between space-y-5 transition-all ${
+                    className={`p-6 rounded-[20px] bg-[#FFFFFF] border flex flex-col justify-between space-y-5 transition-all ${
                       isCurrent
-                        ? "border-[#6941F5] ring-2 ring-[#6941F5]/10 shadow-sm"
-                        : "border-[#E9E2FF] shadow-2xs"
+                        ? "border-[#5F4A8B] ring-2 ring-[#5F4A8B]/10 shadow-sm"
+                        : "border-[#E6E1EC] shadow-2xs"
                     }`}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#17143F]">
+                        <span className="text-xs font-bold text-[#28252D]">
                           {plan.name}
                         </span>
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
                             isCurrent
-                              ? "bg-[#6941F5] text-white"
-                              : "bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5]"
+                              ? "bg-[#5F4A8B] text-white"
+                              : "bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B]"
                           }`}
                         >
                           {isCurrent ? "Current Plan" : plan.badge}
@@ -469,19 +469,19 @@ export function BillingWorkspace() {
                       </div>
 
                       <div className="flex items-baseline gap-1">
-                        <span className="text-3xl font-bold text-[#17143F] font-mono">
+                        <span className="text-3xl font-bold text-[#28252D] font-mono">
                           ₹{plan.price}
                         </span>
-                        <span className="text-xs text-[#51607A]">
+                        <span className="text-xs text-[#575163]">
                           / {plan.billingInterval}
                         </span>
                       </div>
 
-                      <ul className="space-y-2 pt-2 border-t border-[#F0ECFF] list-none p-0 m-0">
+                      <ul className="space-y-2 pt-2 border-t border-[#E8DFF0] list-none p-0 m-0">
                         {plan.features.map((feat, idx) => (
                           <li
                             key={idx}
-                            className="flex items-start gap-2 text-xs text-[#51607A]"
+                            className="flex items-start gap-2 text-xs text-[#575163]"
                           >
                             <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
                             <span>{feat}</span>
@@ -497,8 +497,8 @@ export function BillingWorkspace() {
                         onClick={() => handleOpenUpgrade(plan.id)}
                         className={`w-full py-2.5 px-4 rounded-full text-xs font-semibold transition-all cursor-pointer border-none ${
                           isCurrent
-                            ? "bg-[#FAF8FF] text-[#51607A] cursor-default"
-                            : "bg-[#6941F5] hover:bg-[#5427D9] text-white shadow-xs"
+                            ? "bg-[#FFFFFF] text-[#575163] cursor-default"
+                            : "bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white shadow-xs"
                         }`}
                       >
                         {isCurrent
@@ -506,7 +506,7 @@ export function BillingWorkspace() {
                           : `Choose ${plan.name} (₹${plan.price})`}
                       </button>
                     ) : (
-                      <div className="w-full py-2.5 px-4 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-center text-xs font-semibold text-[#51607A]">
+                      <div className="w-full py-2.5 px-4 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-center text-xs font-semibold text-[#575163]">
                         {isCurrent ? "Active Base Tier" : "Included Free"}
                       </div>
                     )}
@@ -520,24 +520,24 @@ export function BillingWorkspace() {
           <section className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="text-lg font-bold text-[#17143F] m-0">
+                <h2 className="text-lg font-bold text-[#28252D] m-0">
                   Payment Submissions &amp; Receipts
                 </h2>
-                <p className="text-xs text-[#51607A] m-0 mt-0.5">
+                <p className="text-xs text-[#575163] m-0 mt-0.5">
                   Click any transaction to view its verification note, proof image, or resubmit a rejected UTR.
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-[#51607A]">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#575163]">
                 <ShieldCheck className="w-4 h-4 text-[#10B981]" />
                 <span>Duplicate UTR protection enabled</span>
               </div>
             </div>
 
-            <div className="bg-white rounded-[20px] border border-[#E9E2FF] shadow-2xs overflow-hidden">
+            <div className="bg-[#FFFFFF] rounded-[20px] border border-[#E6E1EC] shadow-2xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E9E2FF] bg-[#FAF8FF] text-[#51607A]">
+                    <tr className="border-b border-[#E6E1EC] bg-[#FFFFFF] text-[#575163]">
                       <th className="py-3.5 px-5 font-semibold">Plan &amp; ID</th>
                       <th className="py-3.5 px-5 font-semibold">Amount</th>
                       <th className="py-3.5 px-5 font-semibold">Method</th>
@@ -547,14 +547,14 @@ export function BillingWorkspace() {
                       <th className="py-3.5 px-5 font-semibold text-right">Details</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F0ECFF]">
+                  <tbody className="divide-y divide-[#E8DFF0]">
                     {loading ? (
                       <tr>
                         <td
                           colSpan={7}
-                          className="py-10 text-center text-[#51607A]"
+                          className="py-10 text-center text-[#575163]"
                         >
-                          <RefreshCw className="w-4 h-4 animate-spin text-[#6941F5] mx-auto mb-2" />
+                          <RefreshCw className="w-4 h-4 animate-spin text-[#5F4A8B] mx-auto mb-2" />
                           <span>Loading payment records...</span>
                         </td>
                       </tr>
@@ -562,13 +562,13 @@ export function BillingWorkspace() {
                       <tr>
                         <td
                           colSpan={7}
-                          className="py-12 text-center text-[#51607A] space-y-2"
+                          className="py-12 text-center text-[#575163] space-y-2"
                         >
-                          <CreditCard className="w-7 h-7 mx-auto text-[#E7E3F5]" />
-                          <div className="text-sm font-bold text-[#17143F]">
+                          <CreditCard className="w-7 h-7 mx-auto text-[#E6E1EC]" />
+                          <div className="text-sm font-bold text-[#28252D]">
                             No payment transactions recorded
                           </div>
-                          <p className="text-xs text-[#51607A] max-w-sm mx-auto m-0">
+                          <p className="text-xs text-[#575163] max-w-sm mx-auto m-0">
                             Once you submit a UPI payment for Pro access, your order ID and UTR status appear here.
                           </p>
                         </td>
@@ -578,29 +578,29 @@ export function BillingWorkspace() {
                         <tr
                           key={p.payment_id || p.id}
                           onClick={() => setSelectedPayment(p)}
-                          className="hover:bg-[#FAF8FF] transition-colors cursor-pointer"
+                          className="hover:bg-[#FFFFFF] transition-colors cursor-pointer"
                         >
                           <td className="py-3.5 px-5">
-                            <span className="font-bold text-[#17143F] block">
+                            <span className="font-bold text-[#28252D] block">
                               {p.selected_plan || p.plan}
                               {p.seats && p.seats > 1 ? ` (${p.seats} seats)` : ""}
                             </span>
-                            <span className="text-[10px] font-mono text-[#51607A]">
+                            <span className="text-[10px] font-mono text-[#575163]">
                               {p.payment_id}
                             </span>
                           </td>
-                          <td className="py-3.5 px-5 font-bold font-mono text-[#17143F]">
+                          <td className="py-3.5 px-5 font-bold font-mono text-[#28252D]">
                             ₹{p.amount}
                           </td>
                           <td className="py-3.5 px-5">
-                            <span className="px-2 py-0.5 rounded-full bg-[#FAF8FF] text-[#17143F] font-semibold text-[10px] border border-[#E9E2FF]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#28252D] font-semibold text-[10px] border border-[#E6E1EC]">
                               {p.payment_method || "UPI"}
                             </span>
                           </td>
-                          <td className="py-3.5 px-5 font-mono text-[#17143F]">
+                          <td className="py-3.5 px-5 font-mono text-[#28252D]">
                             {p.transaction_reference || p.utr || "—"}
                           </td>
-                          <td className="py-3.5 px-5 text-[#51607A]">
+                          <td className="py-3.5 px-5 text-[#575163]">
                             {p.created_at
                               ? new Date(p.created_at).toLocaleDateString(
                                   "en-IN",
@@ -625,7 +625,7 @@ export function BillingWorkspace() {
                                 e.stopPropagation();
                                 setSelectedPayment(p);
                               }}
-                              className="px-3 py-1 rounded-full bg-white hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] cursor-pointer"
+                              className="px-3 py-1 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] cursor-pointer"
                             >
                               Inspect
                             </button>
@@ -642,19 +642,19 @@ export function BillingWorkspace() {
 
         {/* ── PAYMENT DETAIL & RESUBMISSION MODAL ── */}
         {selectedPayment && (
-          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-[24px] border border-[#E9E2FF] max-w-lg w-full p-6 space-y-5 shadow-lg max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-[#F0ECFF] pb-3">
+          <div className="fixed inset-0 z-50 bg-black/50  flex items-center justify-center p-4">
+            <div className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] max-w-lg w-full p-6 space-y-5 shadow-lg max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-[#E8DFF0] pb-3">
                 <div className="flex items-center gap-2">
-                  <CreditCard size={18} className="text-[#6941F5]" />
-                  <h3 className="text-base font-bold text-[#17143F] m-0">
+                  <CreditCard size={18} className="text-[#5F4A8B]" />
+                  <h3 className="text-base font-bold text-[#28252D] m-0">
                     Transaction Details
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={handleCloseDetail}
-                  className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] border-none bg-transparent cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#575163] hover:text-[#28252D] border-none bg-transparent cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -667,42 +667,42 @@ export function BillingWorkspace() {
                 )}
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2 text-xs">
-                <div className="flex justify-between py-1 border-b border-[#E9E2FF]">
-                  <span className="text-[#51607A]">Payment ID:</span>
-                  <strong className="font-mono text-[#17143F]">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 text-xs">
+                <div className="flex justify-between py-1 border-b border-[#E6E1EC]">
+                  <span className="text-[#575163]">Payment ID:</span>
+                  <strong className="font-mono text-[#28252D]">
                     {selectedPayment.payment_id}
                   </strong>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#E9E2FF]">
-                  <span className="text-[#51607A]">Order ID:</span>
-                  <strong className="font-mono text-[#17143F]">
+                <div className="flex justify-between py-1 border-b border-[#E6E1EC]">
+                  <span className="text-[#575163]">Order ID:</span>
+                  <strong className="font-mono text-[#28252D]">
                     {selectedPayment.order_id}
                   </strong>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#E9E2FF]">
-                  <span className="text-[#51607A]">Selected Plan:</span>
-                  <strong className="text-[#6941F5]">
+                <div className="flex justify-between py-1 border-b border-[#E6E1EC]">
+                  <span className="text-[#575163]">Selected Plan:</span>
+                  <strong className="text-[#5F4A8B]">
                     {selectedPayment.selected_plan || selectedPayment.plan}
                   </strong>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#E9E2FF]">
-                  <span className="text-[#51607A]">Amount:</span>
-                  <strong className="text-sm font-bold font-mono text-[#17143F]">
+                <div className="flex justify-between py-1 border-b border-[#E6E1EC]">
+                  <span className="text-[#575163]">Amount:</span>
+                  <strong className="text-sm font-bold font-mono text-[#28252D]">
                     ₹{selectedPayment.amount}
                   </strong>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#E9E2FF]">
-                  <span className="text-[#51607A]">Transaction / UTR:</span>
-                  <strong className="font-mono text-[#17143F]">
+                <div className="flex justify-between py-1 border-b border-[#E6E1EC]">
+                  <span className="text-[#575163]">Transaction / UTR:</span>
+                  <strong className="font-mono text-[#28252D]">
                     {selectedPayment.transaction_reference ||
                       selectedPayment.utr ||
                       "Not submitted"}
                   </strong>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-[#51607A]">Submitted At:</span>
-                  <span className="text-[#17143F]">
+                  <span className="text-[#575163]">Submitted At:</span>
+                  <span className="text-[#28252D]">
                     {selectedPayment.created_at
                       ? new Date(selectedPayment.created_at).toLocaleString(
                           "en-IN"
@@ -713,12 +713,12 @@ export function BillingWorkspace() {
               </div>
 
               {selectedPayment.admin_note && (
-                <div className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#F59E0B]/30 text-xs space-y-1">
-                  <div className="font-bold text-[#B45309] flex items-center gap-1.5">
+                <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#F59E0B]/30 text-xs space-y-1">
+                  <div className="font-bold text-[#5F4A8B] flex items-center gap-1.5">
                     <Info size={14} />
                     <span>Reviewer Note</span>
                   </div>
-                  <p className="text-[#D97706] m-0 leading-relaxed">
+                  <p className="text-[#5F4A8B] m-0 leading-relaxed">
                     {selectedPayment.admin_note}
                   </p>
                 </div>
@@ -726,10 +726,10 @@ export function BillingWorkspace() {
 
               {selectedPayment.screenshot_url && (
                 <div className="space-y-1.5">
-                  <span className="text-xs font-semibold text-[#51607A] block">
+                  <span className="text-xs font-semibold text-[#575163] block">
                     Submitted Proof Screenshot:
                   </span>
-                  <div className="rounded-xl overflow-hidden border border-[#E9E2FF] bg-white flex items-center justify-center max-h-48">
+                  <div className="rounded-xl overflow-hidden border border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-center max-h-48">
                     <img
                       src={paymentService.getProofUrl(selectedPayment.payment_id)}
                       alt="Payment proof screenshot"
@@ -742,7 +742,7 @@ export function BillingWorkspace() {
               {/* Preserved UTR Resubmission for Rejected Payments */}
               {(selectedPayment.payment_status === "rejected" ||
                 selectedPayment.status === "REJECTED") && (
-                <div className="pt-2 border-t border-[#E9E2FF] space-y-3">
+                <div className="pt-2 border-t border-[#E6E1EC] space-y-3">
                   {!isResubmitting ? (
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 bg-[#FEF2F2] border border-[#DC2626]/25 rounded-xl">
                       <div className="text-xs text-[#DC2626]">
@@ -762,13 +762,13 @@ export function BillingWorkspace() {
                   ) : (
                     <form
                       onSubmit={handleResubmit}
-                      className="p-4 bg-[#FAF8FF] rounded-xl border border-[#E9E2FF] space-y-3 text-xs"
+                      className="p-4 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] space-y-3 text-xs"
                     >
-                      <div className="font-bold text-[#17143F]">
+                      <div className="font-bold text-[#28252D]">
                         Resubmit Verification Proof
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[11px] font-semibold text-[#51607A] block">
+                        <label className="text-[11px] font-semibold text-[#575163] block">
                           Corrected UTR / Transaction Reference *
                         </label>
                         <input
@@ -777,11 +777,11 @@ export function BillingWorkspace() {
                           value={newUtr}
                           onChange={(e) => setNewUtr(e.target.value)}
                           placeholder="e.g. 424109876543"
-                          className="w-full px-3 py-2 rounded-xl border border-[#E9E2FF] bg-white font-mono text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] font-mono text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[11px] font-semibold text-[#51607A] block">
+                        <label className="text-[11px] font-semibold text-[#575163] block">
                           Updated Screenshot (Optional)
                         </label>
                         <input
@@ -790,21 +790,21 @@ export function BillingWorkspace() {
                           onChange={(e) =>
                             setNewProofFile(e.target.files?.[0] || null)
                           }
-                          className="w-full text-xs text-[#51607A] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[#E9E2FF] file:text-xs file:font-semibold file:bg-white file:text-[#17143F] file:cursor-pointer"
+                          className="w-full text-xs text-[#575163] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[#E6E1EC] file:text-xs file:font-semibold file:bg-[#FFFFFF] file:text-[#28252D] file:cursor-pointer"
                         />
                       </div>
                       <div className="flex items-center justify-end gap-2 pt-2">
                         <button
                           type="button"
                           onClick={() => setIsResubmitting(false)}
-                          className="px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-[#51607A] font-semibold cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-semibold cursor-pointer"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
                           disabled={submittingResubmit}
-                          className="px-4 py-1.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white font-semibold cursor-pointer border-none disabled:opacity-50"
+                          className="px-4 py-1.5 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-semibold cursor-pointer border-none disabled:opacity-50"
                         >
                           {submittingResubmit
                             ? "Submitting..."
@@ -820,7 +820,7 @@ export function BillingWorkspace() {
                 <button
                   type="button"
                   onClick={handleCloseDetail}
-                  className="px-4 py-2 rounded-full bg-white border border-[#E9E2FF] text-xs font-semibold text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#FFFFFF] cursor-pointer"
                 >
                   Close
                 </button>

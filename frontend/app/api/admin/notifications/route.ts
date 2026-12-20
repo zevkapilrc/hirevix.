@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { NotificationRepository } from "@/src/lib/notifications/notificationRepository";
 import { NotificationService } from "@/src/lib/notifications/notificationService";
 
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
       deliveredCount: Math.floor(estimatedCount * 0.96),
       openedCount: Math.floor(estimatedCount * 0.54),
       clickedCount: Math.floor(estimatedCount * 0.31),
-      createdBy: "Hyrevix Administrator",
+      createdBy: "Hirevix. Administrator",
     });
 
     // If immediate broadcast, dispatch to users

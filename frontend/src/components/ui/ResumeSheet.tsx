@@ -52,38 +52,39 @@ export function ResumeSheet({
 }: ResumeSheetProps) {
   return (
     <div
+      data-resume-paper="true"
       className={cn(
-        "relative bg-white text-[#09090B] rounded-xl border border-[#E4E4EA] overflow-hidden select-none transition-transform duration-300",
+        "hirevix-paper-preserve relative bg-[#FFFFFF] text-[#111111] rounded-xl border border-[#E6E1EC] overflow-hidden select-none transition-transform duration-300",
         "aspect-[1/1.414] w-full max-w-[480px] p-6 sm:p-7 flex flex-col justify-between text-left",
         tilt && "rotate-1 hover:rotate-0",
         className
       )}
       style={{
         boxShadow:
-          "0 1px 3px rgba(9, 9, 11, 0.05), 0 20px 44px -14px rgba(9, 9, 11, 0.14)",
+          "0 18px 44px -14px rgba(0, 0, 0, 0.75)",
       }}
       {...props}
     >
       {/* Subtle Scan Line */}
       {isScanning && (
         <div
-          className="animate-scan-beam absolute left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#5B3FD9] to-transparent z-20 pointer-events-none"
+          className="animate-scan-beam absolute left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#5F4A8B] to-transparent z-20 pointer-events-none"
         />
       )}
 
       {/* Header */}
-      <div className="border-b border-[#E4E4EA] pb-3.5 mb-3.5">
+      <div className="border-b border-[#E6E1EC] pb-3.5 mb-3.5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="font-display font-bold text-base sm:text-lg text-[#09090B] tracking-tight leading-snug">
+            <div className="font-display font-bold text-base sm:text-lg text-[#111111] tracking-tight leading-snug">
               {name}
             </div>
-            <p className="text-[11px] sm:text-xs font-semibold text-[#5B3FD9] mt-0.5 m-0">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#5F4A8B] mt-0.5 m-0">
               {role}
             </p>
           </div>
           {typeof score === "number" && (
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[10px] font-mono font-bold text-[#059669]">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[10px] font-mono font-bold text-[#047857]">
               <span>ATS {score}</span>
             </div>
           )}
@@ -112,10 +113,10 @@ export function ResumeSheet({
           {experience.map((exp, i) => (
             <div key={i} className="text-left">
               <div className="flex items-baseline justify-between text-[10px] sm:text-[11px]">
-                <span className="font-bold text-[#09090B]">{exp.role}</span>
+                <span className="font-bold text-[#111111]">{exp.role}</span>
                 <span className="text-[9px] font-mono text-[#71717A]">{exp.period}</span>
               </div>
-              <p className="text-[10px] text-[#5B3FD9] font-medium m-0">{exp.company}</p>
+              <p className="text-[10px] text-[#5F4A8B] font-medium m-0">{exp.company}</p>
               <ul className="mt-1 space-y-1 list-disc list-inside text-[9px] sm:text-[10px] text-[#3F3F46] leading-relaxed p-0 m-0">
                 {exp.bullets.map((b, bi) => (
                   <li key={bi} className="truncate">
@@ -129,7 +130,7 @@ export function ResumeSheet({
       </div>
 
       {/* Skills Footer */}
-      <div className="border-t border-[#E4E4EA] pt-2.5">
+      <div className="border-t border-[#E6E1EC] pt-2.5">
         <div className="text-[9px] font-mono uppercase tracking-[0.12em] font-bold text-[#71717A] mb-1.5">
           Skills
         </div>
@@ -137,7 +138,7 @@ export function ResumeSheet({
           {skills.map((s, idx) => (
             <span
               key={idx}
-              className="px-1.5 py-0.5 rounded bg-[#FAFAFB] border border-[#E4E4EA] text-[9px] font-mono text-[#3F3F46]"
+              className="px-1.5 py-0.5 rounded bg-[#FAFAFB] border border-[#E6E1EC] text-[9px] font-mono text-[#3F3F46]"
             >
               {s}
             </span>

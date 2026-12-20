@@ -31,21 +31,28 @@ export function ConsolePageHeader({
   badge,
 }: ConsolePageHeaderProps) {
   return (
-    <div className="flex flex-col gap-4 border-b border-[#E9E2FF] pb-6 md:flex-row md:items-end md:justify-between">
-      <div className="min-w-0 space-y-1.5">
+    <div className="relative overflow-hidden rounded-2xl border border-[#C7DBD3] bg-white px-5 py-5 sm:px-7 sm:py-6 shadow-[0_12px_34px_-16px_rgba(23,76,60,0.14)] flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#5F4A8B] via-[#1F6A53] to-[#C69750]"
+      />
+      <div className="min-w-0 space-y-1.5 pl-1">
         {eyebrow && (
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6941F5]">
+          <span className="type-tech-label inline-flex items-center gap-2 rounded-full bg-[#F6F3EC] border border-[#DFD8CA] px-2.5 py-0.5 text-[10.5px] font-mono font-normal uppercase tracking-[0.14em] text-[#7D5422]">
             {eyebrow}
-          </p>
+          </span>
         )}
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-[#17143F] sm:text-[28px]">
+          <h1
+            data-typography-role="page-heading"
+            className="type-page-heading text-2xl font-heading font-bold tracking-tight text-[#28252D] sm:text-[28px]"
+          >
             {title}
           </h1>
           {badge}
         </div>
         {description && (
-          <p className="max-w-3xl text-sm leading-relaxed text-[#51607A]">
+          <p className="max-w-3xl text-sm leading-relaxed text-[#575163] m-0">
             {description}
           </p>
         )}
@@ -65,29 +72,29 @@ type StatTone = 'purple' | 'emerald' | 'amber' | 'rose' | 'neutral';
 
 const STAT_TONE_STYLES: Record<StatTone, { iconBg: string; iconText: string; badge: string }> = {
   purple: {
-    iconBg: 'bg-[#F0ECFF] border-[#E9E2FF]',
-    iconText: 'text-[#6941F5]',
-    badge: 'bg-[#F0ECFF] text-[#5427D9] border-[#E9E2FF]',
+    iconBg: 'bg-[#E8DFF0] border-[#E6E1EC]',
+    iconText: 'text-[#5F4A8B]',
+    badge: 'bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]',
   },
   emerald: {
-    iconBg: 'bg-emerald-50 border-emerald-200',
-    iconText: 'text-emerald-600',
-    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    iconBg: 'bg-[#ECF4EF] border-[#C9DFD2]',
+    iconText: 'text-[#287A55]',
+    badge: 'bg-[#ECF4EF] text-[#287A55] border-[#C9DFD2]',
   },
   amber: {
-    iconBg: 'bg-amber-50 border-amber-200',
-    iconText: 'text-amber-600',
-    badge: 'bg-amber-50 text-amber-700 border-amber-200',
+    iconBg: 'bg-[#F3EEF8] border-[#CFC7DC]',
+    iconText: 'text-[#5F4A8B]',
+    badge: 'bg-[#F3EEF8] text-[#5F4A8B] border-[#CFC7DC]',
   },
   rose: {
-    iconBg: 'bg-rose-50 border-rose-200',
-    iconText: 'text-rose-600',
-    badge: 'bg-rose-50 text-rose-700 border-rose-200',
+    iconBg: 'bg-[#F9ECEC] border-[#EBCACA]',
+    iconText: 'text-[#A93F3F]',
+    badge: 'bg-[#F9ECEC] text-[#A93F3F] border-[#EBCACA]',
   },
   neutral: {
-    iconBg: 'bg-[#FAF8FF] border-[#E9E2FF]',
-    iconText: 'text-[#51607A]',
-    badge: 'bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF]',
+    iconBg: 'bg-[#F7F5F2] border-[#E6E1EC]',
+    iconText: 'text-[#575163]',
+    badge: 'bg-[#F7F5F2] text-[#575163] border-[#E6E1EC]',
   },
 };
 
@@ -117,12 +124,12 @@ export function ConsoleStatCard({
     <Wrapper
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`group flex flex-col justify-between rounded-2xl border border-[#E9E2FF] bg-white p-5 text-left shadow-sm transition-all ${
-        onClick ? 'cursor-pointer hover:border-[#6941F5]/40 hover:shadow-md' : ''
+      className={`group flex flex-col justify-between rounded-2xl spatial-card-elevated p-5 text-left ${
+        onClick ? 'cursor-pointer hover:-translate-y-0.5' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#51607A]">
+        <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#575163]">
           {label}
         </span>
         {Icon && (
@@ -135,7 +142,11 @@ export function ConsoleStatCard({
       </div>
 
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-2xl font-bold tracking-tight text-[#17143F] sm:text-[26px]">
+        <span
+          data-numeric="true"
+          data-typography-role="dashboard-number"
+          className="type-dashboard-number font-sans text-2xl font-semibold tracking-tight text-[#28252D] tabular-nums sm:text-[26px]"
+        >
           {value}
         </span>
         {badgeText && (
@@ -148,7 +159,7 @@ export function ConsoleStatCard({
       </div>
 
       {subtext && (
-        <p className="mt-2 text-xs leading-relaxed text-[#51607A]">{subtext}</p>
+        <p className="mt-2 text-xs leading-relaxed text-[#575163]">{subtext}</p>
       )}
     </Wrapper>
   );
@@ -167,12 +178,12 @@ export type BadgeTone =
   | 'blue';
 
 const BADGE_STYLES: Record<BadgeTone, string> = {
-  purple: 'bg-[#F0ECFF] text-[#5427D9] border-[#E9E2FF]',
-  emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  amber: 'bg-amber-50 text-amber-800 border-amber-200',
-  rose: 'bg-rose-50 text-rose-700 border-rose-200',
-  slate: 'bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF]',
-  blue: 'bg-sky-50 text-sky-700 border-sky-200',
+  purple: 'bg-[#E8DFF0] text-[#28252D] border-[#E6E1EC]',
+  emerald: 'bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]',
+  amber: 'bg-[#FEF8D4] text-[#5F4A8B] border-[#E6E1EC]/35',
+  rose: 'bg-[#FDF0F0] text-[#B74747] border-[#F2D2D2]/50',
+  slate: 'bg-[#FFFFFF] text-[#575163] border-[#E6E1EC]',
+  blue: 'bg-[#E8DFF0] text-sky-700 border-[#E6E1EC]',
 };
 
 interface ConsoleStatusBadgeProps {
@@ -189,11 +200,11 @@ export function ConsoleStatusBadge({
   className = '',
 }: ConsoleStatusBadgeProps) {
   const dotColors: Record<BadgeTone, string> = {
-    purple: 'bg-[#6941F5]',
+    purple: 'bg-[#5F4A8B]',
     emerald: 'bg-emerald-500',
     amber: 'bg-amber-500',
     rose: 'bg-rose-500',
-    slate: 'bg-[#51607A]',
+    slate: 'bg-[#28252D]',
     blue: 'bg-sky-500',
   };
 
@@ -252,22 +263,22 @@ export function ConsoleSearchBar({
   children,
 }: ConsoleSearchBarProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-[#E9E2FF] bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
       <div className="relative flex-1">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#51607A]" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#575163]" />
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="h-10 w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] pl-10 pr-9 text-sm text-[#17143F] placeholder-[#51607A]/70 transition-colors focus:border-[#6941F5] focus:bg-white focus:outline-none"
+          className="h-10 w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] pl-10 pr-9 text-sm text-[#28252D] placeholder-[#28252D]/70 transition-colors focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
         />
         {value && (
           <button
             type="button"
             onClick={() => onChange('')}
             aria-label="Clear search"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#51607A] hover:bg-[#F0ECFF] hover:text-[#17143F]"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#575163] hover:bg-[#E8DFF0] hover:text-[#28252D]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -284,12 +295,12 @@ export function ConsoleSearchBar({
 
 export function ConsoleLoadingState({ label = 'Loading console data...' }: { label?: string }) {
   return (
-    <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-[#E9E2FF] bg-white p-10 text-center">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9E2FF] bg-[#FAF8FF]">
-        <Loader2 className="h-5 w-5 animate-spin text-[#6941F5]" />
+    <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-10 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]">
+        <Loader2 className="h-5 w-5 animate-spin text-[#5F4A8B]" />
       </div>
-      <p className="mt-4 text-sm font-semibold text-[#17143F]">{label}</p>
-      <p className="mt-1 text-xs text-[#51607A]">Retrieving verified records from the backend.</p>
+      <p className="mt-4 text-sm font-semibold text-[#28252D]">{label}</p>
+      <p className="mt-1 text-xs text-[#575163]">Retrieving verified records from the backend.</p>
     </div>
   );
 }
@@ -306,13 +317,13 @@ export function ConsoleEmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E9E2FF] bg-[#FAF8FF] p-10 text-center">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9E2FF] bg-white text-[#6941F5]">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E6E1EC] bg-[#FFFFFF] p-10 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#5F4A8B]">
         <Icon className="h-5 w-5" />
       </div>
-      <h3 className="mt-3.5 text-sm font-bold text-[#17143F]">{title}</h3>
+      <h3 className="mt-3.5 text-sm font-bold text-[#28252D]">{title}</h3>
       {description && (
-        <p className="mt-1 max-w-md text-xs leading-relaxed text-[#51607A]">{description}</p>
+        <p className="mt-1 max-w-md text-xs leading-relaxed text-[#575163]">{description}</p>
       )}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -329,17 +340,17 @@ export function ConsoleErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-rose-200 bg-rose-50/60 p-8 text-center">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-rose-200 bg-white text-rose-600">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#F2D2D2]/50 bg-rose-50/60 p-8 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#F2D2D2]/50 bg-[#FFFFFF] text-[#B74747]">
         <AlertCircle className="h-5 w-5" />
       </div>
-      <h3 className="mt-3 text-sm font-bold text-[#17143F]">{title}</h3>
-      <p className="mt-1 max-w-md text-xs text-rose-700">{message}</p>
+      <h3 className="mt-3 text-sm font-bold text-[#28252D]">{title}</h3>
+      <p className="mt-1 max-w-md text-xs text-[#B74747]">{message}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 rounded-xl bg-[#6941F5] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5427D9]"
+          className="mt-4 rounded-xl bg-[#5F4A8B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#49376F]"
         >
           Retry Request
         </button>
@@ -420,21 +431,21 @@ export function ConsoleConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#17143F]/40 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#28252D]/45 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="console-dialog-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
               id="console-dialog-title"
-              className="text-lg font-bold text-[#17143F]"
+              className="text-lg font-bold text-[#28252D]"
             >
               {title}
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#51607A]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#575163]">
               {description}
             </p>
           </div>
@@ -443,7 +454,7 @@ export function ConsoleConfirmDialog({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+            className="rounded-lg p-1.5 text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -454,12 +465,12 @@ export function ConsoleConfirmDialog({
 
           {showReasonInput && (
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#17143F]">
+              <label className="mb-1.5 block text-xs font-semibold text-[#28252D]">
                 {reasonLabel}
                 {requireReason ? (
-                  <span className="ml-1 text-rose-600">*</span>
+                  <span className="ml-1 text-[#A93F3F]">*</span>
                 ) : (
-                  <span className="ml-1 font-normal text-[#51607A]">(optional)</span>
+                  <span className="ml-1 font-normal text-[#575163]">(optional)</span>
                 )}
               </label>
               <textarea
@@ -467,13 +478,13 @@ export function ConsoleConfirmDialog({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder={reasonPlaceholder}
-                className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm text-[#17143F] placeholder-[#51607A]/70 focus:border-[#6941F5] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#28252D] placeholder-[#7E778B] focus:border-[#5F4A8B] focus:bg-[#F7F5F2]/40 focus:outline-none"
               />
             </div>
           )}
 
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+            <div className="rounded-xl border border-[#EBCACA] bg-[#F9ECEC] px-3.5 py-2.5 text-xs font-medium text-[#A93F3F]">
               {error}
             </div>
           )}
@@ -483,7 +494,7 @@ export function ConsoleConfirmDialog({
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#51607A] transition-colors hover:bg-[#FAF8FF] hover:text-[#17143F] disabled:opacity-50"
+              className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#575163] transition-colors hover:bg-[#F7F5F2] hover:text-[#28252D] disabled:opacity-50"
             >
               {cancelLabel}
             </button>
@@ -492,8 +503,8 @@ export function ConsoleConfirmDialog({
               disabled={submitting}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-50 ${
                 variant === 'danger'
-                  ? 'bg-rose-600 hover:bg-rose-700'
-                  : 'bg-[#6941F5] hover:bg-[#5427D9]'
+                  ? 'bg-[#A93F3F] hover:bg-[#8E3232]'
+                  : 'bg-[#5F4A8B] hover:bg-[#49376F]'
               }`}
             >
               {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
@@ -520,10 +531,10 @@ export function ConsoleBanner({
   onDismiss?: () => void;
 }) {
   const styles = {
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-    error: 'border-rose-200 bg-rose-50 text-rose-800',
-    warning: 'border-amber-200 bg-amber-50 text-amber-800',
-    info: 'border-[#E9E2FF] bg-[#FAF8FF] text-[#17143F]',
+    success: 'border-[#C9DFD2] bg-[#ECF4EF] text-[#287A55]',
+    error: 'border-[#EBCACA] bg-[#F9ECEC] text-[#A93F3F]',
+    warning: 'border-[#CFC7DC] bg-[#F3EEF8] text-[#5F4A8B]',
+    info: 'border-[#E6E1EC] bg-[#F7F5F2] text-[#28252D]',
   };
 
   return (
@@ -569,30 +580,30 @@ export function ConsolePagination({
   const end = Math.min(totalItems, page * pageSize);
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 border-t border-[#E9E2FF] px-5 py-3.5 text-xs text-[#51607A] sm:flex-row">
+    <div className="flex flex-col items-center justify-between gap-3 border-t border-[#E6E1EC] px-5 py-3.5 text-xs text-[#575163] sm:flex-row">
       <span>
-        Showing <strong className="font-semibold text-[#17143F]">{start}</strong> to{' '}
-        <strong className="font-semibold text-[#17143F]">{end}</strong> of{' '}
-        <strong className="font-semibold text-[#17143F]">{totalItems}</strong> records
+        Showing <strong className="font-semibold text-[#28252D]">{start}</strong> to{' '}
+        <strong className="font-semibold text-[#28252D]">{end}</strong> of{' '}
+        <strong className="font-semibold text-[#28252D]">{totalItems}</strong> records
       </span>
       <div className="flex items-center gap-1.5">
         <button
           type="button"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E9E2FF] bg-white px-2.5 font-medium text-[#17143F] hover:bg-[#FAF8FF] disabled:opacity-40"
+          className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] px-2.5 font-medium text-[#28252D] hover:bg-[#F7F5F2] disabled:opacity-40"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           Prev
         </button>
-        <span className="px-2 font-medium text-[#17143F]">
+        <span className="px-2 font-medium text-[#28252D]">
           Page {page} of {totalPages}
         </span>
         <button
           type="button"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E9E2FF] bg-white px-2.5 font-medium text-[#17143F] hover:bg-[#FAF8FF] disabled:opacity-40"
+          className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] px-2.5 font-medium text-[#28252D] hover:bg-[#F7F5F2] disabled:opacity-40"
         >
           Next
           <ChevronRight className="h-3.5 w-3.5" />

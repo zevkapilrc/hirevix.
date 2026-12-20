@@ -1,18 +1,13 @@
-// HYREVIX NAVIGATION DESIGN SYSTEM & COLOR SPECIFICATIONS
-// Aligned with tokens.css, tokens.ts & tailwind.config.ts
+// HIREVIX NAVIGATION DESIGN SYSTEM & COLOR SPECIFICATIONS
+// Aligned with Forest Green (#5F4A8B) & Mist Gray (#F7F5F2)
 
 import {
-  COBALT_SCALE,
-  NAVY_SCALE,
   BRAND_COLORS,
   FEATURE_ACCENTS,
   LIGHT_SURFACES,
-  WARM_NEUTRALS,
-  BURGUNDY_SCALE,
 } from "@/src/styles/tokens";
 
 export const HIREVIX_COLORS = {
-  // Canonical Brand: Deep Wine & Warm Ivory
   navy: BRAND_COLORS.text,
   deepNavy: BRAND_COLORS.primary,
   navySurface: BRAND_COLORS.primaryActive,
@@ -21,7 +16,6 @@ export const HIREVIX_COLORS = {
   cobaltSoft: BRAND_COLORS.primarySubtle,
   cobaltBorder: BRAND_COLORS.borderStrong,
 
-  // Compatibility mapping for legacy references
   burgundy: BRAND_COLORS.primary,
   deepBurgundy: BRAND_COLORS.primaryActive,
   secondaryBurgundy: BRAND_COLORS.primaryHover,
@@ -30,7 +24,6 @@ export const HIREVIX_COLORS = {
   softBurgundy: BRAND_COLORS.primarySubtle,
   tintBurgundy: BRAND_COLORS.surfaceSecondary,
 
-  // Surfaces & Neutrals
   background: LIGHT_SURFACES.pageBg,
   surface: LIGHT_SURFACES.surface,
   softSurface: LIGHT_SURFACES.surfaceSecondary,
@@ -42,7 +35,6 @@ export const HIREVIX_COLORS = {
   dropdownBorderHover: LIGHT_SURFACES.borderStrong,
   navbarBorder: LIGHT_SURFACES.border,
 
-  // Feature Module Accents
   resume: FEATURE_ACCENTS.resume.main,
   resumeSoft: FEATURE_ACCENTS.resume.tint,
   templates: FEATURE_ACCENTS.skills.main,
@@ -69,16 +61,15 @@ export type NavigationCategoryKey =
   | "learning"
   | "jobs"
   | "interview"
-  | "organizations"
   | "pricing"
   | "about";
 
 export interface CategoryTheme {
   key: NavigationCategoryKey;
   name: string;
-  primaryColor: string; // The stronger icon and title-hover color
-  softBg: string; // The icon container background
-  hoverBg: string; // The menu item hover background tint
+  primaryColor: string;
+  softBg: string;
+  hoverBg: string;
   borderHover: string;
   headerAccent: string;
 }
@@ -105,56 +96,47 @@ export const CATEGORY_THEMES: Record<NavigationCategoryKey, CategoryTheme> = {
   tools: {
     key: "tools",
     name: "Tools",
-    primaryColor: BRAND_COLORS.brass,
-    softBg: BRAND_COLORS.brassSoft,
+    primaryColor: "#B8563A",
+    softBg: "#FBEFEA",
     hoverBg: BRAND_COLORS.surfaceSecondary,
-    borderHover: BRAND_COLORS.borderStrong,
-    headerAccent: BRAND_COLORS.brass,
+    borderHover: "#EAC5B8",
+    headerAccent: "#B8563A",
   },
   career: {
     key: "career",
     name: "Career",
-    primaryColor: BRAND_COLORS.primaryHover,
-    softBg: BRAND_COLORS.primarySubtle,
+    primaryColor: "#2B5B84",
+    softBg: "#EAF1F8",
     hoverBg: BRAND_COLORS.surfaceSecondary,
-    borderHover: BRAND_COLORS.borderStrong,
-    headerAccent: BRAND_COLORS.primaryHover,
+    borderHover: "#BED4EB",
+    headerAccent: "#2B5B84",
   },
   learning: {
     key: "learning",
     name: "Learning",
-    primaryColor: BRAND_COLORS.primaryHover,
-    softBg: BRAND_COLORS.primarySubtle,
+    primaryColor: "#1E7A55",
+    softBg: "#E3F4EC",
     hoverBg: BRAND_COLORS.surfaceSecondary,
-    borderHover: BRAND_COLORS.borderStrong,
-    headerAccent: BRAND_COLORS.primaryHover,
+    borderHover: "#B8DFCD",
+    headerAccent: "#1E7A55",
   },
   jobs: {
     key: "jobs",
     name: "Jobs",
-    primaryColor: "#3F6B50",
-    softBg: "#E8F0E8",
+    primaryColor: "#0F766E",
+    softBg: "#E5F4F2",
     hoverBg: BRAND_COLORS.surfaceSecondary,
-    borderHover: "#C2D9C8",
-    headerAccent: "#3F6B50",
+    borderHover: "#B5DFDA",
+    headerAccent: "#0F766E",
   },
   interview: {
     key: "interview",
     name: "Interview",
-    primaryColor: "#8A5B21",
-    softBg: "#F7EDDA",
+    primaryColor: "#B07D3C",
+    softBg: "#FEF8D4",
     hoverBg: BRAND_COLORS.surfaceSecondary,
-    borderHover: "#ECD9B5",
-    headerAccent: "#8A5B21",
-  },
-  organizations: {
-    key: "organizations",
-    name: "Organizations",
-    primaryColor: BRAND_COLORS.primary,
-    softBg: BRAND_COLORS.surfaceSecondary,
-    hoverBg: BRAND_COLORS.surfaceSecondary,
-    borderHover: BRAND_COLORS.borderStrong,
-    headerAccent: BRAND_COLORS.primary,
+    borderHover: "#E5D2B0",
+    headerAccent: "#B07D3C",
   },
   pricing: {
     key: "pricing",

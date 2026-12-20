@@ -22,7 +22,7 @@ export const PriorityActionPlan: React.FC<PriorityActionPlanProps> = ({ priority
             <ShieldAlert className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-bold text-white">Prioritized Resume Action Plan</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Step-by-step roadmap ordered by highest impact on ATS score & recruiter response.
           </p>
         </div>
@@ -37,7 +37,7 @@ export const PriorityActionPlan: React.FC<PriorityActionPlanProps> = ({ priority
           </div>
 
           {high.length > 0 ? (
-            <ol className="space-y-3 text-xs text-slate-300">
+            <ol className="space-y-3 text-xs text-[#575163]">
               {high.map((act, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 p-3 rounded-2xl bg-rose-500/[0.04] border border-rose-500/10">
                   <span className="w-5 h-5 rounded-full bg-rose-500/20 text-rose-300 font-bold flex items-center justify-center text-[10px] shrink-0 font-mono">
@@ -60,7 +60,7 @@ export const PriorityActionPlan: React.FC<PriorityActionPlanProps> = ({ priority
           </div>
 
           {medium.length > 0 ? (
-            <ol className="space-y-3 text-xs text-slate-300">
+            <ol className="space-y-3 text-xs text-[#575163]">
               {medium.map((act, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 p-3 rounded-2xl bg-amber-500/[0.04] border border-amber-500/10">
                   <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center text-[10px] shrink-0 font-mono">
@@ -71,22 +71,22 @@ export const PriorityActionPlan: React.FC<PriorityActionPlanProps> = ({ priority
               ))}
             </ol>
           ) : (
-            <p className="text-xs text-slate-500 italic">No medium-priority actions.</p>
+            <p className="text-xs text-[#7E778B] italic">No medium-priority actions.</p>
           )}
         </div>
 
         {/* Low Priority Column */}
-        <div className="p-6 rounded-3xl bg-[#0C0C10] border border-[#6941F5]/30 space-y-4">
-          <div className="flex items-center gap-2 text-[#245FA8] pb-3 border-b border-[#6941F5]/20">
+        <div className="p-6 rounded-3xl bg-[#0C0C10] border border-[#5F4A8B]/30 space-y-4">
+          <div className="flex items-center gap-2 text-[#245FA8] pb-3 border-b border-[#5F4A8B]/20">
             <CheckCircle2 className="w-5 h-5 text-[#245FA8]" />
             <h4 className="text-sm font-bold text-white">Low Priority (Polishing)</h4>
           </div>
 
           {low.length > 0 ? (
-            <ol className="space-y-3 text-xs text-slate-300">
+            <ol className="space-y-3 text-xs text-[#575163]">
               {low.map((act, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#6941F5]/20 border border-[#6941F5]/30">
-                  <span className="w-5 h-5 rounded-full bg-[#6941F5] text-[#90B0D5] font-bold flex items-center justify-center text-[10px] shrink-0 font-mono">
+                <li key={idx} className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#5F4A8B]/20 border border-[#5F4A8B]/30">
+                  <span className="w-5 h-5 rounded-full bg-[#5F4A8B] text-[#90B0D5] font-bold flex items-center justify-center text-[10px] shrink-0 font-mono">
                     {idx + 1}
                   </span>
                   <span className="leading-relaxed">{act}</span>
@@ -94,7 +94,7 @@ export const PriorityActionPlan: React.FC<PriorityActionPlanProps> = ({ priority
               ))}
             </ol>
           ) : (
-            <p className="text-xs text-slate-500 italic">No low-priority actions.</p>
+            <p className="text-xs text-[#7E778B] italic">No low-priority actions.</p>
           )}
         </div>
       </div>

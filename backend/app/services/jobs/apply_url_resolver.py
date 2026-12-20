@@ -83,10 +83,14 @@ KNOWN_ATS_DOMAINS: Dict[str, str] = {
 KNOWN_AGGREGATORS = [
     "adzuna.com", "adzuna.in", "adzuna.co.uk", "adzuna.fr", "adzuna.de",
     "adzuna.ca", "adzuna.com.au", "adzuna.co.za",
+    "instahyre.com", "internshala.com", "wellfound.com", "angel.co",
+    "cutshort.io", "hirist.tech", "iimjobs.com", "naukri.com", "foundit.in",
+    "shine.com", "timesjobs.com", "jobicy.com", "arbeitnow.com",
+    "arbeitnow.co.uk", "arbeitnow.fr", "remotive.com",
     "indeed.com", "indeed.co.in", "indeed.co.uk",
     "ziprecruiter.com", "simplyhired.com", "glassdoor.com", "glassdoor.co.in",
-    "monster.com", "foundit.in", "naukri.com", "shine.com", "timesjobs.com",
-    "jooble.org", "careerjet.com", "careerbuilder.com", "rapidapi.com"
+    "monster.com", "jooble.org", "careerjet.com", "careerbuilder.com",
+    "rapidapi.com", "linkedin.com"
 ]
 
 # Tracking parameters to strip safely
@@ -139,8 +143,10 @@ class ApplyUrlResolver:
     def is_safe_url(self, url: str) -> bool:
         """
         Validate URL safety to prevent SSRF, private network probing,
-        localhost access, AWS metadata scraping, or non-http protocols.
+        localhost access, cloud metadata scraping, or non-http protocols.
+        Includes DNS resolution check against all private/loopback/reserved IP ranges.
         """
+        import ipaddress
         if not url or not isinstance(url, str):
             return False
         try:
@@ -153,36 +159,45 @@ class ApplyUrlResolver:
                 return False
 
             hostname_lower = hostname.lower()
-
-            # Reject localhost and local names
             if hostname_lower in ("localhost", "127.0.0.1", "0.0.0.0", "::1"):
                 return False
             if hostname_lower.endswith(".local") or hostname_lower.endswith(".internal"):
                 return False
 
-            # Reject link-local cloud metadata (e.g., 169.254.169.254)
-            if hostname_lower.startswith("169.254."):
-                return False
+            # Direct IP literal check (IPv4 & IPv6)
+            try:
+                ip_obj = ipaddress.ip_address(hostname_lower)
+                if (
+                    ip_obj.is_private
+                    or ip_obj.is_loopback
+                    or ip_obj.is_link_local
+                    or ip_obj.is_multicast
+                    or ip_obj.is_reserved
+                    or ip_obj.is_unspecified
+                ):
+                    return False
+                return True
+            except ValueError:
+                pass
 
-            # Check for private IPv4 blocks
-            ip_match = re.match(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$", hostname_lower)
-            if ip_match:
-                octets = [int(g) for g in ip_match.groups()]
-                # 10.0.0.0/8
-                if octets[0] == 10:
-                    return False
-                # 172.16.0.0/12
-                if octets[0] == 172 and 16 <= octets[1] <= 31:
-                    return False
-                # 192.168.0.0/16
-                if octets[0] == 192 and octets[1] == 168:
-                    return False
-                # 127.0.0.0/8
-                if octets[0] == 127:
-                    return False
-                # 0.0.0.0/8
-                if octets[0] == 0:
-                    return False
+            # DNS resolution check (reject hostnames resolving to private/internal IPs)
+            try:
+                infos = socket.getaddrinfo(hostname_lower, None, proto=socket.IPPROTO_TCP)
+                for info in infos:
+                    ip_str = info[4][0]
+                    ip_obj = ipaddress.ip_address(ip_str)
+                    if (
+                        ip_obj.is_private
+                        or ip_obj.is_loopback
+                        or ip_obj.is_link_local
+                        or ip_obj.is_multicast
+                        or ip_obj.is_reserved
+                        or ip_obj.is_unspecified
+                    ):
+                        return False
+            except socket.gaierror:
+                # Unresolvable host is not safely fetchable
+                return False
 
             return True
         except Exception:
@@ -215,88 +230,129 @@ class ApplyUrlResolver:
             return None, False
 
     def is_aggregator_domain(self, url: str) -> bool:
-        """Check if destination remains an aggregator landing page."""
+        """Check if destination remains an aggregator landing page using exact/suffix match."""
         if not url:
             return False
         try:
             parsed = urllib.parse.urlparse(url)
-            hostname = (parsed.hostname or "").lower()
-            return any(agg in hostname for agg in KNOWN_AGGREGATORS)
+            hostname = (parsed.hostname or "").lower().strip(".")
+            if not hostname:
+                return False
+            return any(
+                hostname == agg.lower() or hostname.endswith("." + agg.lower())
+                for agg in KNOWN_AGGREGATORS
+            )
         except Exception:
             return False
 
     def is_company_domain(self, url: str, company_name: str) -> bool:
         """
-        Verify if the URL domain matches the employer company name.
-        Example: 'google.com' for 'Google', 'stripe.com' for 'Stripe Inc'.
+        Verify if the URL registered domain label matches the employer company name.
+        Example: 'google.com' for 'Google', 'careers.stripe.com' for 'Stripe Inc'.
         """
         if not url or not company_name:
             return False
         try:
             parsed = urllib.parse.urlparse(url)
-            hostname = (parsed.hostname or "").lower()
-            if not hostname:
+            hostname = (parsed.hostname or "").lower().strip(".")
+            if not hostname or self.is_aggregator_domain(url):
                 return False
 
-            clean_comp = re.sub(r"[^a-zA-Z0-9]", "", company_name.lower())
-            clean_host = re.sub(r"[^a-zA-Z0-9]", "", hostname)
+            parts = hostname.split(".")
+            # Check primary registered domain label (and second-level label for co.uk / co.in)
+            labels = set()
+            if len(parts) >= 2:
+                labels.add(re.sub(r"[^a-z0-9]", "", parts[-2]))
+            if len(parts) >= 3 and parts[-2] in ("co", "com", "org", "net", "gov", "ac"):
+                labels.add(re.sub(r"[^a-z0-9]", "", parts[-3]))
 
-            if len(clean_comp) >= 3 and clean_comp in clean_host:
+            clean_comp = re.sub(r"[^a-z0-9]", "", company_name.lower())
+            # Strip common legal suffixes
+            clean_comp = re.sub(r"(inc|llc|ltd|limited|corp|corporation|pvt|private|plc|technologies|technology|tech|solutions|systems|services)$", "", clean_comp)
+            if len(clean_comp) >= 3 and any(label == clean_comp or (len(label) >= 4 and clean_comp.startswith(label)) for label in labels):
                 return True
             return False
         except Exception:
             return False
 
+    def _extract_direct_link_from_html(self, current_url: str, html_chunk: str) -> Optional[str]:
+        """Extract meta-refresh or external ATS/careers link from an aggregator HTML snippet."""
+        meta_match = re.search(
+            r'<meta[^>]+http-equiv=["\']?refresh["\']?[^>]+content=["\'][^"\']*url=([^"\'>\s]+)',
+            html_chunk,
+            re.IGNORECASE,
+        )
+        if meta_match:
+            candidate = urllib.parse.urljoin(current_url, meta_match.group(1).strip())
+            if self.is_safe_url(candidate) and not self.is_aggregator_domain(candidate):
+                return self.clean_url(candidate)
+        for href_match in re.finditer(r'href=["\'](https?://[^"\']+)["\']', html_chunk, re.IGNORECASE):
+            cand = href_match.group(1).strip()
+            if self.is_safe_url(cand) and not self.is_aggregator_domain(cand):
+                _, is_ats_cand = self.detect_ats(cand)
+                if is_ats_cand or any(k in cand.lower() for k in ("apply", "careers", "jobs.", "job/")):
+                    return self.clean_url(cand)
+        return None
+
     def follow_redirects_safely(self, initial_url: str) -> str:
         """
         Follow HTTP redirects server-side using HEAD/GET requests with safe limits.
-        Falls back to initial URL on network failures or timeouts.
+        Returns empty string if initial URL is unsafe.
         """
         if not self.is_safe_url(initial_url):
-            return initial_url
+            return ""
 
         current_url = initial_url
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 (CareerIQ-Resolver/5.0)"
+                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 (Hirevix-Resolver/5.0)"
             ),
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
         }
 
-        for redirect_count in range(self.max_redirects):
+        for _ in range(self.max_redirects):
             try:
-                # Custom opener that doesn't auto-follow redirects so we can inspect each hop
                 class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
                     def redirect_request(self, req, fp, code, msg, hdrs, newurl):
                         return None
 
                 opener = urllib.request.build_opener(NoRedirectHandler)
-                # First try lightweight HEAD request
                 head_req = urllib.request.Request(current_url, headers=headers, method="HEAD")
-                
+
                 try:
                     with opener.open(head_req, timeout=self.timeout) as resp:
-                        # 200 OK -> destination reached
+                        if self.is_aggregator_domain(current_url):
+                            try:
+                                get_req = urllib.request.Request(current_url, headers=headers, method="GET")
+                                with opener.open(get_req, timeout=self.timeout) as get_resp:
+                                    html_chunk = get_resp.read(65536).decode("utf-8", errors="ignore")
+                                    extracted = self._extract_direct_link_from_html(current_url, html_chunk)
+                                    if extracted:
+                                        return extracted
+                            except Exception:
+                                pass
                         return self.clean_url(current_url)
                 except urllib.error.HTTPError as e:
-                    # Check for redirect status codes (301, 302, 303, 307, 308)
                     if e.code in (301, 302, 303, 307, 308):
                         location_header = e.headers.get("Location")
                         if not location_header:
                             break
-                        # Resolve relative URLs against current_url
                         next_url = urllib.parse.urljoin(current_url, location_header)
                         if not self.is_safe_url(next_url):
                             break
                         current_url = next_url
                         continue
                     elif e.code in (405, 403, 501):
-                        # Some servers reject HEAD requests with 405 Method Not Allowed; fallback to GET with byte limit
                         get_req = urllib.request.Request(current_url, headers=headers, method="GET")
                         try:
                             with opener.open(get_req, timeout=self.timeout) as resp:
+                                if self.is_aggregator_domain(current_url):
+                                    html_chunk = resp.read(65536).decode("utf-8", errors="ignore")
+                                    extracted = self._extract_direct_link_from_html(current_url, html_chunk)
+                                    if extracted:
+                                        return extracted
                                 return self.clean_url(current_url)
                         except urllib.error.HTTPError as get_err:
                             if get_err.code in (301, 302, 303, 307, 308):
@@ -308,7 +364,6 @@ class ApplyUrlResolver:
                                         continue
                             break
                     else:
-                        # Other HTTP error (404, 500, etc.)
                         break
                 except Exception:
                     break
@@ -329,6 +384,22 @@ class ApplyUrlResolver:
         Inspects destination, detects ATS/direct employer status, and outputs structured metadata.
         """
         clean_initial = self.clean_url(raw_url)
+        initial_safe = self.is_safe_url(clean_initial)
+
+        # Reject invalid or unsafe schemes immediately (never fabricate or echo javascript:/data:)
+        if not initial_safe or clean_initial in ("", "#"):
+            return {
+                "applyUrl": "",
+                "directApplyUrl": None,
+                "employerUrl": None,
+                "atsProvider": None,
+                "atsJobId": None,
+                "applicationType": "unknown",
+                "isDirectApply": False,
+                "applyUrlVerified": False,
+                "lastVerifiedAt": datetime.utcnow().isoformat(),
+            }
+
         cache_key = f"{clean_initial}::{company.lower().strip()}"
 
         # 1. Check in-memory cache
@@ -343,21 +414,22 @@ class ApplyUrlResolver:
         is_direct_employer = self.is_company_domain(clean_initial, company)
 
         final_url = clean_initial
+        redirect_followed = False
 
         # 3. If URL is an Adzuna/aggregator tracking redirect and follow_redirects is enabled
         if follow_redirects and (not is_ats and not is_direct_employer and self.is_aggregator_domain(clean_initial)):
             try:
                 resolved_url = self.follow_redirects_safely(clean_initial)
-                if resolved_url and resolved_url != clean_initial:
+                if resolved_url and resolved_url != clean_initial and self.is_safe_url(resolved_url):
                     final_url = resolved_url
+                    redirect_followed = True
                     ats_provider, is_ats = self.detect_ats(final_url)
                     is_direct_employer = self.is_company_domain(final_url, company)
             except Exception as e:
-                # Log error and fall back to initial
                 print(f"[ApplyResolver] Redirect resolution fallback for {company}: {e}")
                 final_url = clean_initial
 
-        # 4. Classify application type
+        # 4. Classify application type honestly (never falsely claim direct_employer on unknown URLs)
         if is_ats:
             application_type = "ats"
             is_direct_apply = True
@@ -371,22 +443,25 @@ class ApplyUrlResolver:
             is_direct_apply = False
             direct_apply_url = None
         else:
-            # External domain that isn't a known aggregator (likely company careers page or direct portal)
-            if company and any(kw in final_url.lower() for kw in ["careers", "jobs", "apply", "job", "position"]):
+            if company and any(kw in final_url.lower() for kw in ("/careers", "/jobs", "/apply", "/job/", "/position")):
                 application_type = "company_careers"
                 is_direct_apply = True
                 direct_apply_url = final_url
             else:
-                application_type = "direct_employer" if not self.is_aggregator_domain(final_url) else "aggregator"
-                is_direct_apply = application_type != "aggregator"
-                direct_apply_url = final_url if is_direct_apply else None
+                application_type = "external_listing"
+                is_direct_apply = False
+                direct_apply_url = None
 
-        # Extract ATS Job ID if present
         ats_job_id = None
         if is_ats and final_url:
             job_id_match = re.search(r"/(?:jobs|job|positions)/([0-9a-zA-Z_-]+)", final_url)
             if job_id_match:
                 ats_job_id = job_id_match.group(1)
+
+        url_verified = bool(
+            self.is_safe_url(final_url)
+            and (is_ats or is_direct_employer or redirect_followed)
+        )
 
         result: Dict[str, Any] = {
             "applyUrl": final_url,
@@ -396,11 +471,18 @@ class ApplyUrlResolver:
             "atsJobId": ats_job_id,
             "applicationType": application_type,
             "isDirectApply": is_direct_apply,
-            "applyUrlVerified": True,
+            "applyUrlVerified": url_verified,
             "lastVerifiedAt": datetime.utcnow().isoformat(),
         }
 
-        # 5. Save to cache
+        # 5. Save to bounded cache (evict oldest entries when full)
+        if len(_APPLY_URL_CACHE) >= 2048:
+            expired_keys = [k for k, (_, exp) in _APPLY_URL_CACHE.items() if now >= exp]
+            for k in expired_keys:
+                _APPLY_URL_CACHE.pop(k, None)
+            if len(_APPLY_URL_CACHE) >= 2048:
+                for k in list(_APPLY_URL_CACHE.keys())[:256]:
+                    _APPLY_URL_CACHE.pop(k, None)
         _APPLY_URL_CACHE[cache_key] = (result, now + CACHE_TTL_SECONDS)
 
         return result

@@ -1,28 +1,29 @@
 import { create } from "zustand";
+import { masterProfileClient, type MasterProfileBundle } from "@/src/lib/profile/masterProfileClient";
 
 export const HIREVIX_COLORS = {
-  BRAND: "#102844",       // Official Brand Primary (--hx-primary)
-  NAVY: "#1B1535",        // Brand Ink (--hx-text)
-  DEEP_BURGUNDY: "#1B1535", // Brand Hover
-  DEEP_WINE: "#0B1D33",     // Brand Active
-  NEAR_BLACK_WINE: "#1B1535", // Surface Inverse
-  RICH_BURGUNDY: "#1B1535",
-  BRIGHT_BURGUNDY: "#102844",
-  SOFT_BURGUNDY: "#FAF8FF", // Accent Sage Soft
-  LIGHT_BURGUNDY: "#EEE9E0", // Surface Secondary
-  DARK_WINE: "#1B1535",     // Surface Inverse
-  CAREER: "#6B6585",      // Accent Sage Deep
-  SKILLS: "#102844",      // Brand Primary
-  SUCCESS: "#16A34A",     // Official Success
-  WARNING: "#D97706",     // Official Warning
-  ERROR: "#DC2626",       // Official Error
-  INFO: "#3D66A8",        // Official Information
-  BACKGROUND: "#F5F1E9",  // Warm Ivory canvas (--hx-bg)
-  SURFACE: "#FFFCF7",     // Surface Primary (--hx-card)
-  SURFACE_WARM: "#EEE9E0",// Surface Secondary (--hx-bg-band)
-  TEXT: "#1B1535",        // Brand Ink (--hx-text)
-  TEXT_MUTED: "#6B6585",  // Brand Muted Ink (--hx-text-2)
-  BORDER: "#E7E3F5",      // Border Default (--hx-border)
+  BRAND: "#5F4A8B",        // Official Deep Aubergine Primary
+  NAVY: "#28252D",         // Primary Ink
+  DEEP_BURGUNDY: "#5F4A8B",
+  DEEP_WINE: "#49376F",    // Primary Hover
+  NEAR_BLACK_WINE: "#392A59", // Primary Active
+  RICH_BURGUNDY: "#5F4A8B",
+  BRIGHT_BURGUNDY: "#49376F",
+  SOFT_BURGUNDY: "#E8DFF0", // Brand Tint
+  LIGHT_BURGUNDY: "#E6E1EC", // Brand Subtle
+  DARK_WINE: "#28252D",
+  CAREER: "#575163",       // Secondary Text
+  SKILLS: "#5F4A8B",
+  SUCCESS: "#287A55",      // Official Success
+  WARNING: "#B77928",      // Official Warning
+  ERROR: "#B74747",        // Official Error
+  INFO: "#526C96",         // Official Information
+  BACKGROUND: "#FFFFFF",   // Main Background
+  SURFACE: "#F7F5F2",      // Secondary Background
+  SURFACE_WARM: "#E8DFF0", // Soft Surface
+  TEXT: "#28252D",         // Primary Ink
+  TEXT_MUTED: "#575163",   // Secondary Text
+  BORDER: "#E6E1EC",       // Primary Border
 };
 
 // ── CANDIDATE INTELLIGENCE PROFILE DATA CONTRACT ──────────────────
@@ -416,8 +417,12 @@ export interface CareerProfileStore {
   isLoading: boolean;
   careerDNA: any | null;
   intelligenceGraph: any | null;
+  masterBundle: MasterProfileBundle | null;
+  isMasterHydrated: boolean;
 
   setProfile: (profile: CareerProfile) => void;
+  hydrateFromMasterProfile: (bundle: MasterProfileBundle) => void;
+  syncFromMasterBackend: (token?: string | null) => Promise<MasterProfileBundle | null>;
   setCareerDNA: (dna: any) => void;
   fetchOrSynthesizeCareerDNA: () => Promise<any>;
   triggerCareerEvent: (eventType: string, payload: any) => Promise<any>;
@@ -447,6 +452,8 @@ export const useCareerProfileStore = create<CareerProfileStore>((set, get) => ({
   isLoading: false,
   careerDNA: null,
   intelligenceGraph: null,
+  masterBundle: null,
+  isMasterHydrated: false,
 
   setCareerDNA: (dna: any) => {
     if (typeof window !== "undefined" && dna) {
@@ -474,9 +481,18 @@ export const useCareerProfileStore = create<CareerProfileStore>((set, get) => ({
       }
       // Otherwise synthesize
       const prof = get().profile;
-      const res = await fetch("/api/v1/career-dna/synthesize", {
+      const backendUrl =
+        process.env.NEXT_PUBLIC_BACKEND_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        "http://127.0.0.1:8000";
+      const { auth } = await import("@/src/lib/firebase");
+      const token = await auth.currentUser?.getIdToken().catch(() => null);
+      const res = await fetch(`${backendUrl}/api/v1/career-dna/synthesize`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           candidateName: prof.personalInfo?.name || "Professional",
           profileConfirmation: {
@@ -502,9 +518,18 @@ export const useCareerProfileStore = create<CareerProfileStore>((set, get) => ({
   triggerCareerEvent: async (eventType: string, payload: any) => {
     try {
       const currentDna = get().careerDNA;
-      const res = await fetch("/api/v1/career-dna/event", {
+      const backendUrl =
+        process.env.NEXT_PUBLIC_BACKEND_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        "http://127.0.0.1:8000";
+      const { auth } = await import("@/src/lib/firebase");
+      const token = await auth.currentUser?.getIdToken().catch(() => null);
+      const res = await fetch(`${backendUrl}/api/v1/career-dna/event`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           event_type: eventType,
           payload,
@@ -568,6 +593,8 @@ export const useCareerProfileStore = create<CareerProfileStore>((set, get) => ({
       activeTargetCompany: "",
       selectedPhase: 1,
       isLoading: false,
+      masterBundle: null,
+      isMasterHydrated: false,
     });
   },
 
@@ -1096,5 +1123,126 @@ export const useCareerProfileStore = create<CareerProfileStore>((set, get) => ({
 
     updated.profileCompleteness = computeProfileCompleteness(updated);
     get().setProfile(updated);
+  },
+
+  hydrateFromMasterProfile: (bundle: MasterProfileBundle) => {
+    if (!bundle || !bundle.personal) return;
+    const current = get().profile;
+    const p = bundle.personal;
+    const prefs = bundle.preferences;
+    const confirmedSkills = (bundle.skills || []).filter((s) => s.confirmed);
+    const location = [p.city, p.country].filter(Boolean).join(", ");
+    const targetRoles = [
+      ...(p.primary_career_goal ? [p.primary_career_goal] : []),
+      ...(prefs?.preferred_roles || []),
+    ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+
+    const updated: CareerProfile = {
+      ...current,
+      personalInfo: {
+        ...current.personalInfo,
+        name: p.full_name || current.personalInfo.name,
+        email: p.email || current.personalInfo.email,
+        phone: p.phone || current.personalInfo.phone,
+        location: location || current.personalInfo.location,
+        summary: p.professional_summary || current.personalInfo.summary,
+        links: {
+          ...current.personalInfo.links,
+          linkedin: p.linkedin_url || current.personalInfo.links.linkedin,
+          github: p.github_url || current.personalInfo.links.github,
+          portfolio: p.portfolio_url || current.personalInfo.links.portfolio,
+          website: p.website_url || current.personalInfo.links.website,
+        },
+      },
+      city: p.city || current.city,
+      country: p.country || current.country,
+      profilePhoto: p.profile_photo_url || current.profilePhoto,
+      educationLevel: p.education_status || current.educationLevel,
+      careerStatus: p.experience_level || current.careerStatus,
+      currentRole: p.headline || p.primary_career_goal || current.currentRole,
+      targetRoles: targetRoles.length ? targetRoles : current.targetRoles,
+      industries: prefs?.preferred_industries?.length ? prefs.preferred_industries : current.industries,
+      preferredLocations: prefs?.preferred_locations?.length ? prefs.preferred_locations : current.preferredLocations,
+      skills: confirmedSkills.length ? confirmedSkills.map((s) => s.skill_name) : current.skills,
+      detailedSkills: confirmedSkills.map((s) => {
+        const rawProf = (s.proficiency_level || "intermediate").toLowerCase();
+        const prof =
+          rawProf === "beginner"
+            ? "Beginner"
+            : rawProf === "advanced"
+            ? "Advanced"
+            : rawProf === "expert"
+            ? "Expert"
+            : "Intermediate";
+        const cat =
+          s.skill_category === "soft"
+            ? "Soft Skills"
+            : s.skill_category === "dev_tools"
+            ? "Tools"
+            : s.skill_category === "programming_languages"
+            ? "Languages"
+            : "Technical";
+        return {
+          name: s.skill_name,
+          category: cat as "Technical" | "Domain" | "Tools" | "Languages" | "Soft Skills",
+          proficiency: prof as "Beginner" | "Intermediate" | "Advanced" | "Expert",
+        };
+      }),
+      education: (bundle.education || []).map((e) => ({
+        degree: e.degree,
+        field: e.specialization || "",
+        institution: e.institution,
+        year: e.graduation_year || e.start_year || "",
+        gpa: e.grade || undefined,
+      })),
+      experience: (bundle.experience || []).map((ex) => ({
+        title: ex.job_title,
+        company: ex.company_name,
+        duration: [ex.start_date, ex.currently_working ? "Present" : ex.end_date].filter(Boolean).join(" - "),
+        location: ex.location || undefined,
+        bullets: ex.responsibilities ? [ex.responsibilities] : [],
+      })),
+      projects: (bundle.projects || []).map((pr) => ({
+        name: pr.project_name,
+        description: pr.description || "",
+        techStack: pr.technologies || [],
+        link: pr.project_url || pr.repository_url || undefined,
+      })),
+      certifications: (bundle.certifications || []).map((c) => ({
+        name: c.certification_name,
+        issuer: c.issuing_organization || undefined,
+        date: c.issue_date || undefined,
+      })),
+      onboardingCompleted: bundle.onboarding?.onboarding_status === "completed",
+      lastCompletedStep: bundle.onboarding?.current_step ?? current.lastCompletedStep,
+      profileCompleteness: Math.round(bundle.completion?.percentage ?? 0),
+      lastUpdated: new Date().toISOString(),
+    };
+
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("hirevix_unified_career_profile", JSON.stringify(updated));
+      } catch {
+        // ignore storage quota
+      }
+    }
+
+    set({
+      profile: updated,
+      masterBundle: bundle,
+      isMasterHydrated: true,
+      targetRoles: updated.targetRoles,
+      activeTargetRole: updated.targetRoles[0] || get().activeTargetRole,
+    });
+  },
+
+  syncFromMasterBackend: async (token?: string | null) => {
+    try {
+      const bundle = await masterProfileClient.getFullProfile(token);
+      get().hydrateFromMasterProfile(bundle);
+      return bundle;
+    } catch {
+      return null;
+    }
   },
 }));

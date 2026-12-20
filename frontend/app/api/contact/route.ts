@@ -1,18 +1,95 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resendApiKey = process.env.RESEND_API_KEY || "re_eh9jV7vi_DFffcz8VXT7UGMnR7Qpettrc";
-const supportEmail = process.env.SUPPORT_EMAIL || "hirevix@proton.me";
-const resend = new Resend(resendApiKey);
+const resendApiKey = process.env.RESEND_API_KEY || "";
+const supportEmail = "hirevixai@gmail.com"; // Locked internal recipient
+const emailFrom =
+  process.env.EMAIL_FROM || "Hirevix Support <onboarding@resend.dev>";
+const BACKEND_API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
-const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const TICKET_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateSupportTicketId(): string {
+  const bytes = crypto.randomBytes(6);
+  let code = "";
+  for (let i = 0; i < 6; i++) {
+    code += TICKET_CHARS[bytes[i] % TICKET_CHARS.length];
+  }
+  return `HVX-${code}`;
+}
+
+function escapeHtml(val: unknown): string {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Simple per-IP sliding window rate limiter (5 submissions / 10 min)
+const RATE_LIMIT_MAP = new Map<string, number[]>();
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const prev = (RATE_LIMIT_MAP.get(ip) || []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
+  );
+  if (prev.length >= RATE_LIMIT_MAX) {
+    RATE_LIMIT_MAP.set(ip, prev);
+    return true;
+  }
+  prev.push(now);
+  RATE_LIMIT_MAP.set(ip, prev);
+  return false;
+}
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { fullName, email, category, subject, message, attachmentUrl, honeypot, website } = body;
+    // 1. Mandatory authentication check (server-side)
+    const authHeader = req.headers.get("authorization") || "";
+    const sessionCookie = req.cookies.get("hirevix_session")?.value || "";
+    const hasBearerToken =
+      authHeader.startsWith("Bearer ") && authHeader.slice(7).trim().length > 20;
+    const hasSessionCookie =
+      sessionCookie.trim().length > 0 && sessionCookie !== "0";
 
-    // 1. Spam shield check
+    if (!hasBearerToken && !hasSessionCookie) {
+      return NextResponse.json(
+        { error: "Please sign in to contact our team." },
+        { status: 401 }
+      );
+    }
+
+    // 2. Rate limiting
+    const clientIp =
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      req.ip ||
+      "unknown";
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        { error: "Too many submissions. Please wait a few minutes before trying again." },
+        { status: 429 }
+      );
+    }
+
+    const body = await req.json();
+    const {
+      fullName,
+      email,
+      category,
+      subject,
+      message,
+      attachmentUrl,
+      honeypot,
+      website,
+    } = body;
+
+    // 3. Spam shield
     if (honeypot || website) {
       return NextResponse.json(
         { error: "Spam submission detected. Your request could not be processed." },
@@ -20,21 +97,32 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Client-side field validation
-    if (!fullName || !email || !subject || !message) {
+    // 4. Input validation
+    const cleanName = String(fullName || "").trim();
+    const cleanEmail = String(email || "").trim();
+    const cleanSubject = String(subject || "").trim().replace(/[\r\n]+/g, " ");
+    const cleanMessage = String(message || "").trim();
+
+    if (cleanName.length < 2 || !cleanEmail || cleanSubject.length < 3 || cleanMessage.length < 10) {
       return NextResponse.json(
-        { error: "Please fill in all required fields (Name, Email, Subject, Message)." },
+        {
+          error:
+            "Please complete Name, Email, Subject (min 3 chars), and Message (min 10 chars).",
+        },
         { status: 400 }
       );
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+    if (!emailRegex.test(cleanEmail)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
     }
 
     const validCategories = ["GENERAL", "TECHNICAL", "BILLING", "ENTERPRISE"];
-    const normalizedCategory = (category || "GENERAL").toUpperCase();
+    const normalizedCategory = String(category || "GENERAL").toUpperCase();
     if (!validCategories.includes(normalizedCategory)) {
       return NextResponse.json(
         { error: `Invalid category. Must be one of: ${validCategories.join(", ")}.` },
@@ -42,118 +130,176 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Forward to Backend Contact Engine
-    let backendData: any = null;
-    try {
-      const authHeader = req.headers.get("authorization");
-      const forwardHeaders: Record<string, string> = {
-        "Content-Type": "application/json",
-      };
-      if (authHeader) {
-        forwardHeaders["Authorization"] = authHeader;
-      }
+    // 5. Generate unique support ticket ID in HVX-XXXXXX format
+    const ticketId = generateSupportTicketId();
 
-      const clientIp = req.headers.get("x-forwarded-for") || req.ip || "";
-      if (clientIp) {
-        forwardHeaders["X-Forwarded-For"] = clientIp;
-      }
-
-      const res = await fetch(`${BACKEND_API_URL}/api/v1/contact`, {
-        method: "POST",
-        headers: forwardHeaders,
-        signal: AbortSignal.timeout(3000),
-        body: JSON.stringify({
-          fullName,
-          email,
-          category: normalizedCategory,
-          subject,
-          message,
-          attachmentUrl: attachmentUrl || null,
-          honeypot: null,
-          website: null,
-        }),
-      });
-
-      if (res.ok) {
-        backendData = await res.json();
-      } else {
-        const errorText = await res.text();
-        console.warn("[Backend Forwarding Warning]:", res.status, errorText);
-      }
-    } catch (backendErr) {
-      console.warn("[Backend Contact Service Offline/Unreachable]:", backendErr);
-    }
-
-    // 4. Reference ID & Metadata
-    const referenceId =
-      backendData?.reference_id ||
-      `HVX-CT-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.random()
-        .toString(36)
-        .substring(2, 6)
-        .toUpperCase()}`;
-
-    const submittedAt = new Date().toLocaleString("en-US", {
+    const submittedAt = new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",
       dateStyle: "medium",
       timeStyle: "short",
     });
 
-    // 5. Fire Resend Email Notification (Non-blocking background dispatch)
+    // 6. Store safely in FastAPI backend (best-effort; do not block email delivery)
     try {
-      resend.emails.send({
-        from: "Hyrevix Support <onboarding@resend.dev>",
-        to: [supportEmail],
-        subject: `[${normalizedCategory}] ${subject} (${referenceId})`,
-        html: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FAF8FF; padding: 24px;">
-            <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E9E2FF; border-radius: 12px; padding: 28px;">
-              <div style="font-size: 20px; font-weight: 700; color: #120D2B; margin-bottom: 8px;">New Hyrevix Contact Inquiry</div>
-              <div style="font-size: 13px; color: #6941F5; font-weight: 600; margin-bottom: 20px;">Reference ID: ${referenceId}</div>
-              <p><strong>Name:</strong> ${fullName}</p>
-              <p><strong>Email:</strong> ${email}</p>
-              <p><strong>Category:</strong> ${normalizedCategory}</p>
-              <p><strong>Subject:</strong> ${subject}</p>
-              <div style="background: #FAF8FF; border-left: 3px solid #6941F5; padding: 14px; margin-top: 12px; white-space: pre-wrap;">${message}</div>
-            </div>
-          </div>
-        `,
-        replyTo: email,
-      }).catch((e) => console.warn("[Resend Support Email Warn]:", e?.message));
+      const forwardHeaders: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (authHeader) forwardHeaders["Authorization"] = authHeader;
+      if (clientIp !== "unknown") forwardHeaders["X-Forwarded-For"] = clientIp;
 
-      resend.emails.send({
-        from: "Hyrevix Support <onboarding@resend.dev>",
-        to: [email],
-        subject: `Inquiry Received: ${subject} [${referenceId}]`,
-        html: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FAF8FF; padding: 24px;">
-            <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E9E2FF; border-radius: 12px; padding: 28px;">
-              <h2 style="font-size: 20px; font-weight: 700; color: #120D2B;">We've received your inquiry</h2>
-              <p style="font-size: 14px; color: #4B5563;">Hello ${fullName}, thank you for contacting Hyrevix. Our team has received your message regarding "${subject}".</p>
-              <div style="background: #FAF8FF; border: 1px solid #E9E2FF; border-radius: 8px; padding: 16px; margin: 16px 0;">
-                <div style="font-size: 12px; color: #6B7280;">Reference ID</div>
-                <div style="font-family: monospace; font-size: 16px; font-weight: 700; color: #6941F5;">${referenceId}</div>
+      await fetch(`${BACKEND_API_URL}/api/v1/contact`, {
+        method: "POST",
+        headers: forwardHeaders,
+        signal: AbortSignal.timeout(3000),
+        body: JSON.stringify({
+          fullName: cleanName,
+          email: cleanEmail,
+          category: normalizedCategory,
+          subject: cleanSubject,
+          message: cleanMessage,
+          attachmentUrl: attachmentUrl || null,
+          honeypot: null,
+          website: null,
+        }),
+      });
+    } catch (backendErr) {
+      console.warn("[Contact Backend Persist Notice]:", backendErr);
+    }
+
+    // 7. Send BOTH branded Hirevix. emails via Resend
+    let internalEmailSent = false;
+    let userEmailSent = false;
+
+    if (resendApiKey) {
+      const resend = new Resend(resendApiKey);
+      const safeName = escapeHtml(cleanName);
+      const safeEmail = escapeHtml(cleanEmail);
+      const safeCat = escapeHtml(normalizedCategory);
+      const safeSubject = escapeHtml(cleanSubject);
+      const safeMessage = escapeHtml(cleanMessage);
+      const safeTicket = escapeHtml(ticketId);
+      const safeDate = escapeHtml(submittedAt);
+      const safeAttachment = attachmentUrl ? escapeHtml(String(attachmentUrl)) : "";
+
+      // Email 1: Internal notification -> hirevixai@gmail.com
+      try {
+        const internalRes = await resend.emails.send({
+          from: emailFrom,
+          to: [supportEmail],
+          replyTo: cleanEmail,
+          subject: `[${ticketId}] ${normalizedCategory}: ${cleanSubject}`,
+          text: [
+            `New Hirevix. Support Inquiry`,
+            `Ticket ID: ${ticketId}`,
+            `Category: ${normalizedCategory}`,
+            `Name: ${cleanName}`,
+            `Email: ${cleanEmail}`,
+            `Subject: ${cleanSubject}`,
+            `Submitted: ${submittedAt} IST`,
+            attachmentUrl ? `Attachment: ${attachmentUrl}` : "",
+            ``,
+            `Message:`,
+            cleanMessage,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+          html: `
+            <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F7F5F2; padding: 28px 16px;">
+              <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6E1EC; border-radius: 16px; overflow: hidden;">
+                <div style="background: #6D44B8; padding: 22px 28px; color: #FFFFFF;">
+                  <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">hirevix<span style="color: #34D399;">.</span></div>
+                  <div style="font-size: 13px; opacity: 0.9; margin-top: 4px;">New Support Inquiry &middot; ${safeTicket}</div>
+                </div>
+                <div style="padding: 28px; color: #28252D; font-size: 14px; line-height: 1.6;">
+                  <table style="width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px;">
+                    <tr><td style="padding: 6px 0; color: #575163; width: 120px;">Ticket ID</td><td style="padding: 6px 0; font-family: monospace; font-weight: 700; color: #6D44B8;">${safeTicket}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #575163;">From</td><td style="padding: 6px 0; font-weight: 600;">${safeName} (&lt;${safeEmail}&gt;)</td></tr>
+                    <tr><td style="padding: 6px 0; color: #575163;">Category</td><td style="padding: 6px 0;">${safeCat}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #575163;">Subject</td><td style="padding: 6px 0; font-weight: 600;">${safeSubject}</td></tr>
+                    <tr><td style="padding: 6px 0; color: #575163;">Submitted</td><td style="padding: 6px 0;">${safeDate} IST</td></tr>
+                    ${safeAttachment ? `<tr><td style="padding: 6px 0; color: #575163;">Attachment</td><td style="padding: 6px 0;"><a href="${safeAttachment}" style="color: #6D44B8;">${safeAttachment}</a></td></tr>` : ""}
+                  </table>
+                  <div style="background: #F7F5F2; border-left: 3px solid #6D44B8; border-radius: 8px; padding: 16px; white-space: pre-wrap; color: #28252D;">${safeMessage}</div>
+                </div>
               </div>
-              <p style="font-size: 13px; color: #6B7280;">Support desk: hirevix@proton.me</p>
             </div>
-          </div>
-        `,
-      }).catch((e) => console.warn("[Resend User Confirm Warn]:", e?.message));
-    } catch (resendErr) {
-      console.warn("[Resend Notice in Next Route]:", resendErr);
+          `,
+        });
+        if (!internalRes.error) {
+          internalEmailSent = true;
+        } else {
+          console.warn("[Resend Internal Email Error]:", internalRes.error.message);
+        }
+      } catch (err) {
+        console.warn("[Resend Internal Email Exception]:", err);
+      }
+
+      // Email 2: User Confirmation Email
+      try {
+        const userRes = await resend.emails.send({
+          from: emailFrom,
+          to: [cleanEmail],
+          subject: `We've received your message — Hirevix.`,
+          text: [
+            `Hi ${cleanName},`,
+            ``,
+            `We've received your message and our team will review it shortly.`,
+            ``,
+            `Support Ticket: ${ticketId}`,
+            `Subject: ${cleanSubject}`,
+            `Submitted: ${submittedAt} IST`,
+            ``,
+            `Thanks,`,
+            `Hirevix Team`,
+          ].join("\n"),
+          html: `
+            <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F7F5F2; padding: 28px 16px;">
+              <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6E1EC; border-radius: 16px; overflow: hidden;">
+                <div style="background: #6D44B8; padding: 22px 28px; color: #FFFFFF;">
+                  <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">hirevix<span style="color: #34D399;">.</span></div>
+                  <div style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Support Confirmation</div>
+                </div>
+                <div style="padding: 28px; color: #28252D; font-size: 14px; line-height: 1.65;">
+                  <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 12px; color: #28252D;">We've received your message</h2>
+                  <p style="margin: 0 0 16px; color: #575163;">Hi ${safeName}, thank you for contacting Hirevix. Your enquiry has been logged and our team will respond to you at this email address.</p>
+                  <div style="background: #EEE8FA; border: 1px solid #D4C6EE; border-radius: 12px; padding: 16px 18px; margin: 18px 0;">
+                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #5B34A3; font-weight: 600;">Support Ticket</div>
+                    <div style="font-family: monospace; font-size: 20px; font-weight: 700; color: #6D44B8; margin-top: 4px;">${safeTicket}</div>
+                  </div>
+                  <p style="margin: 0 0 6px; font-size: 13px; color: #575163;"><strong>Subject:</strong> ${safeSubject}</p>
+                  <p style="margin: 0 0 20px; font-size: 13px; color: #575163;"><strong>Submitted:</strong> ${safeDate} IST</p>
+                  <p style="margin: 0; font-size: 13px; color: #28252D;">Thanks,<br/><strong>Hirevix Team</strong></p>
+                </div>
+              </div>
+            </div>
+          `,
+        });
+        if (!userRes.error) {
+          userEmailSent = true;
+        } else {
+          console.warn("[Resend User Confirm Error]:", userRes.error.message);
+        }
+      } catch (err) {
+        console.warn("[Resend User Confirm Exception]:", err);
+      }
     }
 
     return NextResponse.json({
       success: true,
-      reference_id: referenceId,
-      message: "Your inquiry has been received. Our team will review your request and get back to you.",
+      ticket_id: ticketId,
+      reference_id: ticketId,
+      internal_email_sent: internalEmailSent,
+      user_email_sent: userEmailSent,
+      email_sent: internalEmailSent,
+      message: "Your inquiry has been received.",
       submittedAt,
       status: "NEW",
       data: {
-        reference_id: referenceId,
-        full_name: fullName,
-        email,
+        reference_id: ticketId,
+        full_name: cleanName,
+        email: cleanEmail,
         category: normalizedCategory,
-        subject,
+        subject: cleanSubject,
       },
     });
   } catch (error: any) {

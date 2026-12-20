@@ -140,21 +140,21 @@ export function CategoriesWorkspace() {
   const renderIcon = (name: string) => {
     switch (name) {
       case "Terminal":
-        return <Terminal className="w-6 h-6 text-[#6941F5]" />;
+        return <Terminal className="w-6 h-6 text-[#5F4A8B]" />;
       case "Cpu":
-        return <Cpu className="w-6 h-6 text-[#6941F5]" />;
+        return <Cpu className="w-6 h-6 text-[#5F4A8B]" />;
       case "Database":
-        return <Database className="w-6 h-6 text-[#6941F5]" />;
+        return <Database className="w-6 h-6 text-[#5F4A8B]" />;
       case "Code2":
-        return <Code2 className="w-6 h-6 text-[#6941F5]" />;
+        return <Code2 className="w-6 h-6 text-[#5F4A8B]" />;
       case "Server":
-        return <Server className="w-6 h-6 text-[#6941F5]" />;
+        return <Server className="w-6 h-6 text-[#5F4A8B]" />;
       case "Shield":
-        return <Shield className="w-6 h-6 text-[#6941F5]" />;
+        return <Shield className="w-6 h-6 text-[#5F4A8B]" />;
       case "Compass":
-        return <Compass className="w-6 h-6 text-[#6941F5]" />;
+        return <Compass className="w-6 h-6 text-[#5F4A8B]" />;
       default:
-        return <GraduationCap className="w-6 h-6 text-[#6941F5]" />;
+        return <GraduationCap className="w-6 h-6 text-[#5F4A8B]" />;
     }
   };
 
@@ -164,17 +164,17 @@ export function CategoriesWorkspace() {
       <LearningHubNav activeTab="categories" />
 
       {/* ── 02. HEADER BANNER ── */}
-      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+      <section className="relative isolate overflow-hidden bg-surface rounded-[24px] border border-line p-6 sm:p-10 shadow-level-1">
         <HomeHeroBackdrop />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-3xl space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF] inline-block">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#E8DFF0] px-3 py-1 rounded-full border border-[#E6E1EC]/35 inline-block">
               Curriculum Taxonomy
             </span>
-            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
+            <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
               8 Primary Engineering &amp; Leadership Disciplines
             </h1>
-            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed m-0">
+            <p className="text-xs sm:text-sm text-ink-600 leading-relaxed m-0">
               Browse structured learning domains organized by industry competency frameworks, career outcomes, and verified course catalogs.
             </p>
           </div>
@@ -186,38 +186,38 @@ export function CategoriesWorkspace() {
         {categories.map((cat) => (
           <div
             key={cat.id}
-            className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 hover:shadow-md transition-all flex flex-col justify-between space-y-6"
+            className="bg-surface rounded-[24px] border border-line p-6 sm:p-8 hover:shadow-level-2 hover:border-primary-300 transition-all flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4">
               {/* Category Header */}
               <div className="flex items-start justify-between gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-subtle border border-line flex items-center justify-center shrink-0">
                   {renderIcon(cat.iconName)}
                 </div>
-                <span className="text-xs font-bold text-[#6941F5] bg-[#6941F5]/10 px-3 py-1 rounded-full border border-[#6941F5]/20">
+                <span className="text-xs font-bold text-primary-700 bg-primary-50 px-3 py-1 rounded-full border border-primary-200 tabular-nums">
                   {cat.courseCount} Verified Courses
                 </span>
               </div>
 
               <div>
-                <h3 className="text-lg font-bold font-['Satoshi'] text-[#1B1535] m-0">
+                <h3 className="text-lg font-bold font-display text-ink-950 m-0">
                   {cat.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#51607A] mt-1.5 leading-relaxed m-0">
+                <p className="text-xs sm:text-sm text-ink-600 mt-1.5 leading-relaxed m-0">
                   {cat.description}
                 </p>
               </div>
 
               {/* Subcategories */}
               <div className="space-y-1.5 pt-1">
-                <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-ink-500 uppercase tracking-wider block">
                   Core Topics:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {cat.subcategories.map((sub, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-medium text-[#1B1535]"
+                      className="px-2.5 py-1 rounded-md bg-subtle border border-line text-[11px] font-medium text-ink-950"
                     >
                       {sub}
                     </span>
@@ -227,17 +227,17 @@ export function CategoriesWorkspace() {
             </div>
 
             {/* Actions */}
-            <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#E6E1EC] flex items-center justify-between gap-3">
               <Link
                 href={`/learning/paths`}
-                className="text-xs font-semibold text-[#51607A] hover:text-[#1B1535] no-underline flex items-center gap-1"
+                className="text-xs font-semibold text-[#575163] hover:text-[#28252D] no-underline flex items-center gap-1"
               >
                 View Career Path <ChevronRight className="w-3.5 h-3.5" />
               </Link>
 
               <Link
                 href={`/learning/courses?category=${encodeURIComponent(cat.name)}`}
-                className="px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5835D4] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
+                className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
               >
                 <span>Browse {cat.courseCount} Courses</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -17,16 +17,16 @@ export function NextStepsGateway({ currentScore }: NextStepsGatewayProps) {
       href: "#tailoring",
       icon: <Target className="w-5 h-5 text-[#DC2626]" />,
       badge: "Highest Impact",
-      iconBg: "bg-[#FAF8FF] border-[#DC2626]/30",
+      iconBg: "bg-[#FFFFFF] border-[#DC2626]/30",
     },
     {
       title: "Open Live Editor",
-      desc: "Fine-tune formatting, typography, and section order directly within the Hyrevix professional document studio.",
+      desc: "Fine-tune formatting, typography, and section order directly within the Hirevix. professional document studio.",
       cta: "Launch Builder",
       href: "/resume/builder",
-      icon: <FileEdit className="w-5 h-5 text-[#4F46E5]" />,
+      icon: <FileEdit className="w-5 h-5 text-[#5F4A8B]" />,
       badge: "Real-Time",
-      iconBg: "bg-[#FAF8FF] border-[#4F46E5]/30",
+      iconBg: "bg-[#FFFFFF] border-[#5F4A8B]/30",
     },
     {
       title: "Match Verified Roles",
@@ -35,7 +35,7 @@ export function NextStepsGateway({ currentScore }: NextStepsGatewayProps) {
       href: "/jobs",
       icon: <Briefcase className="w-5 h-5 text-[#10B981]" />,
       badge: "500K+ Data",
-      iconBg: "bg-[#FAF8FF] border-[#10B981]/30",
+      iconBg: "bg-[#FFFFFF] border-[#10B981]/30",
     },
     {
       title: "Mock Interview Screen",
@@ -44,25 +44,25 @@ export function NextStepsGateway({ currentScore }: NextStepsGatewayProps) {
       href: "/interview",
       icon: <MessageSquare className="w-5 h-5 text-[#F59E0B]" />,
       badge: "AI Powered",
-      iconBg: "bg-[#FAF8FF] border-[#F59E0B]/30",
+      iconBg: "bg-[#FFFFFF] border-[#F59E0B]/30",
     },
   ];
 
   return (
-    <section className="py-12 border-t border-slate-200 space-y-6 select-none">
+    <section className="py-12 border-t border-[#E6E1EC] space-y-6 select-none">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-2">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#6941F5]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#5F4A8B]">
             Acceleration Gateway
           </span>
           <h2 className="text-xl font-serif font-bold tracking-tight text-navy-900">
             Ready to Take Your Optimized Resume to Market?
           </h2>
-          <p className="text-xs text-[#6B6585] font-medium">
-            Connect your analyzed credentials directly to the Hyrevix career intelligence platform
+          <p className="text-xs text-[#7E778B] font-medium">
+            Connect your analyzed credentials directly to the Hirevix. career intelligence platform
           </p>
         </div>
-        <div className="text-xs font-semibold text-[#6B6585] bg-[#FAF8FF] px-3 py-1.5 rounded-xl border border-slate-200">
+        <div className="text-xs font-semibold text-[#7E778B] bg-[#FFFFFF] px-3 py-1.5 rounded-xl border border-[#E6E1EC]">
           Current Score: <strong className="text-navy-900 font-mono">{currentScore}</strong> • Potential:{" "}
           <strong className="text-[#16A34A] font-mono">98 / 100</strong>
         </div>
@@ -72,25 +72,25 @@ export function NextStepsGateway({ currentScore }: NextStepsGatewayProps) {
         {actions.map((act) => (
           <div
             key={act.title}
-            className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between hover:border-[#6941F5]/40 hover:shadow-md transition-all shadow-sm group relative overflow-hidden"
+            className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 flex flex-col justify-between hover:border-[#5F4A8B]/40 hover:shadow-md transition-all shadow-sm group relative overflow-hidden"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className={`w-10 h-10 rounded-xl border flex items-center justify-center group-hover:scale-105 transition-transform ${act.iconBg}`}>
                   {act.icon}
                 </div>
-                <span className="text-[9.5px] font-bold text-[#6B6585] bg-[#FAF8FF] px-2 py-0.5 rounded-md border border-slate-200">
+                <span className="text-[9.5px] font-bold text-[#7E778B] bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#E6E1EC]">
                   {act.badge}
                 </span>
               </div>
-              <h3 className="text-xs font-bold text-navy-900 group-hover:text-[#6941F5] transition-colors">{act.title}</h3>
-              <p className="text-xs text-[#6B6585] leading-relaxed font-medium">{act.desc}</p>
+              <h3 className="text-xs font-bold text-navy-900 group-hover:text-[#5F4A8B] transition-colors">{act.title}</h3>
+              <p className="text-xs text-[#7E778B] leading-relaxed font-medium">{act.desc}</p>
             </div>
 
-            <div className="pt-4 mt-3 border-t border-slate-200">
+            <div className="pt-4 mt-3 border-t border-[#E6E1EC]">
               <Link
                 href={act.href}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 group-hover:text-[#6941F5] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 group-hover:text-[#5F4A8B] transition-colors"
               >
                 <span>{act.cta}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

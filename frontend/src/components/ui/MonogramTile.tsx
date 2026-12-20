@@ -11,13 +11,13 @@ export interface MonogramTileProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 const TINT_MAP = {
-  violet:  "bg-[#F3EFFF] text-[#5B3FD9] border-[#E9E2FF]",
-  indigo:  "bg-[#EEF2FF] text-[#4F46E5] border-[#E0E7FF]",
-  rose:    "bg-[#FFF1F2] text-[#E5457B] border-[#FFE4E6]",
-  teal:    "bg-[#F0FDFA] text-[#0D9488] border-[#CCFBF1]",
-  amber:   "bg-[#FAF8FF] text-[#F59E0B] border-[#FEF3C7]",
+  violet:  "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]",
+  indigo:  "bg-[#E8DFF0] text-[#5F4A8B] border-[#E0E7FF]",
+  rose:    "bg-[#FDF0F0] text-[#E5457B] border-[#FFE4E6]",
+  teal:    "bg-[#ECF5F0] text-[#0D9488] border-[#CBE3D6]",
+  amber:   "bg-[#FFFFFF] text-[#F59E0B] border-[#FEF3C7]",
   sky:     "bg-[#F0F9FF] text-[#0EA5E9] border-[#E0F2FE]",
-  neutral: "bg-[#FAF8FF] text-[#1B1535] border-[#E7E3F5]",
+  neutral: "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC]",
 };
 
 const SIZE_MAP = {

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -65,7 +65,7 @@ export interface Navigation1Props {
 
 export function Navigation1({
   brand = {
-    name: "Hyrevix",
+    name: "Hirevix.",
     href: "/",
   },
   items,
@@ -231,8 +231,8 @@ export function Navigation1({
         ref={navRef}
         className={`${sticky ? "fixed top-0 left-0 right-0 z-50" : "relative"} transition-all duration-200 ${
           scrolled
-            ? "bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm"
-            : "bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-900"
+            ? "bg-[#FFFFFF]/95  border-b border-slate-200/80 shadow-sm"
+            : "bg-[#FFFFFF] border-b border-[#E6E1EC]"
         } ${className}`}
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -242,15 +242,15 @@ export function Navigation1({
           <div className="flex items-center gap-6">
             <Link
               href={brand.href || "/"}
-              className="flex items-center gap-2.5 text-slate-900 dark:text-white no-underline group select-none"
+              className="flex items-center gap-2.5 text-[#28252D] no-underline group select-none"
             >
               {brand.logo || (
                 <div className="w-8 h-8 rounded-xl bg-navy-900 text-white font-black flex items-center justify-center text-base shadow-xs group-hover:scale-105 transition-transform">
                   H
                 </div>
               )}
-              <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white group-hover:opacity-90 transition-opacity">
-                {brand.name || "Hyrevix"}
+              <span className="font-bold text-xl tracking-tight text-[#28252D] group-hover:opacity-90 transition-opacity">
+                {brand.name || "Hirevix."}
               </span>
             </Link>
 
@@ -268,13 +268,13 @@ export function Navigation1({
                       href={item.href}
                       className={`text-sm font-medium px-3.5 py-2 rounded-xl transition-colors no-underline inline-flex items-center gap-1.5 ${
                         isActive
-                          ? "text-navy-900 dark:text-navy-300 font-semibold bg-navy-50/70 dark:bg-navy-950/40"
-                          : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-900/70"
+                          ? "text-navy-900 font-semibold bg-navy-50/70"
+                          : "text-[#7E778B] hover:text-[#28252D] hover:bg-slate-100/70"
                       }`}
                     >
                       <span>{item.title}</span>
                       {item.badge && (
-                        <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-navy-50 dark:bg-navy-950/60 text-navy-900 dark:text-navy-300 border border-navy-200/60 dark:border-navy-800/60">
+                        <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-navy-50 text-navy-900 border border-navy-200/60">
                           {item.badge}
                         </span>
                       )}
@@ -295,20 +295,20 @@ export function Navigation1({
                       aria-expanded={isOpen}
                       className={`text-sm font-medium px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1.5 border-none bg-transparent cursor-pointer ${
                         isOpen
-                          ? "text-navy-900 dark:text-navy-300 font-semibold bg-navy-50/70 dark:bg-navy-950/40"
-                          : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-900/70"
+                          ? "text-navy-900 font-semibold bg-navy-50/70"
+                          : "text-[#7E778B] hover:text-[#28252D] hover:bg-slate-100/70"
                       }`}
                     >
                       <span>{item.title}</span>
                       {item.badge && (
-                        <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-navy-50 dark:bg-navy-950/60 text-navy-900 dark:text-navy-300 border border-navy-200/60 dark:border-navy-800/60">
+                        <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-navy-50 text-navy-900 border border-navy-200/60">
                           {item.badge}
                         </span>
                       )}
                       <ChevronDown
                         size={14}
                         className={`transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-navy-900 dark:text-navy-300" : "text-slate-400"
+                          isOpen ? "rotate-180 text-navy-900" : "text-[#7E778B]"
                         }`}
                       />
                     </button>
@@ -327,7 +327,7 @@ export function Navigation1({
                           }}
                           onMouseLeave={handleMouseLeave}
                         >
-                          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xl p-3 text-left">
+                          <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xl p-3 text-left">
                             <div className="space-y-1">
                               {item.dropdown.map((subItem) => {
                                 const Icon = subItem.icon;
@@ -336,33 +336,33 @@ export function Navigation1({
                                     key={subItem.title}
                                     href={subItem.href}
                                     onClick={() => setActiveDropdown(null)}
-                                    className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors no-underline block"
+                                    className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FFFFFF] transition-colors no-underline block"
                                   >
                                     {Icon && (
-                                      <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5 shadow-2xs">
+                                      <div className="w-8 h-8 rounded-lg bg-[#FFFFFF] text-[#7E778B] group-hover:bg-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5 shadow-2xs">
                                         <Icon size={16} />
                                       </div>
                                     )}
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-1.5">
-                                        <span className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-navy-900 dark:group-hover:text-navy-300 transition-colors">
+                                        <span className="text-xs font-semibold text-[#28252D] group-hover:text-navy-900 transition-colors">
                                           {subItem.title}
                                         </span>
                                         {subItem.badge && (
-                                          <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-navy-50 dark:bg-navy-950/60 text-navy-900 dark:text-navy-300 border border-navy-200/60 dark:border-navy-800/60">
+                                          <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold font-mono uppercase bg-navy-50 text-navy-900 border border-navy-200/60">
                                             {subItem.badge}
                                           </span>
                                         )}
                                       </div>
                                       {subItem.description && (
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug line-clamp-1 mt-0.5">
+                                        <p className="text-[11px] text-[#7E778B] leading-snug line-clamp-1 mt-0.5">
                                           {subItem.description}
                                         </p>
                                       )}
                                     </div>
                                     <ArrowRight
                                       size={12}
-                                      className="text-slate-300 dark:text-slate-600 group-hover:text-navy-900 dark:group-hover:text-navy-300 group-hover:translate-x-0.5 transition-all mt-1 opacity-0 group-hover:opacity-100"
+                                      className="text-[#575163] group-hover:text-navy-900 group-hover:translate-x-0.5 transition-all mt-1 opacity-0 group-hover:opacity-100"
                                     />
                                   </Link>
                                 );
@@ -385,11 +385,11 @@ export function Navigation1({
                 type="button"
                 onClick={actions?.notifications?.onClick}
                 aria-label="Notifications"
-                className="relative w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 transition-colors cursor-pointer bg-transparent"
+                className="relative w-9 h-9 rounded-xl flex items-center justify-center text-[#7E778B] hover:text-[#28252D] hover:bg-[#FFFFFF] border border-slate-200/80 transition-colors cursor-pointer bg-transparent"
               >
                 <Bell size={16} />
                 {(actions?.notifications?.unreadCount ?? 0) > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-navy-900 ring-2 ring-white dark:ring-slate-900" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-navy-900 ring-2 ring-white" />
                 )}
               </button>
             )}
@@ -397,7 +397,7 @@ export function Navigation1({
             <Link
               href={actions?.signIn?.href || "/login"}
               onClick={actions?.signIn?.onClick}
-              className="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors no-underline"
+              className="text-sm font-semibold text-[#575163] hover:text-[#28252D] px-3.5 py-2 rounded-xl hover:bg-[#FFFFFF] transition-colors no-underline"
             >
               {actions?.signIn?.label || "Sign In"}
             </Link>
@@ -419,7 +419,7 @@ export function Navigation1({
                 type="button"
                 onClick={actions?.notifications?.onClick}
                 aria-label="Notifications"
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 bg-transparent"
+                className="w-9 h-9 rounded-xl flex items-center justify-center text-[#7E778B] border border-[#E6E1EC] bg-transparent"
               >
                 <Bell size={16} />
               </button>
@@ -430,7 +430,7 @@ export function Navigation1({
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
-              className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors bg-transparent cursor-pointer"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-[#575163] border border-[#E6E1EC] hover:bg-[#FFFFFF] transition-colors bg-transparent cursor-pointer"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -447,7 +447,7 @@ export function Navigation1({
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeInOut" }}
-            className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 sm:px-6 py-4 shadow-xl overflow-hidden"
+            className="lg:hidden border-b border-[#E6E1EC] bg-[#FFFFFF] px-4 sm:px-6 py-4 shadow-xl overflow-hidden"
           >
             <div className="space-y-2 text-left">
               {navItems.map((item) => {
@@ -460,7 +460,7 @@ export function Navigation1({
                       key={item.title}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="block p-3 rounded-xl text-sm font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors no-underline"
+                      className="block p-3 rounded-xl text-sm font-semibold text-[#28252D] hover:bg-[#FFFFFF] transition-colors no-underline"
                     >
                       {item.title}
                     </Link>
@@ -468,28 +468,28 @@ export function Navigation1({
                 }
 
                 return (
-                  <div key={item.title} className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                  <div key={item.title} className="border border-[#E6E1EC] rounded-xl overflow-hidden">
                     <button
                       type="button"
                       onClick={() => toggleMobileAccordion(item.title)}
-                      className="w-full p-3 flex items-center justify-between font-semibold text-sm text-slate-900 dark:text-white bg-transparent border-none cursor-pointer"
+                      className="w-full p-3 flex items-center justify-between font-semibold text-sm text-[#28252D] bg-transparent border-none cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span>{item.title}</span>
                         {item.badge && (
-                          <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-navy-50 dark:bg-navy-950 text-navy-900 dark:text-navy-300">
+                          <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-navy-50 text-navy-900">
                             {item.badge}
                           </span>
                         )}
                       </div>
                       <ChevronDown
                         size={15}
-                        className={`text-slate-400 transition-transform ${isAccordionOpen ? "rotate-180 text-navy-900" : ""}`}
+                        className={`text-[#7E778B] transition-transform ${isAccordionOpen ? "rotate-180 text-navy-900" : ""}`}
                       />
                     </button>
 
                     {isAccordionOpen && item.dropdown && (
-                      <div className="p-2 bg-slate-50/50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 space-y-1">
+                      <div className="p-2 bg-slate-50/50 border-t border-[#E6E1EC] space-y-1">
                         {item.dropdown.map((subItem) => {
                           const Icon = subItem.icon;
                           return (
@@ -497,9 +497,9 @@ export function Navigation1({
                               key={subItem.title}
                               href={subItem.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 no-underline transition-colors"
+                              className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#FFFFFF] text-xs font-medium text-[#575163] no-underline transition-colors"
                             >
-                              {Icon && <Icon size={14} className="text-navy-900 dark:text-navy-300" />}
+                              {Icon && <Icon size={14} className="text-navy-900" />}
                               <span className="flex-1">{subItem.title}</span>
                               {subItem.badge && (
                                 <span className="text-[8px] font-bold font-mono px-1 py-0.2 bg-navy-50 text-navy-900 rounded">
@@ -517,7 +517,7 @@ export function Navigation1({
             </div>
 
             {/* Mobile Actions */}
-            <div className="pt-4 mt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+            <div className="pt-4 mt-3 border-t border-[#E6E1EC] flex flex-col gap-2">
               <Link
                 href={actions?.primaryCta?.href || "/resume-ai"}
                 onClick={() => setMobileMenuOpen(false)}
@@ -528,7 +528,7 @@ export function Navigation1({
               <Link
                 href={actions?.signIn?.href || "/login"}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold text-center no-underline hover:bg-slate-50 dark:hover:bg-slate-900"
+                className="w-full py-2 rounded-xl border border-[#E6E1EC] text-[#575163] text-xs font-semibold text-center no-underline hover:bg-[#FFFFFF]"
               >
                 {actions?.signIn?.label || "Sign In"}
               </Link>

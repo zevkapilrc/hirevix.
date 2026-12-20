@@ -33,27 +33,27 @@ export function ScoreCard({
 
   const badgeBg =
     score >= 80
-      ? "bg-[#FAF8FF] text-[#16A34A] border-[#10B981]/30"
+      ? "bg-[#FFFFFF] text-[#16A34A] border-[#10B981]/30"
       : score >= 60
-      ? "bg-[#FAF8FF] text-[#0D9488] border-[#0D9488]/30"
+      ? "bg-[#FFFFFF] text-[#0D9488] border-[#0D9488]/30"
       : score >= 40
-      ? "bg-[#FAF8FF] text-[#D97706] border-[#F59E0B]/30"
-      : "bg-[#FAF8FF] text-[#DC2626] border-[#DC2626]/30";
+      ? "bg-[#FFFFFF] text-[#5F4A8B] border-[#F59E0B]/30"
+      : "bg-[#FFFFFF] text-[#DC2626] border-[#DC2626]/30";
 
   return (
     <div
       className={cn(
-        "rounded-[14px] bg-white border border-slate-200 p-5 shadow-xs transition-all hover:shadow-md select-none",
+        "rounded-[14px] bg-[#FFFFFF] border border-[#E6E1EC] p-5 shadow-xs transition-all hover:shadow-md select-none",
         className
       )}
     >
       {/* Top Label & Category */}
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#6B6585]">
+        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7E778B]">
           {label}
         </span>
         {category && (
-          <span className="font-ui text-[11px] font-semibold text-[#6B6585] px-2 py-0.5 rounded-full bg-[#FAF8FF] border border-slate-200">
+          <span className="font-ui text-[11px] font-semibold text-[#7E778B] px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC]">
             {category}
           </span>
         )}
@@ -64,7 +64,7 @@ export function ScoreCard({
         <span className={cn("font-display text-4xl sm:text-5xl font-bold tracking-tight", scoreColor)}>
           {score}
         </span>
-        <span className="font-ui text-sm font-semibold text-[#6B6585]">/ 100</span>
+        <span className="font-ui text-sm font-semibold text-[#7E778B]">/ 100</span>
 
         {delta && (
           <span
@@ -81,7 +81,7 @@ export function ScoreCard({
 
       {/* Mini SVG Sparkline */}
       <div className="mt-3 pt-3 border-t border-slate-200/60 flex items-center justify-between">
-        <span className="font-ui text-xs text-[#6B6585] flex items-center gap-1">
+        <span className="font-ui text-xs text-[#7E778B] flex items-center gap-1">
           <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
           <span>Verified ATS parser pass</span>
         </span>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -39,35 +39,20 @@ export default function HomepagePricingAndFAQ() {
       ctaHref: "/pricing",
       isPro: true,
     },
-    {
-      name: "Enterprise",
-      price: "Custom",
-      cadence: "institutional licensing",
-      description: "For colleges, placement cells, and enterprise talent acquisition teams.",
-      features: [
-        "Cohort resume scoring & analytics dashboard",
-        "Custom institutional branding & templates",
-        "Automated candidate verification screening",
-        "Dedicated account manager & SLA",
-      ],
-      ctaText: "Contact Enterprise",
-      ctaHref: "/enterprise",
-      isPro: false,
-    },
   ];
 
   const faqs = [
     {
-      q: "Is Hyrevix free?",
-      a: "Yes. Hyrevix provides a comprehensive Free tier that includes building and exporting resumes with our full library of 15+ ATS-compliant templates, basic diagnostic scoring, and document editing with zero credit card required.",
+      q: "Is Hirevix. free?",
+      a: "Yes. Hirevix. provides a comprehensive Free tier that includes building and exporting resumes with our full library of 15+ ATS-compliant templates, basic diagnostic scoring, and document editing with zero credit card required.",
     },
     {
       q: "Can I import my existing resume?",
       a: "Yes. You can upload any existing PDF or DOCX resume. Our parser extracts your experience, education, skills, and contact details and maps them into your shared normalized profile so you can instantly switch into any template.",
     },
     {
-      q: "Are Hyrevix resumes ATS-friendly?",
-      a: "Yes. Every Hyrevix template is strictly designed to remain 100% ATS-readable. We do not flatten text into images or canvas. All text remains selectable vector elements verified against 28 parsing rules used by Workday, Taleo, Greenhouse, and Lever.",
+      q: "Are Hirevix. resumes ATS-friendly?",
+      a: "Yes. Every Hirevix. template is strictly designed to remain 100% ATS-readable. We do not flatten text into images or canvas. All text remains selectable vector elements verified against 28 parsing rules used by Workday, Taleo, Greenhouse, and Lever.",
     },
     {
       q: "Can I switch templates without losing my data?",
@@ -75,27 +60,23 @@ export default function HomepagePricingAndFAQ() {
     },
     {
       q: "Can AI write my resume?",
-      a: "Hyrevix uses AI as a precision co-pilot rather than a hallucination engine. It assists you by turning passive task statements into quantified, high-impact achievements, suggesting relevant industry keywords, and ensuring your accomplishments are clearly communicated.",
+      a: "Hirevix. uses AI as a precision co-pilot rather than a hallucination engine. It assists you by turning passive task statements into quantified, high-impact achievements, suggesting relevant industry keywords, and ensuring your accomplishments are clearly communicated.",
     },
     {
       q: "Can I tailor my resume to a specific job?",
-      a: "Yes. In the Job Tailoring module, you can paste any target job description. Hyrevix highlights matching keywords, identifies critical skill gaps, and recommends targeted resume bullet tweaks tailored directly to that role.",
+      a: "Yes. In the Job Tailoring module, you can paste any target job description. Hirevix. highlights matching keywords, identifies critical skill gaps, and recommends targeted resume bullet tweaks tailored directly to that role.",
     },
     {
       q: "Can I download my resume as a PDF?",
       a: "Yes. You can export pixel-perfect, industry-standard A4 and US Letter PDFs with selectable text, correct margins, and intelligent page breaks that prevent awkward section splits.",
     },
     {
-      q: "Does Hyrevix support students and new graduates?",
+      q: "Does Hirevix. support students and new graduates?",
       a: "Yes. We offer specialized layouts for campus placement, templates that emphasize academic coursework and hackathons, and mock interview tools tailored for first-round campus hiring loops.",
     },
     {
-      q: "Does Hyrevix support experienced professionals?",
+      q: "Does Hirevix. support experienced professionals?",
       a: "Yes. Senior leaders, product managers, and software architects can leverage executive templates (like Crest, Elegant, and Modern), strategic compensation benchmarks, and advanced leadership interview preparation.",
-    },
-    {
-      q: "Can organizations use Hyrevix?",
-      a: "Yes. Universities, placement cells, and corporate recruitment teams use Hyrevix Enterprise to manage cohort resume analytics, standardize applicant evaluations, and streamline career readiness outcomes.",
     },
   ];
 
@@ -116,15 +97,15 @@ export default function HomepagePricingAndFAQ() {
           </p>
         </div>
 
-        {/* 3 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
+        {/* 2 Pricing Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
           {pricingTiers.map((tier) => (
             <div
               key={tier.name}
               className={`rounded-[var(--hx-radius)] p-7 text-left flex flex-col justify-between transition-all duration-200 ${
                 tier.isPro
                   ? "bg-[var(--hx-primary-soft)] border-2 border-[var(--hx-primary)] shadow-md relative"
-                  : "bg-white border border-[var(--hx-border)] hover:border-[var(--hx-primary-border)] shadow-[var(--hx-shadow-sm)]"
+                  : "bg-[#FFFFFF] border border-[var(--hx-border)] hover:border-[var(--hx-primary-border)] shadow-[var(--hx-shadow-sm)]"
               }`}
             >
               {tier.isPro && (
@@ -167,7 +148,7 @@ export default function HomepagePricingAndFAQ() {
                   className={`no-underline w-full py-3 px-4 rounded-lg text-xs font-semibold tracking-tight inline-flex items-center justify-center gap-1.5 transition-all text-center ${
                     tier.isPro
                       ? "bg-[var(--hx-primary)] hover:bg-[var(--hx-primary-hover)] active:bg-[var(--hx-primary-active)] text-white shadow-xs"
-                      : "bg-white text-[var(--hx-primary)] border border-[var(--hx-btn2-border)] hover:bg-[var(--hx-primary-soft)] hover:border-[var(--hx-primary)]"
+                      : "bg-[#FFFFFF] text-[var(--hx-primary)] border border-[var(--hx-btn2-border)] hover:bg-[var(--hx-primary-soft)] hover:border-[var(--hx-primary)]"
                   }`}
                 >
                   <span>{tier.ctaText}</span>
@@ -206,12 +187,12 @@ export default function HomepagePricingAndFAQ() {
               return (
                 <div
                   key={item.q}
-                  className="rounded-[var(--hx-radius)] border border-[var(--hx-border)] overflow-hidden transition-colors bg-white shadow-[var(--hx-shadow-sm)]"
+                  className="rounded-[var(--hx-radius)] border border-[var(--hx-border)] overflow-hidden transition-colors bg-[#FFFFFF] shadow-[var(--hx-shadow-sm)]"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                    className="w-full flex items-center justify-between p-5 text-left text-sm font-bold text-[var(--hx-text)] hover:text-[var(--hx-primary)] transition-colors cursor-pointer bg-white"
+                    className="w-full flex items-center justify-between p-5 text-left text-sm font-bold text-[var(--hx-text)] hover:text-[var(--hx-primary)] transition-colors cursor-pointer bg-[#FFFFFF]"
                   >
                     <span>{item.q}</span>
                     <ChevronDown
@@ -223,7 +204,7 @@ export default function HomepagePricingAndFAQ() {
                   </button>
 
                   {isOpen && (
-                    <div className="p-5 pt-0 text-xs sm:text-sm text-[var(--hx-text-2)] leading-relaxed bg-white border-t border-[var(--hx-border-light)]">
+                    <div className="p-5 pt-0 text-xs sm:text-sm text-[var(--hx-text-2)] leading-relaxed bg-[#FFFFFF] border-t border-[var(--hx-border-light)]">
                       {item.a}
                     </div>
                   )}

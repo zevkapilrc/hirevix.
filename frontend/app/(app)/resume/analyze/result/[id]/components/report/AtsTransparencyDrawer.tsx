@@ -311,7 +311,7 @@ export function AtsTransparencyDrawer({ isOpen, onClose, checks }: AtsTransparen
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/50  animate-in fade-in">
       <div className="w-full max-w-xl h-full bg-[var(--surface)] text-[var(--text)] border-l border-[var(--border)] shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
         
         {/* Drawer Header */}

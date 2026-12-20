@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
@@ -192,15 +192,15 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
 
         <button
           onClick={() => setAIAssistantOpen(true)}
-          className="px-4 py-3 rounded-2xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-semibold transition shadow-xs flex items-center justify-center gap-2 cursor-pointer shrink-0 border-none"
+          className="px-4 py-3 rounded-2xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold transition shadow-xs flex items-center justify-center gap-2 cursor-pointer shrink-0 border-none"
         >
           <Sparkles size={13} />
-          <span>Ask Hyrevix / Study Plan</span>
+          <span>Ask Hirevix. / Study Plan</span>
         </button>
       </div>
 
       {/* ── 2. WORKSPACE NAVIGATION TABS ── */}
-      <div className="flex items-center gap-1 border-b border-[#E9E2FF] overflow-x-auto pb-0 scrollbar-none text-xs font-semibold">
+      <div className="flex items-center gap-1 border-b border-[#E6E1EC] overflow-x-auto pb-0 scrollbar-none text-xs font-semibold">
         {[
           { id: "overview", label: "Overview", icon: Compass },
           { id: "explore", label: `Explore Resources (${CURATED_FREE_RESOURCES.length})`, icon: BookOpen },
@@ -219,11 +219,11 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
               onClick={() => handleTabChange(tab.id as LearningTab)}
               className={`pb-3 px-3.5 transition-all whitespace-nowrap cursor-pointer border-b-2 flex items-center gap-1.5 bg-transparent ${
                 isActive
-                  ? "border-[#120D2B] text-[#120D2B] font-bold"
-                  : "border-transparent text-[#4A5578] hover:text-[#0B1535]"
+                  ? "border-[#000000] text-[#28252D] font-bold"
+                  : "border-transparent text-[#575163] hover:text-[#28252D]"
               }`}
             >
-              <Icon size={14} className={isActive ? "text-[#120D2B]" : "text-[#4A5578]"} />
+              <Icon size={14} className={isActive ? "text-[#28252D]" : "text-[#575163]"} />
               <span>{tab.label}</span>
             </button>
           );
@@ -266,7 +266,7 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
 
           {/* Contextual Career Intelligence: Proof & Missions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-            <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs flex flex-col justify-between group hover:border-[#E9E2FF] transition-colors">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs flex flex-col justify-between group hover:border-[#E6E1EC] transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <div className="w-8 h-8 rounded-lg bg-[#E8F6EF] text-[#10B981] flex items-center justify-center">
@@ -276,23 +276,23 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                     Passport
                   </span>
                 </div>
-                <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+                <h4 className="text-sm font-bold text-[#28252D] group-hover:text-[#28252D] transition-colors m-0">
                   Turn learning into proof
                 </h4>
-                <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">
+                <p className="text-xs text-[#575163] mt-1 leading-relaxed m-0">
                   Record completed learning and connect practical project outcomes directly to your skills.
                 </p>
               </div>
               <Link
                 href="/career-intelligence/passport"
-                className="mt-4 pt-3 border-t border-[#F5F7FC] text-xs font-semibold text-[#120D2B] flex items-center justify-between no-underline"
+                className="mt-4 pt-3 border-t border-[#F7F5F2] text-xs font-semibold text-[#28252D] flex items-center justify-between no-underline"
               >
                 <span>Update Skill Passport</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs flex flex-col justify-between group hover:border-[#E9E2FF] transition-colors">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs flex flex-col justify-between group hover:border-[#E6E1EC] transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <div className="w-8 h-8 rounded-lg bg-[#E8EEFF] text-[#2F5BFF] flex items-center justify-center">
@@ -302,16 +302,16 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                     Adaptive
                   </span>
                 </div>
-                <h4 className="text-sm font-bold text-[#0B1535] group-hover:text-[#120D2B] transition-colors m-0">
+                <h4 className="text-sm font-bold text-[#28252D] group-hover:text-[#28252D] transition-colors m-0">
                   Learn with a clear goal
                 </h4>
-                <p className="text-xs text-[#4A5578] mt-1 leading-relaxed m-0">
+                <p className="text-xs text-[#575163] mt-1 leading-relaxed m-0">
                   Find targeted learning activities and project sprints connected to your active Career Missions.
                 </p>
               </div>
               <Link
                 href="/career-intelligence/missions"
-                className="mt-4 pt-3 border-t border-[#F5F7FC] text-xs font-semibold text-[#120D2B] flex items-center justify-between no-underline"
+                className="mt-4 pt-3 border-t border-[#F7F5F2] text-xs font-semibold text-[#28252D] flex items-center justify-between no-underline"
               >
                 <span>View Career Missions</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -323,10 +323,10 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
           <section className="space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-[#0B1535] tracking-tight m-0">
+                <h2 className="text-lg font-bold text-[#28252D] tracking-tight m-0">
                   Explore by Subject Category
                 </h2>
-                <p className="text-xs text-[#4A5578] mt-0.5 m-0">
+                <p className="text-xs text-[#575163] mt-0.5 m-0">
                   Browse authentic, free educational resources curated from trusted global institutions.
                 </p>
               </div>
@@ -336,7 +336,7 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                   setExplorerCategory("all");
                   handleTabChange("explore");
                 }}
-                className="text-xs font-semibold text-[#120D2B] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                className="text-xs font-semibold text-[#28252D] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
               >
                 <span>View all catalog ({CURATED_FREE_RESOURCES.length})</span>
                 <ArrowRight size={12} />
@@ -350,16 +350,16 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                   <button
                     key={cat.id}
                     onClick={() => handleSelectCategory(cat.id)}
-                    className="p-4 rounded-xl border border-[#E9E2FF] bg-white hover:border-[#E9E2FF] hover:bg-[#F5F7FC] transition-all text-left flex flex-col justify-between group cursor-pointer shadow-2xs"
+                    className="p-4 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] hover:bg-[#F7F5F2] transition-all text-left flex flex-col justify-between group cursor-pointer shadow-2xs"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#F5F7FC] group-hover:bg-[#120D2B] text-[#120D2B] group-hover:text-white flex items-center justify-center transition-colors mb-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#F7F5F2] group-hover:bg-[#49376F] text-[#28252D] group-hover:text-white flex items-center justify-center transition-colors mb-2.5">
                       <IconComp size={15} />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#0B1535] group-hover:text-[#120D2B] m-0 leading-tight">
+                      <h4 className="text-xs font-bold text-[#28252D] group-hover:text-[#28252D] m-0 leading-tight">
                         {cat.label}
                       </h4>
-                      <span className="text-[10px] text-[#4A5578] font-mono mt-1 block">
+                      <span className="text-[10px] text-[#575163] font-mono mt-1 block">
                         {cat.count} verified resources
                       </span>
                     </div>
@@ -373,10 +373,10 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
           <section className="space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-[#0B1535] tracking-tight m-0">
+                <h2 className="text-lg font-bold text-[#28252D] tracking-tight m-0">
                   Featured Free Educational Resources
                 </h2>
-                <p className="text-xs text-[#4A5578] mt-0.5 m-0">
+                <p className="text-xs text-[#575163] mt-0.5 m-0">
                   Official documentation, Harvard CS50, MIT OpenCourseWare, freeCodeCamp, and Kaggle.
                 </p>
               </div>
@@ -386,7 +386,7 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                   setExplorerCategory("all");
                   handleTabChange("explore");
                 }}
-                className="text-xs font-semibold text-[#120D2B] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                className="text-xs font-semibold text-[#28252D] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
               >
                 <span>Explore all ({CURATED_FREE_RESOURCES.length})</span>
                 <ArrowRight size={12} />
@@ -414,17 +414,17 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
           <section className="space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-[#0B1535] tracking-tight m-0">
+                <h2 className="text-lg font-bold text-[#28252D] tracking-tight m-0">
                   Structured Career Learning Paths
                 </h2>
-                <p className="text-xs text-[#4A5578] mt-0.5 m-0">
+                <p className="text-xs text-[#575163] mt-0.5 m-0">
                   Step-by-step roadmaps from foundations to production-level portfolio competence.
                 </p>
               </div>
 
               <button
                 onClick={() => handleTabChange("paths")}
-                className="text-xs font-semibold text-[#120D2B] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                className="text-xs font-semibold text-[#28252D] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
               >
                 <span>View all curricula ({CAREER_LEARNING_PATHS.length})</span>
                 <ArrowRight size={12} />
@@ -439,23 +439,23 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                     setActivePathId(path.id);
                     handleTabChange("paths");
                   }}
-                  className="p-5 rounded-2xl border border-[#E9E2FF] bg-white hover:border-[#E9E2FF] hover:shadow-xs transition-all cursor-pointer flex flex-col justify-between"
+                  className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] hover:shadow-xs transition-all cursor-pointer flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-bold font-mono uppercase text-[#4A5578] block mb-1">
+                    <span className="text-[10px] font-bold font-mono uppercase text-[#575163] block mb-1">
                       {path.category}
                     </span>
-                    <h3 className="text-base font-bold text-[#0B1535] m-0 mb-1.5">
+                    <h3 className="text-base font-bold text-[#28252D] m-0 mb-1.5">
                       {path.title}
                     </h3>
-                    <p className="text-xs text-[#4A5578] line-clamp-2 leading-relaxed m-0 mb-3">
+                    <p className="text-xs text-[#575163] line-clamp-2 leading-relaxed m-0 mb-3">
                       {path.description}
                     </p>
                     <div className="flex flex-wrap gap-1 mb-3">
                       {path.skillsCovered.slice(0, 3).map((sk) => (
                         <span
                           key={sk}
-                          className="px-2 py-0.5 rounded-md bg-[#F5F7FC] text-[#0B1535] text-[10px] font-medium border border-[#E9E2FF]"
+                          className="px-2 py-0.5 rounded-md bg-[#F7F5F2] text-[#28252D] text-[10px] font-medium border border-[#E6E1EC]"
                         >
                           {sk}
                         </span>
@@ -463,9 +463,9 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between text-xs text-[#4A5578]">
+                  <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs text-[#575163]">
                     <span>~{path.totalEstimatedHours} hours</span>
-                    <span className="font-semibold text-[#120D2B] flex items-center gap-1">
+                    <span className="font-semibold text-[#28252D] flex items-center gap-1">
                       <span>{path.steps.length} Steps</span>
                       <ArrowRight size={11} />
                     </span>
@@ -479,17 +479,17 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
           <section className="space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-[#0B1535] tracking-tight m-0">
+                <h2 className="text-lg font-bold text-[#28252D] tracking-tight m-0">
                   Portfolio Proof-of-Work Projects
                 </h2>
-                <p className="text-xs text-[#4A5578] mt-0.5 m-0">
+                <p className="text-xs text-[#575163] mt-0.5 m-0">
                   Build real systems that demonstrate technical competence to engineering recruiters.
                 </p>
               </div>
 
               <button
                 onClick={() => handleTabChange("projects")}
-                className="text-xs font-semibold text-[#120D2B] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
+                className="text-xs font-semibold text-[#28252D] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
               >
                 <span>View all projects ({PROJECT_CATALOG.length})</span>
                 <ArrowRight size={12} />
@@ -562,10 +562,10 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
         <div className="space-y-8 animate-fadeIn">
           <section className="space-y-4">
             <div>
-              <h2 className="text-xl font-bold text-[#0B1535] tracking-tight m-0">
+              <h2 className="text-xl font-bold text-[#28252D] tracking-tight m-0">
                 Portfolio Proof-of-Work Projects
               </h2>
-              <p className="text-xs text-[#4A5578] mt-1 m-0">
+              <p className="text-xs text-[#575163] mt-1 m-0">
                 Construct enterprise capstones demonstrating architecture, code quality, and delivery.
               </p>
             </div>
@@ -624,11 +624,11 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
       {activeTab === "saved" && (
         <div className="space-y-4 animate-fadeIn">
           <div>
-            <h2 className="text-xl font-bold text-[#0B1535] tracking-tight flex items-center gap-2 m-0">
-              <Bookmark size={20} className="text-[#120D2B]" />
+            <h2 className="text-xl font-bold text-[#28252D] tracking-tight flex items-center gap-2 m-0">
+              <Bookmark size={20} className="text-[#28252D]" />
               <span>Saved Learning Resources ({savedResources.length})</span>
             </h2>
-            <p className="text-xs text-[#4A5578] mt-1 m-0">
+            <p className="text-xs text-[#575163] mt-1 m-0">
               Quick access to free courses, documentation, and tutorials you have bookmarked.
             </p>
           </div>
@@ -650,12 +650,12 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
               ))}
             </div>
           ) : (
-            <div className="p-12 text-center bg-white rounded-2xl border border-[#E9E2FF] space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#F5F7FC] border border-[#E9E2FF] text-[#4A5578] flex items-center justify-center mx-auto">
+            <div className="p-12 text-center bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] space-y-3">
+              <div className="w-12 h-12 rounded-full bg-[#F7F5F2] border border-[#E6E1EC] text-[#575163] flex items-center justify-center mx-auto">
                 <Bookmark size={20} />
               </div>
-              <h3 className="text-sm font-bold text-[#0B1535] m-0">No saved resources yet</h3>
-              <p className="text-xs text-[#4A5578] max-w-sm mx-auto m-0">
+              <h3 className="text-sm font-bold text-[#28252D] m-0">No saved resources yet</h3>
+              <p className="text-xs text-[#575163] max-w-sm mx-auto m-0">
                 As you explore free courses and official guides, click the bookmark icon to save them here for quick access.
               </p>
               <button
@@ -663,7 +663,7 @@ export function HirevixLearningWorkspace({ initialTab }: { initialTab?: Learning
                   setExplorerCategory("all");
                   handleTabChange("explore");
                 }}
-                className="px-4 py-2 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-semibold transition cursor-pointer border-none"
+                className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold transition cursor-pointer border-none"
               >
                 Browse Free Resources
               </button>

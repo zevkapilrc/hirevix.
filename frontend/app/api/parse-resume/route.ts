@@ -1,21 +1,14 @@
 import { NextResponse } from "next/server";
+import { callBackendAICore } from "@/src/lib/ai/aiCoreClient";
 
 export const dynamic = "force-dynamic";
 
-const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models";
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
-
 export async function POST(request: Request) {
   try {
-    const { text, fileName, fileType } = await request.json();
+    const { text } = await request.json();
 
     if (!text) {
       return NextResponse.json({ error: "No resume text provided" }, { status: 400 });
-    }
-
-    const apiKey = process.env.GEMINI_API_KEY || "";
-    if (!apiKey) {
-      return NextResponse.json({ error: "Gemini API key is not configured" }, { status: 500 });
     }
 
     const prompt = `
@@ -146,42 +139,28 @@ export async function POST(request: Request) {
       ${text}
     `;
 
-    const url = `${GEMINI_API_URL}/${MODEL}:generateContent?key=${apiKey}`;
-
-    const body = {
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: prompt }],
-        },
-      ],
-      generationConfig: {
-        temperature: 0.2,
-        topP: 0.95,
-        maxOutputTokens: 4096,
-        responseMimeType: "application/json"
-      },
-    };
-
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+    const aiRes = await callBackendAICore<Record<string, any>>({
+      task_id: "resume_extraction_multimodal",
+      prompt,
+      system_instruction: "Extract verified structured resume JSON strictly from the provided text without inventing facts.",
+      mode: "fallback",
+      expect_json: true,
+      source_evidence_text: text,
+      temperature: 0.15,
+      max_tokens: 4096,
+      timeout_seconds: 24,
+      authorization: request.headers.get("authorization"),
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`Gemini API error (${response.status}): ${errorText}`);
+    if (!aiRes.success || !aiRes.data) {
+      throw new Error(aiRes.error || "AI Core resume parser temporarily unavailable.");
     }
 
-    const data = await response.json();
-    const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!responseText) {
-      throw new Error("Empty response from Gemini.");
-    }
-
-    const cleanJson = responseText.trim().replace(/^```json/, "").replace(/```$/, "").trim();
-    const parsedData = JSON.parse(cleanJson);
+    const rawData: unknown = aiRes.data;
+    const parsedData: Record<string, any> =
+      typeof rawData === "string"
+        ? JSON.parse(rawData.replace(/^```json/, "").replace(/```$/, "").trim())
+        : (rawData as Record<string, any>);
 
     // Dynamic contact verification & enrichment fallback
     const lines = text.split(/\r?\n/).map((l: string) => l.trim()).filter(Boolean);

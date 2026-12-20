@@ -28,7 +28,7 @@ export function Timeline({
   return (
     <div className={cn("relative pl-6 sm:pl-8 space-y-8 text-left", className)}>
       {/* Continuous Vertical Timeline Line */}
-      <div className="absolute top-3 bottom-3 left-2.5 sm:left-3.5 w-0.5 bg-[#E6E1F6] dark:bg-[#2A2254] -z-0" />
+      <div className="absolute top-3 bottom-3 left-2.5 sm:left-3.5 w-0.5 bg-[#E6E1F6] -z-0" />
 
       {milestones.map((item, idx) => {
         const isCompleted = item.status === "completed";
@@ -50,8 +50,8 @@ export function Timeline({
                 isCompleted
                   ? "bg-[#12A36B] text-white border-[#12A36B]"
                   : isInProgress
-                  ? "bg-[#5B3DF5] text-white border-[#5B3DF5] ring-4 ring-[#EFEAFF] dark:ring-[#211B44]"
-                  : "bg-white dark:bg-[#15112B] text-[#625D7E] border-[#E6E1F6] dark:border-[#2A2254]"
+                  ? "bg-[#5B3DF5] text-white border-[#5B3DF5] ring-4 ring-[#E8DFF0]"
+                  : "bg-[#FFFFFF] text-[#625D7E] border-[#E6E1F6]"
               )}
             >
               {isCompleted ? (
@@ -64,9 +64,9 @@ export function Timeline({
             </div>
 
             {/* Milestone Card */}
-            <div className="p-5 rounded-[18px] bg-white dark:bg-[#15112B] border border-[#E6E1F6] dark:border-[#2A2254] shadow-xs group-hover:border-[#5B3DF5]/40 group-hover:shadow-sm transition-all space-y-2">
+            <div className="p-5 rounded-[18px] bg-[#FFFFFF] border border-[#E6E1F6] shadow-xs group-hover:border-[#5B3DF5]/40 group-hover:shadow-sm transition-all space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5B3DF5] dark:text-[#A78BFA]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5B3DF5]">
                   {item.month}
                 </span>
                 <span
@@ -75,19 +75,19 @@ export function Timeline({
                     isCompleted
                       ? "bg-[#E6F7F0] text-[#12A36B]"
                       : isInProgress
-                      ? "bg-[#EFEAFF] text-[#5B3DF5]"
-                      : "bg-[#FAF8FF] text-[#625D7E]"
+                      ? "bg-[#E8DFF0] text-[#5B3DF5]"
+                      : "bg-[#FFFFFF] text-[#625D7E]"
                   )}
                 >
                   {item.status.replace("_", " ")}
                 </span>
               </div>
 
-              <h4 className="text-base font-bold text-[#1A1535] dark:text-[#F6F4FF] m-0">
+              <h4 className="text-base font-bold text-[#1A1535] m-0">
                 {item.title}
               </h4>
 
-              <p className="text-xs text-[#625D7E] dark:text-[#9E98C2] leading-relaxed m-0">
+              <p className="text-xs text-[#625D7E] leading-relaxed m-0">
                 {item.description}
               </p>
 
@@ -96,7 +96,7 @@ export function Timeline({
                   {item.skills.map((s, i) => (
                     <span
                       key={i}
-                      className="text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#EFEAFF] dark:bg-[#211B44] text-[#5B3DF5] dark:text-[#A78BFA] font-medium"
+                      className="text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5B3DF5] font-medium"
                     >
                       {s}
                     </span>

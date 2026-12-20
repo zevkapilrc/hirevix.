@@ -1,11 +1,11 @@
 "use client";
 
 import {
-  CodeIcon,
-  PuzzleIcon,
-  PaintBoardIcon,
-  Layout01Icon,
-} from "hugeicons-react";
+  Code2,
+  Puzzle,
+  Paintbrush,
+  LayoutTemplate,
+} from "lucide-react";
 import { motion, type Variants } from "motion/react";
 import Container from "./container";
 import Heading from "./heading";
@@ -36,7 +36,7 @@ function FeatureCard({
 }) {
   return (
     <motion.div variants={variants} className={cn("h-full w-full", className)}>
-      <div className="group relative h-full w-full border border-white/10 bg-[#0E0709]/80 backdrop-blur-md transition-all duration-300 hover:border-[#8A1F38]/40 hover:bg-[#102844]/10">
+      <div className="group relative h-full w-full border border-white/10 bg-[#0E0709]/80 backdrop-blur-md transition-all duration-300 hover:border-[#8A1F38]/40 hover:bg-[#49376F]/10">
         {/* Corner Accents */}
         <div className="absolute top-0 left-0 h-2 w-2 border-t border-l border-white/40 group-hover:border-[#8A1F38]"></div>
         <div className="absolute top-0 right-0 h-2 w-2 border-t border-r border-white/40 group-hover:border-[#8A1F38]"></div>
@@ -123,7 +123,7 @@ export default function Features() {
           <FeatureCard
             variants={itemVariants}
             className="lg:col-span-2"
-            icon={CodeIcon}
+            icon={Code2}
             title="Deterministic ATS"
             description="Built to pass Greenhouse, Lever, and Workday. Precision parsing without hallucinated feedback."
             descriptionClassName="max-w-sm text-pretty"
@@ -135,7 +135,7 @@ export default function Features() {
           <FeatureCard
             variants={itemVariants}
             className="lg:col-span-3"
-            icon={PuzzleIcon}
+            icon={Puzzle}
             title="600+ Diagnostic Rules"
             description="Deep static analysis evaluates bullet metrics, impact verbs, section schemas, and typography."
             descriptionClassName="max-w-md text-pretty"
@@ -147,7 +147,7 @@ export default function Features() {
           <FeatureCard
             variants={itemVariants}
             className="lg:col-span-3"
-            icon={PaintBoardIcon}
+            icon={Paintbrush}
             title="Autonomous Radar"
             description="Realtime JD telemetry maps your market positioning, benchmark salary gaps, and missing technical skills."
             descriptionClassName="max-w-lg text-balance"
@@ -159,7 +159,7 @@ export default function Features() {
           <FeatureCard
             variants={itemVariants}
             className="lg:col-span-2"
-            icon={Layout01Icon}
+            icon={LayoutTemplate}
             title="Executive Ready"
             description="Export clean, two-column and classic single-column PDFs calibrated for human recruiters and ATS bots."
             descriptionClassName="max-w-xs text-pretty"

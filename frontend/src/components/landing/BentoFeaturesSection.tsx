@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -27,31 +27,31 @@ export default function BentoFeaturesSection() {
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 flex flex-col gap-12">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF9F7] border border-[#E4E2DE] text-[#17143F] text-[11px] font-bold uppercase tracking-wider shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E2DE] text-[#28252D] text-[11px] font-bold uppercase tracking-wider shadow-2xs">
             <Sparkles size={13} />
             <span>Architectural Depth</span>
           </div>
 
           <h2 className="text-[28px] sm:text-[38px] font-black tracking-tight text-[#171717] leading-tight">
             Built for Engineers Who Value <br className="hidden sm:inline" />
-            <span className="text-[#17143F]">Precision Over Generic Advice.</span>
+            <span className="text-[#28252D]">Precision Over Generic Advice.</span>
           </h2>
 
           <p className="text-[15px] text-[#5F5F5F] leading-relaxed">
-            Every module in Hyrevix is grounded in real recruiter rubrics, deterministic parsers, and multi-pass evaluation models.
+            Every module in Hirevix. is grounded in real recruiter rubrics, deterministic parsers, and multi-pass evaluation models.
           </p>
         </div>
 
         {/* Bento Grid Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
           {/* Card 1: Live Adaptive AI Interviewer (Large, 8 cols) */}
-          <div className="lg:col-span-8 p-7 sm:p-8 bg-[#FAF9F7] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#6941F5]/40 transition-all">
+          <div className="lg:col-span-8 p-7 sm:p-8 bg-[#FFFFFF] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#5F4A8B]/40 transition-all">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center shadow-xs">
                   <Mic size={20} />
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-white text-[#17143F] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#28252D] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
                   15 Specialized Arenas
                 </span>
               </div>
@@ -64,9 +64,9 @@ export default function BentoFeaturesSection() {
               </p>
 
               {/* Mini Interactive Preview Snippet */}
-              <div className="p-4 bg-white rounded-xl border border-[#E4E2DE] flex flex-col gap-2 mt-2">
-                <div className="flex items-center gap-2 text-[11px] font-bold text-[#17143F]">
-                  <span className="w-2 h-2 rounded-full bg-[#6941F5] animate-ping" />
+              <div className="p-4 bg-[#FFFFFF] rounded-xl border border-[#E4E2DE] flex flex-col gap-2 mt-2">
+                <div className="flex items-center gap-2 text-[11px] font-bold text-[#28252D]">
+                  <span className="w-2 h-2 rounded-full bg-[#5F4A8B] animate-ping" />
                   <span>AI Follow-Up Challenge</span>
                 </div>
                 <p className="text-[13px] text-[#171717] italic">
@@ -78,7 +78,7 @@ export default function BentoFeaturesSection() {
             <div className="pt-6">
               <Link
                 href="/interview"
-                className="inline-flex items-center gap-2 text-[13px] font-bold text-[#17143F] hover:text-[#0B1D33] transition-colors"
+                className="inline-flex items-center gap-2 text-[13px] font-bold text-[#28252D] hover:text-[#575163] transition-colors"
               >
                 <span>Launch Interview Arena</span>
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -87,13 +87,13 @@ export default function BentoFeaturesSection() {
           </div>
 
           {/* Card 2: ATS Parser Sandbox (4 cols) */}
-          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FAF9F7] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#16805C]/40 transition-all">
+          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FFFFFF] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#16805C]/40 transition-all">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-[#16805C] text-white flex items-center justify-center shadow-xs">
                   <ShieldCheck size={20} />
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-white text-[#16805C] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#16805C] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
                   Workday · Taleo
                 </span>
               </div>
@@ -105,7 +105,7 @@ export default function BentoFeaturesSection() {
                 Test your PDF layout against real applicant tracking engine OCR limits, UTF-8 ligatures, and column unparsed traps before applying.
               </p>
 
-              <div className="p-3 bg-white rounded-xl border border-[#E4E2DE] flex items-center justify-between text-[12px] font-bold">
+              <div className="p-3 bg-[#FFFFFF] rounded-xl border border-[#E4E2DE] flex items-center justify-between text-[12px] font-bold">
                 <span className="text-[#5F5F5F]">Taleo Index Safety</span>
                 <span className="text-[#16805C]">100% Parsed</span>
               </div>
@@ -123,13 +123,13 @@ export default function BentoFeaturesSection() {
           </div>
 
           {/* Card 3: Resume Claim Provenance Registry (4 cols) */}
-          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FAF9F7] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#356AE6]/40 transition-all">
+          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FFFFFF] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#356AE6]/40 transition-all">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-[#356AE6] text-white flex items-center justify-center shadow-xs">
                   <FileText size={20} />
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-white text-[#356AE6] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#356AE6] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
                   Grounded
                 </span>
               </div>
@@ -154,13 +154,13 @@ export default function BentoFeaturesSection() {
           </div>
 
           {/* Card 4: 5-Phase Career Radar (4 cols) */}
-          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FAF9F7] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#6352B8]/40 transition-all">
+          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FFFFFF] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#6352B8]/40 transition-all">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-[#6352B8] text-white flex items-center justify-center shadow-xs">
                   <TrendingUp size={20} />
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-white text-[#6352B8] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#6352B8] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
                   Trajectory
                 </span>
               </div>
@@ -185,13 +185,13 @@ export default function BentoFeaturesSection() {
           </div>
 
           {/* Card 5: Deterministic Coding & Visual Architecture (4 cols) */}
-          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FAF9F7] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#B7791F]/40 transition-all">
+          <div className="lg:col-span-4 p-7 sm:p-8 bg-[#FFFFFF] rounded-2xl border border-[#E4E2DE] shadow-xs flex flex-col justify-between group hover:border-[#B7791F]/40 transition-all">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-[#B7791F] text-white flex items-center justify-center shadow-xs">
                   <Server size={20} />
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-white text-[#B7791F] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#B7791F] border border-[#E4E2DE] px-2.5 py-1 rounded-full">
                   Interactive
                 </span>
               </div>

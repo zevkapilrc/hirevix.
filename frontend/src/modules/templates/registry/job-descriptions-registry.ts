@@ -21,6 +21,8 @@ export interface JobDescriptionTemplate {
   categoryLabel: string;
   level: "Entry Level" | "Associate / Mid" | "Senior (IC-4 / L5)" | "Lead / Staff" | "Director / Principal";
   department: string;
+  employmentType?: "Full-Time" | "Internship" | "Contract";
+  isPremium?: boolean;
   locationPolicy: "Remote (Global / India)" | "Hybrid (2 Days Onsite)" | "Onsite";
   location: string;
   experienceRange: string;
@@ -34,6 +36,8 @@ export interface JobDescriptionTemplate {
   softSkills: string[];
   minimumQualifications: string[];
   preferredQualifications: string[];
+  benefits?: string[];
+  applicationInstructions?: string;
   evaluationRubric: EvaluationCriterion[];
   atsKeywords: string[];
   recruiterScreeners: string[];
@@ -667,5 +671,80 @@ export const JOB_DESCRIPTIONS_REGISTRY: JobDescriptionTemplate[] = [
       "Walk us through how you manage component state when multiple sibling components need to react to user input.",
     ],
   },
+  ...[
+    ["jd-ai-engineer", "AI Engineer", "technology", "Technology", "Senior (IC-4 / L5)", "Applied AI & Agents", "Full-Time", false, "3-6 Years", "₹28L - ₹48L CTC", "$130K - $180K USD", ["Python", "LLMs", "RAG", "FastAPI", "PyTorch", "Vector DBs", "Eval Pipelines"]],
+    ["jd-ml-engineer", "Machine Learning Engineer", "technology", "Technology", "Senior (IC-4 / L5)", "ML Systems & Training", "Full-Time", true, "3-6 Years", "₹26L - ₹45L CTC", "$125K - $175K USD", ["PyTorch", "scikit-learn", "Feature Stores", "Kubernetes", "CUDA", "MLflow", "SQL"]],
+    ["jd-data-scientist", "Data Scientist", "data", "Data & Analytics", "Associate / Mid", "Experimentation & Modeling", "Full-Time", true, "2-5 Years", "₹20L - ₹36L CTC", "$110K - $155K USD", ["Python", "SQL", "A/B Testing", "Causal Inference", "Pandas", "XGBoost", "Tableau"]],
+    ["jd-data-analyst", "Data Analyst", "data", "Data & Analytics", "Entry Level", "Business Intelligence", "Full-Time", false, "1-3 Years", "₹10L - ₹18L CTC", "$70K - $105K USD", ["SQL", "Excel", "Power BI", "Looker", "Python", "Data Modeling", "Cohort Analysis"]],
+    ["jd-software-engineer", "Software Engineer", "technology", "Technology", "Associate / Mid", "Core Product Engineering", "Full-Time", false, "2-4 Years", "₹16L - ₹28L CTC", "$100K - $145K USD", ["TypeScript", "Python", "PostgreSQL", "REST APIs", "Docker", "Automated Testing"]],
+    ["jd-full-stack-developer", "Full Stack Developer", "technology", "Technology", "Associate / Mid", "Web Platform", "Full-Time", false, "2-5 Years", "₹15L - ₹28L CTC", "$95K - $140K USD", ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "Tailwind CSS"]],
+    ["jd-backend-developer", "Backend Developer", "technology", "Technology", "Senior (IC-4 / L5)", "Distributed APIs", "Full-Time", false, "3-6 Years", "₹22L - ₹38L CTC", "$120K - $165K USD", ["Go", "Python", "PostgreSQL", "Redis", "Kafka", "Kubernetes", "Observability"]],
+    ["jd-frontend-developer", "Frontend Developer", "technology", "Technology", "Associate / Mid", "Design Systems & Web", "Full-Time", false, "2-4 Years", "₹14L - ₹26L CTC", "$90K - $135K USD", ["React", "Next.js", "TypeScript", "CSS Grid", "Accessibility (WCAG)", "Playwright"]],
+    ["jd-devops-engineer", "DevOps Engineer", "technology", "Cloud & Infrastructure", "Senior (IC-4 / L5)", "CI/CD & Infrastructure", "Full-Time", true, "3-6 Years", "₹22L - ₹38L CTC", "$120K - $165K USD", ["Terraform", "Kubernetes", "GitHub Actions", "AWS", "Linux", "Prometheus"]],
+    ["jd-cloud-engineer", "Cloud Engineer", "technology", "Cloud & Infrastructure", "Senior (IC-4 / L5)", "Multi-Cloud Architecture", "Full-Time", true, "3-6 Years", "₹24L - ₹40L CTC", "$125K - $170K USD", ["AWS", "GCP", "IAM Security", "Terraform", "VPC Networking", "FinOps"]],
+    ["jd-mlops-engineer", "MLOps Engineer", "technology", "AI & Infrastructure", "Senior (IC-4 / L5)", "Model Serving & Pipelines", "Full-Time", true, "3-5 Years", "₹24L - ₹42L CTC", "$130K - $175K USD", ["Kubernetes", "Ray", "vLLM", "Airflow", "Docker", "Model Monitoring"]],
+    ["jd-cybersecurity-analyst", "Cybersecurity Analyst", "operations", "Security Operations", "Associate / Mid", "InfoSec & Compliance", "Full-Time", true, "2-5 Years", "₹14L - ₹26L CTC", "$90K - $135K USD", ["SIEM", "SOC2", "OWASP", "Threat Hunting", "IAM", "Incident Response"]],
+    ["jd-ui-ux-designer", "UI/UX Designer", "design", "Design", "Associate / Mid", "Product Design", "Full-Time", false, "2-4 Years", "₹14L - ₹24L CTC", "$85K - $125K USD", ["Figma", "Design Systems", "Wireframing", "Usability Testing", "Prototyping"]],
+    ["jd-product-designer", "Product Designer", "design", "Design", "Senior (IC-4 / L5)", "End-to-End UX Systems", "Full-Time", true, "4-7 Years", "₹24L - ₹38L CTC", "$120K - $160K USD", ["Product Thinking", "Figma Tokens", "User Research", "Interaction Design", "Design QA"]],
+    ["jd-product-manager", "Product Manager", "business", "Product Management", "Senior (IC-4 / L5)", "Product Strategy", "Full-Time", true, "4-7 Years", "₹28L - ₹46L CTC", "$130K - $175K USD", ["Roadmapping", "SQL Analytics", "PRDs", "A/B Experimentation", "Pricing Strategy"]],
+    ["jd-project-manager", "Project Manager", "operations", "Operations & PMO", "Associate / Mid", "Program Delivery", "Full-Time", false, "3-6 Years", "₹15L - ₹25L CTC", "$85K - $120K USD", ["Agile / Scrum", "Risk Register", "Jira", "Stakeholder Alignment", "Budget Tracking"]],
+    ["jd-business-analyst", "Business Analyst", "business", "Business & Strategy", "Associate / Mid", "Strategy & Requirements", "Full-Time", false, "2-4 Years", "₹12L - ₹20L CTC", "$75K - $110K USD", ["BPMN", "SQL", "Requirements Gathering", "User Stories", "ROI Modeling"]],
+    ["jd-digital-marketing-specialist", "Digital Marketing Specialist", "marketing", "Marketing & Growth", "Associate / Mid", "Demand Generation", "Full-Time", false, "2-4 Years", "₹10L - ₹18L CTC", "$65K - $95K USD", ["Google Ads", "Meta Ads", "HubSpot", "GA4", "Conversion Optimization", "Copywriting"]],
+    ["jd-seo-specialist", "SEO Specialist", "marketing", "Marketing & Growth", "Entry Level", "Organic Growth", "Full-Time", false, "1-3 Years", "₹8L - ₹14L CTC", "$55K - $85K USD", ["Technical SEO", "Search Console", "Ahrefs", "Schema Markup", "Core Web Vitals"]],
+    ["jd-hr-executive", "HR Executive", "operations", "People Operations", "Entry Level", "People & Talent Ops", "Full-Time", false, "1-3 Years", "₹7L - ₹12L CTC", "$50K - $75K USD", ["HRIS", "Full-Cycle Recruiting", "Onboarding", "Labor Compliance", "Employee Relations"]],
+    ["jd-financial-analyst", "Financial Analyst", "finance", "Finance & FP&A", "Associate / Mid", "FP&A & Valuation", "Full-Time", true, "2-5 Years", "₹14L - ₹24L CTC", "$80K - $120K USD", ["3-Statement Modeling", "Excel / VBA", "SaaS Cohort Metrics", "Budgeting", "Variance Analysis"]],
+    ["jd-business-development-executive", "Business Development Executive", "business", "Business & Growth", "Associate / Mid", "Partnerships & Growth", "Full-Time", false, "1-4 Years", "₹8L - ₹16L CTC", "$60K - $95K USD", ["Outbound Pipeline", "CRM (Salesforce/HubSpot)", "Partner Negotiation", "Account Mapping"]],
+    ["jd-sales-executive", "Sales Executive", "business", "Revenue & Sales", "Associate / Mid", "Enterprise Revenue", "Full-Time", true, "2-5 Years", "₹14L - ₹28L OTE", "$90K - $140K OTE", ["MEDDIC", "B2B Demo Delivery", "Contract Closing", "Forecasting", "Executive Pitching"]],
+    ["jd-research-assistant", "Research Assistant", "data", "Research & Academia", "Entry Level", "R&D & Applied Studies", "Full-Time", false, "0-2 Years", "₹6L - ₹11L CTC", "$45K - $70K USD", ["Literature Review", "Python / R", "Statistical Analysis", "LaTeX", "Reproducible Experiments"]],
+    ["jd-software-engineering-intern", "Software Engineering Intern", "entry-level", "Campus & Internships", "Entry Level", "University Engineering Program", "Internship", false, "0-1 Years", "₹45K - ₹90K / mo Stipend", "$35 - $55 / hr", ["Data Structures", "Git", "Python or TypeScript", "REST APIs", "Unit Testing"]],
+  ].map(([id, title, category, categoryLabel, level, department, employmentType, isPremium, experienceRange, inr, usd, skills]): JobDescriptionTemplate => ({
+    id: id as string,
+    title: title as string,
+    category: category as JobDescriptionCategory,
+    categoryLabel: categoryLabel as string,
+    level: level as JobDescriptionTemplate["level"],
+    department: department as string,
+    employmentType: employmentType as any,
+    isPremium: Boolean(isPremium),
+    locationPolicy: "Hybrid (2 Days Onsite)",
+    location: "Bengaluru / Remote Flexible",
+    experienceRange: experienceRange as string,
+    salaryBenchmark: { inr: inr as string, usd: usd as string },
+    summary: `We are hiring a dedicated ${title} inside our ${department} group (${employmentType}) to own high-leverage execution, collaborate cross-functionally, and deliver measurable outcomes.`,
+    responsibilities: [
+      `Own end-to-end deliverables for the ${title} charter inside ${department}.`,
+      `Collaborate with product, engineering, and business stakeholders on clearly scoped milestones.`,
+      `Maintain reproducible documentation, testing hygiene, and quality benchmarks across releases.`,
+      `Participate constructively in design reviews, sprint retrospectives, and continuous improvement.`,
+    ],
+    hardSkills: skills as string[],
+    softSkills: ["Written Technical Clarity", "Cross-Functional Ownership", "Structured Problem Solving"],
+    minimumQualifications: [
+      `${experienceRange} relevant experience or demonstrated project portfolio in ${title}.`,
+      `Hands-on proficiency across core tools including ${(skills as string[]).slice(0, 3).join(", ")}.`,
+      `Ability to translate ambiguous requirements into verifiable milestones.`,
+    ],
+    preferredQualifications: [
+      `Experience working in agile, metrics-driven product or research environments.`,
+      `Track record documenting architecture, playbooks, or customer impact cleanly.`,
+    ],
+    benefits: [
+      "Comprehensive health & wellness coverage",
+      "Learning & certification annual budget",
+      "Flexible hybrid / remote collaboration policy",
+      "Transparent growth rubric & quarterly feedback cycles",
+    ],
+    applicationInstructions: `Submit your ATS-readable resume (plus GitHub/portfolio link where relevant) via the official application portal referencing ${department}.`,
+    evaluationRubric: [
+      { stage: "Core Craft Assessment", criteria: `Practical proficiency in ${(skills as string[]).slice(0, 2).join(" & ")}`, weightPercent: 45 },
+      { stage: "Problem Solving & Architecture", criteria: "Structured reasoning and trade-off awareness", weightPercent: 35 },
+      { stage: "Team Collaboration", criteria: "Communication clarity & stakeholder alignment", weightPercent: 20 },
+    ],
+    atsKeywords: [title as string, department as string, ...(skills as string[]).slice(0, 6)],
+    recruiterScreeners: [
+      `Tell us about a challenging deliverable you owned relevant to ${title} and how you measured quality.`,
+      `Which tools from ${(skills as string[]).slice(0, 3).join(", ")} have you used most recently in production or capstone work?`,
+    ],
+  })),
 ];
 

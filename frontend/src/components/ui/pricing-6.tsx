@@ -3,21 +3,15 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Check,
-  CheckCircle2,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  GraduationCap,
-  Building2,
-  Award,
-  Lock,
-  Star,
-  Flame,
-  HelpCircle,
-} from "lucide-react";
+  ArrowRight01Icon,
+  Cancel01Icon,
+  LockIcon,
+  Shield01Icon,
+  SparklesIcon,
+  Tick02Icon,
+} from "@hugeicons/core-free-icons";
 
 export type BillingCycle = "monthly" | "annual" | "campus";
 
@@ -68,9 +62,9 @@ const DEFAULT_PLANS: PricingPlan[] = [
   {
     id: "FREE",
     name: "Free",
-    badge: "Free Forever",
+    badge: "Starter",
     isHighlighted: false,
-    description: "Essential tools to start auditing and calibrating your career materials.",
+    description: "Build your primary A4 resume and run baseline deterministic ATS audits.",
     prices: {
       monthly: 0,
       annual: 0,
@@ -78,72 +72,68 @@ const DEFAULT_PLANS: PricingPlan[] = [
     },
     periodText: "/ forever",
     features: [
-      { text: "3 resume audits per month", included: true },
-      { text: "15+ ATS-verified templates", included: true },
-      { text: "Resume health score & section breakdown", included: true },
-      { text: "Browse active job matches", included: true },
-      { text: "Basic AI mock interview practice", included: true },
-      { text: "Single-column clean PDF export", included: true },
-      { text: "Quantified STAR bullet rewrites", included: false },
-      { text: "Unlimited voice interview simulation", included: false },
+      { text: "A4 Resume Studio & selectable PDF export", included: true },
+      { text: "28-point ATS format & readability score", included: true },
+      { text: "Core ATS-compliant templates", included: true },
+      { text: "Job search & saved application tracker", included: true },
+      { text: "JD-specific tailoring diffs", included: false },
     ],
-    ctaText: "Get Started Free",
-    ctaVariant: "secondary",
-    footnote: "No credit card required · Instant access",
+    ctaText: "Start free",
+    ctaHref: "/signup",
+    ctaVariant: "outline",
+    footnote: "No card required - baseline access stays free",
   },
   {
-    id: "PRO",
-    name: "Pro Candidate",
-    badge: "Pro Candidate",
-    highlightBadge: "✦ Most Popular",
+    id: "PRO_99",
+    name: "Pro",
+    badge: "Active Search",
+    highlightBadge: "Most Popular",
     isHighlighted: true,
-    description: "Full AI intelligence for active job seekers, career pivots, and rapid hiring.",
+    description:
+      "Complete job-search velocity with JD tailoring, 110+ templates, AI mock interviews, and Career Twin insights.",
     prices: {
       monthly: 99,
-      annual: 79,
-      campus: 49,
+      annual: 950,
+      campus: 99,
     },
-    periodText: "/ month",
-    annualSubtext: "Billed ₹948/year · Save 20%",
+    periodText: "/ 30 days",
+    annualSubtext: "Save 20% off ₹1,188/yr · Effective ₹79/mo",
     features: [
-      { text: "Unlimited resume audits & tailored rewrites", included: true, highlighted: true },
-      { text: "Quantified STAR bullet impact formulations", included: true, highlighted: true },
-      { text: "Interactive 5-year career roadmap & paths", included: true },
-      { text: "Personalized job matches & keyword gap scan", included: true },
-      { text: "Unlimited voice & technical mock interviews", included: true, highlighted: true },
-      { text: "Full access to HYREVIX AI career advisor", included: true },
-      { text: "ATS recruiter shortlist score verification", included: true },
-      { text: "Priority multi-parser export (PDF & DOCX)", included: true },
+      { text: "30 full 28-point ATS audits & gap fixes", included: true, highlighted: true },
+      { text: "30 JD-specific resume tailoring snapshots", included: true, highlighted: true },
+      { text: "30 AI HR mock interviews with STAR debriefs", included: true },
+      { text: "All 110+ resume, cover letter & branding templates", included: true },
+      { text: "Career Twin roadmap & Skill Passport", included: true },
     ],
-    ctaText: "Upgrade to Pro",
+    ctaText: "Pay ₹99/mo",
+    ctaHref: "/pricing?plan=PRO_99",
     ctaVariant: "primary",
-    footnote: "30-day money-back guarantee · Cancel anytime",
+    footnote: "Transparent manual UPI pass - zero auto-debit",
   },
   {
-    id: "EXECUTIVE",
-    name: "Enterprise",
-    badge: "Enterprise",
+    id: "PRO_950",
+    name: "Pro Annual",
+    badge: "Save 20%",
     isHighlighted: false,
-    description: "For universities, bootcamps, and organizations assessing top talent.",
+    description:
+      "Full year of Pro access at 20% discount (₹950 instead of ₹1,188) for uninterrupted interviews and career growth.",
     prices: {
-      monthly: 249,
-      annual: 199,
-      campus: 149,
+      monthly: 950,
+      annual: 950,
+      campus: 950,
     },
-    periodText: "/ month",
-    annualSubtext: "Billed ₹2,388/year · Volume pricing",
+    periodText: "/ year (365 days)",
     features: [
-      { text: "All Pro Candidate features included", included: true },
-      { text: "Team-wide skill gap analytics & telemetry", included: true },
-      { text: "Internal mobility & talent matching pipeline", included: true },
-      { text: "Dedicated 1-on-1 mentor & coach pairing", included: true },
-      { text: "Custom ATS API integrations (Lever, Greenhouse)", included: true },
-      { text: "Institutional candidate batch scoring", included: true },
-      { text: "Dedicated SLA & 24/7 priority support", included: true },
+      { text: "Everything in Pro Monthly for 365 days", included: true },
+      { text: "20% annual discount (₹79/mo effective)", included: true },
+      { text: "All 110+ templates & unlimited branding exports", included: true },
+      { text: "10 active resumes & unlimited job tracking", included: true },
+      { text: "50 Helix AI requests every day", included: true },
     ],
-    ctaText: "Contact Enterprise",
-    ctaVariant: "outline",
-    footnote: "Custom invoicing & university grants available",
+    ctaText: "Pay ₹950/yr (Save 20%)",
+    ctaHref: "/pricing?plan=PRO_950",
+    ctaVariant: "secondary",
+    footnote: "One-time UPI payment - zero recurring mandates",
   },
 ];
 
@@ -153,14 +143,10 @@ export function Pricing6({
   onBillingCycleChange,
   onSelectPlan,
   currencySymbol = "₹",
-  title = "Choose the plan that fits.",
-  subtitle = "Start with what you need and unlock more when you're ready. Transparent institutional pricing.",
-  tagline = "Hyrevix Pricing · React Bits Pro Block",
-  showBillingToggle = true,
-  showTrustBadges = true,
+  showBillingToggle = false,
+  showTrustBadges = false,
   className = "",
 }: Pricing6Props) {
-  // Local state if not controlled
   const [internalCycle, setInternalCycle] = useState<BillingCycle>("monthly");
   const billingCycle = controlledBillingCycle ?? internalCycle;
 
@@ -183,285 +169,228 @@ export function Pricing6({
   };
 
   return (
-    <div className={`w-full font-sans text-navy-900 ${className}`}>
-      {/* ── BILLING CYCLE SWITCHER ── */}
+    <div data-testid="pricing6-grid-wrapper" className={`w-full font-sans text-[#28252D] ${className}`}>
       {showBillingToggle && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
-          {/* Billing Switcher */}
-          <div className="flex items-center gap-2 p-1.5 bg-navy-50 border border-slate-200 rounded-xl shadow-xs relative">
-            <button
-              type="button"
-              onClick={() => handleCycleChange("monthly")}
-              className={`relative z-10 px-4 py-2 rounded-lg text-xs sm:text-sm font-ui font-semibold transition-colors cursor-pointer ${
-                billingCycle === "monthly" ? "text-white" : "text-[#536174] hover:text-navy-900"
-              }`}
-            >
-              {billingCycle === "monthly" && (
-                <motion.div
-                  layoutId="pricingPillActive"
-                  className="absolute inset-0 bg-[#6941F5] rounded-lg shadow-xs"
-                  transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10">Monthly billing</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleCycleChange("annual")}
-              className={`relative z-10 px-4 py-2 rounded-lg text-xs sm:text-sm font-ui font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                billingCycle === "annual" ? "text-white" : "text-[#536174] hover:text-navy-900"
-              }`}
-            >
-              {billingCycle === "annual" && (
-                <motion.div
-                  layoutId="pricingPillActive"
-                  className="absolute inset-0 bg-[#6941F5] rounded-lg shadow-xs"
-                  transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10">Annual billing</span>
-              <span
-                className={`relative z-10 px-1.5 py-0.5 rounded-full text-[10px] font-ui font-bold border transition-colors ${
-                  billingCycle === "annual"
-                    ? "bg-white/20 text-white border-white/30"
-                    : "bg-[#E8F3EA] text-[#246342] border-[#246342]/20"
-                }`}
-              >
-                Save 20%
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleCycleChange("campus")}
-              className={`relative z-10 px-4 py-2 rounded-lg text-xs sm:text-sm font-ui font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
-                billingCycle === "campus" ? "text-white" : "text-[#536174] hover:text-navy-900"
-              }`}
-            >
-              {billingCycle === "campus" && (
-                <motion.div
-                  layoutId="pricingPillActive"
-                  className="absolute inset-0 bg-[#6941F5] rounded-lg shadow-xs"
-                  transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                />
-              )}
-              <GraduationCap size={14} className="relative z-10 shrink-0" />
-              <span className="relative z-10">Student pass</span>
-            </button>
+        <div className="mb-10 flex flex-col items-center justify-between gap-4 border-b border-[#E6E1EC] pb-6 sm:flex-row">
+          <div className="relative inline-flex items-center gap-1 rounded-[10px] border border-[#E6E1EC] bg-[#F7F5F2] p-1">
+            {(
+              [
+                { id: "monthly", label: "30-day pass" },
+                { id: "annual", label: "Extended" },
+              ] as const
+            ).map((option) => {
+              const active = billingCycle === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => handleCycleChange(option.id)}
+                  className={`relative z-10 cursor-pointer rounded-[8px] px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    active ? "text-white" : "text-[#575163] hover:text-[#28252D]"
+                  }`}
+                >
+                  {active && (
+                    <motion.div
+                      layoutId="pricing6CyclePill"
+                      className="absolute inset-0 rounded-[8px] bg-[#5F4A8B]"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{option.label}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-[#536174] font-body">
-            <ShieldCheck size={15} className="text-[#246342] shrink-0" />
-            <span>Cancel, upgrade, or pause subscription anytime.</span>
+          <div className="flex items-center gap-2 text-xs text-[#575163]">
+            <HugeiconsIcon icon={Shield01Icon} size={16} strokeWidth={1.8} className="shrink-0 text-[#0F766E]" />
+            <span>Zero recurring auto-debits, upgrade only when needed.</span>
           </div>
         </div>
       )}
 
-      {/* ── 3-CARD LAYOUT WITH HIGHLIGHTED MIDDLE CARD ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch pt-3 pb-4">
-        {plans.map((plan) => {
-          const isHighlighted = !!plan.isHighlighted;
-          const currentPrice =
+      {/* Three cards with highlighted Forest Green & Brushed Brass Pro centerpiece */}
+      <div className="grid grid-cols-1 items-stretch gap-6 pt-3 pb-2 lg:grid-cols-3 lg:gap-7">
+        {plans.map((plan, index) => {
+          const isHighlighted = Boolean(plan.isHighlighted);
+          const rawPrice =
             billingCycle === "annual"
               ? plan.prices.annual
               : billingCycle === "campus" && plan.prices.campus !== undefined
-              ? plan.prices.campus
-              : plan.prices.monthly;
+                ? plan.prices.campus
+                : plan.prices.monthly;
+          const isNumericPrice = typeof rawPrice === "number";
 
-          const isNumericPrice = typeof currentPrice === "number";
+          const normalizedFeatures: PricingFeature[] = plan.features.map((f) =>
+            typeof f === "string" ? { text: f, included: true } : { included: true, ...f },
+          );
 
-          return (
-            <motion.div
-              key={plan.id}
-              whileHover={{ y: isHighlighted ? -4 : -2 }}
-              transition={{ duration: 0.2 }}
-              className={`relative rounded-xl flex flex-col justify-between transition-all duration-300 ${
+          const ctaButton = (
+            <button
+              type="button"
+              onClick={() => handlePlanClick(plan)}
+              data-testid={`pricing6-cta-${plan.id.toLowerCase()}`}
+              className={`inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] border text-sm font-semibold transition-all whitespace-nowrap ${
                 isHighlighted
-                  ? "bg-[#FFFFFF] border-2 border-[#6941F5] shadow-md p-7 sm:p-9 lg:-translate-y-2 lg:scale-[1.01] z-20"
-                  : "bg-[#FFFFFF] border border-slate-200 shadow-xs hover:shadow-md hover:border-[#CCB8C0] p-7 sm:p-8 z-10"
+                  ? "border-[#E5D2B0] bg-[#FEF8D4] text-[#5F4A8B] hover:bg-[#FFFFFF] shadow-[0_8px_22px_-4px_rgba(0,0,0,0.25)]"
+                  : plan.ctaVariant === "secondary"
+                    ? "border-[#2B5B84] bg-[#2B5B84] text-white hover:bg-[#214768]"
+                    : "border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] hover:border-[#5F4A8B] hover:bg-[#F7F5F2]"
               }`}
             >
-              {/* Highlight Badge */}
+              <span>{plan.ctaText}</span>
+              {(isHighlighted || plan.ctaVariant === "secondary") && (
+                <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={1.8} />
+              )}
+            </button>
+          );
+
+          return (
+            <div
+              key={plan.id}
+              data-testid={`pricing6-card-${index}`}
+              className={`relative flex flex-col justify-between rounded-[14px] text-left transition-all duration-300 ${
+                isHighlighted
+                  ? "z-20 border-2 border-[#49376F] bg-gradient-to-br from-[#392A59] via-[#5F4A8B] to-[#49376F] p-7 text-[#F7F5F2] shadow-[0_24px_56px_-16px_rgba(95,74,139,0.44)] sm:p-8 lg:-translate-y-2"
+                  : "z-10 border border-[#E6E1EC] bg-[#F7F5F2] p-7 text-[#28252D] shadow-level-1 hover:border-[#5F4A8B]/60 hover:shadow-level-2 sm:p-8"
+              }`}
+            >
               {isHighlighted && plan.highlightBadge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-ui font-bold tracking-wider uppercase bg-[#6941F5] text-white shadow-xs flex items-center gap-1 border border-[#0B1D33]">
-                  <Sparkles size={11} className="text-[#F59E0B] fill-[#F59E0B]" />
+                <div className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#E5D2B0] bg-[#FEF8D4] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#7D5422] shadow-md">
+                  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={2} className="text-[#9A6B2F]" />
                   <span>{plan.highlightBadge}</span>
                 </div>
               )}
 
-              {/* CARD TOP: HEADER & PRICING */}
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-xs font-ui font-semibold px-2.5 py-1 rounded-full border ${
-                        isHighlighted
-                          ? "bg-navy-50 text-[#17143F] border-slate-200"
-                          : "bg-navy-50 text-[#536174] border-slate-200"
-                      }`}
-                    >
-                      {plan.badge || plan.name}
-                    </span>
-
-                    {isHighlighted && billingCycle === "annual" && (
-                      <span className="text-[11px] font-ui font-bold text-[#246342] bg-[#E8F3EA] border border-[#246342]/20 px-2 py-0.5 rounded-full">
-                        Best Value
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-2xl font-ui font-bold text-navy-900 mt-3 m-0 tracking-tight">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className={`m-0 type-section-heading font-heading text-xl font-semibold tracking-tight ${isHighlighted ? "text-white" : "text-[#28252D]"}`}>
                     {plan.name}
                   </h3>
-                  <p className="text-xs sm:text-[13px] font-body text-[#536174] mt-2 leading-relaxed m-0">
-                    {plan.description}
-                  </p>
-                </div>
 
-                {/* Price Display */}
-                <div className="pt-2 pb-1">
-                  <div className="flex items-baseline gap-1.5 flex-wrap">
+                  {plan.badge && (
                     <span
-                      className={`font-data text-4xl sm:text-5xl font-bold tracking-tight text-navy-900`}
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                        isHighlighted
+                          ? "border-[#FEF8D4]/45 bg-[#FEF8D4]/15 text-[#FEF8D4]"
+                          : plan.id === "PRO_950"
+                            ? "border-[#EDE3AE] bg-[#FEF8D4] text-[#49376F]"
+                            : "border-[#D9CEE6] bg-[#E8DFF0] text-[#49376F]"
+                      }`}
                     >
-                      {isNumericPrice ? `${currencySymbol}${currentPrice}` : currentPrice}
+                      {plan.badge}
                     </span>
-
-                    <span className="text-xs font-ui font-medium text-[#536174]">
-                      {plan.periodText || (isNumericPrice && currentPrice === 0 ? "/ forever" : "/ month")}
-                    </span>
-
-                    {/* Annual or Campus Discount Pill */}
-                    {isNumericPrice && currentPrice > 0 && billingCycle === "annual" && plan.annualSubtext && (
-                      <span className="ml-1 text-[11px] font-ui font-bold text-[#246342] bg-[#E8F3EA] border border-[#246342]/20 px-2 py-0.5 rounded-full shadow-2xs">
-                        {plan.annualSubtext}
-                      </span>
-                    )}
-
-                    {isNumericPrice && currentPrice > 0 && billingCycle === "campus" && (
-                      <span className="ml-1 text-[11px] font-ui font-bold text-[#365B68] bg-[#EAF2F5] border border-[#365B68]/20 px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-1">
-                        <GraduationCap size={12} /> Student pricing
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
 
-                {/* Divider */}
-                <div className={`h-px ${isHighlighted ? "bg-slate-200" : "bg-slate-200"}`} />
+                <div className="mt-5 flex items-baseline gap-1.5">
+                  <span
+                    data-numeric="true"
+                    data-typography-role="dashboard-number"
+                    className={`type-dashboard-number font-sans text-[42px] font-semibold leading-none tracking-tight tabular-nums ${isHighlighted ? "text-white" : "text-[#28252D]"}`}
+                  >
+                    {isNumericPrice ? `${currencySymbol}${rawPrice}` : rawPrice}
+                  </span>
+                  <span className={`text-sm font-medium ${isHighlighted ? "text-[#F7F5F2]/85" : "text-[#575163]"}`}>
+                    {plan.periodText || (isNumericPrice && rawPrice === 0 ? "/ forever" : "/ 30 days")}
+                  </span>
+                </div>
 
-                {/* FEATURES LIST */}
-                <div className="space-y-3 pt-1">
-                  <div className="text-[11px] font-ui font-bold uppercase tracking-wider text-[#536174]">
-                    {isHighlighted ? "Everything in Pro candidate:" : "What's included:"}
-                  </div>
+                <p className={`mt-3 text-sm leading-relaxed ${isHighlighted ? "text-[#F7F5F2]/85" : "text-[#575163]"}`}>
+                  {plan.description}
+                </p>
 
-                  <ul className="space-y-3 text-xs sm:text-[13px] text-navy-900 font-body list-none p-0 m-0">
-                    {plan.features.map((feat, fIdx) => {
-                      const isObj = typeof feat === "object";
-                      const text = isObj ? feat.text : feat;
-                      const isIncluded = isObj ? feat.included ?? true : true;
-                      const isFeatHighlighted = isObj ? feat.highlighted : false;
+                <div className={`my-6 h-px w-full ${isHighlighted ? "bg-white/15" : "bg-[#E6E1EC]"}`} />
 
-                      return (
-                        <li
-                          key={fIdx}
-                          className={`flex items-start gap-2.5 transition-colors ${
-                            !isIncluded ? "text-[#536174] opacity-60" : "text-navy-900"
+                <ul className="m-0 list-none space-y-3 p-0 text-sm">
+                  {normalizedFeatures.map((feat) => {
+                    const included = feat.included !== false;
+                    return (
+                      <li key={feat.text} className="flex items-start gap-2.5">
+                        <span
+                          className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                            !included
+                              ? "bg-[#E8DFF0] text-[#7E778B]"
+                              : isHighlighted
+                                ? "bg-[#0F766E]/35 border border-[#5EEAD4]/35 text-[#99F6E4]"
+                                : "bg-[#E3F4EC] border border-[#B8DFCD] text-[#1E7A55]"
                           }`}
                         >
-                          {isIncluded ? (
-                            <span
-                              className={`shrink-0 rounded-full p-0.5 mt-0.5 bg-[#E8F3EA] text-[#246342]`}
-                            >
-                              <CheckCircle2 size={15} className="shrink-0" />
-                            </span>
+                          {included ? (
+                            <HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={2.2} />
                           ) : (
-                            <span className="shrink-0 w-4 h-4 rounded-full bg-navy-50 text-[#536174] flex items-center justify-center text-[10px] mt-0.5">
-                              ✕
-                            </span>
+                            <HugeiconsIcon icon={Cancel01Icon} size={12} strokeWidth={2} />
                           )}
-
-                          <span className={`${isFeatHighlighted ? "font-semibold text-navy-900" : "font-normal text-[#536174]"}`}>
-                            {text}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
+                        </span>
+                        <span
+                          className={
+                            !included
+                              ? "text-[#7E778B] line-through"
+                              : isHighlighted
+                                ? "text-white/95"
+                                : "text-[#28252D]"
+                          }
+                        >
+                          {feat.text}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
 
-              {/* CARD BOTTOM: CTA BUTTON & FOOTNOTE */}
-              <div className="space-y-3 pt-8 mt-6 border-t border-dashed border-slate-200">
-                {plan.ctaHref ? (
-                  <Link
-                    href={plan.ctaHref}
-                    className={`w-full py-3 px-4 rounded-lg text-xs sm:text-sm font-ui font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer no-underline text-center ${
-                      isHighlighted
-                        ? "bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white shadow-xs"
-                        : plan.ctaVariant === "outline"
-                        ? "bg-[#FFFFFF] hover:bg-navy-50 text-[#17143F] border border-slate-200 shadow-xs"
-                        : "bg-[#FFFFFF] hover:bg-navy-50 text-navy-900 border border-slate-200 shadow-xs"
-                    }`}
-                  >
-                    <span>{plan.ctaText}</span>
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              <div className={`mt-7 border-t pt-5 ${isHighlighted ? "border-white/15" : "border-[#E6E1EC]"}`}>
+                {plan.ctaHref && !onSelectPlan && !plan.onCtaClick ? (
+                  <Link href={plan.ctaHref} className="block no-underline">
+                    {ctaButton}
                   </Link>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => handlePlanClick(plan)}
-                    className={`w-full py-3 px-4 rounded-lg text-xs sm:text-sm font-ui font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer text-center border-none ${
-                      isHighlighted
-                        ? "bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white shadow-xs"
-                        : plan.ctaVariant === "outline"
-                        ? "bg-[#FFFFFF] hover:bg-navy-50 text-[#17143F] border border-slate-200 shadow-xs"
-                        : "bg-[#FFFFFF] hover:bg-navy-50 text-navy-900 border border-slate-200 shadow-xs"
-                    }`}
-                  >
-                    <span>{plan.ctaText}</span>
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  ctaButton
                 )}
 
                 {plan.footnote && (
-                  <p className="text-[11px] font-body text-center text-[#536174] m-0">
+                  <p className={`mt-2.5 text-center text-[11px] ${isHighlighted ? "text-[#F7F5F2]/75" : "text-[#7E778B]"}`}>
                     {plan.footnote}
                   </p>
                 )}
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>
 
-      {/* ── TRUST & COMPLIANCE BADGES ── */}
       {showTrustBadges && (
-        <div className="mt-12 p-6 rounded-xl bg-[#FFFFFF] border border-slate-200 shadow-xs grid grid-cols-2 md:grid-cols-4 gap-4 items-center text-center">
-          <div className="flex flex-col items-center gap-1.5 p-2">
-            <ShieldCheck size={20} className="text-[#246342]" />
-            <span className="text-xs font-ui font-bold text-navy-900">100% ATS Verified</span>
-            <span className="text-[11px] font-body text-[#536174]">Workday &amp; Lever parsed</span>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 p-2">
-            <Lock size={20} className="text-[#17143F]" />
-            <span className="text-xs font-ui font-bold text-navy-900">Bank-Grade Security</span>
-            <span className="text-[11px] font-body text-[#536174]">256-bit encrypted checkout</span>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 p-2">
-            <Zap size={20} className="text-[#80500D]" />
-            <span className="text-xs font-ui font-bold text-navy-900">Instant Activation</span>
-            <span className="text-[11px] font-body text-[#536174]">Zero setup delay</span>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 p-2">
-            <Sparkles size={20} className="text-[#245FA8]" />
-            <span className="text-xs font-ui font-bold text-navy-900">UPI &amp; Global Cards</span>
-            <span className="text-[11px] font-body text-[#536174]">Google Pay, PhonePe, Cards</span>
-          </div>
+        <div className="mt-6 grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
+          {[
+            {
+              label: "No automatic renewals",
+              desc: "Pay cleanly via UPI or card only when you choose to renew.",
+              tone: "border-[#E5D2B0] bg-[#FEF8D4] text-[#9A6B2F]",
+            },
+            {
+              label: "Zero data lock-in",
+              desc: "Export your A4 resumes and verified records anytime.",
+              tone: "border-[#BED4EB] bg-[#EAF1F8] text-[#2B5B84]",
+            },
+            {
+              label: "Free tier stays useful",
+              desc: "Authoring and baseline 28-point ATS diagnostics stay free forever.",
+              tone: "border-[#B5DFDA] bg-[#E5F4F2] text-[#0F766E]",
+            },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="flex items-start gap-3 rounded-[12px] border border-[#E6E1EC] bg-[#F7F5F2] p-4"
+            >
+              <span className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${item.tone}`}>
+                <HugeiconsIcon icon={LockIcon} size={14} strokeWidth={1.8} />
+              </span>
+              <div>
+                <div className="text-xs font-semibold text-[#28252D]">{item.label}</div>
+                <div className="mt-0.5 text-xs text-[#575163]">{item.desc}</div>
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>

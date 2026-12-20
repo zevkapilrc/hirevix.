@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -27,7 +27,7 @@ const GROWTH_STAGES = [
 
 export default function GrowthPathSection() {
   return (
-    <section className="py-24 sm:py-32 bg-slate-50 text-slate-900 relative overflow-hidden border-b border-slate-200">
+    <section className="py-24 sm:py-32 bg-[#FFFFFF] text-[#28252D] relative overflow-hidden border-b border-[#E6E1EC]">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-10 w-96 h-96 bg-rose-100/30 rounded-full blur-[140px] pointer-events-none" />
 
@@ -35,25 +35,25 @@ export default function GrowthPathSection() {
         
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-[#120D2B] text-xs font-mono font-bold uppercase tracking-wider">
-            <GraduationCap size={13} className="text-[#120D2B]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#28252D] text-xs font-mono font-bold uppercase tracking-wider">
+            <GraduationCap size={13} className="text-[#28252D]" />
             <span>CORE MODULE 04 • GROWTH PATH</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 font-display leading-[1.12]">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#28252D] font-display leading-[1.12]">
             Turn career gaps{" "}
-            <span className="bg-gradient-to-r from-[#6941F5] via-[#1B1535] to-[#F59E0B] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#5F4A8B] via-[#000000] to-[#F59E0B] bg-clip-text text-transparent">
               into an actionable plan.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            Telling a candidate what they lack without showing them how to fix it causes anxiety. Hyrevix turns every identified deficiency into a step-by-step upskilling roadmap with keystone projects.
+          <p className="text-base sm:text-lg text-[#7E778B] font-normal leading-relaxed">
+            Telling a candidate what they lack without showing them how to fix it causes anxiety. Hirevix. turns every identified deficiency into a step-by-step upskilling roadmap with keystone projects.
           </p>
         </div>
 
         {/* HORIZONTAL STEP-BY-STEP PROGRESSION VISUAL */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl space-y-10">
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl space-y-10">
           
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {GROWTH_STAGES.map((st) => {
@@ -61,22 +61,22 @@ export default function GrowthPathSection() {
               return (
                 <div
                   key={st.step}
-                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-rose-300 hover:bg-rose-50/40 transition-all flex flex-col justify-between space-y-4 relative group"
+                  className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/80 hover:border-[#F2D2D2]/50 hover:bg-rose-50/40 transition-all flex flex-col justify-between space-y-4 relative group"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-[#120D2B]">
+                    <span className="text-[10px] font-mono font-bold text-[#28252D]">
                       STEP {st.step}
                     </span>
-                    <div className="w-7 h-7 rounded-lg bg-white text-slate-600 flex items-center justify-center border border-slate-200 group-hover:border-rose-300 shadow-2xs">
+                    <div className="w-7 h-7 rounded-lg bg-[#FFFFFF] text-[#7E778B] flex items-center justify-center border border-[#E6E1EC] group-hover:border-[#F2D2D2]/50 shadow-2xs">
                       <Icon size={14} />
                     </div>
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 tracking-tight uppercase">
+                    <h4 className="text-xs font-bold text-[#28252D] tracking-tight uppercase">
                       {st.label}
                     </h4>
-                    <p className="text-[11px] text-slate-500 font-mono mt-1 leading-tight">
+                    <p className="text-[11px] text-[#7E778B] font-mono mt-1 leading-tight">
                       {st.sub}
                     </p>
                   </div>
@@ -86,13 +86,13 @@ export default function GrowthPathSection() {
           </div>
 
           {/* Bottom Roadmap Action Bar */}
-          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
-            <div className="text-slate-600">
-              Personalized for your exact target role: <strong className="text-slate-900">Staff / Lead / AI Architect</strong>
+          <div className="pt-6 border-t border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
+            <div className="text-[#7E778B]">
+              Personalized for your exact target role: <strong className="text-[#28252D]">Staff / Lead / AI Architect</strong>
             </div>
             <Link
               href="/learning-roadmap"
-              className="no-underline text-[#120D2B] hover:text-[#1B1535] flex items-center gap-1.5 font-bold"
+              className="no-underline text-[#28252D] hover:text-[#28252D] flex items-center gap-1.5 font-bold"
             >
               <span>Explore Learning Roadmaps</span>
               <ArrowRight size={14} />

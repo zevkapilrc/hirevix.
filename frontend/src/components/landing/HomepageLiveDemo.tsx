@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -84,41 +84,41 @@ export default function HomepageLiveDemo() {
     AUDIT_CATEGORIES.find((c) => c.id === activeCategoryId) || AUDIT_CATEGORIES[0];
 
   return (
-    <section className="py-20 lg:py-24 bg-slate-50/70 border-b border-slate-200 relative">
+    <section className="py-20 lg:py-24 bg-slate-50/70 border-b border-[#E6E1EC] relative">
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-bold font-mono uppercase tracking-wider mb-3 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] text-xs font-bold font-mono uppercase tracking-wider mb-3 shadow-xs">
             <ShieldCheck size={14} className="text-emerald-600" />
             <span>Deterministic 28-Point Engine</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight text-[#120D2B] leading-[1.12] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight text-[#28252D] leading-[1.12] mb-4">
             Test the scanner that{" "}
-            <span className="text-[#17143F]">recruiters rely on.</span>
+            <span className="text-[#28252D]">recruiters rely on.</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            Generic builders generate flashy cards that choke enterprise software. Hyrevix executes 28 deterministic checks to ensure complete parsing fidelity.
+          <p className="text-base sm:text-lg text-[#7E778B] leading-relaxed font-normal max-w-2xl mx-auto">
+            Generic builders generate flashy cards that choke enterprise software. Hirevix. executes 28 deterministic checks to ensure complete parsing fidelity.
           </p>
         </div>
 
         {/* Interactive ATS Simulator Console */}
-        <div className="max-w-5xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-9 text-left">
+        <div className="max-w-5xl mx-auto bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] shadow-md p-6 sm:p-9 text-left">
           
           {/* Category Tabs with Multi-Color Vector Accents */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pb-6 border-b border-slate-100">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pb-6 border-b border-[#E6E1EC]">
             {AUDIT_CATEGORIES.map((cat) => {
               const isSelected = cat.id === activeCategoryId;
               const colorTheme =
                 cat.id === "parsing"
                   ? { border: "border-cyan-300", bg: "bg-cyan-50", text: "text-cyan-900", badge: "text-cyan-700" }
                   : cat.id === "metrics"
-                  ? { border: "border-amber-300", bg: "bg-amber-50", text: "text-amber-900", badge: "text-amber-700" }
+                  ? { border: "border-[#E6E1EC]/35", bg: "bg-[#FEF8D4]", text: "text-[#5F4A8B]", badge: "text-[#5F4A8B]" }
                   : cat.id === "keywords"
-                  ? { border: "border-indigo-300", bg: "bg-indigo-50", text: "text-indigo-900", badge: "text-indigo-700" }
-                  : { border: "border-emerald-300", bg: "bg-emerald-50", text: "text-emerald-900", badge: "text-emerald-700" };
+                  ? { border: "border-[#E6E1EC]", bg: "bg-[#E8DFF0]", text: "text-[#5F4A8B]", badge: "text-[#5F4A8B]" }
+                  : { border: "border-[#CBE3D6]", bg: "bg-[#ECF5F0]", text: "text-[#287A55]", badge: "text-[#287A55]" };
 
               return (
                 <button
@@ -130,18 +130,18 @@ export default function HomepageLiveDemo() {
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     isSelected
                       ? `${colorTheme.bg} ${colorTheme.border} shadow-xs`
-                      : "bg-slate-50/80 border-slate-200 hover:border-slate-300 hover:bg-slate-100"
+                      : "bg-slate-50/80 border-[#E6E1EC] hover:border-[#E6E1EC] hover:bg-[#FFFFFF]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#7E778B]">
                       Vector {cat.id.slice(0, 3)}
                     </span>
-                    <span className={`text-xs font-mono font-black ${isSelected ? colorTheme.badge : "text-slate-700"}`}>
+                    <span className={`text-xs font-mono font-black ${isSelected ? colorTheme.badge : "text-[#575163]"}`}>
                       {cat.score}%
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-slate-900 mt-1 truncate">
+                  <div className="text-xs font-bold text-[#28252D] mt-1 truncate">
                     {cat.name}
                   </div>
                 </button>
@@ -153,15 +153,15 @@ export default function HomepageLiveDemo() {
           <div className="py-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-lg font-black text-slate-900 m-0">
+                <h3 className="text-lg font-black text-[#28252D] m-0">
                   {activeCategory.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1 m-0">
+                <p className="text-xs sm:text-sm text-[#7E778B] mt-1 m-0">
                   {activeCategory.description}
                 </p>
               </div>
               <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] text-xs font-mono font-bold">
                   Score: {activeCategory.score}/100
                 </span>
               </div>
@@ -175,24 +175,24 @@ export default function HomepageLiveDemo() {
                   onClick={() => setActiveCheckIndex(activeCheckIndex === idx ? null : idx)}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                     activeCheckIndex === idx
-                      ? "bg-white border-indigo-400 shadow-xs ring-1 ring-indigo-200"
-                      : "bg-slate-50/50 border-slate-200 hover:border-slate-300"
+                      ? "bg-[#FFFFFF] border-indigo-400 shadow-xs ring-1 ring-indigo-200"
+                      : "bg-slate-50/50 border-[#E6E1EC] hover:border-[#E6E1EC]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                      <div className="w-5 h-5 rounded-full bg-[#ECF5F0] text-[#287A55] flex items-center justify-center shrink-0">
                         <Check size={12} strokeWidth={3} />
                       </div>
-                      <span className="text-xs font-bold text-slate-900">
+                      <span className="text-xs font-bold text-[#28252D]">
                         {chk.name}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-700 font-bold">
+                    <span className="text-[10px] font-mono text-[#287A55] font-bold">
                       PASS
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 mt-2 pl-7 m-0 leading-relaxed">
+                  <p className="text-[11px] text-[#7E778B] mt-2 pl-7 m-0 leading-relaxed">
                     {chk.note}
                   </p>
                 </div>
@@ -201,15 +201,15 @@ export default function HomepageLiveDemo() {
           </div>
 
           {/* Bottom Fast Action Footer */}
-          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-slate-600">
-              <Sparkles size={15} className="text-indigo-600" />
+          <div className="pt-6 border-t border-[#E6E1EC] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs text-[#7E778B]">
+              <Sparkles size={15} className="text-[#5F4A8B]" />
               <span>Full audit inspects 28 points across Workday, Lever & Taleo rules</span>
             </div>
 
             <Link
               href="/free-ats-checker"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold shadow-sm active:scale-[0.98] transition-all no-underline"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold shadow-sm active:scale-[0.98] transition-all no-underline"
             >
               <UploadCloud size={15} />
               <span>Audit My Resume (Free)</span>

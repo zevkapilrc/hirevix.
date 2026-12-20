@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -27,9 +27,9 @@ const PIPELINE_STAGES = [
     name: "Resume Intake",
     tag: "OCR Scan",
     accent: "resume",
-    tint: "bg-[#FAF8FF]",
+    tint: "bg-[#FFFFFF]",
     border: "border-[#D4D8FC]",
-    ink: "text-[#5B3FD9]",
+    ink: "text-[#5F4A8B]",
     icon: FileCheck2,
     desc: "Single-column glyph & layout extraction without text loss.",
   },
@@ -38,9 +38,9 @@ const PIPELINE_STAGES = [
     name: "28-Point Audit",
     tag: "ATS Engine",
     accent: "resume",
-    tint: "bg-[#FAF8FF]",
+    tint: "bg-[#FFFFFF]",
     border: "border-[#D4D8FC]",
-    ink: "text-[#5B3FD9]",
+    ink: "text-[#5F4A8B]",
     icon: Layers,
     desc: "Deterministic mathematical rubric scoring (0-100 scale).",
   },
@@ -49,7 +49,7 @@ const PIPELINE_STAGES = [
     name: "Market Radar",
     tag: "Alignment",
     accent: "radar",
-    tint: "bg-[#FAF8FF]",
+    tint: "bg-[#FFFFFF]",
     border: "border-[#B2E7E4]",
     ink: "text-[#0D9488]",
     icon: Compass,
@@ -60,9 +60,9 @@ const PIPELINE_STAGES = [
     name: "Skill Gap Matrix",
     tag: "Gaps",
     accent: "skills",
-    tint: "bg-[#F0ECFF]",
+    tint: "bg-[#E8DFF0]",
     border: "border-[#DAC7FA]",
-    ink: "text-[#5B3FD9]",
+    ink: "text-[#5F4A8B]",
     icon: Sliders,
     desc: "Prioritized missing hard skills weighted by recruiter demand.",
   },
@@ -71,9 +71,9 @@ const PIPELINE_STAGES = [
     name: "Targeted Roadmap",
     tag: "Learning",
     accent: "skills",
-    tint: "bg-[#F0ECFF]",
+    tint: "bg-[#E8DFF0]",
     border: "border-[#DAC7FA]",
-    ink: "text-[#5B3FD9]",
+    ink: "text-[#5F4A8B]",
     icon: GraduationCap,
     desc: "Month-by-month verified technical sprints to close gaps.",
   },
@@ -82,7 +82,7 @@ const PIPELINE_STAGES = [
     name: "Job Fit Matching",
     tag: "Requisitions",
     accent: "jobs",
-    tint: "bg-[#FAF8FF]",
+    tint: "bg-[#FFFFFF]",
     border: "border-[#B6ECCF]",
     ink: "text-[#16A34A]",
     icon: Briefcase,
@@ -93,9 +93,9 @@ const PIPELINE_STAGES = [
     name: "Interview Arena",
     tag: "Simulations",
     accent: "interview",
-    tint: "bg-[#FAF8FF]",
+    tint: "bg-[#FFFFFF]",
     border: "border-[#FDE4A4]",
-    ink: "text-[#D97706]",
+    ink: "text-[#5F4A8B]",
     icon: Mic,
     desc: "Voice & technical loops scored on STAR and latency.",
   },
@@ -104,7 +104,7 @@ const PIPELINE_STAGES = [
     name: "Comp & Offer",
     tag: "Negotiation",
     accent: "tools",
-    tint: "bg-[#FAF8FF]",
+    tint: "bg-[#FFFFFF]",
     border: "border-[#FCCDC0]",
     ink: "text-[#DC2626]",
     icon: TrendingUp,
@@ -116,25 +116,25 @@ export default function NextBestActionAndPipelineSection() {
   const [activeStage, setActiveStage] = useState(2);
 
   return (
-    <section className="py-20 sm:py-24 bg-[#F5F1E9] border-b border-[#E7E3F5] select-none">
+    <section className="py-20 sm:py-24 bg-[#F5F1E9] border-b border-[#E6E1EC] select-none">
       <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* ── PART 1: "WHAT SHOULD I DO NEXT?" NEXT BEST ACTION DEMO ── */}
         <div className="mb-20">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1F6FEB] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DDE4EE]/40 inline-block mb-3">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#5F4A8B] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DDE4EE]/40 inline-block mb-3">
               Context-Aware Decision Engine
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl text-[#17143F] font-extrabold leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#28252D] font-extrabold leading-tight">
               &ldquo;What should I do next?&rdquo;
             </h2>
-            <p className="font-ui text-base text-[#51607A] mt-2">
-              Hyrevix calculates your single highest-leverage career move at every step of your trajectory.
+            <p className="font-ui text-base text-[#575163] mt-2">
+              Hirevix. calculates your single highest-leverage career move at every step of your trajectory.
             </p>
           </div>
 
-          {/* Next Best Action Card (Deliberate Surface Inverse #102844) */}
+          {/* Next Best Action Card (Deliberate Surface Inverse #000000) */}
           <div
-            className="p-6 sm:p-8 rounded-[18px] bg-[#6941F5] border border-[#6941F5] max-w-3xl mx-auto shadow-md text-white relative overflow-hidden"
+            className="p-6 sm:p-8 rounded-[18px] bg-[#5F4A8B] border border-[#5F4A8B] max-w-3xl mx-auto shadow-md text-white relative overflow-hidden"
           >
             {/* Ambient subtle warm glow */}
             <div
@@ -145,7 +145,7 @@ export default function NextBestActionAndPipelineSection() {
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-white/15 relative z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#6941F5] border border-[#1B1535] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#5F4A8B] border border-[#000000] flex items-center justify-center shrink-0">
                   <Sparkles className="w-5 h-5 text-[#FFC857]" />
                 </div>
                 <div>
@@ -153,7 +153,7 @@ export default function NextBestActionAndPipelineSection() {
                     <span className="font-ui text-sm font-semibold text-white">
                       Next Best Action Recommendation
                     </span>
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#6941F5] border border-[#FFC857]/40 text-[#FFC857] uppercase">
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#5F4A8B] border border-[#FFC857]/40 text-[#FFC857] uppercase">
                       Priority P0
                     </span>
                   </div>
@@ -186,8 +186,8 @@ export default function NextBestActionAndPipelineSection() {
                   <Button
                     size="sm"
                     variant="primary"
-                    className="bg-[#FFFFFF] text-[#1B1535] hover:bg-[#FAF8FF] border-none font-bold shadow-xs cursor-pointer"
-                    rightIcon={<ArrowRight className="w-3.5 h-3.5 text-[#1B1535]" />}
+                    className="bg-[#FFFFFF] text-[#28252D] hover:bg-[#FFFFFF] border-none font-bold shadow-xs cursor-pointer"
+                    rightIcon={<ArrowRight className="w-3.5 h-3.5 text-[#28252D]" />}
                   >
                     Fix bullets now
                   </Button>
@@ -214,13 +214,13 @@ export default function NextBestActionAndPipelineSection() {
         {/* ── PART 2: 8-STAGE UNIFIED PIPELINE VISUAL ── */}
         <div>
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1F6FEB] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DDE4EE]/40 inline-block mb-3">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#5F4A8B] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DDE4EE]/40 inline-block mb-3">
               Full Lifecycle Intelligence
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl text-[#17143F] font-extrabold leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#28252D] font-extrabold leading-tight">
               The 8-stage career operating pipeline.
             </h2>
-            <p className="font-ui text-base text-[#51607A] mt-2">
+            <p className="font-ui text-base text-[#575163] mt-2">
               Every stage has its own calibrated tool, telemetry, and verified outcome.
             </p>
           </div>
@@ -236,22 +236,22 @@ export default function NextBestActionAndPipelineSection() {
                   onClick={() => setActiveStage(idx)}
                   className={`p-3 rounded-[12px] border text-left transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#FFFFFF] border-[#6941F5] shadow-xs ring-1 ring-[#6941F5]/20"
-                      : "bg-[#EEE9E0]/60 border-[#E7E3F5] hover:bg-[#FFFFFF] hover:border-[#E7E3F5]"
+                      ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-xs ring-1 ring-[#5F4A8B]/20"
+                      : "bg-[#F7F5F2]/60 border-[#E6E1EC] hover:bg-[#FFFFFF] hover:border-[#E6E1EC]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-xs text-[#6B6585] font-semibold">
+                    <span className="font-mono text-xs text-[#7E778B] font-semibold">
                       0{stg.stage}
                     </span>
-                    <div className={`w-6 h-6 rounded-[6px] ${isSelected ? "bg-[#6941F5] text-white" : "bg-[#EAF2FF] text-[#1F6FEB] border border-[#DDE4EE]/30"} flex items-center justify-center shrink-0`}>
+                    <div className={`w-6 h-6 rounded-[6px] ${isSelected ? "bg-[#5F4A8B] text-white" : "bg-[#EAF2FF] text-[#5F4A8B] border border-[#DDE4EE]/30"} flex items-center justify-center shrink-0`}>
                       <stg.icon className="w-3.5 h-3.5" strokeWidth={1.75} />
                     </div>
                   </div>
-                  <span className="font-ui text-xs font-semibold text-[#17143F] block line-clamp-1">
+                  <span className="font-ui text-xs font-semibold text-[#28252D] block line-clamp-1">
                     {stg.name}
                   </span>
-                  <span className="font-mono text-[10px] text-[#51607A] mt-0.5 block">
+                  <span className="font-mono text-[10px] text-[#575163] mt-0.5 block">
                     {stg.tag}
                   </span>
                 </button>
@@ -264,24 +264,24 @@ export default function NextBestActionAndPipelineSection() {
             const current = PIPELINE_STAGES[activeStage];
             return (
               <Card
-                className="p-6 bg-[#FFFFFF] border border-[#E7E3F5] rounded-[16px] shadow-xs"
+                className="p-6 bg-[#FFFFFF] border border-[#E6E1EC] rounded-[16px] shadow-xs"
                 hoverLift={false}
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-[10px] bg-[#EAF2FF] border border-[#DDE4EE]/40 text-[#1F6FEB] flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-[10px] bg-[#EAF2FF] border border-[#DDE4EE]/40 text-[#5F4A8B] flex items-center justify-center shrink-0">
                       <current.icon className="w-6 h-6" strokeWidth={1.75} />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-semibold text-[#1F6FEB]">
+                        <span className="font-mono text-xs font-semibold text-[#5F4A8B]">
                           STAGE 0{current.stage}
                         </span>
-                        <span className="text-sm font-ui font-semibold text-[#17143F]">
+                        <span className="text-sm font-ui font-semibold text-[#28252D]">
                           {current.name}
                         </span>
                       </div>
-                      <p className="font-ui text-xs text-[#51607A] mt-0.5">
+                      <p className="font-ui text-xs text-[#575163] mt-0.5">
                         {current.desc}
                       </p>
                     </div>

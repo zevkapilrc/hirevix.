@@ -1,234 +1,247 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Briefcase,
-  ArrowRight,
-  Bookmark,
-  CheckCircle2,
-  Clock,
-  Building,
-  TrendingUp,
-  MapPin,
-  Check,
-} from "lucide-react";
+  ArrowRight01Icon,
+  Briefcase02Icon,
+  CheckmarkCircle02Icon,
+  Globe02Icon,
+  Layers01Icon,
+  Search01Icon,
+} from "@hugeicons/core-free-icons";
 
-interface TrackedJob {
+type PipelineFilter = "all" | "india" | "global";
+
+interface RoleWorkflowSample {
   id: string;
-  role: string;
-  company: string;
-  location: string;
-  matchScore: number;
+  region: "india" | "global";
+  roleTrack: string;
+  regionLabel: string;
   stage: string;
-  stageColor: string;
-  timeline: string;
+  stageBadge: string;
+  matchedSkills: string[];
+  missingNote: string;
 }
 
-const SAMPLE_TRACKED_JOBS: TrackedJob[] = [
+const ROLE_ARCHETYPES: readonly RoleWorkflowSample[] = [
   {
-    id: "job-1",
-    role: "Staff Distributed Systems Engineer",
-    company: "Stripe",
-    location: "Remote · San Francisco, CA",
-    matchScore: 94,
-    stage: "Interviewing · Round 3",
-    stageColor: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800",
-    timeline: "Tomorrow at 2:00 PM EST",
+    id: "backend-in",
+    region: "india",
+    roleTrack: "Backend Systems Role",
+    regionLabel: "India (Bengaluru / Hybrid)",
+    stage: "Saved & Calibrated",
+    stageBadge: "bg-[#E3F4EC] text-[#6D44B8] border-[#D9CEE6]",
+    matchedSkills: ["Node.js", "PostgreSQL", "REST APIs"],
+    missingNote: "Add Docker orchestration note",
   },
   {
-    id: "job-2",
-    role: "Senior Platform Architect",
-    company: "Datadog",
-    location: "Hybrid · New York, NY",
-    matchScore: 91,
-    stage: "Screening · Recruiter Call",
-    stageColor: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800",
-    timeline: "Completed · Awaiting Next Steps",
+    id: "ai-in",
+    region: "india",
+    roleTrack: "Applied AI Developer",
+    regionLabel: "India (Hyderabad / Remote)",
+    stage: "Applied",
+    stageBadge: "bg-[#EAF1F8] text-[#2B5B84] border-[#BED4EB]",
+    matchedSkills: ["Python", "FastAPI", "Structured Schemas"],
+    missingNote: "Core backend skills match profile",
   },
   {
-    id: "job-3",
-    role: "Principal Infrastructure Lead",
-    company: "HashiCorp",
-    location: "Remote · Austin, TX",
-    matchScore: 88,
-    stage: "Applied · Under Review",
-    stageColor: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950 dark:text-teal-300 dark:border-teal-800",
-    timeline: "Submitted 4 days ago",
+    id: "platform-global",
+    region: "global",
+    roleTrack: "Platform Software Track",
+    regionLabel: "Global Remote / International",
+    stage: "Interview Scheduled",
+    stageBadge: "bg-[#FEF8D4] text-[#7D5422] border-[#E5D2B0]",
+    matchedSkills: ["TypeScript", "System Reliability", "CI/CD"],
+    missingNote: "Mock drill synced to resume",
   },
 ];
 
+/**
+ * HomeJobTracking - Asymmetric Top Filter + Horizontal Role Deck + Verdigris Sidebar layout
+ * showcasing Job AI discovery, India/Global filtering, compatibility breakdown & Kanban tracking.
+ */
 export function HomeJobTracking() {
+  const [regionFilter, setRegionFilter] = useState<PipelineFilter>("all");
+  const filteredRoles =
+    regionFilter === "all"
+      ? ROLE_ARCHETYPES
+      : ROLE_ARCHETYPES.filter((r) => r.region === regionFilter);
+
   return (
     <section
       id="jobs-tracking"
-      className="py-20 sm:py-28 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      data-testid="jobs-tracking-section"
+      className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#E6E1EC] text-left"
     >
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-mono font-bold uppercase tracking-wider">
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>Section 06 · Job Opportunities &amp; Tracking</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Top Horizontal Header + Region Switcher */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E6E1EC]">
+          <div className="max-w-2xl space-y-2.5">
+            <h2 className="type-section-heading font-heading text-[30px] sm:text-[42px] leading-[1.09] tracking-[-0.03em] text-[#28252D] m-0">
+              Match roles transparently and{" "}
+              <span className="text-[#6D44B8]">track every application.</span>
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
-            Turn opportunities into{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-violet-600 to-teal-500 dark:from-teal-400 dark:via-lavender-200 dark:to-teal-300">
-              progress.
-            </span>
-          </h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC]">
+              {(
+                [
+                  { id: "all", label: "All Regions" },
+                  { id: "india", label: "India" },
+                  { id: "global", label: "Global" },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setRegionFilter(f.id)}
+                  className={`type-button px-3 py-1.5 rounded-lg text-xs border-none cursor-pointer transition-colors ${
+                    regionFilter === f.id
+                      ? "bg-[#6D44B8] text-white"
+                      : "bg-transparent text-[#575163] hover:text-[#28252D]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
 
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-            Discover relevant jobs, save opportunities and manage your applications in one organized workspace.
-          </p>
+            <Link
+              href="/jobs"
+              data-typography-role="button"
+              className="type-button inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs no-underline transition-colors"
+            >
+              <span>Open Jobs Hub</span>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={14} />
+            </Link>
+          </div>
         </div>
 
-        {/* 2-Column Split: Table Preview & Value Drivers */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* ── LEFT: Realistic Application Pipeline Workspace ── */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-lavender-50/50 dark:bg-ink-900/60 border border-border-light dark:border-border-dark p-6 sm:p-7 shadow-xl space-y-5">
-              
-              {/* Workspace Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-border-light dark:border-border-dark">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xs font-mono font-bold text-ink-950 dark:text-white uppercase">
-                    Application Workspace · 3 Active Requisitions
+        {/* 8-Col Role Pipeline Stage + 4-Col Elevated Verdigris Capability Rail */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-8 rounded-2xl border border-[#D9CEE6] bg-[#FAF8F5] p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="type-tech-label text-[10.5px] uppercase tracking-[0.09em] text-[#0F766E]">
+                Illustrative Opportunity &amp; Kanban Workflow
+              </span>
+              <span className="type-tech-label text-[10.5px] text-[#7E778B]">
+                Profile Preferences Applied
+              </span>
+            </div>
+
+            {/* Horizontal Role Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              {filteredRoles.map((role) => (
+                <div
+                  key={role.id}
+                  className="p-4 rounded-xl bg-white border border-[#E6E1EC] shadow-2xs flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <span className={`type-tech-label inline-block px-2.5 py-0.5 rounded-full border text-[10px] ${role.stageBadge}`}>
+                      {role.stage}
+                    </span>
+                    <div className="type-section-heading text-sm text-[#28252D]">
+                      {role.roleTrack}
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] text-[#7E778B]">
+                      <HugeiconsIcon icon={Globe02Icon} size={12} className="text-[#0F766E]" />
+                      <span>{role.regionLabel}</span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-[#E6E1EC] space-y-2">
+                    <div className="flex flex-wrap gap-1">
+                      {role.matchedSkills.map((sk) => (
+                        <span
+                          key={sk}
+                          className="type-tech-label px-2 py-0.5 rounded bg-[#F7F5F2] text-[10px] text-[#6D44B8]"
+                        >
+                          {sk}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="type-body text-[11px] text-[#575163]">
+                      {role.missingNote}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom 4-Stage Pipeline Bar */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[#E6E1EC]">
+              {["Saved Roles", "Applied", "Interviewing", "Offer Review"].map((stage, i) => (
+                <div
+                  key={stage}
+                  className="px-3 py-2.5 rounded-xl bg-white border border-[#E6E1EC] flex items-center justify-between text-xs"
+                >
+                  <span className="font-medium text-[#28252D]">{stage}</span>
+                  <span className="type-tech-label text-[10px] text-[#0F766E]">
+                    0{i + 1}
                   </span>
                 </div>
-                <span className="text-[11px] font-mono text-teal-600 dark:text-teal-400 font-bold bg-teal-50 dark:bg-teal-950/80 px-2.5 py-1 rounded-full border border-teal-200 dark:border-teal-800">
-                  92% Average Calibrated Match
-                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Right 4-Col Elevated Verdigris Capability Column */}
+          <div className="lg:col-span-4 rounded-2xl bg-[#E5F4F2] border border-[#B5DFDA] p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#B5DFDA] text-[#0F766E] type-tech-label text-[10.5px] uppercase tracking-wider">
+                <HugeiconsIcon icon={Briefcase02Icon} size={13} />
+                Discovery &amp; Fit
               </div>
 
-              {/* Job Pipeline Rows */}
               <div className="space-y-3">
-                {SAMPLE_TRACKED_JOBS.map((job) => (
-                  <div
-                    key={job.id}
-                    className="p-4 rounded-2xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark hover:border-violet-300 dark:hover:border-violet-700 transition-colors shadow-2xs space-y-2.5"
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div>
-                        <div className="text-sm font-bold text-ink-950 dark:text-white leading-snug">
-                          {job.role}
-                        </div>
-                        <div className="flex items-center gap-2 text-xs text-ink-500 font-medium pt-0.5">
-                          <span className="font-bold text-ink-700 dark:text-ink-300">{job.company}</span>
-                          <span>•</span>
-                          <span className="flex items-center gap-1">
-                            <MapPin className="w-3 h-3 text-ink-400" />
-                            {job.location}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 self-start sm:self-auto">
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-bold border border-emerald-200 dark:border-emerald-800">
-                          {job.matchScore}% Match
-                        </span>
-                      </div>
+                {[
+                  {
+                    icon: Search01Icon,
+                    title: "India & Global Remote Search",
+                    desc: "Reuses location, role & skill preferences automatically.",
+                  },
+                  {
+                    icon: CheckmarkCircle02Icon,
+                    title: "Transparent Fit Checks",
+                    desc: "Contrasts matched skills against missing requirements clearly.",
+                  },
+                  {
+                    icon: Layers01Icon,
+                    title: "One Unified Kanban Board",
+                    desc: "Keep saved links, tailored resumes & interviews linked.",
+                  },
+                ].map((c) => (
+                  <div key={c.title} className="p-3 rounded-xl bg-white border border-[#C6E5E1]">
+                    <div className="inline-flex items-center gap-2 type-button text-xs text-[#28252D]">
+                      <HugeiconsIcon icon={c.icon} size={14} className="text-[#0F766E]" />
+                      {c.title}
                     </div>
-
-                    <div className="pt-2 border-t border-border-light dark:border-border-dark flex items-center justify-between text-xs">
-                      <span className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-bold border ${job.stageColor}`}>
-                        {job.stage}
-                      </span>
-                      <span className="text-[11px] text-ink-400 font-mono flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {job.timeline}
-                      </span>
-                    </div>
+                    <p className="type-body text-[11px] text-[#575163] m-0 mt-1">
+                      {c.desc}
+                    </p>
                   </div>
                 ))}
               </div>
-
-              {/* Bottom Pipeline Stages */}
-              <div className="grid grid-cols-4 gap-2 text-center pt-2 text-[10px] font-mono font-bold text-ink-500">
-                <div className="p-2 rounded-xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark">
-                  SAVED · 8
-                </div>
-                <div className="p-2 rounded-xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark">
-                  APPLIED · 3
-                </div>
-                <div className="p-2 rounded-xl bg-white dark:bg-ink-950 border border-indigo-200 dark:border-indigo-800 text-indigo-600">
-                  INTERVIEW · 2
-                </div>
-                <div className="p-2 rounded-xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark">
-                  OFFER · 0
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* ── RIGHT: Supported Capabilities ── */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-4">
-              
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Match-Calibrated Job Discovery
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Filter thousands of live technical opportunities by deterministic compatibility with your verified skills and resume achievements.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Application Lifecycle Kanban
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Manage your pipeline from initial bookmarking through recruiter screening, technical loops, and offer negotiations in one cockpit.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-ink-950 dark:text-white m-0">
-                    Status Timeline &amp; Follow-up Prompts
-                  </h4>
-                  <p className="text-xs text-ink-600 dark:text-ink-300 m-0 pt-0.5 leading-relaxed font-medium">
-                    Automated milestones remind you when to follow up with recruiters, update documents, and prepare for upcoming interview rounds.
-                  </p>
-                </div>
-              </div>
-
             </div>
 
-            <div className="pt-2">
+            <div className="grid grid-cols-2 gap-2">
               <Link
-                href="/jobs"
-                className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm tracking-wide no-underline cursor-pointer group shadow-sm"
+                href="/jobs/tracker"
+                className="type-button px-3 py-2 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#B5DFDA] text-xs text-[#0F766E] text-center no-underline"
               >
-                <span>Explore Job Opportunities</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                Job Tracker
+              </Link>
+              <Link
+                href="/global-jobs"
+                className="type-button px-3 py-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-xs text-center no-underline"
+              >
+                Global Jobs
               </Link>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

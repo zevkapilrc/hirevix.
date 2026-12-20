@@ -27,9 +27,9 @@ export function AuthGuard({ children, fallback }: AuthGuardProps) {
   if (loading) {
     return (
       fallback || (
-        <div className="min-h-[400px] w-full flex flex-col items-center justify-center gap-3 bg-[#FAF8FF] text-[#51607A]">
-          <RefreshCw size={22} className="animate-spin text-[#6941F5]" />
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#17143F]">
+        <div className="min-h-[400px] w-full flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] text-[#575163]">
+          <RefreshCw size={22} className="animate-spin text-[#5F4A8B]" />
+          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#28252D]">
             Verifying Session...
           </span>
         </div>

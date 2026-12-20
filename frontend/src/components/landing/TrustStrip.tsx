@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ShieldCheck, FileCheck, Target, Lock, Download, Award, TrendingUp, CheckCircle2 } from "lucide-react";
@@ -27,8 +27,8 @@ export default function TrustStrip() {
         
         {/* Company Logos Header */}
         <div className="space-y-4 text-center">
-          <p className="text-xs font-mono font-bold uppercase tracking-[0.15em] text-slate-400">
-            Candidates built with Hyrevix have landed interviews at leading companies
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#7E778B]">
+            Candidates built with Hirevix. have landed interviews at leading companies
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-2">
@@ -57,7 +57,7 @@ export default function TrustStrip() {
                 {m.value}
               </div>
               <div className="text-xs font-bold text-white font-sans">{m.label}</div>
-              <div className="text-[11px] text-slate-400 font-mono">{m.sub}</div>
+              <div className="text-[11px] text-[#7E778B] font-mono">{m.sub}</div>
             </div>
           ))}
         </div>

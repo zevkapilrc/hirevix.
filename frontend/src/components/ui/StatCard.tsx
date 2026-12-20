@@ -58,21 +58,25 @@ export function StatCard({
     <div
       ref={ref}
       className={cn(
-        "rounded-[14px] bg-[#FFFCF7] border border-[#E7E3F5] p-5",
+        "rounded-[14px] bg-[#FFFFFF] border border-[#E6E1EC] p-5",
         "shadow-[0_2px_8px_rgba(37,35,38,0.04)] text-left select-none",
         className
       )}
     >
-      <div className="font-display text-3xl sm:text-4xl font-semibold text-[#1B1535] tracking-tight leading-none mb-2">
+      <div
+        data-numeric="true"
+        data-typography-role="dashboard-number"
+        className="type-dashboard-number font-sans text-3xl sm:text-4xl font-semibold text-[#28252D] tracking-tight leading-none mb-2 tabular-nums"
+      >
         {prefix}
-        <span className="font-mono tabular-nums">{displayValue}</span>
+        <span>{displayValue}</span>
         {suffix}
       </div>
-      <div className="font-mono text-xs uppercase tracking-wider text-[#17143F] font-semibold mb-1">
+      <div className="type-tech-label font-mono text-xs uppercase tracking-wider text-[#28252D] font-normal mb-1">
         {label}
       </div>
       {subtext && (
-        <p className="font-ui text-xs text-[#6B6585] leading-relaxed">
+        <p className="type-body font-sans text-xs font-normal text-[#7E778B] leading-relaxed">
           {subtext}
         </p>
       )}

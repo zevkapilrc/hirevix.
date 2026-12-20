@@ -30,15 +30,15 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 
   const variantClass = {
     circular: "rounded-full",
-    text: "rounded-md h-3.5 w-3/4 mb-2",
-    rectangular: "rounded-xl",
-    card: "rounded-2xl h-36 w-full border border-[#E7E3F5]",
+    text: "rounded-[8px] h-3.5 w-3/4 mb-2",
+    rectangular: "rounded-[12px]",
+    card: "rounded-[16px] h-36 w-full border border-line",
   }[variant];
 
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-[#F3EFFF]/60 before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.4s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/80 before:to-transparent",
+        "relative overflow-hidden bg-primary-100/60 before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.4s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/80 before:to-transparent",
         variantClass,
         className
       )}

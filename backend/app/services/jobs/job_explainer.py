@@ -1,13 +1,14 @@
 """
-AI Job Explainer Service V3.0
+AI Job Explainer Service V4.0 (Backed by HIREVIX AI CORE 2.0)
 Generates personalized answers to candidate questions about specific job postings
-("Why is this job suitable for me?", "What should I learn?", "Am I qualified?")
-using verified resume evidence, job requirements, and gap analysis.
+using verified resume evidence, job requirements, and deterministic gap matching.
 """
 
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
+
+from ..ai_core import ai_core_gateway, wrap_untrusted_document
+from ..ai_core.types import AIRequest, OperatingMode
 from .models import NormalizedJob
-from ..ai.gemini_client import gemini_client
 
 
 class JobExplainerService:
@@ -25,6 +26,7 @@ class JobExplainerService:
         skills_str = ", ".join(skills[:12]) if skills else "General professional competencies"
 
         question = user_question or "Why is this job suitable for me and what should I improve?"
+        jd_block = wrap_untrusted_document(job.description[:1400], label="JOB DESCRIPTION")
 
         prompt = f"""You are the Hirevix AI Career & Job Intelligence Explainer.
 Explain the exact fit and actionable advice for the candidate regarding this specific job posting.
@@ -41,60 +43,75 @@ Target Job Posting:
 - Location: {job.location} ({job.workMode})
 - Industry/Category: {job.industry} / {job.category}
 - Required Skills: {', '.join(job.requiredSkills)}
-- Description: {job.description[:1200]}
+{jd_block}
 
 Candidate's Question:
 "{question}"
 
 CRITICAL MANDATES:
-1. DEGREE ≠ CAREER: Do not assume the candidate is an engineer unless their skills explicitly indicate it.
+1. DEGREE != CAREER: Do not assume the candidate is an engineer unless their skills explicitly indicate it.
 2. Ground all claims in the candidate's actual skills and the job's actual requirements.
-3. Be encouraging yet realistic with concrete actionable next steps.
+3. Return ONLY valid JSON with: answer, strengths_for_role, critical_skill_gaps, interview_focus_topics, estimated_time_to_ready."""
 
-Return ONLY this JSON:
-{{
-  "answer": "3-paragraph clear, inspiring, and evidence-grounded explanation answering the candidate's question.",
-  "strengths_for_role": ["3 specific reasons why candidate's background aligns with this role"],
-  "critical_skill_gaps": ["2-3 specific skills or tools candidate should prioritize learning for this role"],
-  "interview_focus_topics": ["2-3 topics likely to come up during interviews for this role"],
-  "estimated_time_to_ready": "Immediate (Ready to Apply) | 2 - 4 Weeks | 1 - 2 Months"
-}}
-"""
-
-        try:
-            if gemini_client.api_key:
-                result = await gemini_client.generate_json(prompt, system_prompt="You are an expert AI Career Match Explainer.")
-                if result and isinstance(result, dict) and "answer" in result:
-                    return result
-        except Exception as e:
-            print(f"[JobExplainer] Gemini API error: {e}")
+        source_text = f"Candidate skills: {skills_str}. Job required skills: {', '.join(job.requiredSkills)}. Description: {job.description[:1400]}"
+        res = await ai_core_gateway.execute(
+            AIRequest(
+                task_id="job_match_explain",
+                prompt=prompt,
+                system_instruction="You are an expert AI Career Match Explainer. Return strictly grounded JSON.",
+                mode=OperatingMode.FAST,
+                expected_keys=["answer", "strengths_for_role", "critical_skill_gaps"],
+                source_evidence_text=source_text,
+            )
+        )
+        if res.success and isinstance(res.data, dict) and "answer" in res.data:
+            res.data.setdefault(
+                "score_limitations",
+                "Fit explanation is grounded solely in your verified profile skills and the supplied job listing.",
+            )
+            return res.data
 
         # Deterministic fallback
         matched = [s for s in skills if s.lower() in f"{job.title} {job.description}".lower()]
         missing = [s for s in job.requiredSkills if s.lower() not in [k.lower() for k in skills]]
-        if not missing:
-            missing = ["Domain Standards Optimization", "Advanced Tooling"]
+
+        answer = (
+            f"Based on your profile as a {target_role} with verified strengths in {', '.join(skills[:3]) if skills else 'no recorded technical skills yet'}, "
+            f"this {job.title} position at {job.company} shows {len(matched)} direct keyword match(es). "
+            + (f"Close the gap in {', '.join(missing[:2])} to strengthen your application." if missing else "Complete your skills profile for a fuller requirement breakdown.")
+        )
 
         return {
-            "answer": (
-                f"Based on your profile as a {target_role} with strengths in {', '.join(skills[:3]) if skills else 'your field'}, "
-                f"this {job.title} position at {job.company} offers strong alignment. "
-                f"Your background in {degree_family} provides the foundational methodology required. "
-                f"To maximize your callback rate, consider closing the gap in {', '.join(missing[:2])}."
-            ),
+            "answer": answer,
             "strengths_for_role": [
-                f"Direct skill overlap in {', '.join(matched[:2]) if matched else 'core domain practices'}",
+                f"Direct skill overlap in {', '.join(matched[:2])}" if matched else "Educational/domain background alignment pending more verified skills",
                 f"Educational foundation aligned with {job.industry}",
-                f"Experience matches {job.experienceLevel} responsibilities"
+                f"Experience aligned with {job.experienceLevel} scope",
             ],
             "critical_skill_gaps": missing[:3],
             "interview_focus_topics": [
                 f"Practical scenarios in {job.title} execution",
                 "STAR behavioral examples from past projects",
-                f"Domain tools: {', '.join(job.requiredSkills[:2]) if job.requiredSkills else 'core methodologies'}"
+                f"Domain tools: {', '.join(job.requiredSkills[:2]) if job.requiredSkills else 'core methodologies'}",
             ],
-            "estimated_time_to_ready": "Immediate (Ready to Apply)" if len(missing) <= 1 else "2 - 4 Weeks"
+            "estimated_time_to_ready": "Immediate (Ready to Apply)" if (skills and len(missing) <= 1) else "2 - 4 Weeks",
+            "score_limitations": (
+                "Deterministic fallback explanation used; zero unverified skills or metrics were assumed."
+            ),
         }
+
+    async def explain_match(
+        self,
+        job: NormalizedJob,
+        match: Optional[Any] = None,
+        candidate_summary: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Compatibility wrapper used by `/api/v1/jobs/explain` and `/score-custom-jd`."""
+        profile = dict(candidate_summary or {})
+        if match is not None and isinstance(match, dict):
+            if match.get("matchedSkills") and not profile.get("core_skills"):
+                profile["core_skills"] = match.get("matchedSkills", [])
+        return await self.explain_job_fit(job=job, candidate_profile=profile)
 
 
 job_explainer = JobExplainerService()

@@ -83,7 +83,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#6941F5] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#5427D9] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#5F4A8B] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#49376F] cursor-pointer disabled:opacity-50"
           >
             <Save className="h-3.5 w-3.5" />
             {saving ? "Saving Changes..." : "Save Configuration"}
@@ -95,8 +95,8 @@ export default function AdminSettingsPage() {
       <div
         className={`rounded-2xl border p-5 shadow-xs space-y-3 ${
           settings?.maintenance_mode
-            ? "border-rose-200 bg-rose-50 text-rose-900"
-            : "border-[#E9E2FF] bg-white text-[#17143F]"
+            ? "border-[#F2D2D2]/50 bg-[#FDF0F0] text-rose-900"
+            : "border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D]"
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -104,8 +104,8 @@ export default function AdminSettingsPage() {
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                 settings?.maintenance_mode
-                  ? "bg-rose-100 text-rose-700"
-                  : "bg-[#FAF8FF] text-[#6941F5]"
+                  ? "bg-[#FDF0F0] text-[#B74747]"
+                  : "bg-[#FFFFFF] text-[#5F4A8B]"
               }`}
             >
               <ShieldAlert className="h-4 w-4" />
@@ -114,7 +114,7 @@ export default function AdminSettingsPage() {
               <h3 className="m-0 text-sm font-bold">
                 Platform Emergency Maintenance Mode
               </h3>
-              <p className="m-0 text-xs text-[#51607A]">
+              <p className="m-0 text-xs text-[#575163]">
                 When active, candidate routes display a maintenance notice while
                 operators retain console access.
               </p>
@@ -131,7 +131,7 @@ export default function AdminSettingsPage() {
             className={`rounded-xl border px-4 py-2 text-xs font-semibold transition cursor-pointer ${
               settings?.maintenance_mode
                 ? "border-rose-700 bg-rose-700 text-white hover:bg-rose-800"
-                : "border-[#E9E2FF] bg-[#FAF8FF] text-[#17143F] hover:bg-[#F0ECFF]"
+                : "border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] hover:bg-[#E8DFF0]"
             }`}
           >
             {settings?.maintenance_mode
@@ -142,11 +142,11 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Pricing & Quotas */}
-      <div className="rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E9E2FF] pb-3.5">
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-sm space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1EC] pb-3.5">
           <div className="flex items-center gap-2">
-            <CreditCard className="h-4 w-4 text-[#6941F5]" />
-            <h2 className="m-0 text-base font-bold text-[#17143F]">
+            <CreditCard className="h-4 w-4 text-[#5F4A8B]" />
+            <h2 className="m-0 text-base font-bold text-[#28252D]">
               Subscription Pricing & Quota Limits
             </h2>
           </div>
@@ -155,7 +155,7 @@ export default function AdminSettingsPage() {
 
         <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#17143F]">
+            <label className="font-semibold text-[#28252D]">
               Receiving Merchant UPI ID
             </label>
             <input
@@ -164,16 +164,16 @@ export default function AdminSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, upi_id: e.target.value })
               }
-              className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 font-mono text-xs font-bold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 font-mono text-xs font-bold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
               placeholder="e.g. hirevix@upi"
             />
-            <span className="text-[11px] text-[#51607A]">
+            <span className="text-[11px] text-[#575163]">
               Destination VPA for manual candidate transfers.
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#17143F]">
+            <label className="font-semibold text-[#28252D]">
               Subscription Duration (Days)
             </label>
             <input
@@ -185,15 +185,15 @@ export default function AdminSettingsPage() {
                   subscription_duration_days: parseInt(e.target.value) || 30,
                 })
               }
-              className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 text-xs font-bold text-[#17143F] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-xs font-bold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
             />
-            <span className="text-[11px] text-[#51607A]">
+            <span className="text-[11px] text-[#575163]">
               Validity period granted upon payment verification.
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#17143F]">
+            <label className="font-semibold text-[#28252D]">
               Pro Plan Price (₹ INR)
             </label>
             <input
@@ -205,15 +205,15 @@ export default function AdminSettingsPage() {
                   pro_price_inr: parseInt(e.target.value) || 99,
                 })
               }
-              className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 text-sm font-bold text-[#5427D9] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-sm font-bold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
             />
-            <span className="text-[11px] text-[#51607A]">
+            <span className="text-[11px] text-[#575163]">
               Standard Pro tier 30-day fee.
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#17143F]">
+            <label className="font-semibold text-[#28252D]">
               Pro+ Plan Price (₹ INR)
             </label>
             <input
@@ -225,21 +225,21 @@ export default function AdminSettingsPage() {
                   pro_plus_price_inr: parseInt(e.target.value) || 199,
                 })
               }
-              className="w-full rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] px-3.5 py-2 text-sm font-bold text-[#5427D9] focus:border-[#6941F5] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-sm font-bold text-[#28252D] focus:border-[#5F4A8B] focus:bg-[#FFFFFF] focus:outline-none"
             />
-            <span className="text-[11px] text-[#51607A]">
+            <span className="text-[11px] text-[#575163]">
               Pro+ tier including unlimited interview practice.
             </span>
           </div>
         </div>
 
-        <div className="border-t border-[#E9E2FF] pt-4 space-y-3">
-          <h3 className="m-0 text-xs font-bold uppercase tracking-wider text-[#51607A]">
+        <div className="border-t border-[#E6E1EC] pt-4 space-y-3">
+          <h3 className="m-0 text-xs font-bold uppercase tracking-wider text-[#575163]">
             Tier Usage Quota Limits (Free vs Pro)
           </h3>
           <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-4">
-            <div className="rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3 space-y-1.5">
-              <label className="text-[10px] font-semibold uppercase text-[#51607A]">
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3 space-y-1.5">
+              <label className="text-[10px] font-semibold uppercase text-[#575163]">
                 Free ATS Scans
               </label>
               <input
@@ -251,11 +251,11 @@ export default function AdminSettingsPage() {
                     free_ats_scans_limit: parseInt(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-lg border border-[#E9E2FF] bg-white px-2.5 py-1.5 text-xs font-bold text-[#17143F]"
+                className="w-full rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-bold text-[#28252D]"
               />
             </div>
-            <div className="rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3 space-y-1.5">
-              <label className="text-[10px] font-semibold uppercase text-[#51607A]">
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3 space-y-1.5">
+              <label className="text-[10px] font-semibold uppercase text-[#575163]">
                 Pro ATS Scans
               </label>
               <input
@@ -267,11 +267,11 @@ export default function AdminSettingsPage() {
                     pro_ats_scans_limit: parseInt(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-lg border border-[#E9E2FF] bg-white px-2.5 py-1.5 text-xs font-bold text-[#17143F]"
+                className="w-full rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-bold text-[#28252D]"
               />
             </div>
-            <div className="rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3 space-y-1.5">
-              <label className="text-[10px] font-semibold uppercase text-[#51607A]">
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3 space-y-1.5">
+              <label className="text-[10px] font-semibold uppercase text-[#575163]">
                 Free Interviews
               </label>
               <input
@@ -283,11 +283,11 @@ export default function AdminSettingsPage() {
                     free_interview_limit: parseInt(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-lg border border-[#E9E2FF] bg-white px-2.5 py-1.5 text-xs font-bold text-[#17143F]"
+                className="w-full rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-bold text-[#28252D]"
               />
             </div>
-            <div className="rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3 space-y-1.5">
-              <label className="text-[10px] font-semibold uppercase text-[#51607A]">
+            <div className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3 space-y-1.5">
+              <label className="text-[10px] font-semibold uppercase text-[#575163]">
                 Pro Interviews
               </label>
               <input
@@ -299,7 +299,7 @@ export default function AdminSettingsPage() {
                     pro_interview_limit: parseInt(e.target.value) || 0,
                   })
                 }
-                className="w-full rounded-lg border border-[#E9E2FF] bg-white px-2.5 py-1.5 text-xs font-bold text-[#17143F]"
+                className="w-full rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-bold text-[#28252D]"
               />
             </div>
           </div>
@@ -307,15 +307,15 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Feature Flags */}
-      <div className="rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E9E2FF] pb-3.5">
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1EC] pb-3.5">
           <div className="flex items-center gap-2">
-            <Sliders className="h-4 w-4 text-[#6941F5]" />
-            <h2 className="m-0 text-base font-bold text-[#17143F]">
+            <Sliders className="h-4 w-4 text-[#5F4A8B]" />
+            <h2 className="m-0 text-base font-bold text-[#28252D]">
               Platform Feature Flags
             </h2>
           </div>
-          <span className="text-xs text-[#51607A]">
+          <span className="text-xs text-[#575163]">
             Toggle candidate workspace modules cleanly
           </span>
         </div>
@@ -325,13 +325,13 @@ export default function AdminSettingsPage() {
             ([key, enabled]) => (
               <div
                 key={key}
-                className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3.5"
+                className="flex items-center justify-between rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-3.5"
               >
                 <div>
-                  <span className="block font-bold capitalize text-[#17143F]">
+                  <span className="block font-bold capitalize text-[#28252D]">
                     {key.replace(/_/g, " ")}
                   </span>
-                  <span className="text-[11px] text-[#51607A]">
+                  <span className="text-[11px] text-[#575163]">
                     {enabled
                       ? "Available in candidate workspace"
                       : "Disabled platform-wide"}
@@ -342,8 +342,8 @@ export default function AdminSettingsPage() {
                   onClick={() => toggleFeature(key)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     enabled
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                      : "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
+                      ? "border-[#CBE3D6] bg-[#ECF5F0] text-[#287A55] hover:bg-[#ECF5F0]"
+                      : "border-[#F2D2D2]/50 bg-[#FDF0F0] text-[#B74747] hover:bg-[#FDF0F0]"
                   }`}
                 >
                   {enabled ? "ENABLED" : "DISABLED"}

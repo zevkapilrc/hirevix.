@@ -45,24 +45,24 @@ export function PipelineTimeline({
   };
 
   return (
-    <div className="h-full flex flex-col justify-between p-4 sm:p-6 lg:p-8 select-none relative bg-white">
+    <div className="h-full flex flex-col justify-between p-4 sm:p-6 lg:p-8 select-none relative bg-[#FFFFFF]">
       
       {/* Top Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#172B45] font-mono">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#28252D] font-mono">
               Deterministic Pipeline Stages
             </h2>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B] animate-pulse" />
           </div>
           <p className="text-xs text-[#536174] mt-0.5 m-0">
             Workday, Greenhouse &amp; Taleo enterprise parsing compliance
           </p>
         </div>
 
-        <div className="px-3 py-1 rounded-full bg-[#F4F6F9] border border-[#E5EAF1] text-[11px] font-mono text-[#536174] shadow-xs tabular-nums">
-          Stage <strong className="text-[#17143F]">{Math.min(currentStageIndex + 1, stages.length)}</strong> of {stages.length}
+        <div className="px-3 py-1 rounded-full bg-[#F7F5F2] border border-[#E6E1EC] text-[11px] font-mono text-[#536174] shadow-xs tabular-nums">
+          Stage <strong className="text-[#28252D]">{Math.min(currentStageIndex + 1, stages.length)}</strong> of {stages.length}
         </div>
       </div>
 
@@ -83,10 +83,10 @@ export function PipelineTimeline({
                   <div
                     className={`w-full h-full transition-all duration-300 ${
                       isDone
-                        ? "bg-[#6941F5]"
+                        ? "bg-[#5F4A8B]"
                         : isRunning
-                        ? "bg-gradient-to-b from-[#6941F5] to-[#E5EAF1]"
-                        : "bg-[#E5EAF1]"
+                        ? "bg-gradient-to-b from-[#5F4A8B] to-[#E6E1EC]"
+                        : "bg-[#E8DFF0]"
                     }`}
                   />
                 </div>
@@ -96,12 +96,12 @@ export function PipelineTimeline({
               <div
                 className={`relative z-10 rounded-2xl border transition-all duration-300 p-4 ${
                   isRunning
-                    ? "bg-[#F4F6F9] border-2 border-[#6941F5] shadow-sm"
+                    ? "bg-[#F7F5F2] border-2 border-[#5F4A8B] shadow-sm"
                     : isDone
-                    ? "bg-white border-[#E5EAF1] shadow-xs hover:border-[#CFD7E2]"
+                    ? "bg-[#FFFFFF] border-[#E6E1EC] shadow-xs hover:border-[#E6E1EC]"
                     : isFailed
                     ? "bg-[#FDF2F2] border-[#FEF2F2]"
-                    : "bg-[#F4F6F9]/50 border-[#E5EAF1]/60 opacity-60"
+                    : "bg-[#F4F6F9]/50 border-[#E6E1EC]/60 opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -111,16 +111,16 @@ export function PipelineTimeline({
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                         isRunning
-                          ? "bg-[#6941F5] text-white shadow-xs animate-pulse"
+                          ? "bg-[#5F4A8B] text-white shadow-xs animate-pulse"
                           : isDone
-                          ? "bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2]"
+                          ? "bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
                           : isFailed
                           ? "bg-[#B42318] text-white"
-                          : "bg-[#F4F6F9] text-[#758196] border border-[#E5EAF1]"
+                          : "bg-[#F7F5F2] text-[#758196] border border-[#E6E1EC]"
                       }`}
                     >
                       {isDone ? (
-                        <CheckCircle2 className="w-5 h-5 text-[#17143F]" />
+                        <CheckCircle2 className="w-5 h-5 text-[#28252D]" />
                       ) : isRunning ? (
                         <Loader2 className="w-5 h-5 animate-spin text-white" />
                       ) : (
@@ -130,7 +130,7 @@ export function PipelineTimeline({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[#172B45] tracking-tight truncate">
+                        <span className="text-sm font-bold text-[#28252D] tracking-tight truncate">
                           {stage.number}. {stage.title}
                         </span>
                       </div>
@@ -144,7 +144,7 @@ export function PipelineTimeline({
                   <div className="shrink-0 text-right">
                     {isDone && (
                       <div className="flex flex-col items-end">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2]">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]">
                           Completed
                         </span>
                         {stage.metric && (
@@ -156,8 +156,8 @@ export function PipelineTimeline({
                     )}
 
                     {isRunning && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#6941F5] text-white shadow-xs flex items-center gap-1.5 animate-pulse">
-                        <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#5F4A8B] text-white shadow-xs flex items-center gap-1.5 animate-pulse">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]" />
                         <span>Running</span>
                       </span>
                     )}
@@ -189,7 +189,7 @@ export function PipelineTimeline({
       </div>
 
       {/* Bottom Guarantee Note */}
-      <div className="mt-4 pt-3 border-t border-[#E5EAF1] flex items-center justify-between text-xs text-[#758196]">
+      <div className="mt-4 pt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs text-[#758196]">
         <div className="flex items-center gap-1.5">
           <ShieldCheck size={14} className="text-[#18794E]" />
           <span>Zero hallucinations: outputs checked against exact glyphs</span>

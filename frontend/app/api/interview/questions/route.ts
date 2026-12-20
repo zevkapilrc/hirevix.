@@ -342,49 +342,82 @@ async function fetchBackendQuestions(
   category: string,
   role: string,
   difficulty: string,
+  query: string,
+  page: number,
   maxCount: number,
   fetchedAt: string
-): Promise<InterviewQuestion[]> {
+): Promise<{ items: InterviewQuestion[]; totalAvailable: number }> {
   try {
     const params = new URLSearchParams();
-    if (category && category !== "All") params.set("category", category);
-    if (role && role !== "All") params.set("role", role);
-    if (difficulty && difficulty !== "All") params.set("difficulty", difficulty);
+    if (query && query.trim()) params.set("query", query.trim());
+    if (category && category !== "All") {
+      const lower = category.toLowerCase();
+      if (lower.includes("coding")) params.set("question_type", "coding");
+      else if (lower.includes("behavioral")) params.set("question_type", "behavioral");
+      else if (lower.includes("hr")) params.set("question_type", "hr");
+      else if (lower.includes("system")) params.set("topic", "System Design");
+      else params.set("topic", category);
+    }
+    if (difficulty && difficulty !== "All") params.set("difficulty", difficulty.toLowerCase());
+    params.set("page", String(Math.max(1, page)));
     params.set("limit", String(maxCount));
 
-    const res = await fetch(`${BACKEND_URL}/api/v1/interview/question-bank?${params.toString()}`, {
-      signal: AbortSignal.timeout(2500),
+    const res = await fetch(`${BACKEND_URL}/api/v1/interview/questions?${params.toString()}`, {
+      signal: AbortSignal.timeout(3000),
     });
-    if (!res.ok) return [];
+    if (!res.ok) return { items: [], totalAvailable: 0 };
     const json = await res.json();
     const list: any[] = Array.isArray(json?.questions) ? json.questions : [];
-    return list.map((q, idx) => {
-      const normalizedCat = normalizeCategory(q.category || category || "Technical");
-      const title = q.question || q.title || "Technical Problem";
+    const totalAvailable = Number(json?.total || list.length || 0);
+    const items = list.map((q, idx) => {
+      const normalizedCat =
+        q.question_type === "coding"
+          ? "Coding"
+          : normalizeCategory(q.category || q.topic || category || "Technical");
+      const title = q.question_text || q.question || q.title || "Technical Problem";
+      const diffRaw = String(q.difficulty || "medium").toLowerCase();
+      const normalizedDiff = (
+        diffRaw === "easy" ? "Easy" : diffRaw === "hard" || diffRaw === "expert" ? "Hard" : "Medium"
+      ) as "Easy" | "Medium" | "Hard";
+      const prov = q.provenance || {};
+      const provenanceLabel =
+        q.provenance_label ||
+        prov.provenance_label ||
+        (q.is_ai_generated
+          ? "AI-Generated Practice Question"
+          : q.source === "codeforces_api" || q.source === "dataset_import"
+          ? "Publicly Sourced Question"
+          : "Original Hirevix Question");
+
       return {
         id: q.id || q.hf_id || `be-${idx}-${Date.now()}`,
         title,
         questionPrompt: title,
         category: normalizedCat,
-        topic: q.topic || q.category || "Role Calibration",
-        difficulty: (q.difficulty === "Easy" || q.difficulty === "Hard" ? q.difficulty : "Medium") as "Easy" | "Medium" | "Hard",
-        estimatedMinutes: 20,
-        companyTags: q.company ? [q.company] : ["Google", "Amazon"],
-        roleTags: Array.isArray(q.role_tags) ? q.role_tags : [role],
-        whyAsked: `Curated by Hirevix Intelligence Engine (${q.source || "HuggingFace Sync"}).`,
+        topic: q.subtopic || q.topic || q.category || "Core Track",
+        difficulty: normalizedDiff,
+        estimatedMinutes: q.time_estimate_seconds ? Math.max(10, Math.round(q.time_estimate_seconds / 60)) : 20,
+        companyTags: Array.isArray(q.company_tags) && q.company_tags.length > 0 ? q.company_tags : ["Top Tech"],
+        roleTags: Array.isArray(q.role_tags) && q.role_tags.length > 0 ? q.role_tags : [role],
+        whyAsked: prov.publisher
+          ? `${provenanceLabel} · ${prov.publisher}`
+          : `${provenanceLabel} (${q.domain || "Career Track"})`,
         expectedSkills: Array.isArray(q.expected_concepts) && q.expected_concepts.length > 0
           ? q.expected_concepts
           : inferSkillsFromQuestion(title, normalizedCat),
-        hints: q.ideal_answer_hint ? [q.ideal_answer_hint] : ["Structure answer clearly with examples and metrics."],
+        hints: q.ideal_answer_hint ? [q.ideal_answer_hint] : ["Structure answer clearly with trade-offs and complexity analysis."],
         approach: q.ideal_answer_hint || "Explain fundamentals, constraints, trade-offs, and production safeguards.",
-        sourceType: "backend-ai",
-        sourceName: q.source || "Hirevix AI + HuggingFace Sync",
+        sourceType: "backend-ai" as const,
+        provenanceLabel,
+        sourceName: prov.source_title || q.source || "Hirevix Question Bank",
+        sourceUrl: prov.source_url || undefined,
         fetchedAt,
         isSolved: false,
       };
     });
+    return { items, totalAvailable };
   } catch {
-    return [];
+    return { items: [], totalAvailable: 0 };
   }
 }
 
@@ -394,10 +427,12 @@ export async function GET(req: NextRequest) {
   const category = searchParams.get("category") || "All";
   const difficulty = searchParams.get("difficulty") || "All";
   const company = searchParams.get("company") || "Top Tech";
+  const query = searchParams.get("query") || "";
+  const page = Math.max(1, Number(searchParams.get("page") || 1));
   const refresh = searchParams.get("refresh") === "1";
-  const count = Math.min(40, Math.max(6, Number(searchParams.get("count") || 18)));
+  const count = Math.min(50, Math.max(6, Number(searchParams.get("count") || 24)));
 
-  const cacheKey = `${role}::${category}::${difficulty}::${company}`.toLowerCase();
+  const cacheKey = `${role}::${category}::${difficulty}::${company}::${query}::${page}`.toLowerCase();
   const cached = QUESTION_CACHE.get(cacheKey);
   if (!refresh && cached && cached.expiresAt > Date.now()) {
     return NextResponse.json({
@@ -406,8 +441,10 @@ export async function GET(req: NextRequest) {
       fetchedAt: cached.fetchedAt,
       role,
       company,
+      page,
       sources: cached.sources,
       total: cached.questions.slice(0, count).length,
+      totalAvailable: (cached as any).totalAvailable || cached.questions.length,
       questions: cached.questions.slice(0, count),
     });
   }
@@ -415,13 +452,17 @@ export async function GET(req: NextRequest) {
   const fetchedAt = new Date().toISOString();
   const { stackTag, ghSources } = mapCategoryToTags(category, role);
 
-  const [ghResultsList, soResults, backendResults] = await Promise.all([
-    Promise.all(ghSources.slice(0, 3).map((src) => fetchGitHubMarkdownQuestions(src, 6, fetchedAt))),
-    fetchStackOverflowQuestions(stackTag, role, 6, fetchedAt),
-    fetchBackendQuestions(category, role, difficulty, 10, fetchedAt),
+  const [ghResultsList, soResults, backendRes] = await Promise.all([
+    page === 1 && !query
+      ? Promise.all(ghSources.slice(0, 2).map((src) => fetchGitHubMarkdownQuestions(src, 4, fetchedAt)))
+      : Promise.resolve([]),
+    page === 1 && !query ? fetchStackOverflowQuestions(stackTag, role, 4, fetchedAt) : Promise.resolve([]),
+    fetchBackendQuestions(category, role, difficulty, query, page, count, fetchedAt),
   ]);
 
   const ghResults = ghResultsList.flat();
+  const backendResults = backendRes.items;
+  const backendTotal = backendRes.totalAvailable;
 
   // Merge deduplicated questions prioritizing live GitHub + StackOverflow + Backend + Curated fallback
   const mergedMap = new Map<string, InterviewQuestion>();
@@ -521,11 +562,13 @@ export async function GET(req: NextRequest) {
     },
   ];
 
+  const totalAvailable = Math.max(merged.length, backendTotal);
   QUESTION_CACHE.set(cacheKey, {
     questions: merged,
     sources,
     fetchedAt,
     expiresAt: Date.now() + CACHE_TTL_MS,
+    ...( { totalAvailable } as any ),
   });
 
   const sliced = merged.slice(0, count);
@@ -535,8 +578,10 @@ export async function GET(req: NextRequest) {
     fetchedAt,
     role,
     company,
+    page,
     sources,
     total: sliced.length,
+    totalAvailable,
     questions: sliced,
   });
 }

@@ -49,7 +49,7 @@ export function JobInterviewArena({
           industry: "Enterprise Cloud Platforms"
         };
 
-        const res = await fetch("http://localhost:8000/interview/job-questions", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/job-questions`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ job_data: payload })
@@ -79,7 +79,7 @@ export function JobInterviewArena({
 
     setIsEvaluating(true);
     try {
-      const res = await fetch("http://localhost:8000/interview/evaluate-advanced", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/evaluate-advanced`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -112,17 +112,17 @@ export function JobInterviewArena({
   };
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#172B45]">
+    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#28252D]">
       {/* Top Header Card */}
-      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EAF1]">
+      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#245FA8] text-white flex items-center justify-center shadow-sm">
               <Building2 size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-[16px] font-extrabold text-[#172B45]">
+                <h2 className="text-[16px] font-extrabold text-[#28252D]">
                   {companyName} · {targetRole}
                 </h2>
                 <span className="text-[10px] font-bold bg-[#245FA8]/10 text-[#245FA8] px-2 py-0.5 rounded-full border border-[#245FA8]/20">
@@ -140,17 +140,17 @@ export function JobInterviewArena({
               <div className="text-[10px] uppercase font-bold text-[#536174]">Job Match</div>
               <div className="text-[20px] font-black text-[#18794E]">{jobData?.matchScore || 87}%</div>
             </div>
-            <div className="h-8 w-[1px] bg-[#E5EAF1]" />
+            <div className="h-8 w-[1px] bg-[#E8DFF0]" />
             <div className="text-right">
               <div className="text-[10px] uppercase font-bold text-[#536174]">Readiness</div>
-              <div className="text-[20px] font-black text-[#17143F]">{jobData?.interviewReadiness || 74}%</div>
+              <div className="text-[20px] font-black text-[#28252D]">{jobData?.interviewReadiness || 74}%</div>
             </div>
           </div>
         </div>
 
         {/* Missing Skill Gaps Callout with Growth Path Action */}
         {jobData?.missingAreas && jobData.missingAreas.length > 0 && (
-          <div className="p-4 bg-[#F4F6F9] rounded-xl border border-[#E5EAF1] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 bg-[#F7F5F2] rounded-xl border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#B7791F] flex items-center gap-1.5">
                 <AlertTriangle size={14} /> Identified Gaps for this Role
@@ -171,7 +171,7 @@ export function JobInterviewArena({
                     className={`px-3 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                       isAdded
                         ? "bg-[#18794E]/15 text-[#18794E] border border-[#18794E]/30"
-                        : "bg-[#6941F5] text-white hover:bg-[#1B1535]"
+                        : "bg-[#5F4A8B] text-white hover:bg-[#49376F]"
                     }`}
                   >
                     {isAdded ? <CheckCircle2 size={12} /> : <Plus size={12} />}
@@ -186,7 +186,7 @@ export function JobInterviewArena({
 
       {/* Question Statement */}
       {currentQ && (
-        <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+        <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider bg-[#245FA8]/10 text-[#245FA8] px-2.5 py-0.5 rounded-md">
               {currentQ.category}
@@ -194,7 +194,7 @@ export function JobInterviewArena({
             <span className="text-[12px] text-[#536174]">Difficulty: {currentQ.difficulty}</span>
           </div>
 
-          <h3 className="text-[17px] font-extrabold text-[#172B45] leading-relaxed">
+          <h3 className="text-[17px] font-extrabold text-[#28252D] leading-relaxed">
             {currentQ.question}
           </h3>
 
@@ -214,7 +214,7 @@ export function JobInterviewArena({
           onRetry={() => setEvaluation(null)}
         />
       ) : (
-        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
           <label className="text-[12px] font-bold uppercase tracking-wider text-[#536174]">
             Your Response for {companyName}
           </label>
@@ -224,7 +224,7 @@ export function JobInterviewArena({
             value={userAnswer}
             onChange={(e) => setUserAnswer(e.target.value)}
             placeholder="Explain how your engineering experience aligns with this requirement, describing specific architectural trade-offs..."
-            className="w-full p-4 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#245FA8] leading-relaxed resize-none"
+            className="w-full p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#245FA8] leading-relaxed resize-none"
           />
 
           <div className="flex items-center justify-between pt-2">

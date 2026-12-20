@@ -1,5 +1,5 @@
-// =======================================================================
-// HYREVIX EDITORIAL AUDIT DATA MODEL
+﻿// =======================================================================
+// Hirevix. EDITORIAL AUDIT DATA MODEL
 // Precision document-linked analysis for Kapil's AI & Data Science Resume
 // Zero em-dashes anywhere in text or comments
 // =======================================================================

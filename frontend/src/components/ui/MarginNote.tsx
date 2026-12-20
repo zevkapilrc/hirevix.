@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { AlertCircle, CheckCircle2, PenLine, ArrowRight, CornerDownRight, FileEdit } from "lucide-react";
@@ -52,16 +52,16 @@ const TYPE_CONFIG: Record<
     icon: <CheckCircle2 className="w-3 h-3 text-[#1F8A5B]" />,
   },
   evidence: {
-    tagBg: "#FAF8FF",
-    tagText: "#102844",
-    tagBorder: "#CFD7E2",
-    lineHighlight: "bg-[#FAF8FF]/50 border-l-2 border-[#6941F5]",
-    icon: <CheckCircle2 className="w-3 h-3 text-[#17143F]" />,
+    tagBg: "#F7F5F2",
+    tagText: "#000000",
+    tagBorder: "#E6E1EC",
+    lineHighlight: "bg-[#FFFFFF]/50 border-l-2 border-[#5F4A8B]",
+    icon: <CheckCircle2 className="w-3 h-3 text-[#28252D]" />,
   },
 };
 
 /**
- * Hyrevix Signature Margin Notes Component
+ * Hirevix. Signature Margin Notes Component
  * Manuscript-style annotated line with small wine callout tag, spring pop-in, and suggestion panel.
  * Can also be used as a standalone clickable margin callout badge.
  */
@@ -120,14 +120,14 @@ export function MarginNote({
         onClick={handleLineClick}
       >
         {/* Annotated Resume Line */}
-        <span className="text-[#120D2B] leading-relaxed select-text font-normal">
+        <span className="text-[#28252D] leading-relaxed select-text font-normal">
           {lineText}
         </span>
 
         {/* Small Margin Note Callout Tag + Optional Handwritten Note */}
         <div className="shrink-0 flex items-center gap-2 self-start sm:self-center">
           {handwrittenNote && (
-            <span className="hidden sm:inline font-hand text-base font-bold text-[#17143F] -rotate-2 select-none pr-1 tracking-tight">
+            <span className="hidden sm:inline font-hand text-base font-bold text-[#28252D] -rotate-2 select-none pr-1 tracking-tight">
               {handwrittenNote}
             </span>
           )}
@@ -156,21 +156,21 @@ export function MarginNote({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-2 p-3.5 rounded-card bg-white border border-[#E5EAF1] shadow-md text-xs space-y-2 text-left"
+            className="mt-2 p-3.5 rounded-card bg-[#FFFFFF] border border-[#E6E1EC] shadow-md text-xs space-y-2 text-left"
           >
             {explanation && (
-              <p className="text-[#6B6585] leading-relaxed">
+              <p className="text-[#7E778B] leading-relaxed">
                 {explanation}
               </p>
             )}
 
             {suggestedFix && (
-              <div className="pt-2 border-t border-[#E5EAF1] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="pt-2 border-t border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#6B6585] block">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#7E778B] block">
                     Suggested Remediation
                   </span>
-                  <p className="text-xs font-medium text-[#120D2B] font-sans">
+                  <p className="text-xs font-medium text-[#28252D] font-sans">
                     {suggestedFix}
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export function MarginNote({
                       e.stopPropagation();
                       onApplyFix();
                     }}
-                    className="btn-crafted shrink-0 px-3 py-1.5 rounded-btn bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-semibold flex items-center gap-1"
+                    className="btn-crafted shrink-0 px-3 py-1.5 rounded-btn bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center gap-1"
                   >
                     <span>Apply fix</span>
                     <CornerDownRight className="w-3 h-3" />

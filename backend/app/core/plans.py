@@ -11,8 +11,8 @@ from enum import Enum
 class PlanTier(str, Enum):
     FREE = "FREE"
     PRO_99 = "PRO_99"
+    PRO_950 = "PRO_950"
     PRO_199 = "PRO_199"
-    ENTERPRISE_149 = "ENTERPRISE_149"
 
 
 # Official Plan Definitions
@@ -54,27 +54,24 @@ PLANS: Dict[str, Dict[str, Any]] = {
             "50 AI requests every day"
         ]
     },
-    PlanTier.ENTERPRISE_149.value: {
-        "id": PlanTier.ENTERPRISE_149.value,
-        "name": "Enterprise",
-        "display_name": "Enterprise (₹149 / member / month)",
-        "price": 149.0,
+    PlanTier.PRO_950.value: {
+        "id": PlanTier.PRO_950.value,
+        "name": "Pro Annual",
+        "display_name": "Pro Annual (₹950 · 20% Off)",
+        "price": 950.0,
+        "original_price": 1188.0,
+        "discount_percent": 20,
         "currency": "INR",
-        "billing_interval": "monthly",
-        "duration_days": 30,
+        "billing_interval": "yearly",
+        "duration_days": 365,
         "is_paid": True,
-        "is_per_seat": True,
         "features": [
-            "Everything included in Pro",
-            "60 ATS analyses per member/month",
-            "60 mock interviews per member/month",
-            "Dedicated team workspace",
-            "Centralized member management",
-            "Organization admin dashboard",
-            "Team skill gap analytics",
-            "Placement readiness reports",
-            "Bulk member onboarding",
-            "Centralized billing"
+            "All Pro Monthly features included for 365 days",
+            "Effective ₹79/month (20% discount off ₹1,188/yr)",
+            "All 110+ premium resume, cover letter & branding templates",
+            "30 ATS analyses & 30 JD tailorings every month",
+            "Career Twin sync, Skill Passport & 30 mock interviews/month",
+            "Priority verification & 50 AI requests every day"
         ]
     },
     PlanTier.PRO_199.value: {
@@ -104,22 +101,17 @@ PLAN_ALIASES: Dict[str, str] = {
     "pro99": PlanTier.PRO_99.value,
     "monthly": PlanTier.PRO_99.value,
     "pro_monthly": PlanTier.PRO_99.value,
-    "enterprise": PlanTier.ENTERPRISE_149.value,
-    "enterprise_149": PlanTier.ENTERPRISE_149.value,
-    "enterprise149": PlanTier.ENTERPRISE_149.value,
-    "org": PlanTier.ENTERPRISE_149.value,
-    "organization": PlanTier.ENTERPRISE_149.value,
-    "college": PlanTier.ENTERPRISE_149.value,
-    "team": PlanTier.ENTERPRISE_149.value,
     "pro_plus": PlanTier.PRO_199.value,
     "pro_199": PlanTier.PRO_199.value,
     "pro199": PlanTier.PRO_199.value,
     "pro_advanced": PlanTier.PRO_199.value,
     "advanced": PlanTier.PRO_199.value,
-    "annual": PlanTier.PRO_199.value,
-    "yearly": PlanTier.PRO_199.value,
-    "pro_annual": PlanTier.PRO_199.value,
-    "pro_yearly": PlanTier.PRO_199.value,
+    "annual": PlanTier.PRO_950.value,
+    "yearly": PlanTier.PRO_950.value,
+    "pro_annual": PlanTier.PRO_950.value,
+    "pro_yearly": PlanTier.PRO_950.value,
+    "pro_950": PlanTier.PRO_950.value,
+    "pro950": PlanTier.PRO_950.value,
 }
 
 

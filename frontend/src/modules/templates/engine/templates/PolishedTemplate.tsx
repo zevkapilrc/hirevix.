@@ -4,11 +4,11 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary, PhotoAvatar
+  hasTraining, hasSummary, PhotoAvatar, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function PolishedTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function PolishedTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "left-bar" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -37,6 +37,7 @@ export function PolishedTemplate({ data, theme, font, spacing }: TemplateProps) 
           {info.phone && <div>{info.phone}</div>}
           {info.location && <div>{info.location}</div>}
           {info.linkedin && <div className="truncate text-white/90">{info.linkedin}</div>}
+          {info.github && <div className="truncate text-white/90">{info.github}</div>}
           {info.portfolio && <div className="truncate font-semibold text-white">{info.portfolio}</div>}
         </div>
 
@@ -219,6 +220,14 @@ export function PolishedTemplate({ data, theme, font, spacing }: TemplateProps) 
             ))}
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={["summary", "experience", "projects", "achievements", "skills", "education", "training", "languages"]}
+          headingCase={headingCase}
+          dividerStyle={dividerStyle}
+        />
       </main>
     </div>
   );

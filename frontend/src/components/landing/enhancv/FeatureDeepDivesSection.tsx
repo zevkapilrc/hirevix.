@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -31,7 +31,7 @@ export function FeatureDeepDivesSection() {
       badge: "Real-Time Calibration",
       title: "Improve text as you type.",
       description:
-        "Never submit a passive bullet again. As you write, Hyrevix inspects verb momentum, sentence cadence, and quantifiable outcome density in real time.",
+        "Never submit a passive bullet again. As you write, Hirevix. inspects verb momentum, sentence cadence, and quantifiable outcome density in real time.",
       bullets: [
         "Flags weak duty verbs ('worked on', 'assisted') and suggests active leadership verbs.",
         "Detects Google XYZ formula compliance: Accomplished [X], measured by [Y], by doing [Z].",
@@ -71,7 +71,7 @@ export function FeatureDeepDivesSection() {
       badge: "One-Click Alignment",
       title: "Tailor to a job in one click with visual diffs.",
       description:
-        "Paste any target job requisition. Hyrevix highlights exact competency differences and generates reviewable bullet diffs grounded solely in your experience.",
+        "Paste any target job requisition. Hirevix. highlights exact competency differences and generates reviewable bullet diffs grounded solely in your experience.",
       bullets: [
         "Side-by-side visual diff comparison with granular accept and reject controls.",
         "Relevancy score leaps from uncalibrated 58% to 92%+ interview threshold.",
@@ -217,7 +217,7 @@ export function FeatureDeepDivesSection() {
             Engineered for every stage of your application.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] leading-relaxed font-normal">
-            From drafting your first bullet to tailoring for a Staff role, Hyrevix gives you deterministic control over how recruiters and parsers see you.
+            From drafting your first bullet to tailoring for a Staff role, Hirevix. gives you deterministic control over how recruiters and parsers see you.
           </p>
         </div>
 

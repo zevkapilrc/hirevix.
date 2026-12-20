@@ -44,7 +44,7 @@ export function ListPage({
     titleNode = (
       <>
         {parts[0]}
-        <span className="font-editorial italic font-normal text-violet-600 dark:text-violet-400">
+        <span className="text-[#5F4A8B]">
           {accentWord}
         </span>
         {parts[1]}
@@ -53,20 +53,20 @@ export function ListPage({
   }
 
   return (
-    <div className={cn("min-h-screen bg-lavender-50/50 dark:bg-ink-950 text-ink-950 dark:text-white pb-24", className)}>
+    <div className={cn("min-h-screen bg-lavender-50/50 text-ink-950 pb-24", className)}>
       {/* ── Page Header ── */}
-      <div className="border-b border-border-light dark:border-border-dark bg-white/80 dark:bg-ink-950/80 backdrop-blur-sm pt-8 pb-6">
+      <div className="border-b border-border-light bg-[#FFFFFF]/80/80 backdrop-blur-sm pt-8 pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {eyebrow && (
             <div className="text-[11px] font-bold uppercase tracking-wider text-violet-600 mb-1.5">
               {eyebrow}
             </div>
           )}
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-950 dark:text-white tracking-tight leading-tight m-0">
+          <h1 className="type-page-heading text-2xl sm:text-3xl font-heading font-bold text-ink-950 tracking-tight leading-tight m-0">
             {titleNode}
           </h1>
           {description && (
-            <p className="text-xs sm:text-sm text-ink-500 dark:text-ink-400 mt-1 max-w-2xl leading-relaxed m-0">
+            <p className="text-xs sm:text-sm text-ink-500 mt-1 max-w-2xl leading-relaxed m-0">
               {description}
             </p>
           )}

@@ -1,4 +1,4 @@
-import {
+﻿import {
   BadgeDollarSign,
   CreditCard,
   Sparkles,
@@ -32,20 +32,12 @@ export const PRICING_DROPDOWN_CONFIG: NavDropdownSection = {
         },
         {
           id: "prc-pro",
-          label: "Hyrevix Pro",
+          label: "Hirevix. Pro",
           description: "Unlimited AI rewrites, full ATS radar & mock interview loops.",
           href: "/pricing#pro",
           icon: Crown,
           categoryKey: "pricing",
           badge: "Popular",
-        },
-        {
-          id: "prc-enterprise",
-          label: "Institutional & Enterprise",
-          description: "Cohort analytics, campus placement and custom ATS parsers.",
-          href: "/organizations",
-          icon: CreditCard,
-          categoryKey: "pricing",
         },
       ],
     },

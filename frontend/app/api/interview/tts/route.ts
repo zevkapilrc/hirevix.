@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     if (!response.ok) {
       return NextResponse.json(
         { fallback: true, reason: `TTS provider responded with ${response.status}` },
-        { status: 200 }
+        { status: 503 }
       );
     }
 

@@ -8,7 +8,7 @@ export default function SkillGapPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#4A5578]">
+        <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center font-mono text-xs text-[#575163]">
           Loading Skill Gap Intelligence...
         </div>
       }

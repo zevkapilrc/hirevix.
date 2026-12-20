@@ -217,12 +217,29 @@ class InterviewQuestion(Base):
 
     def to_dict(self) -> Dict[str, Any]:
         meta = self.submission_metadata or {}
+        if meta.get("provenance_label") in {
+            "Verified Interview Experience",
+            "Publicly Sourced Question",
+            "Original Hirevix Question",
+            "AI-Generated Practice Question",
+        }:
+            provenance_label = meta["provenance_label"]
+        elif self.is_ai_generated:
+            provenance_label = "AI-Generated Practice Question"
+        elif self.source in ("dataset_import", "codeforces_api", "huggingface", "github", "stackexchange"):
+            provenance_label = "Publicly Sourced Question"
+        elif self.source == "crowdsourced" and self.verified:
+            provenance_label = "Verified Interview Experience"
+        else:
+            provenance_label = "Original Hirevix Question"
+
         provenance = {
-            "source_title": meta.get("source_title") or ("Hirevix Curated Technical Library" if self.is_curated else ("AI Generated Grounding" if self.is_ai_generated else "Community Verified")),
+            "provenance_label": provenance_label,
+            "source_title": meta.get("source_title") or ("Hirevix Curated Technical Library" if self.is_curated else ("AI Practice Prompt" if self.is_ai_generated else "Public Interview Archive")),
             "source_url": meta.get("source_url") or "",
             "publisher": meta.get("publisher") or ("Hirevix Technical Review Board" if self.is_curated else "Hirevix Role Intelligence"),
             "retrieval_date": meta.get("retrieval_date") or (self.created_at.strftime("%Y-%m-%d") if self.created_at else "2026-09-01"),
-            "license": meta.get("license") or ("Public Educational / Fair Use" if self.is_curated else "Proprietary AI Synthesis"),
+            "license": meta.get("license") or ("Public Educational / Fair Use" if self.is_curated else "Original Authored Content"),
             "verification_status": self.validation_status or ("verified" if self.verified else "needs_review"),
         }
         return {
@@ -255,6 +272,7 @@ class InterviewQuestion(Base):
             "source": self.source,
             "verified": self.verified,
             "upvotes": self.upvotes,
+            "provenance_label": provenance_label,
             "provenance": provenance,
             "follow_up_candidates": meta.get("follow_up_candidates") or [
                 f"How would you apply your answer on {self.topic} to a production system with high traffic?",

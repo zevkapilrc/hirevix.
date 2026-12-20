@@ -165,7 +165,7 @@ export function InterviewPrepWorkspace() {
         if (stored) {
           setCompletedDays(JSON.parse(stored));
         } else {
-          setCompletedDays(["day-1"]);
+          setCompletedDays([]);
         }
       } catch {}
     }
@@ -283,37 +283,40 @@ export function InterviewPrepWorkspace() {
       <InterviewHubNav activeTab="prep" targetRole={targetRole} />
 
       {/* ── 01. EDITORIAL HEADER & PREPARATION STUDIO ── */}
-      <section className="relative isolate overflow-hidden p-6 sm:p-8 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs">
+      <section className="relative isolate overflow-hidden p-6 sm:p-8 rounded-[24px] bg-surface border border-line shadow-level-1">
         <HomeHeroBackdrop />
         <div className="relative z-10">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-line">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC]/35 text-[#5F4A8B] font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
               <CalendarCheck className="w-3.5 h-3.5" />
               <span>Interview Arena &bull; Personal Practice Workspace</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-['Satoshi',sans-serif] font-bold text-[#1B1535] tracking-tight leading-tight m-0">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-ink-950 tracking-tight leading-tight m-0">
               Structured Interview Preparation Plan
             </h1>
 
-            <p className="font-['General_Sans',sans-serif] text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
+            <p className="font-sans text-xs sm:text-sm text-ink-600 leading-relaxed mt-2 m-0 text-balance">
               Progress through a structured 21-day curriculum tailored for {targetRole} and rehearse high-yield technical, architectural, and behavioral challenges with live concept analysis.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-2xs min-w-[240px] space-y-2">
+          <div className="p-4 rounded-2xl bg-dark-dotted text-white border border-white/15 shadow-level-2 min-w-[260px] space-y-2">
             <div className="flex items-center justify-between text-xs font-mono font-bold">
-              <span className="text-[#51607A]">Plan Progress:</span>
-              <span className="text-[#6941F5]">{completedDays.length} of 21 Days ({completionRate}%)</span>
+              <span className="text-[#575163]">Plan Progress</span>
+              <span className="text-primary-300 tabular-nums">{completedDays.length} of 21 Days ({completionRate}%)</span>
             </div>
-            <div className="w-full bg-[#E9E2FF] h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
               <div
-                className="bg-[#6941F5] h-full rounded-full transition-all duration-500"
-                style={{ width: `${completionRate}%` }}
+                className="h-full rounded-full transition-all duration-500"
+                style={{
+                  width: `${completionRate}%`,
+                  background: "linear-gradient(90deg, #5F4A8B 0%, #34D399 100%)",
+                }}
               />
             </div>
-            <span className="text-[10px] text-[#51607A] block font-mono">
+            <span className="text-[10px] text-[#7E778B] block font-mono">
               Persisted across your preparation sessions
             </span>
           </div>
@@ -321,7 +324,7 @@ export function InterviewPrepWorkspace() {
 
         {/* ── Week Switcher Tabs ── */}
         <div className="pt-6 flex items-center gap-3 flex-wrap">
-          <span className="text-xs font-mono font-bold text-[#51607A] uppercase tracking-wider">
+          <span className="text-xs font-mono font-bold text-ink-500 uppercase tracking-wider">
             Curriculum Stages:
           </span>
           {[
@@ -335,8 +338,8 @@ export function InterviewPrepWorkspace() {
               onClick={() => setSelectedWeek(item.week)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer border ${
                 selectedWeek === item.week
-                  ? "bg-[#6941F5] border-[#6941F5] text-white shadow-xs"
-                  : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                  ? "bg-primary-600 border-primary-600 text-white shadow-xs"
+                  : "bg-surface border-line text-ink-600 hover:bg-subtle hover:text-ink-950"
               }`}
             >
               {item.label}
@@ -347,54 +350,54 @@ export function InterviewPrepWorkspace() {
       </section>
 
       {/* ── 02. INTERACTIVE 21-DAY ROADMAP CHECKLIST ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+      <section className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
           <div>
-            <h3 className="text-lg font-black text-[#17143F] m-0">
+            <h3 className="text-lg font-black text-[#28252D] m-0">
               Week {selectedWeek} Milestone Milestones
             </h3>
-            <p className="text-xs text-[#51607A] mt-0.5 m-0">
+            <p className="text-xs text-[#575163] mt-0.5 m-0">
               Check off daily preparation topics as you master the underlying patterns.
             </p>
           </div>
-          <span className="text-xs font-mono text-[#51607A]">
+          <span className="text-xs font-mono text-[#575163]">
             {filteredPlanDays.filter((d) => completedDays.includes(d.id)).length} of {filteredPlanDays.length} Completed
           </span>
         </div>
 
-        <div className="divide-y divide-[#E9E2FF]">
+        <div className="divide-y divide-[#E6E1EC]">
           {filteredPlanDays.map((day) => {
             const isDone = completedDays.includes(day.id);
 
             return (
               <div
                 key={day.id}
-                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF8FF] transition rounded-xl px-2"
+                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F5F2] transition rounded-xl px-2"
               >
                 <div className="flex items-start gap-3">
                   <button
                     type="button"
                     onClick={() => handleToggleDay(day.id)}
-                    className="mt-0.5 p-1 rounded-lg border border-[#E9E2FF] text-[#6941F5] hover:bg-white transition cursor-pointer"
+                    className="mt-0.5 p-1 rounded-lg border border-[#E6E1EC] text-[#5F4A8B] hover:bg-[#F7F5F2] transition cursor-pointer"
                   >
                     <CheckCircle2
                       size={18}
-                      className={isDone ? "fill-[#10B981] text-white" : "text-slate-300"}
+                      className={isDone ? "fill-[#10B981] text-white" : "text-[#575163]"}
                     />
                   </button>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F]">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D]">
                         Day {day.dayNumber}
                       </span>
                       <h4
                         className={`text-sm font-bold m-0 ${
-                          isDone ? "line-through text-[#51607A]" : "text-[#17143F]"
+                          isDone ? "line-through text-[#575163]" : "text-[#28252D]"
                         }`}
                       >
                         {day.title}
                       </h4>
-                      <span className="text-[10px] font-mono text-[#51607A]">
+                      <span className="text-[10px] font-mono text-[#575163]">
                         {day.focusArea} &bull; ~{day.estimatedMinutes}m
                       </span>
                     </div>
@@ -403,7 +406,7 @@ export function InterviewPrepWorkspace() {
                       {day.topics.map((top, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-[10px] font-mono text-[#51607A] bg-white border border-[#E9E2FF] px-2 py-0.5 rounded-md"
+                          className="text-[10px] font-mono text-[#575163] bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded-md"
                         >
                           {top}
                         </span>
@@ -417,7 +420,7 @@ export function InterviewPrepWorkspace() {
                     href={day.recommendedResourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline shrink-0"
                   >
                     <span>Handbook Guide</span>
                     <ExternalLink size={11} />
@@ -430,17 +433,17 @@ export function InterviewPrepWorkspace() {
       </section>
 
       {/* ── 03. FOCUSED PRACTICE WORKSPACE ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
+      <section className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] font-mono text-[10px] font-bold uppercase mb-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] font-mono text-[10px] font-bold uppercase mb-1">
               <Code2 size={11} />
               <span>Interactive Practice Drill</span>
             </div>
-            <h3 className="text-xl font-black text-[#17143F] m-0">
+            <h3 className="text-xl font-black text-[#28252D] m-0">
               Answer Formulation & Concept Verification
             </h3>
-            <p className="text-xs text-[#51607A] mt-0.5 m-0">
+            <p className="text-xs text-[#575163] mt-0.5 m-0">
               Write or dictate your answer to verify core concepts against recruiter expectations.
             </p>
           </div>
@@ -454,8 +457,8 @@ export function InterviewPrepWorkspace() {
                 onClick={() => handleSelectDrill(drill)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
                   activeDrill.id === drill.id
-                    ? "bg-[#17143F] border-[#17143F] text-white"
-                    : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                    ? "bg-[#5F4A8B] border-[#5F4A8B] text-white"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
                 }`}
               >
                 {drill.category}
@@ -465,32 +468,32 @@ export function InterviewPrepWorkspace() {
         </div>
 
         {/* Question Prompt Card */}
-        <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-3">
+        <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[#6941F5]">
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B]">
               {activeDrill.category} &bull; {activeDrill.difficulty} &bull; ~{activeDrill.estimatedMinutes}m
             </span>
             <button
               type="button"
               onClick={() => setShowHints(!showHints)}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline cursor-pointer"
             >
               <Lightbulb size={13} />
               <span>{showHints ? "Hide Hints" : "Show Structured Hints"}</span>
             </button>
           </div>
 
-          <h4 className="text-base sm:text-lg font-bold text-[#17143F] m-0 leading-snug">
+          <h4 className="text-base sm:text-lg font-bold text-[#28252D] m-0 leading-snug">
             {activeDrill.prompt}
           </h4>
 
           {/* Sequential Hints */}
           {showHints && (
-            <div className="p-4 rounded-xl bg-white border border-[#E9E2FF] space-y-2 mt-2">
-              <span className="text-[10px] font-mono font-bold uppercase text-[#6941F5] tracking-wider block">
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 mt-2">
+              <span className="text-[10px] font-mono font-bold uppercase text-[#5F4A8B] tracking-wider block">
                 Recommended Thinking Path:
               </span>
-              <ul className="text-xs text-[#17143F] space-y-1.5 pl-4 list-disc m-0">
+              <ul className="text-xs text-[#28252D] space-y-1.5 pl-4 list-disc m-0">
                 {activeDrill.hints.map((hint, idx) => (
                   <li key={idx} className="leading-relaxed">
                     {hint}
@@ -504,10 +507,10 @@ export function InterviewPrepWorkspace() {
         {/* Answer Drafting Workspace */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#17143F]">
+            <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#28252D]">
               Your Response Drafting Workspace:
             </label>
-            <div className="flex items-center gap-3 text-xs text-[#51607A]">
+            <div className="flex items-center gap-3 text-xs text-[#575163]">
               <span className="font-mono">
                 {userAnswer.trim().split(/\s+/).filter(Boolean).length} Words
               </span>
@@ -516,8 +519,8 @@ export function InterviewPrepWorkspace() {
                 onClick={handleToggleSpeech}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
                   isRecording
-                    ? "bg-rose-50 text-rose-700 border-rose-200 animate-pulse"
-                    : "bg-white border-[#E9E2FF] text-[#51607A] hover:text-[#17143F]"
+                    ? "bg-[#FDF0F0] text-[#B74747] border-[#F2D2D2]/50 animate-pulse"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:text-[#28252D]"
                 }`}
               >
                 {isRecording ? <MicOff size={12} /> : <Mic size={12} />}
@@ -531,7 +534,7 @@ export function InterviewPrepWorkspace() {
             onChange={(e) => setUserAnswer(e.target.value)}
             rows={7}
             placeholder="Structure your answer clearly. For Technical questions, explain principles and edge cases. For System Design, decompose requirements and data models. For Behavioral, apply the STAR framework..."
-            className="w-full p-4 rounded-2xl border border-[#E9E2FF] text-xs font-medium text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6941F5]/20 leading-relaxed"
+            className="w-full p-4 rounded-2xl border border-[#E6E1EC] text-xs font-medium text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20 leading-relaxed"
           />
 
           <div className="flex items-center justify-between pt-1">
@@ -541,7 +544,7 @@ export function InterviewPrepWorkspace() {
                 setUserAnswer("");
                 setShowEvaluation(false);
               }}
-              className="text-xs font-bold text-[#51607A] hover:text-rose-600 transition"
+              className="text-xs font-bold text-[#575163] hover:text-[#B74747] transition"
             >
               Clear Workspace
             </button>
@@ -555,7 +558,7 @@ export function InterviewPrepWorkspace() {
                 }
                 setShowEvaluation(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] transition shadow-xs cursor-pointer"
             >
               <CheckCircle2 size={13} />
               <span>Verify Core Concepts</span>
@@ -565,12 +568,12 @@ export function InterviewPrepWorkspace() {
 
         {/* Concept Verification & Rubric Guide */}
         {showEvaluation && (
-          <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-4 animate-in fade-in duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
-              <span className="text-[10px] font-mono font-bold uppercase text-[#6941F5] tracking-wider block">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-4 animate-in fade-in duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
+              <span className="text-[10px] font-mono font-bold uppercase text-[#5F4A8B] tracking-wider block">
                 Core Concept Coverage Audit
               </span>
-              <span className="text-xs font-mono font-bold text-[#17143F]">
+              <span className="text-xs font-mono font-bold text-[#28252D]">
                 {conceptMatches.filter((c) => c.isCovered).length} of {activeDrill.expectedConcepts.length} Concepts Detected
               </span>
             </div>
@@ -581,16 +584,16 @@ export function InterviewPrepWorkspace() {
                   key={idx}
                   className={`p-3 rounded-xl border flex items-center justify-between ${
                     item.isCovered
-                      ? "bg-emerald-50 border-emerald-200 text-emerald-950"
-                      : "bg-white border-[#E9E2FF] text-[#51607A]"
+                      ? "bg-[#ECF5F0] border-[#CBE3D6] text-emerald-950"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163]"
                   }`}
                 >
                   <span className="text-xs font-medium">{item.concept}</span>
                   <span
                     className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md ${
                       item.isCovered
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-slate-100 text-slate-500"
+                        ? "bg-[#ECF5F0] text-[#287A55]"
+                        : "bg-[#FFFFFF] text-[#7E778B]"
                     }`}
                   >
                     {item.isCovered ? "Addressed" : "Missing"}
@@ -599,11 +602,11 @@ export function InterviewPrepWorkspace() {
               ))}
             </div>
 
-            <div className="pt-2 p-4 rounded-xl bg-white border border-[#E9E2FF] space-y-1">
+            <div className="pt-2 p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
               <span className="text-[10px] font-mono font-bold text-[#10B981] uppercase tracking-wider block">
                 Model Architecture & Solution Approach:
               </span>
-              <p className="text-xs text-[#17143F] leading-relaxed m-0">
+              <p className="text-xs text-[#28252D] leading-relaxed m-0">
                 {activeDrill.approach}
               </p>
             </div>

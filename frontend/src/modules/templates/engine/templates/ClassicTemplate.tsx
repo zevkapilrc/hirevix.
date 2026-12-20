@@ -4,7 +4,7 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary
+  hasTraining, hasSummary, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 import { InlineEditableText, useInlineEdit } from "@/src/modules/builder/components/InlineEditContext";
@@ -103,6 +103,7 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
             </span>
           )}
           {info.linkedin && <span>| {info.linkedin}</span>}
+          {info.github && <span>| {info.github}</span>}
           {info.portfolio && <span>| {info.portfolio}</span>}
         </div>
       </header>
@@ -300,6 +301,14 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
             )}
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={["summary", "experience", "education", "achievements", "skills", "certifications", "languages"]}
+          headingCase="uppercase"
+          dividerStyle="solid"
+        />
       </div>
     </div>
   );

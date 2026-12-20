@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { Checkbox } from "@/src/components/ui/Checkbox";
 import {
   User,
   Sparkles,
@@ -241,14 +242,14 @@ export function ThreePaneEditor({
   };
 
   return (
-    <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative w-full h-[calc(100vh-64px)] bg-[#FFFCF7]">
-      {/* ── MOBILE / TABLET TAB SELECTOR ── */}
-      <div className="md:hidden flex items-center justify-around border-b border-[#E7E3F5] bg-white p-2 shrink-0 z-30">
+    <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative w-full h-[calc(100vh-64px)] bg-[#FFFFFF]">
+      {/* â”€â”€ MOBILE / TABLET TAB SELECTOR â”€â”€ */}
+      <div className="md:hidden flex items-center justify-around border-b border-[#E6E1EC] bg-[#FFFFFF] p-2 shrink-0 z-30">
         <button
           type="button"
           onClick={() => setMobileTab("navigator")}
           className={`flex-1 py-1.5 text-xs font-bold rounded-lg ${
-            mobileTab === "navigator" ? "bg-[#6941F5] text-white" : "text-[#626262]"
+            mobileTab === "navigator" ? "bg-[#5F4A8B] text-white" : "text-[#626262]"
           }`}
         >
           Sections
@@ -257,7 +258,7 @@ export function ThreePaneEditor({
           type="button"
           onClick={() => setMobileTab("edit")}
           className={`flex-1 py-1.5 text-xs font-bold rounded-lg ${
-            mobileTab === "edit" ? "bg-[#6941F5] text-white" : "text-[#626262]"
+            mobileTab === "edit" ? "bg-[#5F4A8B] text-white" : "text-[#626262]"
           }`}
         >
           Edit Form
@@ -266,29 +267,29 @@ export function ThreePaneEditor({
           type="button"
           onClick={() => setMobileTab("preview")}
           className={`flex-1 py-1.5 text-xs font-bold rounded-lg ${
-            mobileTab === "preview" ? "bg-[#6941F5] text-white" : "text-[#626262]"
+            mobileTab === "preview" ? "bg-[#5F4A8B] text-white" : "text-[#626262]"
           }`}
         >
           Live Preview
         </button>
       </div>
 
-      {/* ════════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           2. LEFT PANE (22%): SECTION NAVIGATOR
-      ════════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <aside
-        className={`w-full md:w-[22%] lg:w-[22%] h-full border-r border-[#E7E3F5] bg-white flex flex-col shrink-0 overflow-hidden ${
+        className={`w-full md:w-[22%] lg:w-[22%] h-full border-r border-[#E6E1EC] bg-[#FFFFFF] flex flex-col shrink-0 overflow-hidden ${
           mobileTab === "navigator" ? "flex" : "hidden md:flex"
         }`}
       >
-        <div className="p-3.5 border-b border-[#E7E3F5] flex items-center justify-between bg-[#FFFCF7]">
+        <div className="p-3.5 border-b border-[#E6E1EC] flex items-center justify-between bg-[#FFFFFF]">
           <span className="text-xs font-bold text-[#171717] uppercase tracking-wider">
             Sections
           </span>
           <button
             type="button"
             onClick={() => setActiveSection("customSections")}
-            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6941F5] hover:underline"
+            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#5F4A8B] hover:underline"
           >
             <Plus className="w-3 h-3" />
             Add Section
@@ -314,14 +315,14 @@ export function ThreePaneEditor({
                 }}
                 className={`group flex items-center justify-between p-2.5 rounded-xl text-xs cursor-pointer transition-all ${
                   isActive
-                    ? "bg-[#EEE9E0] text-[#6941F5] font-bold border border-[#6941F5]/30 shadow-2xs"
+                    ? "bg-[#F7F5F2] text-[#5F4A8B] font-bold border border-[#5F4A8B]/30 shadow-2xs"
                     : "text-[#171717] hover:bg-[#F8F6F4]"
                 } ${isHidden ? "opacity-40" : ""}`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
                     className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                      isActive ? "bg-[#6941F5] text-white" : "bg-[#F5F2F0] text-[#626262]"
+                      isActive ? "bg-[#5F4A8B] text-white" : "bg-[#F5F2F0] text-[#626262]"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -368,7 +369,7 @@ export function ThreePaneEditor({
                     </button>
                   </div>
 
-                  {/* Hide / Show 👁 Toggle */}
+                  {/* Hide / Show ðŸ‘ Toggle */}
                   <button
                     type="button"
                     onClick={(e) => toggleSectionVisibility(sec.id, e)}
@@ -384,14 +385,14 @@ export function ThreePaneEditor({
         </div>
 
         {/* Bottom Completeness Bar ("72% Complete") */}
-        <div className="p-3.5 border-t border-[#E7E3F5] bg-[#FFFCF7] space-y-1.5">
+        <div className="p-3.5 border-t border-[#E6E1EC] bg-[#FFFFFF] space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <span className="font-bold text-[#171717]">Resume Completeness</span>
-            <span className="font-bold text-[#6941F5]">{overallCompleteness}%</span>
+            <span className="font-bold text-[#5F4A8B]">{overallCompleteness}%</span>
           </div>
-          <div className="w-full h-2 rounded-full bg-[#E7E3F5] overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-[#E8DFF0] overflow-hidden">
             <div
-              className="h-full bg-[#6941F5] rounded-full transition-all duration-300"
+              className="h-full bg-[#5F4A8B] rounded-full transition-all duration-300"
               style={{ width: `${overallCompleteness}%` }}
             />
           </div>
@@ -403,16 +404,16 @@ export function ThreePaneEditor({
         </div>
       </aside>
 
-      {/* ════════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           3. CENTRE PANE (38%): ACTIVE FORM EDITOR
-      ════════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <main
-        className={`w-full md:w-[38%] lg:w-[38%] h-full bg-white border-r border-[#E7E3F5] flex flex-col shrink-0 overflow-hidden ${
+        className={`w-full md:w-[38%] lg:w-[38%] h-full bg-[#FFFFFF] border-r border-[#E6E1EC] flex flex-col shrink-0 overflow-hidden ${
           mobileTab === "edit" ? "flex" : "hidden md:flex"
         }`}
       >
         {/* Form Header */}
-        <div className="p-4 px-6 border-b border-[#E7E3F5] flex items-center justify-between bg-[#FFFCF7]">
+        <div className="p-4 px-6 border-b border-[#E6E1EC] flex items-center justify-between bg-[#FFFFFF]">
           <div>
             <h2 className="text-base font-bold text-[#171717]">
               {sectionsList.find((s) => s.id === activeSection)?.name || "Section Editor"}
@@ -422,20 +423,20 @@ export function ThreePaneEditor({
             </p>
           </div>
 
-          {/* AI Improve ✨ Button */}
+          {/* AI Improve âœ¨ Button */}
           <button
             type="button"
             onClick={() => onOpenAIImprove(resumeData.summary || "", (txt) => updateSummary(txt))}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EEE9E0] text-[#6941F5] hover:bg-[#6941F5] hover:text-white transition-colors text-xs font-bold border border-[#6941F5]/20 shadow-2xs group cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F5F2] text-[#5F4A8B] hover:bg-[#392A59] hover:text-white transition-colors text-xs font-bold border border-[#5F4A8B]/20 shadow-2xs group cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#6941F5] group-hover:text-white transition-colors" />
-            <span>AI Improve ✨</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#5F4A8B] group-hover:text-white transition-colors" />
+            <span>AI Improve âœ¨</span>
           </button>
         </div>
 
         {/* Scrollable Form Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          {/* ── PERSONAL INFO FORM ── */}
+          {/* â”€â”€ PERSONAL INFO FORM â”€â”€ */}
           {activeSection === "personalInfo" && (
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -445,8 +446,8 @@ export function ThreePaneEditor({
                     type="text"
                     value={resumeData.personalInfo?.fullName || ""}
                     onChange={(e) => updatePersonalInfo({ fullName: e.target.value })}
-                    placeholder="e.g. Alex Morgan"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    placeholder="e.g. Elsa"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
                 <div>
@@ -456,7 +457,7 @@ export function ThreePaneEditor({
                     value={resumeData.personalInfo?.professionalTitle || ""}
                     onChange={(e) => updatePersonalInfo({ professionalTitle: e.target.value })}
                     placeholder="e.g. Senior Software Engineer"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
                 <div>
@@ -466,7 +467,7 @@ export function ThreePaneEditor({
                     value={resumeData.personalInfo?.email || ""}
                     onChange={(e) => updatePersonalInfo({ email: e.target.value })}
                     placeholder="e.g. alex@example.com"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
                 <div>
@@ -476,7 +477,7 @@ export function ThreePaneEditor({
                     value={resumeData.personalInfo?.phone || ""}
                     onChange={(e) => updatePersonalInfo({ phone: e.target.value })}
                     placeholder="e.g. +91 98765 43210"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
                 <div>
@@ -486,7 +487,7 @@ export function ThreePaneEditor({
                     value={resumeData.personalInfo?.location || ""}
                     onChange={(e) => updatePersonalInfo({ location: e.target.value })}
                     placeholder="e.g. Bengaluru, India"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
                 <div>
@@ -496,7 +497,7 @@ export function ThreePaneEditor({
                     value={resumeData.personalInfo?.linkedin || ""}
                     onChange={(e) => updatePersonalInfo({ linkedin: e.target.value })}
                     placeholder="e.g. linkedin.com/in/alex"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
                 <div>
@@ -506,7 +507,7 @@ export function ThreePaneEditor({
                     value={resumeData.personalInfo?.github || ""}
                     onChange={(e) => updatePersonalInfo({ github: e.target.value })}
                     placeholder="e.g. github.com/alex"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
                 <div>
@@ -515,14 +516,14 @@ export function ThreePaneEditor({
                     type="url"
                     value={resumeData.personalInfo?.portfolio || ""}
                     onChange={(e) => updatePersonalInfo({ portfolio: e.target.value })}
-                    placeholder="e.g. alexmorgan.dev"
-                    className="w-full p-2.5 text-xs bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none"
+                    placeholder="e.g. elsa.dev"
+                    className="w-full p-2.5 text-xs bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none"
                   />
                 </div>
               </div>
 
               {/* Photo Upload (Optional, off by default) */}
-              <div className="p-3.5 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] flex items-center justify-between">
+              <div className="p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-[#171717]">Profile Photo (Optional)</div>
                   <div className="text-[11px] text-[#626262]">
@@ -531,7 +532,7 @@ export function ThreePaneEditor({
                 </div>
                 <button
                   type="button"
-                  className="px-3 py-1.5 rounded-lg border border-[#E7E3F5] text-xs font-semibold text-[#626262] hover:bg-black/5 flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg border border-[#E6E1EC] text-xs font-semibold text-[#626262] hover:bg-black/5 flex items-center gap-1.5"
                 >
                   <Camera className="w-3.5 h-3.5" />
                   Upload Photo
@@ -540,7 +541,7 @@ export function ThreePaneEditor({
             </div>
           )}
 
-          {/* ── PROFESSIONAL SUMMARY FORM ── */}
+          {/* â”€â”€ PROFESSIONAL SUMMARY FORM â”€â”€ */}
           {activeSection === "summary" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -550,7 +551,7 @@ export function ThreePaneEditor({
                 <button
                   type="button"
                   onClick={handleGenerate3SummaryVariations}
-                  className="text-xs font-bold text-[#6941F5] hover:underline flex items-center gap-1"
+                  className="text-xs font-bold text-[#5F4A8B] hover:underline flex items-center gap-1"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   Generate 3 variations
@@ -562,21 +563,21 @@ export function ThreePaneEditor({
                 value={resumeData.summary || ""}
                 onChange={(e) => updateSummary(e.target.value)}
                 placeholder="Results-oriented Software Engineer with 4+ years designing high-throughput distributed systems..."
-                className="w-full p-3 text-xs leading-relaxed bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] focus:border-[#6941F5] outline-none resize-none"
+                className="w-full p-3 text-xs leading-relaxed bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] focus:border-[#5F4A8B] outline-none resize-none"
               />
 
               <div className="flex items-center justify-between text-xs text-[#8A8A8A]">
                 <span>
                   <strong>{resumeData.summary?.length || 0}</strong> / 400 characters
                 </span>
-                <span className="text-[#16A34A] font-semibold">ATS Ideal: 180–350 characters</span>
+                <span className="text-[#16A34A] font-semibold">ATS Ideal: 180â€“350 characters</span>
               </div>
 
               {/* 3 Variations Popup */}
               {showSummaryVariations && (
-                <div className="p-4 rounded-xl bg-[#EEE9E0]/60 border border-[#6941F5]/20 space-y-3">
+                <div className="p-4 rounded-xl bg-[#F7F5F2]/60 border border-[#5F4A8B]/20 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#6941F5]">AI Generated Variations</span>
+                    <span className="text-xs font-bold text-[#5F4A8B]">AI Generated Variations</span>
                     <button
                       type="button"
                       onClick={() => setShowSummaryVariations(false)}
@@ -586,7 +587,7 @@ export function ThreePaneEditor({
                     </button>
                   </div>
                   {summaryVariations.map((v, i) => (
-                    <div key={i} className="p-3 bg-white rounded-lg border border-[#E7E3F5] space-y-2">
+                    <div key={i} className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] space-y-2">
                       <p className="text-xs text-[#171717] leading-relaxed">{v}</p>
                       <button
                         type="button"
@@ -594,9 +595,9 @@ export function ThreePaneEditor({
                           updateSummary(v);
                           setShowSummaryVariations(false);
                         }}
-                        className="text-[11px] font-bold text-[#6941F5] hover:underline"
+                        className="text-[11px] font-bold text-[#5F4A8B] hover:underline"
                       >
-                        Use this variation →
+                        Use this variation â†’
                       </button>
                     </div>
                   ))}
@@ -605,7 +606,7 @@ export function ThreePaneEditor({
             </div>
           )}
 
-          {/* ── WORK EXPERIENCE FORM ── */}
+          {/* â”€â”€ WORK EXPERIENCE FORM â”€â”€ */}
           {activeSection === "experience" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -627,7 +628,7 @@ export function ThreePaneEditor({
                     };
                     updateExperience([newExp, ...(resumeData.experience || [])]);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Position
@@ -638,7 +639,7 @@ export function ThreePaneEditor({
               {(resumeData.experience || []).map((exp, expIdx) => (
                 <div
                   key={exp.id || expIdx}
-                  className="p-4 rounded-2xl border border-[#E7E3F5] bg-[#FFFCF7] space-y-3"
+                  className="p-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#171717]">
@@ -667,7 +668,7 @@ export function ThreePaneEditor({
                         updateExperience(copy);
                       }}
                       placeholder="Company Name"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -678,7 +679,7 @@ export function ThreePaneEditor({
                         updateExperience(copy);
                       }}
                       placeholder="Job Title"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -689,7 +690,7 @@ export function ThreePaneEditor({
                         updateExperience(copy);
                       }}
                       placeholder="Location (e.g. Bengaluru, India)"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <div className="flex gap-2">
                       <input
@@ -701,7 +702,7 @@ export function ThreePaneEditor({
                           updateExperience(copy);
                         }}
                         placeholder="Start Date (e.g. 2022)"
-                        className="w-1/2 p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                        className="w-1/2 p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                       />
                       <input
                         type="text"
@@ -713,28 +714,28 @@ export function ThreePaneEditor({
                           updateExperience(copy);
                         }}
                         placeholder="End Date"
-                        className="w-1/2 p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none disabled:bg-[#EAE5E3]"
+                        className="w-1/2 p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none disabled:bg-[#EAE5E3]"
                       />
                     </div>
                   </div>
 
                   {/* Currently working here checkbox */}
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-[#626262]">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(exp.current)}
-                      onChange={(e) => {
-                        const copy = [...(resumeData.experience || [])];
-                        copy[expIdx] = { ...copy[expIdx], current: e.target.checked };
-                        updateExperience(copy);
-                      }}
-                      className="rounded text-[#6941F5]"
-                    />
-                    <span>I currently work in this role</span>
-                  </label>
+                  <Checkbox
+                    checked={Boolean(exp.current)}
+                    onChange={(e) => {
+                      const copy = [...(resumeData.experience || [])];
+                      copy[expIdx] = { ...copy[expIdx], current: e.target.checked };
+                      updateExperience(copy);
+                    }}
+                    label={
+                      <span className="text-xs font-normal text-[#626262]">
+                        I currently work in this role
+                      </span>
+                    }
+                  />
 
                   {/* Bullets with STAR Rewrite */}
-                  <div className="space-y-2 pt-2 border-t border-[#E7E3F5]">
+                  <div className="space-y-2 pt-2 border-t border-[#E6E1EC]">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-[#626262]">Bullet Points (STAR Method)</span>
                       <button
@@ -747,7 +748,7 @@ export function ThreePaneEditor({
                           };
                           updateExperience(copy);
                         }}
-                        className="text-[11px] font-bold text-[#6941F5] hover:underline"
+                        className="text-[11px] font-bold text-[#5F4A8B] hover:underline"
                       >
                         + Add Bullet
                       </button>
@@ -767,7 +768,7 @@ export function ThreePaneEditor({
                               updateExperience(copy);
                             }}
                             placeholder="e.g. Engineered distributed cache layer reducing 95th percentile database queries by 40%..."
-                            className="flex-1 p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                            className="flex-1 p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                           />
                           <div className="flex flex-col gap-1">
                             <button
@@ -781,10 +782,10 @@ export function ThreePaneEditor({
                                   updateExperience(copy);
                                 });
                               }}
-                              className="px-2 py-1 rounded bg-[#EEE9E0] text-[#6941F5] text-[10px] font-bold hover:bg-[#6941F5] hover:text-white transition-colors"
+                              className="px-2 py-1 rounded bg-[#F7F5F2] text-[#5F4A8B] text-[10px] font-bold hover:bg-[#392A59] hover:text-white transition-colors"
                               title="Rewrite bullet with Situation-Task-Action-Result format"
                             >
-                              STAR ✨
+                              STAR âœ¨
                             </button>
                             <button
                               type="button"
@@ -812,7 +813,7 @@ export function ThreePaneEditor({
             </div>
           )}
 
-          {/* ── EDUCATION FORM ── */}
+          {/* â”€â”€ EDUCATION FORM â”€â”€ */}
           {activeSection === "education" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -834,7 +835,7 @@ export function ThreePaneEditor({
                     };
                     updateEducation([newEdu, ...(resumeData.education || [])]);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Degree
@@ -842,7 +843,7 @@ export function ThreePaneEditor({
               </div>
 
               {(resumeData.education || []).map((edu, eduIdx) => (
-                <div key={edu.id || eduIdx} className="p-4 rounded-2xl border border-[#E7E3F5] bg-[#FFFCF7] space-y-3">
+                <div key={edu.id || eduIdx} className="p-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       type="text"
@@ -853,7 +854,7 @@ export function ThreePaneEditor({
                         updateEducation(copy);
                       }}
                       placeholder="College / University"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -864,7 +865,7 @@ export function ThreePaneEditor({
                         updateEducation(copy);
                       }}
                       placeholder="Degree (e.g. B.Tech / B.S.)"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -875,7 +876,7 @@ export function ThreePaneEditor({
                         updateEducation(copy);
                       }}
                       placeholder="Branch / Major (e.g. Computer Science)"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -886,7 +887,7 @@ export function ThreePaneEditor({
                         updateEducation(copy);
                       }}
                       placeholder="CGPA / Percentage (e.g. 8.8 / 10)"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -897,7 +898,7 @@ export function ThreePaneEditor({
                         updateEducation(copy);
                       }}
                       placeholder="Start Year (e.g. 2018)"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -908,7 +909,7 @@ export function ThreePaneEditor({
                         updateEducation(copy);
                       }}
                       placeholder="Graduation Year (e.g. 2022)"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                   </div>
                 </div>
@@ -916,7 +917,7 @@ export function ThreePaneEditor({
             </div>
           )}
 
-          {/* ── PROJECTS FORM ── */}
+          {/* â”€â”€ PROJECTS FORM â”€â”€ */}
           {activeSection === "projects" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -936,7 +937,7 @@ export function ThreePaneEditor({
                     };
                     updateProjects([newProj, ...(resumeData.projects || [])]);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Project
@@ -944,7 +945,7 @@ export function ThreePaneEditor({
               </div>
 
               {(resumeData.projects || []).map((proj, projIdx) => (
-                <div key={proj.id || projIdx} className="p-4 rounded-2xl border border-[#E7E3F5] bg-[#FFFCF7] space-y-3">
+                <div key={proj.id || projIdx} className="p-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       type="text"
@@ -955,7 +956,7 @@ export function ThreePaneEditor({
                         updateProjects(copy);
                       }}
                       placeholder="Project Name"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -966,7 +967,7 @@ export function ThreePaneEditor({
                         updateProjects(copy);
                       }}
                       placeholder="Live URL / GitHub Link"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                   </div>
                   <textarea
@@ -978,14 +979,14 @@ export function ThreePaneEditor({
                       updateProjects(copy);
                     }}
                     placeholder="Short description of what the project solves..."
-                    className="w-full p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none resize-none"
+                    className="w-full p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none resize-none"
                   />
                 </div>
               ))}
             </div>
           )}
 
-          {/* ── SKILLS FORM ── */}
+          {/* â”€â”€ SKILLS FORM â”€â”€ */}
           {activeSection === "skills" && (
             <div className="space-y-4">
               <div className="text-xs font-bold text-[#626262] uppercase tracking-wider">
@@ -1000,7 +1001,7 @@ export function ThreePaneEditor({
                     : [];
 
                 return (
-                  <div key={catKey} className="p-3 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] space-y-2">
+                  <div key={catKey} className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-2">
                     <div className="flex items-center justify-between text-xs font-bold capitalize text-[#171717]">
                       <span>{catKey}</span>
                       <span className="text-[10px] text-[#8A8A8A]">{currentList.length} skills</span>
@@ -1010,7 +1011,7 @@ export function ThreePaneEditor({
                       {currentList.map((skill, sIdx) => (
                         <span
                           key={sIdx}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-[#E7E3F5] text-[#171717]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#E6E1EC] text-[#171717]"
                         >
                           {skill}
                           <button
@@ -1021,7 +1022,7 @@ export function ThreePaneEditor({
                             }}
                             className="text-[#8A8A8A] hover:text-[#DC2626]"
                           >
-                            ×
+                            Ã—
                           </button>
                         </span>
                       ))}
@@ -1038,7 +1039,7 @@ export function ThreePaneEditor({
                             e.currentTarget.value = "";
                           }
                         }}
-                        className="px-2 py-0.5 text-xs bg-white rounded-md border border-dashed border-[#E7E3F5] outline-none w-28"
+                        className="px-2 py-0.5 text-xs bg-[#FFFFFF] rounded-md border border-dashed border-[#E6E1EC] outline-none w-28"
                       />
                     </div>
                   </div>
@@ -1047,7 +1048,7 @@ export function ThreePaneEditor({
             </div>
           )}
 
-          {/* ── CERTIFICATIONS FORM ── */}
+          {/* â”€â”€ CERTIFICATIONS FORM â”€â”€ */}
           {activeSection === "certifications" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -1066,7 +1067,7 @@ export function ThreePaneEditor({
                     };
                     updateCertifications([newCert, ...(resumeData.certifications || [])]);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Certification
@@ -1074,7 +1075,7 @@ export function ThreePaneEditor({
               </div>
 
               {(resumeData.certifications || []).map((cert, cIdx) => (
-                <div key={cert.id || cIdx} className="p-3.5 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] space-y-2">
+                <div key={cert.id || cIdx} className="p-3.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-2">
                   <div className="grid grid-cols-2 gap-2.5">
                     <input
                       type="text"
@@ -1085,7 +1086,7 @@ export function ThreePaneEditor({
                         updateCertifications(copy);
                       }}
                       placeholder="Certification Name"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                     <input
                       type="text"
@@ -1096,7 +1097,7 @@ export function ThreePaneEditor({
                         updateCertifications(copy);
                       }}
                       placeholder="Issuing Organization"
-                      className="p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                   </div>
                 </div>
@@ -1104,7 +1105,7 @@ export function ThreePaneEditor({
             </div>
           )}
 
-          {/* ── ACHIEVEMENTS & LANGUAGES ── */}
+          {/* â”€â”€ ACHIEVEMENTS & LANGUAGES â”€â”€ */}
           {activeSection === "achievements" && (
             <div className="space-y-3">
               <div className="text-xs font-bold text-[#626262] uppercase tracking-wider">
@@ -1114,7 +1115,7 @@ export function ThreePaneEditor({
                 const titleVal = typeof ach === "string" ? ach : ach?.title || "";
                 const descVal = typeof ach === "string" ? "" : ach?.description || "";
                 return (
-                  <div key={typeof ach === "string" ? aIdx : ach.id || aIdx} className="p-3 bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] space-y-2">
+                  <div key={typeof ach === "string" ? aIdx : ach.id || aIdx} className="p-3 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] space-y-2">
                     <div className="flex gap-2">
                       <input
                         type="text"
@@ -1130,7 +1131,7 @@ export function ThreePaneEditor({
                           updateAchievements(copy);
                         }}
                         placeholder="Achievement Title (e.g. 1st Place - National Hackathon)"
-                        className="flex-1 p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none font-semibold"
+                        className="flex-1 p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none font-semibold"
                       />
                       <button
                         type="button"
@@ -1157,7 +1158,7 @@ export function ThreePaneEditor({
                         updateAchievements(copy);
                       }}
                       placeholder="Short description of the impact or recognition..."
-                      className="w-full p-2 text-xs bg-white rounded-lg border border-[#E7E3F5] outline-none"
+                      className="w-full p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                     />
                   </div>
                 );
@@ -1175,7 +1176,7 @@ export function ThreePaneEditor({
                     },
                   ])
                 }
-                className="text-xs font-bold text-[#6941F5] hover:underline"
+                className="text-xs font-bold text-[#5F4A8B] hover:underline"
               >
                 + Add Achievement
               </button>
@@ -1198,7 +1199,7 @@ export function ThreePaneEditor({
                       updateLanguages(copy);
                     }}
                     placeholder="e.g. English (Fluent), Tamil (Native)"
-                    className="flex-1 p-2 text-xs bg-[#FFFCF7] rounded-lg border border-[#E7E3F5] outline-none"
+                    className="flex-1 p-2 text-xs bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] outline-none"
                   />
                   <button
                     type="button"
@@ -1215,7 +1216,7 @@ export function ThreePaneEditor({
               <button
                 type="button"
                 onClick={() => updateLanguages([...(resumeData.languages || []), ""])}
-                className="text-xs font-bold text-[#6941F5] hover:underline"
+                className="text-xs font-bold text-[#5F4A8B] hover:underline"
               >
                 + Add Language
               </button>
@@ -1223,13 +1224,13 @@ export function ThreePaneEditor({
           )}
         </div>
 
-        {/* ── FOOTER: PREVIOUS | NEXT BUTTONS ── */}
-        <div className="p-3.5 px-6 border-t border-[#E7E3F5] bg-[#FFFCF7] flex items-center justify-between">
+        {/* â”€â”€ FOOTER: PREVIOUS | NEXT BUTTONS â”€â”€ */}
+        <div className="p-3.5 px-6 border-t border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between">
           <button
             type="button"
             onClick={handlePrevSection}
             disabled={currentSectionIndex === 0}
-            className="px-3.5 py-1.5 rounded-lg border border-[#E7E3F5] text-xs font-semibold text-[#626262] hover:bg-black/5 disabled:opacity-30 transition-colors flex items-center gap-1"
+            className="px-3.5 py-1.5 rounded-lg border border-[#E6E1EC] text-xs font-semibold text-[#626262] hover:bg-black/5 disabled:opacity-30 transition-colors flex items-center gap-1"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             Previous Section
@@ -1243,7 +1244,7 @@ export function ThreePaneEditor({
             type="button"
             onClick={handleNextSection}
             disabled={currentSectionIndex === sectionsList.length - 1}
-            className="px-3.5 py-1.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold disabled:opacity-30 transition-colors flex items-center gap-1 shadow-2xs"
+            className="px-3.5 py-1.5 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold disabled:opacity-30 transition-colors flex items-center gap-1 shadow-2xs"
           >
             Next Section
             <ChevronRight className="w-3.5 h-3.5" />
@@ -1251,11 +1252,11 @@ export function ThreePaneEditor({
         </div>
       </main>
 
-      {/* ════════════════════════════════════════════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           4. RIGHT PANE (40%): LIVE A4 PREVIEW
-      ════════════════════════════════════════════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
       <section
-        className={`w-full md:w-[40%] lg:w-[40%] h-full bg-[#F3F1F0] flex flex-col relative shrink-0 overflow-hidden ${
+        className={`w-full md:w-[40%] lg:w-[40%] h-full bg-[#E8DFF0] flex flex-col relative shrink-0 overflow-hidden ${
           mobileTab === "preview" ? "flex" : "hidden md:flex"
         }`}
       >
@@ -1279,10 +1280,10 @@ export function ThreePaneEditor({
         )}
 
         {/* Live Canvas Toolbar */}
-        <div className="p-2.5 border-b border-[#E7E3F5] bg-white/80 backdrop-blur-xs flex items-center justify-between px-4 shrink-0">
+        <div className="p-2.5 border-b border-[#E6E1EC] bg-[#FFFFFF]/80  flex items-center justify-between px-4 shrink-0">
           <div className="flex items-center gap-1 text-xs text-[#626262]">
             <span>Live A4 Preview</span>
-            <span className="text-[#E7E3F5]">•</span>
+            <span className="text-[#E6E1EC]">â€¢</span>
             <span className="text-[11px] font-mono">{Math.round(zoomScale * 100)}%</span>
           </div>
 
@@ -1317,6 +1318,7 @@ export function ThreePaneEditor({
         <div className="flex-1 overflow-auto p-4 flex flex-col items-center">
           <div
             id="hirevix-live-a4-preview-doc"
+            data-resume-paper="true"
             onClick={(e) => {
               // Click any section in the preview -> jumps to its form
               const target = e.target as HTMLElement;
@@ -1334,7 +1336,7 @@ export function ThreePaneEditor({
               transformOrigin: "top center",
               width: "794px",
             }}
-            className="bg-white shadow-xl rounded-lg border border-[#E7E3F5] transition-transform duration-100 ease-out cursor-pointer hover:ring-2 hover:ring-[#6941F5]/20 select-text"
+            className="hirevix-paper-preserve bg-[#FFFFFF] shadow-[0_18px_42px_-12px_rgba(49, 71, 58,0.18)] rounded-lg border border-[#E6E1EC] transition-transform duration-100 ease-out cursor-pointer hover:ring-2 hover:ring-[#49376F]/40 select-text"
           >
             <ResumeTemplateRenderer
               data={debouncedData}

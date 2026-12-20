@@ -82,31 +82,31 @@ export function CareerRadarVisualizer({
   };
 
   return (
-    <section className="bg-white rounded-[12px] border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_3px_rgba(34,26,28,0.04)] space-y-6">
+    <section className="bg-[#FFFFFF] rounded-[12px] border border-[#E6E1EC] p-6 sm:p-8 shadow-[0_1px_3px_rgba(34,26,28,0.04)] space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#17143F] mb-1">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#28252D] mb-1">
             <Compass size={13} />
             <span>Interactive Proximity Map</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#111827] tracking-tight m-0">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#28252D] tracking-tight m-0">
             Career Direction Opportunity Radar
           </h2>
-          <p className="text-xs text-[#6B7280] mt-1 m-0">
+          <p className="text-xs text-[#7E778B] mt-1 m-0">
             Concentric rings indicate career distance and compatibility relative to your verified profile.
           </p>
         </div>
 
         {/* Ring Proximity Legend */}
-        <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#6B7280]">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#7E778B]">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />
             <span>Inner: Best-Fit (85%+)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#6941F5]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#5F4A8B]" />
             <span>2nd: Strong Alt (75-84%)</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -123,7 +123,7 @@ export function CareerRadarVisualizer({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
         {/* Left: SVG Radar Canvas */}
-        <div className="lg:col-span-7 flex flex-col items-center justify-center relative bg-[#F4F6F9] rounded-[12px] border border-[#E5E7EB] p-4 sm:p-8 overflow-hidden min-h-[460px]">
+        <div className="lg:col-span-7 flex flex-col items-center justify-center relative bg-[#F7F5F2] rounded-[12px] border border-[#E6E1EC] p-4 sm:p-8 overflow-hidden min-h-[460px]">
           
           <svg
             viewBox={`0 0 ${svgSize} ${svgSize}`}
@@ -137,7 +137,7 @@ export function CareerRadarVisualizer({
                 cy={center}
                 r={dist * maxRadius}
                 fill="none"
-                stroke={i === 0 ? "#111827" : i === 1 ? "#102844" : i === 2 ? "#B39A72" : "#E5E7EB"}
+                stroke={i === 0 ? "#111827" : i === 1 ? "#000000" : i === 2 ? "#B39A72" : "#E5E7EB"}
                 strokeWidth={i === 0 ? "1.5" : "1"}
                 strokeDasharray={i === 3 ? "4 4" : undefined}
                 opacity={i === 0 ? 0.35 : i === 1 ? 0.25 : i === 2 ? 0.35 : 0.6}
@@ -178,7 +178,7 @@ export function CareerRadarVisualizer({
                 cy={center}
                 r={32}
                 fill="none"
-                stroke="#102844"
+                stroke="#000000"
                 strokeWidth="1.5"
                 opacity="0.3"
                 className="animate-ping"
@@ -205,7 +205,7 @@ export function CareerRadarVisualizer({
                 node.ring === "INNER"
                   ? "#111827"
                   : node.ring === "SECOND"
-                  ? "#102844"
+                  ? "#000000"
                   : node.ring === "THIRD"
                   ? "#B39A72"
                   : "#6B7280";
@@ -277,7 +277,7 @@ export function CareerRadarVisualizer({
             })}
           </svg>
 
-          <div className="text-[11px] text-[#6B7280] text-center mt-2 font-medium">
+          <div className="text-[11px] text-[#7E778B] text-center mt-2 font-medium">
             Select any career node to inspect alignment analysis and required skills.
           </div>
         </div>
@@ -294,47 +294,47 @@ export function CareerRadarVisualizer({
             const p = activeNodeData.path;
 
             return (
-              <div className="p-6 rounded-[12px] bg-white border border-[#E5E7EB] shadow-[0_1px_3px_rgba(34,26,28,0.04)] space-y-5">
+              <div className="p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-[0_1px_3px_rgba(34,26,28,0.04)] space-y-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="px-2.5 py-0.5 rounded-[4px] bg-[#F4F7FC] text-[#111827] border border-[#E5E7EB] text-[10px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-[4px] bg-[#F4F7FC] text-[#28252D] border border-[#E6E1EC] text-[10px] font-medium">
                       {activeNodeData.ring === "INNER" ? "Primary Best Fit" : `${activeNodeData.ring} Proximity`}
                     </span>
-                    <h3 className="text-xl font-serif font-bold text-[#111827] mt-2 m-0 leading-tight">
+                    <h3 className="text-xl font-serif font-bold text-[#28252D] mt-2 m-0 leading-tight">
                       {p.title}
                     </h3>
-                    <p className="text-xs text-[#6B7280] mt-1 m-0">
-                      Domain: <strong className="text-[#111827] font-medium">{p.domain}</strong>
+                    <p className="text-xs text-[#7E778B] mt-1 m-0">
+                      Domain: <strong className="text-[#28252D] font-medium">{p.domain}</strong>
                     </p>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="text-3xl font-serif font-medium text-[#111827]">{p.matchScore}%</div>
-                    <div className="text-[10px] font-medium text-[#6B7280]">Career Fit</div>
+                    <div className="text-3xl font-serif font-medium text-[#28252D]">{p.matchScore}%</div>
+                    <div className="text-[10px] font-medium text-[#7E778B]">Career Fit</div>
                   </div>
                 </div>
 
-                <div className="space-y-1.5 p-3.5 rounded-[6px] bg-[#F4F6F9] border border-[#E5E7EB] text-xs">
-                  <div className="font-medium text-[#111827] flex items-center gap-1.5">
-                    <Award size={13} className="text-[#17143F]" />
+                <div className="space-y-1.5 p-3.5 rounded-[6px] bg-[#F7F5F2] border border-[#E6E1EC] text-xs">
+                  <div className="font-medium text-[#28252D] flex items-center gap-1.5">
+                    <Award size={13} className="text-[#28252D]" />
                     <span>Evidence-Backed Fit Rationale:</span>
                   </div>
-                  <p className="text-[#6B7280] leading-relaxed m-0 mt-1 text-[11.5px]">
+                  <p className="text-[#7E778B] leading-relaxed m-0 mt-1 text-[11.5px]">
                     {p.whyItMatches[0] || "Strong synergy with your core competencies and verified coursework."}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 rounded-[6px] bg-[#F4F6F9] border border-[#E5E7EB] space-y-1">
+                  <div className="p-3 rounded-[6px] bg-[#F7F5F2] border border-[#E6E1EC] space-y-1">
                     <span className="text-[10px] font-medium text-[#3F6B4A]">Verified Skills:</span>
-                    <div className="text-xs font-medium text-[#111827] truncate">
+                    <div className="text-xs font-medium text-[#28252D] truncate">
                       {p.skillsYouHave.slice(0, 3).join(", ")}
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-[6px] bg-[#F4F6F9] border border-[#E5E7EB] space-y-1">
+                  <div className="p-3 rounded-[6px] bg-[#F7F5F2] border border-[#E6E1EC] space-y-1">
                     <span className="text-[10px] font-medium text-[#B39A72]">Priority Gap:</span>
-                    <div className="text-xs font-medium text-[#111827] truncate">
+                    <div className="text-xs font-medium text-[#28252D] truncate">
                       {p.skillsToDevelop[0]?.name || "Specialized Frameworks"}
                     </div>
                   </div>
@@ -345,7 +345,7 @@ export function CareerRadarVisualizer({
                   <button
                     type="button"
                     onClick={() => onInspectPath(p)}
-                    className="flex-1 py-2.5 rounded-[6px] bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-medium transition-colors flex items-center justify-center gap-1.5 shadow-xs border-none cursor-pointer"
+                    className="flex-1 py-2.5 rounded-[6px] bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-medium transition-colors flex items-center justify-center gap-1.5 shadow-xs border-none cursor-pointer"
                   >
                     <span>Open Career Intelligence</span>
                   </button>
@@ -353,9 +353,9 @@ export function CareerRadarVisualizer({
                   <button
                     type="button"
                     onClick={() => onSelectPath(p)}
-                    className="px-3.5 py-2.5 rounded-[6px] bg-white hover:bg-[#F4F6F9] border border-[#E5E7EB] text-[#111827] text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-2.5 rounded-[6px] bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
                   >
-                    <Target size={13} className="text-[#17143F]" />
+                    <Target size={13} className="text-[#28252D]" />
                     <span>Set Focus</span>
                   </button>
                 </div>

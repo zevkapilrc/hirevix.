@@ -1,204 +1,179 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Calendar, CheckCircle2, Circle, Clock, ArrowRight,
-  TrendingUp, Sparkles, Award, Zap, Play, Briefcase
-} from "lucide-react";
+import { CheckCircle2, Circle, Clock, ArrowRight } from "lucide-react";
+import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
+import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
+import { useLearningStore } from "@/src/modules/learning/store/useLearningStore";
+import { useSavedJobsStore } from "@/src/store/useSavedJobsStore";
+import { VisualizationCard, ChartHeader } from "@/src/components/visualizations";
 
 interface Milestone {
   id: string;
   stage: string;
   title: string;
-  timeframe: string;
-  status: "Completed" | "Current" | "Upcoming";
+  status: "Completed" | "In Progress" | "Pending";
   description: string;
-  xp: number;
+  href: string;
+  cta: string;
 }
 
-const MILESTONES: Milestone[] = [
-  {
-    id: "m1",
-    stage: "Today",
-    title: "Resume Analyzed",
-    timeframe: "Completed",
-    status: "Completed",
-    description: "Initial profile scans completed, baseline ATS score verified at 78%.",
-    xp: 100
-  },
-  {
-    id: "m2",
-    stage: "Skill Upgrade",
-    title: "TypeScript & Next.js Basics",
-    timeframe: "Completed",
-    status: "Completed",
-    description: "Successfully mastered advanced TypeScript patterns and Next.js App Router.",
-    xp: 250
-  },
-  {
-    id: "m3",
-    stage: "Certification",
-    title: "AWS Certified Developer",
-    timeframe: "Current",
-    status: "Current",
-    description: "Presently going through cloud developer fundamentals preparation (65% done).",
-    xp: 800
-  },
-  {
-    id: "m4",
-    stage: "Project",
-    title: "Build Dockerized Microservice",
-    timeframe: "Next Week",
-    status: "Upcoming",
-    description: "Assemble a multi-tier modular container infrastructure featuring Redis cache layer.",
-    xp: 450
-  },
-  {
-    id: "m5",
-    stage: "Interview",
-    title: "Stripe Technical Screen",
-    timeframe: "In 2 Weeks",
-    status: "Upcoming",
-    description: "Practice behavioral scenarios and system design rate limiting structures.",
-    xp: 600
-  },
-  {
-    id: "m6",
-    stage: "Offer",
-    title: "Backend Engineer Offer",
-    timeframe: "Target: 1 Month",
-    status: "Upcoming",
-    description: "Secure targeted role position offering ₹18-24L base salary package.",
-    xp: 1000
-  },
-  {
-    id: "m7",
-    stage: "Promotion",
-    title: "Senior Backend Developer",
-    timeframe: "Target: 1 Year",
-    status: "Upcoming",
-    description: "Continuous deployment growth to lead architect and technical design ownership.",
-    xp: 2000
-  }
-];
-
 export function CareerTimeline() {
-  const [selectedMilestone, setSelectedMilestone] = useState<Milestone | null>(MILESTONES[2]);
+  const profile = useCareerProfileStore((s) => s.profile);
+  const analysisResult = useResumeAIStore((s) => s.analysisResult);
+  const completedModuleIds = useLearningStore((s) => s.completedModuleIds) || [];
+  const savedJobsMap = useSavedJobsStore((s) => s.savedJobs) || {};
+
+  const targetRole =
+    profile?.targetRoles?.[0] || profile?.currentRole || "Target Role";
+  const hasSkills = Array.isArray(profile?.skills) && profile.skills.length >= 3;
+  const atsScore =
+    typeof analysisResult?.atsScore === "number"
+      ? analysisResult.atsScore
+      : typeof analysisResult?.overallScore === "number"
+      ? analysisResult.overallScore
+      : null;
+  const savedJobsCount = Object.keys(savedJobsMap).length;
+  const interviewDone = typeof profile?.interviewPrep?.readinessScore === "number";
+
+  const milestones: Milestone[] = useMemo(
+    () => [
+      {
+        id: "profile",
+        stage: "Step 01 · Foundation",
+        title: "Master Profile & Skills Recorded",
+        status: hasSkills ? "Completed" : "In Progress",
+        description: hasSkills
+          ? `${profile?.skills?.length || 0} skills captured for ${targetRole}.`
+          : "Add your target role, skills, and education in Profile Settings.",
+        href: "/profile",
+        cta: "Open Profile",
+      },
+      {
+        id: "resume",
+        stage: "Step 02 · ATS Baseline",
+        title: "Deterministic Resume Audit",
+        status: atsScore !== null ? (atsScore >= 75 ? "Completed" : "In Progress") : "Pending",
+        description:
+          atsScore !== null
+            ? `Latest recorded ATS score is ${atsScore}/100.`
+            : "Upload a resume to run the 28-point deterministic audit.",
+        href: "/resume/analyze",
+        cta: "Open Analyzer",
+      },
+      {
+        id: "learning",
+        stage: "Step 03 · Skill Building",
+        title: "Roadmap & Module Completion",
+        status:
+          completedModuleIds.length >= 3
+            ? "Completed"
+            : completedModuleIds.length > 0
+            ? "In Progress"
+            : "Pending",
+        description: `${completedModuleIds.length} learning modules marked complete.`,
+        href: "/learning",
+        cta: "Open Learning",
+      },
+      {
+        id: "interview",
+        stage: "Step 04 · Readiness",
+        title: "Mock Interview Evaluation",
+        status: interviewDone ? "Completed" : "Pending",
+        description: interviewDone
+          ? `Recorded readiness score: ${profile?.interviewPrep?.readinessScore}%.`
+          : "Complete a technical or behavioral practice loop.",
+        href: "/interview/mock",
+        cta: "Start Practice",
+      },
+      {
+        id: "jobs",
+        stage: "Step 05 · Pipeline",
+        title: "Targeted Role Applications",
+        status: savedJobsCount > 0 ? "In Progress" : "Pending",
+        description:
+          savedJobsCount > 0
+            ? `${savedJobsCount} roles tracked in your job pipeline.`
+            : "Save and track matching jobs to monitor applications.",
+        href: "/jobs",
+        cta: "Explore Jobs",
+      },
+    ],
+    [hasSkills, profile, targetRole, atsScore, completedModuleIds.length, interviewDone, savedJobsCount]
+  );
+
+  const [selectedId, setSelectedId] = useState<string>("resume");
+  const selected = milestones.find((m) => m.id === selectedId) || milestones[0];
+  const completedCount = milestones.filter((m) => m.status === "Completed").length;
 
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-[#0A0A12] p-5 space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-[12px] font-bold text-white/70 uppercase tracking-wider">Career Timeline</h3>
-          <p className="text-[10px] text-white/35 mt-0.5">Your interactive path to success</p>
-        </div>
-        <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-          On Track
-        </span>
-      </div>
+    <VisualizationCard ariaLabel="Career Progress Timeline">
+      <ChartHeader
+        eyebrow="VERIFIED MILESTONES"
+        title="Career Progression Timeline"
+        subtitle={`${completedCount} of ${milestones.length} operating stages completed for ${targetRole}.`}
+        provenance="Verified Evidence"
+      />
 
-      {/* Timeline nodes */}
-      <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-4 pt-2">
-        {MILESTONES.map((stone, idx, arr) => {
-          const isSelected = selectedMilestone?.id === stone.id;
-          const isCompleted = stone.status === "Completed";
-          const isCurrent = stone.status === "Current";
-
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        {milestones.map((m) => {
+          const isSelected = m.id === selected.id;
           return (
-            <React.Fragment key={stone.id}>
-              {/* Node */}
-              <div className="flex flex-col items-center gap-1.5 shrink-0">
-                <motion.button
-                  onClick={() => setSelectedMilestone(stone)}
-                  whileHover={{ scale: 1.1 }}
-                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
-                    isSelected
-                      ? "border-[#7C3AED] bg-[#7C3AED]/20 shadow-[0_0_12px_rgba(124,58,237,0.4)]"
-                      : isCompleted
-                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                      : isCurrent
-                      ? "bg-cyan-500/10 border-cyan-500/30 text-cyan-400"
-                      : "bg-white/[0.02] border-white/[0.08] text-white/30"
-                  }`}
-                >
-                  {isCompleted ? (
-                    <CheckCircle2 size={15} />
-                  ) : (
-                    <span className="text-[10px] font-black">{idx + 1}</span>
-                  )}
-                </motion.button>
-                <div className="text-center">
-                  <span className={`text-[9px] font-bold block leading-none ${
-                    isSelected ? "text-white" : "text-white/40"
-                  }`}>
-                    {stone.stage}
-                  </span>
-                  <span className="text-[8px] text-white/20 mt-0.5 block">{stone.timeframe}</span>
-                </div>
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setSelectedId(m.id)}
+              className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer space-y-2 ${
+                isSelected
+                  ? "bg-[#ECF4F1]/60 border-[#5F4A8B]"
+                  : "bg-[#FFFFFF] border-[#E5EEEC] hover:border-[#E6E1EC]"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="type-tech-label font-mono text-[10px] text-[#7E778B]">
+                  {m.stage}
+                </span>
+                {m.status === "Completed" ? (
+                  <CheckCircle2 size={14} className="text-[#5F4A8B] shrink-0" />
+                ) : m.status === "In Progress" ? (
+                  <Clock size={14} className="text-[#B45309] shrink-0" />
+                ) : (
+                  <Circle size={14} className="text-[#8CA096] shrink-0" />
+                )}
               </div>
-
-              {/* Line connector */}
-              {idx < arr.length - 1 && (
-                <div className={`flex-1 h-0.5 rounded-full min-w-[24px] shrink-0 ${
-                  isCompleted ? "bg-emerald-500/30" : "bg-white/[0.05]"
-                }`} />
-              )}
-            </React.Fragment>
+              <div className="font-heading text-xs font-semibold text-[#28252D] leading-snug">
+                {m.title}
+              </div>
+              <span
+                className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+                  m.status === "Completed"
+                    ? "bg-[#ECF4F1] border-[#C5DBD2] text-[#5F4A8B]"
+                    : m.status === "In Progress"
+                    ? "bg-[#FEF7EC] border-[#F3D9B1] text-[#B45309]"
+                    : "bg-[#F7FAF9] border-[#E6E1EC] text-[#7E778B]"
+                }`}
+              >
+                {m.status}
+              </span>
+            </button>
           );
         })}
       </div>
 
-      {/* Detailed Milestone Panel */}
-      <AnimatePresence mode="wait">
-        {selectedMilestone && (
-          <motion.div
-            key={selectedMilestone.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="rounded-xl bg-white/[0.02] border border-white/[0.05] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
-          >
-            <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-[9px] font-mono uppercase tracking-wider text-white/30">
-                  {selectedMilestone.stage}
-                </span>
-                <span className="text-[9px] font-mono text-[#C9A96E]">+{selectedMilestone.xp} XP</span>
-              </div>
-              <h4 className="text-[13px] font-bold text-white leading-snug">{selectedMilestone.title}</h4>
-              <p className="text-[11.5px] text-white/45 mt-1 leading-relaxed max-w-xl">{selectedMilestone.description}</p>
-            </div>
-
-            <div className="shrink-0 flex items-center gap-2">
-              {selectedMilestone.status === "Current" && (
-                <Link
-                  href={selectedMilestone.stage === "Interview" ? "/interview" : "/learning-roadmap"}
-                  className="no-underline"
-                >
-                  <button
-                    type="button"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer border-none shadow-xs"
-                  >
-                    <Play size={11} /> Continue prep
-                  </button>
-                </Link>
-              )}
-              {selectedMilestone.status === "Upcoming" && (
-                <span className="text-[10px] font-bold text-white/35 bg-white/[0.04] border border-white/[0.07] px-3 py-1.5 rounded-xl">
-                  Locked
-                </span>
-              )}
-              {selectedMilestone.status === "Completed" && (
-                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-xl">
-                  Verified
-                </span>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+      <div className="mt-4 p-4 rounded-xl bg-[#F7FAF9] border border-[#E5EEEC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="text-xs text-[#575163]">
+          <strong className="font-semibold text-[#28252D]">{selected.title}:</strong>{" "}
+          {selected.description}
+        </div>
+        <Link
+          href={selected.href}
+          className="type-button inline-flex items-center gap-1.5 text-xs font-semibold text-[#5F4A8B] hover:underline shrink-0 no-underline"
+        >
+          <span>{selected.cta}</span>
+          <ArrowRight size={13} />
+        </Link>
+      </div>
+    </VisualizationCard>
   );
 }

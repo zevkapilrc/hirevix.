@@ -8,7 +8,7 @@ export default function SavedJobsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#51607A]">
+        <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center font-mono text-xs text-[#575163]">
           Loading Saved Jobs...
         </div>
       }

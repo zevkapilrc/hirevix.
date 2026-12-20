@@ -48,7 +48,7 @@ export function ResultStickyTopBar({
   };
 
   return (
-    <div className="sticky top-0 z-40 bg-[var(--hx-card)]/95 backdrop-blur-md border-b border-[var(--hx-border)] shadow-xs transition-colors">
+    <div className="sticky top-0 z-40 bg-[var(--hx-card)]/95  border-b border-[var(--hx-border)] shadow-xs transition-colors">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 gap-3">
           {/* Left side: Back + Document Context + Target Role + Version */}

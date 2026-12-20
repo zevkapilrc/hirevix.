@@ -39,10 +39,15 @@ interface EvidenceGraphProps {
   onDirectionChanged?: (direction: any) => void;
 }
 
+const BACKEND_URL =
+  process.env.NEXT_PUBLIC_BACKEND_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://127.0.0.1:8000";
+
 const DEMO_PERSONAS = [
   {
     id: "persona_mech",
-    name: "Kapil Varma",
+    name: "Aarav Sharma (Sample)",
     discipline: "Mechanical Engineering",
     degree: "B.Tech Mechanical Engineering",
     domain: "Engineering & Technology",
@@ -120,10 +125,15 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
   const loadPersonaFlow = async (persona: typeof DEMO_PERSONAS[0]) => {
     setLoading(true);
     try {
+      const { auth } = await import("@/src/lib/firebase");
+      const token = await auth.currentUser?.getIdToken().catch(() => null);
       // 1. Fetch directions
-      const dirRes = await fetch("/api/v1/career-dna/flow/directions", {
+      const dirRes = await fetch(`${BACKEND_URL}/api/v1/career-dna/flow/directions`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           career_dna: {
             academicIdentity: { discipline: persona.discipline, degree: persona.degree, domain: persona.domainKey },
@@ -154,9 +164,14 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
 
   const fetchGraphForDirection = async (dirId: string, persona: typeof DEMO_PERSONAS[0]) => {
     try {
-      const graphRes = await fetch("/api/v1/career-dna/flow/evidence-graph", {
+      const { auth } = await import("@/src/lib/firebase");
+      const token = await auth.currentUser?.getIdToken().catch(() => null);
+      const graphRes = await fetch(`${BACKEND_URL}/api/v1/career-dna/flow/evidence-graph`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           career_dna: {
             academicIdentity: { discipline: persona.discipline, degree: persona.degree },
@@ -198,7 +213,11 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
   const handleInspectSkillNode = async (skillName: string) => {
     setInspectingLoading(true);
     try {
-      const res = await fetch(`/api/v1/career-graph/node/skill/${encodeURIComponent(skillName)}`);
+      const { auth } = await import("@/src/lib/firebase");
+      const token = await auth.currentUser?.getIdToken().catch(() => null);
+      const res = await fetch(`${BACKEND_URL}/api/v1/career-graph/node/skill/${encodeURIComponent(skillName)}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
       const data = await res.json();
       if (data?.success && data?.data) {
         setInspectedNode(data.data);
@@ -239,12 +258,12 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
   return (
     <div className="space-y-10">
       {/* ── 1. MULTI-DOMAIN PERSONA SWITCHER STRIP ─────────────────── */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-mono uppercase tracking-wider text-[#17143F] font-bold">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#28252D] font-bold">
             Degree Informs · Does Not Imprison
           </span>
-          <h3 className="text-sm font-bold text-neutral-900 mt-0.5">
+          <h3 className="text-sm font-bold text-[#28252D] mt-0.5">
             Test Multi-Domain Candidate Scenarios Live:
           </h3>
         </div>
@@ -259,8 +278,8 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
                 onClick={() => setActivePersonaId(persona.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-xs"
-                    : "bg-neutral-50 text-neutral-700 hover:bg-neutral-100 border border-neutral-200"
+                    ? "bg-[#5F4A8B] text-white shadow-xs"
+                    : "bg-[#FFFFFF] text-[#575163] hover:bg-[#FFFFFF] border border-[#E6E1EC]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -273,22 +292,22 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
       </div>
 
       {/* ── 2. CONTINUOUS INTELLIGENCE LOOP BANNER ─────────────────── */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-100 pb-5">
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-5">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#6941F5]/20 bg-[#6941F5]/5 px-3 py-1 text-xs font-semibold text-[#17143F]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#5F4A8B]/20 bg-[#5F4A8B]/5 px-3 py-1 text-xs font-semibold text-white">
               <Workflow className="h-3.5 w-3.5" />
               Continuous Career Intelligence Graph · {activePersona.domain}
             </div>
-            <h2 className="text-xl font-bold tracking-tight text-neutral-900">
+            <h2 className="text-xl font-bold tracking-tight text-[#28252D]">
               {activePersona.name} · {activePersona.degree}
             </h2>
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-[#7E778B]">
               Information moves continuously from verified evidence to downstream execution suites. The system evolves as you take action.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-medium text-neutral-600 bg-neutral-50 p-2.5 rounded-xl border border-neutral-200/80">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#7E778B] bg-[#FFFFFF] p-2.5 rounded-xl border border-neutral-200/80">
             <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Autonomous Calibration Active</span>
           </div>
@@ -297,13 +316,13 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
         {/* Intelligence Flow Sequence */}
         <div className="pt-5 grid grid-cols-2 md:grid-cols-7 gap-2 text-center text-xs">
           {[
-            { step: "01", label: "User Input", sub: "Resume / Activity", color: "border-neutral-200 bg-neutral-50 text-neutral-700" },
-            { step: "02", label: "Career DNA", sub: "Source of Truth", color: "border-[#6941F5]/30 bg-[#6941F5]/5 text-[#17143F] font-semibold" },
-            { step: "03", label: "Intelligence", sub: "Skills & Trajectory", color: "border-[#CFD7E2] bg-[#FAF8FF]/50 text-[#17143F]" },
-            { step: "04", label: "Next Best Action", sub: "Optimal Leverage", color: "border-amber-200 bg-amber-50 text-amber-800 font-semibold" },
-            { step: "05", label: "Action Suites", sub: "Jobs · Prep · Code", color: "border-purple-200 bg-purple-50/50 text-purple-700" },
-            { step: "06", label: "User Progress", sub: "Evidence Logged", color: "border-emerald-200 bg-emerald-50 text-emerald-800 font-semibold" },
-            { step: "07", label: "DNA Updated", sub: "Loop Closes", color: "border-[#6941F5]/40 bg-[#6941F5]/10 text-[#17143F] font-bold" },
+            { step: "01", label: "User Input", sub: "Resume / Activity", color: "border-[#E6E1EC] bg-[#FFFFFF] text-[#575163]" },
+            { step: "02", label: "Career DNA", sub: "Source of Truth", color: "border-[#5F4A8B]/30 bg-[#5F4A8B]/5 text-white font-semibold" },
+            { step: "03", label: "Intelligence", sub: "Skills & Trajectory", color: "border-[#E6E1EC] bg-[#FFFFFF]/50 text-[#28252D]" },
+            { step: "04", label: "Next Best Action", sub: "Optimal Leverage", color: "border-[#E6E1EC]/35 bg-[#FEF8D4] text-[#5F4A8B] font-semibold" },
+            { step: "05", label: "Action Suites", sub: "Jobs · Prep · Code", color: "border-sage-200 bg-sage-50/50 text-forest-700" },
+            { step: "06", label: "User Progress", sub: "Evidence Logged", color: "border-[#CBE3D6] bg-[#ECF5F0] text-[#287A55] font-semibold" },
+            { step: "07", label: "DNA Updated", sub: "Loop Closes", color: "border-[#5F4A8B]/40 bg-[#5F4A8B]/10 text-white font-bold" },
           ].map((item, idx) => (
             <div key={idx} className={`p-2.5 rounded-xl border ${item.color} flex flex-col items-center justify-center transition-all hover:scale-[1.02]`}>
               <span className="text-[10px] font-mono opacity-60 uppercase tracking-widest">{item.step}</span>
@@ -318,15 +337,15 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+            <span className="text-xs font-semibold tracking-wider text-[#7E778B] uppercase">
               Intent Classification · Degree Informs Pathways
             </span>
-            <h3 className="text-lg font-bold text-neutral-900">
+            <h3 className="text-lg font-bold text-[#28252D]">
               Multiple Viable Directions for {activePersona.discipline}
             </h3>
           </div>
           {loading && (
-            <div className="flex items-center gap-2 text-xs text-[#17143F] animate-pulse font-medium">
+            <div className="flex items-center gap-2 text-xs text-[#28252D] animate-pulse font-medium">
               <RefreshCw className="h-3.5 w-3.5 animate-spin" />
               Calibrating Intelligence Graph...
             </div>
@@ -344,56 +363,56 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
                 onClick={() => handleSelectDirection(dir)}
                 className={`text-left p-5 rounded-2xl border transition-all relative overflow-hidden cursor-pointer ${
                   isSelected
-                    ? "border-[#6941F5] bg-white ring-2 ring-[#6941F5]/20 shadow-md"
-                    : "border-neutral-200 bg-white hover:border-neutral-300 hover:shadow-xs"
+                    ? "border-[#5F4A8B] bg-[#FFFFFF] ring-2 ring-[#5F4A8B]/20 shadow-md"
+                    : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#E6E1EC] hover:shadow-xs"
                 }`}
               >
                 {isSelected && (
-                  <div className="absolute top-0 right-0 left-0 h-1 bg-[#6941F5]" />
+                  <div className="absolute top-0 right-0 left-0 h-1 bg-[#5F4A8B]" />
                 )}
 
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <span
                     className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                       dir.category === "PRIMARY" || dir.category === "primary"
-                        ? "bg-neutral-100 text-neutral-700"
+                        ? "bg-[#FFFFFF] text-[#575163]"
                         : dir.category === "TRANSITION" || dir.category === "transition"
                         ? "bg-navy-50 text-navy-950 border border-navy-200/60"
-                        : "bg-purple-50 text-purple-700 border border-purple-200/60"
+                        : "bg-[#E8DFF0] text-forest-700 border border-sage-200/60"
                     }`}
                   >
                     {dir.tag || dir.category}
                   </span>
-                  <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">
+                  <span className="text-xs font-bold text-emerald-600 bg-[#ECF5F0] px-2 py-0.5 rounded-full border border-emerald-200/60">
                     {dir.matchScore}% Match
                   </span>
                 </div>
 
-                <h4 className="text-base font-bold text-neutral-900 mb-1 leading-snug">
+                <h4 className="text-base font-bold text-[#28252D] mb-1 leading-snug">
                   {dir.title}
                 </h4>
-                <p className="text-xs text-neutral-500 mb-4 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#7E778B] mb-4 line-clamp-2 leading-relaxed">
                   {dir.whyItMatches}
                 </p>
 
-                <div className="border-t border-neutral-100 pt-3 space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-neutral-600">
-                    <span className="text-[11px] text-neutral-400">Market Demand:</span>
-                    <span className="font-semibold text-neutral-800">{dir.marketDemand || "High Demand"}</span>
+                <div className="border-t border-[#E6E1EC] pt-3 space-y-2 text-xs">
+                  <div className="flex items-center justify-between text-[#7E778B]">
+                    <span className="text-[11px] text-[#7E778B]">Market Demand:</span>
+                    <span className="font-semibold text-[#575163]">{dir.marketDemand || "High Demand"}</span>
                   </div>
-                  <div className="flex items-center justify-between text-neutral-600">
-                    <span className="text-[11px] text-neutral-400">Typical Roles:</span>
-                    <span className="font-semibold text-neutral-800 text-[11px] truncate max-w-[180px]">
+                  <div className="flex items-center justify-between text-[#7E778B]">
+                    <span className="text-[11px] text-[#7E778B]">Typical Roles:</span>
+                    <span className="font-semibold text-[#575163] text-[11px] truncate max-w-[180px]">
                       {dir.typicalRoles ? dir.typicalRoles.join(", ") : "Specialist, Lead"}
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold">
-                  <span className={isSelected ? "text-[#17143F]" : "text-neutral-500"}>
+                <div className="mt-4 pt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs font-semibold">
+                  <span className={isSelected ? "text-[#28252D]" : "text-[#7E778B]"}>
                     {isSelected ? "Active Focus Direction" : "Switch to this Pathway"}
                   </span>
-                  <ArrowRight className={`h-3.5 w-3.5 transition-transform ${isSelected ? "text-[#17143F] translate-x-1" : "text-neutral-400"}`} />
+                  <ArrowRight className={`h-3.5 w-3.5 transition-transform ${isSelected ? "text-[#28252D] translate-x-1" : "text-[#7E778B]"}`} />
                 </div>
               </motion.button>
             );
@@ -402,34 +421,31 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
       </div>
 
       {/* ── 4. THE EVIDENCE RELATIONSHIP GRAPH (VISUALIZATION) ──────── */}
-      <div className="rounded-3xl border border-neutral-200 bg-neutral-900 p-8 text-white shadow-xl relative overflow-hidden">
-        {/* Subtle grid pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none" />
-
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#F7F5F2] p-6 sm:p-8 text-[#28252D] shadow-level-2 relative overflow-hidden">
         <div className="relative z-10 space-y-8">
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30 mb-2">
+              <div className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-[#287A55] bg-[#ECF5F0] px-2.5 py-1 rounded-full border border-[#CBE3D6] mb-2">
                 <Binary className="h-3 w-3" />
                 Live Evidence Graph · Grounded to Verified Work
               </div>
-              <h3 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+              <h3 className="text-2xl font-bold tracking-tight text-[#28252D] flex items-center gap-2">
                 <span>{selectedDir?.title || "Target Direction"}</span>
-                <span className="text-sm font-normal text-white/50 px-2.5 py-0.5 rounded-full border border-white/10">
+                <span className="text-sm font-normal text-[#5F4A8B] bg-[#E8DFF0] px-2.5 py-0.5 rounded-full border border-[#E6E1EC]">
                   {selectedDir?.matchScore || 88}% Fit
                 </span>
               </h3>
-              <p className="text-xs text-neutral-400 max-w-2xl mt-1">
+              <p className="text-xs text-[#575163] max-w-2xl mt-1">
                 Every node links required role competencies directly to candidate project repositories and verbatim metrics. Click any node to inspect evidence.
               </p>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-xs text-white/60 font-mono">
+              <span className="text-xs text-[#575163] font-mono">
                 Click any Skill Node for Grounded Proof
               </span>
-              <div className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white font-medium">
+              <div className="px-3 py-1.5 rounded-xl bg-white border border-[#E6E1EC] text-xs text-[#5F4A8B] font-semibold">
                 {selectedDir?.category?.toUpperCase()}
               </div>
             </div>
@@ -439,28 +455,28 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
           <div className="flex justify-center">
             <motion.div
               layout
-              className="bg-gradient-to-br from-[#291B23] to-[#5B3FD9] border-2 border-[#D97706]/40 p-5 rounded-2xl shadow-lg text-center max-w-md w-full relative group"
+              className="bg-[#FFFFFF] border-2 border-[#5F4A8B] p-5 rounded-2xl shadow-level-2 text-center max-w-md w-full relative group"
             >
-              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#5F4A8B] font-semibold">
                 Target Role Anchor
               </span>
-              <h4 className="text-xl font-bold text-white mt-1">
+              <h4 className="text-xl font-bold text-[#28252D] mt-1">
                 {selectedDir?.title}
               </h4>
-              <p className="text-xs text-white/80 mt-1">
-                {selectedDir?.salaryTier || "$75,000 - $115,000"} · {selectedDir?.marketDemand || "High Demand"}
+              <p className="text-xs text-[#575163] mt-1">
+                {selectedDir?.salaryTier || "Calibrated Benchmark"} · {selectedDir?.marketDemand || "High Demand"}
               </p>
             </motion.div>
           </div>
 
           {/* CONNECTING LINE */}
           <div className="flex justify-center -my-4">
-            <div className="h-6 w-0.5 bg-white/20" />
+            <div className="h-6 w-0.5 bg-[#E6E1EC]" />
           </div>
 
           {/* TIER 2: REQUIRED COMPETENCIES (VERIFIED VS GAP) */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono text-neutral-400 px-2">
+            <div className="flex items-center justify-between text-xs font-mono text-[#575163] px-2">
               <span>TIER 2 · ROLE COMPETENCIES (CLICK TO INSPECT TRACEABLE EVIDENCE)</span>
               <span>Status &amp; Verification</span>
             </div>
@@ -470,18 +486,18 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
                 <button
                   key={idx}
                   onClick={() => handleInspectSkillNode(skill)}
-                  className="text-left p-4 rounded-xl bg-white/5 border border-emerald-500/30 hover:bg-emerald-950/40 transition-all cursor-pointer group relative"
+                  className="text-left p-4 rounded-xl bg-white border border-[#CBE3D6] hover:bg-[#ECF5F0]/50 transition-all cursor-pointer group relative shadow-level-1"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-bold text-white group-hover:text-emerald-300">
+                    <span className="text-xs font-bold text-[#28252D] group-hover:text-[#287A55]">
                       {skill}
                     </span>
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                    <CheckCircle2 className="h-4 w-4 text-[#287A55]" />
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-mono">
+                  <span className="text-[10px] text-[#287A55] font-mono font-medium">
                     Verified (94% Confidence)
                   </span>
-                  <div className="mt-2 text-[10px] text-neutral-400 border-t border-white/10 pt-2 flex items-center justify-between">
+                  <div className="mt-2 text-[10px] text-[#575163] border-t border-[#E6E1EC] pt-2 flex items-center justify-between">
                     <span>Click to view proof citations</span>
                     <ChevronRight className="h-3 w-3 opacity-60 group-hover:translate-x-0.5 transition-transform" />
                   </div>
@@ -494,17 +510,17 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
               {(selectedDir?.skillsToAcquire || ["Advanced DAX", "ETL Pipelines", "Data Warehousing"]).slice(0, 3).map((gap: string, idx: number) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-white/5 border border-amber-500/30 hover:bg-amber-950/30 transition-all group"
+                  className="p-3.5 rounded-xl bg-white border border-[#EFE0C2] hover:bg-[#FEF8D4]/60 transition-all group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-amber-200">
+                    <span className="text-xs font-bold text-[#28252D]">
                       {gap}
                     </span>
-                    <span className="text-[10px] font-bold text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/30">
+                    <span className="text-[10px] font-bold text-[#B77928] bg-[#FEF8D4] px-2 py-0.5 rounded border border-[#EFE0C2]">
                       {idx === 0 ? "URGENT GAP" : "PRIORITY GAP"}
                     </span>
                   </div>
-                  <span className="text-[10px] text-neutral-400">
+                  <span className="text-[10px] text-[#575163]">
                     Acquire to boost match score +{4 - idx}%
                   </span>
                 </div>
@@ -514,32 +530,32 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
 
           {/* CONNECTING LINE */}
           <div className="flex justify-center -my-4">
-            <div className="h-6 w-0.5 bg-white/20" />
+            <div className="h-6 w-0.5 bg-[#E6E1EC]" />
           </div>
 
           {/* TIER 3: PROJECTS & GROUNDED EVIDENCE SNIPPETS */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono text-neutral-400 px-2">
+            <div className="flex items-center justify-between text-xs font-mono text-[#575163] px-2">
               <span>TIER 3 · GROUNDED EVIDENCE &amp; PROOF POINTS</span>
               <span>Zero Hallucination Proof</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {activePersona.projects.slice(0, 2).map((proj, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white/5 border border-white/15 space-y-2">
+                <div key={idx} className="p-4 rounded-xl bg-white border border-[#E6E1EC] space-y-2 shadow-level-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-white">
+                    <span className="text-xs font-bold text-[#28252D]">
                       Project {idx + 1}: {proj.title}
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+                    <span className="text-[10px] font-mono text-[#287A55] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6]">
                       Confidence: {Math.round((proj.confidence || 0.92) * 100)}%
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-300 italic bg-black/30 p-2.5 rounded-lg border border-white/5 font-mono">
+                  <p className="text-xs text-[#575163] italic bg-[#F7F5F2] p-2.5 rounded-lg border border-[#E6E1EC] font-mono">
                     &ldquo;{proj.evidence}&rdquo;
                   </p>
-                  <div className="flex items-center gap-1.5 text-[10px] text-neutral-400">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                  <div className="flex items-center gap-1.5 text-[10px] text-[#575163]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#287A55]" />
                     <span>Linked Technologies: {proj.technologies.join(" · ")}</span>
                   </div>
                 </div>
@@ -549,12 +565,12 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
 
           {/* CONNECTING LINE */}
           <div className="flex justify-center -my-4">
-            <div className="h-6 w-0.5 bg-white/20" />
+            <div className="h-6 w-0.5 bg-[#E6E1EC]" />
           </div>
 
           {/* TIER 4: DOWNSTREAM OPERATIONAL SUITES */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono text-neutral-400 px-2">
+            <div className="flex items-center justify-between text-xs font-mono text-[#575163] px-2">
               <span>TIER 4 · DOWNSTREAM EXECUTION SUITES (CALIBRATED TO {selectedDir?.title?.toUpperCase()})</span>
               <span>Modules Updated</span>
             </div>
@@ -571,14 +587,14 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
                   <Link
                     key={idx}
                     href={suite.link}
-                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#6941F5] hover:bg-white/10 transition-all block group"
+                    className="p-3.5 rounded-xl bg-white border border-[#E6E1EC] hover:border-[#5F4A8B] hover:bg-[#E8DFF0]/40 transition-all block group no-underline shadow-level-1"
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <Icon className="h-4 w-4 text-neutral-400 group-hover:text-white" />
-                      <ArrowRight className="h-3.5 w-3.5 text-neutral-500 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                      <Icon className="h-4 w-4 text-[#575163] group-hover:text-[#5F4A8B]" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#7E778B] group-hover:text-[#5F4A8B] group-hover:translate-x-0.5 transition-all" />
                     </div>
-                    <span className="text-xs font-bold text-white block">{suite.title}</span>
-                    <span className="text-[11px] text-neutral-400 block mt-0.5 font-mono">{suite.metric}</span>
+                    <span className="text-xs font-bold text-[#28252D] block">{suite.title}</span>
+                    <span className="text-[11px] text-[#575163] block mt-0.5 font-mono">{suite.metric}</span>
                   </Link>
                 );
               })}
@@ -587,28 +603,28 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
 
           {/* TIER 5: ACTION CONVERGENCE (NEXT BEST ACTION) */}
           <div className="pt-2">
-            <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-neutral-900 to-amber-950/40 border-2 border-amber-500/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="p-5 rounded-2xl bg-[#E8DFF0] border border-[#E6E1EC] flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Flame className="h-4 w-4 text-amber-400 animate-pulse" />
-                  <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
+                  <Flame className="h-4 w-4 text-[#5F4A8B]" />
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#5F4A8B] font-bold">
                     Next Best Action
                   </span>
-                  <span className="text-[10px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+                  <span className="text-[10px] text-[#287A55] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#CBE3D6] font-semibold">
                     +8% Readiness Surge
                   </span>
                 </div>
-                <h4 className="text-lg font-bold text-white">
+                <h4 className="text-lg font-bold text-[#28252D]">
                   Add {selectedDir?.skillsToAcquire?.[0] || "Advanced Skill"} to your project portfolio
                 </h4>
-                <p className="text-xs text-neutral-300 max-w-xl">
+                <p className="text-xs text-[#575163] max-w-xl">
                   Closing this single gap directly elevates your candidate positioning for {selectedDir?.title} from {selectedDir?.matchScore || 85}% to {Math.min(98, (selectedDir?.matchScore || 85) + 8)}%.
                 </p>
               </div>
 
               <Link
                 href="/resume-ai"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold px-5 py-3 text-xs transition-colors shadow-md whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#5F4A8B] hover:bg-[#49376F] text-white font-semibold px-5 py-3 text-xs transition-colors shadow-level-1 whitespace-nowrap no-underline"
               >
                 <span>Execute Recommended Action</span>
                 <ArrowRight className="h-4 w-4" />
@@ -621,87 +637,87 @@ export function EvidenceRelationshipGraph({ initialCareerDNA, onDirectionChanged
       {/* ── 5. PROGRESSIVE DISCLOSURE: NODE INSPECTION MODAL ────────── */}
       <AnimatePresence>
         {inspectedNode && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 ">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-7 max-w-lg w-full shadow-2xl relative space-y-5"
+              className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-7 max-w-lg w-full shadow-2xl relative space-y-5"
             >
               <button
                 onClick={() => setInspectedNode(null)}
-                className="absolute top-5 right-5 p-2 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-full hover:bg-[#FFFFFF] text-[#7E778B] hover:text-[#575163] transition-colors"
               >
                 <X size={18} />
               </button>
 
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                   {inspectedNode.verificationStatus || "VERIFIED"}
                 </span>
-                <span className="text-xs text-neutral-400 font-mono">
+                <span className="text-xs text-[#7E778B] font-mono">
                   Confidence: {Math.round((inspectedNode.confidence || 0.94) * 100)}%
                 </span>
               </div>
 
               <div>
-                <h3 className="text-2xl font-bold text-neutral-900">
+                <h3 className="text-2xl font-bold text-[#28252D]">
                   {inspectedNode.skill}
                 </h3>
-                <p className="text-xs text-neutral-500 mt-0.5">
-                  Proficiency: <span className="font-semibold text-neutral-800">{inspectedNode.estimatedProficiency || "Intermediate"}</span> · Career Relevance: High
+                <p className="text-xs text-[#7E778B] mt-0.5">
+                  Proficiency: <span className="font-semibold text-[#575163]">{inspectedNode.estimatedProficiency || "Intermediate"}</span> · Career Relevance: High
                 </p>
               </div>
 
-              <div className="space-y-3 border-t border-neutral-100 pt-4 text-xs">
+              <div className="space-y-3 border-t border-[#E6E1EC] pt-4 text-xs">
                 <div>
-                  <span className="font-semibold text-neutral-700 block mb-1">
+                  <span className="font-semibold text-[#575163] block mb-1">
                     Grounded Project Evidence:
                   </span>
-                  <div className="bg-neutral-50 p-3 rounded-xl border border-neutral-200/80 font-mono text-[11px] text-neutral-700 italic">
+                  <div className="bg-[#FFFFFF] p-3 rounded-xl border border-neutral-200/80 font-mono text-[11px] text-[#575163] italic">
                     &ldquo;{inspectedNode.evidenceSnippets?.[0] || 'Verified in candidate portfolio project.'}&rdquo;
                   </div>
                 </div>
 
                 <div>
-                  <span className="font-semibold text-neutral-700 block mb-1">
+                  <span className="font-semibold text-[#575163] block mb-1">
                     Linked Portfolio Projects:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {inspectedNode.linkedProjects?.map((proj: string, i: number) => (
-                      <span key={i} className="px-2.5 py-1 rounded-lg bg-neutral-100 text-neutral-700 text-[11px] font-medium">
+                      <span key={i} className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] text-[#575163] text-[11px] font-medium">
                         {proj}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-neutral-100">
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E6E1EC]">
                   <div>
-                    <span className="font-semibold text-neutral-600 text-[11px] block">Related Skills:</span>
-                    <span className="text-[11px] text-neutral-800 font-mono">
+                    <span className="font-semibold text-[#7E778B] text-[11px] block">Related Skills:</span>
+                    <span className="text-[11px] text-[#575163] font-mono">
                       {inspectedNode.relatedSkills?.join(", ") || "SQL, Git"}
                     </span>
                   </div>
                   <div>
-                    <span className="font-semibold text-neutral-600 text-[11px] block">Next Recommended:</span>
-                    <span className="text-[11px] text-[#17143F] font-bold font-mono">
+                    <span className="font-semibold text-[#7E778B] text-[11px] block">Next Recommended:</span>
+                    <span className="text-[11px] text-[#28252D] font-bold font-mono">
                       {inspectedNode.recommendedNextSkills?.join(", ") || "Docker, System Design"}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="border-t border-neutral-100 pt-4 flex items-center justify-between gap-3">
+              <div className="border-t border-[#E6E1EC] pt-4 flex items-center justify-between gap-3">
                 <button
                   onClick={() => setInspectedNode(null)}
-                  className="px-4 py-2 text-xs font-semibold text-neutral-600 hover:text-neutral-900"
+                  className="px-4 py-2 text-xs font-semibold text-[#7E778B] hover:text-[#28252D]"
                 >
                   Close Inspection
                 </button>
                 <Link
                   href="/resume-ai"
-                  className="px-4 py-2 text-xs font-bold rounded-xl bg-[#6941F5] text-white hover:bg-[#1B1535] transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold rounded-xl bg-[#5F4A8B] text-white hover:bg-[#49376F] transition-colors flex items-center gap-1.5"
                 >
                   <span>Highlight in Resume Forge</span>
                   <ArrowRight size={13} />

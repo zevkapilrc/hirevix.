@@ -38,12 +38,12 @@ export function CareerPathProgression({
   ];
 
   return (
-    <section className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-xs space-y-8">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-8">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E4E0]">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#17143F] mb-1">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#28252D] mb-1">
             <TrendingUp size={13} />
             <span>Career path</span>
           </div>
@@ -58,7 +58,7 @@ export function CareerPathProgression({
         <button
           type="button"
           onClick={() => setComparisonModalOpen(true)}
-          className="px-4 py-2.5 rounded-xl bg-[#FAF8FF] hover:bg-[#E5DED3] border border-[#CFD7E2] text-[#17143F] text-xs font-medium transition flex items-center gap-1.5 shadow-2xs cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#E5DED3] border border-[#E6E1EC] text-[#28252D] text-xs font-medium transition flex items-center gap-1.5 shadow-2xs cursor-pointer self-start sm:self-auto"
         >
           <SplitSquareVertical size={14} className="text-[#B39A72]" />
           <span>Compare paths</span>
@@ -76,20 +76,20 @@ export function CareerPathProgression({
               onClick={() => setActiveStepIndex(idx)}
               className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-4 ${
                 isSelected
-                  ? "bg-[#FAF8FF]/40 border-2 border-[#6941F5] shadow-xs ring-1 ring-[#6941F5]/15"
-                  : "bg-white border-[#E6E4E0] hover:border-[#D5D2CC] hover:bg-[#FAFAF8]"
+                  ? "bg-[#FFFFFF]/40 border-2 border-[#5F4A8B] shadow-xs ring-1 ring-[#5F4A8B]/15"
+                  : "bg-[#FFFFFF] border-[#E6E4E0] hover:border-[#D5D2CC] hover:bg-[#FFFFFF]"
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                     idx === 0
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? "bg-[#ECF5F0] text-[#287A55]"
                       : idx === 1
-                      ? "bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2]"
+                      ? "bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
                       : idx === 2
-                      ? "bg-[#E7E3F5] text-[#D97706]"
-                      : "bg-[#6941F5] text-white"
+                      ? "bg-[#E8DFF0] text-[#5F4A8B]"
+                      : "bg-[#5F4A8B] text-white"
                   }`}>
                     {stage.year}
                   </span>
@@ -122,10 +122,10 @@ export function CareerPathProgression({
       </div>
 
       {/* ── 2. "YOU DON'T HAVE JUST ONE PATH" ALTERNATIVE DIRECTIONS ── */}
-      <div className="p-6 rounded-2xl bg-[#FAFAF8] border border-[#E6E4E0] space-y-4">
+      <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E4E0] space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-bold text-[#17143F]">Related paths</div>
+            <div className="text-[10px] font-bold text-[#28252D]">Related paths</div>
             <h3 className="text-base font-bold text-[#181818] m-0">
               Alternative career directions
             </h3>
@@ -141,8 +141,8 @@ export function CareerPathProgression({
               onClick={() => onSelectTargetRole(p.title)}
               className={`p-4 rounded-xl border transition-all cursor-pointer space-y-2 ${
                 p.title.toLowerCase() === activePath.title.toLowerCase()
-                  ? "bg-white border-[#6941F5] shadow-xs"
-                  : "bg-white border-[#E6E4E0] hover:border-[#D5D2CC]"
+                  ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-xs"
+                  : "bg-[#FFFFFF] border-[#E6E4E0] hover:border-[#D5D2CC]"
               }`}
             >
               <div className="flex items-center justify-between">

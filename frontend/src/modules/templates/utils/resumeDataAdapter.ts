@@ -15,6 +15,7 @@ import {
   CustomSectionItem,
 } from "../types/template-types";
 import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
+import { estimateResumeContentHeight } from "./resumePaginator";
 
 // ── Known skill matching lists for taxonomy grouping ──
 const KNOWN_LANGUAGES = new Set([
@@ -86,7 +87,8 @@ export function categorizeSkills(rawSkills: string[]): SkillCategoryMap {
  */
 export function convertAnalysisResultToResumeData(
   analysisResult: any,
-  rawResumeText: string = ""
+  rawResumeText: string = "",
+  preferOptimized: boolean = true
 ): ResumeData {
   if (!analysisResult) {
     return {
@@ -105,6 +107,51 @@ export function convertAnalysisResultToResumeData(
       certifications: [],
       achievements: [],
       languages: [],
+    };
+  }
+
+  const structuredCandidate = preferOptimized
+    ? analysisResult.optimizedResume || analysisResult.originalResumeStructured
+    : analysisResult.originalResumeStructured;
+
+  if (
+    structuredCandidate &&
+    typeof structuredCandidate === "object" &&
+    structuredCandidate.personalInfo &&
+    (structuredCandidate.personalInfo.fullName ||
+      (Array.isArray(structuredCandidate.experience) && structuredCandidate.experience.length > 0) ||
+      structuredCandidate.summary)
+  ) {
+    const sk = structuredCandidate.skills || {};
+    return {
+      personalInfo: {
+        fullName: structuredCandidate.personalInfo.fullName || "",
+        professionalTitle: structuredCandidate.personalInfo.professionalTitle || "",
+        email: structuredCandidate.personalInfo.email || "",
+        phone: structuredCandidate.personalInfo.phone || "",
+        location: structuredCandidate.personalInfo.location || "",
+        linkedin: structuredCandidate.personalInfo.linkedin || undefined,
+        github: structuredCandidate.personalInfo.github || undefined,
+        portfolio: structuredCandidate.personalInfo.portfolio || undefined,
+      },
+      summary: structuredCandidate.summary || "",
+      experience: Array.isArray(structuredCandidate.experience) ? structuredCandidate.experience : [],
+      education: Array.isArray(structuredCandidate.education) ? structuredCandidate.education : [],
+      skills: {
+        languages: Array.isArray(sk.languages) ? sk.languages : [],
+        frameworks: Array.isArray(sk.frameworks) ? sk.frameworks : [],
+        tools: Array.isArray(sk.tools) ? sk.tools : [],
+        soft: Array.isArray(sk.soft) ? sk.soft : [],
+        technical: Array.isArray(sk.technical) ? sk.technical : [],
+      },
+      projects: Array.isArray(structuredCandidate.projects) ? structuredCandidate.projects : [],
+      certifications: Array.isArray(structuredCandidate.certifications) ? structuredCandidate.certifications : [],
+      achievements: Array.isArray(structuredCandidate.achievements) ? structuredCandidate.achievements : [],
+      awards: Array.isArray(structuredCandidate.awards) ? structuredCandidate.awards : [],
+      publications: Array.isArray(structuredCandidate.publications) ? structuredCandidate.publications : [],
+      volunteer: Array.isArray(structuredCandidate.volunteer) ? structuredCandidate.volunteer : [],
+      customSections: Array.isArray(structuredCandidate.customSections) ? structuredCandidate.customSections : [],
+      languages: Array.isArray(structuredCandidate.languages) ? structuredCandidate.languages : [],
     };
   }
 
@@ -674,6 +721,108 @@ export function convertAnalysisResultToResumeData(
   };
 }
 
+export interface RecommendedTemplateProfile {
+  templateId: string;
+  templateName: string;
+  themeId: string;
+  font: "Inter" | "Georgia" | "Plus Jakarta Sans" | "Lato";
+  spacing: "compact" | "normal";
+  estimatedPages: number;
+  reason: string;
+}
+
+export function recommendTemplateProfile(
+  data: ResumeData,
+  targetRole?: string
+): RecommendedTemplateProfile {
+  const combinedRole = `${data?.personalInfo?.professionalTitle || ""} ${targetRole || ""} ${data?.summary || ""}`.toLowerCase();
+  const expCount = data?.experience?.length || 0;
+  const projCount = data?.projects?.length || 0;
+  const totalSkills =
+    (data?.skills?.languages?.length || 0) +
+    (data?.skills?.frameworks?.length || 0) +
+    (data?.skills?.tools?.length || 0) +
+    (data?.skills?.technical?.length || 0);
+
+  const estimatedHeightSingle = estimateResumeContentHeight(data, "normal", "single-column");
+  const estimatedPages = estimatedHeightSingle > 1050 ? 2 : 1;
+  const compactNeeded = estimatedHeightSingle > 1650;
+
+  if (/research|academic|phd|professor|postdoc|finance|investment|legal|counsel|policy|analyst|clinical|medical/.test(combinedRole)) {
+    return {
+      templateId: "ivy-league",
+      templateName: "Ivy League Classic",
+      themeId: "navy",
+      font: "Georgia",
+      spacing: compactNeeded ? "compact" : "normal",
+      estimatedPages,
+      reason: "Linear serif executive layout tailored for analytical, academic, finance, or policy roles.",
+    };
+  }
+
+  if (/manager|director|product|vp|head of|executive|chief|founder|principal|architect|consultant/.test(combinedRole)) {
+    return {
+      templateId: "modern",
+      templateName: "Modern Executive",
+      themeId: "burgundy",
+      font: "Plus Jakarta Sans",
+      spacing: compactNeeded ? "compact" : "normal",
+      estimatedPages,
+      reason: "Leadership-oriented visual hierarchy highlighting career progression and strategic impact.",
+    };
+  }
+
+  if (/design|ui\/ux|ux|creative|brand|marketing|content|growth/.test(combinedRole)) {
+    return {
+      templateId: "contemporary",
+      templateName: "Contemporary Studio",
+      themeId: "indigo",
+      font: "Plus Jakarta Sans",
+      spacing: compactNeeded ? "compact" : "normal",
+      estimatedPages,
+      reason: "Clean modern hierarchy suited to product design, UX, and brand roles while preserving ATS text order.",
+    };
+  }
+
+  if (expCount >= 2 && totalSkills >= 6) {
+    return {
+      templateId: "double-column",
+      templateName: "Two-Column Technical",
+      themeId: "teal",
+      font: "Inter",
+      spacing: compactNeeded ? "compact" : "normal",
+      estimatedPages,
+      reason: "Balanced two-column engineering hierarchy organizing deep technical skills alongside experience.",
+    };
+  }
+
+  if (expCount === 0 && projCount >= 1) {
+    return {
+      templateId: "single-column",
+      templateName: "ATS Linear Single-Column",
+      themeId: "teal",
+      font: "Inter",
+      spacing: "normal",
+      estimatedPages,
+      reason: "Single-column ATS-first layout ideal for students, graduates, and project-driven profiles.",
+    };
+  }
+
+  return {
+    templateId: "single-column",
+    templateName: "ATS Classic Single-Column",
+    themeId: "forest-green",
+    font: "Lato",
+    spacing: compactNeeded ? "compact" : "normal",
+    estimatedPages,
+    reason: "Clean ATS-safe single-column typography optimizing readability and linear machine parsing.",
+  };
+}
+
+export function recommendTemplateForResume(data: ResumeData, targetRole?: string): string {
+  return recommendTemplateProfile(data, targetRole).templateId;
+}
+
 /**
  * Synchronizes the converted ResumeData into the central template engine store
  * and persists to localStorage for persistent editing access.
@@ -682,15 +831,18 @@ export function syncAnalysisToResumeBuilder(
   analysisResult: any,
   rawResumeText: string = ""
 ): ResumeData {
-  const converted = convertAnalysisResultToResumeData(analysisResult, rawResumeText);
+  const converted = convertAnalysisResultToResumeData(analysisResult, rawResumeText, true);
 
   if (typeof window !== "undefined") {
     try {
+      const recommendedTemplate = recommendTemplateForResume(converted);
       // Update template engine store
       useTemplateEngineStore.getState().setResumeData(converted);
+      useTemplateEngineStore.getState().setTemplateId(recommendedTemplate);
 
       // Save isolated analyzed resume key in localStorage
       localStorage.setItem("hirevix_analyzed_resume_data", JSON.stringify(converted));
+      localStorage.setItem("hirevix_recommended_template", recommendedTemplate);
       localStorage.setItem("hirevix_resume_last_synced", new Date().toISOString());
     } catch (e) {
       console.warn("Failed to sync analyzed resume to template engine store:", e);

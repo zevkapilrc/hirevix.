@@ -1,10 +1,11 @@
-/**
- * Hyrevix Resume Paginator Engine
+﻿/**
+ * Hirevix. Resume Paginator Engine
  * Intelligent multi-page splitting, section flow, and continuation balancing.
  * Automatically partitions canonical ResumeData across physical A4 sheets.
  */
 
 import { ResumeData, WorkExperience, ProjectItem } from "../types/template-types";
+import { findResumeTemplateById } from "../registry/template-registry";
 
 export interface PaginationMetrics {
   totalEstimatedHeight: number;
@@ -25,12 +26,25 @@ const TWO_COLUMN_TEMPLATES = new Set([
   "hirevix-elegant",
   "polished",
   "hirevix-sidebar",
-  "crest",
-  "hirevix-executive",
   "modern",
   "hirevix-modern",
   "modern-pro",
+  "creative",
+  "stylish",
+  "contemporary",
+  "timeline",
+  "timeline-logos",
 ]);
+
+function isTwoColumnTemplate(templateId: string): boolean {
+  if (TWO_COLUMN_TEMPLATES.has(templateId)) return true;
+  const meta = findResumeTemplateById(templateId);
+  if (!meta) return false;
+  if (meta.renderPreset?.columnLayout) {
+    return meta.renderPreset.columnLayout !== "single";
+  }
+  return Boolean(meta.supportsSidebar);
+}
 
 /**
  * Calculates approximate vertical pixel height of resume content at 96 DPI.
@@ -42,7 +56,7 @@ export function estimateResumeContentHeight(
   templateId: string = "elegant"
 ): number {
   const spacingMultiplier = spacing === "compact" ? 0.88 : spacing === "relaxed" ? 1.15 : 1.0;
-  const isTwoCol = TWO_COLUMN_TEMPLATES.has(templateId);
+  const isTwoCol = isTwoColumnTemplate(templateId);
 
   let mainHeight = isTwoCol ? 135 : 170; // Header
   let sidebarHeight = 140; // Avatar / top padding
@@ -164,13 +178,14 @@ export interface PaginateOptions {
   fontSize?: string;
   marginLevel?: number;
   lineHeightLevel?: number;
+  paragraphSpacing?: "compact" | "normal" | "relaxed";
   forceSplit?: boolean;
 }
 
 /**
  * Intelligently partitions ResumeData across physical A4 pages.
- * Automatically scales page budget by fontSize, marginLevel, lineHeightLevel & DOM overflow
- * so Page 1 never stretches past A4 and overflows seamlessly to Page 2.
+ * Targets 1 A4 page whenever content reasonably fits without crushing readability,
+ * and spawns a clean Page 2 only when true overflow remains.
  */
 export function paginateResumeData(
   data: ResumeData,
@@ -183,41 +198,47 @@ export function paginateResumeData(
     fontSize = "standard",
     marginLevel = 3,
     lineHeightLevel = 2,
+    paragraphSpacing = "normal",
     forceSplit = false,
   } = options;
 
   const fontScale =
     fontSize === "small" ? 0.85 : fontSize === "medium" ? 0.94 : fontSize === "large" ? 1.18 : 1.04;
   const lineScale = 0.92 + (lineHeightLevel - 2) * 0.06;
-  const marginPenalty = Math.max(0, (marginLevel - 3) * 28);
+  const paraScale = paragraphSpacing === "compact" ? 0.93 : paragraphSpacing === "relaxed" ? 1.08 : 1.0;
+  // Tighter safe margins (1 or 2) grant extra usable height; wider margins (4+) reduce budget
+  const marginDelta = (marginLevel - 3) * 28;
 
   const estimatedRaw = estimateResumeContentHeight(data, spacing, templateId);
-  const estimated = Math.round(estimatedRaw * fontScale * lineScale) + marginPenalty;
+  const estimated = Math.round(estimatedRaw * fontScale * lineScale * paraScale) + marginDelta;
 
-  // If content comfortably fits on 1 page and DOM did not overflow, return single page
-  if (estimated <= 980 && !forceSplit) {
+  // One-Page-First threshold: comfortably fits Page 1 (1123px A4) unless real DOM overflow triggered forceSplit
+  if (estimated <= 1040 && !forceSplit) {
     return [data];
   }
 
   const experiences = data.experience || [];
   const projects = data.projects || [];
-  const isTwoColumn = TWO_COLUMN_TEMPLATES.has(templateId);
+  const isTwoColumn = isTwoColumnTemplate(templateId);
 
   // Determine how many experience items fit on Page 1
   let page1ExpCount = 0;
   let runningHeight = isTwoColumn ? 135 : 170; // Header
 
   if (data.summary && data.summary.trim()) {
-    runningHeight += Math.max(60, Math.ceil(data.summary.length / 78) * 20 + 34);
+    runningHeight += Math.max(54, Math.ceil(data.summary.length / 82) * 18 + 28);
   }
 
-  const rawBudget = isTwoColumn ? 920 : 880;
-  const page1Budget = Math.max(580, Math.round((rawBudget - marginPenalty) / (fontScale * lineScale)));
+  const rawBudget = isTwoColumn ? 960 : 920;
+  const page1Budget = Math.max(
+    580,
+    Math.round((rawBudget - marginDelta) / (fontScale * lineScale * paraScale))
+  );
 
   for (let i = 0; i < experiences.length; i++) {
     const exp = experiences[i];
     const expH = 48 + (exp.achievements?.length || 0) * 22 + (exp.description ? 30 : 0);
-    if (runningHeight + expH <= page1Budget && (i < experiences.length - 1 || experiences.length === 1)) {
+    if (runningHeight + expH <= page1Budget) {
       runningHeight += expH;
       page1ExpCount++;
     } else {
@@ -296,6 +317,16 @@ export function paginateResumeData(
     customSections: data.customSections || [],
   };
 
+  // Avoid orphaned 1-2 line Page 2 trailing slivers when content can sit cleanly on 1 page
+  if (
+    !forceSplit &&
+    page2Experience.length === 0 &&
+    page2Projects.length <= 1 &&
+    estimated <= 1105
+  ) {
+    return [data];
+  }
+
   // Avoid creating a blank Page 2 if nothing meaningful remains
   const hasPage2Content =
     page2Data.experience.length > 0 ||
@@ -303,6 +334,12 @@ export function paginateResumeData(
     page2Data.education.length > 0 ||
     page2Data.certifications.length > 0 ||
     page2Data.achievements.length > 0 ||
+    (page2Data.publications && page2Data.publications.length > 0) ||
+    (page2Data.volunteer && page2Data.volunteer.length > 0) ||
+    (page2Data.awards && page2Data.awards.length > 0) ||
+    (page2Data.references && page2Data.references.length > 0) ||
+    (page2Data.training && page2Data.training.length > 0) ||
+    (page2Data.languages && page2Data.languages.length > 0) ||
     (page2Data.customSections && page2Data.customSections.length > 0);
 
   if (!hasPage2Content) {

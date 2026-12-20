@@ -48,19 +48,19 @@ export function CategoryBar({
             key={cat.id}
             onClick={() => onSelectCategory && onSelectCategory(cat.id)}
             className={cn(
-              "p-3 rounded-[14px] bg-white dark:bg-[#15112B] border border-[#E6E1F6] dark:border-[#2A2254] transition-all",
+              "p-3 rounded-[14px] bg-[#FFFFFF] border border-[#E6E1F6] transition-all",
               onSelectCategory && "cursor-pointer hover:border-[#5B3DF5]/40 hover:shadow-xs",
               isSelected && "border-[#5B3DF5] ring-1 ring-[#5B3DF5]"
             )}
           >
-            <div className="flex items-center justify-between text-xs font-semibold text-[#1A1535] dark:text-[#F6F4FF] mb-1.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#1A1535] mb-1.5">
               <span>{cat.label}</span>
               <span className="tabular-nums" style={{ color: statusColor }}>
                 {pct}%
               </span>
             </div>
 
-            <div className="w-full h-2 rounded-full bg-[#EFEAFF] dark:bg-[#211B44] overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-[#E8DFF0] overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${pct}%`, backgroundColor: statusColor }}
@@ -68,7 +68,7 @@ export function CategoryBar({
             </div>
 
             {cat.details && (
-              <div className="text-[11px] text-[#625D7E] dark:text-[#9E98C2] mt-1.5 leading-snug">
+              <div className="text-[11px] text-[#625D7E] mt-1.5 leading-snug">
                 {cat.details}
               </div>
             )}

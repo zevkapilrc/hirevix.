@@ -43,8 +43,8 @@ router = APIRouter()
 
 # ── REQUEST / RESPONSE SCHEMAS ──
 class CreatePaymentRequest(BaseModel):
-    plan_id: str = Field(..., description="Plan identifier, e.g. PRO_99, ENTERPRISE_149, or PRO_199")
-    seats: Optional[int] = Field(1, description="Number of team seats (strictly required/used for Enterprise tier)")
+    plan_id: str = Field(..., description="Plan identifier, e.g. PRO_99 or PRO_199")
+    seats: Optional[int] = Field(1, description="Deprecated seat count parameter (defaults to 1)")
 
 
 class SubmitPaymentJsonRequest(BaseModel):
@@ -119,7 +119,7 @@ async def get_public_payment_config(
         "currency": config.currency,
         "instructions": config.instructions,
         "support_email": config.support_email,
-        "qr_image_url": config.qr_image_url or "/images/phonepe_qr_card.png",
+        "qr_image_url": config.qr_image_url or "/images/hirevix_upi_qr.png",
         "plans": PLANS,
     }
 
@@ -146,9 +146,9 @@ async def get_active_qr_image(db: Session = Depends(get_db)):
 
     # Default fallbacks
     for fallback in [
-        os.path.join(base_dir, "frontend", "public", "images", "phonepe_qr_card.png"),
+        os.path.join(base_dir, "frontend", "public", "images", "hirevix_upi_qr.png"),
+        os.path.join(base_dir, "frontend", "public", "images", "payment_qr.png"),
         os.path.join(base_dir, "payment_qr.png"),
-        os.path.join(os.path.dirname(__file__), "..", "static", "phonepe_qr.png"),
     ]:
         if os.path.exists(fallback) and os.path.isfile(fallback):
             return FileResponse(fallback, media_type="image/png")
@@ -389,28 +389,54 @@ class CashfreeVerifyOrderRequest(BaseModel):
 @router.post("/cashfree/verify-order")
 async def verify_cashfree_order(
     payload: CashfreeVerifyOrderRequest,
+    request: Request,
     db: Session = Depends(get_db),
 ):
     """
-    Intake verified Cashfree payment confirmation from signed webhook.
-    Activates user Pro subscription in the database and records immutable audit log.
+    Intake verified Cashfree payment confirmation from signed internal webhook only.
+    Requires matching x-internal-secret header (CASHFREE_SECRET_KEY / INTERNAL_WEBHOOK_SECRET).
+    Idempotently activates user Pro subscription in the database.
     """
+    import hmac
+    expected_secret = (
+        os.getenv("CASHFREE_SECRET_KEY")
+        or os.getenv("INTERNAL_WEBHOOK_SECRET")
+        or ""
+    ).strip()
+    provided_secret = (request.headers.get("x-internal-secret") or "").strip()
+    if not expected_secret or not provided_secret or not hmac.compare_digest(provided_secret, expected_secret):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Forbidden: invalid internal webhook signature.",
+        )
+
     clean_email = (payload.customer_email or "").strip().lower()
-    user = None
-    if clean_email:
-        user = db.query(User).filter(func.lower(User.email) == clean_email).first()
+    if not clean_email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Customer email is required to verify and activate subscription.",
+        )
+    user = db.query(User).filter(func.lower(User.email) == clean_email).first()
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No matching user account found for this payment email.",
+        )
 
     amount_int = int(round(payload.amount))
     if amount_int == 99:
         plan_id = "PRO_99"
         duration_days = 30
+    elif amount_int == 950:
+        plan_id = "PRO_950"
+        duration_days = 365
     elif amount_int == 199:
         plan_id = "PRO_199"
         duration_days = 365
     else:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid plan amount ₹{payload.amount}. Expected ₹99 or ₹199.",
+            detail=f"Invalid plan amount ₹{payload.amount}. Expected ₹99, ₹950, or ₹199.",
         )
 
     now = datetime.utcnow()
@@ -418,13 +444,25 @@ async def verify_cashfree_order(
         (Payment.order_id == payload.order_id) |
         ((Payment.transaction_reference == payload.payment_id) & (Payment.transaction_reference.isnot(None)))
     ).first()
+    # True idempotency: never re-process or reset subscription dates on replay
+    if existing_payment and (
+        existing_payment.payment_status in ("verified", "approved")
+        or existing_payment.verification_status == "approved"
+    ):
+        return {
+            "status": "ALREADY_CONFIRMED",
+            "order_id": payload.order_id,
+            "plan_id": existing_payment.plan_id or plan_id,
+            "amount": existing_payment.amount,
+        }
+
     if not existing_payment:
         payment_record = Payment(
             payment_id=f"HVX-CF-{payload.order_id}",
             order_id=payload.order_id,
-            user_id=user.id if user else 1,
-            user_email=clean_email or "cashfree_guest@hirevix.com",
-            user_name=user.name if user else "Cashfree Candidate",
+            user_id=user.id,
+            user_email=clean_email,
+            user_name=user.name,
             amount=payload.amount,
             currency=payload.currency,
             selected_plan=plan_id,
@@ -443,31 +481,29 @@ async def verify_cashfree_order(
         existing_payment.verified_by = "CASHFREE_WEBHOOK_HMAC"
         existing_payment.verified_at = now
 
-    if user:
-        sub = db.query(Subscription).filter_by(user_id=user.id).first()
-        if not sub:
-            sub = Subscription(
-                sub_id=f"SUB-{user.id}-{int(now.timestamp())}",
-                user_id=user.id,
-                plan_id=plan_id,
-                payment_id=f"HVX-CF-{payload.order_id}",
-                status="ACTIVE",
-                started_at=now,
-                expires_at=now + timedelta(days=duration_days),
-            )
-            db.add(sub)
-        else:
-            sub.plan_id = plan_id
-            sub.payment_id = f"HVX-CF-{payload.order_id}"
-            sub.status = "ACTIVE"
-            sub.started_at = now
-            sub.expires_at = now + timedelta(days=duration_days)
+    sub = db.query(Subscription).filter_by(user_id=user.id).first()
+    if not sub:
+        sub = Subscription(
+            sub_id=f"SUB-{user.id}-{int(now.timestamp())}",
+            user_id=user.id,
+            plan_id=plan_id,
+            payment_id=f"HVX-CF-{payload.order_id}",
+            status="ACTIVE",
+            started_at=now,
+            expires_at=now + timedelta(days=duration_days),
+        )
+        db.add(sub)
+    else:
+        sub.plan_id = plan_id
+        sub.payment_id = f"HVX-CF-{payload.order_id}"
+        sub.status = "ACTIVE"
+        sub.started_at = now
+        sub.expires_at = now + timedelta(days=duration_days)
 
     try:
         db.commit()
-    except Exception as commit_err:
+    except Exception:
         db.rollback()
-        # Concurrency race defense (Task 4): if another concurrent webhook committed this order_id / payment_id, return confirmed
         existing = db.query(Payment).filter(
             (Payment.order_id == payload.order_id) |
             ((Payment.transaction_reference == payload.payment_id) & (Payment.transaction_reference.isnot(None)))
@@ -481,7 +517,7 @@ async def verify_cashfree_order(
             }
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Database commit failed: {str(commit_err)}"
+            detail="Payment confirmation failed due to a database error.",
         )
 
     return {

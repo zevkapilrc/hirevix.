@@ -4,11 +4,11 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary, PhotoAvatar
+  hasTraining, hasSummary, PhotoAvatar, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function CreativeTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function CreativeTemplate({ data, theme, font, spacing, headingCase = "titlecase", dividerStyle = "accent" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -43,6 +43,7 @@ export function CreativeTemplate({ data, theme, font, spacing }: TemplateProps) 
           <div className="text-right text-[11px] font-mono text-[#5F5F5F] space-y-0.5">
             {info.email && <div>{info.email}</div>}
             <div>{info.phone} {info.location && `• ${info.location}`}</div>
+            {info.linkedin && <div className="text-[#171717]">{info.linkedin}</div>}
             {info.portfolio && <div className="font-bold underline" style={{ color: theme.primary }}>{info.portfolio}</div>}
             {info.github && <div>{info.github}</div>}
           </div>
@@ -208,6 +209,14 @@ export function CreativeTemplate({ data, theme, font, spacing }: TemplateProps) 
         </div>
 
       </div>
+
+      <UniversalExtraSections
+        data={data}
+        theme={theme}
+        renderedSections={["summary", "experience", "projects", "achievements", "skills", "education", "languages"]}
+        headingCase={headingCase}
+        dividerStyle={dividerStyle}
+      />
     </div>
   );
 }

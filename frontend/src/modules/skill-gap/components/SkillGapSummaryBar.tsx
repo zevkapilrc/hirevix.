@@ -1,8 +1,14 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, TrendingUp, AlertTriangle, HelpCircle, Layers, ShieldCheck, ChevronRight } from "lucide-react";
+import { HelpCircle } from "lucide-react";
 import { ReadinessBreakdown } from "../types";
+import {
+  VisualizationCard,
+  ChartHeader,
+  ScoreIndicator,
+  ProgressIndicator,
+} from "@/src/components/visualizations";
 
 interface SkillGapSummaryBarProps {
   targetRole: string;
@@ -23,214 +29,160 @@ export const SkillGapSummaryBar: React.FC<SkillGapSummaryBarProps> = ({
   readiness,
   onOpenMethodology,
 }) => {
-  return (
-    <section className="bg-[#FFFCF7] rounded-3xl border border-[#E7E3F5] p-6 sm:p-8 shadow-xs space-y-6">
-      {/* Top Header of Summary */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7E3F5] pb-5">
-        <div>
-          <span className="text-[10px] font-bold font-mono uppercase tracking-wider text-[#6B6585] block mb-1">
-            Analysis Summary
-          </span>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1B1535] tracking-tight">
-            Your {targetRole} Competency Profile
-          </h2>
-        </div>
+  const safeTotal = Math.max(1, counts.total);
 
-        <button
-          onClick={onOpenMethodology}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#120D2B] hover:text-[#0A1F5C] transition bg-[#EEE9E0] hover:bg-[#E5DED3] px-3 py-1.5 rounded-xl border border-[#E7E3F5] cursor-pointer self-start sm:self-auto"
-        >
-          <HelpCircle size={13} />
-          <span>How is this calculated?</span>
-        </button>
-      </div>
+  return (
+    <VisualizationCard ariaLabel="Skill Gap Competency Summary" className="space-y-6">
+      <ChartHeader
+        eyebrow="SKILL GAP ANALYSIS SUMMARY"
+        title={`Your ${targetRole} Competency Profile`}
+        provenance="Deterministic Engine"
+        actions={
+          <button
+            onClick={onOpenMethodology}
+            className="type-button inline-flex items-center gap-1.5 text-xs font-semibold text-[#5F4A8B] bg-[#ECF4F1] hover:bg-[#DDECE6] px-3 py-1.5 rounded-xl border border-[#C5DBD2] cursor-pointer transition-colors"
+          >
+            <HelpCircle size={13} />
+            <span>How is this calculated?</span>
+          </button>
+        }
+      />
 
       {/* Main Grid: Status Counters & Readiness Indicator */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        
-        {/* Left Column: 4 Status Counters (Section 6 & 10) */}
         <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {/* Strong */}
-          <div className="p-4 rounded-2xl bg-[#FAF8FF]/70 border border-[#16A34A]/30 flex flex-col justify-between">
+          <div className="p-4 rounded-2xl bg-[#ECF4F1]/60 border border-[#C5DBD2] flex flex-col justify-between">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#16A34A]">Strong</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A]" />
+              <span className="text-xs font-medium text-[#5F4A8B]">Strong</span>
+              <span className="w-2 h-2 rounded-full bg-[#5F4A8B]" />
             </div>
-            <div className="text-3xl font-black text-[#16A34A] tracking-tight">
+            <div
+              data-numeric="true"
+              className="type-dashboard-number text-3xl font-semibold text-[#5F4A8B] tabular-nums"
+            >
               {counts.strong}
             </div>
-            <p className="text-[11px] text-[#16A34A]/80 mt-1 leading-snug">
-              Verified with multi-source evidence
+            <p className="text-[11px] text-[#575163] mt-1 leading-snug m-0">
+              Multi-source verified evidence
             </p>
           </div>
 
-          {/* Developing */}
-          <div className="p-4 rounded-2xl bg-[#FAF8FF]/70 border border-[#3D66A8]/30 flex flex-col justify-between">
+          <div className="p-4 rounded-2xl bg-[#ECFDFB] border border-[#BAE6E0] flex flex-col justify-between">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#3D66A8]">Developing</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#3D66A8]" />
+              <span className="text-xs font-medium text-[#0F766E]">Developing</span>
+              <span className="w-2 h-2 rounded-full bg-[#0F766E]" />
             </div>
-            <div className="text-3xl font-black text-[#3D66A8] tracking-tight">
+            <div
+              data-numeric="true"
+              className="type-dashboard-number text-3xl font-semibold text-[#0F766E] tabular-nums"
+            >
               {counts.developing}
             </div>
-            <p className="text-[11px] text-[#3D66A8]/80 mt-1 leading-snug">
-              Partial knowledge or active learning
+            <p className="text-[11px] text-[#575163] mt-1 leading-snug m-0">
+              Partial or active learning
             </p>
           </div>
 
-          {/* Needs Development */}
-          <div className="p-4 rounded-2xl bg-[#FAF8FF]/70 border border-[#D97706]/30 flex flex-col justify-between">
+          <div className="p-4 rounded-2xl bg-[#FEF7EC] border border-[#F3D9B1] flex flex-col justify-between">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#D97706]">Needs Dev</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D97706]" />
+              <span className="text-xs font-medium text-[#B45309]">Needs Dev</span>
+              <span className="w-2 h-2 rounded-full bg-[#B45309]" />
             </div>
-            <div className="text-3xl font-black text-[#D97706] tracking-tight">
+            <div
+              data-numeric="true"
+              className="type-dashboard-number text-3xl font-semibold text-[#B45309] tabular-nums"
+            >
               {counts.needsDevelopment}
             </div>
-            <p className="text-[11px] text-[#D97706]/80 mt-1 leading-snug">
+            <p className="text-[11px] text-[#575163] mt-1 leading-snug m-0">
               Beginner depth for target role
             </p>
           </div>
 
-          {/* Missing / No Evidence */}
-          <div className="p-4 rounded-2xl bg-[#EEE9E0]/60 border border-[#E7E3F5] flex flex-col justify-between">
+          <div className="p-4 rounded-2xl bg-[#F7FAF9] border border-[#E6E1EC] flex flex-col justify-between">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#6B6585]">No Evidence</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#6B6585]" />
+              <span className="text-xs font-medium text-[#7E778B]">No Evidence</span>
+              <span className="w-2 h-2 rounded-full bg-[#8CA096]" />
             </div>
-            <div className="text-3xl font-black text-[#1B1535] tracking-tight">
+            <div
+              data-numeric="true"
+              className="type-dashboard-number text-3xl font-semibold text-[#575163] tabular-nums"
+            >
               {counts.missing}
             </div>
-            <p className="text-[11px] text-[#6B6585] mt-1 leading-snug">
-              No verified records detected yet
+            <p className="text-[11px] text-[#7E778B] mt-1 leading-snug m-0">
+              No recorded evidence yet
             </p>
           </div>
         </div>
 
-        {/* Right Column: Overall Readiness Indicator (Section 7 & 8) */}
-        <div className="lg:col-span-5 bg-[#EEE9E0]/50 rounded-2xl border border-[#E7E3F5] p-5 flex flex-col justify-between space-y-4">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B6585] block mb-0.5">
-                Benchmark Score
+        {/* Right Column: Overall Readiness Indicator */}
+        <div className="lg:col-span-5 bg-[#F7FAF9] rounded-2xl border border-[#E6E1EC] p-5 flex flex-col justify-between space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <ScoreIndicator
+              score={readiness.overallScore}
+              maxScore={100}
+              size={84}
+              variant="ring"
+              showPercentage
+              showTierBadge
+            />
+            <div className="text-right space-y-1">
+              <span className="type-tech-label font-mono text-[10px] uppercase tracking-wider text-[#7E778B] block">
+                Evidence Coverage
               </span>
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-black text-[#1B1535] tracking-tight">
-                  {readiness.overallScore}%
-                </span>
-                <span className="text-xs font-bold text-[#6B6585]">
-                  Evidence Coverage
-                </span>
-              </div>
-            </div>
-
-            <div className="text-right">
-              <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFFCF7] text-[#120D2B] border border-[#E7E3F5]">
+              <span className="inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]">
                 {targetRole}
               </span>
             </div>
           </div>
 
-          {/* Visual Bar */}
+          {/* Stacked Composition Bar */}
           <div className="space-y-1.5">
-            <div className="w-full bg-[#E7E3F5] h-2.5 rounded-full overflow-hidden flex">
+            <div className="w-full bg-[#E6E1EC] h-2 rounded-full overflow-hidden flex">
               <div
-                className="bg-[#16A34A] h-full transition-all duration-500"
-                style={{ width: `${(counts.strong / counts.total) * 100}%` }}
+                className="bg-[#5F4A8B] h-full transition-all duration-500"
+                style={{ width: `${(counts.strong / safeTotal) * 100}%` }}
                 title={`Strong: ${counts.strong}`}
               />
               <div
-                className="bg-[#3D66A8] h-full transition-all duration-500"
-                style={{ width: `${(counts.developing / counts.total) * 100}%` }}
+                className="bg-[#0F766E] h-full transition-all duration-500"
+                style={{ width: `${(counts.developing / safeTotal) * 100}%` }}
                 title={`Developing: ${counts.developing}`}
               />
               <div
-                className="bg-[#B39A72] h-full transition-all duration-500"
-                style={{ width: `${(counts.needsDevelopment / counts.total) * 100}%` }}
+                className="bg-[#B45309] h-full transition-all duration-500"
+                style={{ width: `${(counts.needsDevelopment / safeTotal) * 100}%` }}
                 title={`Needs Dev: ${counts.needsDevelopment}`}
               />
               <div
-                className="bg-[#E7E3F5] h-full transition-all duration-500"
-                style={{ width: `${(counts.missing / counts.total) * 100}%` }}
+                className="bg-[#CBD8D2] h-full transition-all duration-500"
+                style={{ width: `${(counts.missing / safeTotal) * 100}%` }}
                 title={`No Evidence: ${counts.missing}`}
               />
             </div>
-            
-            <p className="text-[11px] text-[#6B6585] leading-snug">
-              Calculated from {counts.total} role benchmark skills. Internal indicator based on available profile evidence; not a hiring guarantee.
+
+            <p className="text-[11px] text-[#7E778B] leading-snug m-0">
+              Calculated from {counts.total} benchmark role skills using verified profile evidence.
             </p>
           </div>
         </div>
-
       </div>
 
-      {/* Breakdown by Core Dimensions (Section 40 & 41) */}
-      <div className="pt-4 border-t border-[#E7E3F5] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[#6B6585] font-medium">Technical Foundation</span>
-            <span className="font-bold text-[#1B1535]">{readiness.technicalFoundation}%</span>
+      {/* Breakdown by Core Dimensions */}
+      <div className="pt-4 border-t border-[#E5EEEC] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+        {[
+          { label: "Technical Foundation", val: readiness.technicalFoundation },
+          { label: "Core Role Skills", val: readiness.coreRoleSkills },
+          { label: "Advanced Skills", val: readiness.advancedSkills },
+          { label: "Production & MLOps", val: readiness.productionSkills },
+          { label: "Practical Evidence", val: readiness.practicalEvidence },
+        ].map((dim) => (
+          <div key={dim.label} className="bg-[#F7FAF9] p-3 rounded-xl border border-[#E5EEEC]">
+            <ProgressIndicator label={dim.label} value={dim.val} max={100} size="sm" />
           </div>
-          <div className="w-full bg-[#E7E3F5] h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-[#120D2B] h-full rounded-full"
-              style={{ width: `${readiness.technicalFoundation}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[#6B6585] font-medium">Core Role Skills</span>
-            <span className="font-bold text-[#1B1535]">{readiness.coreRoleSkills}%</span>
-          </div>
-          <div className="w-full bg-[#E7E3F5] h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-[#120D2B] h-full rounded-full"
-              style={{ width: `${readiness.coreRoleSkills}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[#6B6585] font-medium">Advanced Skills</span>
-            <span className="font-bold text-[#1B1535]">{readiness.advancedSkills}%</span>
-          </div>
-          <div className="w-full bg-[#E7E3F5] h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-[#120D2B] h-full rounded-full"
-              style={{ width: `${readiness.advancedSkills}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[#6B6585] font-medium">Production & MLOps</span>
-            <span className="font-bold text-[#1B1535]">{readiness.productionSkills}%</span>
-          </div>
-          <div className="w-full bg-[#E7E3F5] h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-[#120D2B] h-full rounded-full"
-              style={{ width: `${readiness.productionSkills}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-[#6B6585] font-medium">Practical Evidence</span>
-            <span className="font-bold text-[#1B1535]">{readiness.practicalEvidence}%</span>
-          </div>
-          <div className="w-full bg-[#E7E3F5] h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-[#120D2B] h-full rounded-full"
-              style={{ width: `${readiness.practicalEvidence}%` }}
-            />
-          </div>
-        </div>
+        ))}
       </div>
-    </section>
+    </VisualizationCard>
   );
 };

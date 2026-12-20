@@ -83,17 +83,20 @@ function ResumeCreatePageContent() {
     }
   }, [resumeData.personalInfo?.fullName, docTitle]);
 
-  // Sync template query param (?template=...)
+  const lastSyncedTemplateParamRef = useRef<string | null>(null);
+
+  // Sync template query param (?template=...) on initial arrival or param change only
   useEffect(() => {
-    if (templateQueryParam && templateQueryParam !== templateId) {
-      setTemplateId(templateQueryParam);
-      const matched = RESUME_TEMPLATES_REGISTRY.find((t) => t.id === templateQueryParam);
-      if (matched?.defaultTheme) {
-        setThemeId(matched.defaultTheme);
-      }
-      setViewMode("editor");
+    if (!templateQueryParam) return;
+    if (lastSyncedTemplateParamRef.current === templateQueryParam) return;
+    lastSyncedTemplateParamRef.current = templateQueryParam;
+    setTemplateId(templateQueryParam);
+    const matched = RESUME_TEMPLATES_REGISTRY.find((t) => t.id === templateQueryParam);
+    if (matched?.defaultTheme) {
+      setThemeId(matched.defaultTheme);
     }
-  }, [templateQueryParam, templateId, setTemplateId, setThemeId]);
+    setViewMode("editor");
+  }, [templateQueryParam, setTemplateId, setThemeId]);
 
   // Undo / Redo History Stack
   const { canUndo, canRedo, undo, redo } = useResumeHistory({
@@ -259,12 +262,12 @@ function ResumeCreatePageContent() {
         <div style="margin-bottom: 12pt;">
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 2pt;">
             <tr>
-              <td style="font-size: 11pt; font-weight: bold; color: #17143F; text-align: left;">${exp.position}</td>
-              <td style="font-size: 10pt; color: #4A5578; font-style: italic; text-align: right;">${exp.startDate} – ${exp.current ? "Present" : exp.endDate}</td>
+              <td style="font-size: 11pt; font-weight: bold; color: #000000; text-align: left;">${exp.position}</td>
+              <td style="font-size: 10pt; color: #575163; font-style: italic; text-align: right;">${exp.startDate} – ${exp.current ? "Present" : exp.endDate}</td>
             </tr>
             <tr>
-              <td style="font-size: 10.5pt; font-weight: 600; color: #6941F5; text-align: left;">${exp.company}</td>
-              <td style="font-size: 10pt; color: #4A5578; text-align: right;">${exp.location || ""}</td>
+              <td style="font-size: 10.5pt; font-weight: 600; color: #5F4A8B; text-align: left;">${exp.company}</td>
+              <td style="font-size: 10pt; color: #575163; text-align: right;">${exp.location || ""}</td>
             </tr>
           </table>
           <ul style="margin-top: 3pt; margin-bottom: 6pt; padding-left: 18pt;">
@@ -282,12 +285,12 @@ function ResumeCreatePageContent() {
         <div style="margin-bottom: 8pt;">
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="font-size: 11pt; font-weight: bold; color: #17143F;">${edu.degree} in ${edu.field}</td>
-              <td style="font-size: 10pt; color: #4A5578; font-style: italic; text-align: right;">${edu.startDate} – ${edu.endDate}</td>
+              <td style="font-size: 11pt; font-weight: bold; color: #000000;">${edu.degree} in ${edu.field}</td>
+              <td style="font-size: 10pt; color: #575163; font-style: italic; text-align: right;">${edu.startDate} – ${edu.endDate}</td>
             </tr>
             <tr>
-              <td style="font-size: 10pt; color: #6941F5;">${edu.institution}${edu.location ? ` – ${edu.location}` : ""}</td>
-              <td style="font-size: 10pt; color: #4A5578; text-align: right;">${edu.grade ? `Grade: ${edu.grade}` : ""}</td>
+              <td style="font-size: 10pt; color: #5F4A8B;">${edu.institution}${edu.location ? ` – ${edu.location}` : ""}</td>
+              <td style="font-size: 10pt; color: #575163; text-align: right;">${edu.grade ? `Grade: ${edu.grade}` : ""}</td>
             </tr>
           </table>
         </div>`
@@ -300,7 +303,7 @@ function ResumeCreatePageContent() {
             .filter(([_, list]) => Array.isArray(list) && list.length > 0)
             .map(
               ([cat, list]) =>
-                `<p style="margin: 3pt 0; font-size: 10.5pt;"><strong style="color: #17143F; text-transform: capitalize;">${cat}:</strong> ${(list as string[]).join(", ")}</p>`
+                `<p style="margin: 3pt 0; font-size: 10.5pt;"><strong style="color: #000000; text-transform: capitalize;">${cat}:</strong> ${(list as string[]).join(", ")}</p>`
             )
             .join("")
         : "";
@@ -313,11 +316,11 @@ function ResumeCreatePageContent() {
       <title>${fullName} - Resume</title>
       <style>
         @page { size: A4; margin: 0.75in; }
-        body { font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #17143F; line-height: 1.35; margin: 0; padding: 0; }
-        h1 { font-size: 22pt; color: #0B1220; margin: 0 0 2pt 0; font-weight: bold; }
-        .title { font-size: 12pt; color: #6941F5; font-weight: 600; margin-bottom: 4pt; }
-        .contact { font-size: 9.5pt; color: #555555; margin-bottom: 12pt; border-bottom: 1pt solid #E7E3F5; padding-bottom: 6pt; }
-        h2 { font-size: 12pt; color: #0B1220; border-bottom: 1.5pt solid #6941F5; margin-top: 12pt; margin-bottom: 6pt; text-transform: uppercase; font-weight: bold; }
+        body { font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #000000; line-height: 1.35; margin: 0; padding: 0; }
+        h1 { font-size: 22pt; color: #000000; margin: 0 0 2pt 0; font-weight: bold; }
+        .title { font-size: 12pt; color: #5F4A8B; font-weight: 600; margin-bottom: 4pt; }
+        .contact { font-size: 9.5pt; color: #555555; margin-bottom: 12pt; border-bottom: 1pt solid #E6E1EC; padding-bottom: 6pt; }
+        h2 { font-size: 12pt; color: #000000; border-bottom: 1.5pt solid #5F4A8B; margin-top: 12pt; margin-bottom: 6pt; text-transform: uppercase; font-weight: bold; }
       </style>
     </head>
     <body>
@@ -447,23 +450,23 @@ ${eduText}
   // VIEW: STEPS 1-4 THREE-PANE EDITOR WORKSPACE
   // ──────────────────────────────────────────────────────────────────────────
   return (
-    <div className="w-full h-screen overflow-hidden flex flex-col bg-[#FAF8FF] text-[#17143F] relative select-none">
+    <div className="w-full h-screen overflow-hidden flex flex-col bg-[#FFFFFF] text-[#28252D] relative select-none">
       {/* ════════════════════════════════════════════════════════════════════
           1. EDITOR TOP BAR (sticky, 64px)
       ════════════════════════════════════════════════════════════════════ */}
-      <header className="h-16 border-b border-[#E9E2FF] bg-white px-4 sm:px-6 flex items-center justify-between z-30 shrink-0 shadow-2xs">
+      <header className="h-16 border-b border-[#E6E1EC] bg-[#FFFFFF] px-4 sm:px-6 flex items-center justify-between z-30 shrink-0 shadow-2xs">
         {/* Left: Back arrow, editable title, autosave status */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={() => setViewMode("picker")}
-            className="p-1.5 rounded-lg text-[#4A5578] hover:text-[#17143F] hover:bg-[#F0ECFF] transition-colors"
+            className="p-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#E8DFF0] transition-colors"
             title="Return to Template Picker"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <div className="h-4 w-px bg-[#E9E2FF] hidden sm:block" />
+          <div className="h-4 w-px bg-[#E8DFF0] hidden sm:block" />
 
           {/* Editable Resume Title */}
           <div className="flex items-center gap-1.5 min-w-0 max-w-[200px] sm:max-w-[260px]">
@@ -477,25 +480,25 @@ ${eduText}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") setIsEditingTitle(false);
                 }}
-                className="text-xs font-bold text-[#17143F] bg-[#FAF8FF] border border-[#6941F5] rounded px-1.5 py-0.5 outline-none w-full"
+                className="text-xs font-bold text-[#28252D] bg-[#FFFFFF] border border-[#5F4A8B] rounded px-1.5 py-0.5 outline-none w-full"
               />
             ) : (
               <button
                 type="button"
                 onClick={() => setIsEditingTitle(true)}
-                className="flex items-center gap-1.5 text-xs font-bold text-[#17143F] hover:text-[#6941F5] transition-colors truncate group"
+                className="flex items-center gap-1.5 text-xs font-bold text-[#28252D] hover:text-[#5F4A8B] transition-colors truncate group"
                 title="Click to rename document"
               >
                 <span className="truncate">{docTitle}</span>
-                <Edit2 className="w-3 h-3 text-[#758196] group-hover:text-[#6941F5] shrink-0" />
+                <Edit2 className="w-3 h-3 text-[#758196] group-hover:text-[#5F4A8B] shrink-0" />
               </button>
             )}
           </div>
 
           {/* Autosave Status Badge */}
-          <div className="hidden lg:flex items-center gap-1 text-[11px] text-[#4A5578]">
+          <div className="hidden lg:flex items-center gap-1 text-[11px] text-[#575163]">
             {saveStatus === "saving" ? (
-              <span className="inline-flex items-center gap-1 text-[#D97706] font-medium">
+              <span className="inline-flex items-center gap-1 text-[#5F4A8B] font-medium">
                 <Loader2 className="w-3 h-3 animate-spin" />
                 Saving…
               </span>
@@ -513,12 +516,12 @@ ${eduText}
         </div>
 
         {/* Centre: Undo / Redo */}
-        <div className="hidden sm:flex items-center gap-1 bg-[#F0ECFF] p-1 rounded-xl border border-[#E9E2FF]">
+        <div className="hidden sm:flex items-center gap-1 bg-[#E8DFF0] p-1 rounded-xl border border-[#E6E1EC]">
           <button
             type="button"
             onClick={undo}
             disabled={!canUndo}
-            className="p-1 rounded-lg text-[#4A5578] hover:text-[#17143F] hover:bg-white disabled:opacity-30 transition-all"
+            className="p-1 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF] disabled:opacity-30 transition-all"
             title="Undo (Ctrl+Z)"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -527,7 +530,7 @@ ${eduText}
             type="button"
             onClick={redo}
             disabled={!canRedo}
-            className="p-1 rounded-lg text-[#4A5578] hover:text-[#17143F] hover:bg-white disabled:opacity-30 transition-all"
+            className="p-1 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF] disabled:opacity-30 transition-all"
             title="Redo (Ctrl+Y)"
           >
             <RotateCw className="w-3.5 h-3.5" />
@@ -540,9 +543,9 @@ ${eduText}
           <button
             type="button"
             onClick={() => setViewMode("picker")}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E9E2FF] bg-white hover:bg-[#FAF8FF] text-[#17143F] text-xs font-semibold shadow-2xs transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#28252D] text-xs font-semibold shadow-2xs transition-colors"
           >
-            <LayoutTemplate className="w-3.5 h-3.5 text-[#6941F5]" />
+            <LayoutTemplate className="w-3.5 h-3.5 text-[#5F4A8B]" />
             <span>Template</span>
           </button>
 
@@ -550,9 +553,9 @@ ${eduText}
           <button
             type="button"
             onClick={() => setIsDesignDrawerOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E9E2FF] bg-white hover:bg-[#FAF8FF] text-[#17143F] text-xs font-semibold shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#28252D] text-xs font-semibold shadow-2xs transition-colors"
           >
-            <Palette className="w-3.5 h-3.5 text-[#6941F5]" />
+            <Palette className="w-3.5 h-3.5 text-[#5F4A8B]" />
             <span className="hidden sm:inline">Design</span>
           </button>
 
@@ -560,7 +563,7 @@ ${eduText}
           <button
             type="button"
             onClick={() => setViewMode("review")}
-            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#6941F5]/30 bg-[#F0ECFF]/60 text-[#6941F5] hover:bg-[#F0ECFF] text-xs font-bold transition-colors"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#5F4A8B]/30 bg-[#E8DFF0]/60 text-[#5F4A8B] hover:bg-[#E8DFF0] text-xs font-bold transition-colors"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>Review</span>
@@ -571,7 +574,7 @@ ${eduText}
             <button
               type="button"
               onClick={() => setIsExportMenuOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold shadow-md transition-all cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>
@@ -579,16 +582,16 @@ ${eduText}
             </button>
 
             {isExportMenuOpen && (
-              <div className="absolute right-0 mt-1.5 w-44 bg-white rounded-xl border border-[#E9E2FF] shadow-xl p-1 z-50 text-xs">
+              <div className="absolute right-0 mt-1.5 w-44 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] shadow-xl p-1 z-50 text-xs">
                 <button
                   type="button"
                   onClick={() => {
                     setIsExportMenuOpen(false);
                     handleDownloadPDF();
                   }}
-                  className="w-full text-left p-2 rounded-lg hover:bg-[#F0ECFF]/60 text-[#17143F] font-semibold flex items-center gap-2"
+                  className="w-full text-left p-2 rounded-lg hover:bg-[#E8DFF0]/60 text-[#28252D] font-semibold flex items-center gap-2"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
+                  <FileText className="w-3.5 h-3.5 text-[#5F4A8B]" />
                   <span>PDF Document</span>
                 </button>
                 <button
@@ -597,9 +600,9 @@ ${eduText}
                     setIsExportMenuOpen(false);
                     handleDownloadDOCX();
                   }}
-                  className="w-full text-left p-2 rounded-lg hover:bg-[#F0ECFF]/60 text-[#17143F] font-semibold flex items-center gap-2"
+                  className="w-full text-left p-2 rounded-lg hover:bg-[#E8DFF0]/60 text-[#28252D] font-semibold flex items-center gap-2"
                 >
-                  <FileCode className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <FileCode className="w-3.5 h-3.5 text-[#5F4A8B]" />
                   <span>Word DOCX</span>
                 </button>
                 <button
@@ -608,9 +611,9 @@ ${eduText}
                     setIsExportMenuOpen(false);
                     handleExportTXT();
                   }}
-                  className="w-full text-left p-2 rounded-lg hover:bg-[#F0ECFF]/60 text-[#17143F] font-semibold flex items-center gap-2"
+                  className="w-full text-left p-2 rounded-lg hover:bg-[#E8DFF0]/60 text-[#28252D] font-semibold flex items-center gap-2"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#4A5578]" />
+                  <FileText className="w-3.5 h-3.5 text-[#575163]" />
                   <span>Plain TXT (ATS)</span>
                 </button>
               </div>
@@ -621,17 +624,17 @@ ${eduText}
           <button
             type="button"
             onClick={() => setIsDownloadModalOpen(true)}
-            className="p-1.5 rounded-xl border border-[#E9E2FF] bg-white hover:bg-[#FAF8FF] text-[#17143F] transition-colors"
+            className="p-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#28252D] transition-colors"
             title="Share Resume Link"
           >
-            <Share2 className="w-3.5 h-3.5 text-[#6941F5]" />
+            <Share2 className="w-3.5 h-3.5 text-[#5F4A8B]" />
           </button>
 
           {/* ATS Score Chip */}
           <button
             type="button"
             onClick={() => setIsAtsDrawerOpen(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8F6EF] hover:bg-[#ECFDF5] border border-[#10B981]/30 text-[#10B981] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8F6EF] hover:bg-[#ECF5F0] border border-[#10B981]/30 text-[#10B981] text-xs font-bold transition-all shadow-2xs cursor-pointer"
             title="Click to view ATS breakdown & keyword suggestions"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -653,17 +656,17 @@ ${eduText}
           5. DESIGN PANEL SLIDE-OVER DRAWER
       ════════════════════════════════════════════════════════════════════ */}
       {isDesignDrawerOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 backdrop-blur-xs flex justify-end animate-in fade-in duration-150">
-          <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-200">
-            <div className="p-4 px-5 border-b border-[#E9E2FF] flex items-center justify-between bg-[#FAF8FF]">
+        <div className="fixed inset-0 z-50 overflow-hidden bg-black/40  flex justify-end animate-in fade-in duration-150">
+          <div className="w-full max-w-md bg-[#FFFFFF] h-full shadow-2xl flex flex-col border-l border-[#E6E1EC] animate-in slide-in-from-right duration-200">
+            <div className="p-4 px-5 border-b border-[#E6E1EC] flex items-center justify-between bg-[#FFFFFF]">
               <div className="flex items-center gap-2">
-                <Palette className="w-4 h-4 text-[#6941F5]" />
-                <h3 className="text-sm font-bold text-[#17143F]">Document Design & Styling</h3>
+                <Palette className="w-4 h-4 text-[#5F4A8B]" />
+                <h3 className="text-sm font-bold text-[#28252D]">Document Design & Styling</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsDesignDrawerOpen(false)}
-                className="p-1.5 rounded-lg text-[#758196] hover:text-[#17143F] hover:bg-black/5"
+                className="p-1.5 rounded-lg text-[#758196] hover:text-[#28252D] hover:bg-black/5"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -741,7 +744,7 @@ ${eduText}
             min-height: 297mm !important;
             transform: none !important;
             background: #ffffff !important;
-            color: #17143F !important;
+            color: #000000 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
@@ -759,9 +762,9 @@ export default function ResumeCreatePage() {
   return (
     <Suspense
       fallback={
-        <div className="w-screen h-screen flex flex-col items-center justify-center bg-[#FAF8FF] gap-3">
+        <div className="w-screen h-screen flex flex-col items-center justify-center bg-[#FFFFFF] gap-3">
           <LatticeLoader />
-          <p className="text-xs font-semibold text-[#4A5578]">
+          <p className="text-xs font-semibold text-[#575163]">
             Initializing Resume Studio...
           </p>
         </div>

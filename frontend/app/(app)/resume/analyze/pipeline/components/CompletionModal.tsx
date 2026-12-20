@@ -67,30 +67,30 @@ export function CompletionModal({ score, verdict, analysisId, isOpen }: Completi
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#6941F5]/40 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-md p-8 rounded-[28px] bg-white border border-[#E5EAF1] shadow-2xl text-center relative overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#5F4A8B]/40  animate-in fade-in duration-200">
+      <div className="w-full max-w-md p-8 rounded-[28px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xl text-center relative overflow-hidden">
         
         {/* Soft Navy Ambient Flare */}
         <div
           className="absolute -top-12 left-1/2 -translate-x-1/2 w-64 h-28 blur-2xl pointer-events-none opacity-20"
           style={{
-            background: "radial-gradient(circle, #FAF8FF 0%, transparent 70%)",
+            background: "radial-gradient(circle, #F7F5F2 0%, transparent 70%)",
           }}
         />
 
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FAF8FF] border border-[#CFD7E2] text-[#17143F] text-xs font-mono mb-4 font-semibold shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-mono mb-4 font-semibold shadow-2xs">
           <CheckCircle2 className="w-3.5 h-3.5 text-[#18794E]" />
           <span>Audit Complete &bull; 28 Checks Verified</span>
         </div>
 
         {/* Score Readout with Tabular Nums */}
         <div className="my-3">
-          <div className="text-5xl sm:text-6xl font-black text-[#17143F] font-mono tracking-tight tabular-nums">
+          <div className="text-5xl sm:text-6xl font-black text-[#28252D] font-mono tracking-tight tabular-nums">
             {displayScore}
             <span className="text-xl text-[#758196] font-normal"> / 100</span>
           </div>
           <div className="mt-2">
-            <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#F4F6F9] border border-[#E5EAF1] text-[#17143F] shadow-2xs">
+            <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] shadow-2xs">
               {verdict}
             </span>
           </div>
@@ -104,7 +104,7 @@ export function CompletionModal({ score, verdict, analysisId, isOpen }: Completi
         <div className="mt-6 space-y-3">
           <Link
             href={reportUrl}
-            className="w-full py-3.5 px-5 rounded-full text-xs font-semibold bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md cursor-pointer no-underline group"
+            className="w-full py-3.5 px-5 rounded-full text-xs font-semibold bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#28252D] text-white transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md cursor-pointer no-underline group"
           >
             <FileCheck size={16} />
             <span>Open Full Diagnostic Report</span>
@@ -112,8 +112,8 @@ export function CompletionModal({ score, verdict, analysisId, isOpen }: Completi
           </Link>
 
           <div className="text-[11px] font-mono text-[#758196] flex items-center justify-center gap-1.5 tabular-nums">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5] animate-pulse" />
-            <span>Auto-opening in <strong className="text-[#172B45]">{countdown}s</strong></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B] animate-pulse" />
+            <span>Auto-opening in <strong className="text-[#28252D]">{countdown}s</strong></span>
           </div>
         </div>
 

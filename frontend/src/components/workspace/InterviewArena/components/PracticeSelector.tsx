@@ -124,13 +124,13 @@ export function PracticeSelector({
   const activeTypeMeta = TYPES.find((t) => t.id === selectedType) || TYPES[0];
 
   return (
-    <div className="w-full bg-white dark:bg-[#141416] rounded-xl border border-[#E5E7EB] dark:border-neutral-800 p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-colors">
+    <div className="w-full bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
         <div>
-          <h3 className="text-lg sm:text-xl font-bold text-[#111827] dark:text-white m-0">
+          <h3 className="text-lg sm:text-xl font-bold text-[#28252D] m-0">
             Practice
           </h3>
-          <p className="text-[13px] text-[#6B7280] dark:text-neutral-400 mt-0.5 m-0">
+          <p className="text-[13px] text-[#7E778B] mt-0.5 m-0">
             Select a discipline and format to begin focused preparation.
           </p>
         </div>
@@ -138,7 +138,7 @@ export function PracticeSelector({
 
       {/* Step 1: Practice Type Selector Pills */}
       <div className="flex flex-col gap-2 mb-6">
-        <span className="text-[12px] font-medium text-[#6B7280] dark:text-neutral-400">
+        <span className="text-[12px] font-medium text-[#7E778B]">
           Practice for
         </span>
         <div className="flex flex-wrap items-center gap-2">
@@ -151,8 +151,8 @@ export function PracticeSelector({
                 onClick={() => setSelectedType(item.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all cursor-pointer border ${
                   isSelected
-                    ? "bg-[#F4F7FC] dark:bg-[#6941F5]/20 text-[#17143F] dark:text-[#F39EB0] border-[#6941F5]/30 dark:border-[#6941F5]/50 shadow-2xs"
-                    : "bg-[#F9FAFB] dark:bg-neutral-800 text-[#4B5563] dark:text-neutral-300 border-[#E5E7EB] dark:border-neutral-700 hover:text-[#111827] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-750"
+                    ? "bg-[#F4F7FC] text-white border-[#5F4A8B]/30 shadow-2xs"
+                    : "bg-[#F9FAFB] text-[#4B5563] border-[#E6E1EC] hover:text-[#28252D] hover:bg-[#FFFFFF]"
                 }`}
               >
                 <Icon size={15} />
@@ -163,14 +163,14 @@ export function PracticeSelector({
         </div>
 
         {/* Dynamic single-sentence description */}
-        <p className="text-[12px] text-[#6B7280] dark:text-neutral-400 mt-1 italic m-0">
+        <p className="text-[12px] text-[#7E778B] mt-1 italic m-0">
           {activeTypeMeta.desc}
         </p>
       </div>
 
       {/* Step 2: Practice Mode Selector */}
-      <div className="flex flex-col gap-2 mb-6 pt-5 border-t border-[#E5E7EB] dark:border-neutral-800">
-        <span className="text-[12px] font-medium text-[#6B7280] dark:text-neutral-400">
+      <div className="flex flex-col gap-2 mb-6 pt-5 border-t border-[#E6E1EC]">
+        <span className="text-[12px] font-medium text-[#7E778B]">
           Practice mode
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -183,16 +183,16 @@ export function PracticeSelector({
                 onClick={() => setSelectedMode(m.id)}
                 className={`p-3.5 rounded-lg border transition-all cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? "bg-[#F4F7FC]/60 dark:bg-[#6941F5]/15 border-[#6941F5]/40 dark:border-[#6941F5]/60 shadow-2xs"
-                    : "bg-white dark:bg-neutral-850 border-[#E5E7EB] dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700"
+                    ? "bg-[#F4F7FC]/60 border-[#5F4A8B]/40 shadow-2xs"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC]"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <div
                     className={`w-7 h-7 rounded-md flex items-center justify-center ${
                       isSelected
-                        ? "bg-[#6941F5] text-white"
-                        : "bg-[#F3F4F6] dark:bg-neutral-800 text-[#6B7280] dark:text-neutral-400"
+                        ? "bg-[#5F4A8B] text-white"
+                        : "bg-[#F3F4F6] text-[#7E778B]"
                     }`}
                   >
                     <Icon size={14} />
@@ -200,14 +200,14 @@ export function PracticeSelector({
                   <span
                     className={`text-[13px] font-medium ${
                       isSelected
-                        ? "text-[#17143F] dark:text-[#F39EB0]"
-                        : "text-[#111827] dark:text-white"
+                        ? "text-[#28252D]"
+                        : "text-[#28252D]"
                     }`}
                   >
                     {m.label}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#6B7280] dark:text-neutral-400 mt-2 line-clamp-2 leading-relaxed m-0">
+                <p className="text-[11px] text-[#7E778B] mt-2 line-clamp-2 leading-relaxed m-0">
                   {m.hint}
                 </p>
               </div>
@@ -217,10 +217,10 @@ export function PracticeSelector({
       </div>
 
       {/* Step 3: Primary Practice CTA & Secondary Action */}
-      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E5E7EB] dark:border-neutral-800">
+      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E6E1EC]">
         <button
           onClick={() => onStartPractice(selectedType, selectedMode)}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#6941F5] hover:bg-[#56101B] active:bg-[#430C15] text-white text-[13px] font-medium transition-all shadow-xs cursor-pointer border-none"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#5F4A8B] hover:bg-[#56101B] active:bg-[#430C15] text-white text-[13px] font-medium transition-all shadow-xs cursor-pointer border-none"
         >
           <span>
             Start {selectedMode === "mock" ? "mock interview" : selectedMode === "live" ? "AI interview" : "practice"}
@@ -230,7 +230,7 @@ export function PracticeSelector({
 
         <button
           onClick={() => onBrowseQuestions(selectedType)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent hover:bg-neutral-50 dark:hover:bg-neutral-800 text-[#4B5563] dark:text-neutral-300 text-[13px] font-medium transition-colors cursor-pointer border border-[#E5E7EB] dark:border-neutral-700"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent hover:bg-[#FFFFFF] text-[#4B5563] text-[13px] font-medium transition-colors cursor-pointer border border-[#E6E1EC]"
         >
           <span>Browse {activeTypeMeta.label.toLowerCase()} questions</span>
         </button>

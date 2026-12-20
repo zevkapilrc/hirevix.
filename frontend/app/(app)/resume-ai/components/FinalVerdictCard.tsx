@@ -13,15 +13,15 @@ export const FinalVerdictCard: React.FC<FinalVerdictCardProps> = ({ verdict, onT
   if (!verdict) return null;
 
   return (
-    <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0C0C10] via-[#120D2B] to-[#08080C] border border-[#1B1535]/40 shadow-2xl space-y-6">
+    <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0C0C10] via-[#000000] to-[#08080C] border border-[#000000]/40 shadow-2xl space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-white/5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-[#1B1535]/30 border border-[#1B1535]/50 text-rose-400">
+          <div className="p-2.5 rounded-xl bg-[#000000]/30 border border-[#000000]/50 text-rose-400">
             <Award className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-lg font-bold text-white">Final Intelligence Verdict</h3>
-            <p className="text-xs text-slate-400">Consolidated score and hiring readiness summary</p>
+            <p className="text-xs text-[#7E778B]">Consolidated score and hiring readiness summary</p>
           </div>
         </div>
 
@@ -33,7 +33,7 @@ export const FinalVerdictCard: React.FC<FinalVerdictCardProps> = ({ verdict, onT
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* ATS Compatibility */}
         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
-          <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold block">
+          <span className="text-[10px] text-[#7E778B] uppercase tracking-wider font-semibold block">
             ATS Status
           </span>
           <span className="text-sm font-bold text-emerald-400 flex items-center gap-1.5">
@@ -44,7 +44,7 @@ export const FinalVerdictCard: React.FC<FinalVerdictCardProps> = ({ verdict, onT
 
         {/* Career Readiness */}
         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
-          <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold block">
+          <span className="text-[10px] text-[#7E778B] uppercase tracking-wider font-semibold block">
             Career Readiness
           </span>
           <span className="text-sm font-bold text-rose-300 flex items-center gap-1.5">
@@ -55,7 +55,7 @@ export const FinalVerdictCard: React.FC<FinalVerdictCardProps> = ({ verdict, onT
 
         {/* Shortlist Readiness */}
         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
-          <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold block">
+          <span className="text-[10px] text-[#7E778B] uppercase tracking-wider font-semibold block">
             Recruiter Shortlist
           </span>
           <span
@@ -75,7 +75,7 @@ export const FinalVerdictCard: React.FC<FinalVerdictCardProps> = ({ verdict, onT
 
       {/* Recommended Next Action */}
       {verdict.recommendedNextAction && (
-        <div className="p-4 rounded-2xl bg-[#1B1535]/20 border border-[#1B1535]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-[#000000]/20 border border-[#000000]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-rose-300 block">
               Recommended Next Action

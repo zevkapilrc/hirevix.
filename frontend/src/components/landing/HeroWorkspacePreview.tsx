@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,7 +19,7 @@ export default function HeroWorkspacePreview() {
           <span className="w-3 h-3 rounded-full bg-rose-500/80" />
           <span className="w-3 h-3 rounded-full bg-amber-500/80" />
           <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-          <span className="text-xs font-mono text-slate-400 font-bold ml-2">Hyrevix Workspace Preview</span>
+          <span className="text-xs font-mono text-[#7E778B] font-bold ml-2">Hirevix. Workspace Preview</span>
         </div>
 
         {/* State Switcher */}
@@ -30,8 +30,8 @@ export default function HeroWorkspacePreview() {
               onClick={() => setActiveStateIdx(idx)}
               className={`px-3 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer border ${
                 activeStateIdx === idx
-                  ? "bg-[#6941F5] text-white border-rose-400/40 shadow-sm"
-                  : "text-slate-400 hover:text-white border-transparent"
+                  ? "bg-[#5F4A8B] text-white border-rose-400/40 shadow-sm"
+                  : "text-[#7E778B] hover:text-white border-transparent"
               }`}
             >
               {st.label}
@@ -44,30 +44,30 @@ export default function HeroWorkspacePreview() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 relative">
         
         {/* Left Column: Realistic Resume Preview Document (7 Cols) */}
-        <div className="md:col-span-7 bg-[#161313] border border-white/[0.08] rounded-2xl p-5 space-y-4 shadow-inner text-slate-200">
+        <div className="md:col-span-7 bg-[#161313] border border-white/[0.08] rounded-2xl p-5 space-y-4 shadow-inner text-[#28252D]">
           <div className="border-b border-white/[0.08] pb-3 space-y-1">
             <h4 className="font-extrabold text-white text-base">Aarav Menon</h4>
             <p className="text-xs text-rose-400 font-mono font-semibold">Junior Data Analyst · Data Engineering Focus</p>
-            <p className="text-[11px] text-slate-400 font-mono">aarav.menon@example.com · github.com/aaravmenon · Bengaluru, IN</p>
+            <p className="text-[11px] text-[#7E778B] font-mono">aarav.menon@example.com · github.com/aaravmenon · Bengaluru, IN</p>
           </div>
 
           {/* Education */}
           <div className="space-y-1 text-xs">
-            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Education</span>
+            <span className="text-[10px] font-mono font-bold text-[#7E778B] uppercase tracking-wider">Education</span>
             <div className="font-bold text-white">B.Tech Artificial Intelligence & Data Science</div>
-            <div className="text-[11px] text-slate-400">CGPA: 8.9/10.0 · 2020 - 2024</div>
+            <div className="text-[11px] text-[#7E778B]">CGPA: 8.9/10.0 · 2020 - 2024</div>
           </div>
 
           {/* Featured Projects */}
           <div className="space-y-2 text-xs">
-            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Key Projects</span>
+            <span className="text-[10px] font-mono font-bold text-[#7E778B] uppercase tracking-wider">Key Projects</span>
             
-            <div className={`p-3 rounded-xl border transition-all ${activeStateIdx === 1 ? "bg-[#6941F5]/20 border-rose-500/50" : "bg-white/[0.03] border-white/[0.06]"}`}>
+            <div className={`p-3 rounded-xl border transition-all ${activeStateIdx === 1 ? "bg-[#5F4A8B]/20 border-rose-500/50" : "bg-white/[0.03] border-white/[0.06]"}`}>
               <div className="flex items-center justify-between font-bold text-white text-xs">
                 <span>Retail Sales Insight Dashboard</span>
                 <span className="text-[10px] font-mono text-emerald-400">61/100 Audit</span>
               </div>
-              <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+              <p className="text-[11px] text-[#575163] mt-1 leading-relaxed">
                 Constructed PostgreSQL data pipeline and Streamlit dashboard processing 120,000 monthly transactions, reducing report generation time by 45%.
               </p>
             </div>
@@ -75,10 +75,10 @@ export default function HeroWorkspacePreview() {
 
           {/* Skills */}
           <div className="space-y-1.5 text-xs">
-            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Technical Skills</span>
+            <span className="text-[10px] font-mono font-bold text-[#7E778B] uppercase tracking-wider">Technical Skills</span>
             <div className="flex flex-wrap gap-1.5">
               {["Python", "SQL", "Power BI", "Pandas", "PostgreSQL", "FastAPI", "Docker"].map((sk) => (
-                <span key={sk} className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-[10px] font-mono text-slate-300">
+                <span key={sk} className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-[10px] font-mono text-[#575163]">
                   {sk}
                 </span>
               ))}
@@ -90,7 +90,7 @@ export default function HeroWorkspacePreview() {
         <div className="md:col-span-5 space-y-4 flex flex-col justify-between">
           
           {/* ATS Score Card with 3D Cyber Orb Accent */}
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#6941F5]/40 via-[#101010] to-[#101010] border border-[#6941F5]/60 shadow-xl space-y-2 relative overflow-hidden group">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#5F4A8B]/40 via-[#101010] to-[#101010] border border-[#5F4A8B]/60 shadow-xl space-y-2 relative overflow-hidden group">
             {/* 3D Background Orb Canvas */}
             <div className="absolute -right-6 -bottom-6 w-32 h-32 pointer-events-none opacity-80 group-hover:scale-110 transition-transform">
               <Hero3DOrbVisual className="w-full h-full" />
@@ -107,9 +107,9 @@ export default function HeroWorkspacePreview() {
             </div>
             <div className="relative z-10 flex items-baseline gap-2">
               <span className="text-4xl font-black font-mono text-white">{currentState.score}</span>
-              <span className="text-xs text-slate-400 font-mono">/ 100</span>
+              <span className="text-xs text-[#7E778B] font-mono">/ 100</span>
             </div>
-            <p className="relative z-10 text-[11px] text-slate-300 font-mono">{currentState.scoreLabel}</p>
+            <p className="relative z-10 text-[11px] text-[#575163] font-mono">{currentState.scoreLabel}</p>
           </div>
 
           {/* AI Floating Suggestion Card */}
@@ -120,14 +120,14 @@ export default function HeroWorkspacePreview() {
                 {currentState.suggestionTitle}
               </span>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed font-sans">
+            <p className="text-xs text-[#575163] leading-relaxed font-sans">
               {currentState.suggestionText}
             </p>
           </div>
 
           {/* Role Match Indicator */}
           <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between text-xs font-mono">
-            <span className="text-slate-400">Target Role Match:</span>
+            <span className="text-[#7E778B]">Target Role Match:</span>
             <span className="text-rose-300 font-bold">96% High Fit</span>
           </div>
 

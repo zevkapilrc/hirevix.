@@ -194,24 +194,24 @@ export function JDAnalyzerWorkspace() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-page text-ink-950 flex flex-col font-sans selection:bg-primary-50 selection:text-primary-700">
       {/* Unified Tools Navigation Hub */}
       <ToolsHubNav activeTab="jd" />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* ── Page Header Strip ── */}
-        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs mb-8 text-left">
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-surface border border-line p-6 sm:p-8 shadow-level-1 mb-8 text-left">
           <HomeHeroBackdrop />
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC]/35 text-[#5F4A8B] text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-primary-600" />
                 <span>Requisition &amp; ATS Intelligence</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
                 Universal Job Description &amp; Keyword Analyzer
               </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
+              <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed m-0">
                 Deconstruct corporate job specifications into deterministic OCR keyword vectors, hard technical prerequisites, and anticipated technical screen questions.
               </p>
             </div>
@@ -219,9 +219,9 @@ export function JDAnalyzerWorkspace() {
             <div className="flex items-center gap-2.5 shrink-0">
               <Link
                 href="/templates/job-descriptions"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface hover:bg-subtle text-ink-950 hover:text-primary-600 border border-line text-xs font-semibold shadow-2xs transition-all no-underline"
               >
-                <Briefcase className="w-3.5 h-3.5 text-[#6941F5]" />
+                <Briefcase className="w-3.5 h-3.5 text-primary-600" />
                 <span>Browse JD Templates</span>
               </Link>
             </div>
@@ -232,14 +232,14 @@ export function JDAnalyzerWorkspace() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
           {/* Left Panel: Paste Input & Presets (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
+            <div className="p-6 rounded-[20px] bg-surface border border-line shadow-level-1 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-[#17143F] m-0">
+                <h2 className="text-base font-bold text-ink-950 m-0">
                   Job Posting Input
                 </h2>
                 <button
                   onClick={() => setJdText(JD_PRESETS[0].text)}
-                  className="text-[11px] font-semibold text-[#6941F5] hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-0"
+                  className="text-[11px] font-semibold text-primary-600 hover:underline flex items-center gap-1 cursor-pointer bg-transparent border-0"
                 >
                   <RefreshCw className="w-3 h-3" />
                   <span>Reset Default</span>
@@ -248,7 +248,7 @@ export function JDAnalyzerWorkspace() {
 
               {/* Sample Preset Switcher */}
               <div>
-                <span className="block text-[11px] font-semibold text-[#51607A] mb-1.5">
+                <span className="block text-[11px] font-semibold text-[#575163] mb-1.5">
                   Load Sample Requisition:
                 </span>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -256,7 +256,7 @@ export function JDAnalyzerWorkspace() {
                     <button
                       key={preset.id}
                       onClick={() => setJdText(preset.text)}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-[11px] font-medium text-[#17143F] hover:text-[#6941F5] transition-all cursor-pointer truncate"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-[11px] font-medium text-[#28252D] hover:text-[#5F4A8B] transition-all cursor-pointer truncate"
                     >
                       {preset.label}
                     </button>
@@ -266,10 +266,10 @@ export function JDAnalyzerWorkspace() {
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-[#17143F]">
+                  <label className="text-xs font-semibold text-[#28252D]">
                     Paste Full Job Specification Text:
                   </label>
-                  <span className="text-[10px] font-mono text-[#51607A]">
+                  <span className="text-[10px] font-mono text-[#575163]">
                     {extractedIntelligence.wordCount} words · ~{extractedIntelligence.estimatedReadingTime} min read
                   </span>
                 </div>
@@ -277,7 +277,7 @@ export function JDAnalyzerWorkspace() {
                   rows={12}
                   value={jdText}
                   onChange={(e) => setJdText(e.target.value)}
-                  className="w-full p-3 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] leading-relaxed focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                  className="w-full p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] leading-relaxed focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                   placeholder="Paste requirements, responsibilities, and qualifications from LinkedIn, Greenhouse, or Workday..."
                 />
               </div>
@@ -286,14 +286,14 @@ export function JDAnalyzerWorkspace() {
               <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   onClick={handleTailorResume}
-                  className="py-2.5 px-4 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                  className="py-2.5 px-4 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
                 >
                   <Split className="w-3.5 h-3.5" />
                   <span>Tailor Resume to JD</span>
                 </button>
                 <button
                   onClick={handleAuditResume}
-                  className="py-2.5 px-4 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="py-2.5 px-4 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                 >
                   <FileCheck2 className="w-3.5 h-3.5" />
                   <span>Audit Match Score</span>
@@ -306,40 +306,40 @@ export function JDAnalyzerWorkspace() {
           <div className="lg:col-span-7 space-y-6">
             {/* Quick Summary Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-[18px] bg-[#FAF8FF] border border-[#E9E2FF]">
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider block">
+              <div className="p-4 rounded-[18px] bg-[#FFFFFF] border border-[#E6E1EC]">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider block">
                   Minimum Tenure Signal
                 </span>
-                <div className="text-sm font-bold text-[#17143F] mt-1">
+                <div className="text-sm font-bold text-[#28252D] mt-1">
                   {extractedIntelligence.experienceSignal}
                 </div>
               </div>
 
-              <div className="p-4 rounded-[18px] bg-[#FAF8FF] border border-[#E9E2FF]">
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider block">
+              <div className="p-4 rounded-[18px] bg-[#FFFFFF] border border-[#E6E1EC]">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider block">
                   Identified Keywords
                 </span>
-                <div className="text-sm font-bold text-[#17143F] mt-1">
+                <div className="text-sm font-bold text-[#28252D] mt-1">
                   {extractedIntelligence.keywords.length} Core Technologies Detected
                 </div>
               </div>
             </div>
 
             {/* Extracted Keyword Matrix */}
-            <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#F0ECFF] pb-3">
+            <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E8DFF0] pb-3">
                 <div>
-                  <h2 className="text-base font-bold text-[#17143F] m-0">
+                  <h2 className="text-base font-bold text-[#28252D] m-0">
                     Mandatory Technical Keywords & Frequency
                   </h2>
-                  <p className="text-xs text-[#51607A] m-0 mt-0.5">
+                  <p className="text-xs text-[#575163] m-0 mt-0.5">
                     Terms prioritized by Workday, Greenhouse, and Lever OCR parsers.
                   </p>
                 </div>
               </div>
 
               {extractedIntelligence.keywords.length === 0 ? (
-                <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-xs text-[#51607A]">
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#575163]">
                   Paste a longer technical job description on the left to extract canonical stack terms and frequency counts.
                 </div>
               ) : (
@@ -347,20 +347,20 @@ export function JDAnalyzerWorkspace() {
                   {extractedIntelligence.keywords.map((kw, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                         <div className="truncate">
-                          <span className="text-xs font-bold text-[#17143F] block truncate">
+                          <span className="text-xs font-bold text-[#28252D] block truncate">
                             {kw.word}
                           </span>
-                          <span className="text-[10px] text-[#51607A] block">
+                          <span className="text-[10px] text-[#575163] block">
                             {kw.type}
                           </span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] shrink-0">
+                      <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] shrink-0">
                         {kw.count}x
                       </span>
                     </div>
@@ -370,19 +370,19 @@ export function JDAnalyzerWorkspace() {
             </div>
 
             {/* Dynamic Interview Screening Questions */}
-            <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#F0ECFF] pb-3">
+            <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E8DFF0] pb-3">
                 <div>
-                  <h2 className="text-base font-bold text-[#17143F] m-0">
+                  <h2 className="text-base font-bold text-[#28252D] m-0">
                     Anticipated Technical Screening Probes
                   </h2>
-                  <p className="text-xs text-[#51607A] m-0 mt-0.5">
+                  <p className="text-xs text-[#575163] m-0 mt-0.5">
                     Questions technical hiring managers frequently ask based on this stack.
                   </p>
                 </div>
                 <button
                   onClick={handleCopyScreeners}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                 >
                   {copiedScreeners ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                   <span>{copiedScreeners ? "Copied" : "Copy Questions"}</span>
@@ -393,9 +393,9 @@ export function JDAnalyzerWorkspace() {
                 {extractedIntelligence.screeners.map((q, qIdx) => (
                   <div
                     key={qIdx}
-                    className="p-3.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-start gap-2.5 text-xs text-[#17143F] leading-relaxed"
+                    className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-start gap-2.5 text-xs text-[#28252D] leading-relaxed"
                   >
-                    <HelpCircle className="w-4 h-4 text-[#6941F5] shrink-0 mt-0.5" />
+                    <HelpCircle className="w-4 h-4 text-[#5F4A8B] shrink-0 mt-0.5" />
                     <span>{q}</span>
                   </div>
                 ))}
@@ -404,7 +404,7 @@ export function JDAnalyzerWorkspace() {
               <div className="pt-2">
                 <Link
                   href="/interview/prep"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6941F5] hover:underline no-underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5F4A8B] hover:underline no-underline"
                 >
                   <span>Practice answers in Interview Preparation Studio</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -103,15 +103,15 @@ export function ResumePreviewFrame({
 
   return (
     <div
-      className={`w-full bg-white rounded-2xl border border-[#E5EAF1] shadow-[0_12px_36px_rgba(16,40,68,0.06)] overflow-hidden flex flex-col text-left ${className}`}
+      className={`w-full bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-[0_12px_36px_rgba(16,40,68,0.06)] overflow-hidden flex flex-col text-left ${className}`}
     >
       {/* Top Paper Metadata Bar */}
       {showToolbar && (
-        <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E5EAF1] flex items-center justify-between gap-3 text-xs">
+        <div className="px-4 py-3 bg-[#FFFFFF] border-b border-[#E6E1EC] flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2 h-2 rounded-full bg-[#1F8A5B]" />
-            <span className="font-semibold text-[#172B45] truncate">{title}</span>
-            <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-[#536174] bg-white border border-[#E5EAF1] px-2 py-0.5 rounded">
+            <span className="font-semibold text-[#28252D] truncate">{title}</span>
+            <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-[#536174] bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded">
               <ShieldCheck className="w-3 h-3 text-[#17143F]" />
               ATS Parsed
             </span>
@@ -126,7 +126,7 @@ export function ResumePreviewFrame({
             {ctaHref && (
               <Link
                 href={ctaHref}
-                className="inline-flex items-center gap-1 font-semibold text-xs text-[#17143F] hover:text-[#1B1535] no-underline px-2.5 py-1 rounded-lg bg-white border border-[#E5EAF1] shadow-2xs transition-colors"
+                className="inline-flex items-center gap-1 font-semibold text-xs text-[#17143F] hover:text-[#575163] no-underline px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs transition-colors"
               >
                 <span>{ctaLabel}</span>
                 <ExternalLink className="w-3 h-3" />
@@ -137,11 +137,11 @@ export function ResumePreviewFrame({
       )}
 
       {/* Main Paper Workspace */}
-      <div className="p-6 sm:p-8 bg-white relative selection:bg-[#E2EAF4]">
+      <div className="p-6 sm:p-8 bg-[#FFFFFF] relative selection:bg-[#E2EAF4]">
         {/* Subtle Paper Header */}
-        <div className="border-b border-[#E5EAF1] pb-4 mb-5">
+        <div className="border-b border-[#E6E1EC] pb-4 mb-5">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h3 className="font-bold text-xl sm:text-2xl text-[#172B45] tracking-tight m-0">
+            <h3 className="font-bold text-xl sm:text-2xl text-[#28252D] tracking-tight m-0">
               {candidateName}
             </h3>
             <div className="font-mono text-xs text-[#536174]">
@@ -171,7 +171,7 @@ export function ResumePreviewFrame({
           {experienceItems.map((exp, idx) => (
             <div key={idx} className="space-y-1">
               <div className="flex items-baseline justify-between text-xs">
-                <span className="font-semibold text-[#172B45]">
+                <span className="font-semibold text-[#28252D]">
                   {exp.role} — <span className="font-normal text-[#536174]">{exp.company}</span>
                 </span>
                 <span className="font-mono text-[11px] text-[#758196]">{exp.period}</span>
@@ -196,7 +196,7 @@ export function ResumePreviewFrame({
             {skills.map((skill, sIdx) => (
               <span
                 key={sIdx}
-                className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F4F6F9] text-[#172B45] border border-[#E5EAF1]"
+                className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC]"
               >
                 {skill}
               </span>
@@ -206,7 +206,7 @@ export function ResumePreviewFrame({
 
         {/* Marginal Annotations if present */}
         {annotations.length > 0 && (
-          <div className="mt-6 pt-4 border-t border-[#E5EAF1] space-y-2">
+          <div className="mt-6 pt-4 border-t border-[#E6E1EC] space-y-2">
             <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#17143F] flex items-center gap-1.5">
               <SlidersHorizontal className="w-3 h-3 text-[#17143F]" />
               <span>ATS Auditor Annotations ({annotations.length})</span>
@@ -218,12 +218,12 @@ export function ResumePreviewFrame({
                   onClick={() => setActiveAnnotation(ann.id)}
                   className={`p-2.5 rounded-lg border text-left cursor-pointer transition-all ${
                     activeAnnotation === ann.id
-                      ? "bg-[#F8FAFC] border-[#6941F5] shadow-2xs"
-                      : "bg-white border-[#E5EAF1] hover:bg-[#F8FAFC]"
+                      ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-2xs"
+                      : "bg-[#FFFFFF] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px] mb-1">
-                    <span className="font-semibold text-[#172B45]">{ann.section}</span>
+                    <span className="font-semibold text-[#28252D]">{ann.section}</span>
                     <span
                       className={`font-mono text-[10px] px-1.5 py-0.2 rounded font-semibold ${
                         ann.type === "good"

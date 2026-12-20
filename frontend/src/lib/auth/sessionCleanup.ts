@@ -1,5 +1,5 @@
-/**
- * Hyrevix Production Session & Cache Cleanup Utility
+﻿/**
+ * Hirevix. Production Session & Cache Cleanup Utility
  * 
  * Ensures strict multi-user data isolation on logout and account switching.
  * Wipes in-memory Zustand stores, user-specific localStorage entries, and

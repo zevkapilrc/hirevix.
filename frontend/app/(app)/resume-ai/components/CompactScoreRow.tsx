@@ -32,14 +32,14 @@ export const CompactScoreRow: React.FC<CompactScoreRowProps> = ({ data }) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {/* Evidence Score Card */}
-      <div className="rounded-2xl bg-[#18181B] border border-[#51607A] p-6 space-y-4 shadow-xl transition-all">
+      <div className="rounded-2xl bg-[#18181B] border border-[#28252D] p-6 space-y-4 shadow-xl transition-all">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#6941F5]/30 border border-[#6941F5]/50 flex items-center justify-center text-rose-300">
+            <div className="w-10 h-10 rounded-xl bg-[#5F4A8B]/30 border border-[#5F4A8B]/50 flex items-center justify-center text-rose-300">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#7E778B] uppercase tracking-wider block">
                 Evidence Score
               </span>
               <span className="text-2xl font-black text-white">{evidenceScore}%</span>
@@ -48,7 +48,7 @@ export const CompactScoreRow: React.FC<CompactScoreRowProps> = ({ data }) => {
 
           <button
             onClick={() => setEvidenceExpanded(!evidenceExpanded)}
-            className="px-3 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#51607A] text-xs font-semibold text-slate-300 flex items-center gap-1 transition-all"
+            className="px-3 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#28252D] text-xs font-semibold text-[#575163] flex items-center gap-1 transition-all"
           >
             {evidenceExpanded ? "Hide Breakdown" : "View Breakdown"}
             {evidenceExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -57,21 +57,21 @@ export const CompactScoreRow: React.FC<CompactScoreRowProps> = ({ data }) => {
 
         {/* Expandable Evidence Breakdown */}
         {evidenceExpanded && (
-          <div className="pt-3 border-t border-white/10 space-y-2.5 text-xs text-slate-300">
+          <div className="pt-3 border-t border-white/10 space-y-2.5 text-xs text-[#575163]">
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Keyword Coverage:</span>
+              <span className="text-[#7E778B]">Keyword Coverage:</span>
               <span className="font-mono font-bold text-white">{atsBreakdown.keyword_coverage}%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Formatting & Parseability:</span>
+              <span className="text-[#7E778B]">Formatting & Parseability:</span>
               <span className="font-mono font-bold text-white">{atsBreakdown.formatting_parseability}%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Section Structure:</span>
+              <span className="text-[#7E778B]">Section Structure:</span>
               <span className="font-mono font-bold text-white">{atsBreakdown.section_structure}%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Contact Completeness:</span>
+              <span className="text-[#7E778B]">Contact Completeness:</span>
               <span className="font-mono font-bold text-white">{atsBreakdown.contact_completeness}%</span>
             </div>
           </div>
@@ -79,14 +79,14 @@ export const CompactScoreRow: React.FC<CompactScoreRowProps> = ({ data }) => {
       </div>
 
       {/* Career Readiness Index (CRI) Card */}
-      <div className="rounded-2xl bg-[#18181B] border border-[#51607A] p-6 space-y-4 shadow-xl transition-all">
+      <div className="rounded-2xl bg-[#18181B] border border-[#28252D] p-6 space-y-4 shadow-xl transition-all">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <TrendingUp className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#7E778B] uppercase tracking-wider block">
                 Career Readiness Index (CRI)
               </span>
               <span className="text-2xl font-black text-white">{criScore}%</span>
@@ -95,7 +95,7 @@ export const CompactScoreRow: React.FC<CompactScoreRowProps> = ({ data }) => {
 
           <button
             onClick={() => setCriExpanded(!criExpanded)}
-            className="px-3 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#51607A] text-xs font-semibold text-slate-300 flex items-center gap-1 transition-all"
+            className="px-3 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#28252D] text-xs font-semibold text-[#575163] flex items-center gap-1 transition-all"
           >
             {criExpanded ? "Hide Breakdown" : "View Breakdown"}
             {criExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -104,17 +104,17 @@ export const CompactScoreRow: React.FC<CompactScoreRowProps> = ({ data }) => {
 
         {/* Expandable CRI Breakdown */}
         {criExpanded && (
-          <div className="pt-3 border-t border-white/10 space-y-2.5 text-xs text-slate-300">
+          <div className="pt-3 border-t border-white/10 space-y-2.5 text-xs text-[#575163]">
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Skill Technical Depth:</span>
+              <span className="text-[#7E778B]">Skill Technical Depth:</span>
               <span className="font-mono font-bold text-white">{criBreakdown.skill_depth}%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Domain Balance & Scope:</span>
+              <span className="text-[#7E778B]">Domain Balance & Scope:</span>
               <span className="font-mono font-bold text-white">{criBreakdown.domain_balance}%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Experience Trajectory:</span>
+              <span className="text-[#7E778B]">Experience Trajectory:</span>
               <span className="font-mono font-bold text-white">{criBreakdown.experience_trajectory}%</span>
             </div>
           </div>

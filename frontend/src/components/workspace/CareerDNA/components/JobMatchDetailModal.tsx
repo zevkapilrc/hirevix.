@@ -68,37 +68,37 @@ export function JobMatchDetailModal({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#28252D]/40 ">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className="bg-white rounded-3xl border border-[#E5E7EB] shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col justify-between"
+          className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col justify-between"
         >
           {/* Header */}
-          <div className="p-6 border-b border-slate-100 flex items-start justify-between gap-4 sticky top-0 bg-white/95 backdrop-blur-xs z-10">
+          <div className="p-6 border-b border-[#E6E1EC] flex items-start justify-between gap-4 sticky top-0 bg-[#FFFFFF]/95  z-10">
             <div className="flex items-center gap-3">
               {job.companyLogo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={job.companyLogo}
                   alt={job.company}
-                  className="w-12 h-12 rounded-2xl object-cover border border-slate-200"
+                  className="w-12 h-12 rounded-2xl object-cover border border-[#E6E1EC]"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-2xl bg-[#FAF8FF] border border-[#CFD7E2] text-[#17143F] font-black text-lg flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] font-black text-lg flex items-center justify-center">
                   {job.company.slice(0, 2).toUpperCase()}
                 </div>
               )}
 
               <div>
-                <h3 className="text-xl font-black text-slate-900 m-0 leading-snug">
+                <h3 className="text-xl font-black text-[#28252D] m-0 leading-snug">
                   {job.title}
                 </h3>
-                <div className="text-sm font-semibold text-slate-600 flex items-center gap-2 mt-0.5">
+                <div className="text-sm font-semibold text-[#7E778B] flex items-center gap-2 mt-0.5">
                   <span>{job.company}</span>
-                  <span className="text-slate-300">•</span>
-                  <span className="flex items-center gap-1 text-xs text-slate-500">
+                  <span className="text-[#575163]">•</span>
+                  <span className="flex items-center gap-1 text-xs text-[#7E778B]">
                     <MapPin size={12} /> {job.location} ({job.workMode})
                   </span>
                 </div>
@@ -108,7 +108,7 @@ export function JobMatchDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition border-none bg-transparent cursor-pointer"
+              className="p-2 rounded-xl text-[#7E778B] hover:text-[#575163] hover:bg-[#FFFFFF] transition border-none bg-transparent cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -118,22 +118,22 @@ export function JobMatchDetailModal({
           <div className="p-6 space-y-6">
             
             {/* Match Score Spotlight */}
-            <div className="p-5 rounded-2xl bg-[#FAF8FF]/40 border border-[#CFD7E2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF]/40 border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#17143F] flex items-center gap-1.5">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#28252D] flex items-center gap-1.5">
                   <Award size={14} />
                   <span>Why This Job Matches Your Profile</span>
                 </div>
-                <div className="text-sm text-slate-700">
+                <div className="text-sm text-[#575163]">
                   Calculated against your verified degree, skills, and experience.
                 </div>
               </div>
 
               <div className="text-right shrink-0">
-                <div className="text-3xl font-black text-[#17143F]">
+                <div className="text-3xl font-black text-[#28252D]">
                   {job.matchScore}%
                 </div>
-                <div className="text-[10px] font-bold text-emerald-700 uppercase">
+                <div className="text-[10px] font-bold text-[#287A55] uppercase">
                   ✓ High Compatibility
                 </div>
               </div>
@@ -141,7 +141,7 @@ export function JobMatchDetailModal({
 
             {/* Match Vector Diagnostic Breakdown */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 m-0">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#7E778B] m-0">
                 Compatibility Breakdown
               </h4>
               <div className="space-y-2.5">
@@ -153,13 +153,13 @@ export function JobMatchDetailModal({
                   { label: "Location & Mode", score: breakdown.locationMatch },
                 ].map((item, idx) => (
                   <div key={idx} className="space-y-1">
-                    <div className="flex justify-between text-xs font-semibold text-slate-700">
+                    <div className="flex justify-between text-xs font-semibold text-[#575163]">
                       <span>{item.label}</span>
-                      <span className="font-bold text-slate-900">{item.score}%</span>
+                      <span className="font-bold text-[#28252D]">{item.score}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#FFFFFF] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#6941F5] rounded-full"
+                        className="h-full bg-[#5F4A8B] rounded-full"
                         style={{ width: `${item.score}%` }}
                       />
                     </div>
@@ -171,7 +171,7 @@ export function JobMatchDetailModal({
             {/* Verified Skills vs Gaps */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-2">
-                <div className="text-xs font-bold text-emerald-800 uppercase flex items-center gap-1.5">
+                <div className="text-xs font-bold text-[#287A55] uppercase flex items-center gap-1.5">
                   <CheckCircle2 size={13} className="text-emerald-600" />
                   <span>Strong Matching Skills</span>
                 </div>
@@ -180,19 +180,19 @@ export function JobMatchDetailModal({
                     job.matchingSkills.map((sk, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-md bg-white text-emerald-800 text-xs font-medium border border-emerald-200"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#287A55] text-xs font-medium border border-[#CBE3D6]"
                       >
                         ✓ {sk}
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs text-slate-500 italic">Core profile match verified</span>
+                    <span className="text-xs text-[#7E778B] italic">Core profile match verified</span>
                   )}
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/80 space-y-2">
-                <div className="text-xs font-bold text-amber-800 uppercase flex items-center gap-1.5">
+                <div className="text-xs font-bold text-[#5F4A8B] uppercase flex items-center gap-1.5">
                   <AlertCircle size={13} className="text-amber-600" />
                   <span>Missing / Weak Skills</span>
                 </div>
@@ -201,26 +201,26 @@ export function JobMatchDetailModal({
                     job.missingSkills.map((sk, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-md bg-white text-amber-800 text-xs font-medium border border-amber-200"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#5F4A8B] text-xs font-medium border border-[#E6E1EC]/35"
                       >
                         ⚠ {sk}
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs text-emerald-700 font-medium">No critical gaps detected!</span>
+                    <span className="text-xs text-[#287A55] font-medium">No critical gaps detected!</span>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Salary & Application Info */}
-            <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-1.5 text-slate-700">
+            <div className="p-4 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] flex items-center justify-between text-xs">
+              <div className="flex items-center gap-1.5 text-[#575163]">
                 <DollarSign size={14} className="text-emerald-600" />
                 <span>Compensation: <strong>{job.salary || "Competitive Market Standard"}</strong></span>
               </div>
 
-              <div className="text-slate-500 font-mono text-[11px]">
+              <div className="text-[#7E778B] font-mono text-[11px]">
                 Posted: {job.postedDate}
               </div>
             </div>
@@ -228,17 +228,17 @@ export function JobMatchDetailModal({
           </div>
 
           {/* Footer Actions */}
-          <div className="p-6 border-t border-slate-100 bg-slate-50/50 rounded-b-3xl flex items-center justify-between gap-3">
+          <div className="p-6 border-t border-[#E6E1EC] bg-slate-50/50 rounded-b-3xl flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onToggleSave(job)}
               className={`px-4 py-2.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                 isSaved
-                  ? "bg-[#FAF8FF] text-[#17143F] border-[#CFD7E2]"
-                  : "bg-white text-slate-700 border-[#E5E7EB] hover:bg-slate-100"
+                  ? "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC]"
+                  : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#FFFFFF]"
               }`}
             >
-              <Bookmark size={14} className={isSaved ? "fill-[#B39A72] text-[#B39A72]" : "text-slate-400"} />
+              <Bookmark size={14} className={isSaved ? "fill-[#B39A72] text-[#B39A72]" : "text-[#7E778B]"} />
               <span>{isSaved ? "Saved in Pipeline" : "Save Job"}</span>
             </button>
 
@@ -246,7 +246,7 @@ export function JobMatchDetailModal({
               href={job.applicationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm no-underline cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm no-underline cursor-pointer"
             >
               <span>Apply Directly on Destination</span>
               <ExternalLink size={13} />

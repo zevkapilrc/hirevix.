@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -15,8 +15,8 @@ interface PrimaryButtonProps {
 }
 
 /**
- * Hyrevix PrimaryButton — Canonical Deep Navy Primary Brand CTA
- * Features Primary Brand (#102844), Hover (#1B1535), Active/Pressed (#0B1D33), text #FFFFFF
+ * Hirevix. PrimaryButton — Canonical Deep Navy Primary Brand CTA
+ * Features Primary Brand (#000000), Hover (#000000), Active/Pressed (#28252D), text #FFFFFF
  */
 export function PrimaryButton({
   href = "/resume-ai",
@@ -54,7 +54,7 @@ export function PrimaryButton({
     </>
   );
 
-  const baseClasses = `group inline-flex items-center justify-center rounded-[10px] bg-[#6941F5] hover:bg-[#1B1535] active:bg-[#0B1D33] text-white font-semibold tracking-tight transition-all duration-150 border border-[#0B1D33]/25 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0 select-none no-underline cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#2B5A8F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] disabled:bg-[#FAF8FF] disabled:text-[#758196] disabled:cursor-not-allowed disabled:transform-none ${sizeClasses} ${className}`;
+  const baseClasses = `group inline-flex items-center justify-center rounded-[8px] bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#392A59] text-white font-semibold tracking-tight transition-all duration-150 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0 select-none no-underline cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#5F4A8B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] disabled:bg-[#EEE7E9] disabled:text-[#7E778B] disabled:cursor-not-allowed disabled:transform-none ${sizeClasses} ${className}`;
 
   if (onClick) {
     return (

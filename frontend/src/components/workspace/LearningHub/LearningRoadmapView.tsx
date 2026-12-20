@@ -15,7 +15,7 @@ function GapBadge({ gap }: { gap: SkillGap }) {
   const color =
     gap.importance === "critical" ? "#EF4444" :
     gap.importance === "high" ? "#F59E0B" :
-    "#1B1535";
+    "#000000";
 
   const statusBg =
     gap.status === "missing" ? "rgba(239,68,68,0.1)" :
@@ -146,7 +146,7 @@ function ResourceCard({ resource }: { resource: LearningResource }) {
               color:
                 resource.difficulty === "beginner" ? "#10B981" :
                 resource.difficulty === "advanced" ? "#EF4444" :
-                "#1B1535",
+                "#000000",
             }}
           >
             {resource.difficulty}

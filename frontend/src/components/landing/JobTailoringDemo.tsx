@@ -42,7 +42,7 @@ export default function JobTailoringDemo() {
               <button
                 onClick={() => setTailored(false)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
-                  !tailored ? "bg-[#6941F5] text-white" : "text-slate-400 hover:text-white"
+                  !tailored ? "bg-[#5F4A8B] text-white" : "text-[#7E778B] hover:text-white"
                 }`}
               >
                 Before Tailoring
@@ -50,7 +50,7 @@ export default function JobTailoringDemo() {
               <button
                 onClick={() => setTailored(true)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
-                  tailored ? "bg-emerald-600 text-white" : "text-slate-400 hover:text-white"
+                  tailored ? "bg-emerald-600 text-white" : "text-[#7E778B] hover:text-white"
                 }`}
               >
                 After Tailoring
@@ -65,7 +65,7 @@ export default function JobTailoringDemo() {
             <div className="lg:col-span-6 bg-[#161313] border border-white/[0.08] rounded-2xl p-6 space-y-4">
               <div className="text-xs font-bold text-white font-sans border-b border-white/[0.08] pb-2">Target Job Description Requirements</div>
               
-              <div className="space-y-2 font-sans text-xs text-slate-300">
+              <div className="space-y-2 font-sans text-xs text-[#575163]">
                 <div className="flex items-center justify-between p-2 rounded bg-white/[0.03]">
                   <span>Required: PostgreSQL & SQL Optimization</span>
                   <span className="text-emerald-400 font-mono font-bold">Matched</span>
@@ -87,13 +87,13 @@ export default function JobTailoringDemo() {
             <div className="lg:col-span-6 space-y-4">
               <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-slate-400 uppercase">Match Result</span>
+                  <span className="text-xs font-mono text-[#7E778B] uppercase">Match Result</span>
                   <span className={`px-2.5 py-1 rounded font-bold font-mono text-xs ${tailored ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30" : "bg-amber-500/10 text-amber-400 border border-amber-500/30"}`}>
                     {tailored ? "Strong Match (92%)" : "Moderate Match (68%)"}
                   </span>
                 </div>
 
-                <p className="text-xs font-sans text-slate-300 leading-relaxed">
+                <p className="text-xs font-sans text-[#575163] leading-relaxed">
                   {tailored
                     ? "Resume updated with AWS cloud deployment evidence, optimized SQL keyword frequency, and quantified sales pipeline latency metrics."
                     : "Resume matches core Python and SQL requirements, but lacks explicit cloud deployment keywords required for senior screening."}
@@ -103,7 +103,7 @@ export default function JobTailoringDemo() {
               <div className="pt-2 flex justify-end">
                 <Link
                   href="/resume-ai"
-                  className="py-3 px-6 rounded-full text-xs font-bold text-white bg-[#6941F5] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2"
+                  className="py-3 px-6 rounded-full text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2"
                 >
                   <span>Tailor my resume</span>
                   <ArrowRight size={14} />

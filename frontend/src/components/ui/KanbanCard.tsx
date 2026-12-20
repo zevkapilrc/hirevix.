@@ -19,10 +19,10 @@ export interface KanbanCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const STAGE_COLOR_MAP = {
-  Saved: "bg-[#FAF8FF] text-[#6B6585] border-[#E7E3F5]",
-  Applied: "bg-[#F3EFFF] text-[#5B3FD9] border-[#E9E2FF]",
+  Saved: "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC]",
+  Applied: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]",
   Screening: "bg-[#F0F9FF] text-[#0EA5E9] border-[#E0F2FE]",
-  Interview: "bg-[#FFF1F2] text-[#E5457B] border-[#FFE4E6]",
+  Interview: "bg-[#FDF0F0] text-[#E5457B] border-[#FFE4E6]",
   Offer: "bg-[#F0FDF4] text-[#16A34A] border-[#DCFCE7]",
   Rejected: "bg-[#FEF2F2] text-[#DC2626] border-[#FEE2E2]",
 };
@@ -60,10 +60,10 @@ export function KanbanCard({
         <div className="flex items-center gap-2.5 min-w-0">
           <MonogramTile name={company} size="sm" variant="violet" />
           <div className="min-w-0">
-            <h4 className="font-display font-bold text-xs sm:text-sm text-[#1B1535] truncate leading-tight group-hover:text-[#5B3FD9] transition-colors">
+            <h4 className="font-display font-bold text-xs sm:text-sm text-[#28252D] truncate leading-tight group-hover:text-[#5F4A8B] transition-colors">
               {role}
             </h4>
-            <p className="text-[11px] text-[#6B6585] truncate font-medium mt-0.5">
+            <p className="text-[11px] text-[#7E778B] truncate font-medium mt-0.5">
               {company} {location && `· ${location}`}
             </p>
           </div>
@@ -74,7 +74,7 @@ export function KanbanCard({
             e.stopPropagation();
             onActionClick?.();
           }}
-          className="text-[#B7B2CC] hover:text-[#1B1535] p-1 rounded transition-colors"
+          className="text-[#B7B2CC] hover:text-[#28252D] p-1 rounded transition-colors"
           aria-label="Options"
         >
           <MoreHorizontal className="w-4 h-4" />
@@ -82,15 +82,15 @@ export function KanbanCard({
       </div>
 
       {/* Meta Row: Salary & Match */}
-      <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[#E7E3F5] text-[11px]">
+      <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[#E6E1EC] text-[11px]">
         {salary ? (
-          <span className="font-mono font-semibold text-[#1B1535]">{salary}</span>
+          <span className="font-mono font-semibold text-[#28252D]">{salary}</span>
         ) : (
-          <span className="text-[#6B6585] font-mono text-[10px]">Competitive</span>
+          <span className="text-[#7E778B] font-mono text-[10px]">Competitive</span>
         )}
 
         {typeof matchScore === "number" && (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#F3EFFF] text-[#5B3FD9] font-mono font-bold text-[10px] border border-[#E9E2FF]">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] font-mono font-bold text-[10px] border border-[#E6E1EC]">
             {matchScore}% match
           </span>
         )}
@@ -98,13 +98,13 @@ export function KanbanCard({
 
       {/* Next Step / Status Chip */}
       {nextStep && (
-        <div className="mt-2.5 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#FAF8FF] border border-[#E7E3F5] text-[11px]">
+        <div className="mt-2.5 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[11px]">
           <span className="text-[#3B3558] font-medium truncate flex items-center gap-1.5">
-            <ArrowRight className="w-3 h-3 text-[#5B3FD9] shrink-0" />
+            <ArrowRight className="w-3 h-3 text-[#5F4A8B] shrink-0" />
             <span className="truncate">{nextStep}</span>
           </span>
           {date && (
-            <span className="text-[10px] text-[#6B6585] font-mono shrink-0 flex items-center gap-1">
+            <span className="text-[10px] text-[#7E778B] font-mono shrink-0 flex items-center gap-1">
               <Calendar className="w-2.5 h-2.5" />
               {date}
             </span>

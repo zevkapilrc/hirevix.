@@ -1,18 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import {
   Variants,
   Transition,
   useScroll,
   useSpring,
-  useTransform,
   motion,
   useInView,
   useReducedMotion,
 } from "framer-motion";
-import Lenis from "lenis";
 
 /* ═══════════════════════════════════════════════════════════════
    HIREVIX MOTION SYSTEM — Single Centralized Physics & Presets
@@ -165,58 +162,14 @@ export const buttonTapMotion = {
   },
 };
 
-/* ── 5. SMOOTH SCROLL PROVIDER (Lenis) ───────────────────────── */
+/* ── 5. NATIVE COMPOSITOR SCROLL PROVIDER ────────────────────── */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-
-  useEffect(() => {
-    // Respect prefers-reduced-motion
-    if (typeof window === "undefined") return;
-    // Disable global Lenis hijacking inside multi-pane studio routes
-    if (
-      pathname?.startsWith("/resume/builder") ||
-      pathname?.startsWith("/cover-letter") ||
-      pathname?.startsWith("/templates/studio")
-    ) {
-      return;
-    }
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    // Check for touch device or low capability
-    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    if (isTouch && window.innerWidth < 768) {
-      // Allow native mobile scroll on small touchscreens for 60fps performance
-      return;
-    }
-
-    const lenis = new Lenis({
-      lerp: 0.1,
-      duration: 1.2,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      prevent: (node) =>
-        Boolean(node?.closest?.("[data-lenis-prevent], [role='dialog']")),
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    const reqId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(reqId);
-      lenis.destroy();
-    };
-  }, [pathname]);
-
+  // Rely on native browser compositor scrolling so position:sticky headers,
+  // WebGL hero canvases, and GSAP ScrollTrigger stay in exact 1:1 sync without wheel jiggle.
   return React.createElement(React.Fragment, null, children);
 }
 
-/* ── 6. SCROLL PROGRESS BAR (2px violet bar at top of viewport) ── */
+/* ── 6. SCROLL PROGRESS BAR (2px Forest Green bar at top of viewport) ── */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -226,7 +179,7 @@ export function ScrollProgressBar() {
   });
 
   return React.createElement(motion.div, {
-    className: "fixed top-0 left-0 right-0 h-[2px] bg-[#5B3FD9] z-[100] pointer-events-none origin-left",
+    className: "fixed top-0 left-0 right-0 h-[2px] bg-[#31473A] z-[100] pointer-events-none origin-left",
     style: { scaleX },
     "aria-hidden": "true",
   });
@@ -241,7 +194,7 @@ export function AccentUnderline({ children, className = "" }: { children: React.
   return React.createElement(
     "span",
     { ref, className: `relative inline-block ${className}` },
-    React.createElement("span", { className: "font-editorial italic font-normal text-[#5B3FD9] dark:text-[#A78BFA]" }, children),
+    React.createElement("span", { className: "italic font-semibold text-[#31473A]" }, children),
     React.createElement(
       "svg",
       {
@@ -253,7 +206,7 @@ export function AccentUnderline({ children, className = "" }: { children: React.
       React.createElement(motion.path, {
         d: "M 0 3 Q 50 6 100 2",
         fill: "none",
-        stroke: "#FFB88A",
+        stroke: "#31473A",
         strokeWidth: "2",
         strokeLinecap: "round",
         initial: { pathLength: shouldReduceMotion ? 1 : 0 },

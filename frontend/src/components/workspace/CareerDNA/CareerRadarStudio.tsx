@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useCallback } from "react";
 import Link from "next/link";
@@ -315,7 +315,7 @@ export function CareerRadarStudio() {
 
   if (!hasResumeData) {
     return (
-      <div className="min-h-screen bg-white text-[#111827] flex flex-col font-sans selection:bg-[#FAF8FF] selection:text-[#6941F5]">
+      <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] flex flex-col font-sans selection:bg-[#FFFFFF] selection:text-[#5F4A8B]">
         <Navbar />
         <CareerRadarEmptyState />
         <Footer12 />
@@ -334,7 +334,7 @@ export function CareerRadarStudio() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] flex flex-col font-sans selection:bg-[#FAF8FF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] flex flex-col font-sans selection:bg-[#FFFFFF] selection:text-[#5F4A8B]">
       {/* ── CANONICAL GLOBAL NAVBAR ── */}
       <Navbar />
 
@@ -443,7 +443,7 @@ export function CareerRadarStudio() {
             salaryBoosters={(activePath.skillsToDevelop || []).map((s) => s.name)}
           />
 
-          {/* ── 9. HYREVIX AI STRATEGIC INSIGHTS & NEXT BEST MOVES ── */}
+          {/* ── 9. Hirevix. AI STRATEGIC INSIGHTS & NEXT BEST MOVES ── */}
           <AIInsightsActionPlan
             candidateName={candidateName}
             targetRole={targetRole}

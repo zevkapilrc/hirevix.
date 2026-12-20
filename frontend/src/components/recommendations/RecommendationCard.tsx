@@ -52,23 +52,23 @@ export function RecommendationCard({
   const getCategoryMeta = (cat: RecommendationCategory) => {
     switch (cat) {
       case "career":
-        return { label: "Career", icon: Compass, color: "text-[#6941F5] bg-[#F0ECFF] border-[#E9E2FF]" };
+        return { label: "Career", icon: Compass, color: "text-[#5F4A8B] bg-[#E8DFF0] border-[#E6E1EC]" };
       case "skills":
-        return { label: "Skills", icon: Code2, color: "text-blue-700 bg-blue-50 border-blue-200" };
+        return { label: "Skills", icon: Code2, color: "text-[#5F4A8B] bg-[#E8DFF0] border-[#E6E1EC]" };
       case "learning":
-        return { label: "Learning", icon: GraduationCap, color: "text-emerald-700 bg-emerald-50 border-emerald-200" };
+        return { label: "Learning", icon: GraduationCap, color: "text-[#287A55] bg-[#ECF5F0] border-[#CBE3D6]" };
       case "projects":
-        return { label: "Project", icon: FolderGit2, color: "text-amber-700 bg-amber-50 border-amber-200" };
+        return { label: "Project", icon: FolderGit2, color: "text-[#5F4A8B] bg-[#FEF8D4] border-[#E6E1EC]/35" };
       case "resume":
-        return { label: "Resume", icon: FileText, color: "text-indigo-700 bg-indigo-50 border-indigo-200" };
+        return { label: "Resume", icon: FileText, color: "text-[#5F4A8B] bg-[#E8DFF0] border-[#E6E1EC]" };
       case "interview":
-        return { label: "Interview", icon: MessagesSquare, color: "text-rose-700 bg-rose-50 border-rose-200" };
+        return { label: "Interview", icon: MessagesSquare, color: "text-[#B74747] bg-[#FDF0F0] border-[#F2D2D2]/50" };
       case "jobs":
         return { label: "Job Opportunity", icon: Briefcase, color: "text-cyan-700 bg-cyan-50 border-cyan-200" };
       case "tools":
-        return { label: "Platform Tool", icon: Wrench, color: "text-purple-700 bg-purple-50 border-purple-200" };
+        return { label: "Platform Tool", icon: Wrench, color: "text-forest-700 bg-[#E8DFF0] border-sage-200" };
       default:
-        return { label: "Action", icon: Sparkles, color: "text-[#17143F] bg-gray-100 border-gray-200" };
+        return { label: "Action", icon: Sparkles, color: "text-[#28252D] bg-[#FFFFFF] border-[#E6E1EC]" };
     }
   };
 
@@ -93,7 +93,7 @@ export function RecommendationCard({
   return (
     <div
       data-testid={`rec-card-${item.candidate_id}`}
-      className={`group relative flex flex-col justify-between p-5 bg-white rounded-2xl border border-[#E9E2FF] hover:border-[#6941F5]/50 hover:shadow-md transition-all duration-200 select-none ${className}`}
+      className={`group relative flex flex-col justify-between p-5 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] hover:border-[#5F4A8B]/50 hover:shadow-md transition-all duration-200 select-none ${className}`}
     >
       <div>
         {/* ── Top Header Row: Category Badge + Priority / Score + Secondary Actions ── */}
@@ -107,14 +107,14 @@ export function RecommendationCard({
             </span>
 
             {item.priority === "critical" && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50 text-[10px] font-bold">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
                 <span>Critical</span>
               </span>
             )}
 
             {item.priority === "high" && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35 text-[10px] font-bold">
                 <Flame className="w-3 h-3 text-amber-600" />
                 <span>High Impact</span>
               </span>
@@ -124,7 +124,7 @@ export function RecommendationCard({
           <div className="flex items-center gap-1 shrink-0">
             {/* Relevance Score Pill */}
             {item.relevance_score > 0 && (
-              <span className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[10px] font-bold text-[#6941F5]">
+              <span className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-bold text-[#5F4A8B]">
                 {Math.round(item.relevance_score)}% Match
               </span>
             )}
@@ -135,12 +135,12 @@ export function RecommendationCard({
               data-testid="recommendation-card-bookmark"
               onClick={handleSaveToggle}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer border-none bg-transparent ${
-                isSaved ? "text-[#6941F5] hover:text-[#5427D9]" : "text-gray-400 hover:text-[#17143F]"
+                isSaved ? "text-[#5F4A8B] hover:text-[#28252D]" : "text-[#7E778B] hover:text-[#28252D]"
               }`}
               title={isSaved ? "Remove from saved" : "Save recommendation"}
               aria-label="Bookmark"
             >
-              <Bookmark className={`w-4 h-4 ${isSaved ? "fill-[#6941F5]" : ""}`} />
+              <Bookmark className={`w-4 h-4 ${isSaved ? "fill-[#5F4A8B]" : ""}`} />
             </button>
 
             {/* Feedback & Options Dropdown */}
@@ -148,7 +148,7 @@ export function RecommendationCard({
               <button
                 type="button"
                 onClick={() => setShowFeedbackMenu(!showFeedbackMenu)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-[#17143F] transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg text-[#7E778B] hover:text-[#28252D] transition-colors cursor-pointer border-none bg-transparent"
                 title="Feedback options"
                 aria-label="Feedback options"
               >
@@ -156,32 +156,32 @@ export function RecommendationCard({
               </button>
 
               {showFeedbackMenu && (
-                <div className="absolute right-0 top-full mt-1 w-44 rounded-xl bg-white border border-[#E9E2FF] shadow-xl py-1 z-30 text-xs animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-1 w-44 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl py-1 z-30 text-xs animate-in fade-in zoom-in-95 duration-100">
                   <button
                     type="button"
                     onClick={() => handleFeedbackSelect("not_relevant")}
-                    className="w-full px-3 py-1.5 text-left text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F] cursor-pointer border-none bg-transparent"
+                    className="w-full px-3 py-1.5 text-left text-[#575163] hover:bg-[#FFFFFF] hover:text-[#28252D] cursor-pointer border-none bg-transparent"
                   >
                     Not relevant to me
                   </button>
                   <button
                     type="button"
                     onClick={() => handleFeedbackSelect("already_completed")}
-                    className="w-full px-3 py-1.5 text-left text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F] cursor-pointer border-none bg-transparent"
+                    className="w-full px-3 py-1.5 text-left text-[#575163] hover:bg-[#FFFFFF] hover:text-[#28252D] cursor-pointer border-none bg-transparent"
                   >
                     Already completed
                   </button>
                   <button
                     type="button"
                     onClick={() => handleFeedbackSelect("more_like_this")}
-                    className="w-full px-3 py-1.5 text-left text-[#6941F5] hover:bg-[#F0ECFF] font-semibold cursor-pointer border-none bg-transparent"
+                    className="w-full px-3 py-1.5 text-left text-[#5F4A8B] hover:bg-[#E8DFF0] font-semibold cursor-pointer border-none bg-transparent"
                   >
                     More like this
                   </button>
                   <button
                     type="button"
                     onClick={() => handleFeedbackSelect("report_inaccurate")}
-                    className="w-full px-3 py-1.5 text-left text-gray-400 hover:text-red-600 hover:bg-red-50 cursor-pointer border-none bg-transparent"
+                    className="w-full px-3 py-1.5 text-left text-[#7E778B] hover:text-[#B74747] hover:bg-[#FDF0F0] cursor-pointer border-none bg-transparent"
                   >
                     Report inaccurate
                   </button>
@@ -194,7 +194,7 @@ export function RecommendationCard({
               <button
                 type="button"
                 onClick={() => onDismiss(item.id)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg text-[#7E778B] hover:text-[#B74747] hover:bg-[#FDF0F0] transition-colors cursor-pointer border-none bg-transparent"
                 title="Dismiss recommendation"
                 aria-label="Dismiss recommendation"
               >
@@ -205,24 +205,24 @@ export function RecommendationCard({
         </div>
 
         {/* ── Title & Subtitle ── */}
-        <h3 className="text-sm sm:text-base font-bold text-[#17143F] leading-snug group-hover:text-[#6941F5] transition-colors">
+        <h3 className="text-sm sm:text-base font-bold text-[#28252D] leading-snug group-hover:text-[#5F4A8B] transition-colors">
           {item.title}
         </h3>
         {item.subtitle && (
-          <p className="text-xs text-[#51607A] font-medium mt-0.5">{item.subtitle}</p>
+          <p className="text-xs text-[#575163] font-medium mt-0.5">{item.subtitle}</p>
         )}
 
         {/* ── Description ── */}
-        <p className="text-xs text-[#51607A] leading-relaxed mt-2 line-clamp-3">
+        <p className="text-xs text-[#575163] leading-relaxed mt-2 line-clamp-3">
           {item.description}
         </p>
 
         {/* ── Grounded Explanation Citation ── */}
         {item.explanation && (
-          <div className="mt-3 p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-start gap-2 text-[11px] text-[#51607A]">
-            <Sparkles className="w-3.5 h-3.5 text-[#6941F5] shrink-0 mt-0.5" />
+          <div className="mt-3 p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-start gap-2 text-[11px] text-[#575163]">
+            <Sparkles className="w-3.5 h-3.5 text-[#5F4A8B] shrink-0 mt-0.5" />
             <p className="leading-snug">
-              <span className="font-semibold text-[#17143F]">Why: </span>
+              <span className="font-semibold text-[#28252D]">Why: </span>
               {item.explanation}
             </p>
           </div>
@@ -232,22 +232,22 @@ export function RecommendationCard({
         {item.metadata && (
           <div className="flex items-center gap-1.5 flex-wrap mt-3">
             {item.metadata.provider && (
-              <span className="text-[10px] font-semibold text-[#51607A] bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-semibold text-[#575163] bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded-md">
                 {item.metadata.provider}
               </span>
             )}
             {item.metadata.salary && (
-              <span className="text-[10px] font-semibold text-[#10B981] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-semibold text-[#10B981] bg-[#ECF5F0] border border-[#CBE3D6] px-2 py-0.5 rounded-md">
                 {item.metadata.salary}
               </span>
             )}
             {item.metadata.topic && (
-              <span className="text-[10px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-semibold text-[#B74747] bg-[#FDF0F0] border border-[#F2D2D2]/50 px-2 py-0.5 rounded-md">
                 {item.metadata.topic}
               </span>
             )}
             {item.metadata.deliverables && (
-              <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-semibold text-[#5F4A8B] bg-[#FEF8D4] border border-[#E6E1EC]/35 px-2 py-0.5 rounded-md">
                 Production Deliverables
               </span>
             )}
@@ -256,14 +256,14 @@ export function RecommendationCard({
       </div>
 
       {/* ── Footer Action Button ── */}
-      <div className="pt-4 mt-3 border-t border-[#E9E2FF] flex items-center justify-between gap-3">
+      <div className="pt-4 mt-3 border-t border-[#E6E1EC] flex items-center justify-between gap-3">
         {feedbackSent ? (
           <span className="text-[11px] font-semibold text-[#10B981] flex items-center gap-1">
             <Check className="w-3.5 h-3.5" />
             <span>Feedback recorded</span>
           </span>
         ) : (
-          <span className="text-[10px] text-[#51607A]/80 font-medium">
+          <span className="text-[10px] text-[#28252D]/80 font-medium">
             {item.source_module.toUpperCase()} Intelligence
           </span>
         )}
@@ -273,7 +273,7 @@ export function RecommendationCard({
             <button
               type="button"
               onClick={() => onComplete(item.id)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8FF] text-[#51607A] border border-[#E9E2FF] text-xs font-semibold transition-all cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] text-xs font-semibold transition-all cursor-pointer"
               title="Mark completed"
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
@@ -283,7 +283,7 @@ export function RecommendationCard({
 
           <Link
             href={item.action_url}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-2xs hover:shadow-xs group cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition-all shadow-2xs hover:shadow-xs group cursor-pointer"
           >
             <span>{item.action_label}</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

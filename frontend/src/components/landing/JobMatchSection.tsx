@@ -48,7 +48,7 @@ const SAMPLE_JOBS: JobMatchData[] = [
     role: "Data & BI Engineer",
     company: "Freshworks",
     companyInitials: "FW",
-    companyLogoBg: "bg-[#FAF8FF] text-[#5B3FD9]",
+    companyLogoBg: "bg-[#FFFFFF] text-[#5F4A8B]",
     location: "Chennai, IN",
     workMode: "Hybrid",
     matchScore: 78,
@@ -65,18 +65,18 @@ const SAMPLE_JOBS: JobMatchData[] = [
 
 export default function JobMatchSection() {
   return (
-    <section className="py-20 lg:py-28 bg-[#F5F1E9] border-b border-[#E7E3F5] select-none">
+    <section className="py-20 lg:py-28 bg-[#F5F1E9] border-b border-[#E6E1EC] select-none">
       <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-16">
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#6B6585] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E7E3F5]/30 inline-block mb-3">
+          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#7E778B] bg-[#FFFFFF] px-3 py-1 rounded-full border border-[#E6E1EC]/30 inline-block mb-3">
             Requisition Intelligence &bull; Evidence-Based Role Matching
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#1B1535] tracking-tight leading-[1.15] mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#28252D] tracking-tight leading-[1.15] mb-4">
             Discover roles that make mathematical sense.
           </h2>
-          <p className="font-ui text-base sm:text-lg text-[#6B6585] leading-relaxed">
+          <p className="font-ui text-base sm:text-lg text-[#7E778B] leading-relaxed">
             Algorithmic match scores with line-by-line evidence explanations and automated resume tailoring per enterprise application.
           </p>
         </div>
@@ -91,35 +91,35 @@ export default function JobMatchSection() {
             ))}
           </div>
 
-          {/* Right Column: AI Match Radar & Telemetry (Surface Inverse Deluxe) */}
+          {/* Right Column: AI Match Radar & Telemetry */}
           <div className="lg:col-span-5 space-y-4">
             <div
-              className="p-6 rounded-[18px] bg-[#1B1535] border border-[#6941F5] shadow-[0_16px_40px_rgba(37,35,38,0.25)] space-y-5 text-[#FFFCF7] relative overflow-hidden"
+              className="p-6 rounded-[18px] bg-[#F7F5F2] border border-[#E6E1EC] shadow-sm space-y-5 text-[#28252D] relative overflow-hidden"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 relative z-10">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#FFFCF7]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC] relative z-10">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#28252D]">
                   Match Telemetry Engine
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#E7E3F5] bg-white/10 border border-white/15 px-2 py-0.5 rounded">
+                <span className="font-mono text-[11px] font-semibold text-[#5F4A8B] bg-[#E8DFF0] border border-[#E6E1EC] px-2 py-0.5 rounded">
                   Live Feed
                 </span>
               </div>
 
               <div className="space-y-3 relative z-10">
-                <div className="p-3.5 rounded-xl bg-white/[0.06] border border-white/10 backdrop-blur-sm">
-                  <span className="font-mono text-[11px] text-[#B39A72] uppercase font-bold block mb-1">
+                <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                  <span className="font-mono text-[11px] text-[#5F4A8B] uppercase font-bold block mb-1">
                     Automated Tailoring
                   </span>
-                  <p className="font-ui text-xs text-[#E5DED3] leading-relaxed">
-                    Hyrevix generates customized resume versions tailored to the exact keyword vocabulary and responsibility matrix of each target role.
+                  <p className="font-ui text-xs text-[#575163] leading-relaxed">
+                    Hirevix generates customized resume versions tailored to the exact keyword vocabulary and responsibility matrix of each target role.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-white/[0.06] border border-white/10 backdrop-blur-sm">
-                  <span className="font-mono text-[11px] text-[#B39A72] uppercase font-bold block mb-1">
+                <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                  <span className="font-mono text-[11px] text-[#5F4A8B] uppercase font-bold block mb-1">
                     Zero Ghost Applications
                   </span>
-                  <p className="font-ui text-xs text-[#E5DED3] leading-relaxed">
+                  <p className="font-ui text-xs text-[#575163] leading-relaxed">
                     Roles with match scores below 65% trigger a targeted skill sprint before submission, protecting your response rate.
                   </p>
                 </div>
@@ -128,10 +128,10 @@ export default function JobMatchSection() {
               <div className="pt-2 relative z-10">
                 <Link
                   href="/jobs"
-                  className="w-full py-3 px-4 rounded-xl bg-[#FFFCF7] text-[#17143F] font-ui text-xs font-bold hover:bg-[#EEE9E0] transition-all flex items-center justify-center gap-2 no-underline shadow-[0_4px_16px_rgba(37,35,38,0.2)] cursor-pointer"
+                  className="w-full py-3 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white font-ui text-xs font-bold transition-all flex items-center justify-center gap-2 no-underline shadow-xs cursor-pointer"
                 >
                   <span>Explore matched opportunities</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#17143F]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-white" />
                 </Link>
               </div>
             </div>

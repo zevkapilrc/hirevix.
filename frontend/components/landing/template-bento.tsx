@@ -9,7 +9,7 @@ function TemplateCard({ variants, children }: { variants: Variants; children: Re
   return (
     <motion.div
       variants={variants}
-      className="w-full h-[600px] md:h-[800px] border border-white/10 bg-[#0E0709]/80 backdrop-blur-md relative group cursor-crosshair hover:border-[#8A1F38]/40 hover:bg-[#102844]/10 transition-colors duration-300"
+      className="w-full h-[600px] md:h-[800px] border border-white/10 bg-[#0E0709]/80 backdrop-blur-md relative group cursor-crosshair hover:border-[#8A1F38]/40 hover:bg-[#49376F]/10 transition-colors duration-300"
     >
       {/* Corner Accents */}
       <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/40 group-hover:border-[#8A1F38]"></div>
@@ -129,7 +129,7 @@ export default function TemplateBento() {
         >
           <TemplateCard variants={itemVariants}>
             <BrowserMockup url="[ HIREVIX.AI/TEMPLATES/EXECUTIVE ]">
-              <div className="flex-1 w-full border border-white/20 flex flex-col items-center justify-center bg-black relative z-10 overflow-hidden group-hover:border-[#8A1F38]/60 transition-colors duration-500 rounded-lg">
+              <div className="flex-1 w-full border border-[#E6E1EC] flex flex-col items-center justify-center bg-[#F7F5F2] relative z-10 overflow-hidden group-hover:border-[#5F4A8B]/50 transition-colors duration-500 rounded-lg">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={currentIndex}
@@ -145,19 +145,19 @@ export default function TemplateBento() {
               </div>
 
               <div className="mt-3 md:mt-5 relative z-10 w-full overflow-hidden">
-                <p className="text-xs md:text-sm font-bold text-white/50 tracking-[0.2em] uppercase flex flex-wrap justify-center gap-x-3 md:gap-x-6 gap-y-2">
-                  <span className="hover:text-[#8A1F38] transition-colors cursor-pointer">
+                <p className="text-xs md:text-sm font-bold text-[#575163] tracking-[0.2em] uppercase flex flex-wrap justify-center gap-x-3 md:gap-x-6 gap-y-2">
+                  <span className="hover:text-[#5F4A8B] transition-colors cursor-pointer">
                     EXECUTIVE ATS
                   </span>
-                  <span className="text-white/20">{"//"}</span>
-                  <span className="hover:text-[#8A1F38] transition-colors cursor-pointer">
+                  <span className="text-[#E6E1EC]">{"//"}</span>
+                  <span className="hover:text-[#5F4A8B] transition-colors cursor-pointer">
                     TECH LEAD TWO-COLUMN
                   </span>
-                  <span className="text-white/20">{"//"}</span>
-                  <span className="hover:text-[#8A1F38] transition-colors cursor-pointer">
+                  <span className="text-[#E6E1EC]">{"//"}</span>
+                  <span className="hover:text-[#5F4A8B] transition-colors cursor-pointer">
                     RADAR SCORECARD
                   </span>
-                  <span className="text-white/20">{"//"}</span>
+                  <span className="text-[#E6E1EC]">{"//"}</span>
                   <span className="hover:text-[#8A1F38] transition-colors cursor-pointer">
                     COVER LETTER
                   </span>

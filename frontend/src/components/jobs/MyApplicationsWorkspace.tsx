@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
@@ -49,39 +49,39 @@ const STAGE_CONFIG: Record<
 > = {
   Saved: {
     label: "Wishlist",
-    badge: "bg-slate-50",
-    text: "text-slate-700",
-    border: "border-slate-200",
+    badge: "bg-[#FFFFFF]",
+    text: "text-[#575163]",
+    border: "border-[#E6E1EC]",
   },
   Applied: {
     label: "Applied",
-    badge: "bg-blue-50",
-    text: "text-blue-700",
-    border: "border-blue-200",
+    badge: "bg-[#E8DFF0]",
+    text: "text-[#5F4A8B]",
+    border: "border-[#E6E1EC]",
   },
   Assessment: {
     label: "Assessment",
-    badge: "bg-amber-50",
-    text: "text-amber-700",
-    border: "border-amber-200",
+    badge: "bg-[#FEF8D4]",
+    text: "text-[#5F4A8B]",
+    border: "border-[#E6E1EC]/35",
   },
   Interview: {
     label: "Interviewing",
-    badge: "bg-[#FAF8FF]",
-    text: "text-[#6941F5]",
-    border: "border-[#E9E2FF]",
+    badge: "bg-[#FFFFFF]",
+    text: "text-[#5F4A8B]",
+    border: "border-[#E6E1EC]",
   },
   Offer: {
     label: "Offer Extended",
-    badge: "bg-emerald-50",
+    badge: "bg-[#ECF5F0]",
     text: "text-[#10B981]",
-    border: "border-emerald-200",
+    border: "border-[#CBE3D6]",
   },
   Rejected: {
     label: "Archived",
-    badge: "bg-neutral-100",
-    text: "text-neutral-600",
-    border: "border-neutral-200",
+    badge: "bg-[#FFFFFF]",
+    text: "text-[#7E778B]",
+    border: "border-[#E6E1EC]",
   },
 };
 
@@ -123,7 +123,7 @@ const DEFAULT_SAMPLE_APPLICATIONS: JobApplicationItem[] = [
     location: "San Francisco / Hybrid",
     salary: "$220,000 - $250,000",
     match_score: 96,
-    source: "Hyrevix Find Jobs",
+    source: "Hirevix. Find Jobs",
     date_applied: "2026-11-08",
     next_action: "Recruiter screen pending confirmation",
     notes: "Targeting model inference latency optimization cluster.",
@@ -166,24 +166,16 @@ export function MyApplicationsWorkspace() {
         applicationsService.getAnalytics(),
       ]);
 
-      if (listRes.status === "fulfilled" && listRes.value.length > 0) {
+      if (listRes.status === "fulfilled") {
         setApplications(listRes.value);
         localStorage.setItem(
           "hirevix_cached_applications",
           JSON.stringify(listRes.value)
         );
       } else {
-        // Fallback to local storage or defaults
+        // Fallback to previously cached real user applications only (never fake sample companies)
         const cached = localStorage.getItem("hirevix_cached_applications");
-        if (cached) {
-          setApplications(JSON.parse(cached));
-        } else {
-          setApplications(DEFAULT_SAMPLE_APPLICATIONS);
-          localStorage.setItem(
-            "hirevix_cached_applications",
-            JSON.stringify(DEFAULT_SAMPLE_APPLICATIONS)
-          );
-        }
+        setApplications(cached ? JSON.parse(cached) : []);
       }
 
       if (statsRes.status === "fulfilled") {
@@ -191,11 +183,7 @@ export function MyApplicationsWorkspace() {
       }
     } catch {
       const cached = localStorage.getItem("hirevix_cached_applications");
-      if (cached) {
-        setApplications(JSON.parse(cached));
-      } else {
-        setApplications(DEFAULT_SAMPLE_APPLICATIONS);
-      }
+      setApplications(cached ? JSON.parse(cached) : []);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -379,23 +367,23 @@ export function MyApplicationsWorkspace() {
       />
 
       {/* ── 02. HEADER BANNER ── */}
-      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+      <section className="relative isolate overflow-hidden bg-surface rounded-[24px] border border-line p-6 sm:p-10 shadow-level-1">
         <HomeHeroBackdrop />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-3xl space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary-700 bg-primary-50 px-3 py-1 rounded-full border border-primary-200">
                 Active Career Pipeline
               </span>
-              <span className="text-xs font-bold font-['General_Sans',sans-serif] text-[#51607A]">
+              <span className="text-xs font-bold font-sans text-ink-600 tabular-nums">
                 {totalCount} Total Applications Logged
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+            <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
               My Applications Workspace
             </h1>
-            <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+            <p className="text-xs sm:text-sm font-sans text-ink-600 leading-relaxed m-0">
               A centralized registry of all your active job submissions, interview stages, and follow-ups. Seamlessly advance stages and launch focused interview defense drills.
             </p>
           </div>
@@ -405,7 +393,7 @@ export function MyApplicationsWorkspace() {
               type="button"
               onClick={loadData}
               disabled={refreshing}
-              className="p-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+              className="p-2.5 rounded-xl border border-line hover:border-primary-600 text-ink-500 hover:text-ink-950 transition cursor-pointer bg-surface"
               title="Refresh application data"
             >
               <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
@@ -414,7 +402,7 @@ export function MyApplicationsWorkspace() {
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
               <Plus size={15} />
               <span>Track New Application</span>
@@ -430,57 +418,57 @@ export function MyApplicationsWorkspace() {
             label: "Total Submissions",
             value: totalCount,
             sub: "Logged applications",
-            color: "text-[#17143F]",
-            border: "border-[#E9E2FF]",
+            color: "text-ink-950",
+            border: "border-line",
           },
           {
             label: "Active Pipeline",
             value: activePipelineCount,
             sub: "In progress reviews",
-            color: "text-[#6941F5]",
-            border: "border-[#6941F5]/30",
+            color: "text-primary-600",
+            border: "border-primary-200",
           },
           {
             label: "Interviews Scheduled",
             value: interviewCount,
             sub: "Live hiring loops",
-            color: "text-[#6941F5]",
-            border: "border-[#E9E2FF]",
+            color: "text-primary-600",
+            border: "border-line",
           },
           {
             label: "Offers Extended",
             value: offerCount,
             sub: "Pending decision",
-            color: "text-[#10B981]",
-            border: "border-emerald-200",
+            color: "text-emerald-600",
+            border: "border-[#CBE3D6]",
           },
         ].map((kpi, idx) => (
           <div
             key={idx}
-            className={`bg-white rounded-2xl border ${kpi.border} p-5 shadow-2xs space-y-1`}
+            className={`bg-surface rounded-2xl border ${kpi.border} p-5 shadow-2xs space-y-1`}
           >
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#51607A] block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#575163] block">
               {kpi.label}
             </span>
             <div className={`text-2xl font-extrabold ${kpi.color}`}>
               {kpi.value}
             </div>
-            <p className="text-[11px] text-[#51607A] m-0">{kpi.sub}</p>
+            <p className="text-[11px] text-[#575163] m-0">{kpi.sub}</p>
           </div>
         ))}
       </div>
 
       {/* ── 04. TOOLBAR & STAGE FILTERS ── */}
-      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Search Input */}
         <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#575163] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search by company, role, or city..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:bg-white focus:border-[#6941F5] transition"
+            className="w-full pl-10 pr-4 py-2 text-xs bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl text-[#28252D] placeholder-[#28252D] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#5F4A8B] transition"
           />
         </div>
 
@@ -502,8 +490,8 @@ export function MyApplicationsWorkspace() {
                 onClick={() => setSelectedStageFilter(stage.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 border ${
                   isSelected
-                    ? "bg-[#17143F] border-[#17143F] text-white"
-                    : "bg-[#FAF8FF] border-[#E9E2FF] text-[#51607A] hover:bg-white hover:text-[#17143F]"
+                    ? "bg-[#5F4A8B] border-[#5F4A8B] text-white"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
                 }`}
               >
                 {stage.label}
@@ -515,15 +503,15 @@ export function MyApplicationsWorkspace() {
 
       {/* ── 05. APPLICATIONS TABLE / LIST ── */}
       {filteredApps.length === 0 ? (
-        <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-12 text-center shadow-xs space-y-4 max-w-2xl mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center mx-auto text-[#6941F5]">
+        <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-12 text-center shadow-xs space-y-4 max-w-2xl mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center mx-auto text-[#5F4A8B]">
             <FileCheck2 size={24} />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+            <h3 className="text-lg font-extrabold text-[#28252D] m-0">
               No applications match your criteria
             </h3>
-            <p className="text-xs text-[#51607A] leading-relaxed max-w-md mx-auto m-0">
+            <p className="text-xs text-[#575163] leading-relaxed max-w-md mx-auto m-0">
               Try adjusting your search terms or track a new application to keep your recruitment pipeline organized.
             </p>
           </div>
@@ -531,7 +519,7 @@ export function MyApplicationsWorkspace() {
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold shadow-xs transition cursor-pointer"
             >
               <Plus size={14} />
               <span>Track Application</span>
@@ -539,9 +527,9 @@ export function MyApplicationsWorkspace() {
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-[28px] border border-[#E9E2FF] overflow-hidden shadow-xs divide-y divide-[#E9E2FF]">
+        <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] overflow-hidden shadow-xs divide-y divide-[#E6E1EC]">
           {/* Table Header (Desktop) */}
-          <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-3.5 bg-[#FAF8FF] text-[11px] font-bold uppercase tracking-wider text-[#51607A]">
+          <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-3.5 bg-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider text-[#575163]">
             <div className="col-span-4">Role & Company</div>
             <div className="col-span-2">Stage</div>
             <div className="col-span-2">Date Applied</div>
@@ -556,22 +544,22 @@ export function MyApplicationsWorkspace() {
             return (
               <div
                 key={app.id}
-                className="p-5 sm:px-6 sm:py-4 flex flex-col md:grid md:grid-cols-12 gap-4 items-start md:items-center hover:bg-[#FAF8FF]/50 transition"
+                className="p-5 sm:px-6 sm:py-4 flex flex-col md:grid md:grid-cols-12 gap-4 items-start md:items-center hover:bg-[#F7F5F2]/50 transition"
               >
                 {/* Role & Company */}
                 <div className="md:col-span-4 space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-extrabold text-sm text-[#17143F] hover:text-[#6941F5] transition cursor-pointer" onClick={() => setActiveDetailApp(app)}>
+                    <span className="font-extrabold text-sm text-[#28252D] hover:text-[#5F4A8B] transition cursor-pointer" onClick={() => setActiveDetailApp(app)}>
                       {app.role}
                     </span>
                     {app.match_score && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                         {app.match_score}%
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-[#51607A]">
-                    <span className="font-bold text-[#17143F]">{app.company}</span>
+                  <div className="flex items-center gap-3 text-xs text-[#575163]">
+                    <span className="font-bold text-[#28252D]">{app.company}</span>
                     <span>•</span>
                     <span>{app.location || "Remote"}</span>
                   </div>
@@ -594,12 +582,12 @@ export function MyApplicationsWorkspace() {
                 </div>
 
                 {/* Date Applied */}
-                <div className="md:col-span-2 text-xs text-[#51607A]">
+                <div className="md:col-span-2 text-xs text-[#575163]">
                   <div className="flex items-center gap-1.5">
-                    <Calendar size={13} className="text-[#51607A]" />
+                    <Calendar size={13} className="text-[#575163]" />
                     <span>{app.date_applied || "Recently"}</span>
                   </div>
-                  <span className="text-[11px] text-[#51607A]/80">
+                  <span className="text-[11px] text-[#28252D]/80">
                     Source: {app.source || "Direct"}
                   </span>
                 </div>
@@ -607,11 +595,11 @@ export function MyApplicationsWorkspace() {
                 {/* Next Milestone */}
                 <div className="md:col-span-2 text-xs">
                   {app.next_action ? (
-                    <span className="text-[#17143F] font-medium line-clamp-1">
+                    <span className="text-[#28252D] font-medium line-clamp-1">
                       {app.next_action}
                     </span>
                   ) : (
-                    <span className="text-[#51607A] italic">No reminder set</span>
+                    <span className="text-[#575163] italic">No reminder set</span>
                   )}
                 </div>
 
@@ -620,7 +608,7 @@ export function MyApplicationsWorkspace() {
                   <Link
                     href={`/interview?role=${encodeURIComponent(app.role)}&company=${encodeURIComponent(app.company)}`}
                     title="Launch Mock Interview practice for this role"
-                    className="p-2 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-[#6941F5] hover:bg-white transition"
+                    className="p-2 rounded-xl border border-[#E6E1EC] hover:border-[#5F4A8B] text-[#5F4A8B] hover:bg-[#F7F5F2] transition"
                   >
                     <Mic size={14} />
                   </Link>
@@ -629,7 +617,7 @@ export function MyApplicationsWorkspace() {
                     type="button"
                     onClick={() => setActiveDetailApp(app)}
                     title="View and edit application notes"
-                    className="p-2 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-[#51607A] hover:text-[#17143F] hover:bg-white transition cursor-pointer"
+                    className="p-2 rounded-xl border border-[#E6E1EC] hover:border-[#5F4A8B] text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] transition cursor-pointer"
                   >
                     <Edit3 size={14} />
                   </button>
@@ -638,7 +626,7 @@ export function MyApplicationsWorkspace() {
                     type="button"
                     onClick={() => handleDeleteApp(app.id)}
                     title="Delete application"
-                    className="p-2 rounded-xl border border-[#E9E2FF] hover:border-rose-300 text-[#51607A] hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                    className="p-2 rounded-xl border border-[#E6E1EC] hover:border-[#F2D2D2]/50 text-[#575163] hover:text-[#B74747] hover:bg-[#FDF0F0] transition cursor-pointer"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -651,17 +639,17 @@ export function MyApplicationsWorkspace() {
 
       {/* ── 06. APPLICATION DETAIL DRAWER / MODAL ── */}
       {activeDetailApp && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between pb-4 border-b border-[#E9E2FF]">
+        <div className="fixed inset-0 z-50 bg-[#000000]/40  flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between pb-4 border-b border-[#E6E1EC]">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-0.5 rounded-md border border-[#E9E2FF]">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#FFFFFF] px-2.5 py-0.5 rounded-md border border-[#E6E1EC]">
                   Application Details
                 </span>
-                <h3 className="text-xl font-extrabold text-[#17143F] mt-1 m-0">
+                <h3 className="text-xl font-extrabold text-[#28252D] mt-1 m-0">
                   {activeDetailApp.role}
                 </h3>
-                <p className="text-xs font-bold text-[#51607A] mt-0.5 m-0">
+                <p className="text-xs font-bold text-[#575163] mt-0.5 m-0">
                   {activeDetailApp.company} • {activeDetailApp.location || "Remote"}
                 </p>
               </div>
@@ -669,7 +657,7 @@ export function MyApplicationsWorkspace() {
               <button
                 type="button"
                 onClick={() => setActiveDetailApp(null)}
-                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+                className="p-2 rounded-xl border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -677,7 +665,7 @@ export function MyApplicationsWorkspace() {
 
             {/* Stage Selector */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                 Current Stage
               </label>
               <select
@@ -685,7 +673,7 @@ export function MyApplicationsWorkspace() {
                 onChange={(e) =>
                   handleUpdateStatus(activeDetailApp.id, e.target.value)
                 }
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#17143F] bg-[#FAF8FF] focus:outline-none focus:border-[#6941F5]"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#28252D] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
               >
                 <option value="Saved">Wishlist</option>
                 <option value="Applied">Applied</option>
@@ -699,7 +687,7 @@ export function MyApplicationsWorkspace() {
             {/* Notes & Reminders */}
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Next Milestone / Follow-Up Reminder
                 </label>
                 <input
@@ -707,12 +695,12 @@ export function MyApplicationsWorkspace() {
                   defaultValue={activeDetailApp.next_action || ""}
                   id="modal-next-action"
                   placeholder="e.g. Technical Round with Engineering Director on Friday"
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Preparation & Interview Notes
                 </label>
                 <textarea
@@ -720,23 +708,23 @@ export function MyApplicationsWorkspace() {
                   defaultValue={activeDetailApp.notes || ""}
                   id="modal-notes"
                   placeholder="Record architecture trade-offs, interviewer names, specific talking points, or questions to ask..."
-                  className="w-full p-4 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5] leading-relaxed resize-y font-sans"
+                  className="w-full p-4 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] leading-relaxed resize-y font-sans"
                 />
               </div>
             </div>
 
             {/* Connected Workspace Actions */}
-            <div className="p-4 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-2">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#51607A] block">
+            <div className="p-4 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-2">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#575163] block">
                 Connected Interview Workspace
               </span>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[#51607A]">
+                <span className="text-xs text-[#575163]">
                   Practice 5-round simulation tailored for {activeDetailApp.role}
                 </span>
                 <Link
                   href={`/interview?role=${encodeURIComponent(activeDetailApp.role)}&company=${encodeURIComponent(activeDetailApp.company)}`}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold no-underline hover:bg-[#5427D9] transition flex items-center gap-1"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold no-underline hover:bg-[#49376F] transition flex items-center gap-1"
                 >
                   <Mic size={13} />
                   <span>Launch Practice</span>
@@ -745,11 +733,11 @@ export function MyApplicationsWorkspace() {
             </div>
 
             {/* Modal Actions */}
-            <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between">
+            <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => handleDeleteApp(activeDetailApp.id)}
-                className="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#B74747] hover:underline cursor-pointer"
               >
                 Delete Application
               </button>
@@ -768,7 +756,7 @@ export function MyApplicationsWorkspace() {
                   handleSaveDetailNotes(n || "", a || "");
                   setActiveDetailApp(null);
                 }}
-                className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition cursor-pointer"
               >
                 Save Changes
               </button>
@@ -779,21 +767,21 @@ export function MyApplicationsWorkspace() {
 
       {/* ── 07. ADD APPLICATION MODAL ── */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-[#E9E2FF]">
+        <div className="fixed inset-0 z-50 bg-[#000000]/40  flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E6E1EC]">
               <div>
-                <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+                <h3 className="text-lg font-extrabold text-[#28252D] m-0">
                   Track New Job Application
                 </h3>
-                <p className="text-xs text-[#51607A] mt-0.5 m-0">
+                <p className="text-xs text-[#575163] mt-0.5 m-0">
                   Record an application submitted directly or on external company boards.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+                className="p-2 rounded-xl border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] transition cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -802,7 +790,7 @@ export function MyApplicationsWorkspace() {
             <form onSubmit={handleCreateApp} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Company Name *
                   </label>
                   <input
@@ -813,12 +801,12 @@ export function MyApplicationsWorkspace() {
                     onChange={(e) =>
                       setNewAppForm({ ...newAppForm, company: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Role Title *
                   </label>
                   <input
@@ -829,14 +817,14 @@ export function MyApplicationsWorkspace() {
                     onChange={(e) =>
                       setNewAppForm({ ...newAppForm, role: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Stage
                   </label>
                   <select
@@ -844,7 +832,7 @@ export function MyApplicationsWorkspace() {
                     onChange={(e) =>
                       setNewAppForm({ ...newAppForm, status: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#17143F] bg-[#FAF8FF] focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#28252D] bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   >
                     <option value="Applied">Applied</option>
                     <option value="Assessment">Assessment</option>
@@ -855,7 +843,7 @@ export function MyApplicationsWorkspace() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                     Location
                   </label>
                   <input
@@ -865,13 +853,13 @@ export function MyApplicationsWorkspace() {
                     onChange={(e) =>
                       setNewAppForm({ ...newAppForm, location: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Next Milestone / Immediate Action
                 </label>
                 <input
@@ -881,12 +869,12 @@ export function MyApplicationsWorkspace() {
                   onChange={(e) =>
                     setNewAppForm({ ...newAppForm, next_action: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block">
                   Initial Notes
                 </label>
                 <textarea
@@ -896,21 +884,21 @@ export function MyApplicationsWorkspace() {
                   onChange={(e) =>
                     setNewAppForm({ ...newAppForm, notes: e.target.value })
                   }
-                  className="w-full p-3 rounded-xl border border-[#E9E2FF] text-xs text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:border-[#6941F5] resize-none"
+                  className="w-full p-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#5F4A8B] resize-none"
                 />
               </div>
 
-              <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#51607A] hover:bg-slate-50 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#575163] hover:bg-[#F7F5F2] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-xs cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition shadow-xs cursor-pointer"
                 >
                   Track Application
                 </button>

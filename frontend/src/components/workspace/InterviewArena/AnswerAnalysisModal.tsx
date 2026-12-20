@@ -101,9 +101,9 @@ export function AnswerAnalysisModal({
   const isHighConfidence = (evaluation.confidence || 0.9) >= 0.8;
 
   return (
-    <div className="w-full bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm p-5 sm:p-7 flex flex-col gap-6 text-[#172B45]">
+    <div className="w-full bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-sm p-5 sm:p-7 flex flex-col gap-6 text-[#28252D]">
       {/* Header Result Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5EAF1]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6E1EC]">
         <div className="flex items-center gap-4">
           <div className={`w-14 h-14 rounded-xl flex items-center justify-center font-black text-[22px] shadow-sm ${
             isStrong ? "bg-[#18794E]/10 text-[#18794E] border border-[#18794E]/20" : "bg-[#B7791F]/10 text-[#B7791F] border border-[#B7791F]/20"
@@ -112,7 +112,7 @@ export function AnswerAnalysisModal({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[18px] font-extrabold text-[#172B45]">Answer Evaluation</span>
+              <span className="text-[18px] font-extrabold text-[#28252D]">Answer Evaluation</span>
               <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
                 isStrong ? "bg-[#18794E]/15 text-[#18794E]" : "bg-[#B7791F]/15 text-[#B7791F]"
               }`}>
@@ -120,9 +120,9 @@ export function AnswerAnalysisModal({
               </span>
             </div>
             <div className="text-[12px] text-[#536174] flex flex-wrap items-center gap-2 mt-0.5">
-              <span>Confidence: <strong className="text-[#172B45]">{evaluation.confidenceLabel || "High"} ({Math.round((evaluation.confidence || 0.91) * 100)}%)</strong></span>
+              <span>Confidence: <strong className="text-[#28252D]">{evaluation.confidenceLabel || "High"} ({Math.round((evaluation.confidence || 0.91) * 100)}%)</strong></span>
               <span>•</span>
-              <span>Rubric: <strong className="text-[#17143F] capitalize">{evaluation.evalType || "Technical"}</strong></span>
+              <span>Rubric: <strong className="text-[#28252D] capitalize">{evaluation.evalType || "Technical"}</strong></span>
             </div>
           </div>
         </div>
@@ -132,7 +132,7 @@ export function AnswerAnalysisModal({
           {onRetry && (
             <button
               onClick={onRetry}
-              className="px-3.5 py-2 rounded-lg bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#172B45] text-[12px] font-bold border border-[#E5EAF1] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-lg bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#28252D] text-[12px] font-bold border border-[#E6E1EC] flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <RotateCcw size={13} />
               <span>Retry Question</span>
@@ -142,7 +142,7 @@ export function AnswerAnalysisModal({
           {onViewFullReport && (
             <button
               onClick={onViewFullReport}
-              className="px-3.5 py-2 rounded-lg bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#17143F] text-[12px] font-bold border border-[#6941F5]/25 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-lg bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#28252D] text-[12px] font-bold border border-[#5F4A8B]/25 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <FileText size={13} />
               <span>Full Report</span>
@@ -152,7 +152,7 @@ export function AnswerAnalysisModal({
           {onContinue && (
             <button
               onClick={onContinue}
-              className="px-4 py-2 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] text-white text-[12px] font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-[12px] font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
             >
               <span>Next Step</span>
               <ArrowRight size={13} />
@@ -170,13 +170,13 @@ export function AnswerAnalysisModal({
       )}
 
       {/* 4 Core Rubric Progress Bars */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F6F9] p-4 rounded-xl border border-[#E5EAF1]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F7F5F2] p-4 rounded-xl border border-[#E6E1EC]">
         <div>
           <div className="flex items-center justify-between text-[11px] font-bold text-[#536174] mb-1">
             <span>Accuracy</span>
-            <span className="text-[#172B45]">{correctness}%</span>
+            <span className="text-[#28252D]">{correctness}%</span>
           </div>
-          <div className="w-full bg-[#E5EAF1] h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-[#E8DFF0] h-2 rounded-full overflow-hidden">
             <div className="bg-[#18794E] h-full rounded-full transition-all" style={{ width: `${correctness}%` }} />
           </div>
         </div>
@@ -184,9 +184,9 @@ export function AnswerAnalysisModal({
         <div>
           <div className="flex items-center justify-between text-[11px] font-bold text-[#536174] mb-1">
             <span>Relevance</span>
-            <span className="text-[#172B45]">{relevance}%</span>
+            <span className="text-[#28252D]">{relevance}%</span>
           </div>
-          <div className="w-full bg-[#E5EAF1] h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-[#E8DFF0] h-2 rounded-full overflow-hidden">
             <div className="bg-[#245FA8] h-full rounded-full transition-all" style={{ width: `${relevance}%` }} />
           </div>
         </div>
@@ -194,9 +194,9 @@ export function AnswerAnalysisModal({
         <div>
           <div className="flex items-center justify-between text-[11px] font-bold text-[#536174] mb-1">
             <span>Depth</span>
-            <span className="text-[#172B45]">{depth}%</span>
+            <span className="text-[#28252D]">{depth}%</span>
           </div>
-          <div className="w-full bg-[#E5EAF1] h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-[#E8DFF0] h-2 rounded-full overflow-hidden">
             <div className="bg-[#6352B8] h-full rounded-full transition-all" style={{ width: `${depth}%` }} />
           </div>
         </div>
@@ -204,9 +204,9 @@ export function AnswerAnalysisModal({
         <div>
           <div className="flex items-center justify-between text-[11px] font-bold text-[#536174] mb-1">
             <span>Clarity</span>
-            <span className="text-[#172B45]">{clarity}%</span>
+            <span className="text-[#28252D]">{clarity}%</span>
           </div>
-          <div className="w-full bg-[#E5EAF1] h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-[#E8DFF0] h-2 rounded-full overflow-hidden">
             <div className="bg-[#147D7E] h-full rounded-full transition-all" style={{ width: `${clarity}%` }} />
           </div>
         </div>
@@ -216,7 +216,7 @@ export function AnswerAnalysisModal({
       <div className="flex flex-col gap-3">
         <button
           onClick={() => setShowWhyThisScore(!showWhyThisScore)}
-          className="w-fit text-[12px] font-bold text-[#17143F] hover:text-[#1B1535] flex items-center gap-1.5 cursor-pointer"
+          className="w-fit text-[12px] font-bold text-[#28252D] hover:text-[#28252D] flex items-center gap-1.5 cursor-pointer"
         >
           <HelpCircle size={14} />
           <span>{showWhyThisScore ? "Hide Score Breakdown" : `Why ${score}/100? (Explainable Rubric)`}</span>
@@ -229,7 +229,7 @@ export function AnswerAnalysisModal({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="bg-[#F4F6F9] p-4 rounded-xl border border-[#E5EAF1] flex flex-col gap-3 text-[13px]"
+              className="bg-[#F7F5F2] p-4 rounded-xl border border-[#E6E1EC] flex flex-col gap-3 text-[13px]"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {(evaluation.whyThisScore || [
@@ -238,10 +238,10 @@ export function AnswerAnalysisModal({
                   { metric: "Completeness", score: 80, explanation: `Covered ${evaluation.coveredConcepts.length} expected conceptual anchors.` },
                   { metric: "Clarity & Structure", score: clarity, explanation: "Clear executive delivery with standard terminology." }
                 ]).map((item, idx) => (
-                  <div key={idx} className="p-3 bg-white rounded-lg border border-[#E5EAF1] flex flex-col gap-1">
+                  <div key={idx} className="p-3 bg-[#FFFFFF] rounded-lg border border-[#E6E1EC] flex flex-col gap-1">
                     <div className="flex items-center justify-between">
-                      <strong className="text-[#172B45]">{item.metric}</strong>
-                      <span className="text-[12px] font-extrabold text-[#17143F]">{item.score}%</span>
+                      <strong className="text-[#28252D]">{item.metric}</strong>
+                      <span className="text-[12px] font-extrabold text-[#28252D]">{item.score}%</span>
                     </div>
                     <p className="text-[12px] text-[#536174] leading-snug">{item.explanation}</p>
                   </div>
@@ -250,13 +250,13 @@ export function AnswerAnalysisModal({
 
               {/* Evidence Map Claims */}
               {evaluation.evidenceMap && evaluation.evidenceMap.length > 0 && (
-                <div className="mt-2 pt-2 border-t border-[#E5EAF1]/60 flex flex-col gap-1.5">
+                <div className="mt-2 pt-2 border-t border-[#E6E1EC]/60 flex flex-col gap-1.5">
                   <span className="text-[11px] font-bold uppercase text-[#536174]">Candidate Evidence Map:</span>
                   <div className="flex flex-col gap-1 text-[12px]">
                     {evaluation.evidenceMap.map((ev, i) => (
-                      <div key={i} className="p-2 rounded bg-white border border-[#E5EAF1] flex items-center justify-between">
+                      <div key={i} className="p-2 rounded bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-between">
                         <div>
-                          <strong className="text-[#172B45]">{ev.conceptMapped}:</strong> {ev.comment}
+                          <strong className="text-[#28252D]">{ev.conceptMapped}:</strong> {ev.comment}
                         </div>
                         <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                           ev.status === "Covered" ? "bg-[#18794E]/15 text-[#18794E]" : "bg-[#B7791F]/15 text-[#B7791F]"
@@ -276,12 +276,12 @@ export function AnswerAnalysisModal({
       {/* Structured Strengths & Missing Sections */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* What You Did Well */}
-        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E5EAF1] flex flex-col gap-2">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col gap-2">
           <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#18794E] uppercase tracking-wider">
             <CheckCircle2 size={15} />
             <span>What You Did Well</span>
           </div>
-          <ul className="flex flex-col gap-1.5 text-[13px] text-[#172B45]">
+          <ul className="flex flex-col gap-1.5 text-[13px] text-[#28252D]">
             {evaluation.strengths && evaluation.strengths.length > 0 ? (
               evaluation.strengths.map((str, i) => (
                 <li key={i} className="flex items-start gap-2">
@@ -295,7 +295,7 @@ export function AnswerAnalysisModal({
           </ul>
 
           {evaluation.coveredConcepts && evaluation.coveredConcepts.length > 0 && (
-            <div className="mt-2 pt-2 border-t border-[#E5EAF1]/60 flex flex-wrap gap-1.5">
+            <div className="mt-2 pt-2 border-t border-[#E6E1EC]/60 flex flex-wrap gap-1.5">
               <span className="text-[10px] font-bold text-[#536174] uppercase">Covered:</span>
               {evaluation.coveredConcepts.map((c, i) => (
                 <span key={i} className="text-[10px] font-semibold bg-[#18794E]/10 text-[#18794E] px-2 py-0.5 rounded-md border border-[#18794E]/20">
@@ -307,12 +307,12 @@ export function AnswerAnalysisModal({
         </div>
 
         {/* What Was Missing */}
-        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E5EAF1] flex flex-col gap-2">
+        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col gap-2">
           <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#B7791F] uppercase tracking-wider">
             <AlertTriangle size={15} />
             <span>What Was Missing</span>
           </div>
-          <ul className="flex flex-col gap-1.5 text-[13px] text-[#172B45]">
+          <ul className="flex flex-col gap-1.5 text-[13px] text-[#28252D]">
             {evaluation.improvements && evaluation.improvements.length > 0 ? (
               evaluation.improvements.map((imp, i) => (
                 <li key={i} className="flex items-start gap-2">
@@ -326,7 +326,7 @@ export function AnswerAnalysisModal({
           </ul>
 
           {evaluation.missingConcepts && evaluation.missingConcepts.length > 0 && (
-            <div className="mt-2 pt-2 border-t border-[#E5EAF1]/60 flex flex-wrap gap-1.5">
+            <div className="mt-2 pt-2 border-t border-[#E6E1EC]/60 flex flex-wrap gap-1.5">
               <span className="text-[10px] font-bold text-[#536174] uppercase">Missing:</span>
               {evaluation.missingConcepts.map((m, i) => (
                 <span key={i} className="text-[10px] font-semibold bg-[#B7791F]/10 text-[#B7791F] px-2 py-0.5 rounded-md border border-[#B7791F]/20">
@@ -347,9 +347,9 @@ export function AnswerAnalysisModal({
           </div>
           <div className="flex flex-col gap-2 text-[13px]">
             {evaluation.incorrectClaims.map((item, idx) => (
-              <div key={idx} className="bg-white p-2.5 rounded-lg border border-[#B42318]/15">
+              <div key={idx} className="bg-[#FFFFFF] p-2.5 rounded-lg border border-[#B42318]/15">
                 <p className="text-[#536174] text-[12px]"><strong>You stated:</strong> &ldquo;{item.claim}&rdquo;</p>
-                <p className="text-[#172B45] font-medium text-[12px] mt-0.5"><strong>Correction:</strong> {item.correction}</p>
+                <p className="text-[#28252D] font-medium text-[12px] mt-0.5"><strong>Correction:</strong> {item.correction}</p>
               </div>
             ))}
           </div>
@@ -361,7 +361,7 @@ export function AnswerAnalysisModal({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             onClick={() => setShowComparison(!showComparison)}
-            className="text-[12px] font-bold text-[#17143F] hover:text-[#1B1535] flex items-center gap-1 cursor-pointer"
+            className="text-[12px] font-bold text-[#28252D] hover:text-[#28252D] flex items-center gap-1 cursor-pointer"
           >
             <BookOpen size={13} />
             <span>{showComparison ? "Hide Strong Answer Framework" : "What a strong answer should cover"}</span>
@@ -386,15 +386,15 @@ export function AnswerAnalysisModal({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="bg-[#F4F6F9] p-4 rounded-xl border border-[#E5EAF1] text-[13px] flex flex-col gap-2"
+              className="bg-[#F7F5F2] p-4 rounded-xl border border-[#E6E1EC] text-[13px] flex flex-col gap-2"
             >
               <div className="text-[11px] font-bold uppercase text-[#536174] tracking-wider">
                 Recommended Structure for this Question
               </div>
               <div className="flex flex-col gap-1.5">
                 {evaluation.recommendedAnswerStructure.map((step, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-[#172B45]">
-                    <span className="font-bold text-[#17143F]">{idx + 1}.</span>
+                  <div key={idx} className="flex items-start gap-2 text-[#28252D]">
+                    <span className="font-bold text-[#28252D]">{idx + 1}.</span>
                     <span>{step}</span>
                   </div>
                 ))}
@@ -410,7 +410,7 @@ export function AnswerAnalysisModal({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="bg-[#6352B8]/5 p-4 rounded-xl border border-[#6352B8]/20 text-[13px] flex flex-col gap-2 text-[#172B45]"
+              className="bg-[#6352B8]/5 p-4 rounded-xl border border-[#6352B8]/20 text-[13px] flex flex-col gap-2 text-[#28252D]"
             >
               <div className="text-[11px] font-bold uppercase text-[#6352B8] tracking-wider flex items-center gap-1.5">
                 <Sparkles size={13} />
@@ -424,13 +424,13 @@ export function AnswerAnalysisModal({
 
       {/* Suggested Follow-Up Question */}
       {evaluation.followupQuestion && (
-        <div className="p-3.5 bg-[#6941F5]/5 border border-[#6941F5]/20 rounded-xl flex items-start gap-3">
-          <div className="w-7 h-7 rounded-full bg-[#6941F5] text-white flex items-center justify-center shrink-0 mt-0.5">
+        <div className="p-3.5 bg-[#5F4A8B]/5 border border-[#5F4A8B]/20 rounded-xl flex items-start gap-3">
+          <div className="w-7 h-7 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center shrink-0 mt-0.5">
             <Sparkles size={14} />
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#17143F]">AI Interviewer Follow-Up</span>
-            <p className="text-[13px] font-medium text-[#172B45] mt-0.5">{evaluation.followupQuestion}</p>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#28252D]">AI Interviewer Follow-Up</span>
+            <p className="text-[13px] font-medium text-[#28252D] mt-0.5">{evaluation.followupQuestion}</p>
           </div>
         </div>
       )}

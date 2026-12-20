@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -54,7 +54,7 @@ export function AtsLaserScanSection() {
           
           {/* Left Column: Narrative & Tick Check Items (5 Cols) */}
           <div className="lg:col-span-5 text-left space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-mono text-[var(--wine-100)] tracking-wide shadow-soft">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10  border border-white/15 text-xs font-mono text-[var(--wine-100)] tracking-wide shadow-soft">
               <Cpu size={14} strokeWidth={1.5} className="text-[var(--wine-300)]" />
               <span>Optical OCR Ingestion Engine</span>
             </div>
@@ -64,7 +64,7 @@ export function AtsLaserScanSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-[var(--wine-100)]/80 leading-relaxed font-normal m-0">
-              Enterprise applicant tracking systems don&apos;t read like recruiters. They strip complex geometry, evaluate glyph encoding, and fail on two-column layouts. Hyrevix calibrates both readability vectors simultaneously.
+              Enterprise applicant tracking systems don&apos;t read like recruiters. They strip complex geometry, evaluate glyph encoding, and fail on two-column layouts. Hirevix. calibrates both readability vectors simultaneously.
             </p>
 
             {/* 3 Check Items with Animated Tick Draw */}

@@ -28,21 +28,21 @@ const ARCHITECTURE_PROOFS = [
 
 export default function TrustProofStrip() {
   return (
-    <section className="py-8 bg-white border-y border-[#E5E7EB]">
+    <section className="py-8 bg-[#FFFFFF] border-y border-[#E6E1EC]">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {ARCHITECTURE_PROOFS.map((proof, idx) => {
             const Icon = proof.icon;
             return (
               <div key={idx} className="flex items-start gap-3 text-left">
-                <div className="w-8 h-8 rounded-md bg-[#F4F7FC] text-[#17143F] flex items-center justify-center shrink-0 mt-0.5 border border-[#E6ECF7]">
+                <div className="w-8 h-8 rounded-md bg-[#F4F7FC] text-[#28252D] flex items-center justify-center shrink-0 mt-0.5 border border-[#E6ECF7]">
                   <Icon size={16} strokeWidth={2} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#111827] tracking-tight">
+                  <h4 className="text-xs font-bold text-[#28252D] tracking-tight">
                     {proof.title}
                   </h4>
-                  <p className="text-[11px] text-[#6B7280] leading-snug mt-0.5">
+                  <p className="text-[11px] text-[#7E778B] leading-snug mt-0.5">
                     {proof.detail}
                   </p>
                 </div>

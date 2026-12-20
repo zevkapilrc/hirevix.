@@ -31,29 +31,28 @@ export function MasterFinalCta() {
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-white text-[#0F172A] relative select-none border-t border-[#E5E9F0] text-center">
+    <section className="py-20 sm:py-28 bg-[#FFFFFF] text-[#28252D] relative select-none border-t border-[#E5E9F0] text-center">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Soft Lavender Card Billboard */}
-        <div className="max-w-4xl mx-auto bg-gradient-to-b from-[#F8F7FF] via-[#FAF8FF] to-white border border-[#E9E2FF] rounded-[24px] p-8 sm:p-16 shadow-[0_20px_48px_-12px_rgba(105,65,245,0.08)] space-y-6">
+        <div className="max-w-4xl mx-auto bg-gradient-to-b from-[#F7F5F2] via-[#F7F5F2] to-[#FFFFFF] border border-[#E6E1EC] rounded-[24px] p-8 sm:p-16 shadow-[0_20px_48px_-12px_rgba(16,46,39,0.08)] space-y-6">
           
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#DDD6FE] text-[#6941F5] font-mono text-[11px] font-bold tracking-wider uppercase shadow-xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] font-mono text-[11px] font-bold tracking-wider uppercase shadow-xs">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#5F4A8B]" />
             <span>Deterministic 28-Point Audit &bull; Free Forever</span>
           </div>
 
           {/* Heading */}
           <h2
-            className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F172A] tracking-tight leading-[1.12] m-0 text-balance"
-            style={{ fontWeight: 800, fontFamily: 'var(--font-satoshi), var(--font-heading), sans-serif' }}
+            className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#28252D] tracking-tight leading-[1.12] m-0 text-balance"
           >
             Your career deserves <br />
-            <span className="text-[#6941F5]">more than a resume.</span>
+            <span className="text-[#5F4A8B]">more than a resume.</span>
           </h2>
 
           {/* Description */}
-          <p className="font-sans text-base sm:text-lg text-[#475569] max-w-2xl mx-auto leading-relaxed text-balance m-0">
+          <p className="font-sans text-base sm:text-lg text-[#575163] max-w-2xl mx-auto leading-relaxed text-balance m-0">
             Build your professional identity, discover opportunities and grow your career with intelligent tools in one connected platform.
           </p>
 
@@ -61,7 +60,7 @@ export function MasterFinalCta() {
           <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
             <Link
               href="/resume/builder"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] active:bg-[#431DB5] text-white font-sans text-sm font-semibold transition-all shadow-[0_4px_16px_rgba(105,65,245,0.25)] hover:shadow-[0_6px_20px_rgba(105,65,245,0.35)] no-underline cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#5F4A8B] hover:bg-[#49376F] active:bg-[#392A59] text-white font-sans text-sm font-semibold transition-all shadow-[0_4px_16px_rgba(16,46,39,0.25)] hover:shadow-[0_6px_20px_rgba(16,46,39,0.35)] no-underline cursor-pointer"
             >
               <span>Create your resume</span>
               <ArrowRight className="w-4 h-4 text-white" />
@@ -69,9 +68,9 @@ export function MasterFinalCta() {
 
             <Link
               href="/resume/analyzer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-[#F8F7FF] text-[#0F172A] font-sans text-sm font-semibold border border-[#E5E9F0] hover:border-[#DDD6FE] transition-all no-underline cursor-pointer shadow-xs"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#28252D] font-sans text-sm font-semibold border border-[#E5E9F0] hover:border-[#E6E1EC] transition-all no-underline cursor-pointer shadow-xs"
             >
-              <Compass className="w-4 h-4 text-[#6941F5]" />
+              <Compass className="w-4 h-4 text-[#5F4A8B]" />
               <span>Analyze existing resume</span>
             </Link>
           </div>
@@ -96,19 +95,19 @@ export function MasterFinalCta() {
               onClick={() => fileInputRef.current?.click()}
               className={`p-4 rounded-xl border-2 border-dashed transition-all cursor-pointer flex items-center justify-center gap-3 ${
                 isDragOver
-                  ? "bg-[#F0ECFF] border-[#6941F5]"
-                  : "bg-white border-[#DDD6FE] hover:border-[#6941F5] hover:bg-[#F8F7FF]"
+                  ? "bg-[#E8DFF0] border-[#5F4A8B]"
+                  : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#5F4A8B] hover:bg-[#F7F5F2]"
               }`}
             >
-              <UploadCloud className="w-5 h-5 text-[#6941F5] shrink-0" />
-              <span className="font-sans text-xs text-[#475569]">
+              <UploadCloud className="w-5 h-5 text-[#5F4A8B] shrink-0" />
+              <span className="font-sans text-xs text-[#575163]">
                 Drop your existing PDF/DOCX here for instant audit
               </span>
             </div>
           </div>
 
           {/* Trust Guarantees */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-[#51607A] font-sans">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-[#575163] font-sans">
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
               <span>We never sell your data</span>

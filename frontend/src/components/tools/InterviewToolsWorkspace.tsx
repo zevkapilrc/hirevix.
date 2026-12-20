@@ -76,23 +76,23 @@ export function InterviewToolsWorkspace() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-page text-ink-950 flex flex-col font-sans selection:bg-primary-50 selection:text-primary-700">
       <ToolsHubNav activeTab="all" />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* Header */}
-        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs mb-8 text-left">
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-surface border border-line p-6 sm:p-8 shadow-level-1 mb-8 text-left">
           <HomeHeroBackdrop />
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC]/35 text-[#5F4A8B] text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-primary-600" />
                 <span>Interview Preparation Utilities</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
                 Behavioral &amp; Technical STAR Story Formulator
               </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
+              <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed m-0">
                 Structure crisp, 90-second engineering defense stories anchored in concrete metrics before entering live technical rounds.
               </p>
             </div>
@@ -100,16 +100,16 @@ export function InterviewToolsWorkspace() {
             <div className="flex items-center gap-2.5 shrink-0">
               <Link
                 href="/interview/mock"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
               >
                 <Mic className="w-3.5 h-3.5" />
                 <span>Enter Mock Arena</span>
               </Link>
               <Link
                 href="/interview/questions"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface hover:bg-subtle text-ink-950 hover:text-primary-600 border border-line text-xs font-semibold shadow-2xs transition-all no-underline"
               >
-                <BookOpen className="w-3.5 h-3.5 text-[#6941F5]" />
+                <BookOpen className="w-3.5 h-3.5 text-primary-600" />
                 <span>Question Bank</span>
               </Link>
             </div>
@@ -120,9 +120,9 @@ export function InterviewToolsWorkspace() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
           {/* Left STAR Scaffolding (6 cols) */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
+            <div className="p-6 rounded-[20px] bg-surface border border-line shadow-level-1 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#17143F] mb-1.5">
+                <label className="block text-xs font-semibold text-ink-950 mb-1.5">
                   Select Common Behavioral Prompt:
                 </label>
                 <div className="space-y-1.5">
@@ -132,8 +132,8 @@ export function InterviewToolsWorkspace() {
                       onClick={() => handleSelectPrompt(p.id)}
                       className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                         selectedPromptId === p.id
-                          ? "bg-[#F0ECFF] text-[#6941F5] font-semibold border border-[#6941F5]/30"
-                          : "bg-[#FAF8FF] text-[#51607A] hover:bg-white border border-[#E9E2FF]"
+                          ? "bg-primary-50 text-primary-700 font-semibold border border-primary-300"
+                          : "bg-[#FFFFFF] text-[#575163] hover:bg-[#F7F5F2] border border-[#E6E1EC]"
                       }`}
                     >
                       {p.question}
@@ -144,26 +144,26 @@ export function InterviewToolsWorkspace() {
 
               <div className="grid grid-cols-1 gap-3 pt-2">
                 <div>
-                  <label className="block text-[11px] font-mono font-bold text-[#6941F5] uppercase mb-1">
+                  <label className="block text-[11px] font-mono font-bold text-[#5F4A8B] uppercase mb-1">
                     1. Situation (Context & Scale)
                   </label>
                   <textarea
                     rows={2}
                     value={situation}
                     onChange={(e) => setSituation(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono font-bold text-[#6941F5] uppercase mb-1">
+                  <label className="block text-[11px] font-mono font-bold text-[#5F4A8B] uppercase mb-1">
                     2. Task (Your Ownership)
                   </label>
                   <textarea
                     rows={2}
                     value={task}
                     onChange={(e) => setTask(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -175,7 +175,7 @@ export function InterviewToolsWorkspace() {
                     rows={2}
                     value={action}
                     onChange={(e) => setAction(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
 
@@ -187,7 +187,7 @@ export function InterviewToolsWorkspace() {
                     rows={2}
                     value={result}
                     onChange={(e) => setResult(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5]"
+                    className="w-full p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
                   />
                 </div>
               </div>
@@ -196,16 +196,16 @@ export function InterviewToolsWorkspace() {
 
           {/* Right Spoken Script Preview (6 cols) */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F0ECFF]">
+            <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E8DFF0]">
                 <div>
-                  <h2 className="text-base font-bold text-[#17143F] m-0">
+                  <h2 className="text-base font-bold text-[#28252D] m-0">
                     Rehearsal Script Preview
                   </h2>
-                  <div className="flex items-center gap-3 text-[11px] text-[#51607A] mt-0.5">
+                  <div className="flex items-center gap-3 text-[11px] text-[#575163] mt-0.5">
                     <span>{wordCount} words</span>
                     <span>·</span>
-                    <span className="flex items-center gap-1 font-semibold text-[#6941F5]">
+                    <span className="flex items-center gap-1 font-semibold text-[#5F4A8B]">
                       <Clock className="w-3 h-3" />
                       ~{speakingSeconds}s spoken pacing
                     </span>
@@ -214,18 +214,18 @@ export function InterviewToolsWorkspace() {
 
                 <button
                   onClick={handleCopy}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                 >
                   {copied ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                   <span>{copied ? "Copied" : "Copy Script"}</span>
                 </button>
               </div>
 
-              <div className="p-5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-xs text-[#17143F] leading-relaxed whitespace-pre-wrap font-sans">
+              <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] leading-relaxed whitespace-pre-wrap font-sans">
                 {fullStory}
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#10B981]/30 text-xs text-[#17143F] flex items-start gap-2.5">
+              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#10B981]/30 text-xs text-[#28252D] flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                 <div>
                   <strong className="block">Pacing Calibration:</strong>
@@ -240,7 +240,7 @@ export function InterviewToolsWorkspace() {
               <div className="pt-2">
                 <Link
                   href="/interview/prep"
-                  className="w-full py-2.5 px-4 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs no-underline"
+                  className="w-full py-2.5 px-4 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs no-underline"
                 >
                   <span>Continue in Interview Preparation Hub</span>
                   <ArrowRight className="w-3.5 h-3.5" />

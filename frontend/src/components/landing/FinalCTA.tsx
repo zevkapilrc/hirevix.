@@ -12,7 +12,7 @@ export default function FinalCTA() {
   return (
     <section className="py-28 sm:py-36 bg-[#050505] text-[#F7F4F4] font-sans border-t border-white/[0.08] relative overflow-hidden">
       {/* Controlled burgundy radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full bg-gradient-to-b from-[#6941F5]/40 via-[#3B0713]/15 to-transparent blur-[160px] pointer-events-none" aria-hidden="true" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full bg-gradient-to-b from-[#5F4A8B]/40 via-[#3B0713]/15 to-transparent blur-[160px] pointer-events-none" aria-hidden="true" />
 
       <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
         <motion.div
@@ -35,7 +35,7 @@ export default function FinalCTA() {
                 clearer story.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+            <p className="text-sm sm:text-base text-[#575163] font-normal leading-relaxed">
               Build, analyse, improve, and tailor your resume in one focused career operating system.
             </p>
           </div>
@@ -44,7 +44,7 @@ export default function FinalCTA() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/resume-ai"
-              className="py-4 px-9 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#3D66A8] via-[#DC2626] to-[#7A1527] shadow-[0_0_35px_rgba(225,29,72,0.5)] border border-rose-400/40 flex items-center gap-2.5 group hover:scale-[1.03] transition-all no-underline"
+              className="py-4 px-9 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#5F4A8B] via-[#DC2626] to-[#392A59] shadow-[0_0_35px_rgba(225,29,72,0.5)] border border-rose-400/40 flex items-center gap-2.5 group hover:scale-[1.03] transition-all no-underline"
             >
               <Sparkles size={16} className="text-amber-300" />
               <span>{user ? "Go to AI Resume Workspace →" : "Build My Resume Free →"}</span>
@@ -59,7 +59,7 @@ export default function FinalCTA() {
             </Link>
           </div>
 
-          <div className="text-xs font-mono text-slate-400 pt-2 flex items-center justify-center gap-2">
+          <div className="text-xs font-mono text-[#7E778B] pt-2 flex items-center justify-center gap-2">
             <ShieldCheck size={14} className="text-emerald-400" />
             <span>Free trial available · No credit card required · 100% Privacy Encrypted</span>
           </div>

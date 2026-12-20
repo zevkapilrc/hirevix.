@@ -41,7 +41,7 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
   return (
     <>
       {/* ── Fixed Bottom Navigation Bar (44px+ touch targets) ── */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] px-2 py-1 pb-[calc(0.35rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF]/95  border-t border-[#E6E1EC] px-2 py-1 pb-[calc(0.35rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
         <div className="flex items-center justify-around">
           {mainTabs.map((tab) => {
             const Icon = tab.icon;
@@ -52,10 +52,10 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
                 key={tab.id}
                 href={tab.href}
                 className={`flex-1 flex flex-col items-center justify-center min-h-[48px] py-1 px-1 rounded-xl transition-colors no-underline ${
-                  isActive ? "text-[#0F172A] bg-[#F1F5F9]" : "text-[#64748B] hover:text-[#0F172A]"
+                  isActive ? "text-[#28252D] bg-[#F7F5F2]" : "text-[#7E778B] hover:text-[#28252D]"
                 }`}
               >
-                <Icon size={19} className={isActive ? "text-[#2563EB]" : "text-[#64748B]"} />
+                <Icon size={19} className={isActive ? "text-[#2563EB]" : "text-[#7E778B]"} />
                 <span className={`text-[10.5px] tracking-tight mt-0.5 ${isActive ? "font-bold" : "font-medium"}`}>
                   {tab.label}
                 </span>
@@ -71,11 +71,11 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
             type="button"
             onClick={() => setMoreSheetOpen(!moreSheetOpen)}
             className={`flex-1 flex flex-col items-center justify-center min-h-[48px] py-1 px-1 rounded-xl transition-colors cursor-pointer ${
-              moreSheetOpen ? "text-[#0F172A] bg-[#F1F5F9]" : "text-[#64748B] hover:text-[#0F172A]"
+              moreSheetOpen ? "text-[#28252D] bg-[#F7F5F2]" : "text-[#7E778B] hover:text-[#28252D]"
             }`}
             aria-label="More navigation items"
           >
-            <MoreHorizontal size={19} className={moreSheetOpen ? "text-[#2563EB]" : "text-[#64748B]"} />
+            <MoreHorizontal size={19} className={moreSheetOpen ? "text-[#2563EB]" : "text-[#7E778B]"} />
             <span className={`text-[10.5px] tracking-tight mt-0.5 ${moreSheetOpen ? "font-bold" : "font-medium"}`}>
               More
             </span>
@@ -85,17 +85,17 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
 
       {/* ── More Sheet Overlay ── */}
       {moreSheetOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-[#0F172A]/45 backdrop-blur-xs flex flex-col justify-end animate-in fade-in duration-150">
-          <div className="bg-white rounded-t-3xl border-t border-[#E2E8F0] p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[82vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom duration-200">
+        <div className="lg:hidden fixed inset-0 z-50 bg-[#000000]/45  flex flex-col justify-end animate-in fade-in duration-150">
+          <div className="bg-[#FFFFFF] rounded-t-3xl border-t border-[#E6E1EC] p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[82vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom duration-200">
             {/* Grab handle */}
             <div className="w-12 h-1.5 rounded-full bg-[#CBD5E1] mx-auto mb-4" />
 
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E2E8F0]">
-              <span className="text-sm font-bold text-[#0F172A]">More Destinations</span>
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E6E1EC]">
+              <span className="text-sm font-bold text-[#28252D]">More Destinations</span>
               <button
                 type="button"
                 onClick={() => setMoreSheetOpen(false)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] cursor-pointer transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#F7F5F2] text-[#7E778B] hover:text-[#28252D] cursor-pointer transition-colors"
                 aria-label="Close"
               >
                 <X size={18} />
@@ -106,7 +106,7 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
               <Link
                 href="/career-intelligence/twin"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-semibold text-[#0F172A] hover:bg-blue-100/70 transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-blue-100/70 transition-colors no-underline"
               >
                 <BrainCircuit size={16} className="text-[#2563EB]" />
                 <span>Career Twin</span>
@@ -115,25 +115,25 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
               <Link
                 href="/career-intelligence/passport"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#065F46] hover:bg-emerald-100/70 transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6] text-xs font-semibold text-[#065F46] hover:bg-emerald-100/70 transition-colors no-underline"
               >
-                <ShieldCheck size={16} className="text-[#059669]" />
+                <ShieldCheck size={16} className="text-[#287A55]" />
                 <span>Skill Passport</span>
               </Link>
 
               <Link
                 href="/career-intelligence/missions"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-xs font-semibold text-[#92400E] hover:bg-amber-100/70 transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#E8DFF0] border border-[#E6E1EC]/35 text-xs font-semibold text-[#5F4A8B] hover:bg-amber-100/70 transition-colors no-underline"
               >
-                <Target size={16} className="text-[#D97706]" />
+                <Target size={16} className="text-[#5F4A8B]" />
                 <span>Career Missions</span>
               </Link>
 
               <Link
                 href="/job-tailoring"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
                 <Layers size={16} className="text-[#0D9488]" />
                 <span>Tailor Resume</span>
@@ -142,7 +142,7 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
               <Link
                 href="/learning-hub"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
                 <BookOpen size={16} className="text-[#2563EB]" />
                 <span>Learning Hub</span>
@@ -151,25 +151,25 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
               <Link
                 href="/tools"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
-                <Layers size={16} className="text-[#0F172A]" />
+                <Layers size={16} className="text-[#28252D]" />
                 <span>All Tools</span>
               </Link>
 
               <Link
                 href="/templates"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
-                <LayoutTemplate size={16} className="text-[#059669]" />
+                <LayoutTemplate size={16} className="text-[#287A55]" />
                 <span>Templates</span>
               </Link>
 
               <Link
                 href="/saved-jobs"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
                 <Bookmark size={16} className="text-[#0D9488]" />
                 <span>Saved Jobs</span>
@@ -178,25 +178,25 @@ export function ProductMobileNav({ activeArea }: ProductMobileNavProps) {
               <Link
                 href="/settings#notifications"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
-                <Bell size={16} className="text-[#475569]" />
+                <Bell size={16} className="text-[#575163]" />
                 <span>Notifications</span>
               </Link>
 
               <Link
                 href="/settings"
                 onClick={() => setMoreSheetOpen(false)}
-                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
-                <Settings size={16} className="text-[#475569]" />
+                <Settings size={16} className="text-[#575163]" />
                 <span>Settings</span>
               </Link>
 
               <Link
                 href="/contact"
                 onClick={() => setMoreSheetOpen(false)}
-                className="col-span-2 flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors no-underline"
+                className="col-span-2 flex items-center gap-2.5 min-h-[46px] p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] transition-colors no-underline"
               >
                 <HelpCircle size={16} className="text-[#2563EB]" />
                 <span>Help &amp; Support</span>

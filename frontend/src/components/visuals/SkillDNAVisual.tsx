@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React from "react";
 
 interface SkillDNAVisualProps {
@@ -19,13 +19,13 @@ export default function SkillDNAVisual({ className = "" }: SkillDNAVisualProps) 
     >
       <defs>
         <linearGradient id="sGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#102844" />
-          <stop offset="50%" stopColor="#3D66A8" />
-          <stop offset="100%" stopColor="#8B5CF6" />
+          <stop offset="0%" stopColor="#000000" />
+          <stop offset="50%" stopColor="#5F4A8B" />
+          <stop offset="100%" stopColor="#5F4A8B" />
         </linearGradient>
         <linearGradient id="sGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#102844" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.04" />
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#5F4A8B" stopOpacity="0.04" />
         </linearGradient>
         <filter id="sGlow">
           <feGaussianBlur stdDeviation="3" result="blur" />
@@ -43,7 +43,7 @@ export default function SkillDNAVisual({ className = "" }: SkillDNAVisualProps) 
       <circle cx="14" cy="15" r="3.5" fill="#FF5F57" />
       <circle cx="25" cy="15" r="3.5" fill="#F59E0B" />
       <circle cx="36" cy="15" r="3.5" fill="#28C840" />
-      <text x="48" y="19" fill="#6E6E78" fontSize="7" fontFamily="var(--font-general-sans), sans-serif">Cognitive Blueprint</text>
+      <text x="48" y="19" fill="#6E6E78" fontSize="7" fontFamily="var(--font-body-text)">Cognitive Blueprint</text>
 
       {/* DNA helix */}
       {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
@@ -62,24 +62,24 @@ export default function SkillDNAVisual({ className = "" }: SkillDNAVisualProps) 
       })}
 
       {/* Trait labels */}
-      <text x={w / 2 - 70} y="52" textAnchor="end" fill="#3D66A8" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Leadership</text>
-      <text x={w / 2 + 70} y="52" textAnchor="start" fill="#8B5CF6" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Analytical</text>
-      <text x={w / 2 - 65} y="84" textAnchor="end" fill="#0EA5E9" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Communication</text>
-      <text x={w / 2 + 72} y="84" textAnchor="start" fill="#10B981" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Problem Solving</text>
-      <text x={w / 2 - 75} y="116" textAnchor="end" fill="#F59E0B" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Creativity</text>
-      <text x={w / 2 + 68} y="116" textAnchor="start" fill="#EC4899" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Team Work</text>
-      <text x={w / 2 - 72} y="148" textAnchor="end" fill="#6366F1" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Adaptability</text>
-      <text x={w / 2 + 65} y="148" textAnchor="start" fill="#14B8A6" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Critical Thinking</text>
-      <text x={w / 2 - 68} y="180" textAnchor="end" fill="#22C55E" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Coding</text>
-      <text x={w / 2 + 70} y="180" textAnchor="start" fill="#F97316" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Confidence</text>
+      <text x={w / 2 - 70} y="52" textAnchor="end" fill="#5F4A8B" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Leadership</text>
+      <text x={w / 2 + 70} y="52" textAnchor="start" fill="#5F4A8B" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Analytical</text>
+      <text x={w / 2 - 65} y="84" textAnchor="end" fill="#0EA5E9" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Communication</text>
+      <text x={w / 2 + 72} y="84" textAnchor="start" fill="#10B981" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Problem Solving</text>
+      <text x={w / 2 - 75} y="116" textAnchor="end" fill="#F59E0B" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Creativity</text>
+      <text x={w / 2 + 68} y="116" textAnchor="start" fill="#EC4899" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Team Work</text>
+      <text x={w / 2 - 72} y="148" textAnchor="end" fill="#5F4A8B" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Adaptability</text>
+      <text x={w / 2 + 65} y="148" textAnchor="start" fill="#14B8A6" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Critical Thinking</text>
+      <text x={w / 2 - 68} y="180" textAnchor="end" fill="#22C55E" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Coding</text>
+      <text x={w / 2 + 70} y="180" textAnchor="start" fill="#F97316" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">Confidence</text>
 
       {/* Score indicators */}
-      <text x={w / 2 - 30} y="240" textAnchor="middle" fill="#6E6E78" fontSize="7" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">CAREER PERSONALITY</text>
+      <text x={w / 2 - 30} y="240" textAnchor="middle" fill="#6E6E78" fontSize="7" fontWeight="bold" fontFamily="var(--font-body-text)">CAREER PERSONALITY</text>
       <rect x={w / 2 - 60} y="250" width="120" height="26" rx="8" fill="rgba(196,72,110,0.08)" stroke="rgba(196,72,110,0.2)" strokeWidth="1" />
-      <text x={w / 2} y="266" textAnchor="middle" fill="#3D66A8" fontSize="10" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">Builder · 88%</text>
+      <text x={w / 2} y="266" textAnchor="middle" fill="#5F4A8B" fontSize="10" fontWeight="bold" fontFamily="var(--font-body-text)">Builder · 88%</text>
 
       <line x1="12" y1={h - 20} x2={w - 12} y2={h - 20} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">Multi-dimensional trait analysis • Hyrevix AI</text>
+      <text x="12" y={h - 7} fill="#6E6E78" fontSize="6" fontFamily="var(--font-body-text)">Multi-dimensional trait analysis • Hirevix. AI</text>
     </svg>
   );
 }

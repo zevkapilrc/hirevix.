@@ -5,7 +5,7 @@ import type {
   PipelineStageInfo,
   Detection,
 } from "../types";
-import { uploadAndAnalyze } from "@/src/modules/resume-ai/api/resume-api";
+import { uploadAndAnalyze, classifyResumeError } from "@/src/modules/resume-ai/api/resume-api";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
 import { auth } from "@/src/lib/firebase";
 
@@ -295,12 +295,16 @@ export function usePipelineStream() {
       // Signal completion to React state
       setApiResult(result);
     } catch (err: any) {
-      if (controller.signal.aborted) {
+      if (controller.signal.aborted && controller.signal.reason === "COMPONENT_UNMOUNT") {
         return;
       }
-      console.error("[pipeline] Analysis error:", err);
-      const msg = err?.message || "Failed to analyze resume. Please try again with a valid document.";
-      setApiError(msg);
+      const classified = classifyResumeError(err);
+      if (classified.cancelled) {
+        setStatus("cancelled");
+        return;
+      }
+      console.error("[pipeline] Analysis error:", classified.code, classified.message);
+      setApiError(classified.message);
     }
   }, []);
 
@@ -309,23 +313,23 @@ export function usePipelineStream() {
     startAnalysis();
     return () => {
       if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
+        abortControllerRef.current.abort("COMPONENT_UNMOUNT");
       }
     };
   }, [startAnalysis]);
 
-  // Global safety timeout: fail if not resolved within 60 seconds
+  // Global safety timeout: fail if not resolved within 120 seconds
   useEffect(() => {
     if (status !== "running") return;
 
     const timeoutTimer = setTimeout(() => {
       if (status === "running" && !apiResult) {
         if (abortControllerRef.current) {
-          abortControllerRef.current.abort();
+          abortControllerRef.current.abort("ANALYSIS_TIMEOUT");
         }
-        setApiError("The resume analysis request timed out. Please check your network and click Retry Analysis.");
+        setApiError("The resume analysis request timed out after 120 seconds. Please retry analysis.");
       }
-    }, 60000);
+    }, 120000);
 
     return () => clearTimeout(timeoutTimer);
   }, [status, apiResult]);
@@ -459,7 +463,7 @@ export function usePipelineStream() {
   const handleCancel = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
     if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
+      abortControllerRef.current.abort("USER_CANCELLED");
     }
     setStatus("cancelled");
   }, []);

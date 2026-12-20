@@ -290,7 +290,7 @@ export function WorkspaceOnboarding({ module = "default" }: WorkspaceOnboardingP
         onDragOver={handleDrag}
         onDragLeave={handleDrag}
         onDrop={handleDrop}
-        className={`w-full relative border-2 border-dashed rounded-3xl p-12 transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer select-none backdrop-blur-xl ${
+        className={`w-full relative border-2 border-dashed rounded-3xl p-12 transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer select-none  ${
           dragActive
             ? "border-burgundy-light scale-[1.01]"
             : "hover:border-burgundy-light/40"

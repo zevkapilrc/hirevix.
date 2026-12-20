@@ -12,7 +12,7 @@
       "Solution Architect"
     ],
     "source": "huggingface/linkbricks-interview-questions",
-    "updated_at": "2026-11-23T13:12:17.492406"
+    "updated_at": "2026-12-20T04:52:10.029866"
   },
   {
     "hf_id": "hf_qa_002",
@@ -27,7 +27,7 @@
       "Data Scientist"
     ],
     "source": "huggingface/mteb-interview",
-    "updated_at": "2026-11-23T13:12:17.492448"
+    "updated_at": "2026-12-20T04:52:10.029900"
   },
   {
     "hf_id": "hf_qa_003",
@@ -41,7 +41,7 @@
       "Full Stack Engineer"
     ],
     "source": "huggingface/linkbricks-interview-questions",
-    "updated_at": "2026-11-23T13:12:17.492458"
+    "updated_at": "2026-12-20T04:52:10.029911"
   },
   {
     "hf_id": "hf_qa_004",
@@ -56,7 +56,7 @@
       "Engineering Manager"
     ],
     "source": "huggingface/star-behavioral-dataset",
-    "updated_at": "2026-11-23T13:12:17.492466"
+    "updated_at": "2026-12-20T04:52:10.029918"
   },
   {
     "hf_id": "hf_qa_005",
@@ -71,7 +71,7 @@
       "Database Administrator"
     ],
     "source": "huggingface/linkbricks-interview-questions",
-    "updated_at": "2026-11-23T13:12:17.492472"
+    "updated_at": "2026-12-20T04:52:10.029923"
   },
   {
     "hf_id": "hf_qa_006",
@@ -85,6 +85,6 @@
       "Generative AI Architect"
     ],
     "source": "huggingface/mteb-interview",
-    "updated_at": "2026-11-23T13:12:17.492478"
+    "updated_at": "2026-12-20T04:52:10.029929"
   }
 ]

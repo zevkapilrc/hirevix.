@@ -4,7 +4,8 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary, PhotoAvatar
+  hasTraining, hasSummary, PhotoAvatar,
+  MissingContactLinks, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
@@ -44,7 +45,16 @@ export function HighPerformerTemplate({ data, theme, font, spacing }: TemplatePr
             {info.email && <div>{info.email}</div>}
             <div>{info.phone} {info.location && `• ${info.location}`}</div>
             {info.linkedin && <div className="text-[#171717]">{info.linkedin}</div>}
+            {info.github && <div className="text-[#171717]">{info.github}</div>}
             {info.portfolio && <div style={{ color: theme.primary }} className="font-semibold">{info.portfolio}</div>}
+            <MissingContactLinks
+              info={info}
+              alreadyHasGithub={Boolean(info.github)}
+              alreadyHasLinkedin={Boolean(info.linkedin)}
+              alreadyHasPortfolio={Boolean(info.portfolio)}
+              accentColor={theme.primary}
+              className="justify-end"
+            />
           </div>
         </div>
       </header>
@@ -77,17 +87,6 @@ export function HighPerformerTemplate({ data, theme, font, spacing }: TemplatePr
                   {ach.date && <span className="text-[10px] font-mono text-[#5F5F5F]">{ach.date}</span>}
                 </div>
                 <p className="text-[11px] text-[#4A4A4A] leading-snug">{ach.description}</p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  <span
-                    style={{ backgroundColor: `${theme.primary}12`, color: theme.primary }}
-                    className="text-[10px] font-bold font-mono px-2 py-0.5 rounded"
-                  >
-                    RESULT: Verified Impact
-                  </span>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    KPI: Outperformed Target
-                  </span>
-                </div>
               </div>
             ))}
           </div>
@@ -182,6 +181,14 @@ export function HighPerformerTemplate({ data, theme, font, spacing }: TemplatePr
             </div>
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={["summary", "achievements", "experience", "skills", "projects", "languages"]}
+          headingCase="uppercase"
+          dividerStyle="accent"
+        />
       </div>
     </div>
   );

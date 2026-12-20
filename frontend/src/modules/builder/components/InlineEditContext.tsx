@@ -163,10 +163,10 @@ export function RearrangeableSection({
       {/* Floating Section Rearrange Bar */}
       <div
         data-html2pdf-ignore="true"
-        className="flex items-center gap-0.5 absolute -top-2.5 right-1 z-30 bg-[#0F172A] text-white px-1.5 py-0.5 rounded-full shadow-md text-[9.5px] font-semibold select-none print:hidden"
+        className="flex items-center gap-0.5 absolute -top-2.5 right-1 z-30 bg-[#5F4A8B] text-white px-1.5 py-0.5 rounded-full shadow-md text-[9.5px] font-semibold select-none print:hidden"
       >
-        <GripVertical className="w-3 h-3 text-slate-300" />
-        <span className="px-1 text-slate-200 max-w-[90px] truncate">{label}</span>
+        <GripVertical className="w-3 h-3 text-[#575163]" />
+        <span className="px-1 text-[#28252D] max-w-[90px] truncate">{label}</span>
 
         <button
           type="button"
@@ -315,7 +315,7 @@ export function InlineEditableText({
   if (isEditing) {
     const editSurfaceClass = darkSurface
       ? "bg-white/15 text-white ring-1 ring-sky-400/80 placeholder:text-white/40"
-      : "bg-blue-50/70 text-inherit ring-1 ring-[#2563EB] placeholder:text-slate-400";
+      : "bg-blue-50/70 text-inherit ring-1 ring-[#2563EB] placeholder:text-[#7E778B]";
 
     if (multiline) {
       return (
@@ -389,7 +389,7 @@ export function InlineEditableText({
       ) : (
         <span
           data-html2pdf-ignore="true"
-          className={darkSurface ? "text-white/40 italic font-normal" : "text-slate-400 italic font-normal"}
+          className={darkSurface ? "text-white/40 italic font-normal" : "text-[#7E778B] italic font-normal"}
         >
           {placeholder}
         </span>

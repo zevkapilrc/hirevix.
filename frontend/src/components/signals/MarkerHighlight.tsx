@@ -36,7 +36,7 @@ export function MarkerHighlight({
     return () => observer.disconnect();
   }, [delay]);
 
-  // Amber #FFC857 on dark canvas; Azure tint #EAF2FF with #102844 text on light canvas
+  // Amber #FFC857 on dark canvas; Azure tint #EAF2FF with #000000 text on light canvas
   const backgroundStyle = onDark
     ? "linear-gradient(120deg, rgba(255, 200, 87, 0.35) 0%, rgba(255, 200, 87, 0.35) 100%)"
     : "linear-gradient(120deg, #EAF2FF 0%, #EAF2FF 100%)";
@@ -51,7 +51,7 @@ export function MarkerHighlight({
         backgroundPosition: "0 88%",
       }}
     >
-      <span className={onDark ? "text-white" : "text-[#17143F]"}>
+      <span className={onDark ? "text-white" : "text-[#28252D]"}>
         {children}
       </span>
     </span>

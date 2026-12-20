@@ -1,554 +1,573 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import {
   Users,
+  UserCheck,
   CreditCard,
-  FileText,
-  Briefcase,
-  CheckCircle2,
   Clock,
-  ArrowRight,
-  ShieldCheck,
-  RefreshCw,
-  ShieldAlert,
-  Activity,
   Cpu,
-  Building2,
-  BarChart3,
+  Activity,
+  ArrowUpRight,
+  RefreshCw,
+  Sparkles,
+  ScrollText,
+  SlidersHorizontal,
 } from "lucide-react";
-import {
-  adminService,
-  AdminDashboardData,
-  AdminPayment,
-} from "@/src/lib/services/adminService";
+import { adminService, AdminDashboardData } from "@/src/lib/services/adminService";
 import {
   ConsolePageHeader,
   ConsoleStatCard,
   ConsoleStatusBadge,
-  ConsoleLoadingState,
-  ConsoleEmptyState,
   ConsoleErrorState,
-  ConsoleConfirmDialog,
-  resolveStatusTone,
 } from "@/src/components/console/ConsolePrimitives";
-import toast from "react-hot-toast";
+import {
+  AdminAreaChart,
+  AdminDonutBreakdown,
+  AdminSkeletonGrid,
+} from "@/src/components/console/AdminCharts";
 
 export default function AdminOverviewPage() {
+  const [rangeDays, setRangeDays] = useState<7 | 14 | 30>(14);
   const [data, setData] = useState<AdminDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
-  const [pendingPaymentToApprove, setPendingPaymentToApprove] =
-    useState<AdminPayment | null>(null);
+  const [error, setError] = useState("");
 
-  const fetchDashboard = async () => {
+  const fetchOverview = useCallback(async (days: number) => {
+    setLoading(true);
+    setError("");
     try {
-      setRefreshing(true);
-      setError(null);
-      const res = await adminService.getDashboard();
+      const res = await adminService.getDashboard(days);
       setData(res);
     } catch (err: any) {
-      const msg = err?.message || "Failed to load dashboard metrics";
-      setError(msg);
-      toast.error(msg);
+      setError(err?.message || "Failed to load Super Admin platform overview");
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
-  };
-
-  useEffect(() => {
-    fetchDashboard();
   }, []);
 
-  const handleConfirmVerify = async (note: string) => {
-    if (!pendingPaymentToApprove) return;
-    await adminService.verifyPayment(
-      pendingPaymentToApprove.id,
-      note || "Approved via Console Overview"
-    );
-    toast.success("Payment verified and subscription activated.");
-    await fetchDashboard();
-  };
-
-  const handleToggleJobProvider = async (
-    providerId: string,
-    currentEnabled: boolean
-  ) => {
-    try {
-      await adminService.toggleJobProvider(providerId, !currentEnabled);
-      toast.success(`Job provider '${providerId}' updated.`);
-      await fetchDashboard();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to toggle job provider");
-    }
-  };
+  useEffect(() => {
+    fetchOverview(rangeDays);
+  }, [rangeDays, fetchOverview]);
 
   if (loading && !data) {
     return (
-      <ConsoleLoadingState label="Aggregating platform telemetry & metrics..." />
+      <div className="space-y-6">
+        <ConsolePageHeader
+          eyebrow="SUPERVISORY CONTROL CENTER"
+          title="Platform Command Overview"
+          description="Synchronizing real-time telemetry across user accounts, subscriptions, UPI/UTR ledger, and Hirevix AI Core 2.0."
+        />
+        <AdminSkeletonGrid cards={8} />
+      </div>
     );
   }
 
   if (error && !data) {
     return (
       <ConsoleErrorState
-        title="Unable to load platform overview"
+        title="Unable to load Control Center telemetry"
         message={error}
-        onRetry={fetchDashboard}
+        onRetry={() => fetchOverview(rangeDays)}
       />
     );
   }
 
-  const metrics = data?.metrics || {
-    total_users: 0,
-    active_users: 0,
-    pro_users: 0,
-    pro_plus_users: 0,
-    resumes_analyzed: 0,
-    pending_payments: 0,
-    verified_payments_count: 0,
-    total_revenue_inr: 0,
-    today_revenue_inr: 0,
-    jobs_indexed: 0,
-    open_support_tickets: 0,
-  };
+  const metrics = data?.metrics;
+  const trends = data?.trends;
+  const aiProviders = data?.ai_providers || {};
+  const health = data?.system_health_summary;
+  const paidUsers = (metrics?.pro_users ?? 0) + (metrics?.pro_plus_users ?? 0);
+  const freeUsers =
+    metrics?.free_users ?? Math.max(0, (metrics?.total_users ?? 0) - paidUsers);
+
+  const userGrowthData = (trends?.user_growth || []).map((pt) => ({
+    label: String(pt.date || "").slice(5),
+    value: Number(pt.new_users ?? 0),
+    secondary: Number(pt.total_users ?? 0),
+  }));
+
+  const revenueTrendData = (trends?.revenue_trend || []).map((pt) => ({
+    label: String(pt.date || "").slice(5),
+    value: Number(pt.revenue_inr ?? 0),
+    secondary: Number(pt.transactions ?? 0),
+  }));
+
+  const aiUsageData = (trends?.ai_usage_trend || []).map((pt) => ({
+    label: String(pt.date || "").slice(5),
+    value: Number(pt.gemini ?? 0),
+    secondary: Number(pt.groq ?? 0),
+  }));
+
+  const subSlices =
+    trends?.subscription_distribution?.length
+      ? trends.subscription_distribution
+      : [
+          { label: "Free Tier", count: freeUsers, color: "#7E778B" },
+          { label: "Pro Tier", count: paidUsers, color: "#5F4A8B" },
+        ];
+
+  const paySlices =
+    trends?.payment_status_distribution?.length
+      ? trends.payment_status_distribution
+      : [
+          {
+            label: "Verified",
+            count: metrics?.verified_payments_count ?? 0,
+            color: "#5F4A8B",
+          },
+          {
+            label: "Pending",
+            count: metrics?.pending_payments ?? 0,
+            color: "#B45309",
+          },
+          {
+            label: "Rejected",
+            count: metrics?.rejected_payments ?? 0,
+            color: "#B42318",
+          },
+        ];
 
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        eyebrow="Platform Operations"
-        title="Operations & Health Overview"
-        description="Live platform telemetry, candidate traffic, manual payment verification queue, and infrastructure feeds."
-        badge={
-          data?.maintenance_mode ? (
-            <ConsoleStatusBadge
-              label="Maintenance Mode Active"
-              tone="rose"
-              dot
-            />
-          ) : (
-            <ConsoleStatusBadge label="Systems Operational" tone="emerald" dot />
-          )
-        }
+        eyebrow="SUPERVISORY CONTROL CENTER"
+        title="Platform Command Overview"
+        description="Real-time operational metrics, growth telemetry, revenue posture, and AI Core health across Hirevix."
         actions={
-          <button
-            type="button"
-            onClick={fetchDashboard}
-            disabled={refreshing}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E9E2FF] bg-white px-4 py-2 text-xs font-semibold text-[#17143F] shadow-xs transition-colors hover:border-[#6941F5]/40 hover:bg-[#FAF8FF] disabled:opacity-50"
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 text-[#6941F5] ${
-                refreshing ? "animate-spin" : ""
-              }`}
-            />
-            <span>Refresh Telemetry</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Date-range switcher */}
+            <div className="inline-flex rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-1">
+              {([7, 14, 30] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => setRangeDays(d)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border-none ${
+                    rangeDays === d
+                      ? "bg-[#5F4A8B] text-white shadow-xs"
+                      : "bg-transparent text-[#575163] hover:text-[#28252D]"
+                  }`}
+                >
+                  {d}D
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => fetchOverview(rangeDays)}
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 text-[#5F4A8B] ${loading ? "animate-spin" : ""}`}
+              />
+              Refresh
+            </button>
+          </div>
         }
       />
 
-      {data?.maintenance_mode && (
-        <div className="flex items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3.5 text-xs text-rose-800">
-          <div className="flex items-center gap-2.5 font-medium">
-            <ShieldAlert className="h-4 w-4 text-rose-600 shrink-0" />
-            <span>
-              Maintenance mode is currently enabled across candidate-facing routes.
-            </span>
-          </div>
-          <Link
-            href="/admin/settings"
-            className="font-semibold text-rose-700 hover:underline shrink-0"
-          >
-            Manage Settings →
-          </Link>
-        </div>
-      )}
-
-      {/* Primary KPI Grid */}
+      {/* Primary KPI Grid-Row 1: Growth & Revenue */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <ConsoleStatCard
-          label="Total Candidates"
-          value={metrics.total_users.toLocaleString()}
+          label="Total Registered Users"
+          value={(metrics?.total_users ?? 0).toLocaleString()}
           icon={Users}
           tone="purple"
-          badgeText={`${metrics.pro_users + metrics.pro_plus_users} Paid`}
-          subtext={`${metrics.active_users.toLocaleString()} active within the last 7 days`}
+          badgeText={`+${metrics?.new_registrations_7d ?? 0} in 7d`}
+          subtext={`${metrics?.new_registrations_30d ?? 0} registrations in last 30d`}
         />
         <ConsoleStatCard
-          label="Verified Revenue"
-          value={`₹${metrics.total_revenue_inr.toLocaleString()}`}
+          label="Active & Paid Accounts"
+          value={`${(metrics?.active_users ?? 0).toLocaleString()}`}
+          icon={UserCheck}
+          tone="emerald"
+          badgeText={`${paidUsers} Pro`}
+          subtext={`${freeUsers.toLocaleString()} Free · ${metrics?.pro_plus_users ?? 0} Annual`}
+        />
+        <ConsoleStatCard
+          label="Verified Revenue & MRR"
+          value={`₹${(metrics?.total_revenue_inr ?? 0).toLocaleString("en-IN")}`}
           icon={CreditCard}
           tone="emerald"
-          badgeText={`+₹${metrics.today_revenue_inr.toLocaleString()} today`}
-          subtext={`${metrics.verified_payments_count.toLocaleString()} verified payment transactions`}
+          badgeText={`MRR ₹${(metrics?.mrr_inr ?? 0).toLocaleString("en-IN")}`}
+          subtext={`₹${(metrics?.today_revenue_inr ?? 0).toLocaleString("en-IN")} collected today`}
         />
         <ConsoleStatCard
-          label="Resume Audits"
-          value={metrics.resumes_analyzed.toLocaleString()}
-          icon={FileText}
-          tone="purple"
-          subtext="Structured deterministic evaluations completed"
-        />
-        <ConsoleStatCard
-          label="Pending Payment Reviews"
-          value={metrics.pending_payments.toLocaleString()}
+          label="Payment Queue Status"
+          value={(metrics?.pending_payments ?? 0).toLocaleString()}
           icon={Clock}
-          tone={metrics.pending_payments > 0 ? "amber" : "neutral"}
-          badgeText={metrics.pending_payments > 0 ? "Action Required" : "Clear"}
-          subtext="Manual UPI proof approvals awaiting review"
+          tone={(metrics?.pending_payments ?? 0) > 0 ? "amber" : "neutral"}
+          badgeText={`${metrics?.verified_payments_count ?? 0} Verified`}
+          subtext={`${metrics?.rejected_payments ?? 0} rejected · ${(metrics?.open_support_tickets ?? 0)} open tickets`}
         />
       </div>
 
-      {/* Secondary Telemetry Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Link
-          href="/admin/jobs"
-          className="flex items-center justify-between rounded-2xl border border-[#E9E2FF] bg-white p-4 no-underline shadow-xs transition-all hover:border-[#6941F5]/40 hover:shadow-sm"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-[#6941F5]">
-              <Briefcase className="h-4 w-4" />
+      {/* System & AI Quick Status Strip */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <div className="text-[11px] font-semibold text-[#7E778B] uppercase tracking-wider">
+              AI Core Requests
             </div>
-            <div>
-              <div className="text-xs font-semibold text-[#51607A]">
-                Live Jobs Indexed
-              </div>
-              <div className="text-base font-bold text-[#17143F]">
-                {metrics.jobs_indexed.toLocaleString()}
-              </div>
+            <div className="text-xl font-bold text-[#28252D] mt-1 font-mono">
+              {(metrics?.ai_total_requests ?? 0).toLocaleString()}
+            </div>
+            <div className="text-[11px] text-[#575163] mt-0.5">
+              Gemini: {(metrics?.ai_gemini_requests ?? 0).toLocaleString()} · Groq:{" "}
+              {(metrics?.ai_groq_requests ?? 0).toLocaleString()}
             </div>
           </div>
-          <ConsoleStatusBadge label="Providers" tone="emerald" />
-        </Link>
+          <div className="w-10 h-10 rounded-xl bg-[#E8DFF0] flex items-center justify-center text-[#5F4A8B]">
+            <Cpu className="w-5 h-5" />
+          </div>
+        </div>
 
-        <Link
-          href="/admin/ai"
-          className="flex items-center justify-between rounded-2xl border border-[#E9E2FF] bg-white p-4 no-underline shadow-xs transition-all hover:border-[#6941F5]/40 hover:shadow-sm"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-[#6941F5]">
-              <Cpu className="h-4 w-4" />
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <div className="text-[11px] font-semibold text-[#7E778B] uppercase tracking-wider">
+              Resumes Analyzed
             </div>
-            <div>
-              <div className="text-xs font-semibold text-[#51607A]">
-                Engine Telemetry
-              </div>
-              <div className="text-base font-bold text-[#17143F]">Healthy</div>
+            <div className="text-xl font-bold text-[#28252D] mt-1 font-mono">
+              {(metrics?.resumes_analyzed ?? 0).toLocaleString()}
+            </div>
+            <div className="text-[11px] text-[#575163] mt-0.5">
+              {metrics?.jobs_indexed ?? 0} live jobs indexed
             </div>
           </div>
-          <ConsoleStatusBadge label="Inspect Logs" tone="purple" />
-        </Link>
+          <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center text-[#28252D]">
+            <Sparkles className="w-5 h-5" />
+          </div>
+        </div>
 
-        <Link
-          href="/admin/support"
-          className="flex items-center justify-between rounded-2xl border border-[#E9E2FF] bg-white p-4 no-underline shadow-xs transition-all hover:border-[#6941F5]/40 hover:shadow-sm"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-[#6941F5]">
-              <Activity className="h-4 w-4" />
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <div className="text-[11px] font-semibold text-[#7E778B] uppercase tracking-wider">
+              Gemini & Groq Status
             </div>
-            <div>
-              <div className="text-xs font-semibold text-[#51607A]">
-                Support Tickets
-              </div>
-              <div className="text-base font-bold text-[#17143F]">
-                {metrics.open_support_tickets} Open
-              </div>
+            <div className="flex items-center gap-2 mt-1.5">
+              <ConsoleStatusBadge
+                label={`Gemini: ${aiProviders?.gemini?.available ? "ONLINE" : aiProviders?.gemini?.enabled === false ? "OFF" : "DEGRADED"}`}
+                tone={aiProviders?.gemini?.available ? "emerald" : "amber"}
+                dot
+              />
+              <ConsoleStatusBadge
+                label={`Groq: ${aiProviders?.groq?.available ? "ONLINE" : aiProviders?.groq?.enabled === false ? "OFF" : "DEGRADED"}`}
+                tone={aiProviders?.groq?.available ? "emerald" : "amber"}
+                dot
+              />
+            </div>
+            <div className="text-[11px] text-[#7E778B] mt-1 font-mono">
+              {aiProviders?.gemini?.default_model || "gemini-2.5-flash"}
             </div>
           </div>
-          <span className="text-xs font-semibold text-[#6941F5]">
-            Manage Desk →
-          </span>
-        </Link>
+          <Link
+            href="/admin/ai"
+            className="w-9 h-9 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0] flex items-center justify-center text-[#5F4A8B]"
+            title="Open AI Control Center"
+          >
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <div className="text-[11px] font-semibold text-[#7E778B] uppercase tracking-wider">
+              Infrastructure Health
+            </div>
+            <div className="flex items-center gap-2 mt-1.5">
+              <ConsoleStatusBadge
+                label={data?.maintenance_mode ? "MAINTENANCE" : health?.overall_status || "UNAVAILABLE"}
+                tone={data?.maintenance_mode ? "amber" : health?.overall_status === "Operational" ? "emerald" : "slate"}
+                dot
+              />
+            </div>
+            <div className="text-[11px] text-[#575163] mt-1">
+              Database: {health?.database || "Not reported"}
+            </div>
+          </div>
+          <Link
+            href="/admin/system-health"
+            className="w-9 h-9 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0] flex items-center justify-center text-[#28252D]"
+            title="Open System Health"
+          >
+            <Activity className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
 
-      {/* Quick Operations Shortcuts */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Link
-          href="/admin/users"
-          className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-white px-4 py-3 text-xs font-semibold text-[#17143F] no-underline transition-colors hover:border-[#6941F5]/40 hover:bg-[#FAF8FF]"
-        >
-          <span className="flex items-center gap-2">
-            <Users className="h-3.5 w-3.5 text-[#6941F5]" />
-            Manage Users
-          </span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#51607A]" />
-        </Link>
-        <Link
-          href="/admin/payments"
-          className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-white px-4 py-3 text-xs font-semibold text-[#17143F] no-underline transition-colors hover:border-[#6941F5]/40 hover:bg-[#FAF8FF]"
-        >
-          <span className="flex items-center gap-2">
-            <CreditCard className="h-3.5 w-3.5 text-[#6941F5]" />
-            UPI Verification
-          </span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#51607A]" />
-        </Link>
-        <Link
-          href="/admin/organizations"
-          className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-white px-4 py-3 text-xs font-semibold text-[#17143F] no-underline transition-colors hover:border-[#6941F5]/40 hover:bg-[#FAF8FF]"
-        >
-          <span className="flex items-center gap-2">
-            <Building2 className="h-3.5 w-3.5 text-[#6941F5]" />
-            Organizations
-          </span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#51607A]" />
-        </Link>
-        <Link
-          href="/admin/analytics"
-          className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-white px-4 py-3 text-xs font-semibold text-[#17143F] no-underline transition-colors hover:border-[#6941F5]/40 hover:bg-[#FAF8FF]"
-        >
-          <span className="flex items-center gap-2">
-            <BarChart3 className="h-3.5 w-3.5 text-[#6941F5]" />
-            Reports & Metrics
-          </span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#51607A]" />
-        </Link>
-      </div>
-
-      {/* Operational Queues & Job Providers */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6941F5]">
-                <CreditCard className="h-4 w-4" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold text-[#17143F] m-0">
-                  Pending UPI Verification Queue
-                </h2>
-                <p className="text-xs text-[#51607A] m-0">
-                  Inspect UTR details before confirming subscription activation.
-                </p>
-              </div>
+      {/* Real Data Visualizations Row 1: User Growth & Revenue Trends */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3.5">
+            <div>
+              <h2 className="text-sm font-bold text-[#28252D] m-0">
+                Candidate Growth ({rangeDays}D)
+              </h2>
+              <p className="text-xs text-[#7E778B] m-0 mt-0.5">
+                Daily registrations alongside active resume pipeline velocity.
+              </p>
             </div>
             <Link
-              href="/admin/payments"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:underline no-underline"
+              href="/admin/analytics"
+              className="text-xs font-semibold text-[#5F4A8B] hover:underline no-underline inline-flex items-center gap-1"
             >
-              Open Full Queue
-              <ArrowRight className="h-3.5 w-3.5" />
+              Deep Analytics <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <AdminAreaChart
+            data={userGrowthData}
+            primaryLabel="New Users"
+            secondaryLabel="Cumulative"
+            primaryColor="#5F4A8B"
+            secondaryColor="#2B5B84"
+            height={210}
+          />
+        </div>
+
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3.5">
+            <div>
+              <h2 className="type-section-heading text-sm font-semibold font-heading text-[#28252D] m-0">
+                Verified Revenue Trend ({rangeDays}D)
+              </h2>
+              <p className="text-xs text-[#7E778B] m-0 mt-0.5">
+                Verified INR inflows across manual UPI & gateway settlements.
+              </p>
+            </div>
+            <Link
+              href="/admin/finance/overview"
+              className="text-xs font-semibold text-[#5F4A8B] hover:underline no-underline inline-flex items-center gap-1"
+            >
+              Finance Desk <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <AdminAreaChart
+            data={revenueTrendData}
+            primaryLabel="Daily Revenue (₹)"
+            secondaryLabel="Orders"
+            valuePrefix="₹"
+            primaryColor="#5F4A8B"
+            secondaryColor="#2B5B84"
+            height={210}
+          />
+        </div>
+      </div>
+
+      {/* Real Data Visualizations Row 2: AI Provider Usage + Donuts */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3.5">
+            <div>
+              <h2 className="type-section-heading text-sm font-semibold font-heading text-[#28252D] m-0">
+                AI Usage Trend ({rangeDays}D)
+              </h2>
+              <p className="text-xs text-[#7E778B] m-0 mt-0.5">
+                Gemini vs Groq call volume logged in usage records.
+              </p>
+            </div>
+            <Link
+              href="/admin/ai"
+              className="text-xs font-semibold text-[#5F4A8B] hover:underline no-underline"
+            >
+              Controls →
+            </Link>
+          </div>
+          <AdminAreaChart
+            data={aiUsageData}
+            primaryLabel="Gemini Calls"
+            secondaryLabel="Groq Calls"
+            primaryColor="#5F4A8B"
+            secondaryColor="#2B5B84"
+            height={190}
+          />
+        </div>
+
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="border-b border-[#E6E1EC] pb-3.5">
+            <h2 className="text-sm font-bold text-[#28252D] m-0">
+              Subscription Distribution
+            </h2>
+            <p className="text-xs text-[#7E778B] m-0 mt-0.5">
+              Current Free vs Pro ₹99 vs Pro ₹199 active accounts.
+            </p>
+          </div>
+          <AdminDonutBreakdown slices={subSlices} centerLabel="Accounts" />
+        </div>
+
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="border-b border-[#E6E1EC] pb-3.5">
+            <h2 className="text-sm font-bold text-[#28252D] m-0">
+              Payment Ledger Split
+            </h2>
+            <p className="text-xs text-[#7E778B] m-0 mt-0.5">
+              Verified, pending review, and rejected orders.
+            </p>
+          </div>
+          <AdminDonutBreakdown slices={paySlices} centerLabel="Orders" />
+        </div>
+      </div>
+
+      {/* Bottom Split: Pending Payments Quick Queue & Recent Audit Activity */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Recent / Pending Payments */}
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3.5">
+            <div className="flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-[#5F4A8B]" />
+              <h2 className="text-sm font-bold text-[#28252D] m-0">
+                Recent Payment Submissions
+              </h2>
+            </div>
+            <Link
+              href="/admin/upi-verification"
+              className="text-xs font-semibold text-[#5F4A8B] hover:underline no-underline"
+            >
+              Open Verification Desk →
             </Link>
           </div>
 
-          {!data?.recent_payments || data.recent_payments.length === 0 ? (
-            <ConsoleEmptyState
-              icon={CheckCircle2}
-              title="Verification Queue Clear"
-              description="No pending candidate payments currently require operator approval."
-            />
+          {!data?.recent_payments?.length ? (
+            <div className="py-10 text-center text-xs text-[#7E778B]">
+              No payment submissions recorded yet.
+            </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[#E9E2FF] text-[#51607A] font-semibold">
-                    <th className="py-2.5 px-3">Candidate</th>
-                    <th className="py-2.5 px-3">Plan</th>
-                    <th className="py-2.5 px-3">UTR / Reference</th>
-                    <th className="py-2.5 px-3">Amount</th>
-                    <th className="py-2.5 px-3 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#FAF8FF]">
-                  {data.recent_payments.slice(0, 5).map((payment: AdminPayment) => (
-                    <tr
-                      key={payment.id}
-                      className="transition-colors hover:bg-[#FAF8FF]"
-                    >
-                      <td className="py-3 px-3">
-                        <div className="font-semibold text-[#17143F]">
-                          {payment.user_name || "Candidate"}
-                        </div>
-                        <div className="font-mono text-[11px] text-[#51607A]">
-                          {payment.user_email}
-                        </div>
-                      </td>
-                      <td className="py-3 px-3">
-                        <ConsoleStatusBadge
-                          label={payment.plan || payment.selected_plan || "PRO"}
-                          tone="purple"
-                        />
-                      </td>
-                      <td className="py-3 px-3 font-mono text-[11px] text-[#17143F]">
-                        {payment.transaction_reference || payment.utr || "N/A"}
-                      </td>
-                      <td className="py-3 px-3 font-mono font-bold text-[#17143F]">
-                        ₹{payment.amount}
-                      </td>
-                      <td className="py-3 px-3 text-right">
-                        <div className="inline-flex items-center gap-2">
-                          <Link
-                            href="/admin/payments"
-                            className="rounded-lg border border-[#E9E2FF] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#51607A] no-underline hover:bg-[#FAF8FF] hover:text-[#17143F]"
-                          >
-                            Proof
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => setPendingPaymentToApprove(payment)}
-                            className="rounded-lg bg-[#6941F5] px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-[#5427D9] cursor-pointer"
-                          >
-                            Verify
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="divide-y divide-[#E6E1EC]">
+              {data.recent_payments.slice(0, 6).map((p: any) => {
+                const statusUpper = (p.status || "").toUpperCase();
+                return (
+                  <div
+                    key={p.id}
+                    className="py-3 flex items-center justify-between gap-3 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-semibold text-[#28252D] truncate">
+                        {p.user_email}
+                      </div>
+                      <div className="text-[11px] text-[#7E778B] font-mono truncate">
+                        UTR: {p.utr || "-"} · {p.plan || "PRO"}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <span className="font-mono font-bold text-[#28252D]">
+                        ₹{(p.amount || 0).toLocaleString("en-IN")}
+                      </span>
+                      <ConsoleStatusBadge
+                        label={statusUpper || "PENDING"}
+                        tone={
+                          statusUpper === "VERIFIED" || statusUpper === "APPROVED"
+                            ? "emerald"
+                            : statusUpper === "REJECTED"
+                            ? "rose"
+                            : "amber"
+                        }
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
 
-        {/* Real-time Job Providers */}
-        <div className="rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
+        {/* Immutable Audit Trail */}
+        <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3.5">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6941F5]">
-                <Briefcase className="h-4 w-4" />
-              </div>
-              <h2 className="text-base font-bold text-[#17143F] m-0">
-                Job Market Feeds
+              <ScrollText className="w-4 h-4 text-[#5F4A8B]" />
+              <h2 className="text-sm font-bold text-[#28252D] m-0">
+                Recent Administrative Audit Trail
               </h2>
             </div>
             <Link
-              href="/admin/jobs"
-              className="text-xs font-semibold text-[#6941F5] hover:underline no-underline"
+              href="/admin/security"
+              className="text-xs font-semibold text-[#5F4A8B] hover:underline no-underline"
             >
-              Configure →
+              Full Audit Logs →
             </Link>
           </div>
 
-          <p className="text-xs text-[#51607A] m-0">
-            Enable or pause upstream job search aggregators feeding the candidate index.
-          </p>
-
-          <div className="space-y-3 pt-1">
-            {data?.job_providers &&
-              Object.entries(data.job_providers).map(([key, provider]) => (
-                <div
-                  key={key}
-                  className="flex items-center justify-between rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] p-3.5"
-                >
-                  <div>
-                    <div className="text-xs font-semibold text-[#17143F]">
-                      {provider.name}
+          {!data?.recent_audit_logs?.length ? (
+            <div className="py-10 text-center text-xs text-[#7E778B]">
+              No administrative actions logged yet.
+            </div>
+          ) : (
+            <div className="divide-y divide-[#E6E1EC]">
+              {data.recent_audit_logs.slice(0, 6).map((log) => (
+                <div key={log.id} className="py-3 flex items-start justify-between gap-3 text-xs">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded-md bg-[#E8DFF0] text-[#5F4A8B] font-mono text-[10px] font-bold">
+                        {log.action}
+                      </span>
+                      <span className="font-semibold text-[#28252D] truncate">
+                        {log.target_id}
+                      </span>
                     </div>
-                    <div className="text-[11px] text-[#51607A]">
-                      {provider.jobs_count.toLocaleString()} indexed jobs
+                    <p className="m-0 mt-1 text-[11px] text-[#575163] truncate">
+                      {log.details}
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="text-[11px] font-mono text-[#7E778B]">
+                      {log.admin}
+                    </div>
+                    <div className="text-[10px] text-[#7E778B]">
+                      {log.timestamp ? new Date(log.timestamp).toLocaleDateString() : ""}
                     </div>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleToggleJobProvider(key, provider.enabled)
-                    }
-                    className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                      provider.enabled
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                        : "border-[#E9E2FF] bg-white text-[#51607A] hover:bg-[#F0ECFF]"
-                    }`}
-                  >
-                    {provider.enabled ? "Active" : "Paused"}
-                  </button>
                 </div>
               ))}
-          </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Recent Audit Trail */}
-      <div className="rounded-2xl border border-[#E9E2FF] bg-white p-6 shadow-sm space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#6941F5]">
-              <ShieldCheck className="h-4 w-4" />
-            </div>
-            <h2 className="text-base font-bold text-[#17143F] m-0">
-              Recent Administrative Audit Trail
-            </h2>
+      {/* Quick Control Center Links */}
+      <div className="rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center">
+            <SlidersHorizontal className="w-4 h-4" />
           </div>
+          <div>
+            <div className="text-xs font-bold text-[#28252D]">
+              Platform Governance Shortcuts
+            </div>
+            <div className="text-[11px] text-[#7E778B]">
+              Jump directly to Super Admin controls or Finance Operations.
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           <Link
-            href="/admin/security"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:underline no-underline"
+            href="/admin/users"
+            className="px-3.5 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#E8DFF0] text-xs font-semibold text-[#28252D] no-underline transition"
           >
-            Audit Log Console
-            <ArrowRight className="h-3.5 w-3.5" />
+            Manage Users
+          </Link>
+          <Link
+            href="/admin/subscriptions"
+            className="px-3.5 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#E8DFF0] text-xs font-semibold text-[#28252D] no-underline transition"
+          >
+            Subscriptions
+          </Link>
+          <Link
+            href="/admin/admins"
+            className="px-3.5 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#E8DFF0] text-xs font-semibold text-[#28252D] no-underline transition"
+          >
+            Admin Roles
+          </Link>
+          <Link
+            href="/admin/settings"
+            className="px-3.5 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-xs font-semibold text-white no-underline transition"
+          >
+            Platform Settings
           </Link>
         </div>
-
-        {!data?.recent_audit_logs || data.recent_audit_logs.length === 0 ? (
-          <ConsoleEmptyState
-            icon={ShieldCheck}
-            title="No Recent Audit Events"
-            description="Administrative operations will appear here as actions are recorded."
-          />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#E9E2FF] text-[#51607A] font-semibold">
-                  <th className="py-2.5 px-3">Timestamp</th>
-                  <th className="py-2.5 px-3">Operator</th>
-                  <th className="py-2.5 px-3">Action</th>
-                  <th className="py-2.5 px-3">Target</th>
-                  <th className="py-2.5 px-3">Details</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#FAF8FF]">
-                {data.recent_audit_logs.slice(0, 6).map((log) => (
-                  <tr
-                    key={log.id}
-                    className="transition-colors hover:bg-[#FAF8FF]"
-                  >
-                    <td className="py-2.5 px-3 whitespace-nowrap font-mono text-[11px] text-[#51607A]">
-                      {log.timestamp
-                        ? new Date(log.timestamp).toLocaleTimeString()
-                        : "Recent"}
-                    </td>
-                    <td className="py-2.5 px-3 font-semibold text-[#17143F]">
-                      {log.admin}
-                    </td>
-                    <td className="py-2.5 px-3">
-                      <ConsoleStatusBadge
-                        label={log.action}
-                        tone={resolveStatusTone(log.action)}
-                      />
-                    </td>
-                    <td className="py-2.5 px-3 font-mono text-[11px] text-[#51607A]">
-                      {log.target_type} {log.target_id ? `(${log.target_id})` : ""}
-                    </td>
-                    <td className="py-2.5 px-3 max-w-xs truncate text-[#51607A]">
-                      {log.details}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
       </div>
-
-      <ConsoleConfirmDialog
-        open={Boolean(pendingPaymentToApprove)}
-        onClose={() => setPendingPaymentToApprove(null)}
-        onConfirm={handleConfirmVerify}
-        title="Confirm Manual Payment Verification"
-        description={
-          pendingPaymentToApprove
-            ? `Approve ₹${pendingPaymentToApprove.amount} (${pendingPaymentToApprove.plan || pendingPaymentToApprove.selected_plan || "PRO"}) for ${pendingPaymentToApprove.user_email} (UTR: ${pendingPaymentToApprove.transaction_reference || pendingPaymentToApprove.utr || "N/A"})?`
-            : ""
-        }
-        confirmLabel="Approve & Activate Plan"
-        reasonLabel="Verification Note"
-        reasonPlaceholder="Confirm UTR match or reference verification note..."
-        defaultReason="Verified via Operations Overview"
-      />
     </div>
   );
 }

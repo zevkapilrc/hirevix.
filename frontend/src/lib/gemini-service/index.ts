@@ -1,5 +1,5 @@
-// ═══════════════════════════════════════════════════════════════
-// Hyrevix Gemini Service - Core Functions
+﻿// ═══════════════════════════════════════════════════════════════
+// Hirevix. Gemini Service - Core Functions
 // All AI-related operations live here ONLY.
 // ═══════════════════════════════════════════════════════════════
 
@@ -232,7 +232,7 @@ export async function chatHelixAI(
   });
 
   const systemPrompt = `
-    You are Helix AI, a hyper-intelligent career mentor and personal coach built into Hyrevix.
+    You are Helix AI, a hyper-intelligent career mentor and personal coach built into Hirevix.
     You help users with resumes, careers, interview preparation, skills improvement, and salary negotiation.
     
     Current Environment context:

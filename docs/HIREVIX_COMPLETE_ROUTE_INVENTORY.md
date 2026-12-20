@@ -18,8 +18,7 @@
 | `/(app)` | `frontend/app/(app)/layout.tsx` | Root / Subtree UI boundary |
 | `/(app)/career-intelligence` | `frontend/app/(app)/career-intelligence/layout.tsx` | Root / Subtree UI boundary |
 | `/(marketing)/features` | `frontend/app/(marketing)/features/layout.tsx` | Root / Subtree UI boundary |
-| `/admin` | `frontend/app/admin/layout.tsx` | Root / Subtree UI boundary |
-| `/enterprise` | `frontend/app/enterprise/layout.tsx` | Root / Subtree UI boundary |
+| `/admin` | `frontend/app/admin/page.tsx` | Root / Subtree UI boundary |
 
 ---
 
@@ -36,7 +35,6 @@
 | 05 | `/admin/jobs` | `frontend/app/admin/jobs/page.tsx` | `admin` |
 | 06 | `/admin/login` | `frontend/app/admin/login/page.tsx` | `admin` |
 | 07 | `/admin/notifications` | `frontend/app/admin/notifications/page.tsx` | `admin` |
-| 08 | `/admin/organizations` | `frontend/app/admin/organizations/page.tsx` | `admin` |
 | 09 | `/admin/payments` | `frontend/app/admin/payments/page.tsx` | `admin` |
 | 10 | `/admin/resumes` | `frontend/app/admin/resumes/page.tsx` | `admin` |
 | 11 | `/admin/security` | `frontend/app/admin/security/page.tsx` | `admin` |
@@ -104,7 +102,6 @@
 | 06 | `/(app)/dashboard/payments` | `frontend/app/(app)/dashboard/payments/page.tsx` | `(app)` |
 | 07 | `/(app)/helix` | `frontend/app/(app)/helix/page.tsx` | `(app)` |
 | 08 | `/(app)/home` | `frontend/app/(app)/home/page.tsx` | `(app)` |
-| 09 | `/(app)/institution` | `frontend/app/(app)/institution/page.tsx` | `(app)` |
 | 10 | `/(app)/linkedin` | `frontend/app/(app)/linkedin/page.tsx` | `(app)` |
 | 11 | `/(app)/portfolio` | `frontend/app/(app)/portfolio/page.tsx` | `(app)` |
 | 12 | `/(app)/profile` | `frontend/app/(app)/profile/page.tsx` | `(app)` |
@@ -112,7 +109,6 @@
 | 14 | `/(app)/salary` | `frontend/app/(app)/salary/page.tsx` | `(app)` |
 | 15 | `/(app)/salary-predictor` | `frontend/app/(app)/salary-predictor/page.tsx` | `(app)` |
 | 16 | `/(app)/settings` | `frontend/app/(app)/settings/page.tsx` | `(app)` |
-| 17 | `/(app)/team` | `frontend/app/(app)/team/page.tsx` | `(app)` |
 | 18 | `/cts-landing` | `frontend/app/cts-landing/page.tsx` | `cts-landing` |
 | 19 | `/design-system` | `frontend/app/design-system/page.tsx` | `design-system` |
 | 20 | `/design/signals` | `frontend/app/design/signals/page.tsx` | `design` |
@@ -123,23 +119,6 @@
 | 25 | `/supabase-test` | `frontend/app/supabase-test/page.tsx` | `supabase-test` |
 | 26 | `/test-navigation-1` | `frontend/app/test-navigation-1/page.tsx` | `test-navigation-1` |
 | 27 | `/typography-specimen` | `frontend/app/typography-specimen/page.tsx` | `typography-specimen` |
-
-### Enterprise Suite (12 Pages)
-
-| Index | Normalized Route | Component File Path | Route Group / Segment |
-|---|---|---|---|
-| 01 | `/(marketing)/organizations/enterprises` | `frontend/app/(marketing)/organizations/enterprises/page.tsx` | `(marketing)` |
-| 02 | `/enterprise` | `frontend/app/enterprise/page.tsx` | `enterprise` |
-| 03 | `/enterprise/billing` | `frontend/app/enterprise/billing/page.tsx` | `enterprise` |
-| 04 | `/enterprise/careers` | `frontend/app/enterprise/careers/page.tsx` | `enterprise` |
-| 05 | `/enterprise/integrations` | `frontend/app/enterprise/integrations/page.tsx` | `enterprise` |
-| 06 | `/enterprise/login` | `frontend/app/enterprise/login/page.tsx` | `enterprise` |
-| 07 | `/enterprise/opportunities` | `frontend/app/enterprise/opportunities/page.tsx` | `enterprise` |
-| 08 | `/enterprise/people` | `frontend/app/enterprise/people/page.tsx` | `enterprise` |
-| 09 | `/enterprise/reports` | `frontend/app/enterprise/reports/page.tsx` | `enterprise` |
-| 10 | `/enterprise/settings` | `frontend/app/enterprise/settings/page.tsx` | `enterprise` |
-| 11 | `/enterprise/talent` | `frontend/app/enterprise/talent/page.tsx` | `enterprise` |
-| 12 | `/enterprise/teams` | `frontend/app/enterprise/teams/page.tsx` | `enterprise` |
 
 ### Interview Preparation & Arena (22 Pages)
 
@@ -211,8 +190,6 @@
 | 04 | `/(marketing)/features/[slug]` | `frontend/app/(marketing)/features/[slug]/page.tsx` | `(marketing)` |
 | 05 | `/(marketing)/features/reports` | `frontend/app/(marketing)/features/reports/page.tsx` | `(marketing)` |
 | 06 | `/(marketing)/global-jobs` | `frontend/app/(marketing)/global-jobs/page.tsx` | `(marketing)` |
-| 07 | `/(marketing)/organizations` | `frontend/app/(marketing)/organizations/page.tsx` | `(marketing)` |
-| 08 | `/(marketing)/organizations/universities` | `frontend/app/(marketing)/organizations/universities/page.tsx` | `(marketing)` |
 | 09 | `/(marketing)/passport/[slug]` | `frontend/app/(marketing)/passport/[slug]/page.tsx` | `(marketing)` |
 | 10 | `/(marketing)/pricing` | `frontend/app/(marketing)/pricing/page.tsx` | `(marketing)` |
 | 11 | `/(marketing)/resources` | `frontend/app/(marketing)/resources/page.tsx` | `(marketing)` |

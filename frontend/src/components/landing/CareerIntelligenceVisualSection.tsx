@@ -73,7 +73,7 @@ export default function CareerIntelligenceVisualSection() {
         
         {/* Header */}
         <div className="max-w-3xl mb-12 text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F8ECEF] border border-[#6941F5]/20 text-xs font-bold font-mono uppercase tracking-wider text-[#17143F] mb-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F8ECEF] border border-[#5F4A8B]/20 text-xs font-bold font-mono uppercase tracking-wider text-[#28252D] mb-2.5">
             <Compass size={12} />
             <span>Career Trajectory Intelligence</span>
           </div>
@@ -104,7 +104,7 @@ export default function CareerIntelligenceVisualSection() {
                   {!isLast && (
                     <div
                       className={`absolute left-[20px] top-[50px] w-[2px] h-[22px] ${
-                        isSelected ? "bg-[#6941F5]" : "bg-[#E7E4E1]"
+                        isSelected ? "bg-[#5F4A8B]" : "bg-[#E7E4E1]"
                       }`}
                     />
                   )}
@@ -113,8 +113,8 @@ export default function CareerIntelligenceVisualSection() {
                     onClick={() => setSelectedLevelId(level.id)}
                     className={`p-4 rounded-[12px] border transition-all cursor-pointer flex items-center justify-between ${
                       isSelected
-                        ? "bg-[#FAF9F7] border-[#6941F5] shadow-xs"
-                        : "bg-white border-[#E7E4E1] hover:bg-[#FAF9F7]/50"
+                        ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-xs"
+                        : "bg-[#FFFFFF] border-[#E7E4E1] hover:bg-[#F7F5F2]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -123,8 +123,8 @@ export default function CareerIntelligenceVisualSection() {
                           level.status === "achieved"
                             ? "bg-[#EAF5EE] text-[#217A52]"
                             : level.status === "current"
-                            ? "bg-[#6941F5] text-white"
-                            : "bg-[#F8ECEF] text-[#17143F]"
+                            ? "bg-[#5F4A8B] text-white"
+                            : "bg-[#F8ECEF] text-[#28252D]"
                         }`}
                       >
                         {level.level}
@@ -134,7 +134,7 @@ export default function CareerIntelligenceVisualSection() {
                         <div className="font-bold text-xs text-[#171719] flex items-center gap-1.5">
                           <span>{level.title}</span>
                           {level.status === "current" && (
-                            <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-[#F8ECEF] text-[#17143F]">
+                            <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-[#F8ECEF] text-[#28252D]">
                               Current Match
                             </span>
                           )}
@@ -152,7 +152,7 @@ export default function CareerIntelligenceVisualSection() {
 
                     <ArrowRight
                       size={14}
-                      className={isSelected ? "text-[#17143F]" : "text-[#909196]"}
+                      className={isSelected ? "text-[#28252D]" : "text-[#909196]"}
                     />
                   </div>
                 </div>
@@ -161,10 +161,10 @@ export default function CareerIntelligenceVisualSection() {
           </div>
 
           {/* RIGHT: Detailed Milestone & Valuation Inspector (7 Cols) */}
-          <div className="lg:col-span-7 bg-[#FAF9F7] rounded-[14px] border border-[#E7E4E1] p-6 text-left">
+          <div className="lg:col-span-7 bg-[#FFFFFF] rounded-[14px] border border-[#E7E4E1] p-6 text-left">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E7E4E1]">
               <div>
-                <span className="text-[10px] font-mono uppercase text-[#17143F] font-bold">
+                <span className="text-[10px] font-mono uppercase text-[#28252D] font-bold">
                   Target Level Analysis
                 </span>
                 <h3 className="text-xl font-bold text-[#171719] mt-0.5">
@@ -173,7 +173,7 @@ export default function CareerIntelligenceVisualSection() {
               </div>
               <div className="text-right">
                 <div className="text-[10px] font-mono text-[#5F6065]">Market Benchmark</div>
-                <div className="text-base font-extrabold text-[#17143F] font-mono">
+                <div className="text-base font-extrabold text-[#28252D] font-mono">
                   {activeLevel.compRange}
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function CareerIntelligenceVisualSection() {
                 {activeLevel.milestones.map((m, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-lg bg-white border border-[#E7E4E1] flex items-start gap-2.5 text-xs text-[#171719]"
+                    className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E7E4E1] flex items-start gap-2.5 text-xs text-[#171719]"
                   >
                     <CheckCircle2
                       size={15}
@@ -214,7 +214,7 @@ export default function CareerIntelligenceVisualSection() {
                 {activeLevel.keyCompetencies.map((c) => (
                   <span
                     key={c}
-                    className="px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-[#E7E4E1] text-[#171719]"
+                    className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#FFFFFF] border border-[#E7E4E1] text-[#171719]"
                   >
                     {c}
                   </span>
@@ -228,7 +228,7 @@ export default function CareerIntelligenceVisualSection() {
               </span>
               <Link
                 href="/career-radar"
-                className="text-xs font-bold text-[#17143F] hover:text-[#521025] inline-flex items-center gap-1 no-underline"
+                className="text-xs font-bold text-[#28252D] hover:text-[#521025] inline-flex items-center gap-1 no-underline"
               >
                 <span>Launch Career Radar</span>
                 <ArrowRight size={12} />

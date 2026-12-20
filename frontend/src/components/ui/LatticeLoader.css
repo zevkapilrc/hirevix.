@@ -3,11 +3,11 @@
   --ll-cell: 6px;
   --ll-gap: 2px;
   --ll-font: 14px;
-  --ll-color: #102844;
-  --ll-mark: #102844;
+  --ll-color: #000000;
+  --ll-mark: #000000;
   --ll-idle: 0.12;
-  --ll-glow: #102844;
-  --ll-mark-glow: #102844;
+  --ll-glow: #000000;
+  --ll-mark-glow: #000000;
   --ll-peak: 1;
   --ll-cycle: 864ms;
   --ll-ease-out: cubic-bezier(0.23, 1, 0.32, 1);

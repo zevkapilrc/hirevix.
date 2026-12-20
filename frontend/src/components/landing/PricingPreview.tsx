@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -30,19 +30,19 @@ export default function PricingPreview() {
           {/* Free Tier */}
           <div className="p-8 sm:p-10 rounded-3xl bg-[#101010] border border-white/[0.1] space-y-6 flex flex-col justify-between shadow-xl">
             <div className="space-y-4">
-              <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-white/[0.05] text-slate-300 border border-white/[0.08] uppercase">
+              <div className="inline-block px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-white/[0.05] text-[#575163] border border-white/[0.08] uppercase">
                 Free Tier
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-baseline gap-1">
                   <span className="text-4xl font-extrabold font-mono text-white">₹0</span>
-                  <span className="text-xs text-slate-400 font-mono">/ forever</span>
+                  <span className="text-xs text-[#7E778B] font-mono">/ forever</span>
                 </div>
                 <p className="text-xs text-[#B9B2B4]">Essential ATS scanning and core builder functionality.</p>
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-white/[0.08] text-xs text-slate-200">
+              <div className="space-y-3 pt-4 border-t border-white/[0.08] text-xs text-[#28252D]">
                 {[
                   "10-Category ATS Resume Audit",
                   "Core Resume Builder & PDF Export",
@@ -69,8 +69,8 @@ export default function PricingPreview() {
           </div>
 
           {/* Pro Tier (Featured) */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#6941F5]/40 via-[#101010] to-[#101010] border border-[#6941F5] space-y-6 flex flex-col justify-between shadow-2xl relative overflow-hidden">
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#6941F5] text-white border border-rose-400/40 uppercase">
+          <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#5F4A8B]/40 via-[#101010] to-[#101010] border border-[#5F4A8B] space-y-6 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+            <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#5F4A8B] text-white border border-rose-400/40 uppercase">
               Most Popular
             </div>
 
@@ -82,12 +82,12 @@ export default function PricingPreview() {
               <div className="space-y-1">
                 <div className="flex items-baseline gap-1">
                   <span className="text-4xl font-extrabold font-mono text-white">₹99</span>
-                  <span className="text-xs text-slate-300 font-mono">/ month</span>
+                  <span className="text-xs text-[#575163] font-mono">/ month</span>
                 </div>
-                <p className="text-xs text-rose-200 font-sans">Full access to Hyrevix Executive AI career tools.</p>
+                <p className="text-xs text-rose-200 font-sans">Full access to Hirevix. Executive AI career tools.</p>
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-white/[0.1] text-xs text-slate-200">
+              <div className="space-y-3 pt-4 border-t border-white/[0.1] text-xs text-[#28252D]">
                 {[
                   "Unlimited STAR Bullet Point Rewrites",
                   "Job-Description Tailoring Engine",
@@ -107,12 +107,12 @@ export default function PricingPreview() {
             <div className="pt-6 space-y-2">
               <Link
                 href="/resume-ai"
-                className="w-full py-3.5 px-6 rounded-full text-xs font-bold text-white bg-[#6941F5] hover:bg-[#961D3B] transition-all no-underline flex items-center justify-center gap-2 shadow-lg shadow-[#6941F5]/10/40 border border-rose-400/30"
+                className="w-full py-3.5 px-6 rounded-full text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#961D3B] transition-all no-underline flex items-center justify-center gap-2 shadow-lg shadow-[#5F4A8B]/10/40 border border-rose-400/30"
               >
                 <Sparkles size={14} className="text-rose-200" />
                 <span>Upgrade to Pro - ₹99</span>
               </Link>
-              <div className="text-center text-[10px] font-mono text-slate-400">Cancel anytime from account billing settings</div>
+              <div className="text-center text-[10px] font-mono text-[#7E778B]">Cancel anytime from account billing settings</div>
             </div>
           </div>
 

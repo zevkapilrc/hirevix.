@@ -15,9 +15,9 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
 }) => {
   if (skills.length === 0) {
     return (
-      <div className="bg-[#FFFCF7] rounded-2xl border border-[#E7E3F5] p-8 text-center space-y-2">
-        <p className="text-sm font-bold text-[#1B1535]">No skills match your active filters.</p>
-        <p className="text-xs text-[#6B6585]">
+      <div className="bg-[#FFFFFF] rounded-2xl border border-[#E7E3F5] p-8 text-center space-y-2">
+        <p className="text-sm font-bold text-[#575163]">No skills match your active filters.</p>
+        <p className="text-xs text-[#7E778B]">
           Try resetting your search query or selecting a different status/priority filter.
         </p>
       </div>
@@ -28,29 +28,29 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
     switch (status) {
       case "strong":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAF8FF] text-[#16A34A] border border-[#16A34A]/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFFFFF] text-[#16A34A] border border-[#16A34A]/30">
             <CheckCircle2 size={12} className="text-[#16A34A]" />
             <span>Strong</span>
           </span>
         );
       case "developing":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAF8FF] text-[#3D66A8] border border-[#3D66A8]/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3D66A8]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFFFFF] text-[#5F4A8B] border border-[#5F4A8B]/30">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
             <span>Developing</span>
           </span>
         );
       case "needs_development":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAF8FF] text-[#D97706] border border-[#D97706]/30">
-            <AlertTriangle size={12} className="text-[#D97706]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFFFFF] text-[#5F4A8B] border border-[#D97706]/30">
+            <AlertTriangle size={12} className="text-[#5F4A8B]" />
             <span>Needs Dev</span>
           </span>
         );
       case "missing":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EEE9E0] text-[#6B6585] border border-[#E7E3F5]">
-            <AlertCircle size={12} className="text-[#6B6585]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#F7F5F2] text-[#7E778B] border border-[#E7E3F5]">
+            <AlertCircle size={12} className="text-[#7E778B]" />
             <span>No Evidence</span>
           </span>
         );
@@ -61,25 +61,25 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
     switch (priority) {
       case "critical":
         return (
-          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#FAF8FF] text-[#DC2626] border border-[#DC2626]/30">
+          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#FFFFFF] text-[#DC2626] border border-[#DC2626]/30">
             Critical
           </span>
         );
       case "high":
         return (
-          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#FAF8FF] text-[#D97706] border border-[#D97706]/30">
+          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#FFFFFF] text-[#5F4A8B] border border-[#D97706]/30">
             High
           </span>
         );
       case "medium":
         return (
-          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#EEE9E0] text-[#6B6585] border border-[#E7E3F5]">
+          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#F7F5F2] text-[#7E778B] border border-[#E7E3F5]">
             Medium
           </span>
         );
       case "low":
         return (
-          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#FFFCF7] text-[#6B6585] border border-[#E7E3F5]">
+          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#7E778B] border border-[#E7E3F5]">
             Low
           </span>
         );
@@ -89,29 +89,29 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
   const renderEvidenceIcons = (skill: AnalyzedSkill) => {
     if (skill.evidence.length === 0) {
       return (
-        <span className="text-[11px] text-[#6B6585] italic">No sources</span>
+        <span className="text-[11px] text-[#7E778B] italic">No sources</span>
       );
     }
 
     return (
       <div className="flex items-center gap-1" title={`${skill.evidence.length} evidence sources found`}>
         {skill.evidence.some((e) => e.sourceType === "resume") && (
-          <span className="w-5 h-5 rounded bg-[#FAF8FF] text-[#16A34A] border border-[#16A34A]/30 flex items-center justify-center text-[10px]" title="Resume evidence">
+          <span className="w-5 h-5 rounded bg-[#FFFFFF] text-[#16A34A] border border-[#16A34A]/30 flex items-center justify-center text-[10px]" title="Resume evidence">
             <FileText size={10} />
           </span>
         )}
         {skill.evidence.some((e) => e.sourceType === "project") && (
-          <span className="w-5 h-5 rounded bg-[#FAF8FF] text-[#3D66A8] border border-[#3D66A8]/30 flex items-center justify-center text-[10px]" title="Project evidence">
+          <span className="w-5 h-5 rounded bg-[#FFFFFF] text-[#5F4A8B] border border-[#5F4A8B]/30 flex items-center justify-center text-[10px]" title="Project evidence">
             <FolderGit2 size={10} />
           </span>
         )}
         {skill.evidence.some((e) => e.sourceType === "learning") && (
-          <span className="w-5 h-5 rounded bg-[#E7E3F5] text-[#120D2B] border border-[#B39A72]/40 flex items-center justify-center text-[10px]" title="Learning module completed">
+          <span className="w-5 h-5 rounded bg-[#E7E3F5] text-[#28252D] border border-[#B39A72]/40 flex items-center justify-center text-[10px]" title="Learning module completed">
             <BookOpen size={10} />
           </span>
         )}
         {skill.evidence.some((e) => e.sourceType === "self_assessed") && (
-          <span className="w-5 h-5 rounded bg-[#FAF8FF] text-[#D97706] border border-[#D97706]/30 flex items-center justify-center text-[10px]" title="Self-assessed">
+          <span className="w-5 h-5 rounded bg-[#FFFFFF] text-[#5F4A8B] border border-[#D97706]/30 flex items-center justify-center text-[10px]" title="Self-assessed">
             <UserCheck size={10} />
           </span>
         )}
@@ -122,11 +122,11 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
   return (
     <div className="space-y-4">
       {/* ── DESKTOP TABLE VIEW (Section 14) ── */}
-      <div className="hidden lg:block bg-[#FFFCF7] rounded-2xl border border-[#E7E3F5] overflow-hidden shadow-xs">
+      <div className="hidden lg:block bg-[#FFFFFF] rounded-2xl border border-[#E7E3F5] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#EEE9E0]/60 border-b border-[#E7E3F5] text-[11px] font-bold uppercase tracking-wider text-[#6B6585]">
+              <tr className="bg-[#F7F5F2]/60 border-b border-[#E7E3F5] text-[11px] font-bold uppercase tracking-wider text-[#7E778B]">
                 <th className="py-3.5 px-5">Skill & Category</th>
                 <th className="py-3.5 px-4">Current Evidence</th>
                 <th className="py-3.5 px-4">Target Requirement</th>
@@ -141,15 +141,15 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
                 <tr
                   key={skill.id}
                   onClick={() => onSelectSkill(skill)}
-                  className="hover:bg-[#EEE9E0]/30 transition cursor-pointer group"
+                  className="hover:bg-[#F7F5F2]/30 transition cursor-pointer group"
                 >
                   {/* Skill & Category */}
                   <td className="py-3.5 px-5">
                     <div className="space-y-0.5">
-                      <span className="font-extrabold text-[#1B1535] group-hover:text-[#120D2B] transition">
+                      <span className="font-extrabold text-[#575163] group-hover:text-[#28252D] transition">
                         {skill.name}
                       </span>
-                      <span className="block text-[10px] font-medium text-[#6B6585]">
+                      <span className="block text-[10px] font-medium text-[#7E778B]">
                         {skill.category}
                       </span>
                     </div>
@@ -158,7 +158,7 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
                   {/* Current Evidence */}
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#6B6585]">
+                      <span className="font-semibold text-[#7E778B]">
                         {skill.currentLevel}
                       </span>
                       {renderEvidenceIcons(skill)}
@@ -170,8 +170,8 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
                     <span
                       className={`inline-block font-medium ${
                         skill.targetRequirement === "Required"
-                          ? "text-[#1B1535] font-bold"
-                          : "text-[#6B6585]"
+                          ? "text-[#575163] font-bold"
+                          : "text-[#7E778B]"
                       }`}
                     >
                       {skill.targetRequirement}
@@ -185,9 +185,9 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
                         skill.gapMagnitude === "Large"
                           ? "text-[#DC2626]"
                           : skill.gapMagnitude === "Moderate"
-                          ? "text-[#D97706]"
+                          ? "text-[#5F4A8B]"
                           : skill.gapMagnitude === "Low"
-                          ? "text-[#3D66A8]"
+                          ? "text-[#5F4A8B]"
                           : "text-[#16A34A]"
                       }`}
                     >
@@ -212,7 +212,7 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
                         e.stopPropagation();
                         onSelectSkill(skill);
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FFFCF7] group-hover:bg-[#120D2B] text-[#6B6585] group-hover:text-[#FFFCF7] font-bold text-[11px] border border-[#E7E3F5] group-hover:border-[#120D2B] transition cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FFFFFF] group-hover:bg-[#5F4A8B] text-[#7E778B] group-hover:text-white font-bold text-[11px] border border-[#E7E3F5] group-hover:border-[#28252D] transition cursor-pointer shadow-2xs"
                     >
                       <span>Action Center</span>
                       <ChevronRight size={13} />
@@ -231,14 +231,14 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
           <div
             key={skill.id}
             onClick={() => onSelectSkill(skill)}
-            className="bg-[#FFFCF7] rounded-2xl border border-[#E7E3F5] p-4.5 space-y-3 shadow-xs hover:border-[#120D2B]/40 transition cursor-pointer"
+            className="bg-[#FFFFFF] rounded-2xl border border-[#E7E3F5] p-4.5 space-y-3 shadow-xs hover:border-[#28252D]/40 transition cursor-pointer"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#6B6585] uppercase tracking-wider block">
+                <span className="text-[10px] font-bold text-[#7E778B] uppercase tracking-wider block">
                   {skill.category}
                 </span>
-                <h4 className="text-base font-extrabold text-[#1B1535]">
+                <h4 className="text-base font-extrabold text-[#575163]">
                   {skill.name}
                 </h4>
               </div>
@@ -248,23 +248,23 @@ export const SkillMatrixTable: React.FC<SkillMatrixTableProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-xs bg-[#EEE9E0]/50 p-2.5 rounded-xl border border-[#E7E3F5]">
+            <div className="grid grid-cols-2 gap-2 text-xs bg-[#F7F5F2]/50 p-2.5 rounded-xl border border-[#E7E3F5]">
               <div>
-                <span className="text-[10px] text-[#6B6585] block font-medium">Current Level:</span>
-                <span className="font-bold text-[#1B1535]">{skill.currentLevel}</span>
+                <span className="text-[10px] text-[#7E778B] block font-medium">Current Level:</span>
+                <span className="font-bold text-[#575163]">{skill.currentLevel}</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#6B6585] block font-medium">Target Requirement:</span>
-                <span className="font-bold text-[#1B1535]">{skill.targetRequirement}</span>
+                <span className="text-[10px] text-[#7E778B] block font-medium">Target Requirement:</span>
+                <span className="font-bold text-[#575163]">{skill.targetRequirement}</span>
               </div>
             </div>
 
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] text-[#6B6585] font-medium">Evidence:</span>
+                <span className="text-[11px] text-[#7E778B] font-medium">Evidence:</span>
                 {renderEvidenceIcons(skill)}
               </div>
-              <span className="text-xs font-bold text-[#120D2B] flex items-center gap-1">
+              <span className="text-xs font-bold text-[#28252D] flex items-center gap-1">
                 <span>View Details</span>
                 <ArrowRight size={12} />
               </span>

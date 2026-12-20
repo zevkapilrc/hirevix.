@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
@@ -89,7 +89,7 @@ function SkillRadar() {
             cx={p.x}
             cy={p.y}
             r={2.5}
-            fill="#3D66A8"
+            fill="#5F4A8B"
             stroke="rgba(196,72,110,0.4)"
             strokeWidth="3"
           />
@@ -106,7 +106,7 @@ function SkillRadar() {
               dominantBaseline="middle"
               fontSize="6"
               fill="rgba(255,255,255,0.40)"
-              fontFamily="var(--font-general-sans), sans-serif"
+              fontFamily="var(--font-body-text)"
             >
               {RADAR_SKILLS[i].label}
             </text>
@@ -142,8 +142,8 @@ function CareerScoreRing({ score = 87 }: { score?: number }) {
           />
           <defs>
             <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#102844" />
-              <stop offset="100%" stopColor="#3D66A8" />
+              <stop offset="0%" stopColor="#000000" />
+              <stop offset="100%" stopColor="#5F4A8B" />
             </linearGradient>
           </defs>
         </svg>
@@ -301,7 +301,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
               </div>
               <div>
                 <div className="text-[11px] font-bold text-text-primary">Resume Analysis</div>
-                <div className="text-[9px] text-text-muted">Powered by Hyrevix AI</div>
+                <div className="text-[9px] text-text-muted">Powered by Hirevix. AI</div>
               </div>
             </div>
             <div
@@ -404,7 +404,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
               </div>
               <div
                 className="px-1.5 py-0.5 rounded-full text-[8px] font-bold"
-                style={{ background: "rgba(16, 40, 68,0.15)", color: "#3D66A8" }}
+                style={{ background: "rgba(16, 40, 68,0.15)", color: "#5F4A8B" }}
               >
                 {job.match}%
               </div>
@@ -475,7 +475,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
                 className="w-full rounded-sm"
                 style={{
                   height: `${h * 2}px`,
-                  background: i === 7 ? "#1B1535" : "rgba(150,52,82,0.25)",
+                  background: i === 7 ? "#28252D" : "rgba(150,52,82,0.25)",
                   maxWidth: 6,
                 }}
               />
@@ -497,7 +497,7 @@ export function HeroWorkspacePreview({ className = "" }: { className?: string })
           style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.4)" }}
         >
           {[
-            { icon: Sparkles, label: "AI Modules",  value: "9",    color: "#3D66A8" },
+            { icon: Sparkles, label: "AI Modules",  value: "9",    color: "#5F4A8B" },
             { icon: BarChart3, label: "Analytics",   value: "Live", color: "#10B981" },
             { icon: Zap,      label: "Processing",  value: "0.8s", color: "#F59E0B" },
           ].map((stat, i) => {

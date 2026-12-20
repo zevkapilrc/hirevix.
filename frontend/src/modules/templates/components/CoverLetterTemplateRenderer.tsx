@@ -5,7 +5,13 @@ import { TEMPLATE_THEMES, TemplateFont, TemplateSpacing, TemplateTheme } from ".
 import { COVER_LETTER_TEMPLATES_REGISTRY } from "../registry/cover-letter-registry";
 import { getFontFamilyCSS } from "./ResumeTemplateRenderer";
 import { BackgroundSvgLayer } from "./BackgroundSvgLayer";
+import { sanitizeBackgroundForEntitlement } from "../registry/background-library";
 import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
+import {
+  useStudioEntitlement,
+  computeEffectiveShowWatermark,
+  HIREVIX_STUDIO_WATERMARK_TEXT,
+} from "@/src/modules/builder/hooks/useStudioEntitlement";
 
 export interface CoverLetterData {
   senderName: string;
@@ -20,6 +26,8 @@ export interface CoverLetterData {
   recipientTitle: string;
   companyName: string;
   companyAddress: string;
+  jobTitle?: string;
+  subjectLine?: string;
   salutation: string;
   opening: string;
   bodyParagraph1: string;
@@ -30,9 +38,9 @@ export interface CoverLetterData {
 }
 
 export const DEFAULT_COVER_LETTER_DATA: CoverLetterData = {
-  senderName: "Alex Mercer",
+  senderName: "Elsa",
   senderTitle: "Staff Software Engineer & Distributed Systems Architect",
-  senderEmail: "alex.mercer@hyrevix.io",
+  senderEmail: "alex.mercer@hirevix.io",
   senderPhone: "+1 (555) 389-4412",
   senderLocation: "San Francisco, CA",
   senderLinkedIn: "linkedin.com/in/alex-mercer",
@@ -42,6 +50,8 @@ export const DEFAULT_COVER_LETTER_DATA: CoverLetterData = {
   recipientTitle: "Head of Talent Acquisition",
   companyName: "Stripe",
   companyAddress: "510 Townsend St, San Francisco, CA 94103",
+  jobTitle: "Staff Software Engineer",
+  subjectLine: "Application for Staff Software Engineer — Distributed Systems Architecture",
   salutation: "Dear Hiring Team,",
   opening:
     "I am writing to express my strong interest in the Staff Software Engineer position at Stripe. Having spent the last 8+ years architecting distributed transaction pipelines and cloud-native infrastructure, I have long admired Stripe's world-class engineering craftsmanship and developer-first API architecture.",
@@ -61,6 +71,7 @@ export const DEFAULT_COVER_LETTER_DATA: CoverLetterData = {
 interface CoverLetterTemplateRendererProps {
   data?: Partial<CoverLetterData>;
   templateId?: string;
+  template?: { id?: string } | any;
   themeId?: string;
   font?: TemplateFont;
   spacing?: TemplateSpacing;
@@ -73,6 +84,7 @@ interface CoverLetterTemplateRendererProps {
 export function CoverLetterTemplateRenderer({
   data = DEFAULT_COVER_LETTER_DATA,
   templateId = "cl-modern-executive",
+  template,
   themeId = "burgundy",
   font = "Inter",
   spacing = "normal",
@@ -81,20 +93,28 @@ export function CoverLetterTemplateRenderer({
   className = "",
   syncWithDesignStore = false,
 }: CoverLetterTemplateRendererProps) {
+  const effectiveTemplateId = template?.id || templateId;
   const store = useTemplateEngineStore();
   const tmpl =
-    COVER_LETTER_TEMPLATES_REGISTRY.find((t) => t.id === templateId) ||
+    COVER_LETTER_TEMPLATES_REGISTRY.find((t) => t.id === effectiveTemplateId) ||
     COVER_LETTER_TEMPLATES_REGISTRY[0];
 
   const activeFont = syncWithDesignStore ? store.font : font;
   const activeSpacing = syncWithDesignStore ? store.spacing : spacing;
-  const activeBgPattern = syncWithDesignStore
+  const rawBgPattern = syncWithDesignStore
     ? store.previewBackgroundPattern || store.backgroundPattern
     : "plain";
+  const { isPro, watermarkText } = useStudioEntitlement();
+  const activeBgPattern = syncWithDesignStore && store.previewBackgroundPattern
+    ? sanitizeBackgroundForEntitlement(rawBgPattern, true)
+    : sanitizeBackgroundForEntitlement(rawBgPattern, isPro);
+  const effectiveShowWatermark =
+    !isThumbnail && computeEffectiveShowWatermark(isPro, store.showWatermark);
   const activeCustomColor = syncWithDesignStore ? store.customColor : undefined;
   const activeFontSize = syncWithDesignStore ? store.fontSize : "standard";
   const activeMarginLevel = syncWithDesignStore ? store.marginLevel : 3;
   const activeLineHeightLevel = syncWithDesignStore ? store.lineHeightLevel : 2;
+  const activeHeaderAlign = syncWithDesignStore ? store.headerAlignment : "left";
   const activeSignature = syncWithDesignStore ? store.signatureUrl : undefined;
 
   const theme: TemplateTheme = useMemo(() => {
@@ -163,6 +183,11 @@ export function CoverLetterTemplateRenderer({
       </div>
 
       <div className={`text-[#1E293B] ${spacingClasses}`}>
+        {letter.subjectLine && (
+          <div className="text-xs font-bold tracking-tight text-[#0F172A] pb-1 border-b border-[#E2E8F0]">
+            RE: {letter.subjectLine}
+          </div>
+        )}
         <p className="font-semibold">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
@@ -212,6 +237,11 @@ export function CoverLetterTemplateRenderer({
       </div>
 
       <div className={`text-[#1E293B] ${spacingClasses}`}>
+        {letter.subjectLine && (
+          <div className="text-xs font-bold tracking-tight text-[#0F172A]">
+            Subject: {letter.subjectLine}
+          </div>
+        )}
         <p className="font-semibold">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
@@ -262,6 +292,11 @@ export function CoverLetterTemplateRenderer({
       </div>
 
       <div className={`text-[#1E293B] ${spacingClasses}`}>
+        {letter.subjectLine && (
+          <div className="text-xs font-mono font-bold text-[#0F172A] border-l-2 pl-2.5" style={{ borderColor: theme.primary }}>
+            RE: {letter.subjectLine}
+          </div>
+        )}
         <p className="font-semibold text-[#0F172A]">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
@@ -315,6 +350,11 @@ export function CoverLetterTemplateRenderer({
       </div>
 
       <div className={`text-[#1E293B] font-serif ${spacingClasses}`}>
+        {letter.subjectLine && (
+          <div className="text-xs font-serif font-bold text-[#0F172A]">
+            Re: {letter.subjectLine}
+          </div>
+        )}
         <p className="font-semibold">{letter.salutation}</p>
         <p>{letter.opening}</p>
         <p>{letter.bodyParagraph1}</p>
@@ -385,29 +425,39 @@ export function CoverLetterTemplateRenderer({
 
   return (
     <div
-      id="hyrevix-cover-letter-canvas"
+      id="hirevix-cover-letter-canvas"
       data-has-bg={activeBgPattern !== "plain" ? "true" : "false"}
+      data-header-align={activeHeaderAlign}
       style={{
         fontFamily,
         width: "794px",
         minHeight: "1123px",
-        padding: paddingPx,
+        paddingTop: paddingPx,
+        paddingLeft: paddingPx,
+        paddingRight: paddingPx,
+        paddingBottom: effectiveShowWatermark ? "18px" : paddingPx,
         lineHeight: lineHeightVal,
       }}
-      className={`resume-print-page bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#E2E8F0] text-[#171717] transition-all relative overflow-hidden flex flex-col justify-between ${className}`}
+      className={`resume-sheet-container resume-print-page bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#E2E8F0] text-[#171717] transition-all relative overflow-hidden flex flex-col justify-between ${className}`}
     >
       <BackgroundSvgLayer pattern={activeBgPattern} primaryColor={theme.primary} />
 
       <style
         dangerouslySetInnerHTML={{
           __html: `
-        #hyrevix-cover-letter-canvas h1 {
+        #hirevix-cover-letter-canvas h1 {
           font-family: ${fontFamily} !important;
           font-size: calc(25px * ${rfScale}) !important;
         }
-        #hyrevix-cover-letter-canvas p,
-        #hyrevix-cover-letter-canvas li {
+        #hirevix-cover-letter-canvas p,
+        #hirevix-cover-letter-canvas li {
           font-size: calc(13px * ${rfScale}) !important;
+        }
+        #hirevix-cover-letter-canvas[data-header-align="center"] > .relative.z-10 > div > div:first-child {
+          text-align: center !important;
+        }
+        #hirevix-cover-letter-canvas[data-header-align="right"] > .relative.z-10 > div > div:first-child {
+          text-align: right !important;
         }
         @media print {
           @page {
@@ -419,7 +469,7 @@ export function CoverLetterTemplateRenderer({
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-          #hyrevix-cover-letter-canvas {
+          #hirevix-cover-letter-canvas {
             box-shadow: none !important;
             border: none !important;
             width: 100% !important;
@@ -448,14 +498,17 @@ export function CoverLetterTemplateRenderer({
           </div>
         )}
 
-        {(syncWithDesignStore ? store.showWatermark : false) && (
-          <div
-            data-testid="cover-letter-branding-footer"
-            className="pt-3 border-t border-gray-200/80 flex items-center justify-between text-[10px] text-gray-500 font-medium select-none"
+        {effectiveShowWatermark && (
+          <footer
+            data-testid="resume-watermark-footer"
+            data-watermark-locked={!isPro ? "true" : "false"}
+            className="pt-2 border-t border-[#E5E7EB]/85 flex items-center justify-between text-[9.5px] tracking-[0.06em] text-[#64748B] select-none shrink-0"
           >
-            <span>Made in Hyrevix Studio</span>
-            <span>Page 1 of 1</span>
-          </div>
+            <span />
+            <span data-testid="resume-watermark-text" className="font-semibold text-[#475569]">
+              {watermarkText || HIREVIX_STUDIO_WATERMARK_TEXT}
+            </span>
+          </footer>
         )}
       </div>
     </div>

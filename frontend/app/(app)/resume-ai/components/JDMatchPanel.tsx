@@ -36,12 +36,12 @@ export const JDMatchPanel: React.FC<JDMatchPanelProps> = ({ jdMatch, onAddJD }) 
   // Render CTA Card if no Job Description was provided
   if (!provided) {
     return (
-      <div className="rounded-2xl bg-[#18181B] border border-[#51607A] p-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="rounded-2xl bg-[#18181B] border border-[#28252D] p-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1 text-center sm:text-left">
           <h3 className="text-base font-bold text-white flex items-center justify-center sm:justify-start gap-2">
             <Target className="w-5 h-5 text-[#A63A5C]" /> Want 1:1 Job Description Matching?
           </h3>
-          <p className="text-xs text-slate-400 max-w-xl">
+          <p className="text-xs text-[#7E778B] max-w-xl">
             Paste a target Job Description to generate a semantic match score, matched requirements, and missing skills diff.
           </p>
         </div>
@@ -49,7 +49,7 @@ export const JDMatchPanel: React.FC<JDMatchPanelProps> = ({ jdMatch, onAddJD }) 
         {!showInputModal ? (
           <button
             onClick={() => setShowInputModal(true)}
-            className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#B42318] text-white text-xs font-bold flex items-center gap-2 shadow-lg shrink-0 transition-all"
+            className="px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#B42318] text-white text-xs font-bold flex items-center gap-2 shadow-lg shrink-0 transition-all"
           >
             <Sparkles className="w-4 h-4" /> Add Job Description
           </button>
@@ -60,18 +60,18 @@ export const JDMatchPanel: React.FC<JDMatchPanelProps> = ({ jdMatch, onAddJD }) 
               onChange={(e) => setJdInput(e.target.value)}
               placeholder="Paste Job Description here..."
               rows={3}
-              className="w-full sm:w-80 p-3 rounded-xl bg-[#0B0B0C] border border-[#51607A] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#6941F5]"
+              className="w-full sm:w-80 p-3 rounded-xl bg-[#0B0B0C] border border-[#28252D] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#5F4A8B]"
             />
             <div className="flex gap-2">
               <button
                 onClick={handleAddSubmit}
-                className="flex-1 py-2 rounded-lg bg-[#6941F5] hover:bg-[#B42318] text-white text-xs font-semibold"
+                className="flex-1 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#B42318] text-white text-xs font-semibold"
               >
                 Analyze Match
               </button>
               <button
                 onClick={() => setShowInputModal(false)}
-                className="py-2 px-3 rounded-lg bg-[#27272A] text-slate-300 text-xs font-semibold"
+                className="py-2 px-3 rounded-lg bg-[#27272A] text-[#575163] text-xs font-semibold"
               >
                 Cancel
               </button>
@@ -84,25 +84,25 @@ export const JDMatchPanel: React.FC<JDMatchPanelProps> = ({ jdMatch, onAddJD }) 
 
   // Render JD Match Breakdown if JD was provided
   return (
-    <div className="rounded-2xl bg-[#18181B] border border-[#51607A] p-6 space-y-6 shadow-xl">
+    <div className="rounded-2xl bg-[#18181B] border border-[#28252D] p-6 space-y-6 shadow-xl">
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div>
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Target className="w-5 h-5 text-[#A63A5C]" /> Target Job Description Match
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Semantic embedding similarity against supplied target job requirements.
           </p>
         </div>
         <div className="text-right">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Match Score</span>
+          <span className="text-xs font-bold text-[#7E778B] uppercase tracking-wider block">Match Score</span>
           <span className="text-3xl font-black text-white">{overallScore}%</span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Matched Requirements */}
-        <div className="space-y-3 p-4 rounded-xl bg-[#0B0B0C] border border-[#51607A]">
+        <div className="space-y-3 p-4 rounded-xl bg-[#0B0B0C] border border-[#28252D]">
           <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5 border-b border-white/10 pb-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Matched ({matched.length})
           </span>
@@ -116,7 +116,7 @@ export const JDMatchPanel: React.FC<JDMatchPanelProps> = ({ jdMatch, onAddJD }) 
         </div>
 
         {/* Partial Matches */}
-        <div className="space-y-3 p-4 rounded-xl bg-[#0B0B0C] border border-[#51607A]">
+        <div className="space-y-3 p-4 rounded-xl bg-[#0B0B0C] border border-[#28252D]">
           <span className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5 border-b border-white/10 pb-2">
             <Sparkles className="w-4 h-4 text-amber-300" /> Partial ({partial.length})
           </span>
@@ -130,7 +130,7 @@ export const JDMatchPanel: React.FC<JDMatchPanelProps> = ({ jdMatch, onAddJD }) 
         </div>
 
         {/* Missing Requirements */}
-        <div className="space-y-3 p-4 rounded-xl bg-[#0B0B0C] border border-[#51607A]">
+        <div className="space-y-3 p-4 rounded-xl bg-[#0B0B0C] border border-[#28252D]">
           <span className="text-xs font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5 border-b border-white/10 pb-2">
             <AlertCircle className="w-4 h-4 text-rose-400" /> Missing ({missing.length})
           </span>

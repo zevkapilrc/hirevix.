@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import "@/src/styles/loader.css";
@@ -48,7 +48,7 @@ export function HirevixLogoLoader({
       </div>
 
       {text && (
-        <p className="text-xs font-mono font-bold tracking-wider text-ink-600 dark:text-ink-300 uppercase animate-pulse text-center mt-6">
+        <p className="text-xs font-mono font-bold tracking-wider text-ink-600 uppercase animate-pulse text-center mt-6">
           {text}
         </p>
       )}
@@ -85,9 +85,9 @@ export function HvLoader({
 }
 
 /** Full-page overlay loader shown during route transitions */
-export function PageLoader({ text = "Loading Hyrevix AI..." }: { text?: string }) {
+export function PageLoader({ text = "Loading Hirevix. AI..." }: { text?: string }) {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white/90 dark:bg-ink-950/90 backdrop-blur-md transition-all">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#FFFFFF]/90/90  transition-all">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -95,7 +95,7 @@ export function PageLoader({ text = "Loading Hyrevix AI..." }: { text?: string }
             "radial-gradient(circle at 50% 50%, rgba(91, 63, 217, 0.08), transparent 60%)",
         }}
       />
-      <div className="relative z-10 p-8 rounded-3xl bg-white/95 dark:bg-ink-900/95 border border-border-light dark:border-border-dark shadow-2xl">
+      <div className="relative z-10 p-8 rounded-3xl bg-[#FFFFFF]/95/95 border border-border-light shadow-2xl">
         <HirevixLogoLoader size={18} text={text} />
       </div>
     </div>

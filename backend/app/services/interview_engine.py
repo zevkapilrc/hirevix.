@@ -400,13 +400,17 @@ Return ONLY valid JSON:
         gemini_result = None
         if gemini_client.api_key:
             try:
+                from .ai.gemini_client import OperatingMode
                 gemini_result = await gemini_client.generate_json(
                     prompt,
                     system_prompt=system_prompt,
-                    timeout_seconds=10.0
+                    timeout_seconds=12.0,
+                    task_id="interview_evaluation",
+                    mode=OperatingMode.CONSENSUS,
+                    source_evidence_text=user_answer,
                 )
             except Exception as e:
-                print(f"[InterviewEngine V3] Gemini Error: {e}")
+                print(f"[InterviewEngine V3] AI Core Evaluation Error: {e}")
 
         # Fallback if AI offline
         if not gemini_result or "subScores" not in gemini_result:

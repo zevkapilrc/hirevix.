@@ -38,7 +38,7 @@ export default function TestimonialsSection() {
                     ATS Audit: {item.atsScoreJump}
                   </span>
                   {item.verified && (
-                    <span className="flex items-center gap-1 text-[10px] font-mono text-slate-400 font-bold">
+                    <span className="flex items-center gap-1 text-[10px] font-mono text-[#7E778B] font-bold">
                       <ShieldCheck size={12} className="text-emerald-400" /> Verified Outcome
                     </span>
                   )}
@@ -52,7 +52,7 @@ export default function TestimonialsSection() {
               <div className="pt-4 border-t border-white/[0.08] space-y-1">
                 <div className="font-extrabold text-white text-base font-sans">{item.name}</div>
                 <div className="text-xs font-mono text-rose-400">{item.role}</div>
-                <div className="text-[11px] font-mono text-slate-400">{item.company}</div>
+                <div className="text-[11px] font-mono text-[#7E778B]">{item.company}</div>
               </div>
             </div>
           ))}

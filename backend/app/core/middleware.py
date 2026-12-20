@@ -116,8 +116,17 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self.requests[ip] = [t for t in self.requests[ip] if t > cutoff]
 
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
-        # Skip rate limiting for health checks and docs
-        if request.url.path in ("/health", "/docs", "/openapi.json", "/"):
+        # Skip rate limiting for health checks, docs, and read-only analysis job status polling
+        if (
+            request.url.path in ("/health", "/docs", "/openapi.json", "/")
+            or (
+                request.method == "GET"
+                and (
+                    (request.url.path.startswith("/api/v1/resume/jobs/") and request.url.path.endswith("/status"))
+                    or (request.url.path.startswith("/api/v1/resume/analysis/") and request.url.path.endswith("/status"))
+                )
+            )
+        ):
             return await call_next(request)
 
         ip = self._get_client_ip(request)

@@ -1,285 +1,282 @@
-"use client";
+﻿"use client";
 
-import React, { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ShieldCheck,
-  CheckCircle2,
-  ExternalLink,
-  FolderGit2,
-  Award,
-  BookOpen,
-  Code2,
-  Lock,
-  ArrowRight,
-  RefreshCw,
-  Globe,
-  MapPin,
-  Check,
-} from "lucide-react";
+import { useParams } from "next/navigation";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import {
-  careerIntelligenceService,
-  PublicPassportData,
-} from "@/src/lib/services/careerIntelligenceService";
+  ShieldCheck,
+  Award,
+  ExternalLink,
+  ArrowLeft,
+  CheckCircle2,
+  Sparkles,
+  Briefcase,
+} from "lucide-react";
 
-export default function PublicPassportPage() {
-  const params = useParams();
-  const slug = params?.slug as string;
+interface PublicPassportEvidence {
+  title: string;
+  evidence_type?: string;
+  description?: string;
+  url?: string;
+  trust_level?: string;
+  verification_source?: string;
+  created_at?: string;
+}
 
-  const [loading, setLoading] = useState(true);
+interface PublicPassportData {
+  display_name: string;
+  headline: string;
+  bio: string;
+  target_role: string;
+  custom_links?: { label?: string; url: string }[];
+  verified_skills: string[];
+  evidence_by_skill: Record<string, PublicPassportEvidence[]>;
+}
+
+export default function PublicSkillPassportPage() {
+  const params = useParams<{ slug: string }>();
+  const slug = params?.slug || "";
+
   const [passport, setPassport] = useState<PublicPassportData | null>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!slug) return;
-    careerIntelligenceService
-      .getPublicPassport(slug)
-      .then((data) => {
-        setPassport(data);
-      })
-      .catch((err) => {
-        setErrorMsg(
-          err.message ||
-            "This Proof-of-Skill Passport is private or does not exist."
+    if (!slug) {
+      setLoading(false);
+      setError("Invalid skill passport link.");
+      return;
+    }
+
+    let cancelled = false;
+    async function loadPassport() {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch(
+          `/api/career-intelligence/passport/public/${encodeURIComponent(slug)}`
         );
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+        if (!res.ok) {
+          throw new Error(
+            res.status === 404
+              ? "This Proof-of-Skill Passport is either private or does not exist."
+              : "Unable to load this Proof-of-Skill Passport."
+          );
+        }
+        const json = await res.json();
+        if (!cancelled) {
+          setPassport(json?.data || null);
+          if (!json?.data) {
+            setError("This Proof-of-Skill Passport is either private or does not exist.");
+          }
+        }
+      } catch (err: any) {
+        if (!cancelled) {
+          setError(err?.message || "Unable to load this Proof-of-Skill Passport.");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    loadPassport();
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case "github_repo":
-        return <FolderGit2 size={15} className="text-[#17143F]" />;
-      case "certificate":
-        return <Award size={15} className="text-amber-600" />;
-      case "course":
-        return <BookOpen size={15} className="text-blue-600" />;
-      default:
-        return <Code2 size={15} className="text-[#10B981]" />;
-    }
-  };
-
-  const getTrustBadge = (level: string) => {
-    switch (level) {
-      case "externally_verified":
-        return (
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-            <ShieldCheck size={11} />
-            <span>Externally Verified</span>
-          </span>
-        );
-      case "assessment_completed":
-        return (
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <CheckCircle2 size={11} />
-            <span>Assessment Verified</span>
-          </span>
-        );
-      case "evidence_attached":
-        return (
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF]">
-            <ExternalLink size={11} />
-            <span>Artifact Attached</span>
-          </span>
-        );
-      default:
-        return (
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-            <span>Self-Reported</span>
-          </span>
-        );
-    }
-  };
-
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8FF] font-sans">
+    <div className="min-h-screen bg-[#F7F5F2] flex flex-col">
       <MarketingNavbar />
+      <main className="flex-1 bg-[#FFFFFF] text-[#575163] pt-10 pb-20">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8">
+        <div className="mb-8 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7E778B] hover:text-[#5F4A8B] transition-colors no-underline"
+          >
+            <ArrowLeft size={14} />
+            Back to Hirevix.
+          </Link>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#FAF6E8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8F6F16]">
+            <ShieldCheck size={13} />
+            Verified Proof-of-Skill Passport
+          </span>
+        </div>
 
-      <main
-        id="main-content"
-        className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14"
-      >
-        {loading ? (
-          <div className="flex flex-col items-center justify-center p-20 space-y-4 bg-white rounded-3xl border border-[#E9E2FF] shadow-xs">
-            <RefreshCw className="w-8 h-8 text-[#6941F5] animate-spin" />
-            <p className="text-sm font-bold text-[#17143F]">
-              Verifying Proof-of-Skill Passport credentials...
+        {loading && (
+          <div className="rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-10 shadow-xs text-center space-y-3">
+            <div className="mx-auto w-10 h-10 rounded-full border-2 border-[#5F4A8B] border-t-transparent animate-spin" />
+            <p className="text-sm font-medium text-[#7E778B]">
+              Verifying candidate Proof-of-Skill credentials...
             </p>
           </div>
-        ) : errorMsg || !passport ? (
-          <div className="p-12 sm:p-16 text-center bg-white rounded-3xl border border-[#E9E2FF] space-y-4 shadow-xs max-w-lg mx-auto">
-            <div className="w-12 h-12 rounded-2xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center mx-auto">
-              <Lock className="w-6 h-6" />
+        )}
+
+        {!loading && error && (
+          <div className="rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-10 shadow-xs text-center space-y-5">
+            <div className="mx-auto w-12 h-12 rounded-2xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center">
+              <Award size={22} />
             </div>
-            <h2 className="text-xl font-extrabold text-[#17143F]">
-              Passport Restricted or Not Found
-            </h2>
-            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed">
-              {errorMsg ||
-                "This Proof-of-Skill Passport is currently set to Private by the candidate."}
-            </p>
+            <div className="space-y-2 max-w-md mx-auto">
+              <h1 className="text-2xl font-serif font-bold text-[#28252D]">
+                Passport Unavailable
+              </h1>
+              <p className="text-sm text-[#7E778B] leading-relaxed">{error}</p>
+            </div>
             <div className="pt-2">
               <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition no-underline shadow-xs"
+                href="/career-intelligence/passport"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#5F4A8B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#392A59] transition-colors no-underline"
               >
-                <span>Return to Hyrevix Home</span>
+                <Sparkles size={15} />
+                Build Your Own Skill Passport
               </Link>
             </div>
           </div>
-        ) : (
+        )}
+
+        {!loading && !error && passport && (
           <div className="space-y-8">
-            {/* ── Candidate Profile Header ── */}
-            <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
-                <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#6941F5] to-[#5427D9] text-white flex items-center justify-center font-black text-2xl shadow-xs shrink-0">
-                    {passport.display_name.charAt(0)}
+            <section className="rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] p-8 sm:p-10 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+                <div className="space-y-3">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#8F6F16]">
+                    <CheckCircle2 size={14} />
+                    Verified Candidate Profile
                   </div>
-                  <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] text-[10px] font-mono font-bold tracking-wide uppercase border border-[#E9E2FF]">
-                      <ShieldCheck size={12} className="text-[#6941F5]" />
-                      <span>Verified Proof-of-Skill Passport</span>
+                  <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#28252D] tracking-tight">
+                    {passport.display_name}
+                  </h1>
+                  <p className="text-base font-medium text-[#575163]">
+                    {passport.headline}
+                  </p>
+                  {passport.target_role && (
+                    <div className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] px-3 py-1.5 text-xs font-semibold text-[#575163]">
+                      <Briefcase size={13} className="text-[#5F4A8B]" />
+                      Target Role: {passport.target_role}
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-black text-[#17143F] tracking-tight m-0">
-                      {passport.display_name}
-                    </h1>
-                    <p className="text-sm font-bold text-[#51607A] m-0">
-                      {passport.headline}
-                    </p>
-                    {passport.bio && (
-                      <p className="text-xs sm:text-sm text-[#51607A] max-w-2xl leading-relaxed pt-1 m-0">
-                        {passport.bio}
-                      </p>
-                    )}
-                  </div>
+                  )}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center shrink-0 self-start min-w-[140px]">
-                  <span className="text-3xl font-black text-[#17143F] block font-mono">
-                    {passport.total_evidence_count}
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider block mt-0.5">
-                    Verified Artifacts
-                  </span>
+                <div className="rounded-2xl bg-[#E8DFF0]/60 border border-[#5F4A8B]/15 px-5 py-4 text-center shrink-0">
+                  <div className="text-2xl font-bold text-[#5F4A8B]">
+                    {passport.verified_skills.length}
+                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#575163]">
+                    Verified Skills
+                  </div>
                 </div>
               </div>
 
-              {/* Verified Competency Tags */}
-              <div className="space-y-2">
-                <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider block">
-                  Demonstrated Competencies
-                </span>
-                <div className="flex items-center gap-2 flex-wrap">
-                  {passport.verified_skills.map((skill, idx) => (
-                    <span
+              {passport.bio && (
+                <p className="mt-6 pt-6 border-t border-[#E6E1EC] text-sm leading-relaxed text-[#555555]">
+                  {passport.bio}
+                </p>
+              )}
+
+              {passport.custom_links && passport.custom_links.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  {passport.custom_links.map((linkItem, idx) => (
+                    <a
                       key={idx}
-                      className="px-3 py-1 rounded-xl bg-[#FAF8FF] text-[#17143F] font-bold text-xs border border-[#E9E2FF]"
+                      href={linkItem.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#28252D] hover:border-[#5F4A8B] hover:text-[#5F4A8B] transition-colors no-underline"
                     >
-                      {skill}
-                    </span>
+                      <span>{linkItem.label || linkItem.url}</span>
+                      <ExternalLink size={12} />
+                    </a>
                   ))}
                 </div>
-              </div>
-            </div>
-
-            {/* ── Evidence Records by Skill ── */}
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-lg font-black text-[#17143F] m-0">
-                    Inspectable Evidence & Work Samples
-                  </h3>
-                  <span className="text-xs text-[#51607A]">
-                    Artifacts verified by code inspection and deployment records
-                  </span>
-                </div>
-                <span className="text-xs font-mono text-[#51607A]">
-                  Updated {passport.updated_at ? new Date(passport.updated_at).toLocaleDateString() : "Recently"}
-                </span>
-              </div>
-
-              {Object.entries(passport.evidence_by_skill).map(
-                ([skill, items]) => (
-                  <div
-                    key={skill}
-                    className="bg-white rounded-[24px] border border-[#E9E2FF] p-5 sm:p-6 shadow-xs space-y-4"
-                  >
-                    <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
-                      <div className="flex items-center gap-2">
-                        <Code2 className="w-4 h-4 text-[#6941F5]" />
-                        <h4 className="text-sm font-extrabold text-[#17143F] m-0">
-                          {skill}
-                        </h4>
-                      </div>
-                      <span className="text-xs font-mono font-semibold text-[#51607A]">
-                        {items.length} Artifact{items.length > 1 ? "s" : ""}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {items.map((artifact, aIdx) => (
-                        <div
-                          key={aIdx}
-                          className="p-4 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex flex-col justify-between space-y-3"
-                        >
-                          <div className="space-y-1.5">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="p-1 rounded-lg bg-white border border-[#E9E2FF]">
-                                {getTypeIcon(artifact.evidence_type)}
-                              </span>
-                              {getTrustBadge(artifact.trust_level)}
-                            </div>
-                            <h5 className="text-xs font-bold text-[#17143F] m-0">
-                              {artifact.title}
-                            </h5>
-                            {artifact.description && (
-                              <p className="text-[11px] text-[#51607A] leading-relaxed line-clamp-3 m-0">
-                                {artifact.description}
-                              </p>
-                            )}
-                          </div>
-
-                          {artifact.url && (
-                            <div className="pt-2 border-t border-[#E9E2FF]">
-                              <a
-                                href={artifact.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6941F5] hover:underline"
-                              >
-                                <span>Inspect Artifact</span>
-                                <ExternalLink size={11} />
-                              </a>
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )
               )}
-            </div>
+            </section>
 
-            {/* ── Hyrevix Authenticity Seal ── */}
-            <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center text-xs text-[#51607A] space-y-1">
-              <p className="font-bold text-[#17143F] m-0 flex items-center justify-center gap-1.5">
-                <ShieldCheck size={14} className="text-[#10B981]" />
-                <span>Verified Hyrevix Proof-of-Skill Passport</span>
-              </p>
-              <p className="text-[11px] m-0 leading-relaxed text-[#51607A]">
-                Artifacts referenced on this profile represent authentic candidate repositories and deliverables. Zero simulated qualifications or unearned credentials.
-              </p>
-            </div>
+            <section className="space-y-4">
+              <h2 className="text-xl font-serif font-bold text-[#28252D]">
+                Skill Proof &amp; Verified Artifacts
+              </h2>
+
+              {passport.verified_skills.length === 0 ? (
+                <div className="rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] p-8 text-center text-sm text-[#7E778B]">
+                  No public skill artifacts have been published yet.
+                </div>
+              ) : (
+                <div className="grid gap-4">
+                  {passport.verified_skills.map((skill) => {
+                    const items = passport.evidence_by_skill[skill] || [];
+                    return (
+                      <div
+                        key={skill}
+                        className="rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] p-6 shadow-2xs space-y-4"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <h3 className="text-base font-bold text-[#28252D]">
+                            {skill}
+                          </h3>
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#E8DFF0] px-2.5 py-1 rounded-full">
+                            {items.length} {items.length === 1 ? "Artifact" : "Artifacts"}
+                          </span>
+                        </div>
+
+                        <div className="space-y-3">
+                          {items.map((ev, i) => (
+                            <div
+                              key={i}
+                              className="rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                            >
+                              <div className="space-y-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-sm font-semibold text-[#28252D]">
+                                    {ev.title}
+                                  </span>
+                                  {ev.trust_level && (
+                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163]">
+                                      {ev.trust_level}
+                                    </span>
+                                  )}
+                                </div>
+                                {ev.description && (
+                                  <p className="text-xs text-[#555555] leading-relaxed">
+                                    {ev.description}
+                                  </p>
+                                )}
+                                {(ev.verification_source || ev.created_at) && (
+                                  <p className="text-[11px] text-[#7E778B]">
+                                    {[ev.verification_source, ev.created_at]
+                                      .filter(Boolean)
+                                      .join(" · ")}
+                                  </p>
+                                )}
+                              </div>
+
+                              {ev.url && (
+                                <a
+                                  href={ev.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5F4A8B] hover:underline shrink-0"
+                                >
+                                  Inspect Proof
+                                  <ExternalLink size={12} />
+                                </a>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
           </div>
         )}
+      </div>
       </main>
-
       <HirevixFooter />
     </div>
   );

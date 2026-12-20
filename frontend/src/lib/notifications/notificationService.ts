@@ -1,4 +1,4 @@
-import {
+﻿import {
   AppNotification,
   NotificationChannel,
   NotificationPriority,
@@ -261,7 +261,7 @@ export const NotificationService = {
       userId,
       type: "CAREER_RECOMMENDATION",
       title: "🎯 Career Radar Blueprint Updated",
-      message: `Hyrevix identified a strong growth pathway: "${newTrackName}". View your 90-day milestone guide.`,
+      message: `Hirevix. identified a strong growth pathway: "${newTrackName}". View your 90-day milestone guide.`,
       actionUrl: "/career-path",
       priority: "NORMAL",
       metadata: { newTrackName },
@@ -296,7 +296,7 @@ export const NotificationService = {
     return this.send({
       userId,
       type: "PAYMENT_VERIFIED",
-      title: `🎉 Welcome to Hyrevix ${planName}!`,
+      title: `🎉 Welcome to Hirevix. ${planName}!`,
       message: `Your ${planName} subscription is active. Unlimited ATS audits, Career Radar & AI Arena are unlocked.`,
       actionUrl: "/dashboard",
       priority: "HIGH",
@@ -319,7 +319,7 @@ export const NotificationService = {
     return this.send({
       userId,
       type: "SUBSCRIPTION_EXPIRING",
-      title: `⏳ Hyrevix Pro Renews in ${daysLeft} Days`,
+      title: `⏳ Hirevix. Pro Renews in ${daysLeft} Days`,
       message: "Keep your AI Career Operating System, verified radars, and resume optimizers active.",
       actionUrl: "/pricing",
       priority: "HIGH",

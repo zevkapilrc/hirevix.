@@ -36,9 +36,9 @@ export default function HeroSectionV2() {
       <div className="absolute inset-0 bg-gradient-to-br from-[#0B0B0F] via-[#1A0A10] to-[#0B0B0F]" />
 
       {/* ── Animated Gradient Orbs ── */}
-      <div className="absolute top-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-[#6941F5]/20 blur-[120px] pointer-events-none" />
+      <div className="absolute top-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-[#5F4A8B]/20 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#A52E42]/10 blur-[100px] pointer-events-none" />
-      <div className="absolute top-[30%] left-[40%] w-[300px] h-[300px] rounded-full bg-[#6941F5]/8 blur-[80px] pointer-events-none" />
+      <div className="absolute top-[30%] left-[40%] w-[300px] h-[300px] rounded-full bg-[#5F4A8B]/8 blur-[80px] pointer-events-none" />
 
       {/* Calibrated 18% Trellis Architectural Pattern Overlay */}
       <HeroPatternOverlay opacity={0.18} variant="dark" />
@@ -61,7 +61,7 @@ export default function HeroSectionV2() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.1] backdrop-blur-sm"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.1] "
           >
             <Sparkles size={13} className="text-[#E2A2AC]" />
             <span className="text-[11px] font-medium text-[#E2A2AC] tracking-wide uppercase">
@@ -103,7 +103,7 @@ export default function HeroSectionV2() {
           >
             <Link
               href="/resume-ai"
-              className="group px-7 py-3.5 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] text-white text-sm font-semibold transition-all duration-300 inline-flex items-center gap-2.5 no-underline shadow-lg shadow-[#6941F5]/10/25 hover:shadow-xl hover:shadow-[#6941F5]/10/30 hover:-translate-y-0.5"
+              className="group px-7 py-3.5 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-sm font-semibold transition-all duration-300 inline-flex items-center gap-2.5 no-underline shadow-lg shadow-[#5F4A8B]/10/25 hover:shadow-xl hover:shadow-[#5F4A8B]/10/30 hover:-translate-y-0.5"
             >
               <Upload size={16} />
               <span>Analyze Your Resume Free</span>
@@ -133,9 +133,9 @@ export default function HeroSectionV2() {
               return (
                 <div
                   key={idx}
-                  className={`${floatClass} flex items-center gap-3 px-5 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm`}
+                  className={`${floatClass} flex items-center gap-3 px-5 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] `}
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#6941F5]/30 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-lg bg-[#5F4A8B]/30 flex items-center justify-center">
                     <Icon size={16} className="text-[#E2A2AC]" />
                   </div>
                   <div>
@@ -154,7 +154,7 @@ export default function HeroSectionV2() {
       </div>
 
       {/* ── Bottom Gradient Fade ── */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#FFFFFF] to-transparent" />
     </section>
   );
 }

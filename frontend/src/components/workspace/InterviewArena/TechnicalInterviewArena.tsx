@@ -100,12 +100,12 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
   };
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#172B45]">
+    <div className="max-w-4xl mx-auto flex flex-col gap-6 text-[#28252D]">
       {/* Domain & Difficulty Selection Bar */}
-      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-[18px] font-black text-[#172B45]">Technical Interview Drills</h2>
+            <h2 className="text-[18px] font-black text-[#28252D]">Technical Interview Drills</h2>
             <p className="text-[12px] text-[#536174]">Targeted technical evaluations scored against technical rubrics.</p>
           </div>
           <div className="flex items-center gap-2">
@@ -118,8 +118,8 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
                 }}
                 className={`px-2.5 py-1 rounded-md text-[11px] font-bold border transition-all cursor-pointer ${
                   selectedDifficulty === d
-                    ? "bg-[#6941F5] text-white border-[#6941F5]"
-                    : "bg-[#F4F6F9] text-[#536174] border-[#E5EAF1] hover:text-[#172B45]"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                    : "bg-[#F7F5F2] text-[#536174] border-[#E6E1EC] hover:text-[#28252D]"
                 }`}
               >
                 {d}
@@ -140,8 +140,8 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
               }}
               className={`px-3 py-1.5 rounded-lg text-[12px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                 selectedDomain === domain
-                  ? "bg-[#6941F5]/10 text-[#17143F] border border-[#6941F5]/30"
-                  : "bg-[#F4F6F9] text-[#536174] border border-[#E5EAF1] hover:bg-[#FAF8FF]"
+                  ? "bg-[#5F4A8B]/10 text-white border border-[#5F4A8B]/30"
+                  : "bg-[#F7F5F2] text-[#536174] border border-[#E6E1EC] hover:bg-[#FFFFFF]"
               }`}
             >
               {domain}
@@ -151,9 +151,9 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
       </div>
 
       {/* Question Card */}
-      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+      <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-[#6941F5]/10 text-[#17143F] px-2.5 py-0.5 rounded-md">
+          <span className="text-[10px] font-bold uppercase tracking-wider bg-[#5F4A8B]/10 text-white px-2.5 py-0.5 rounded-md">
             {selectedDomain} · {selectedDifficulty}
           </span>
           <span className="text-[12px] text-[#536174] font-medium">
@@ -161,7 +161,7 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
           </span>
         </div>
 
-        <h3 className="text-[17px] font-extrabold text-[#172B45] leading-relaxed">
+        <h3 className="text-[17px] font-extrabold text-[#28252D] leading-relaxed">
           {currentQ.q}
         </h3>
       </div>
@@ -179,7 +179,7 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
           onRetry={() => setEvaluation(null)}
         />
       ) : (
-        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+        <div className="bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
           <label className="text-[12px] font-bold uppercase tracking-wider text-[#536174]">
             Your Technical Explanation
           </label>
@@ -189,7 +189,7 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
             value={userAnswer}
             onChange={(e) => setUserAnswer(e.target.value)}
             placeholder="Explain the internal mechanics, algorithmic bounds, performance characteristics, and practical trade-offs..."
-            className="w-full p-4 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] leading-relaxed resize-none font-mono"
+            className="w-full p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] leading-relaxed resize-none font-mono"
           />
 
           <div className="flex items-center justify-between pt-2">
@@ -200,7 +200,7 @@ export function TechnicalInterviewArena({ targetRole = "Software Engineer" }: Pr
             <button
               onClick={handleSubmitAnswer}
               disabled={!userAnswer.trim() || isEvaluating}
-              className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] disabled:opacity-50 text-white text-[13px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] disabled:opacity-50 text-white text-[13px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
             >
               {isEvaluating ? (
                 <span>Evaluating Technical Rubric...</span>

@@ -1,242 +1,239 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Target, DollarSign, Building, Sparkles, TrendingUp, Calendar, Check } from "lucide-react";
+import { Target, DollarSign, Building, Sparkles } from "lucide-react";
 import { Dialog } from "@/src/components/ui/Dialog";
 import { Button } from "@/src/components/ui/Button";
+import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
+import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
+import {
+  VisualizationCard,
+  ChartHeader,
+  ProgressIndicator,
+} from "@/src/components/visualizations";
 
-interface Goal {
-  id: string;
-  type: "salary" | "company" | "role" | "skills" | "timeline";
-  title: string;
-  target: string;
-  current: string;
-  progress: number;
-  icon: React.ElementType;
-  color: string;
+interface GoalTargets {
+  salary: string;
+  company: string;
+  role: string;
+  skillCount: number;
 }
 
-const INITIAL_GOALS: Goal[] = [
-  {
-    id: "g1",
-    type: "salary",
-    title: "Target Annual Salary",
-    target: "₹24,00,000",
-    current: "₹18,00,000",
-    progress: 75,
-    icon: DollarSign,
-    color: "#10B981"
-  },
-  {
-    id: "g2",
-    type: "company",
-    title: "Target Company",
-    target: "Stripe",
-    current: "86% Ready",
-    progress: 86,
-    icon: Building,
-    color: "#635BFF"
-  },
-  {
-    id: "g3",
-    type: "role",
-    title: "Target Role",
-    target: "Senior Backend Developer",
-    current: "84% Ready",
-    progress: 84,
-    icon: Target,
-    color: "#8B5CF6"
-  },
-  {
-    id: "g4",
-    type: "skills",
-    title: "Target Skills Core",
-    target: "10 Mastered",
-    current: "7 Mastered",
-    progress: 70,
-    icon: Sparkles,
-    color: "#F59E0B"
-  }
-];
-
 export function GoalsTracker() {
-  const [goals, setGoals] = useState<Goal[]>(INITIAL_GOALS);
-  const [isEditing, setIsEditing] = useState(false);
-  const [targetSalary, setTargetSalary] = useState("₹24,00,000");
-  const [targetCompany, setTargetCompany] = useState("Stripe");
-  const [targetRole, setTargetRole] = useState("Senior Backend Developer");
-  const [targetSkills, setTargetSkills] = useState("10 Mastered");
+  const profile = useCareerProfileStore((s) => s.profile);
+  const analysisResult = useResumeAIStore((s) => s.analysisResult);
 
-  // Load from localStorage on mount
+  const derivedRole =
+    profile?.targetRoles?.[0] || profile?.currentRole || "Not specified";
+  const currentSkillsCount = Array.isArray(profile?.skills) ? profile.skills.length : 0;
+  const atsScore =
+    typeof analysisResult?.atsScore === "number"
+      ? analysisResult.atsScore
+      : typeof analysisResult?.overallScore === "number"
+      ? analysisResult.overallScore
+      : null;
+
+  const [targets, setTargets] = useState<GoalTargets>({
+    salary: "",
+    company: "",
+    role: derivedRole,
+    skillCount: 10,
+  });
+  const [isEditing, setIsEditing] = useState(false);
+
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("hirevix_career_goals");
+      const saved = localStorage.getItem("hirevix_career_goals_v2");
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setGoals(parsed);
-          parsed.forEach(g => {
-            if (g.type === "salary") setTargetSalary(g.target);
-            if (g.type === "company") setTargetCompany(g.target);
-            if (g.type === "role") setTargetRole(g.target);
-            if (g.type === "skills") setTargetSkills(g.target);
-          });
+        if (parsed && typeof parsed === "object") {
+          setTargets((prev) => ({
+            salary: typeof parsed.salary === "string" ? parsed.salary : prev.salary,
+            company: typeof parsed.company === "string" ? parsed.company : prev.company,
+            role: typeof parsed.role === "string" && parsed.role ? parsed.role : derivedRole,
+            skillCount:
+              typeof parsed.skillCount === "number" && parsed.skillCount > 0
+                ? parsed.skillCount
+                : prev.skillCount,
+          }));
         }
       }
-    } catch (e) {
-      // ignore
-    }
-  }, []);
+    } catch {}
+  }, [derivedRole]);
 
   const handleSaveGoals = (e: React.FormEvent) => {
     e.preventDefault();
-    const updated = goals.map(g => {
-      if (g.type === "salary") return { ...g, target: targetSalary };
-      if (g.type === "company") return { ...g, target: targetCompany };
-      if (g.type === "role") return { ...g, target: targetRole };
-      if (g.type === "skills") return { ...g, target: targetSkills };
-      return g;
-    });
-
-    setGoals(updated);
     try {
-      localStorage.setItem("hirevix_career_goals", JSON.stringify(updated));
-    } catch (e) {
-      // ignore
-    }
+      localStorage.setItem("hirevix_career_goals_v2", JSON.stringify(targets));
+    } catch {}
     setIsEditing(false);
   };
 
+  const skillProgressPct = Math.min(
+    100,
+    Math.round((currentSkillsCount / Math.max(1, targets.skillCount)) * 100)
+  );
+
+  const cards = [
+    {
+      id: "role",
+      title: "Target Role",
+      target: targets.role || derivedRole,
+      status: atsScore !== null ? `${atsScore}% ATS Fit` : "Scan pending",
+      progress: atsScore,
+      icon: Target,
+      tone: "emerald" as const,
+    },
+    {
+      id: "skills",
+      title: "Target Skill Core",
+      target: `${targets.skillCount} Recorded Skills`,
+      status: `${currentSkillsCount} recorded`,
+      progress: currentSkillsCount > 0 ? skillProgressPct : 0,
+      icon: Sparkles,
+      tone: "teal" as const,
+    },
+    {
+      id: "company",
+      title: "Target Employers",
+      target: targets.company || "Not set yet",
+      status: targets.company ? "Tracking target" : "Optional",
+      progress: targets.company ? 100 : null,
+      icon: Building,
+      tone: "cobalt" as const,
+    },
+    {
+      id: "salary",
+      title: "Target Compensation",
+      target: targets.salary || "Not set yet",
+      status: targets.salary ? "Saved target" : "Optional",
+      progress: targets.salary ? 100 : null,
+      icon: DollarSign,
+      tone: "amber" as const,
+    },
+  ];
+
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-[#0A0A12] p-5 space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-[12px] font-bold text-white/70 uppercase tracking-wider">Career Goals</h3>
-          <p className="text-[10px] text-white/35 mt-0.5">AI-tracked active milestones</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setIsEditing(true)}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[10px] font-bold text-white/40 hover:text-white transition-colors cursor-pointer"
-        >
-          Update Goals
-        </button>
-      </div>
+    <VisualizationCard ariaLabel="Career Goals Tracker">
+      <ChartHeader
+        eyebrow="USER-DEFINED TARGETS"
+        title="Career Goals"
+        subtitle="Personal role, skill, and employer targets stored with your workspace."
+        actions={
+          <button
+            type="button"
+            onClick={() => setIsEditing(true)}
+            className="type-button px-3 py-1.5 rounded-xl bg-[#F7FAF9] hover:bg-[#ECF4F1] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-colors cursor-pointer"
+          >
+            Edit Targets
+          </button>
+        }
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {goals.map((goal) => {
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {cards.map((goal) => {
           const Icon = goal.icon;
-
           return (
-            <div key={goal.id} className="rounded-xl bg-white/[0.02] border border-white/[0.05] p-4 flex flex-col justify-between gap-3">
+            <div
+              key={goal.id}
+              className="rounded-xl bg-[#F7FAF9] border border-[#E5EEEC] p-4 flex flex-col justify-between gap-3"
+            >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: `${goal.color}15`, border: `1px solid ${goal.color}30` }}>
-                    <Icon size={14} style={{ color: goal.color }} />
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center shrink-0 text-[#5F4A8B]">
+                    <Icon size={14} />
                   </div>
-                  <div>
-                    <h4 className="text-[11.5px] text-white/40 font-bold leading-none">{goal.title}</h4>
-                    <span className="text-[13px] font-bold text-white block mt-1.5">{goal.target}</span>
+                  <div className="min-w-0">
+                    <span className="type-tech-label font-mono text-[10px] uppercase tracking-wider text-[#7E778B] block">
+                      {goal.title}
+                    </span>
+                    <span className="font-heading text-xs font-semibold text-[#28252D] block mt-0.5 truncate">
+                      {goal.target}
+                    </span>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-[10px] font-bold text-white/50">{goal.current}</span>
-                </div>
+                <span className="type-tech-label font-mono text-[10px] text-[#7E778B] shrink-0">
+                  {goal.status}
+                </span>
               </div>
 
-              {/* Progress bar */}
-              <div>
-                <div className="flex items-center justify-between text-[9px] mb-1.5">
-                  <span className="text-white/20">Progress</span>
-                  <span className="font-mono font-bold" style={{ color: goal.color }}>{goal.progress}%</span>
-                </div>
-                <div className="h-1.5 bg-white/[0.04] rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full"
-                    style={{ backgroundColor: goal.color }}
-                    initial={{ width: 0 }}
-                    animate={{ width: `${goal.progress}%` }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                  />
-                </div>
-              </div>
+              <ProgressIndicator
+                value={goal.progress}
+                max={100}
+                tone={goal.tone}
+                size="sm"
+                showValue={goal.progress !== null}
+              />
             </div>
           );
         })}
       </div>
 
-      {/* Edit Goals Dialog */}
       <Dialog
         isOpen={isEditing}
         onClose={() => setIsEditing(false)}
         title="Update Career Goals"
-        description="Set your target compensation, target company, role, and skill milestone targets."
+        description="Set personal compensation, target company, target role, and skill targets."
       >
         <form onSubmit={handleSaveGoals} className="space-y-4 pt-2">
           <div>
-            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Target Annual Compensation</label>
+            <label className="text-xs font-semibold text-[#28252D] block mb-1">
+              Target Compensation (Optional)
+            </label>
             <input
               type="text"
-              value={targetSalary}
-              onChange={(e) => setTargetSalary(e.target.value)}
-              placeholder="e.g. ₹28,00,000 or $180k"
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              placeholder="e.g., ₹24,00,000 CTC or $150,000"
+              value={targets.salary}
+              onChange={(e) => setTargets({ ...targets, salary: e.target.value })}
+              className="w-full px-3 py-2 text-sm border border-[#E6E1EC] rounded-xl bg-white text-[#28252D]"
             />
           </div>
-
           <div>
-            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Target Dream Company</label>
+            <label className="text-xs font-semibold text-[#28252D] block mb-1">
+              Target Company (Optional)
+            </label>
             <input
               type="text"
-              value={targetCompany}
-              onChange={(e) => setTargetCompany(e.target.value)}
-              placeholder="e.g. Google, Stripe, Microsoft"
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              placeholder="e.g., Stripe, Atlassian"
+              value={targets.company}
+              onChange={(e) => setTargets({ ...targets, company: e.target.value })}
+              className="w-full px-3 py-2 text-sm border border-[#E6E1EC] rounded-xl bg-white text-[#28252D]"
             />
           </div>
-
           <div>
-            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Target Role Title</label>
+            <label className="text-xs font-semibold text-[#28252D] block mb-1">
+              Target Role Title
+            </label>
             <input
               type="text"
-              value={targetRole}
-              onChange={(e) => setTargetRole(e.target.value)}
-              placeholder="e.g. Staff Software Engineer"
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              value={targets.role}
+              onChange={(e) => setTargets({ ...targets, role: e.target.value })}
+              className="w-full px-3 py-2 text-sm border border-[#E6E1EC] rounded-xl bg-white text-[#28252D]"
             />
           </div>
-
           <div>
-            <label className="text-xs font-semibold text-[#1B1535] block mb-1">Core Skills Milestone Target</label>
+            <label className="text-xs font-semibold text-[#28252D] block mb-1">
+              Skill Inventory Target Count
+            </label>
             <input
-              type="text"
-              value={targetSkills}
-              onChange={(e) => setTargetSkills(e.target.value)}
-              placeholder="e.g. 12 Mastered"
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7E3F5] text-xs text-[#1B1535] focus:outline-none focus:ring-2 focus:ring-[#5B3FD9]"
+              type="number"
+              min={1}
+              max={50}
+              value={targets.skillCount}
+              onChange={(e) =>
+                setTargets({ ...targets, skillCount: Number(e.target.value) || 10 })
+              }
+              className="w-full px-3 py-2 text-sm border border-[#E6E1EC] rounded-xl bg-white text-[#28252D]"
             />
           </div>
-
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E7E3F5]">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => setIsEditing(false)}
-            >
+          <div className="flex justify-end gap-2 pt-2">
+            <Button type="button" variant="outline" onClick={() => setIsEditing(false)}>
               Cancel
             </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-            >
-              Save Milestones
-            </Button>
+            <Button type="submit">Save Goals</Button>
           </div>
         </form>
       </Dialog>
-    </div>
+    </VisualizationCard>
   );
 }

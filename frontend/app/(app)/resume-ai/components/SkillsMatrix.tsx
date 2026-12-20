@@ -32,24 +32,24 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skills }) => {
             <Code2 className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-bold text-white">Categorized Skill Intelligence Matrix</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Automatically indexed across technical domains with context verification.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-[#7E778B] absolute left-3 top-2.5" />
             <input
               type="text"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Search skills..."
-              className="pl-8 pr-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#1B1535]"
+              className="pl-8 pr-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#000000]"
             />
           </div>
 
-          <span className="px-3.5 py-1 rounded-full bg-[#1B1535]/30 border border-[#1B1535]/50 text-rose-300 text-xs font-bold font-mono">
+          <span className="px-3.5 py-1 rounded-full bg-[#000000]/30 border border-[#000000]/50 text-rose-300 text-xs font-bold font-mono">
             {totalCount} Verified Skills
           </span>
         </div>
@@ -64,7 +64,7 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skills }) => {
                 <h4 className="text-xs font-bold text-rose-400 uppercase tracking-wider">
                   {category}
                 </h4>
-                <span className="text-[10px] text-slate-500 font-mono">
+                <span className="text-[10px] text-[#7E778B] font-mono">
                   {skillList.length} skill(s)
                 </span>
               </div>
@@ -73,7 +73,7 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skills }) => {
                 {skillList.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200 hover:border-rose-500/40 transition-colors"
+                    className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-[#28252D] hover:border-rose-500/40 transition-colors"
                   >
                     {skill}
                   </span>
@@ -83,7 +83,7 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skills }) => {
           ))}
         </div>
       ) : (
-        <div className="p-8 rounded-3xl bg-[#0C0C10] border border-white/10 text-center text-slate-400 text-xs">
+        <div className="p-8 rounded-3xl bg-[#0C0C10] border border-white/10 text-center text-[#7E778B] text-xs">
           No skills matching &quot;{filter}&quot;.
         </div>
       )}

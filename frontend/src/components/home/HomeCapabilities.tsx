@@ -2,197 +2,270 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Sparkles, Check, ArrowRight, Wand2, Target, MessageSquareCode } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  ArrowRight01Icon,
+  Compass01Icon,
+  Mic01Icon,
+  Shield01Icon,
+  SparklesIcon,
+  Target02Icon,
+  Tick02Icon,
+} from "@hugeicons/core-free-icons";
+import { ScrollReveal, SpatialPerspectiveFrame } from "@/src/components/effects";
 
 const AI_FEATURES = [
   {
     id: "bullets",
-    icon: Wand2,
-    title: "Helix Bullet Calibrator",
-    subtitle: "Convert raw engineering or business notes into crisp impact bullets grounded strictly in your real background.",
-    before: "Worked on the backend billing service and fixed bugs for customers.",
-    after: "Re-architected Node.js billing webhook workers with idempotent retry queues, lowering failed invoice retries by 42%.",
+    label: "AI Bullet Rewriter",
+    icon: SparklesIcon,
+    accentHex: "#B07D3C",
+    accentChip: "bg-[#FEF8D4] text-[#9A6B2F] border-[#E5D2B0]",
+    title: "Evidence-First STAR Bullet Calibration",
+    before: "Worked on backend APIs and helped improve speed for users.",
+    after:
+      "Architected high-throughput Node.js caching services, reducing P95 API latency by 38% across 120k daily requests.",
+    metricBadge: "+24 Impact Score",
     points: [
-      "Strict zero-hallucination guardrails on dates, metrics, and employers",
-      "Calibrate tone cleanly for Individual Contributor, Lead, or Director roles",
-      "Side-by-side approval diff before applying edits",
+      "Preserves exact technologies, dates, and authentic metrics",
+      "Removes passive wording without inventing unverified achievements",
+      "Renders side-by-side diff before you approve any edit",
     ],
     ctaHref: "/resume/builder",
-    ctaLabel: "Try Bullet Calibrator",
+    ctaLabel: "Open Resume Studio",
   },
   {
     id: "tailor",
-    icon: Target,
-    title: "Precision Job Tailoring",
-    subtitle: "Inspect exact keyword gaps between your draft and any target job spec and adapt your framing cleanly.",
-    before: "Experienced software engineer looking for a backend or full-stack role.",
-    after: "Full-Stack Product Engineer with 5+ years scaling TypeScript, Postgres, and AWS event pipelines for high-throughput SaaS.",
+    label: "JD Tailoring",
+    icon: Target02Icon,
+    accentHex: "#0F766E",
+    accentChip: "bg-[#E5F4F2] text-[#0F766E] border-[#B5DFDA]",
+    title: "Approve-First Job Description Alignment",
+    before:
+      "Managed database migration tasks and wrote deployment scripts for microservices.",
+    after:
+      "Executed zero-downtime PostgreSQL schema migrations and automated Terraform CI/CD rollouts across 14 production microservices.",
+    metricBadge: "94% JD Match",
     points: [
-      "Deterministic missing skill highlighting tied directly to the JD",
-      "Keep master resume intact with per-application tailored snapshots",
-      "Instant A4 PDF re-export after approving diffs",
+      "Maps verified experience directly against target JD requirements",
+      "Highlights missing keywords honestly without stuffing hidden text",
+      "Saves a tailored snapshot without mutating your base resume",
     ],
     ctaHref: "/resume/tailor",
-    ctaLabel: "Open Job Tailoring",
+    ctaLabel: "Tailor to a Role",
   },
   {
-    id: "helix",
-    icon: MessageSquareCode,
-    title: "Helix AI Career Co-Pilot",
-    subtitle: "Grounded workspace assistant aware of your ATS report scores, role targets, and interview mock history.",
-    before: "Which roles should I target first with my current resume score?",
-    after: "Your backend & API reliability work scores 91% fit for Senior Platform Roles. Adding distributed tracing brings match readiness to 96%.",
+    id: "twin",
+    label: "Career Twin",
+    icon: Compass01Icon,
+    accentHex: "#2B5B84",
+    accentChip: "bg-[#EAF1F8] text-[#2B5B84] border-[#BED4EB]",
+    title: "Verified Skill & Capability Graph",
+    before: "Listed Kubernetes and Distributed Systems without documented project context.",
+    after:
+      "Verified Distributed Systems & Kubernetes deployment proficiency backed by 3 production architecture projects and load-test evidence.",
+    metricBadge: "Proof-Backed",
     points: [
-      "Context-aware guidance linked across Resume, Career Twin, and Jobs",
-      "Prepares targeted follow-up drills for weak STAR areas",
-      "Available globally from the Ask Helix dock",
+      "Distinguishes proven experience from aspirational skill gaps",
+      "Generates focused next missions to close priority role gaps",
+      "Syncs cleanly with your shareable public Career Twin profile",
     ],
-    ctaHref: "/helix",
-    ctaLabel: "Launch Helix Workspace",
+    ctaHref: "/career/twin",
+    ctaLabel: "Explore Career Twin",
   },
-];
+  {
+    id: "interview",
+    label: "Interview Drills",
+    icon: Mic01Icon,
+    accentHex: "#B8563A",
+    accentChip: "bg-[#FBEFEA] text-[#B8563A] border-[#EAC5B8]",
+    title: "1-on-1 Contextual Mock Rounds",
+    before:
+      "I helped fix a database outage last year when traffic spiked during launch.",
+    after:
+      "Situation: Checkout latency spiked 4x. Action: Isolated unindexed read queries and deployed connection pooling. Result: Restored 99.98% SLA in 18 minutes.",
+    metricBadge: "STAR Calibrated",
+    points: [
+      "Generates follow-ups directly from bullets on your active resume",
+      "Scores technical clarity, ownership depth, and conciseness",
+      "Converts strong practice answers back into crisp resume stories",
+    ],
+    ctaHref: "/interview/mock",
+    ctaLabel: "Practice Mock Loop",
+  },
+] as const;
 
-/**
- * HomeCapabilities — Royal Lavender AI Intelligence Band (#130F26 -> #8064D8)
- */
 export function HomeCapabilities() {
-  const [selectedId, setSelectedId] = useState("bullets");
+  const [selectedId, setSelectedId] = useState<string>("bullets");
+  const [approvedMap, setApprovedMap] = useState<Record<string, boolean>>({});
+  const reduceMotion = useReducedMotion();
   const current = AI_FEATURES.find((f) => f.id === selectedId) || AI_FEATURES[0];
+  const isApproved = Boolean(approvedMap[current.id]);
 
   return (
     <section
-      id="ai-assistant"
-      className="relative overflow-hidden bg-enhancv-ai-gradient py-16 sm:py-24 text-white"
+      id="capabilities"
+      className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#E6E1EC] relative overflow-hidden"
     >
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FDE68A] text-xs font-semibold mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#FBBF24]" />
-            <span>Powered by Helix Intelligence</span>
-          </div>
-          <h2 className="font-display font-bold tracking-[-0.025em] text-[30px] sm:text-[42px] leading-[1.12] text-white mb-3">
-            Context-aware AI built for factual career precision
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 space-y-4">
+          <h2 className="font-display font-bold tracking-[-0.025em] text-[28px] sm:text-[40px] leading-[1.12] text-[#28252D] m-0">
+            Context-aware AI built for factual precision
           </h2>
-          <p className="text-[15px] sm:text-[17px] text-white/75 leading-[1.6]">
-            Rewrite bullets, align keywords to real JDs, and resolve ATS weak spots with approve-first clarity.
+          <p className="text-base text-[#575163] leading-[1.55] max-w-2xl mx-auto m-0">
+            Every rewrite renders an exact diff grounded in your verified history, with zero invented employers, titles, or metrics.
           </p>
-        </div>
 
-        <div className="rounded-[20px] bg-white text-[#0F172A] p-4 sm:p-6 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.55)] grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-2 py-2">
-            <div className="space-y-2">
-              {AI_FEATURES.map((item, idx) => {
-                const Icon = item.icon;
+          <div className="pt-2 flex justify-center">
+            <div
+              role="tablist"
+              aria-label="Helix intelligence modes"
+              className="inline-flex items-center gap-1 p-1.5 rounded-[12px] bg-[#F7F5F2] border border-[#E6E1EC] overflow-x-auto no-scrollbar max-w-full"
+            >
+              {AI_FEATURES.map((item) => {
                 const active = item.id === current.id;
-                const iconPalette = [
-                  "bg-[#EFF6FF] text-[#2563EB]",
-                  "bg-[#F0FDFA] text-[#0D9488]",
-                  "bg-[#FFFBEB] text-[#D97706]",
-                ][idx % 3];
                 return (
                   <button
                     key={item.id}
                     type="button"
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => setSelectedId(item.id)}
-                    className={`w-full text-left rounded-xl p-4 transition-all cursor-pointer border ${
-                      active
-                        ? "bg-[#F8FAFC] border-[#CBD5E1] shadow-xs"
-                        : "bg-white border-transparent hover:bg-[#F8FAFC]"
+                    className={`relative inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-[8px] text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer border-none bg-transparent ${
+                      active ? "text-white" : "text-[#575163] hover:text-[#28252D]"
                     }`}
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${iconPalette}`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <span className="font-display font-bold text-[15px] text-[#0F172A]">
-                        {item.title}
-                      </span>
-                    </div>
-
                     {active && (
-                      <div className="mt-3 pl-10 space-y-2">
-                        <p className="text-[13px] text-[#475569] leading-relaxed m-0">
-                          {item.subtitle}
-                        </p>
-                        <ul className="space-y-1.5 m-0 p-0 list-none">
-                          {item.points.map((pt) => (
-                            <li
-                              key={pt}
-                              className="flex items-start gap-2 text-[12.5px] text-[#0F172A]"
-                            >
-                              <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <motion.div
+                        layoutId="helix-workbench-tab"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 380, damping: 32 }
+                        }
+                        className="absolute inset-0 rounded-[8px] bg-[#5F4A8B] shadow-xs"
+                      />
                     )}
+                    <span className="relative z-10 inline-flex items-center gap-2">
+                      <HugeiconsIcon
+                        icon={item.icon}
+                        size={15}
+                        strokeWidth={1.8}
+                        style={{ color: active ? "#D4A964" : item.accentHex }}
+                      />
+                      <span>{item.label}</span>
+                    </span>
                   </button>
                 );
               })}
             </div>
-
-            <div className="pt-3 pl-4">
-              <Link
-                href={current.ctaHref}
-                className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#2563EB] hover:text-[#1D4ED8] no-underline transition-colors"
-              >
-                <span>{current.ctaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
           </div>
+        </ScrollReveal>
 
-          <div
-            className="lg:col-span-7 rounded-[16px] p-5 sm:p-7 flex flex-col justify-between relative overflow-hidden"
-            style={{
-              background:
-                "linear-gradient(135deg, #0F172A 0%, #1E3A5F 50%, #0F4C5C 100%)",
-            }}
+        <SpatialPerspectiveFrame maxTilt={2} perspective={1400}>
+          <motion.div
+            key={current.id}
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="rounded-[16px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-[0_18px_44px_-16px_rgba(49,71,58,0.14)] overflow-hidden"
           >
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 text-[#0F172A] text-xs font-bold shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-                <span>Verified AI Diff Preview</span>
+            {/* Forest Pine Workbench Chrome with Brushed Brass & Verdigris Pills */}
+            <div className="px-5 py-3.5 bg-gradient-to-r from-[#192920] via-[#5F4A8B] to-[#49376F] border-b border-[#49376F] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: current.accentHex }} />
+                <span className="text-xs font-mono text-[#F7F5F2] font-medium">
+                  {current.title}
+                </span>
               </div>
 
-              <div className="rounded-xl bg-white/95 backdrop-blur-md p-4 border border-white shadow-sm text-left">
-                <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] mb-1">
-                  Before (Draft Input)
-                </div>
-                <p className="text-[13px] text-[#475569] m-0 line-through decoration-[#FCA5A5]">
-                  {current.before}
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-white p-4 sm:p-5 border border-white shadow-[0_20px_48px_-12px_rgba(15,23,42,0.34)] text-left">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#2563EB]">
-                    After (Helix Impact Rewrite)
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[10px] font-bold">
-                    Zero Fabricated Metrics
-                  </span>
-                </div>
-                <p className="text-[14px] font-semibold text-[#0F172A] leading-relaxed m-0">
-                  {current.after}
-                </p>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0F766E]/30 border border-[#5EEAD4]/30 text-[#99F6E4] text-[11px] font-semibold">
+                  <HugeiconsIcon icon={Shield01Icon} size={13} strokeWidth={1.8} />
+                  Zero Fabrication Guardrail
+                </span>
+                <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-[#FEF8D4] border border-[#E5D2B0] text-[#7D5422] text-[11px] font-mono font-bold">
+                  {current.metricBadge}
+                </span>
               </div>
             </div>
 
-            <div className="pt-5 flex flex-wrap items-center justify-between gap-3 text-white text-xs font-semibold">
-              <span>Interactive review before every change</span>
-              <Link
-                href="/resume/builder"
-                className="px-4 py-2 rounded-lg bg-[#8064D8] hover:bg-[#6C4EC7] text-white font-bold no-underline transition-colors shadow-[0_6px_18px_rgba(128,100,216,0.38)]"
-              >
-                Open in Resume Studio
-              </Link>
+            <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch text-left bg-[#F7F5F2]">
+              <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+                <div className="rounded-[12px] bg-[#FBEFEA] border border-[#EAC5B8] p-5 space-y-2.5">
+                  <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#B8563A] font-semibold">
+                    <span>- Input Draft</span>
+                    <span>Unverified phrasing</span>
+                  </div>
+                  <p className="text-sm text-[#575163] leading-relaxed line-through decoration-[#B8563A]/55 m-0">
+                    {current.before}
+                  </p>
+                </div>
+
+                <div className="rounded-[12px] bg-[#FFFFFF] border border-[#E6E1EC] p-5 space-y-3">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#7E778B] font-semibold">
+                    Verification Rules Applied
+                  </div>
+                  <ul className="space-y-2.5 m-0 p-0 list-none">
+                    {current.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#28252D]">
+                        <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} className="text-[#1E7A55] shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 rounded-[12px] bg-[#FFFFFF] text-[#28252D] p-6 sm:p-7 border border-[#D9CEE6] shadow-xs flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#E6E1EC]">
+                    <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.08em] text-[#1E7A55]">
+                      + Calibrated Output
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setApprovedMap((prev) => ({ ...prev, [current.id]: !prev[current.id] }))
+                        }
+                        className={`px-2.5 py-0.5 rounded-full border text-[11px] font-semibold cursor-pointer transition-colors ${
+                          isApproved
+                            ? "bg-[#1E7A55] border-[#1E7A55] text-white"
+                            : "bg-[#E3F4EC] border-[#D9CEE6] text-[#1E7A55] hover:bg-[#D1EDE0]"
+                        }`}
+                      >
+                        {isApproved ? "Diff Approved" : "Approve Preview"}
+                      </button>
+                      <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-semibold ${current.accentChip}`}>
+                        {current.metricBadge}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="font-display font-semibold text-lg sm:text-xl text-[#28252D] leading-relaxed m-0">
+                    &ldquo;{current.after}&rdquo;
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <span className="text-xs text-[#575163]">
+                    Every edit stays side-by-side until you approve it.
+                  </span>
+
+                  <Link
+                    href={current.ctaHref}
+                    className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-[8px] bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold no-underline transition-colors shrink-0 whitespace-nowrap"
+                  >
+                    <span>{current.ctaLabel}</span>
+                    <HugeiconsIcon icon={ArrowRight01Icon} size={15} strokeWidth={1.8} />
+                  </Link>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </SpatialPerspectiveFrame>
       </div>
     </section>
   );

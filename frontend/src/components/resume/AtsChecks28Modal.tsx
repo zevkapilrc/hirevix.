@@ -48,7 +48,7 @@ const ATS_28_CHECKS: AtsCheck[] = [
   // 4. Experience & Bullets (15-19)
   { id: 15, category: "Experience", name: "Action Verb Opening on Every Bullet", passed: true, whyItMatters: "Passive voice lowers candidate perceived agency.", location: "Experience · Lines 10, 14", ruleExplanation: "Verifies high-impact verbs (Architected, Engineered, Optimized)." },
   { id: 16, category: "Experience", name: "Quantifiable Metrics in Core Bullets", passed: false, whyItMatters: "Numbers substantiate scale, throughput, and business outcome.", location: "Experience · Line 16", ruleExplanation: "Flags lack of percentages, throughput rates, latency figures, or user counts." },
-  { id: 17, category: "Experience", name: "Concise Bullet Length (1-3 Lines)", passed: true, whyItMatters: "Long narrative paragraphs cause human recruiter skip rates to jump 60%.", location: "Experience Bullets", ruleExplanation: "Audits bullet word counts (optimal 15–30 words per bullet)." },
+  { id: 17, category: "Experience", name: "Concise Bullet Length (1-3 Lines)", passed: true, whyItMatters: "Long narrative paragraphs cause human recruiter skip rates to jump 60%.", location: "Experience Bullets", ruleExplanation: "Audits bullet word counts (optimal 15-30 words per bullet)." },
   { id: 18, category: "Experience", name: "Action-Context-Result (STAR) Phrasing", passed: true, whyItMatters: "Validates complete narrative structure for technical achievements.", location: "Experience Bullets", ruleExplanation: "Syntax analysis verifying task premise, execution stack, and measurable payoff." },
   { id: 19, category: "Experience", name: "No First-Person Pronouns ('I', 'My', 'We')", passed: true, whyItMatters: "Standard professional resume style dictates implicit third-person.", location: "Experience & Summary", ruleExplanation: "Regex search confirming absence of personal pronouns." },
 
@@ -61,7 +61,7 @@ const ATS_28_CHECKS: AtsCheck[] = [
 
   // 6. Typography & Layout (25-28)
   { id: 25, category: "Typography", name: "Safe ATS-Standard Font Family", passed: true, whyItMatters: "Novelty non-system fonts cause PDF text extraction ligature errors.", location: "Font Metrics (Inter)", ruleExplanation: "Verifies standard typography embeddings." },
-  { id: 26, category: "Typography", name: "Minimum 10pt Body Text Sizing", passed: true, whyItMatters: "Ensures legibility on recruiter monitors and mobile previewers.", location: "Stylesheets", ruleExplanation: "Audits font sizes (10pt–12pt body, 14pt–18pt headers)." },
+  { id: 26, category: "Typography", name: "Minimum 10pt Body Text Sizing", passed: true, whyItMatters: "Ensures legibility on recruiter monitors and mobile previewers.", location: "Stylesheets", ruleExplanation: "Audits font sizes (10pt-12pt body, 14pt-18pt headers)." },
   { id: 27, category: "Typography", name: "Safe 0.5-inch Minimum Page Margins", passed: true, whyItMatters: "Prevents text clipping during PDF-to-paper printouts in interview rooms.", location: "Geometry Bounds", ruleExplanation: "Audits bounding boxes against page perimeter." },
   { id: 28, category: "Typography", name: "1-Page Target for Early Career (<3 Years)", passed: true, whyItMatters: "Campus candidates spilling into page 2 suffer 40% lower read-through.", location: "Page Count (1 Page)", ruleExplanation: "Ensures concise distillation suitable for early-career scope." },
 ];
@@ -112,18 +112,18 @@ export function AtsChecks28Modal({
   });
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#6941F5]/40 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
-      <div className="w-full max-w-4xl bg-white rounded-2xl sm:rounded-3xl border border-[#E5EAF1] shadow-2xl flex flex-col max-h-[96vh] sm:max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-left">
+    <div className="fixed inset-0 z-50 bg-[#5F4A8B]/40  flex items-center justify-center p-2 sm:p-4">
+      <div className="w-full max-w-4xl bg-[#FFFFFF] rounded-2xl sm:rounded-3xl border border-[#E6E1EC] shadow-2xl flex flex-col max-h-[96vh] sm:max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-left">
         
         {/* Header */}
-        <div className="p-4 sm:p-6 border-b border-[#E5EAF1] bg-white flex items-center justify-between gap-3">
+        <div className="p-4 sm:p-6 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-xs shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center shadow-xs shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-serif text-base sm:text-xl text-[#172B45] font-normal m-0">
+                <h3 className="font-serif text-base sm:text-xl text-[#28252D] font-normal m-0">
                   28 Deterministic ATS Checks
                 </h3>
                 <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F0FAF4] text-[#18794E] border border-[#D0F0DE] whitespace-nowrap">
@@ -139,14 +139,14 @@ export function AtsChecks28Modal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-[#758196] hover:text-[#172B45] hover:bg-[#F4F6F9] cursor-pointer transition-colors shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="p-2 rounded-xl text-[#758196] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer transition-colors shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Filter Strip */}
-        <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-[#E5EAF1] bg-[#F4F6F9] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 touch-pan-x">
+        <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-[#E6E1EC] bg-[#F7F5F2] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 touch-pan-x">
           <div className="flex items-center gap-1.5 sm:gap-2 text-xs shrink-0">
             <span className="font-mono text-[#758196] text-[11px] uppercase font-bold shrink-0">Filter:</span>
             {[
@@ -160,8 +160,8 @@ export function AtsChecks28Modal({
                 onClick={() => setFilter(f.id as any)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-sans font-semibold cursor-pointer border transition-colors shrink-0 min-h-[32px] ${
                   filter === f.id
-                    ? "bg-[#6941F5] text-white border-[#6941F5]"
-                    : "bg-white text-[#172B45] border-[#E5EAF1] hover:bg-[#FAF8FF]"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                    : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:bg-[#F7F5F2]"
                 }`}
               >
                 {f.label}
@@ -184,7 +184,7 @@ export function AtsChecks28Modal({
                 key={check.id}
                 className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border transition-all ${
                   check.passed
-                    ? "bg-white border-[#E5EAF1] hover:border-[#18794E]"
+                    ? "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#18794E]"
                     : "bg-[#FDF9F0] border-[#FCEECF]"
                 }`}
               >
@@ -201,18 +201,18 @@ export function AtsChecks28Modal({
                         <span className="font-mono text-[10px] text-[#758196] uppercase font-bold">
                           #{check.id} · {check.category}
                         </span>
-                        <span className="text-[#CFD7E2]">•</span>
+                        <span className="text-[#E6E1EC]">•</span>
                         <span className="font-mono text-[10px] text-[#536174]">
                           Evidence: {check.location}
                         </span>
                       </div>
 
-                      <h4 className="font-sans text-sm font-bold text-[#172B45] m-0">
+                      <h4 className="font-sans text-sm font-bold text-[#28252D] m-0">
                         {check.name}
                       </h4>
 
                       <p className="font-sans text-xs text-[#536174] m-0 leading-relaxed">
-                        <strong className="text-[#172B45]">Assessment:</strong> {check.whyItMatters}
+                        <strong className="text-[#28252D]">Assessment:</strong> {check.whyItMatters}
                       </p>
                     </div>
                   </div>
@@ -220,7 +220,7 @@ export function AtsChecks28Modal({
                   <button
                     type="button"
                     onClick={() => setExpandedCheckId(isExpanded ? null : check.id)}
-                    className="shrink-0 p-1 rounded-lg text-[#758196] hover:text-[#172B45] hover:bg-[#FAF8FF] cursor-pointer"
+                    className="shrink-0 p-1 rounded-lg text-[#758196] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer"
                     title="How we scored this"
                   >
                     <ChevronDown
@@ -231,8 +231,8 @@ export function AtsChecks28Modal({
 
                 {/* Expandable "How We Scored This" */}
                 {isExpanded && (
-                  <div className="mt-3 pt-3 border-t border-[#E5EAF1] text-xs font-sans text-[#172B45] bg-[#F4F6F9] p-3 rounded-xl space-y-1 animate-in fade-in duration-150">
-                    <div className="font-mono text-[10px] font-bold text-[#17143F] uppercase">
+                  <div className="mt-3 pt-3 border-t border-[#E6E1EC] text-xs font-sans text-[#28252D] bg-[#F7F5F2] p-3 rounded-xl space-y-1 animate-in fade-in duration-150">
+                    <div className="font-mono text-[10px] font-bold text-[#28252D] uppercase">
                       Rule Verification & Remediation:
                     </div>
                     <p className="m-0 leading-relaxed text-[#536174]">{check.ruleExplanation}</p>
@@ -244,11 +244,11 @@ export function AtsChecks28Modal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 sm:p-5 border-t border-[#E5EAF1] bg-white flex justify-end">
+        <div className="p-4 sm:p-5 border-t border-[#E6E1EC] bg-[#FFFFFF] flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-sans font-semibold cursor-pointer border-none transition-colors"
+            className="px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-sans font-semibold cursor-pointer border-none transition-colors"
           >
             Close Checks Matrix
           </button>

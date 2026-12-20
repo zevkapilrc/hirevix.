@@ -35,13 +35,13 @@ export function ProgressBar({
   return (
     <div className={cn("w-full space-y-1.5", className)}>
       {(label || showValue) && (
-        <div className="flex items-center justify-between text-xs font-medium text-[#1A1535] dark:text-[#F6F4FF]">
+        <div className="flex items-center justify-between text-xs font-medium text-[#1A1535]">
           <div className="flex items-center gap-1.5">
             {label && <span>{label}</span>}
             {sublabel && <span className="text-[#625D7E] text-[11px]">({sublabel})</span>}
           </div>
           {showValue && (
-            <span className="tabular-nums font-semibold text-[#625D7E] dark:text-[#9E98C2]">
+            <span className="tabular-nums font-semibold text-[#625D7E]">
               {percentage}%
             </span>
           )}
@@ -50,7 +50,7 @@ export function ProgressBar({
 
       <div
         className={cn(
-          "w-full rounded-full bg-[#E6E1F6] dark:bg-[#2A2254] overflow-hidden p-0.5",
+          "w-full rounded-full bg-[#E6E1F6] overflow-hidden p-0.5",
           heightStyles
         )}
       >

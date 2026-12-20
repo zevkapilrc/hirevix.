@@ -17,7 +17,7 @@ interface GradientTextProps {
 export function GradientText({
   children,
   className = "",
-  gradient = "linear-gradient(135deg, #3D66A8 0%, #E07A9A 50%, #A63A5C 100%)",
+  gradient = "linear-gradient(135deg, #5F4A8B 0%, #E07A9A 50%, #A63A5C 100%)",
   animated = true,
 }: GradientTextProps) {
   return (

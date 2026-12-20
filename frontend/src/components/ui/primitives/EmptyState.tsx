@@ -21,8 +21,8 @@ export function EmptyState({
   icon?: React.ElementType;
 }) {
   return (
-    <div className="py-14 px-6 text-center rounded-2xl bg-white border border-[#E5D5D8] flex flex-col items-center justify-center gap-3">
-      <div className="w-12 h-12 rounded-2xl bg-[#FAF0F2] text-[#17143F] flex items-center justify-center">
+    <div className="py-14 px-6 text-center rounded-2xl bg-[#FFFFFF] border border-[#E5D5D8] flex flex-col items-center justify-center gap-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#FAF0F2] text-[#28252D] flex items-center justify-center">
         <Icon size={24} strokeWidth={1.8} />
       </div>
       <h3 className="text-base font-black text-[#171717]">{title}</h3>
@@ -108,7 +108,7 @@ export function ProgressBar({
   const percentage = Math.min(100, Math.max(0, Math.round((value / max) * 100)));
 
   const gradientStyles = {
-    brand: "bg-gradient-to-r from-[#6941F5] to-[#1B1535]",
+    brand: "bg-gradient-to-r from-[#5F4A8B] to-[#000000]",
     success: "bg-gradient-to-r from-[#16805C] to-[#22C55E]",
     warning: "bg-gradient-to-r from-[#B7791F] to-[#F59E0B]",
   };

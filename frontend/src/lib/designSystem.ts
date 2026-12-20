@@ -1,84 +1,83 @@
 /**
- * 🎨 Hyrevix Design System Master (Violet, Lavender & Deep Ink Editorial)
- * Canonical Design Tokens & Helper Utilities
- * Primary Brand Action: #5B3FD9 | Canvas: #FFFFFF / #FAF8FF | Deep Ink: #1B1535
+ * Hirevix Architectural Forest & Mist Design System
+ * Primary Brand Green: #5F4A8B | Canvas: #F7F5F2 | Surface: #FFFFFF | Ink: #28252D
  */
 
 export const HirevixDesignSystem = {
-  name: "Hyrevix Design System",
-  version: "3.1",
+  name: "Hirevix Forest & Mist System",
+  version: "4.0",
 
   primaryColors: {
-    background: "#FFFFFF",           // Pure White Canvas
-    secondaryBackground: "#FAF8FF",  // Airy Base Canvas
-    cardBackground: "#FFFFFF",       // Pure White Card Surface
-    elevatedSurface: "#FFFFFF",      // Elevated Content
-    hoverSurface: "#F3EFFF",         // Soft Lavender Hover
+    background: "#F7F5F2",
+    secondaryBackground: "#F7F5F2",
+    cardBackground: "#FFFFFF",
+    elevatedSurface: "#FFFFFF",
+    hoverSurface: "#E8DFF0",
   },
 
   brandColors: {
-    primary: "#5B3FD9",             // Canonical Brand Primary (#5B3FD9)
-    deep: "#3A2692",                // Brand Active (#3A2692)
-    dark: "#1B1535",                // Brand Ink (#1B1535)
-    hover: "#4A31B8",               // Brand Primary Hover (#4A31B8)
-    soft: "#FAF8FF",                // Base Canvas Soft (#FAF8FF)
-    veryLight: "#F3EFFF",           // Soft Pill Hover (#F3EFFF)
-    softBackground: "rgba(91, 63, 217, 0.08)",
+    primary: "#5F4A8B",
+    deep: "#392A59",
+    dark: "#28252D",
+    hover: "#49376F",
+    soft: "#F7F5F2",
+    veryLight: "#E8DFF0",
+    softBackground: "rgba(49, 71, 58, 0.08)",
   },
 
   typographyColors: {
-    primary: "#1B1535",             // High-contrast Headings (#1B1535)
-    secondary: "#3B3558",           // Subheadings & Labels (#3B3558)
-    muted: "#6B6585",               // Secondary & Body (#6B6585)
-    disabled: "#B7B2CC",            // Disabled / Hairlines (#B7B2CC)
+    primary: "#28252D",
+    secondary: "#575163",
+    muted: "#7E778B",
+    disabled: "#7E778B",
   },
 
   semanticColors: {
     success: {
-      main: "#16A34A",
-      bg: "#F0FDF4",
+      main: "#1E6B4F",
+      bg: "#E3F2EC",
     },
     warning: {
-      main: "#D97706",
-      bg: "#FFFBEB",
+      main: "#8F6224",
+      bg: "#F5EFE2",
     },
     error: {
-      main: "#DC2626",
-      bg: "#FEF2F2",
+      main: "#A63A3A",
+      bg: "#F8EBEB",
     },
     info: {
-      main: "#2563EB",
-      bg: "#EFF6FF",
+      main: "#2E586D",
+      bg: "#E7F0F5",
     },
   },
 
   atsScoreColors: {
-    range0_39: "#DC2626",
-    range40_59: "#D97706",
-    range60_79: "#2563EB",
-    range80_89: "#16A34A",
-    range90_100: "#16A34A",
+    range0_39: "#A63A3A",
+    range40_59: "#8F6224",
+    range60_79: "#2E586D",
+    range80_89: "#1E6B4F",
+    range90_100: "#5F4A8B",
   },
 
   chartColors: {
-    primary: "#5B3FD9",
-    secondary: "#7355EA",
-    success: "#16A34A",
-    warning: "#D97706",
-    error: "#DC2626",
-    info: "#2563EB",
+    primary: "#5F4A8B",
+    secondary: "#7966A0",
+    success: "#1E6B4F",
+    warning: "#8F6224",
+    error: "#A63A3A",
+    info: "#2E586D",
   },
 
   borders: {
-    normal: "#E7E3F5",
-    hover: "#D9CEFF",
-    active: "#5B3FD9",
+    normal: "#E6E1EC",
+    hover: "#CFC7DC",
+    active: "#5F4A8B",
   },
 
   shadows: {
-    cards: "0 1px 2px rgba(18, 13, 43, 0.04)",
-    premiumGlow: "0 2px 8px rgba(91, 63, 217, 0.08)",
-    hoverGlow: "0 4px 16px rgba(91, 63, 217, 0.15)",
+    cards: "0 1px 2px rgba(49, 71, 58, 0.05)",
+    premiumGlow: "0 2px 8px rgba(49, 71, 58, 0.10)",
+    hoverGlow: "0 6px 18px rgba(49, 71, 58, 0.16)",
   },
 
   gradients: {
@@ -88,18 +87,15 @@ export const HirevixDesignSystem = {
   },
 
   fonts: {
-    headings: 'var(--font-satoshi), var(--font-heading), "Satoshi", sans-serif',
-    body: 'var(--font-general-sans), var(--font-body), "General Sans", sans-serif',
-    numbers: 'var(--font-general-sans), var(--font-numeric), "General Sans", sans-serif',
-    display: 'var(--font-satoshi), var(--font-display), "Satoshi", sans-serif',
-    data: 'var(--font-general-sans), var(--font-numeric), "General Sans", sans-serif',
-    mono: 'var(--font-geist-mono), var(--font-mono), "Geist Mono", monospace',
+    headings: 'var(--font-manrope), var(--font-inter), "Manrope", sans-serif',
+    body: 'var(--font-manrope), var(--font-inter), "Manrope", sans-serif',
+    numbers: 'var(--font-manrope), var(--font-inter), "Manrope", sans-serif',
+    display: 'var(--font-manrope), var(--font-inter), "Manrope", sans-serif',
+    data: 'var(--font-manrope), var(--font-inter), "Manrope", sans-serif',
+    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
   },
 } as const;
 
-/**
- * Returns the exact ATS score color for a score between 0 and 100
- */
 export function getAtsScoreColor(score: number): {
   color: string;
   category: "Critical" | "Low" | "Moderate" | "Good" | "Excellent";
@@ -109,45 +105,45 @@ export function getAtsScoreColor(score: number): {
 } {
   if (score < 40) {
     return {
-      color: "#EF4444",
+      color: "#A63A3A",
       category: "Critical",
-      bg: "rgba(239, 68, 68, 0.12)",
-      border: "rgba(239, 68, 68, 0.3)",
-      text: "text-red-400",
+      bg: "rgba(166, 58, 58, 0.10)",
+      border: "rgba(166, 58, 58, 0.25)",
+      text: "text-[#A63A3A]",
     };
   }
   if (score < 60) {
     return {
-      color: "#F97316",
+      color: "#8F6224",
       category: "Low",
-      bg: "rgba(249, 115, 22, 0.12)",
-      border: "rgba(249, 115, 22, 0.3)",
-      text: "text-orange-400",
+      bg: "rgba(143, 98, 36, 0.10)",
+      border: "rgba(143, 98, 36, 0.25)",
+      text: "text-[#8F6224]",
     };
   }
   if (score < 80) {
     return {
-      color: "#FACC15",
+      color: "#2E586D",
       category: "Moderate",
-      bg: "rgba(250, 204, 21, 0.12)",
-      border: "rgba(250, 204, 21, 0.3)",
-      text: "text-yellow-400",
+      bg: "rgba(46, 88, 109, 0.10)",
+      border: "rgba(46, 88, 109, 0.25)",
+      text: "text-[#2E586D]",
     };
   }
   if (score < 90) {
     return {
-      color: "#84CC16",
+      color: "#1E6B4F",
       category: "Good",
-      bg: "rgba(132, 204, 22, 0.12)",
-      border: "rgba(132, 204, 22, 0.3)",
-      text: "text-lime-400",
+      bg: "rgba(30, 107, 79, 0.10)",
+      border: "rgba(30, 107, 79, 0.25)",
+      text: "text-[#1E6B4F]",
     };
   }
   return {
-    color: "#22C55E",
+    color: "#5F4A8B",
     category: "Excellent",
-    bg: "rgba(34, 197, 94, 0.12)",
-    border: "rgba(34, 197, 94, 0.3)",
-    text: "text-emerald-400",
+    bg: "rgba(49, 71, 58, 0.10)",
+    border: "rgba(49, 71, 58, 0.28)",
+    text: "text-[#5F4A8B]",
   };
 }

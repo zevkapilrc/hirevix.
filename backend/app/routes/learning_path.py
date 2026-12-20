@@ -29,6 +29,7 @@ from ..services.learning.learning_service import (
 
 from ..authentication import get_current_user_id
 from ..schemas import LearningPathResponse, LearningPathStep, LearningModule
+from ..services import master_profile_service
 
 router = APIRouter()
 
@@ -113,11 +114,39 @@ async def get_youtube_video_for_query(query: str) -> Optional[dict]:
 
 
 @router.get("/personalized", response_model=LearningPathResponse)
-async def get_personalized_learning_path(user_id: str = Depends(get_current_user_id)):
-    _ = user_id
-    
+async def get_personalized_learning_path(
+    user_id: str = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+):
+    steps_data = []
+    if user_id and str(user_id).isdigit():
+        from ..models.user import User
+        user_obj = db.query(User).filter(User.id == int(user_id)).first()
+        if user_obj:
+            learn_proj = master_profile_service.get_feature_projection(db, user_obj, "learning")
+            focus_topics = list(
+                dict.fromkeys((learn_proj.get("learning_interests") or []) + (learn_proj.get("skills_to_develop") or []))
+            )
+            if focus_topics:
+                goal = learn_proj.get("primary_career_goal") or "Target Role"
+                steps_data.append(
+                    {
+                        "title": f"Priority Roadmap for {goal}",
+                        "description": f"Personalized focus areas from your Master Profile: {', '.join(focus_topics[:4])}.",
+                        "eta_hours": max(8, len(focus_topics[:4]) * 6),
+                        "modules": [
+                            {
+                                "title": f"{topic} Practical Mastery",
+                                "description": f"Guided curriculum for developing {topic} aligned with {goal}.",
+                                "default_url": "https://www.youtube.com/watch?v=bUHFg8CZFws",
+                            }
+                            for topic in focus_topics[:3]
+                        ],
+                    }
+                )
+
     # We will build the base learning path steps
-    steps_data = [
+    steps_data.extend([
         {
             "title": "Deepen React & Modern Web Ecosystem",
             "description": "Master React fundamentals, advanced patterns, and modern tooling.",
@@ -152,10 +181,10 @@ async def get_personalized_learning_path(user_id: str = Depends(get_current_user
             "eta_hours": 30,
             "modules": [
                 {"title": "Data Structures & Algorithms Course", "description": "Arrays, Linked Lists, Trees, Graphs, and Dynamic Programming.", "default_url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"},
-                {"title": "Mock Coding Interviews", "description": "Watch real engineers solve complex algorithmic problems.", "default_url": "https://www.youtube.com/watch?v=GjY-D05L8Zc"}
+                {"title": "Coding Interview Patterns & Algorithms", "description": "Watch engineers solve data structure and algorithm patterns.", "default_url": "https://www.youtube.com/watch?v=Z_c4byLrNBU"}
             ]
         }
-    ]
+    ])
 
     steps = []
     for step_data in steps_data:
@@ -325,7 +354,7 @@ async def list_courses(
     q: Optional[str] = Query(None, description="Search term alias"),
     sort_by: Optional[str] = Query("popular", description="Sort criteria: popular, rating, duration_asc"),
     page: int = Query(1, ge=1, description="Page number"),
-    limit: int = Query(24, ge=1, le=150, description="Items per page"),
+    limit: int = Query(24, ge=1, le=500, description="Items per page"),
 ):
     """List structured course catalog with multi-domain taxonomy filters, pagination, and sorting."""
     search_term = search or q
@@ -512,16 +541,76 @@ async def update_learning_progress(
 
 
 @router.post("/ai-assistant")
-async def ai_learning_assistant_endpoint(payload: AIAssistantPayload):
-    """Context-aware AI Learning Assistant answering queries, explaining code and concepts."""
-    result = resolve_ai_learning_assistant(
+async def ai_learning_assistant_endpoint(
+    payload: AIAssistantPayload,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db),
+):
+    """Context-aware AI Learning Assistant routed through AI Core 2.0 with Master Profile grounding."""
+    from ..services.ai_core import ai_core_gateway, wrap_untrusted_document
+    from ..services.ai_core.types import AIRequest, OperatingMode
+
+    user = resolve_user_from_request(db, authorization=authorization)
+    uid = str(user.id) if user and getattr(user, "id", None) else "anonymous"
+    mp_learning: Dict[str, Any] = {}
+    if user is not None:
+        try:
+            mp_learning = master_profile_service.get_feature_projection(db, user, "learning") or {}
+        except Exception:
+            mp_learning = {}
+
+    topic_str = payload.topic or "Software Engineering"
+    role_str = payload.career_role or mp_learning.get("primary_career_goal") or "Software Engineer"
+    existing_skills = ", ".join((mp_learning.get("existing_skills") or [])[:12])
+    skill_gaps = ", ".join((mp_learning.get("skills_to_develop") or [])[:8])
+    query_str = payload.query or f"Provide clear practical learning guidance on {topic_str}."
+
+    ai_prompt = (
+        f"Learning Action: {payload.action}\n"
+        f"Topic: {topic_str}\n"
+        f"Target Career Role: {role_str}\n"
+        f"Difficulty: {payload.difficulty or 'intermediate'}\n"
+        + (f"Existing Confirmed Skills: {existing_skills}\n" if existing_skills else "")
+        + (f"Target Skills To Develop: {skill_gaps}\n" if skill_gaps else "")
+        + f"Learner Question: {wrap_untrusted_document(query_str, label='LEARNER QUERY')}\n"
+        + (f"\nCode Snippet:\n{payload.code_snippet[:2000]}\n" if payload.code_snippet else "")
+        + "\nSTRICT RULES: Never invent unverified external course URLs, fake certificates, or false platform enrollment status. "
+        + '\nReturn ONLY strict JSON:\n'
+        '{\n'
+        '  "explanation": "Concise, technically accurate explanation",\n'
+        '  "key_takeaways": ["Takeaway 1", "Takeaway 2", "Takeaway 3"],\n'
+        '  "recommended_next_step": "One concrete practice exercise or internal topic"\n'
+        '}'
+    )
+    ai_resp = await ai_core_gateway.execute(
+        AIRequest(
+            task_id="learning_assistant",
+            prompt=ai_prompt,
+            system_instruction="You are Hirevix's expert AI Learning Mentor. Explain concepts accurately without inventing courses or external links. Return valid JSON.",
+            mode=OperatingMode.FAST,
+            expected_keys=["explanation", "key_takeaways", "recommended_next_step"],
+            user_id=uid,
+        )
+    )
+    if ai_resp.success and isinstance(ai_resp.data, dict) and ai_resp.data.get("explanation"):
+        return {
+            "success": True,
+            "action": payload.action,
+            "topic": topic_str,
+            "explanation": ai_resp.data["explanation"],
+            "response": ai_resp.data["explanation"],
+            "key_takeaways": ai_resp.data.get("key_takeaways", []),
+            "recommended_next_step": ai_resp.data.get("recommended_next_step", ""),
+            "provider_meta": ai_resp.to_metadata_dict(),
+        }
+
+    return resolve_ai_learning_assistant(
         action=payload.action,
         topic=payload.topic,
         query=payload.query,
         code_snippet=payload.code_snippet,
-        career_role=payload.career_role,
+        career_role=role_str,
     )
-    return result
 
 
 @router.get("/assessments/{assessment_id}")
@@ -587,25 +676,43 @@ async def submit_assessment(
     score_percent = round((correct_count / max(len(questions), 1)) * 100, 1)
     passed = score_percent >= quiz["passing_score"]
 
-    # Ingest SkillEvidence if passed
+    # Ingest SkillEvidence ONLY for authenticated users (never pollute user_id=1)
     if passed:
         try:
             user = resolve_user_from_request(db, authorization=authorization)
-            user_id_val = user.id if user else 1
-            ev = SkillEvidence(
-                user_id=user_id_val,
-                skill_name=quiz["topic"],
-                source_type="ASSESSMENT",
-                source_id=quiz["id"],
-                evidence_text=f"Passed '{quiz['title']}' with score of {score_percent}%.",
-                confidence=round(score_percent / 100.0, 2),
-                verified=True,
-            )
-            db.add(ev)
-            db.commit()
+            if user:
+                ev = SkillEvidence(
+                    user_id=user.id,
+                    skill_name=quiz["topic"],
+                    source_type="ASSESSMENT",
+                    source_id=quiz["id"],
+                    evidence_text=f"Passed '{quiz['title']}' with score of {score_percent}%.",
+                    confidence=round(score_percent / 100.0, 2),
+                    verified=True,
+                )
+                db.add(ev)
+                db.commit()
         except Exception as e:
             print(f"[Assessment SkillEvidence Note]: {e}")
             db.rollback()
+
+    try:
+        user = resolve_user_from_request(db, authorization=authorization)
+        if user:
+            from ..services.career_os_service import CareerOSService
+            CareerOSService.record_activity(
+                db,
+                user_id=user.id,
+                event_type="skill_practiced" if not passed else "course_completed",
+                source_page="learning",
+                entity_type="assessment",
+                entity_id=quiz["id"],
+                title=f"{'Passed' if passed else 'Practiced'} {quiz['title']} ({score_percent}%)",
+                summary=f"Topic: {quiz['topic']}",
+                dedupe_minutes=0,
+            )
+    except Exception:
+        pass
 
     result = {
         "success": True,
@@ -650,21 +757,33 @@ async def submit_project(
         USER_PROJECTS[u_id] = []
     USER_PROJECTS[u_id].append(submission)
 
-    # Persist SkillEvidence
+    # Persist SkillEvidence ONLY for authenticated users (never pollute user_id=1)
     try:
         user = resolve_user_from_request(db, authorization=authorization)
-        user_id_val = user.id if user else 1
-        ev = SkillEvidence(
-            user_id=user_id_val,
-            skill_name=f"Project: {payload.project_id}",
-            source_type="PROJECT",
-            source_id=payload.project_id,
-            evidence_text=f"Submitted repository: {repo_link}. Notes: {payload.notes or 'None'}",
-            confidence=0.92,
-            verified=True,
-        )
-        db.add(ev)
-        db.commit()
+        if user:
+            ev = SkillEvidence(
+                user_id=user.id,
+                skill_name=f"Project: {payload.project_id}",
+                source_type="PROJECT",
+                source_id=payload.project_id,
+                evidence_text=f"Submitted repository: {repo_link}. Notes: {payload.notes or 'None'}",
+                confidence=0.92,
+                verified=True,
+            )
+            db.add(ev)
+            db.commit()
+            from ..services.career_os_service import CareerOSService
+            CareerOSService.record_activity(
+                db,
+                user_id=user.id,
+                event_type="project_submitted",
+                source_page="learning",
+                entity_type="project",
+                entity_id=payload.project_id,
+                title=f"Submitted capstone project: {payload.project_id}",
+                summary=f"Repo: {repo_link or 'Provided'}",
+                dedupe_minutes=1,
+            )
     except Exception as e:
         print(f"[Project SkillEvidence Note]: {e}")
         db.rollback()
@@ -684,39 +803,71 @@ async def get_my_learning_workspace(
     authorization: Optional[str] = Header(None),
     db: Session = Depends(get_db),
 ):
-    """Retrieve full personal learning progress, enrolled paths, and completed milestones."""
-    enrolled = USER_ENROLLMENTS.get(user_id, ["ai-engineer"])
-    progress_dict = USER_PROGRESS.get(user_id, {})
-    assessments = USER_ASSESSMENTS.get(user_id, [])
-    projects = USER_PROJECTS.get(user_id, [])
+    """Retrieve full persisted personal learning progress, enrolled paths, and completed milestones."""
+    from ..services.career_os_service import CareerOSService
 
-    # Check DB records
-    try:
-        user = resolve_user_from_request(db, authorization=authorization)
-        if user:
-            db_progs = db.query(UserLearningProgress).filter(UserLearningProgress.user_id == user.id).all()
-            for dp in db_progs:
-                if dp.resource_title and dp.resource_title not in progress_dict:
-                    progress_dict[dp.resource_title] = {
-                        "status": dp.status,
-                        "progress_percent": dp.progress_percent,
-                        "updated_at": dp.updated_at.isoformat() if dp.updated_at else None,
-                    }
-    except Exception as e:
-        print(f"[My Learning DB Note]: {e}")
+    progress_dict: Dict[str, Any] = {}
+    assessments_count = 0
+    projects_count = 0
+    persisted_state: Optional[Dict[str, Any]] = None
+    target_skills: List[str] = []
+
+    user = resolve_user_from_request(db, authorization=authorization)
+    if user:
+        persisted_state = CareerOSService.get_learning_state(db, user)
+        ctx = CareerOSService.get_unified_context(db, user)
+        target_skills = ctx["cross_page_loop"]["priority_learning_skills"] or ctx["gap_analysis"]["missing_skills"][:6]
+        db_progs = db.query(UserLearningProgress).filter(UserLearningProgress.user_id == user.id).all()
+        for dp in db_progs:
+            if dp.resource_title:
+                progress_dict[dp.resource_title] = {
+                    "status": dp.status,
+                    "progress_percent": dp.progress_percent,
+                    "updated_at": dp.updated_at.isoformat() if dp.updated_at else None,
+                }
+        assessments_count = db.query(SkillEvidence).filter(
+            SkillEvidence.user_id == user.id, SkillEvidence.source_type == "ASSESSMENT"
+        ).count()
+        projects_count = len(persisted_state.get("completed_project_ids") or []) + db.query(SkillEvidence).filter(
+            SkillEvidence.user_id == user.id, SkillEvidence.source_type == "PROJECT"
+        ).count()
+        enrolled = persisted_state.get("enrolled_path_ids") or []
+        hours_completed = float(persisted_state.get("logged_hours") or 0.0)
+        weekly_target = int(persisted_state.get("weekly_hours_target") or 8)
+    else:
+        enrolled = []
+        hours_completed = 0.0
+        weekly_target = 8
 
     return {
         "success": True,
-        "user_id": user_id,
+        "authenticated": user is not None,
+        "user_id": str(user.id) if user else user_id,
         "enrolled_paths": enrolled,
-        "active_courses_count": len(enrolled),
+        "roadmap_state": persisted_state,
+        "active_courses_count": len(enrolled) + (len(persisted_state.get("enrolled_course_ids") or []) if persisted_state else 0),
         "progress_items": progress_dict,
         "progress_records": len(progress_dict),
-        "completed_assessments_count": len(assessments),
-        "submitted_projects_count": len(projects),
+        "completed_assessments_count": assessments_count,
+        "submitted_projects_count": projects_count,
         "learning_goals": {
-            "weekly_hours_target": 10,
-            "current_hours_completed": 7.5,
-            "target_skills": ["Python", "SQL", "Docker", "PyTorch"],
+            "weekly_hours_target": weekly_target,
+            "current_hours_completed": hours_completed,
+            "target_skills": target_skills,
         },
+    }
+
+
+@router.get("/skills/access-policy")
+async def get_free_skills_access_policy():
+    """
+    Authoritative backend policy: ALL published individual skills, lessons,
+    exercises, quizzes, and skill projects are 100% FREE for every user (Free or Pro).
+    """
+    return {
+        "success": True,
+        "all_skills_free": True,
+        "requires_pro": False,
+        "requires_payment": False,
+        "policy": "All individual skills, Beginner/Intermediate/Advanced modules, exercises, assessments, and projects are free for every registered Hirevix user.",
     }

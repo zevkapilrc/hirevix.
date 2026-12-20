@@ -116,10 +116,10 @@ export function TemplatePreviewModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.98, y: 10 }}
           transition={{ duration: 0.2 }}
-          className="relative z-10 w-full h-full sm:h-[94vh] max-w-[1640px] bg-white sm:rounded-[16px] border border-[#E6E4E0] shadow-2xl flex flex-col overflow-hidden"
+          className="relative z-10 w-full h-full sm:h-[94vh] max-w-[1640px] bg-[#FFFFFF] sm:rounded-[16px] border border-[#E6E4E0] shadow-2xl flex flex-col overflow-hidden"
         >
           {/* ── HEADER BAR ── */}
-          <div className="px-6 py-3.5 border-b border-[#E6E4E0] bg-white flex items-center justify-between gap-4 shrink-0">
+          <div className="px-6 py-3.5 border-b border-[#E6E4E0] bg-[#FFFFFF] flex items-center justify-between gap-4 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <span className="px-2.5 py-0.5 rounded-[6px] text-xs font-bold bg-[#E6ECF7] text-[#17143F] border border-[#E6ECF7] shrink-0 uppercase tracking-wide">
                 {template.layoutType || template.categoryLabel || "Resume Template"}
@@ -128,7 +128,7 @@ export function TemplatePreviewModal({
                 {template.name}
               </h2>
               {isPersonalized && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200 shrink-0">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] text-[11px] font-semibold border border-[#CBE3D6] shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Personalized: {candidateName}</span>
                 </span>
@@ -141,21 +141,21 @@ export function TemplatePreviewModal({
                 <button
                   onClick={handleZoomOut}
                   title="Zoom out"
-                  className="p-1.5 rounded hover:bg-white text-[#5F5F5F] hover:text-[#181818] transition-colors cursor-pointer border-none bg-transparent"
+                  className="p-1.5 rounded hover:bg-[#FFFFFF] text-[#5F5F5F] hover:text-[#181818] transition-colors cursor-pointer border-none bg-transparent"
                 >
                   <ZoomOut size={14} />
                 </button>
                 <button
                   onClick={handleResetZoom}
                   title="Reset zoom"
-                  className="px-2 py-0.5 text-[11px] font-mono font-bold text-[#181818] hover:bg-white rounded transition-colors cursor-pointer border-none bg-transparent"
+                  className="px-2 py-0.5 text-[11px] font-mono font-bold text-[#181818] hover:bg-[#FFFFFF] rounded transition-colors cursor-pointer border-none bg-transparent"
                 >
                   {Math.round(zoomLevel * 100)}%
                 </button>
                 <button
                   onClick={handleZoomIn}
                   title="Zoom in"
-                  className="p-1.5 rounded hover:bg-white text-[#5F5F5F] hover:text-[#181818] transition-colors cursor-pointer border-none bg-transparent"
+                  className="p-1.5 rounded hover:bg-[#FFFFFF] text-[#5F5F5F] hover:text-[#181818] transition-colors cursor-pointer border-none bg-transparent"
                 >
                   <ZoomIn size={14} />
                 </button>
@@ -176,7 +176,7 @@ export function TemplatePreviewModal({
             {/* Real Rendered Resume Inspection Canvas */}
             <div
               ref={canvasRef}
-              className="flex-1 bg-[#FAFAF8] p-4 sm:p-6 overflow-y-auto flex items-start justify-center"
+              className="flex-1 bg-[#FFFFFF] p-4 sm:p-6 overflow-y-auto flex items-start justify-center"
             >
               <div
                 style={{
@@ -186,19 +186,19 @@ export function TemplatePreviewModal({
                   transformOrigin: "top center",
                   transition: "transform 0.1s ease-out",
                 }}
-                className="shadow-[0_12px_36px_rgba(0,0,0,0.08)] border border-[#E6E4E0] bg-white my-2"
+                className="shadow-[0_12px_36px_rgba(0,0,0,0.08)] border border-[#E6E4E0] bg-[#FFFFFF] my-2"
               >
                 <ResumeTemplateRenderer
                   data={personalizedResumeData}
                   templateId={template.id}
                   themeId={selectedTheme}
-                  isThumbnail={false}
+                  isThumbnail={true}
                 />
               </div>
             </div>
 
             {/* Sidebar Details Panel */}
-            <div className="w-full lg:w-[380px] bg-white border-t lg:border-t-0 lg:border-l border-[#E6E4E0] p-6 flex flex-col justify-between shrink-0 overflow-y-auto space-y-6">
+            <div className="w-full lg:w-[380px] bg-[#FFFFFF] border-t lg:border-t-0 lg:border-l border-[#E6E4E0] p-6 flex flex-col justify-between shrink-0 overflow-y-auto space-y-6">
               <div className="space-y-5">
                 <div>
                   <h3 className="text-sm font-bold text-[#181818] uppercase tracking-wider mb-1">
@@ -227,7 +227,7 @@ export function TemplatePreviewModal({
                         title={col.name}
                         style={{ backgroundColor: col.hex }}
                         className={`w-7 h-7 rounded-full transition-transform cursor-pointer border-2 ${
-                          selectedTheme === col.id ? "scale-120 border-white ring-2 ring-[#6941F5]" : "border-white hover:scale-110"
+                          selectedTheme === col.id ? "scale-120 border-white ring-2 ring-[#5F4A8B]" : "border-white hover:scale-110"
                         }`}
                       />
                     ))}
@@ -263,7 +263,7 @@ export function TemplatePreviewModal({
                   {template.recommendedFor && (
                     <div className="pt-2 border-t border-[#E6E4E0]">
                       <div className="text-[11px] font-semibold text-[#5F5F5F] mb-1">Best suited for:</div>
-                      <div className="text-xs text-[#181818] font-medium leading-relaxed bg-[#FAFAF8] p-2.5 rounded-lg border border-[#E6E4E0]">
+                      <div className="text-xs text-[#181818] font-medium leading-relaxed bg-[#FFFFFF] p-2.5 rounded-lg border border-[#E6E4E0]">
                         {template.recommendedFor}
                       </div>
                     </div>
@@ -271,7 +271,7 @@ export function TemplatePreviewModal({
                 </div>
 
                 {/* Data Integrity Standard */}
-                <div className="p-3.5 rounded-xl bg-[#E6ECF7]/35 border border-[#6941F5]/15 space-y-1.5 text-xs">
+                <div className="p-3.5 rounded-xl bg-[#E6ECF7]/35 border border-[#5F4A8B]/15 space-y-1.5 text-xs">
                   <div className="flex items-center gap-2 text-[#17143F] font-bold">
                     <CheckCircle2 size={14} />
                     <span>Real Live Rendered Resume</span>
@@ -289,7 +289,7 @@ export function TemplatePreviewModal({
                     onUseTemplate({ ...template, defaultTheme: selectedTheme });
                     onClose();
                   }}
-                  className="w-full py-2.5 px-4 rounded-[10px] text-xs sm:text-[13px] font-bold text-white bg-[#6941F5] hover:bg-[#171E3F] border-none shadow-sm cursor-pointer flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
+                  className="w-full py-2.5 px-4 rounded-[10px] text-xs sm:text-[13px] font-bold text-white bg-[#5F4A8B] hover:bg-[#171E3F] border-none shadow-sm cursor-pointer flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
                 >
                   <span>Use This Template</span>
                   <ArrowRight size={14} />

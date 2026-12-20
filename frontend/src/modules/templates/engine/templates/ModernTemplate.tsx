@@ -5,11 +5,12 @@ import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
   hasTraining, hasSummary, hasPublications, hasAwards,
-  hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge, PhotoAvatar
+  hasVolunteer, hasReferences, hasCustomSections, WatermarkBadge, PhotoAvatar,
+  UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function ModernTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function ModernTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "accent" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -38,6 +39,7 @@ export function ModernTemplate({ data, theme, font, spacing }: TemplateProps) {
           {info.email && <div>{info.email}</div>}
           <div>{info.phone} {info.location && `• ${info.location}`}</div>
           {info.linkedin && <div className="text-[#171717]">{info.linkedin}</div>}
+          {info.github && <div className="text-[#171717]">{info.github}</div>}
           {info.portfolio && <div className="font-semibold" style={{ color: theme.primary }}>{info.portfolio}</div>}
         </div>
       </header>
@@ -248,6 +250,27 @@ export function ModernTemplate({ data, theme, font, spacing }: TemplateProps) {
         </div>
 
       </div>
+
+      <UniversalExtraSections
+        data={data}
+        theme={theme}
+        renderedSections={[
+          "summary",
+          "experience",
+          "achievements",
+          "skills",
+          "education",
+          "training",
+          "languages",
+          "publications",
+          "awards",
+          "volunteer",
+          "customSections",
+          "references",
+        ]}
+        headingCase={headingCase}
+        dividerStyle={dividerStyle}
+      />
 
       <WatermarkBadge isPro={Boolean(data.preferences?.isPro)} />
     </div>

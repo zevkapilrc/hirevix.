@@ -17,7 +17,7 @@ function MatchBadge({ pct }: { pct: number }) {
   const color =
     pct >= 85 ? "#10B981" :
     pct >= 70 ? "#D97706" :
-    "#3D66A8";
+    "#5F4A8B";
   return (
     <div
       className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black font-mono shadow-xs"
@@ -63,7 +63,7 @@ const JobCard = React.memo(function JobCard({
   }, [job.postedDate]);
 
   return (
-    <div className="rounded-2xl overflow-hidden transition-all duration-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md flex flex-col justify-between h-full">
+    <div className="rounded-2xl overflow-hidden transition-all duration-200 bg-[#FFFFFF] border border-[#E6E1EC] shadow-sm hover:shadow-md flex flex-col justify-between h-full">
       <div className="p-5 space-y-3">
         {/* Header Row: REAL LOGO + TITLE + COUNTRY FLAG */}
         <div className="flex items-start justify-between gap-3">
@@ -74,12 +74,12 @@ const JobCard = React.memo(function JobCard({
                 src={job.companyLogo}
                 alt={job.company}
                 onError={() => setImgError(true)}
-                className="w-11 h-11 rounded-xl object-contain p-1 bg-white border border-slate-200 shadow-sm shrink-0"
+                className="w-11 h-11 rounded-xl object-contain p-1 bg-[#FFFFFF] border border-[#E6E1EC] shadow-sm shrink-0"
               />
             ) : (
               <div
                 className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white font-black text-sm shadow-sm"
-                style={{ background: "linear-gradient(135deg, #102844, #1B1535)" }}
+                style={{ background: "linear-gradient(135deg, #000000, #000000)" }}
               >
                 {job.company.slice(0, 2).toUpperCase()}
               </div>
@@ -87,13 +87,13 @@ const JobCard = React.memo(function JobCard({
 
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-tight truncate">
+                <h3 className="font-bold text-sm text-[#28252D] leading-tight truncate">
                   {job.title}
                 </h3>
               </div>
-              <div className="flex items-center gap-1.5 mt-1 text-xs text-slate-500 font-mono">
-                <Building2 size={12} className="text-slate-400" />
-                <span className="truncate font-bold text-slate-700 dark:text-slate-300">{job.company}</span>
+              <div className="flex items-center gap-1.5 mt-1 text-xs text-[#7E778B] font-mono">
+                <Building2 size={12} className="text-[#7E778B]" />
+                <span className="truncate font-bold text-[#575163]">{job.company}</span>
               </div>
             </div>
           </div>
@@ -105,22 +105,22 @@ const JobCard = React.memo(function JobCard({
         </div>
 
         {/* Country & Localized Salary Row */}
-        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500 pt-1">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#7E778B] pt-1">
           {job.countryFlag && (
-            <span className="px-2 py-0.5 rounded-md font-bold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 flex items-center gap-1">
+            <span className="px-2 py-0.5 rounded-md font-bold bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC] flex items-center gap-1">
               <span>{job.countryFlag}</span>
               <span>{job.country || job.location}</span>
             </span>
           )}
           {job.salaryDisplay && (
-            <span className="flex items-center gap-1 font-extrabold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">
+            <span className="flex items-center gap-1 font-extrabold text-[#287A55] bg-[#ECF5F0] border border-[#CBE3D6] px-2 py-0.5 rounded-md">
               <DollarSign size={10} /> {job.salaryDisplay}
             </span>
           )}
-          <span className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+          <span className="flex items-center gap-1 bg-[#FFFFFF] px-2 py-0.5 rounded-md">
             <Clock size={10} /> {postedDaysAgo}
           </span>
-          <span className="px-2 py-0.5 rounded-md font-bold uppercase text-[9px] bg-[#6941F5]/10 text-[#17143F] border border-[#6941F5]/20">
+          <span className="px-2 py-0.5 rounded-md font-bold uppercase text-[9px] bg-[#5F4A8B]/10 text-white border border-[#5F4A8B]/20">
             {job.type}
           </span>
         </div>
@@ -131,7 +131,7 @@ const JobCard = React.memo(function JobCard({
             {job.requiredSkills.slice(0, 5).map((skill) => (
               <span
                 key={skill}
-                className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC]"
               >
                 {skill}
               </span>
@@ -142,7 +142,7 @@ const JobCard = React.memo(function JobCard({
         {/* Description Toggle */}
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-1 text-xs font-mono font-bold text-slate-500 hover:text-[#6941F5] transition-colors cursor-pointer border-none bg-transparent p-0 pt-1"
+          className="flex items-center gap-1 text-xs font-mono font-bold text-[#7E778B] hover:text-[#5F4A8B] transition-colors cursor-pointer border-none bg-transparent p-0 pt-1"
         >
           <ChevronRight
             size={12}
@@ -162,7 +162,7 @@ const JobCard = React.memo(function JobCard({
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden pt-2"
             >
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-mono bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+              <p className="text-xs text-[#7E778B] leading-relaxed font-mono bg-[#FFFFFF] p-3 rounded-xl border border-[#E6E1EC]">
                 {job.description || "Detailed enterprise responsibilities and technical qualifications cataloged."}
               </p>
             </motion.div>
@@ -171,7 +171,7 @@ const JobCard = React.memo(function JobCard({
       </div>
 
       {/* Footer CTA */}
-      <div className="px-5 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 flex items-center justify-between">
+      <div className="px-5 py-3 border-t border-[#E6E1EC] bg-slate-50/60 flex items-center justify-between">
         <BookmarkButton
           isSaved={isSaved}
           onToggle={() => onSave(job)}
@@ -184,7 +184,7 @@ const JobCard = React.memo(function JobCard({
           href={(job as any).applyUrl || job.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#6941F5] hover:bg-[#1B1535] transition-all no-underline shadow-sm cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#49376F] transition-all no-underline shadow-sm cursor-pointer"
         >
           <ExternalLink size={12} />
           {(job as any).isDirectApply ? "Apply Directly" : "Apply Now"}
@@ -416,44 +416,44 @@ export function JobDiscovery() {
   return (
     <div className="space-y-6 my-4">
       {/* ── HEADER SEARCH & CONTROLS DECK ──────────────────────────────────── */}
-      <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-5">
+      <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl space-y-5">
         
         {/* Title & Count Badge */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6941F5]/10 text-[#17143F] dark:text-[#E7E3F5] text-xs font-bold uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5F4A8B]/10 text-white text-xs font-bold uppercase tracking-wider mb-1">
               <Layers size={14} />
               <span>Enterprise Global Job Engine</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#28252D] tracking-tight">
               Live Global Career Opportunities
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="px-4 py-2 rounded-full bg-[#6941F5] text-white font-black font-mono text-sm shadow-md">
+            <span className="px-4 py-2 rounded-full bg-[#5F4A8B] text-white font-black font-mono text-sm shadow-md">
               {loading ? "Searching..." : `${filteredJobs.length.toLocaleString()} Live Jobs Cataloged`}
             </span>
             <button
               onClick={fetchEnterpriseJobs}
               disabled={loading}
-              className="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-[#6941F5] border border-slate-200 dark:border-slate-700 cursor-pointer"
+              className="p-2.5 rounded-full bg-[#FFFFFF] text-[#575163] hover:text-[#5F4A8B] border border-[#E6E1EC] cursor-pointer"
               title="Refresh Feeds"
             >
-              <RefreshCw size={14} className={loading ? "animate-spin text-[#17143F]" : ""} />
+              <RefreshCw size={14} className={loading ? "animate-spin text-[#28252D]" : ""} />
             </button>
           </div>
         </div>
 
         {/* Search Bar */}
         <div className="relative">
-          <Search size={18} className="absolute left-4 top-3.5 text-slate-400" />
+          <Search size={18} className="absolute left-4 top-3.5 text-[#7E778B]" />
           <input
             type="text"
             placeholder="Search across 1,000+ jobs by title, tech stack (Python, React, AWS), company, or city..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[#6941F5]"
+            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-sm font-mono text-[#28252D] outline-none focus:border-[#5F4A8B]"
           />
         </div>
 
@@ -464,7 +464,7 @@ export function JobDiscovery() {
           <select
             value={countryFilter}
             onChange={(e) => setCountryFilter(e.target.value)}
-            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-bold outline-none cursor-pointer"
+            className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-bold outline-none cursor-pointer"
           >
             <option value="all">Country: All Countries</option>
             <option value="United States">🇺🇸 United States</option>
@@ -481,7 +481,7 @@ export function JobDiscovery() {
           <select
             value={roleCategory}
             onChange={(e) => setRoleCategory(e.target.value)}
-            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-bold outline-none cursor-pointer"
+            className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-bold outline-none cursor-pointer"
           >
             <option value="all">Role: All Roles</option>
             <option value="AI">Role: AI & Machine Learning</option>
@@ -499,7 +499,7 @@ export function JobDiscovery() {
           <select
             value={workplaceType}
             onChange={(e) => setWorkplaceType(e.target.value)}
-            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-bold outline-none cursor-pointer"
+            className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-bold outline-none cursor-pointer"
           >
             <option value="all">Workplace: All Types</option>
             <option value="Remote">Workplace: Remote First</option>
@@ -511,7 +511,7 @@ export function JobDiscovery() {
           <select
             value={minSalary}
             onChange={(e) => setMinSalary(Number(e.target.value))}
-            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-bold outline-none cursor-pointer"
+            className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-bold outline-none cursor-pointer"
           >
             <option value={0}>Salary: Any Compensation</option>
             <option value={100000}>Salary: $100k+ / yr</option>
@@ -524,7 +524,7 @@ export function JobDiscovery() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-bold outline-none cursor-pointer"
+            className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-bold outline-none cursor-pointer"
           >
             <option value="match">Sort: Highest Match %</option>
             <option value="newest">Sort: Newest First</option>
@@ -543,7 +543,7 @@ export function JobDiscovery() {
               setMinSalary(0);
               setSortBy("match");
             }}
-            className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-[#6941F5] font-bold border border-slate-200 dark:border-slate-700 cursor-pointer text-center"
+            className="p-2.5 rounded-xl bg-[#FFFFFF] text-[#575163] hover:text-[#5F4A8B] font-bold border border-[#E6E1EC] cursor-pointer text-center"
           >
             Reset Filters
           </button>
@@ -557,15 +557,15 @@ export function JobDiscovery() {
           {[...Array(6)].map((_, i) => (
             <div
               key={i}
-              className="h-64 rounded-3xl bg-slate-100 dark:bg-slate-800/60 animate-pulse border border-slate-200 dark:border-slate-800"
+              className="h-64 rounded-3xl bg-[#FFFFFF] animate-pulse border border-[#E6E1EC]"
             />
           ))}
         </div>
       ) : filteredJobs.length === 0 ? (
-        <div className="p-16 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4">
-          <Briefcase size={40} className="text-slate-400 mx-auto" />
-          <h3 className="text-lg font-black text-slate-900 dark:text-white">No Matching Jobs Found</h3>
-          <p className="text-xs text-slate-500 font-mono max-w-md mx-auto">
+        <div className="p-16 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] text-center space-y-4">
+          <Briefcase size={40} className="text-[#7E778B] mx-auto" />
+          <h3 className="text-lg font-black text-[#28252D]">No Matching Jobs Found</h3>
+          <p className="text-xs text-[#7E778B] font-mono max-w-md mx-auto">
             Try adjusting your search criteria or resetting filters to browse all 1,000+ live listings.
           </p>
           <button
@@ -576,7 +576,7 @@ export function JobDiscovery() {
               setCountryFilter("all");
               setMinSalary(0);
             }}
-            className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#6941F5] hover:bg-[#1B1535] cursor-pointer border-none shadow-md transition-all"
+            className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#49376F] cursor-pointer border-none shadow-md transition-all"
           >
             Reset All Search Filters
           </button>
@@ -608,11 +608,11 @@ export function JobDiscovery() {
           </AnimatePresence>
 
           {/* ── PAGINATION CONTROL DECK (FADING WINDOWED SLIDER) ─────────────── */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+          <div className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
             
-            <div className="text-slate-500">
-              Page <strong className="text-slate-900 dark:text-white">{currentPage}</strong> of{" "}
-              <strong className="text-[#17143F]">{totalPages}</strong> ({filteredJobs.length.toLocaleString()} Total Jobs)
+            <div className="text-[#7E778B]">
+              Page <strong className="text-[#28252D]">{currentPage}</strong> of{" "}
+              <strong className="text-[#28252D]">{totalPages}</strong> ({filteredJobs.length.toLocaleString()} Total Jobs)
             </div>
 
             {/* Dynamic Sliding Page Window Buttons */}
@@ -622,8 +622,8 @@ export function JobDiscovery() {
                 disabled={currentPage === 1}
                 className={`px-4 py-2 rounded-full font-bold transition-all flex items-center gap-1.5 border cursor-pointer ${
                   currentPage === 1
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 cursor-not-allowed"
-                    : "bg-slate-900 text-white border-slate-900 hover:bg-[#6941F5] shadow-md"
+                    ? "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] cursor-not-allowed"
+                    : "bg-[#5F4A8B] text-white border-[#5F4A8B] hover:bg-[#392A59] shadow-md"
                 }`}
               >
                 <ArrowLeft size={13} />
@@ -647,8 +647,8 @@ export function JobDiscovery() {
                         }}
                         className={`w-9 h-9 rounded-full font-extrabold text-xs transition-all border cursor-pointer ${
                           active
-                            ? "bg-[#6941F5] text-white border-[#6941F5] shadow-md scale-105"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200"
+                            ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-md scale-105"
+                            : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#E6E1EC]"
                         }`}
                       >
                         {pNum}
@@ -663,8 +663,8 @@ export function JobDiscovery() {
                 disabled={currentPage === totalPages}
                 className={`px-5 py-2 rounded-full font-bold transition-all flex items-center gap-1.5 border cursor-pointer ${
                   currentPage === totalPages
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 cursor-not-allowed"
-                    : "bg-[#6941F5] text-white border-[#6941F5] hover:bg-[#1B1535] shadow-md"
+                    ? "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] cursor-not-allowed"
+                    : "bg-[#5F4A8B] text-white border-[#5F4A8B] hover:bg-[#49376F] shadow-md"
                 }`}
               >
                 <span>Next Page</span>

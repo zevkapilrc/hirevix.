@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter, usePathname } from "next/navigation";
@@ -138,16 +138,16 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const groups = Array.from(new Set(filtered.map((c) => c.group)));
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-50 text-slate-800">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#FFFFFF] text-[#575163]">
       {/* Sidebar */}
       <WorkspaceSidebar />
 
       {/* Main shell area */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden relative">
         {/* Workspace Top Header Bar */}
-        <header className="h-[64px] bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between shrink-0 z-30 shadow-2xs">
+        <header className="h-[64px] bg-[#FFFFFF]/95  border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between shrink-0 z-30 shadow-2xs">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium overflow-hidden">
+          <div className="flex items-center gap-1.5 text-xs text-[#7E778B] font-medium overflow-hidden">
             <span
               onClick={() => router.push("/dashboard")}
               className="hover:text-navy-900 transition-colors cursor-pointer shrink-0 font-medium"
@@ -156,12 +156,12 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </span>
             {segments.map((seg, i) => (
               <React.Fragment key={seg.raw}>
-                <ChevronRight size={12} className="text-slate-300 shrink-0" />
+                <ChevronRight size={12} className="text-[#575163] shrink-0" />
                 <span
                   onClick={() => i < segments.length - 1 && router.push(seg.href)}
                   className={`truncate ${
                     i === segments.length - 1
-                      ? "text-slate-900 font-bold"
+                      ? "text-[#28252D] font-bold"
                       : "hover:text-navy-900 transition-colors cursor-pointer"
                   }`}
                 >
@@ -177,7 +177,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             <div className="relative">
               <button
                 onClick={() => setNotifOpen((v) => !v)}
-                className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer relative"
+                className="w-8 h-8 rounded-xl bg-[#FFFFFF] border border-slate-200/80 flex items-center justify-center text-[#7E778B] hover:text-[#28252D] hover:bg-slate-200/70 transition-colors cursor-pointer relative"
                 aria-label="Notifications"
               >
                 <Bell size={14} />
@@ -191,11 +191,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.97 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-10 right-0 w-80 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50 text-left"
+                    className="absolute top-10 right-0 w-80 bg-[#FFFFFF] border border-[#E6E1EC] rounded-2xl shadow-xl overflow-hidden z-50 text-left"
                   >
-                    <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900">Notifications</span>
-                      <button onClick={() => setNotifOpen(false)} className="cursor-pointer text-slate-400 hover:text-slate-600 border-none bg-transparent p-0">
+                    <div className="px-4 py-3 border-b border-[#E6E1EC] flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#28252D]">Notifications</span>
+                      <button onClick={() => setNotifOpen(false)} className="cursor-pointer text-[#7E778B] hover:text-[#7E778B] border-none bg-transparent p-0">
                         <X size={13} />
                       </button>
                     </div>
@@ -205,11 +205,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                       { icon: "🏆", text: "Interview streak: 5 days continuous!", time: "3h ago" },
                       { icon: "📚", text: "System design module recommended", time: "1d ago" },
                     ].map((n, i) => (
-                      <div key={i} className="px-4 py-3 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer border-b border-slate-100 last:border-0">
+                      <div key={i} className="px-4 py-3 flex items-start gap-3 hover:bg-[#FFFFFF] transition-colors cursor-pointer border-b border-[#E6E1EC] last:border-0">
                         <span className="text-base leading-none mt-0.5">{n.icon}</span>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs text-slate-800 leading-snug font-medium m-0">{n.text}</p>
-                          <p className="text-[10px] text-slate-400 mt-1 font-mono m-0">{n.time}</p>
+                          <p className="text-xs text-[#575163] leading-snug font-medium m-0">{n.text}</p>
+                          <p className="text-[10px] text-[#7E778B] mt-1 font-mono m-0">{n.time}</p>
                         </div>
                       </div>
                     ))}
@@ -221,7 +221,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Content Area */}
-        <main ref={mainRef} className="flex-1 overflow-y-auto pb-[88px] relative z-10 bg-slate-50">
+        <main ref={mainRef} className="flex-1 overflow-y-auto pb-[88px] relative z-10 bg-[#FFFFFF]">
           <div className="w-full h-full">{children}</div>
         </main>
 
@@ -237,7 +237,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setCmdOpen(false)}
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-start justify-center pt-[12vh]"
+            className="fixed inset-0 bg-[#28252D]/40  z-[60] flex items-start justify-center pt-[12vh]"
           >
             <motion.div
               initial={{ opacity: 0, y: -16, scale: 0.97 }}
@@ -245,25 +245,25 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               exit={{ opacity: 0, y: -8, scale: 0.97 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[580px] bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden text-left"
+              className="w-full max-w-[580px] bg-[#FFFFFF] border border-[#E6E1EC] rounded-3xl shadow-2xl overflow-hidden text-left"
             >
               {/* Input */}
-              <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3">
-                <Search size={16} className="text-slate-400 shrink-0" />
+              <div className="px-5 py-4 border-b border-[#E6E1EC] flex items-center gap-3">
+                <Search size={16} className="text-[#7E778B] shrink-0" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search jobs, skills, tools, actions..."
-                  className="flex-1 bg-transparent text-sm text-slate-900 outline-none border-none placeholder:text-slate-400 font-medium"
+                  className="flex-1 bg-transparent text-sm text-[#28252D] outline-none border-none placeholder:text-[#7E778B] font-medium"
                 />
                 {query && (
-                  <button onClick={() => setQuery("")} className="text-slate-400 hover:text-slate-600 transition-colors cursor-pointer border-none bg-transparent p-0">
+                  <button onClick={() => setQuery("")} className="text-[#7E778B] hover:text-[#7E778B] transition-colors cursor-pointer border-none bg-transparent p-0">
                     <X size={14} />
                   </button>
                 )}
-                <kbd className="text-[10px] font-mono text-slate-400 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded shrink-0">
+                <kbd className="text-[10px] font-mono text-[#7E778B] bg-[#FFFFFF] border border-[#E6E1EC] px-1.5 py-0.5 rounded shrink-0">
                   ESC
                 </kbd>
               </div>
@@ -272,7 +272,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               <div className="max-h-[380px] overflow-y-auto p-2.5">
                 {groups.map((group) => (
                   <div key={group} className="mb-2">
-                    <div className="px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-slate-400">
+                    <div className="px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#7E778B]">
                       {group}
                     </div>
                     {filtered
@@ -285,21 +285,21 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                             onClick={() => go(cmd.href)}
                             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-navy-50/70 text-left transition-all cursor-pointer border-none bg-transparent group"
                           >
-                            <div className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:bg-navy-900 group-hover:border-navy-900 transition-all">
-                              <Icon size={14} className="text-slate-600 group-hover:text-white transition-colors" />
+                            <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:bg-navy-900 group-hover:border-navy-900 transition-all">
+                              <Icon size={14} className="text-[#7E778B] group-hover:text-white transition-colors" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="text-[13px] font-semibold text-slate-800 group-hover:text-navy-900 transition-colors truncate">
+                              <div className="text-[13px] font-semibold text-[#575163] group-hover:text-navy-900 transition-colors truncate">
                                 {cmd.label}
                               </div>
-                              <div className="text-[11px] text-slate-500 truncate">{cmd.sub}</div>
+                              <div className="text-[11px] text-[#7E778B] truncate">{cmd.sub}</div>
                             </div>
                             {cmd.shortcut ? (
-                              <span className="text-[10px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
+                              <span className="text-[10px] font-mono text-[#7E778B] bg-[#FFFFFF] px-1.5 py-0.5 rounded shrink-0">
                                 {cmd.shortcut}
                               </span>
                             ) : (
-                              <ArrowRight size={13} className="text-slate-300 group-hover:text-navy-900 transition-colors shrink-0" />
+                              <ArrowRight size={13} className="text-[#575163] group-hover:text-navy-900 transition-colors shrink-0" />
                             )}
                           </button>
                         );
@@ -307,20 +307,20 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                   </div>
                 ))}
                 {filtered.length === 0 && (
-                  <div className="px-4 py-8 text-center text-xs text-slate-400">
+                  <div className="px-4 py-8 text-center text-xs text-[#7E778B]">
                     No results for &ldquo;{query}&rdquo;
                   </div>
                 )}
               </div>
 
               {/* Footer */}
-              <div className="px-5 py-3 border-t border-slate-100 flex items-center gap-4 text-[10px] text-slate-400 font-mono bg-slate-50/50">
+              <div className="px-5 py-3 border-t border-[#E6E1EC] flex items-center gap-4 text-[10px] text-[#7E778B] font-mono bg-slate-50/50">
                 <span>↑↓ Navigate</span>
                 <span>↵ Open</span>
                 <span>ESC Close</span>
                 <div className="ml-auto flex items-center gap-1 text-navy-900 font-semibold">
                   <Sparkles size={11} />
-                  <span>Hyrevix OS</span>
+                  <span>Hirevix. OS</span>
                 </div>
               </div>
             </motion.div>

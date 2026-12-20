@@ -38,59 +38,35 @@ export function ResumeReportPersistentNav({
   onSelectSection,
   onOpenBuilder,
 }: ResumeReportPersistentNavProps) {
-  const radius = 42;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (overallScore / 100) * circumference;
-
-  const scoreColor =
-    overallScore >= 80 ? "#10B981" : overallScore >= 60 ? "#F59E0B" : "#EF4444";
-  const textColor =
-    overallScore >= 80 ? "text-emerald-600" : overallScore >= 60 ? "text-amber-600" : "text-red-600";
+  const badgeTone =
+    overallScore >= 80
+      ? "bg-tint-mint text-[#287A55] border-[#CBE3D6]"
+      : overallScore >= 60
+      ? "bg-tint-amber text-[#5F4A8B] border-[#E6E1EC]/35"
+      : "bg-tint-rose text-[#B74747] border-[#F2D2D2]/50";
 
   return (
     <aside
       aria-label="Report Quick Navigation"
-      className="hidden xl:flex flex-col w-72 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] bg-white rounded-2xl border border-[#E9E2FF] shadow-xs p-5 select-none overflow-y-auto space-y-6"
+      className="hidden xl:flex flex-col w-64 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] bg-surface rounded-[20px] border border-line shadow-level-1 p-5 select-none overflow-y-auto space-y-5"
     >
-      {/* ── 1. Circular Radial Gauge ── */}
-      <div className="flex flex-col items-center text-center space-y-3">
-        <div className="relative w-28 h-28 flex items-center justify-center">
-          <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
-            <circle
-              cx="50"
-              cy="50"
-              r={radius}
-              stroke="#F0ECFF"
-              strokeWidth="8"
-              fill="none"
-            />
-            <circle
-              cx="50"
-              cy="50"
-              r={radius}
-              stroke={scoreColor}
-              strokeWidth="8"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
-              strokeLinecap="round"
-              fill="none"
-              className="transition-all duration-700 ease-out"
-            />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`text-3xl font-black ${textColor} tabular-nums`}>
-              {overallScore}
-            </span>
-            <span className="text-[10px] uppercase font-bold text-[#51607A]">out of 100</span>
-          </div>
+      {/* ── 1. Compact Telemetry Header (Single Ring stays on Hero) ── */}
+      <div className="p-3.5 rounded-[14px] bg-subtle border border-line space-y-2.5 text-left">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10.5px] font-mono uppercase tracking-wider text-ink-500 font-semibold">
+            Report Summary
+          </span>
+          <span className="font-display font-bold text-lg text-ink-950 tabular-nums">
+            {overallScore}/100
+          </span>
         </div>
 
         <div>
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#6941F5]" />
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeTone}`}>
+            <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>{verdict}</span>
           </span>
-          <p className="text-[11px] text-[#51607A] mt-1.5 leading-snug">
+          <p className="text-[11px] text-[#575163] mt-1.5 leading-snug">
             {overallScore >= 80
               ? "Strong baseline. Recommended for top-tier enterprise ATS systems."
               : "Actionable improvements found. Fix weak bullets & format gaps below."}
@@ -99,8 +75,8 @@ export function ResumeReportPersistentNav({
       </div>
 
       {/* ── 2. Category Completion Checkmarks ── */}
-      <div className="space-y-1.5 pt-4 border-t border-[#E9E2FF]">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[#51607A] px-2 block mb-2">
+      <div className="space-y-1.5 pt-4 border-t border-[#E6E1EC]">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#575163] px-2 block mb-2">
           Core Audit Pillars
         </span>
         {items.map((item) => {
@@ -112,8 +88,8 @@ export function ResumeReportPersistentNav({
               onClick={() => onSelectSection(item.id)}
               className={`w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border text-left ${
                 isSelected
-                  ? "bg-[#F0ECFF] text-[#6941F5] border-[#6941F5]/30 shadow-2xs"
-                  : "bg-white text-[#17143F] border-transparent hover:bg-[#FAF8FF]"
+                  ? "bg-[#E8DFF0] text-[#5F4A8B] border-[#5F4A8B]/30 shadow-2xs"
+                  : "bg-[#FFFFFF] text-[#28252D] border-transparent hover:bg-[#F7F5F2]"
               }`}
             >
               <div className="flex items-center gap-2 truncate">
@@ -122,13 +98,13 @@ export function ResumeReportPersistentNav({
                 ) : item.status === "warn" ? (
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 ) : (
-                  <span className="w-3.5 h-3.5 rounded-full border border-gray-300 shrink-0" />
+                  <span className="w-3.5 h-3.5 rounded-full border border-[#E6E1EC] shrink-0" />
                 )}
                 <span className="truncate">{item.label}</span>
               </div>
 
               {item.score !== undefined && (
-                <span className="text-[11px] font-mono font-bold text-[#51607A]">
+                <span className="text-[11px] font-mono font-bold text-[#575163]">
                   {item.score}%
                 </span>
               )}
@@ -138,22 +114,22 @@ export function ResumeReportPersistentNav({
       </div>
 
       {/* ── 3. Quick Jump Anchors ── */}
-      <div className="space-y-1 pt-4 border-t border-[#E9E2FF] text-xs">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[#51607A] px-2 block mb-1">
+      <div className="space-y-1 pt-4 border-t border-[#E6E1EC] text-xs">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#575163] px-2 block mb-1">
           Interactive Modules
         </span>
         <button
           type="button"
           onClick={() => onSelectSection("diff-view")}
-          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer border-none bg-transparent"
+          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer border-none bg-transparent"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#6941F5]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#5F4A8B]" />
           <span>Original vs Optimized</span>
         </button>
         <button
           type="button"
           onClick={() => onSelectSection("repetition")}
-          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer border-none bg-transparent"
+          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer border-none bg-transparent"
         >
           <RotateCcw className="w-3.5 h-3.5 text-amber-500" />
           <span>Repetition Analyzer</span>
@@ -161,7 +137,7 @@ export function ResumeReportPersistentNav({
         <button
           type="button"
           onClick={() => onSelectSection("recommended-templates")}
-          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer border-none bg-transparent"
+          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer border-none bg-transparent"
         >
           <LayoutTemplate className="w-3.5 h-3.5 text-blue-500" />
           <span>Recommended Templates</span>
@@ -169,7 +145,7 @@ export function ResumeReportPersistentNav({
         <button
           type="button"
           onClick={() => onSelectSection("tailor-jd")}
-          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] cursor-pointer border-none bg-transparent"
+          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer border-none bg-transparent"
         >
           <Target className="w-3.5 h-3.5 text-emerald-500" />
           <span>Job Description Match</span>
@@ -177,11 +153,11 @@ export function ResumeReportPersistentNav({
       </div>
 
       {/* ── 4. Primary CTA: Edit in Studio ── */}
-      <div className="pt-4 border-t border-[#E9E2FF]">
+      <div className="pt-4 border-t border-[#E6E1EC]">
         <button
           type="button"
           onClick={onOpenBuilder}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer border-none"
+          className="w-full py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer border-none"
         >
           <span>Edit & Fix in Studio</span>
           <ArrowRight className="w-3.5 h-3.5" />

@@ -1,10 +1,10 @@
-import { TemplateMarketplaceItem, CuratedCollection } from "./types";
+﻿import { TemplateMarketplaceItem, CuratedCollection } from "./types";
 
 export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
-  // 01. HYREVIX EXECUTIVE
+  // 01. Hirevix. EXECUTIVE
   {
     id: "elegant",
-    name: "Hyrevix Executive",
+    name: "Hirevix. Executive",
     familyId: "hirevix-executive",
     category: "executive",
     categoryLabel: "Executive",
@@ -22,18 +22,18 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Senior Executives, Strategy Directors, Management Consultants",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
-      { id: "slate", name: "Slate", hex: "#334155" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "navy", name: "Navy", hex: "#000000" },
+      { id: "slate", name: "Slate", hex: "#242124" },
       { id: "charcoal", name: "Charcoal", hex: "#262626" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 02. HYREVIX CLASSIC
+  // 02. Hirevix. CLASSIC
   {
     id: "classic",
-    name: "Hyrevix Classic",
+    name: "Hirevix. Classic",
     familyId: "hirevix-classic",
     category: "minimal",
     categoryLabel: "Minimal",
@@ -52,16 +52,16 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     defaultTheme: "charcoal",
     supportedThemes: [
       { id: "charcoal", name: "Charcoal", hex: "#262626" },
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "navy", name: "Navy", hex: "#000000" },
     ],
     accentColor: "#262626",
   },
 
-  // 03. HYREVIX ATS PRO
+  // 03. Hirevix. ATS PRO
   {
     id: "single-column",
-    name: "Hyrevix ATS Pro",
+    name: "Hirevix. ATS Pro",
     familyId: "hirevix-ats-pro",
     category: "ats-friendly",
     categoryLabel: "ATS-Friendly",
@@ -79,17 +79,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Software Engineers, Financial Analysts, Operations Leads, New Graduates",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "navy", name: "Navy", hex: "#000000" },
       { id: "emerald", name: "Emerald", hex: "#0F766E" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 04. HYREVIX MODERN
+  // 04. Hirevix. MODERN
   {
     id: "modern",
-    name: "Hyrevix Modern",
+    name: "Hirevix. Modern",
     familyId: "hirevix-modern",
     category: "modern",
     categoryLabel: "Modern",
@@ -107,17 +107,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Product Managers, Engineering Managers, Senior Systems Architects",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "royal-blue", name: "Royal Blue", hex: "#1D4ED8" },
-      { id: "slate", name: "Slate", hex: "#334155" },
+      { id: "slate", name: "Slate", hex: "#242124" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 05. HYREVIX LEADERSHIP
+  // 05. Hirevix. LEADERSHIP
   {
     id: "crest",
-    name: "Hyrevix Leadership",
+    name: "Hirevix. Leadership",
     familyId: "hirevix-leadership",
     category: "executive",
     categoryLabel: "Executive",
@@ -135,17 +135,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "C-Suite, Managing Directors, Board Advisors, Senior Partners",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "charcoal", name: "Charcoal", hex: "#262626" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "navy", name: "Navy", hex: "#000000" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 06. HYREVIX TECH SPECIALIST
+  // 06. Hirevix. TECH SPECIALIST
   {
     id: "high-performer",
-    name: "Hyrevix Tech Specialist",
+    name: "Hirevix. Tech Specialist",
     familyId: "hirevix-tech",
     category: "tech",
     categoryLabel: "Tech",
@@ -163,17 +163,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Staff Engineers, AI Researchers, Systems Architects, Growth Leads",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "teal", name: "Teal", hex: "#0F766E" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "navy", name: "Navy", hex: "#000000" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 07. HYREVIX CREATIVE
+  // 07. Hirevix. CREATIVE
   {
     id: "creative",
-    name: "Hyrevix Creative",
+    name: "Hirevix. Creative",
     familyId: "hirevix-creative",
     category: "creative",
     categoryLabel: "Creative",
@@ -190,17 +190,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Product Designers, UI/UX Technologists, Creative Directors, Founders",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "orange", name: "Orange", hex: "#C2410C" },
       { id: "purple", name: "Purple", hex: "#6B21A8" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 08. HYREVIX SIDEBAR
+  // 08. Hirevix. SIDEBAR
   {
     id: "polished",
-    name: "Hyrevix Sidebar",
+    name: "Hirevix. Sidebar",
     familyId: "hirevix-sidebar",
     category: "modern",
     categoryLabel: "Modern",
@@ -217,17 +217,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Product Managers, Technical Leads, Marketing Strategists",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
-      { id: "slate", name: "Slate", hex: "#334155" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "navy", name: "Navy", hex: "#000000" },
+      { id: "slate", name: "Slate", hex: "#242124" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 09. HYREVIX ACADEMIC
+  // 09. Hirevix. ACADEMIC
   {
     id: "ivy-league",
-    name: "Hyrevix Academic",
+    name: "Hirevix. Academic",
     familyId: "hirevix-academic",
     category: "academic",
     categoryLabel: "Academic",
@@ -245,16 +245,16 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     defaultTheme: "charcoal",
     supportedThemes: [
       { id: "charcoal", name: "Charcoal", hex: "#262626" },
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "navy", name: "Navy", hex: "#000000" },
     ],
     accentColor: "#262626",
   },
 
-  // 10. HYREVIX COMPACT
+  // 10. Hirevix. COMPACT
   {
     id: "imprint",
-    name: "Hyrevix Compact",
+    name: "Hirevix. Compact",
     familyId: "hirevix-compact",
     category: "minimal",
     categoryLabel: "Minimal",
@@ -271,17 +271,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Quantitative Developers, Senior Consultants, Program Managers",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "slate", name: "Slate", hex: "#334155" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "slate", name: "Slate", hex: "#242124" },
+      { id: "navy", name: "Navy", hex: "#000000" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 11. HYREVIX TWO-COLUMN
+  // 11. Hirevix. TWO-COLUMN
   {
     id: "double-column",
-    name: "Hyrevix Two-Column",
+    name: "Hirevix. Two-Column",
     familyId: "hirevix-two-column",
     category: "professional",
     categoryLabel: "Professional",
@@ -298,17 +298,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Consulting Leads, Technical Project Managers, Software Architects",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "royal-blue", name: "Royal Blue", hex: "#1D4ED8" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "navy", name: "Navy", hex: "#000000" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 12. HYREVIX TIMELINE
+  // 12. Hirevix. TIMELINE
   {
     id: "timeline",
-    name: "Hyrevix Timeline",
+    name: "Hirevix. Timeline",
     familyId: "hirevix-timeline",
     category: "modern",
     categoryLabel: "Modern",
@@ -325,17 +325,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "High-Growth Engineers, Fast-Track Managers, Product Builders",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "teal", name: "Teal", hex: "#0F766E" },
-      { id: "slate", name: "Slate", hex: "#334155" },
+      { id: "slate", name: "Slate", hex: "#242124" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 13. HYREVIX GRADUATE
+  // 13. Hirevix. GRADUATE
   {
     id: "single-column",
-    name: "Hyrevix Graduate",
+    name: "Hirevix. Graduate",
     familyId: "hirevix-graduate",
     category: "student",
     categoryLabel: "Student & Entry",
@@ -352,17 +352,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Recent University Graduates, College Interns, Entry-Level Candidates",
     defaultTheme: "navy",
     supportedThemes: [
-      { id: "navy", name: "Navy", hex: "#0F172A" },
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "navy", name: "Navy", hex: "#000000" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "royal-blue", name: "Royal Blue", hex: "#1D4ED8" },
     ],
-    accentColor: "#0F172A",
+    accentColor: "#000000",
   },
 
-  // 14. HYREVIX CONTEMPORARY
+  // 14. Hirevix. CONTEMPORARY
   {
     id: "contemporary",
-    name: "Hyrevix Contemporary",
+    name: "Hirevix. Contemporary",
     familyId: "hirevix-contemporary",
     category: "creative",
     categoryLabel: "Creative",
@@ -379,17 +379,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Brand Marketers, Growth Leads, Design Technologists",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
       { id: "orange", name: "Orange", hex: "#C2410C" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "navy", name: "Navy", hex: "#000000" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 15. HYREVIX RECRUITER
+  // 15. Hirevix. RECRUITER
   {
     id: "stylish",
-    name: "Hyrevix Recruiter",
+    name: "Hirevix. Recruiter",
     familyId: "hirevix-stylish",
     category: "professional",
     categoryLabel: "Professional",
@@ -406,17 +406,17 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Solutions Architects, Operations Leads, Healthcare Administrators",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "slate", name: "Slate", hex: "#334155" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "slate", name: "Slate", hex: "#242124" },
       { id: "charcoal", name: "Charcoal", hex: "#262626" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 
-  // 16. HYREVIX BRAND
+  // 16. Hirevix. BRAND
   {
     id: "timeline-logos",
-    name: "Hyrevix Pedigree",
+    name: "Hirevix. Pedigree",
     familyId: "hirevix-logos",
     category: "executive",
     categoryLabel: "Executive",
@@ -433,11 +433,11 @@ export const MARKETPLACE_TEMPLATES: TemplateMarketplaceItem[] = [
     recommendedFor: "Big Tech Engineers, Tier-1 Strategy Alumni, Senior Bankers",
     defaultTheme: "burgundy",
     supportedThemes: [
-      { id: "burgundy", name: "Burgundy", hex: "#102844" },
-      { id: "navy", name: "Navy", hex: "#0F172A" },
+      { id: "burgundy", name: "Burgundy", hex: "#000000" },
+      { id: "navy", name: "Navy", hex: "#000000" },
       { id: "royal-blue", name: "Royal Blue", hex: "#1D4ED8" },
     ],
-    accentColor: "#102844",
+    accentColor: "#000000",
   },
 ];
 

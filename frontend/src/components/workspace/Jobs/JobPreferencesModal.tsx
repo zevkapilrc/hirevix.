@@ -66,28 +66,28 @@ export function JobPreferencesModal({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1B1535]/60 backdrop-blur-md overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#000000]/60  overflow-y-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 15 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-xl bg-[#FFFCF7] rounded-3xl border border-[#E7E3F5] shadow-2xl overflow-hidden text-[#1B1535] my-auto"
+          className="relative w-full max-w-xl bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] shadow-2xl overflow-hidden text-[#28252D] my-auto"
         >
           {/* Header */}
-          <div className="px-6 py-5 border-b border-[#E7E3F5] bg-[#EEE9E0]/40 flex items-center justify-between">
+          <div className="px-6 py-5 border-b border-[#E6E1EC] bg-[#F7F5F2]/40 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#120D2B]/10 text-[#120D2B] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-[#000000]/10 text-[#28252D] flex items-center justify-center font-bold">
                 <SlidersHorizontal size={16} />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#1B1535]">Job Calibration Preferences</h3>
-                <p className="text-xs text-[#6B6585]">Tune your opportunity matching parameters</p>
+                <h3 className="text-base font-bold text-[#28252D]">Job Calibration Preferences</h3>
+                <p className="text-xs text-[#7E778B]">Tune your opportunity matching parameters</p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#6B6585] hover:text-[#1B1535] hover:bg-[#EEE9E0] transition"
+              className="p-1.5 rounded-lg text-[#7E778B] hover:text-[#28252D] hover:bg-[#F7F5F2] transition"
             >
               <X size={18} />
             </button>
@@ -97,7 +97,7 @@ export function JobPreferencesModal({
           <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-xs">
             {/* Target Role */}
             <div>
-              <label className="font-bold text-[#1B1535] block mb-1.5 uppercase tracking-wider text-[11px]">
+              <label className="font-bold text-[#28252D] block mb-1.5 uppercase tracking-wider text-[11px]">
                 Target Opportunity Role
               </label>
               <input
@@ -105,13 +105,13 @@ export function JobPreferencesModal({
                 value={targetRole}
                 onChange={(e) => setTargetRole(e.target.value)}
                 placeholder="e.g. AI Engineer, Full Stack Developer, Data Scientist..."
-                className="w-full p-2.5 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] text-[#1B1535] outline-none focus:border-[#120D2B] font-medium"
+                className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] outline-none focus:border-[#000000] font-medium"
               />
             </div>
 
             {/* Preferred Locations (Multi-select) */}
             <div>
-              <label className="font-bold text-[#1B1535] block mb-1.5 uppercase tracking-wider text-[11px]">
+              <label className="font-bold text-[#28252D] block mb-1.5 uppercase tracking-wider text-[11px]">
                 Preferred Work Locations
               </label>
               <div className="flex flex-wrap gap-2">
@@ -124,8 +124,8 @@ export function JobPreferencesModal({
                       onClick={() => toggleLocation(city)}
                       className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                         isSelected
-                          ? "bg-[#120D2B] text-[#FFFCF7] border-[#120D2B]"
-                          : "bg-[#FFFCF7] text-[#1B1535] border-[#E7E3F5] hover:bg-[#EEE9E0]"
+                          ? "bg-[#5F4A8B] text-white border-[#000000]"
+                          : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:bg-[#F7F5F2]"
                       }`}
                     >
                       {isSelected && <Check size={12} />}
@@ -138,7 +138,7 @@ export function JobPreferencesModal({
 
             {/* Work Modes */}
             <div>
-              <label className="font-bold text-[#1B1535] block mb-1.5 uppercase tracking-wider text-[11px]">
+              <label className="font-bold text-[#28252D] block mb-1.5 uppercase tracking-wider text-[11px]">
                 Work Mode Flexibility
               </label>
               <div className="flex flex-wrap gap-2">
@@ -151,8 +151,8 @@ export function JobPreferencesModal({
                       onClick={() => toggleWorkMode(mode)}
                       className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                         isSelected
-                          ? "bg-[#120D2B] text-[#FFFCF7] border-[#120D2B]"
-                          : "bg-[#FFFCF7] text-[#1B1535] border-[#E7E3F5] hover:bg-[#EEE9E0]"
+                          ? "bg-[#5F4A8B] text-white border-[#000000]"
+                          : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] hover:bg-[#F7F5F2]"
                       }`}
                     >
                       {isSelected && <Check size={12} />}
@@ -165,13 +165,13 @@ export function JobPreferencesModal({
 
             {/* Experience Level */}
             <div>
-              <label className="font-bold text-[#1B1535] block mb-1.5 uppercase tracking-wider text-[11px]">
+              <label className="font-bold text-[#28252D] block mb-1.5 uppercase tracking-wider text-[11px]">
                 Experience Level
               </label>
               <select
                 value={experienceLevel}
                 onChange={(e) => setExperienceLevel(e.target.value)}
-                className="w-full p-2.5 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] text-[#1B1535] outline-none focus:border-[#120D2B]"
+                className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] outline-none focus:border-[#000000]"
               >
                 <option value="0-1 years">Fresher (0-1 years)</option>
                 <option value="0-2 years">Early Career (0-2 years)</option>
@@ -182,7 +182,7 @@ export function JobPreferencesModal({
 
             {/* Minimum Expected Salary */}
             <div>
-              <label className="font-bold text-[#1B1535] block mb-1.5 uppercase tracking-wider text-[11px]">
+              <label className="font-bold text-[#28252D] block mb-1.5 uppercase tracking-wider text-[11px]">
                 Target Compensation Floor
               </label>
               <input
@@ -190,22 +190,22 @@ export function JobPreferencesModal({
                 value={minSalary}
                 onChange={(e) => setMinSalary(e.target.value)}
                 placeholder="e.g. ₹12,00,000 / yr"
-                className="w-full p-2.5 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] text-[#1B1535] outline-none focus:border-[#120D2B] font-medium"
+                className="w-full p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] outline-none focus:border-[#000000] font-medium"
               />
             </div>
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-[#E7E3F5] bg-[#EEE9E0]/40 flex items-center justify-between">
+          <div className="px-6 py-4 border-t border-[#E6E1EC] bg-[#F7F5F2]/40 flex items-center justify-between">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] text-[#1B1535] hover:bg-[#EEE9E0] text-xs font-semibold"
+              className="px-4 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] hover:bg-[#F7F5F2] text-xs font-semibold"
             >
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="px-5 py-2.5 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-[#FFFCF7] text-xs font-bold transition shadow-xs cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition shadow-xs cursor-pointer"
             >
               Apply & Calibrate Feed
             </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -39,10 +39,10 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
   ];
 
   return (
-    <div className="w-full min-h-screen font-sans text-[#374151] pb-24" style={{ background: "#FAF8FF" }}>
+    <div className="w-full min-h-screen font-sans text-[#374151] pb-24" style={{ background: "#F7F5F2" }}>
 
       {/* ════ TOP NAVIGATION ════ */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#ECECEC] px-6 py-3.5 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF]/90  border-b border-[#ECECEC] px-6 py-3.5 shadow-sm">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link href="/" className="no-underline flex items-center gap-2">
@@ -50,14 +50,14 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
           </Link>
 
           {/* Search Bar */}
-          <div className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F5F5F7] border border-[#E5E7EB] w-80 text-xs">
-            <Search size={14} className="text-[#6B7280]" />
+          <div className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F5F5F7] border border-[#E6E1EC] w-80 text-xs">
+            <Search size={14} className="text-[#7E778B]" />
             <input
               type="text"
               placeholder="Search resume sections, keywords, rules..."
-              className="bg-transparent text-[#111827] focus:outline-none w-full placeholder-[#9CA3AF]"
+              className="bg-transparent text-[#28252D] focus:outline-none w-full placeholder-[#9CA3AF]"
             />
-            <span className="text-[10px] font-mono text-[#9CA3AF] bg-white px-1.5 py-0.5 rounded border border-[#E5E7EB]">⌘K</span>
+            <span className="text-[10px] font-mono text-[#9CA3AF] bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[#E6E1EC]">⌘K</span>
           </div>
 
             {/* Notifications & User Profile */}
@@ -65,22 +65,22 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               <button
                 type="button"
                 aria-label="Notifications"
-                className="p-2.5 rounded-xl border border-[#ECECEC] bg-white text-[#374151] hover:bg-[#F5F5F7] transition-all cursor-pointer relative"
+                className="p-2.5 rounded-xl border border-[#ECECEC] bg-[#FFFFFF] text-[#374151] hover:bg-[#F5F5F7] transition-all cursor-pointer relative"
               >
                 <Bell size={16} />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#6941F5]" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#5F4A8B]" />
               </button>
 
             <Link
               href="/profile"
-              className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-[#ECECEC] bg-white hover:border-[#6941F5] transition-all no-underline text-[#111827]"
+              className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-[#ECECEC] bg-[#FFFFFF] hover:border-[#5F4A8B] transition-all no-underline text-[#28252D]"
             >
-              <div className="w-7 h-7 rounded-full bg-[#6941F5] text-white flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center font-bold text-xs">
                 AM
               </div>
               <div className="hidden sm:block text-left">
                 <div className="text-xs font-bold leading-tight">Alex Mercer</div>
-                <div className="text-[10px] text-[#6B7280] font-mono">Hyrevix Pro</div>
+                <div className="text-[10px] text-[#7E778B] font-mono">Hirevix. Pro</div>
               </div>
             </Link>
           </div>
@@ -88,17 +88,17 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
       </header>
 
       {/* ════ HERO SECTION ════ */}
-      <section className="bg-white border-b border-[#ECECEC] px-6 py-6 shadow-sm">
+      <section className="bg-[#FFFFFF] border-b border-[#ECECEC] px-6 py-6 shadow-sm">
         <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
 
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#3D66A8] uppercase tracking-wider mb-1">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#5F4A8B] uppercase tracking-wider mb-1">
               <Sparkles size={14} /> Resume Intelligence Report
             </div>
-            <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#111827] tracking-tight">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#28252D] tracking-tight">
               {fileName}
             </h1>
-            <div className="text-xs text-[#6B7280] mt-1 font-mono">
+            <div className="text-xs text-[#7E778B] mt-1 font-mono">
               Evaluated on {new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · 1,840 tokens scanned
             </div>
           </div>
@@ -107,25 +107,25 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-3 bg-[#FFF3F7] p-2.5 px-4 rounded-2xl border border-[#D89AAA]/30">
               <div className="text-right">
-                <div className="text-[10px] font-mono uppercase text-[#6B7280]">Overall AI Score</div>
-                <div className="text-xl font-bold font-mono text-[#17143F]">{overallScore}%</div>
+                <div className="text-[10px] font-mono uppercase text-[#7E778B]">Overall AI Score</div>
+                <div className="text-xl font-bold font-mono text-[#28252D]">{overallScore}%</div>
               </div>
               <div className="w-px h-8 bg-[#D89AAA]/40" />
               <div className="text-right">
-                <div className="text-[10px] font-mono uppercase text-[#6B7280]">ATS Score</div>
+                <div className="text-[10px] font-mono uppercase text-[#7E778B]">ATS Score</div>
                 <div className="text-xl font-bold font-mono text-[#16A34A]">{atsScore}%</div>
               </div>
               <div className="w-px h-8 bg-[#D89AAA]/40" />
               <div className="text-right">
-                <div className="text-[10px] font-mono uppercase text-[#6B7280]">Recruiter Score</div>
-                <div className="text-xl font-bold font-mono text-[#17143F]">{recruiterScore}%</div>
+                <div className="text-[10px] font-mono uppercase text-[#7E778B]">Recruiter Score</div>
+                <div className="text-xl font-bold font-mono text-[#28252D]">{recruiterScore}%</div>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopyLink}
-                className="py-2.5 px-4 rounded-xl text-xs font-semibold text-[#17143F] bg-white border border-[#6941F5] hover:bg-[#FFF3F7] transition-all cursor-pointer flex items-center gap-1.5"
+                className="py-2.5 px-4 rounded-xl text-xs font-semibold text-[#28252D] bg-[#FFFFFF] border border-[#5F4A8B] hover:bg-[#FFF3F7] transition-all cursor-pointer flex items-center gap-1.5"
               >
                 {copied ? <Check size={14} /> : <Share2 size={14} />}
                 {copied ? "Copied Link" : "Share"}
@@ -134,7 +134,7 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="py-2.5 px-5 rounded-xl text-xs font-semibold text-white bg-[#6941F5] hover:bg-[#1B1535] transition-all cursor-pointer border-none shadow-md flex items-center gap-1.5"
+                className="py-2.5 px-5 rounded-xl text-xs font-semibold text-white bg-[#5F4A8B] hover:bg-[#49376F] transition-all cursor-pointer border-none shadow-md flex items-center gap-1.5"
               >
                 <Download size={14} /> Download PDF
               </button>
@@ -152,20 +152,20 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
 
           {/* ════ LEFT COLUMN: RESUME PREVIEW (30%) ════ */}
           <div className="lg:col-span-4 flex flex-col gap-5 sticky top-24">
-            <div className="bg-white p-5 rounded-[22px] border border-[#ECECEC] shadow-sm flex flex-col gap-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">Interactive Resume Canvas</span>
+            <div className="bg-[#FFFFFF] p-5 rounded-[22px] border border-[#ECECEC] shadow-sm flex flex-col gap-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
+                <span className="text-xs font-bold text-[#28252D] uppercase tracking-wider">Interactive Resume Canvas</span>
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setZoomLevel((z) => Math.max(75, z - 10))}
-                    className="p-1.5 rounded-lg border border-[#E5E7EB] hover:bg-[#F5F5F7] text-[#374151] cursor-pointer"
+                    className="p-1.5 rounded-lg border border-[#E6E1EC] hover:bg-[#F5F5F7] text-[#374151] cursor-pointer"
                   >
                     <ZoomOut size={14} />
                   </button>
-                  <span className="text-[11px] font-mono text-[#6B7280] w-10 text-center">{zoomLevel}%</span>
+                  <span className="text-[11px] font-mono text-[#7E778B] w-10 text-center">{zoomLevel}%</span>
                   <button
                     onClick={() => setZoomLevel((z) => Math.min(130, z + 10))}
-                    className="p-1.5 rounded-lg border border-[#E5E7EB] hover:bg-[#F5F5F7] text-[#374151] cursor-pointer"
+                    className="p-1.5 rounded-lg border border-[#E6E1EC] hover:bg-[#F5F5F7] text-[#374151] cursor-pointer"
                   >
                     <ZoomIn size={14} />
                   </button>
@@ -173,21 +173,21 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               </div>
 
               {/* Document Canvas Frame */}
-              <div className="relative bg-[#FAF8FF] border border-[#E5E7EB] rounded-xl p-4 min-h-[380px] flex flex-col gap-3 overflow-hidden shadow-inner" style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }}>
-                <div className="text-center pb-2 border-b border-[#E5E7EB]">
-                  <div className="font-bold text-sm text-[#111827]">Alex Mercer</div>
-                  <div className="text-[10px] text-[#6B7280]">Senior AI Architect & Systems Engineer</div>
+              <div className="relative bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl p-4 min-h-[380px] flex flex-col gap-3 overflow-hidden shadow-inner" style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }}>
+                <div className="text-center pb-2 border-b border-[#E6E1EC]">
+                  <div className="font-bold text-sm text-[#28252D]">Alex Mercer</div>
+                  <div className="text-[10px] text-[#7E778B]">Senior AI Architect & Systems Engineer</div>
                 </div>
 
                 <div className="space-y-2 text-[10px] text-[#374151]">
-                  <div className="font-bold text-[#17143F] border-b border-[#FFF3F7] pb-0.5">EXECUTIVE SUMMARY</div>
-                  <p className="leading-relaxed">Architected distributed Hyrevix LLM evaluation engines reducing model latency by 42% across 50,000 requests/sec.</p>
+                  <div className="font-bold text-[#28252D] border-b border-[#FFF3F7] pb-0.5">EXECUTIVE SUMMARY</div>
+                  <p className="leading-relaxed">Architected distributed Hirevix. LLM evaluation engines reducing model latency by 42% across 50,000 requests/sec.</p>
 
-                  <div className="font-bold text-[#17143F] border-b border-[#FFF3F7] pb-0.5 mt-2">TECHNICAL EXPERIENCE</div>
+                  <div className="font-bold text-[#28252D] border-b border-[#FFF3F7] pb-0.5 mt-2">TECHNICAL EXPERIENCE</div>
                   <div>
                     <div className="font-bold flex justify-between">
-                      <span>Lead AI Architect @ Hyrevix</span>
-                      <span className="font-mono text-[9px] text-[#6B7280]">2023 - Present</span>
+                      <span>Lead AI Architect @ Hirevix.</span>
+                      <span className="font-mono text-[9px] text-[#7E778B]">2023 - Present</span>
                     </div>
                     <ul className="list-disc pl-3 text-[9.5px] space-y-0.5 mt-1">
                       <li>Designed Python FastAPI microservices consuming PyTorch GPU instances.</li>
@@ -206,8 +206,8 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
                       onClick={() => setActivePageNum(p)}
                       className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold transition-all border cursor-pointer ${
                         activePageNum === p
-                          ? "bg-[#6941F5] text-white border-[#6941F5]"
-                          : "bg-white text-[#6B7280] border-[#E5E7EB] hover:bg-[#F5F5F7]"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                          : "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] hover:bg-[#F5F5F7]"
                       }`}
                     >
                       Page {p}
@@ -218,7 +218,7 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
                 {onResetUpload && (
                   <button
                     onClick={onResetUpload}
-                    className="py-1.5 px-3 rounded-lg text-xs font-semibold text-[#17143F] border border-[#6941F5] hover:bg-[#FFF3F7] transition-all cursor-pointer flex items-center gap-1"
+                    className="py-1.5 px-3 rounded-lg text-xs font-semibold text-[#28252D] border border-[#5F4A8B] hover:bg-[#FFF3F7] transition-all cursor-pointer flex items-center gap-1"
                   >
                     <RefreshCw size={12} /> Replace
                   </button>
@@ -226,10 +226,10 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               </div>
 
               {/* Details Box */}
-              <div className="bg-[#FCFCFD] p-3.5 rounded-xl border border-[#ECECEC] font-mono text-[11px] text-[#6B7280] space-y-1">
-                <div className="flex justify-between"><span>Format:</span> <span className="font-bold text-[#111827]">PDF (PyMuPDF)</span></div>
-                <div className="flex justify-between"><span>File Size:</span> <span className="font-bold text-[#111827]">2.4 MB</span></div>
-                <div className="flex justify-between"><span>Role Detected:</span> <span className="font-bold text-[#17143F]">Senior AI Engineer</span></div>
+              <div className="bg-[#FCFCFD] p-3.5 rounded-xl border border-[#ECECEC] font-mono text-[11px] text-[#7E778B] space-y-1">
+                <div className="flex justify-between"><span>Format:</span> <span className="font-bold text-[#28252D]">PDF (PyMuPDF)</span></div>
+                <div className="flex justify-between"><span>File Size:</span> <span className="font-bold text-[#28252D]">2.4 MB</span></div>
+                <div className="flex justify-between"><span>Role Detected:</span> <span className="font-bold text-[#28252D]">Senior AI Engineer</span></div>
               </div>
             </div>
           </div>
@@ -238,11 +238,11 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
           <div className="lg:col-span-5 flex flex-col gap-6">
 
             {/* Hero Analysis Card */}
-            <div className="bg-white p-6 rounded-[22px] border border-[#ECECEC] shadow-sm flex flex-col gap-5">
+            <div className="bg-[#FFFFFF] p-6 rounded-[22px] border border-[#ECECEC] shadow-sm flex flex-col gap-5">
               <div className="flex items-center justify-between border-b border-[#ECECEC] pb-4">
                 <div>
-                  <h2 className="font-display font-bold text-lg text-[#111827]">AI Intelligence Verdict</h2>
-                  <p className="text-xs text-[#6B7280]">Deep learning breakdown powered by Hyrevix Neural AI Engine.</p>
+                  <h2 className="font-display font-bold text-lg text-[#28252D]">AI Intelligence Verdict</h2>
+                  <p className="text-xs text-[#7E778B]">Deep learning breakdown powered by Hirevix. Neural AI Engine.</p>
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/20">
                   TOP 5% CANDIDATE
@@ -251,21 +251,21 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
 
               {/* Circular Gauge Meter */}
               <div className="flex items-center gap-6 p-4 rounded-2xl bg-[#FCFCFD] border border-[#ECECEC]">
-                <div className="w-24 h-24 rounded-full border-4 border-[#6941F5] border-t-[#3D66A8] flex items-center justify-center shrink-0 shadow-inner">
-                  <span className="text-2xl font-bold font-mono text-[#111827]">{overallScore}%</span>
+                <div className="w-24 h-24 rounded-full border-4 border-[#5F4A8B] border-t-[#5F4A8B] flex items-center justify-center shrink-0 shadow-inner">
+                  <span className="text-2xl font-bold font-mono text-[#28252D]">{overallScore}%</span>
                 </div>
                 <div className="space-y-1">
-                  <div className="font-bold text-sm text-[#111827]">Strong Market Alignment</div>
-                  <p className="text-xs text-[#6B7280] leading-relaxed">
-                    Your resume matches <strong className="text-[#111827]">94% of senior AI engineering job postings</strong> across US & India tech hubs.
+                  <div className="font-bold text-sm text-[#28252D]">Strong Market Alignment</div>
+                  <p className="text-xs text-[#7E778B] leading-relaxed">
+                    Your resume matches <strong className="text-[#28252D]">94% of senior AI engineering job postings</strong> across US & India tech hubs.
                   </p>
                 </div>
               </div>
 
               {/* Executive Summary */}
               <div>
-                <h4 className="text-xs font-bold text-[#111827] uppercase tracking-wider mb-2">Executive Summary</h4>
-                <p className="text-xs text-[#374151] leading-relaxed bg-[#F5F5F7] p-3.5 rounded-xl border border-[#E5E7EB]">
+                <h4 className="text-xs font-bold text-[#28252D] uppercase tracking-wider mb-2">Executive Summary</h4>
+                <p className="text-xs text-[#374151] leading-relaxed bg-[#F5F5F7] p-3.5 rounded-xl border border-[#E6E1EC]">
                   High impact quantitative metrics presented in STAR format. Excellent density of core frameworks (PyTorch, FastAPI, AWS). Minor keyword gap in Kubernetes orchestration.
                 </p>
               </div>
@@ -299,14 +299,14 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
 
             {/* Quick Wins Box */}
             <div className="bg-[#FFF3F7] p-5 rounded-[22px] border border-[#D89AAA]/40 flex flex-col gap-3">
-              <h4 className="text-xs font-bold text-[#17143F] uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-[#28252D] uppercase tracking-wider flex items-center gap-1.5">
                 <Zap size={14} /> 3 Quick Wins to Reach 98% Score
               </h4>
               <div className="space-y-2 text-xs text-[#374151]">
-                <div className="p-2.5 rounded-xl bg-white border border-[#D89AAA]/30 font-medium">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D89AAA]/30 font-medium">
                   1. Insert &quot;Kubernetes&quot; under Technical Skills tags (+2% ATS fit).
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-[#D89AAA]/30 font-medium">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D89AAA]/30 font-medium">
                   2. Add metric to bullet: &quot;Reduced PyTorch model inference latency by 35%&quot;.
                 </div>
               </div>
@@ -318,17 +318,17 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
           <div className="lg:col-span-3 flex flex-col gap-5">
 
             {/* Career Match Card */}
-            <div className="bg-white p-5 rounded-[22px] border border-[#ECECEC] shadow-sm flex flex-col gap-4">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">Career & Market Match</span>
-                <Target size={16} className="text-[#17143F]" />
+            <div className="bg-[#FFFFFF] p-5 rounded-[22px] border border-[#ECECEC] shadow-sm flex flex-col gap-4">
+              <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
+                <span className="text-xs font-bold text-[#28252D] uppercase tracking-wider">Career & Market Match</span>
+                <Target size={16} className="text-[#28252D]" />
               </div>
 
               {/* Salary Projections */}
               <div className="p-4 rounded-xl bg-[#FCFCFD] border border-[#ECECEC] flex flex-col gap-2">
-                <div className="text-[10px] font-mono text-[#6B7280] uppercase">Predicted Salary Range</div>
-                <div className="font-bold text-lg text-[#111827] font-mono">₹25 - 35 LPA <span className="text-xs text-[#6B7280] font-normal">(India)</span></div>
-                <div className="font-bold text-sm text-[#17143F] font-mono">$140,000 - $175,000 <span className="text-xs text-[#6B7280] font-normal">(US)</span></div>
+                <div className="text-[10px] font-mono text-[#7E778B] uppercase">Predicted Salary Range</div>
+                <div className="font-bold text-lg text-[#28252D] font-mono">₹25 - 35 LPA <span className="text-xs text-[#7E778B] font-normal">(India)</span></div>
+                <div className="font-bold text-sm text-[#28252D] font-mono">$140,000 - $175,000 <span className="text-xs text-[#7E778B] font-normal">(US)</span></div>
               </div>
 
               {/* Metrics Progress Bars */}
@@ -346,10 +346,10 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
                 <div>
                   <div className="flex justify-between text-[11px] mb-1 font-semibold">
                     <span>Interview Readiness</span>
-                    <span className="text-[#17143F] font-mono">94%</span>
+                    <span className="text-[#28252D] font-mono">94%</span>
                   </div>
                   <div className="h-2 rounded-full bg-[#E5E7EB] overflow-hidden">
-                    <div className="h-full rounded-full bg-[#6941F5]" style={{ width: "94%" }} />
+                    <div className="h-full rounded-full bg-[#5F4A8B]" style={{ width: "94%" }} />
                   </div>
                 </div>
               </div>
@@ -358,14 +358,14 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
               <div className="pt-2 flex flex-col gap-2">
                 <Link
                   href="/career-path"
-                  className="py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#6941F5] hover:bg-[#1B1535] transition-all no-underline text-center shadow-sm flex items-center justify-center gap-1.5"
+                  className="py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#49376F] transition-all no-underline text-center shadow-sm flex items-center justify-center gap-1.5"
                 >
                   Explore Career Path →
                 </Link>
 
                 <Link
                   href="/global-jobs"
-                  className="py-2.5 px-4 rounded-xl text-xs font-bold text-[#17143F] bg-[#FFF3F7] hover:bg-[#3D66A8]/15 border border-[#D89AAA]/30 transition-all no-underline text-center flex items-center justify-center gap-1.5"
+                  className="py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#FFF3F7] hover:bg-[#5F4A8B]/15 border border-[#D89AAA]/30 transition-all no-underline text-center flex items-center justify-center gap-1.5"
                 >
                   View Matched Jobs →
                 </Link>
@@ -377,7 +377,7 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
         </div>
 
         {/* ════ TABS NAVIGATION BAR (15 TABS) ════ */}
-        <div className="bg-white p-2 rounded-[22px] border border-[#ECECEC] shadow-sm flex items-center gap-1.5 overflow-x-auto">
+        <div className="bg-[#FFFFFF] p-2 rounded-[22px] border border-[#ECECEC] shadow-sm flex items-center gap-1.5 overflow-x-auto">
           {TABS.map((tab) => {
             const isActive = activeTab === tab;
             return (
@@ -386,8 +386,8 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border-none ${
                   isActive
-                    ? "bg-[#6941F5] text-white shadow-sm font-bold"
-                    : "bg-transparent text-[#6B7280] hover:text-[#111827] hover:bg-[#F5F5F7]"
+                    ? "bg-[#5F4A8B] text-white shadow-sm font-bold"
+                    : "bg-transparent text-[#7E778B] hover:text-[#28252D] hover:bg-[#F5F5F7]"
                 }`}
               >
                 {tab}
@@ -397,28 +397,28 @@ export default function HirevixEnterpriseDashboard({ onResetUpload, data }: Hire
         </div>
 
         {/* ════ ACTIVE TAB CONTENT DISPLAY ════ */}
-        <div className="bg-white p-8 rounded-[22px] border border-[#ECECEC] shadow-sm">
+        <div className="bg-[#FFFFFF] p-8 rounded-[22px] border border-[#ECECEC] shadow-sm">
           <div className="flex items-center justify-between border-b border-[#ECECEC] pb-4 mb-6">
-            <h3 className="font-display font-bold text-xl text-[#111827]">
+            <h3 className="font-display font-bold text-xl text-[#28252D]">
               {activeTab} Detailed Analysis
             </h3>
-            <span className="text-xs font-mono text-[#6B7280]">Category Benchmark: Passed (94/100)</span>
+            <span className="text-xs font-mono text-[#7E778B]">Category Benchmark: Passed (94/100)</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#374151]">
             <div className="p-4 rounded-xl bg-[#FCFCFD] border border-[#ECECEC]">
-              <div className="font-bold text-sm text-[#111827] mb-1">ATS Parser Rule Match</div>
-              <p className="text-[#6B7280] leading-relaxed">No tables or complex multi-column wraps detected. Clean text parsing sequence verified across PyMuPDF.</p>
+              <div className="font-bold text-sm text-[#28252D] mb-1">ATS Parser Rule Match</div>
+              <p className="text-[#7E778B] leading-relaxed">No tables or complex multi-column wraps detected. Clean text parsing sequence verified across PyMuPDF.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[#FCFCFD] border border-[#ECECEC]">
-              <div className="font-bold text-sm text-[#111827] mb-1">Action Verb Density</div>
-              <p className="text-[#6B7280] leading-relaxed">92% of experience bullets initiate with high-impact power verbs (Architected, Deployed, Engineered).</p>
+              <div className="font-bold text-sm text-[#28252D] mb-1">Action Verb Density</div>
+              <p className="text-[#7E778B] leading-relaxed">92% of experience bullets initiate with high-impact power verbs (Architected, Deployed, Engineered).</p>
             </div>
 
             <div className="p-4 rounded-xl bg-[#FCFCFD] border border-[#ECECEC]">
-              <div className="font-bold text-sm text-[#111827] mb-1">Quantified Results Ratio</div>
-              <p className="text-[#6B7280] leading-relaxed">7 out of 8 experience bullets contain percentage or revenue metrics. Highly compelling for hiring managers.</p>
+              <div className="font-bold text-sm text-[#28252D] mb-1">Quantified Results Ratio</div>
+              <p className="text-[#7E778B] leading-relaxed">7 out of 8 experience bullets contain percentage or revenue metrics. Highly compelling for hiring managers.</p>
             </div>
           </div>
         </div>

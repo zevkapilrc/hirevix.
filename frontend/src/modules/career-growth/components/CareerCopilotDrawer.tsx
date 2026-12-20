@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -53,7 +53,7 @@ export function CareerCopilotDrawer({
     {
       id: "init",
       sender: "copilot",
-      text: `Hello! I'm your Hyrevix Career Copilot. I have analyzed your verified resume facts and target trajectory toward **${targetRole}**. How can I help guide your next move today?`,
+      text: `Hello! I'm your Hirevix. Career Copilot. I have analyzed your verified resume facts and target trajectory toward **${targetRole}**. How can I help guide your next move today?`,
       timestamp: "Just now",
     },
   ]);
@@ -91,7 +91,7 @@ export function CareerCopilotDrawer({
       } else if (lower.includes("resume") || lower.includes("ats")) {
         reply = `Your resume ATS score is **${profile.atsScore}/100**. To maximize interview callbacks, convert passive bullet points into quantifiable STAR impact metrics (e.g. "Optimized data processing pipeline by 35% using vectorized Pandas operations").`;
       } else {
-        reply = `Understood. Grounded in your profile as **${profile.currentRole || "Candidate"}** aiming for **${targetRole}**, every recommendation in your Hyrevix OS is backed by verified resume evidence and live employer hiring patterns. Feel free to explore your personalized roadmap stages or attempt the verification quiz!`;
+        reply = `Understood. Grounded in your profile as **${profile.currentRole || "Candidate"}** aiming for **${targetRole}**, every recommendation in your Hirevix. OS is backed by verified resume evidence and live employer hiring patterns. Feel free to explore your personalized roadmap stages or attempt the verification quiz!`;
       }
 
       setMessages((prev) => [
@@ -109,46 +109,46 @@ export function CareerCopilotDrawer({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[70] flex items-center justify-end bg-slate-900/40 backdrop-blur-xs">
+      <div className="fixed inset-0 z-[70] flex items-center justify-end bg-[#28252D]/30 backdrop-blur-xs">
         <motion.div
           initial={{ x: 400, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: 400, opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="relative w-full max-w-md h-full bg-white border-l border-slate-200 shadow-2xl flex flex-col text-slate-900"
+          className="relative w-full max-w-md h-full bg-[#FFFFFF] border-l border-[#E6E1EC] shadow-2xl flex flex-col text-[#28252D]"
         >
           {/* Header */}
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+          <div className="px-5 py-4 border-b border-[#E6E1EC] flex items-center justify-between bg-slate-50/80">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs">
                 <Bot size={18} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                  Hyrevix AI Copilot
+                <h3 className="text-sm font-bold text-[#28252D] flex items-center gap-1.5">
+                  Hirevix. AI Copilot
                   <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                 </h3>
-                <span className="text-[10px] text-slate-400 font-medium">
+                <span className="text-[10px] text-[#7E778B] font-medium">
                   Personalized to {targetRole} trajectory
                 </span>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+              className="p-1.5 rounded-lg text-[#7E778B] hover:text-[#7E778B] hover:bg-[#FFFFFF] transition-colors"
             >
               <X size={18} />
             </button>
           </div>
 
           {/* Quick Prompts Bar */}
-          <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50/40 overflow-x-auto whitespace-nowrap scrollbar-none flex gap-1.5">
+          <div className="px-4 py-2.5 border-b border-[#E6E1EC] bg-slate-50/40 overflow-x-auto whitespace-nowrap scrollbar-none flex gap-1.5">
             {PRESET_PROMPTS.slice(0, 4).map((prompt, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => handleSendPrompt(prompt)}
-                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all shrink-0 shadow-2xs"
+                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFFFF] border border-[#E6E1EC] text-[#7E778B] hover:bg-[#E8DFF0] hover:text-[#5F4A8B] hover:border-[#E6E1EC] transition-all shrink-0 shadow-2xs"
               >
                 {prompt}
               </button>
@@ -166,16 +166,16 @@ export function CareerCopilotDrawer({
                   className={`p-3.5 rounded-2xl text-xs max-w-[88%] leading-relaxed ${
                     msg.sender === "user"
                       ? "bg-blue-600 text-white rounded-br-xs font-medium"
-                      : "bg-slate-100 text-slate-800 rounded-bl-xs border border-slate-200/60"
+                      : "bg-[#FFFFFF] text-[#575163] rounded-bl-xs border border-slate-200/60"
                   }`}
                 >
                   {msg.text}
                 </div>
-                <span className="text-[10px] text-slate-400 mt-1 px-1">{msg.timestamp}</span>
+                <span className="text-[10px] text-[#7E778B] mt-1 px-1">{msg.timestamp}</span>
               </div>
             ))}
             {isTyping && (
-              <div className="flex items-center gap-1.5 text-xs text-slate-400 p-2">
+              <div className="flex items-center gap-1.5 text-xs text-[#7E778B] p-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" />
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse delay-150" />
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse delay-300" />
@@ -185,7 +185,7 @@ export function CareerCopilotDrawer({
           </div>
 
           {/* Input Box */}
-          <div className="p-3.5 border-t border-slate-100 bg-white">
+          <div className="p-3.5 border-t border-[#E6E1EC] bg-[#FFFFFF]">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -201,7 +201,7 @@ export function CareerCopilotDrawer({
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
                 placeholder="Ask about skills, courses, projects..."
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
               />
               <button
                 type="submit"
@@ -211,7 +211,7 @@ export function CareerCopilotDrawer({
                 <Send size={15} />
               </button>
             </form>
-            <div className="flex items-center justify-between text-[10px] text-slate-400 mt-2 px-1">
+            <div className="flex items-center justify-between text-[10px] text-[#7E778B] mt-2 px-1">
               <span className="flex items-center gap-1">
                 <ShieldCheck size={11} className="text-emerald-500" /> Grounded in verified profile facts
               </span>

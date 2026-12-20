@@ -116,24 +116,24 @@ export function TopJobMatchesSection({
   };
 
   return (
-    <section className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-xs space-y-6">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
       
       {/* Header & Title */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#17143F] mb-1">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#28252D] mb-1">
             <Briefcase size={13} />
             <span>Opportunity Feed</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#090D16] tracking-tight m-0">
             Top Live Opportunities for You
           </h2>
-          <p className="text-xs text-slate-500 mt-1 m-0">
+          <p className="text-xs text-[#7E778B] mt-1 m-0">
             Ranked by multi-vector AI profile match score for <strong>{targetRole}</strong>.
           </p>
         </div>
 
-        <span className="text-xs text-slate-500 font-mono">
+        <span className="text-xs text-[#7E778B] font-mono">
           Showing {filteredJobs.length} verified listings
         </span>
       </div>
@@ -143,13 +143,13 @@ export function TopJobMatchesSection({
         <div className="flex flex-col sm:flex-row gap-3">
           {/* Natural language query input */}
           <div className="relative flex-1">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7E778B]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder='Search by skill, company, location (e.g. "Remote Bangalore SQL")...'
-              className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#F4F6F9] border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:border-[#6941F5] focus:bg-white transition"
+              className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC] text-xs text-[#28252D] placeholder:text-[#7E778B] focus:outline-hidden focus:border-[#5F4A8B] focus:bg-[#FFFFFF] transition"
             />
           </div>
 
@@ -168,8 +168,8 @@ export function TopJobMatchesSection({
                 onClick={() => setFilterMode(tab.id as any)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   filterMode === tab.id
-                    ? "bg-[#6941F5] text-white shadow-2xs border border-[#6941F5]"
-                    : "bg-[#F4F6F9] text-slate-700 hover:bg-slate-100 border border-slate-200"
+                    ? "bg-[#5F4A8B] text-white shadow-2xs border border-[#5F4A8B]"
+                    : "bg-[#F7F5F2] text-[#575163] hover:bg-[#FFFFFF] border border-[#E6E1EC]"
                 }`}
               >
                 {tab.label}
@@ -185,17 +185,17 @@ export function TopJobMatchesSection({
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
-              className="p-5 rounded-2xl bg-[#F4F6F9] border border-slate-200/80 animate-pulse space-y-4"
+              className="p-5 rounded-2xl bg-[#F7F5F2] border border-slate-200/80 animate-pulse space-y-4"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-200" />
+                <div className="w-10 h-10 rounded-xl bg-[#E6E1EC]" />
                 <div className="space-y-1.5 flex-1">
-                  <div className="w-3/4 h-4 bg-slate-200 rounded" />
-                  <div className="w-1/2 h-3 bg-slate-200 rounded" />
+                  <div className="w-3/4 h-4 bg-[#E6E1EC] rounded" />
+                  <div className="w-1/2 h-3 bg-[#E6E1EC] rounded" />
                 </div>
               </div>
-              <div className="w-full h-8 bg-slate-200 rounded-lg" />
-              <div className="w-full h-4 bg-slate-200 rounded" />
+              <div className="w-full h-8 bg-[#E6E1EC] rounded-lg" />
+              <div className="w-full h-4 bg-[#E6E1EC] rounded" />
             </div>
           ))}
         </div>
@@ -207,7 +207,7 @@ export function TopJobMatchesSection({
             return (
               <div
                 key={job.id}
-                className="p-5 rounded-3xl bg-white border border-[#E5E7EB] hover:border-[#6941F5]/40 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4 group relative"
+                className="p-5 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4 group relative"
               >
                 <div className="space-y-3.5">
                   
@@ -219,17 +219,17 @@ export function TopJobMatchesSection({
                         <img
                           src={job.companyLogo}
                           alt={job.company}
-                          className="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
+                          className="w-10 h-10 rounded-xl object-cover border border-[#E6E1EC] shrink-0"
                         />
                       ) : (
-                        <div className="w-10 h-10 rounded-xl bg-[#FAF8FF] border border-[#6941F5]/20 text-[#17143F] font-black text-sm flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#5F4A8B]/20 text-[#28252D] font-black text-sm flex items-center justify-center shrink-0">
                           {job.company.slice(0, 2).toUpperCase()}
                         </div>
                       )}
 
                       <div className="min-w-0">
-                        <div className="text-xs font-semibold text-slate-600 truncate">{job.company}</div>
-                        <div className="text-sm font-black text-slate-900 truncate leading-snug group-hover:text-[#6941F5] transition">
+                        <div className="text-xs font-semibold text-[#7E778B] truncate">{job.company}</div>
+                        <div className="text-sm font-black text-[#28252D] truncate leading-snug group-hover:text-[#5F4A8B] transition">
                           {job.title}
                         </div>
                       </div>
@@ -238,10 +238,10 @@ export function TopJobMatchesSection({
                     <div className="shrink-0 text-right">
                       <span className={`px-2 py-0.5 rounded-lg text-xs font-black border ${
                         job.matchScore >= 90
-                          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                          ? "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]"
                           : job.matchScore >= 80
-                          ? "bg-purple-50 text-purple-800 border-purple-200"
-                          : "bg-[#FAF8FF] text-[#17143F] border-[#CFD7E2]"
+                          ? "bg-[#E8DFF0] text-[#5F4A8B] border-sage-200"
+                          : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC]"
                       }`}>
                         {job.matchScore}%
                       </span>
@@ -249,28 +249,28 @@ export function TopJobMatchesSection({
                   </div>
 
                   {/* Location & Compensation */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#7E778B]">
                     <span className="flex items-center gap-1">
-                      <MapPin size={12} className="text-slate-400" />
+                      <MapPin size={12} className="text-[#7E778B]" />
                       <span className="truncate">{job.location}</span>
                     </span>
-                    <span className="text-slate-300">•</span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#F4F6F9] text-slate-700 font-semibold border border-slate-200/60 text-[11px]">
+                    <span className="text-[#575163]">•</span>
+                    <span className="px-2 py-0.5 rounded-md bg-[#F7F5F2] text-[#575163] font-semibold border border-slate-200/60 text-[11px]">
                       {job.workMode}
                     </span>
                   </div>
 
-                  <div className="text-xs font-bold text-slate-800 flex items-center gap-1">
+                  <div className="text-xs font-bold text-[#575163] flex items-center gap-1">
                     <DollarSign size={13} className="text-emerald-600" />
                     <span>{job.salary || "₹6L - ₹12L LPA (Market Est.)"}</span>
                   </div>
 
                   {/* Skill Badges Preview */}
-                  <div className="flex flex-wrap gap-1 pt-1 border-t border-slate-100">
+                  <div className="flex flex-wrap gap-1 pt-1 border-t border-[#E6E1EC]">
                     {job.matchingSkills.slice(0, 3).map((sk, idx) => (
                       <span
                         key={idx}
-                        className="px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/60"
+                        className="px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-[#ECF5F0] text-[#287A55] border border-emerald-200/60"
                       >
                         ✓ {sk}
                       </span>
@@ -278,7 +278,7 @@ export function TopJobMatchesSection({
                     {job.missingSkills.slice(0, 1).map((sk, idx) => (
                       <span
                         key={idx}
-                        className="px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/60"
+                        className="px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-[#FEF8D4] text-[#5F4A8B] border border-amber-200/60"
                       >
                         ⚠ {sk}
                       </span>
@@ -288,11 +288,11 @@ export function TopJobMatchesSection({
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedJobForModal(job)}
-                    className="flex-1 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E5E7EB] text-slate-800 text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer"
+                    className="flex-1 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer"
                   >
                     <span>View Match Intel</span>
                     <ArrowUpRight size={13} />
@@ -303,12 +303,12 @@ export function TopJobMatchesSection({
                     onClick={() => handleToggleSave(job)}
                     className={`p-2 rounded-xl border transition cursor-pointer ${
                       isSaved
-                        ? "bg-purple-50 text-purple-700 border-purple-200"
-                        : "bg-white text-slate-400 border-[#E5E7EB] hover:text-slate-700"
+                        ? "bg-[#E8DFF0] text-forest-700 border-sage-200"
+                        : "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] hover:text-[#575163]"
                     }`}
                     title={isSaved ? "Saved in pipeline" : "Save job"}
                   >
-                    <Bookmark size={15} className={isSaved ? "fill-purple-600 text-purple-600" : ""} />
+                    <Bookmark size={15} className={isSaved ? "fill-purple-600 text-forest-600" : ""} />
                   </button>
                 </div>
               </div>
@@ -316,10 +316,10 @@ export function TopJobMatchesSection({
           })}
         </div>
       ) : (
-        <div className="p-8 rounded-3xl bg-[#F4F6F9] border border-slate-200 text-center space-y-2">
-          <Briefcase size={28} className="mx-auto text-slate-400" />
-          <h4 className="text-base font-bold text-slate-800 m-0">No matching jobs for this filter</h4>
-          <p className="text-xs text-slate-500 m-0">
+        <div className="p-8 rounded-3xl bg-[#F7F5F2] border border-[#E6E1EC] text-center space-y-2">
+          <Briefcase size={28} className="mx-auto text-[#7E778B]" />
+          <h4 className="text-base font-bold text-[#575163] m-0">No matching jobs for this filter</h4>
+          <p className="text-xs text-[#7E778B] m-0">
             Try resetting your search query or switching to &ldquo;All Matches&rdquo;.
           </p>
         </div>

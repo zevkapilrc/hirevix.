@@ -1,5 +1,5 @@
-// ═══════════════════════════════════════════════════════════════
-// Hyrevix Gemini Service - Output Schemas
+﻿// ═══════════════════════════════════════════════════════════════
+// Hirevix. Gemini Service - Output Schemas
 // Defines structural constraints for JSON outputs
 // ═══════════════════════════════════════════════════════════════
 

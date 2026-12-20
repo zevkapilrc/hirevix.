@@ -111,7 +111,7 @@ export const FeaturedTemplateCarousel: React.FC<FeaturedTemplateCarouselProps> =
   return (
     <section 
       aria-label="Popular resume templates carousel"
-      className="relative w-full py-8 sm:py-12 bg-[#FFFFFF] border-y border-slate-200"
+      className="relative w-full py-8 sm:py-12 bg-[#FFFFFF] border-y border-[#E6E1EC]"
       tabIndex={0}
       onKeyDown={handleKeyDown}
     >
@@ -120,22 +120,22 @@ export const FeaturedTemplateCarousel: React.FC<FeaturedTemplateCarouselProps> =
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <div className="inline-flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-              <span className="text-[12px] font-bold tracking-wider uppercase text-[#17143F]">
+              <span className="w-2 h-2 rounded-full bg-[#5F4A8B]" />
+              <span className="text-[12px] font-bold tracking-wider uppercase text-[#28252D]">
                 Featured Collection
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
               Popular resume templates
             </h2>
-            <p className="text-sm sm:text-base text-[#6B6585] mt-1 max-w-xl">
+            <p className="text-sm sm:text-base text-[#7E778B] mt-1 max-w-xl">
               Start with a professionally designed foundation and make it yours in seconds.
             </p>
           </div>
 
           <button
             onClick={onViewAllClick}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#17143F] hover:text-[#1B1535] group cursor-pointer transition-colors self-start sm:self-end pb-1 border-b border-transparent hover:border-[#6941F5]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#28252D] hover:text-[#28252D] group cursor-pointer transition-colors self-start sm:self-end pb-1 border-b border-transparent hover:border-[#5F4A8B]"
           >
             <span>View all templates</span>
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -150,10 +150,10 @@ export const FeaturedTemplateCarousel: React.FC<FeaturedTemplateCarouselProps> =
             onClick={handlePrev}
             disabled={!canScrollLeft}
             aria-label="Previous templates"
-            className={`absolute left-0 -translate-x-3 sm:-translate-x-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#FFFFFF] border border-slate-200 shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex items-center justify-center text-[#17143F] transition-all duration-200 cursor-pointer ${
+            className={`absolute left-0 -translate-x-3 sm:-translate-x-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex items-center justify-center text-[#28252D] transition-all duration-200 cursor-pointer ${
               !canScrollLeft
                 ? "opacity-0 pointer-events-none scale-90"
-                : "opacity-100 hover:bg-navy-50 hover:border-[#6941F5]/40 hover:scale-105 active:scale-95 text-[#17143F]"
+                : "opacity-100 hover:bg-navy-50 hover:border-[#5F4A8B]/40 hover:scale-105 active:scale-95 text-[#28252D]"
             }`}
           >
             <ChevronLeft size={22} strokeWidth={2.5} />
@@ -165,10 +165,10 @@ export const FeaturedTemplateCarousel: React.FC<FeaturedTemplateCarouselProps> =
             onClick={handleNext}
             disabled={!canScrollRight}
             aria-label="Next templates"
-            className={`absolute right-0 translate-x-3 sm:translate-x-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#FFFFFF] border border-slate-200 shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex items-center justify-center text-[#17143F] transition-all duration-200 cursor-pointer ${
+            className={`absolute right-0 translate-x-3 sm:translate-x-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex items-center justify-center text-[#28252D] transition-all duration-200 cursor-pointer ${
               !canScrollRight
                 ? "opacity-0 pointer-events-none scale-90"
-                : "opacity-100 hover:bg-navy-50 hover:border-[#6941F5]/40 hover:scale-105 active:scale-95 text-[#17143F]"
+                : "opacity-100 hover:bg-navy-50 hover:border-[#5F4A8B]/40 hover:scale-105 active:scale-95 text-[#28252D]"
             }`}
           >
             <ChevronRight size={22} strokeWidth={2.5} />
@@ -217,8 +217,8 @@ export const FeaturedTemplateCarousel: React.FC<FeaturedTemplateCarouselProps> =
                 onClick={() => scrollToIndex(idx * 2)}
                 className={`transition-all duration-300 rounded-full cursor-pointer ${
                   isActive
-                    ? "w-7 h-2 bg-[#6941F5]"
-                    : "w-2 h-2 bg-slate-200 hover:bg-[#D9CDD6]"
+                    ? "w-7 h-2 bg-[#5F4A8B]"
+                    : "w-2 h-2 bg-[#E6E1EC] hover:bg-[#E8DFF0]"
                 }`}
               />
             );

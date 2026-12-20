@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import Link from "next/link";
 import { Globe, ShieldCheck } from "lucide-react";
 
@@ -20,7 +20,7 @@ export function LandingFooterEnhancv() {
               </div>
               <div className="flex items-baseline gap-1.5">
                 <span className="font-semibold text-lg tracking-tight text-[var(--text-1)]">
-                  HYREVIX
+                  Hirevix.
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--wine-500)] inline-block" />
               </div>
@@ -92,14 +92,13 @@ export function LandingFooterEnhancv() {
             </ul>
           </div>
 
-          {/* Col 4: Company & Organizations */}
+          {/* Col 4: Company */}
           <div className="space-y-3">
             <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-1)]">
               Company
             </div>
             <ul className="space-y-2 text-xs list-none p-0 m-0">
               <li><Link href="/about" className="text-[var(--text-2)] hover:text-[var(--text-1)] no-underline transition-colors">About Us</Link></li>
-              <li><Link href="/organizations" className="text-[var(--text-2)] hover:text-[var(--text-1)] no-underline transition-colors">For Universities</Link></li>
               <li><Link href="/privacy" className="text-[var(--text-2)] hover:text-[var(--text-1)] no-underline transition-colors">Privacy &amp; Security</Link></li>
               <li><Link href="/terms" className="text-[var(--text-2)] hover:text-[var(--text-1)] no-underline transition-colors">Terms of Service</Link></li>
               <li><Link href="/contact" className="text-[var(--text-2)] hover:text-[var(--text-1)] no-underline transition-colors">Contact Support</Link></li>
@@ -137,7 +136,7 @@ export function LandingFooterEnhancv() {
               Terms
             </Link>
             <span>&bull;</span>
-            <span>&copy; {new Date().getFullYear()} HYREVIX Systems Inc.</span>
+            <span>&copy; {new Date().getFullYear()} Hirevix. Systems Inc.</span>
           </div>
 
         </div>

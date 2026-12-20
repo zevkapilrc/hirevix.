@@ -1,55 +1,32 @@
 "use client";
 
-import React, { useState, useMemo, useRef } from "react";
-import { useModalScrollLock } from "../hooks/useModalScrollLock";
+import React, { useMemo, useState } from "react";
 import {
   X,
-  Sparkles,
-  Check,
-  AlertCircle,
-  AlertTriangle,
-  ArrowRight,
-  RotateCcw,
   CheckCircle2,
-  Zap,
-  Wand2,
+  AlertTriangle,
+  Sparkles,
+  Wrench,
+  Check,
+  ArrowRight,
+  CheckSquare,
+  Square,
+  ShieldCheck,
 } from "lucide-react";
+import toast from "react-hot-toast";
 import { ResumeData } from "@/src/modules/templates/types/template-types";
-
-export interface FixItem {
-  id: string;
-  type: "metric" | "verb" | "grammar" | "contact" | "repetition";
-  severity: "critical" | "warning" | "suggestion";
-  title: string;
-  section: string;
-  originalText: string;
-  suggestedText: string;
-  explanation: string;
-  targetPath: {
-    section: "experience" | "summary" | "projects" | "personalInfo";
-    itemIndex?: number;
-    bulletIndex?: number;
-    field?: string;
-  };
-}
+import {
+  ATSFixProposal,
+  applyAtsFixToResumeData,
+  evaluateBuilderATSReport,
+} from "../atsEvaluation";
 
 interface FixMistakesDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   resumeData: ResumeData;
-  onUpdateResumeData: (newData: ResumeData) => void;
+  onUpdateResumeData: (data: ResumeData) => void;
   onNavigateToSection: (sectionKey: string) => void;
-}
-
-function getSynonyms(word: string): string[] {
-  const dict: Record<string, string[]> = {
-    developed: ["Architected", "Engineered", "Implemented", "Constructed"],
-    managed: ["Orchestrated", "Directed", "Guided", "Supervised"],
-    led: ["Spearheaded", "Championed", "Piloted", "Guided"],
-    built: ["Assembled", "Created", "Authored", "Established"],
-    created: ["Devised", "Crafted", "Initiated", "Produced"],
-  };
-  return dict[word.toLowerCase()] || ["Advanced", "Streamlined", "Optimized", "Enhanced"];
 }
 
 export function FixMistakesDrawer({
@@ -59,221 +36,102 @@ export function FixMistakesDrawer({
   onUpdateResumeData,
   onNavigateToSection,
 }: FixMistakesDrawerProps) {
-  const [appliedFixIds, setAppliedFixIds] = useState<string[]>([]);
-  const [dismissedFixIds, setDismissedFixIds] = useState<string[]>([]);
-  const [activeTab, setActiveTab] = useState<"all" | "metrics" | "verbs" | "repetition">("all");
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
+  const [userInputs, setUserInputs] = useState<Record<string, string>>({});
+  const [ignoredIds, setIgnoredIds] = useState<string[]>([]);
 
-  useModalScrollLock(isOpen, onClose, overlayRef);
+  const report = useMemo(() => evaluateBuilderATSReport(resumeData), [resumeData]);
 
-  // Dynamically analyze resumeData to detect actionable mistakes
-  const detectedMistakes: FixItem[] = useMemo(() => {
-    const fixes: FixItem[] = [];
-
-    // 1. Check Personal Info Anchors
-    if (!resumeData.personalInfo?.linkedin) {
-      fixes.push({
-        id: "fix-contact-linkedin",
-        type: "contact",
-        severity: "warning",
-        title: "Missing LinkedIn Profile URL",
-        section: "Personal Info",
-        originalText: "No LinkedIn URL provided",
-        suggestedText: "linkedin.com/in/your-profile",
-        explanation: "Over 85% of technical recruiters cross-verify candidate profiles on LinkedIn.",
-        targetPath: { section: "personalInfo", field: "linkedin" },
-      });
-    }
-
-    if (!resumeData.personalInfo?.portfolio && !resumeData.personalInfo?.github) {
-      fixes.push({
-        id: "fix-contact-portfolio",
-        type: "contact",
-        severity: "warning",
-        title: "Missing Portfolio or GitHub Link",
-        section: "Personal Info",
-        originalText: "No public code or portfolio URL",
-        suggestedText: "github.com/your-username",
-        explanation: "Technical reviewers prioritize candidates with verifiable code repositories.",
-        targetPath: { section: "personalInfo", field: "github" },
-      });
-    }
-
-    // 2. Check Experience Bullets for Weak Verbs & Missing Numbers
-    resumeData.experience?.forEach((exp, expIdx) => {
-      exp.achievements?.forEach((bullet, bIdx) => {
-        const text = bullet.trim();
-        if (!text) return;
-
-        // Check for passive/weak start verbs
-        const weakStarts = [
-          { match: /^Responsible for/i, replace: "Spearheaded and directed", word: "Responsible for" },
-          { match: /^Helped to/i, replace: "Collaborated to engineer", word: "Helped to" },
-          { match: /^Worked on/i, replace: "Architected and delivered", word: "Worked on" },
-          { match: /^Handled/i, replace: "Managed and optimized", word: "Handled" },
-          { match: /^Assisted in/i, replace: "Contributed to", word: "Assisted in" },
-          { match: /^Participated in/i, replace: "Co-developed and launched", word: "Participated in" },
-        ];
-
-        weakStarts.forEach((ws) => {
-          if (ws.match.test(text)) {
-            fixes.push({
-              id: `fix-verb-${expIdx}-${bIdx}`,
-              type: "verb",
-              severity: "warning",
-              title: `Replace passive phrase "${ws.word}"`,
-              section: `Experience • ${exp.company || "Role"}`,
-              originalText: text,
-              suggestedText: text.replace(ws.match, ws.replace),
-              explanation: "Action-oriented verbs demonstrate ownership and high individual agency.",
-              targetPath: { section: "experience", itemIndex: expIdx, bulletIndex: bIdx },
-            });
-          }
-        });
-
-        // Check for missing numerical metrics (Google XYZ formula)
-        const hasNumber = /\d+%?|\$\d+|\b\d+\b/.test(text);
-        if (!hasNumber && text.length > 25) {
-          fixes.push({
-            id: `fix-metric-${expIdx}-${bIdx}`,
-            type: "metric",
-            severity: "critical",
-            title: "Add measurable impact or metric",
-            section: `Experience • ${exp.company || "Role"}`,
-            originalText: text,
-            suggestedText: text.endsWith(".")
-              ? `${text.slice(0, -1)}, resulting in a 25% improvement in team throughput.`
-              : `${text}, resulting in a 25% improvement in team throughput.`,
-            explanation: "Quantified results (percentages, revenue, latency) make achievements 3x more memorable to hiring managers.",
-            targetPath: { section: "experience", itemIndex: expIdx, bulletIndex: bIdx },
-          });
-        }
-      });
-    });
-
-    // 3. Check Repetition of Verbs
-    const words = (resumeData.experience || [])
-      .flatMap((e) => e.achievements || [])
-      .map((b) => b.trim().split(/\s+/)[0]?.toLowerCase())
-      .filter(Boolean);
-
-    const frequency: Record<string, number> = {};
-    words.forEach((w) => {
-      frequency[w] = (frequency[w] || 0) + 1;
-    });
-
-    Object.entries(frequency).forEach(([verb, count]) => {
-      if (count >= 3 && verb.length > 3) {
-        fixes.push({
-          id: `fix-repetition-${verb}`,
-          type: "repetition",
-          severity: "suggestion",
-          title: `Overused verb: "${verb}" appears ${count} times`,
-          section: "Experience Bullets",
-          originalText: `Repeated "${verb}" across multiple roles`,
-          suggestedText: `Alternate with synonyms: ${getSynonyms(verb).join(", ")}`,
-          explanation: "Varying your vocabulary prevents repetitive phrasing and highlights a broader skill set.",
-          targetPath: { section: "experience" },
-        });
-      }
-    });
-
-    return fixes;
-  }, [resumeData]);
-
-  const activeMistakes = detectedMistakes.filter(
-    (m) => !appliedFixIds.includes(m.id) && !dismissedFixIds.includes(m.id)
+  const activeFixes: ATSFixProposal[] = useMemo(
+    () => report.fixes.filter((f) => !ignoredIds.includes(f.id)),
+    [report.fixes, ignoredIds]
   );
 
-  const filteredMistakes = activeMistakes.filter((m) => {
-    if (activeTab === "all") return true;
-    if (activeTab === "metrics") return m.type === "metric";
-    if (activeTab === "verbs") return m.type === "verb";
-    if (activeTab === "repetition") return m.type === "repetition";
-    return true;
-  });
+  const selectedSafeCount = useMemo(
+    () =>
+      activeFixes.filter((f) => {
+        if (!selectedIds[f.id]) return false;
+        if (f.requires_user_input) return Boolean((userInputs[f.id] || "").trim());
+        return true;
+      }).length,
+    [activeFixes, selectedIds, userInputs]
+  );
 
-  const handleApplyFix = (fix: FixItem) => {
-    const updated = JSON.parse(JSON.stringify(resumeData)) as ResumeData;
-
-    if (fix.targetPath.section === "personalInfo" && fix.targetPath.field) {
-      (updated.personalInfo as any)[fix.targetPath.field] = fix.suggestedText;
-    } else if (
-      fix.targetPath.section === "experience" &&
-      fix.targetPath.itemIndex !== undefined &&
-      fix.targetPath.bulletIndex !== undefined
-    ) {
-      if (updated.experience?.[fix.targetPath.itemIndex]?.achievements) {
-        updated.experience[fix.targetPath.itemIndex].achievements[fix.targetPath.bulletIndex] =
-          fix.suggestedText;
+  const handleApplyOne = (fix: ATSFixProposal) => {
+    if (fix.requires_user_input) {
+      const value = (userInputs[fix.id] || "").trim();
+      if (!value) {
+        toast.error("Please enter your verified details first — Hirevix never invents contact info.");
+        return;
       }
+      onUpdateResumeData(applyAtsFixToResumeData(resumeData, fix, value));
+      toast.success(`Saved: ${fix.title}`);
+      return;
     }
 
-    onUpdateResumeData(updated);
-    setAppliedFixIds((prev) => [...prev, fix.id]);
+    onUpdateResumeData(applyAtsFixToResumeData(resumeData, fix));
+    toast.success(`Applied fix: ${fix.title}`);
   };
 
-  const handleDismissFix = (id: string) => {
-    setDismissedFixIds((prev) => [...prev, id]);
-  };
-
-  const handleApplyAllMetrics = () => {
-    let updated = JSON.parse(JSON.stringify(resumeData)) as ResumeData;
-    const applied: string[] = [];
-
-    activeMistakes.forEach((fix) => {
-      if (fix.type === "metric" || fix.type === "verb") {
-        if (
-          fix.targetPath.section === "experience" &&
-          fix.targetPath.itemIndex !== undefined &&
-          fix.targetPath.bulletIndex !== undefined
-        ) {
-          if (updated.experience?.[fix.targetPath.itemIndex]?.achievements) {
-            updated.experience[fix.targetPath.itemIndex].achievements[fix.targetPath.bulletIndex] =
-              fix.suggestedText;
-            applied.push(fix.id);
-          }
-        }
+  const handleApplySelected = () => {
+    let next = resumeData;
+    let applied = 0;
+    for (const fix of activeFixes) {
+      if (!selectedIds[fix.id]) continue;
+      if (fix.requires_user_input) {
+        const val = (userInputs[fix.id] || "").trim();
+        if (!val) continue;
+        next = applyAtsFixToResumeData(next, fix, val);
+        applied++;
+      } else {
+        next = applyAtsFixToResumeData(next, fix);
+        applied++;
       }
-    });
+    }
+    if (applied === 0) {
+      toast("Select one or more fixes (and fill required fields if applicable).");
+      return;
+    }
+    onUpdateResumeData(next);
+    toast.success(`Applied ${applied} fix${applied === 1 ? "" : "es"}. Press Ctrl+Z to undo.`);
+  };
 
-    onUpdateResumeData(updated);
-    setAppliedFixIds((prev) => [...prev, ...applied]);
+  const handleApplyAllSafe = () => {
+    const safeFixes = activeFixes.filter((f) => !f.requires_user_input);
+    if (safeFixes.length === 0) {
+      toast("Only manual input items remain — fill your verified info or jump to section.");
+      return;
+    }
+    let next = resumeData;
+    for (const fix of safeFixes) {
+      next = applyAtsFixToResumeData(next, fix);
+    }
+    onUpdateResumeData(next);
+    toast.success(`Applied ${safeFixes.length} safe phrasing/formatting fixes!`);
   };
 
   if (!isOpen) return null;
 
   return (
     <div
-      ref={overlayRef}
+      className="fixed inset-0 z-[90] flex justify-end bg-[#0B090A]/50 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="fix-mistakes-title"
-      data-lenis-prevent="true"
-      onClick={onClose}
-      className="fixed inset-0 bg-[#0E0C22]/40 backdrop-blur-xs z-[70] flex justify-end animate-in fade-in duration-200 overscroll-none"
+      aria-label="Fix Resume Mistakes"
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full max-w-lg h-full shadow-2xl flex flex-col border-l border-[#E9E2FF] animate-in slide-in-from-right duration-250 select-none"
-      >
-        {/* ── Header ── */}
-        <div className="p-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs">
-              <Zap className="w-5 h-5" />
+      <div className="w-full max-w-xl bg-[#FFFFFF] h-full shadow-2xl border-l border-[#E6E1EC] flex flex-col overflow-hidden">
+        {/* Header */}
+        <div className="px-5 py-4 bg-[#FAF8FC] border-b border-[#E6E1EC] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#5F4A8B] text-[#FEF8D4] flex items-center justify-center shrink-0">
+              <Wrench className="w-4 h-4" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 id="fix-mistakes-title" className="text-sm font-bold text-[#17143F]">
-                  Fix Mistakes & Polish
-                </h2>
-                <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">
-                  {activeMistakes.length} remaining
-                </span>
-              </div>
-              <p className="text-xs text-[#51607A]">
-                Action verbs, Google XYZ metrics & writing hygiene
+            <div className="min-w-0">
+              <h2 className="text-[15px] font-bold text-[#28252D] tracking-tight">
+                Fix Resume Mistakes
+              </h2>
+              <p className="text-[11px] text-[#575163] truncate">
+                Fact-safe grammar, active-verb & formatting corrections (never invents metrics)
               </p>
             </div>
           </div>
@@ -281,139 +139,193 @@ export function FixMistakesDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#E9E2FF]/60 transition-colors border-none bg-transparent cursor-pointer"
+            aria-label="Close Fix Mistakes drawer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#575163] hover:text-[#28252D] hover:bg-[#E8DFF0]/60 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* ── Filter Tabs & Quick Action ── */}
-        <div className="px-5 py-2.5 bg-white border-b border-[#E9E2FF] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setActiveTab("all")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border ${
-                activeTab === "all"
-                  ? "bg-[#6941F5] text-white border-[#6941F5]"
-                  : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF]"
-              }`}
-            >
-              All ({activeMistakes.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("metrics")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border ${
-                activeTab === "metrics"
-                  ? "bg-[#6941F5] text-white border-[#6941F5]"
-                  : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF]"
-              }`}
-            >
-              Metrics
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("verbs")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border ${
-                activeTab === "verbs"
-                  ? "bg-[#6941F5] text-white border-[#6941F5]"
-                  : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF]"
-              }`}
-            >
-              Verbs
-            </button>
+        {/* Summary Strip */}
+        <div className="px-5 py-3 bg-[#FFFFFF] border-b border-[#EFEAF4] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs">
+            <ShieldCheck className="w-4 h-4 text-[#287A55]" />
+            <span className="font-semibold text-[#28252D]">
+              {activeFixes.length} {activeFixes.length === 1 ? "Issue" : "Issues"} Found
+            </span>
+            <span className="text-[#575163]">· ATS Score {report.overall_score}/100</span>
           </div>
 
-          {activeMistakes.length > 1 && (
+          {activeFixes.some((f) => !f.requires_user_input) && (
             <button
               type="button"
-              onClick={handleApplyAllMetrics}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition-all cursor-pointer border-none shadow-2xs"
+              onClick={handleApplyAllSafe}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#5F4A8B] text-[#FFFFFF] text-[11px] font-bold hover:bg-[#49376F] cursor-pointer"
             >
-              <Wand2 className="w-3 h-3" />
-              <span>Auto-Fix All</span>
+              <Sparkles className="w-3 h-3" />
+              <span>Fix All Safe</span>
             </button>
           )}
         </div>
 
-        {/* ── Mistakes List ── */}
-        <div data-lenis-prevent="true" className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
-          {filteredMistakes.length === 0 ? (
-            <div className="text-center py-12">
-              <CheckCircle2 className="w-12 h-12 text-[#10B981] mx-auto mb-3" />
-              <h3 className="text-sm font-bold text-[#17143F]">All Caught Up!</h3>
-              <p className="text-xs text-[#51607A] max-w-xs mx-auto mt-1">
-                Your resume is free from detected weak verbs, missing contact anchors, or unquantified bullets.
+        {/* List */}
+        <div className="flex-1 overflow-y-auto p-5 space-y-3 bg-[#FAF8FC]">
+          {activeFixes.length === 0 ? (
+            <div className="bg-[#FFFFFF] rounded-2xl border border-[#BBF7D0] p-8 text-center space-y-2">
+              <CheckCircle2 className="w-10 h-10 text-[#287A55] mx-auto" />
+              <h3 className="text-sm font-bold text-[#28252D]">
+                Your Resume Looks Clean & Consistent!
+              </h3>
+              <p className="text-xs text-[#575163]">
+                No passive phrasing clichés, inconsistent formatting, or missing essential contact fields were flagged.
               </p>
             </div>
           ) : (
-            filteredMistakes.map((mistake) => (
-              <div
-                key={mistake.id}
-                className="p-4 rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] hover:border-[#6941F5]/40 transition-all space-y-3"
-              >
-                {/* Header */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {mistake.severity === "critical" ? (
-                      <span className="p-1 rounded-md bg-red-100 text-red-600">
-                        <AlertCircle className="w-3.5 h-3.5" />
-                      </span>
-                    ) : (
-                      <span className="p-1 rounded-md bg-amber-100 text-amber-600">
-                        <AlertTriangle className="w-3.5 h-3.5" />
-                      </span>
-                    )}
-                    <div>
-                      <h4 className="text-xs font-bold text-[#17143F]">{mistake.title}</h4>
-                      <span className="text-[10px] text-[#51607A]">{mistake.section}</span>
-                    </div>
-                  </div>
-
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white text-[#51607A] border border-[#E9E2FF]">
-                    {mistake.type}
-                  </span>
-                </div>
-
-                {/* Diff Container */}
-                <div className="space-y-1.5 text-xs">
-                  <div className="p-2 rounded bg-red-50 text-red-900 border border-red-100 font-mono text-[11px] line-through decoration-red-400">
-                    {mistake.originalText}
-                  </div>
-                  <div className="p-2 rounded bg-emerald-50 text-emerald-900 border border-emerald-100 font-mono text-[11px] font-semibold">
-                    {mistake.suggestedText}
-                  </div>
-                </div>
-
-                <p className="text-[11px] text-[#51607A] leading-relaxed">
-                  {mistake.explanation}
-                </p>
-
-                {/* Actions */}
-                <div className="pt-2 flex items-center justify-between border-t border-[#E9E2FF]">
-                  <button
-                    type="button"
-                    onClick={() => handleDismissFix(mistake.id)}
-                    className="text-[11px] font-semibold text-[#51607A] hover:text-[#17143F] cursor-pointer border-none bg-transparent"
-                  >
-                    Dismiss
-                  </button>
-
-                  <div className="flex items-center gap-2">
+            activeFixes.map((fix) => {
+              const checked = Boolean(selectedIds[fix.id]);
+              return (
+                <div
+                  key={fix.id}
+                  className="bg-[#FFFFFF] rounded-xl border border-[#E6DFEE] p-4 space-y-2.5 shadow-2xs"
+                >
+                  <div className="flex items-start justify-between gap-2">
                     <button
                       type="button"
-                      onClick={() => handleApplyFix(mistake)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all cursor-pointer border-none shadow-2xs"
+                      onClick={() =>
+                        setSelectedIds((prev) => ({
+                          ...prev,
+                          [fix.id]: !prev[fix.id],
+                        }))
+                      }
+                      className="flex items-start gap-2.5 text-left cursor-pointer"
                     >
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Accept Fix</span>
+                      {checked ? (
+                        <CheckSquare className="w-4 h-4 text-[#5F4A8B] shrink-0 mt-0.5" />
+                      ) : (
+                        <Square className="w-4 h-4 text-[#8D8599] shrink-0 mt-0.5" />
+                      )}
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xs font-bold text-[#28252D]">{fix.title}</span>
+                          <span
+                            className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
+                              fix.priority === "high"
+                                ? "bg-[#FEE2E2] text-[#991B1B]"
+                                : fix.priority === "medium"
+                                ? "bg-[#FEF8D4] text-[#92621A]"
+                                : "bg-[#F2ECF9] text-[#5F4A8B]"
+                            }`}
+                          >
+                            {fix.priority}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[#575163] mt-0.5">{fix.explanation}</p>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setIgnoredIds((prev) => [...prev, fix.id])}
+                      className="text-[10px] font-semibold text-[#716A6D] hover:text-[#28252D] cursor-pointer shrink-0"
+                    >
+                      Dismiss
                     </button>
                   </div>
+
+                  {fix.requires_user_input ? (
+                    <div className="space-y-2 pt-1">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#92621A]">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                        <span>Enter your verified value below (we never invent personal data):</span>
+                      </div>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={userInputs[fix.id] || ""}
+                          onChange={(e) => {
+                            setUserInputs((prev) => ({ ...prev, [fix.id]: e.target.value }));
+                            setSelectedIds((prev) => ({ ...prev, [fix.id]: true }));
+                          }}
+                          placeholder={fix.input_placeholder || "Enter detail..."}
+                          className="flex-1 px-3 py-1.5 rounded-lg border border-[#D8CFE2] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleApplyOne(fix)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-[#FFFFFF] text-[11px] font-bold hover:bg-[#49376F] cursor-pointer shrink-0"
+                        >
+                          <Check className="w-3 h-3" />
+                          <span>Save</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5 pt-1">
+                      {fix.original_text && (
+                        <div className="px-2.5 py-1.5 rounded-lg bg-[#FEF2F2] text-[11px] text-[#7F1D1D]">
+                          <strong>Current:</strong> {fix.original_text}
+                        </div>
+                      )}
+                      {fix.proposed_text && (
+                        <div className="px-2.5 py-1.5 rounded-lg bg-[#DCFCE7]/60 text-[11px] text-[#166534]">
+                          <strong>Improved:</strong> {fix.proposed_text}
+                        </div>
+                      )}
+                      <div className="flex items-center justify-between pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onNavigateToSection(fix.target_path.section);
+                            onClose();
+                          }}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#575163] hover:text-[#5F4A8B] cursor-pointer"
+                        >
+                          <span>Edit manually</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleApplyOne(fix)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#5F4A8B] text-[#FFFFFF] text-[11px] font-bold hover:bg-[#49376F] cursor-pointer"
+                        >
+                          <Check className="w-3 h-3" />
+                          <span>Apply Fix</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
+        </div>
+
+        {/* Footer */}
+        <div className="px-5 py-3.5 bg-[#FFFFFF] border-t border-[#E6E1EC] flex items-center justify-between gap-3">
+          {ignoredIds.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setIgnoredIds([])}
+              className="text-xs font-semibold text-[#5F4A8B] hover:underline cursor-pointer"
+            >
+              Restore {ignoredIds.length} dismissed
+            </button>
+          ) : (
+            <span className="text-[11px] text-[#575163]">
+              Every edit supports Ctrl+Z Undo
+            </span>
+          )}
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleApplySelected}
+              disabled={selectedSafeCount === 0}
+              className="px-3.5 py-2 rounded-xl bg-[#5F4A8B] text-[#FFFFFF] text-xs font-bold hover:bg-[#49376F] disabled:opacity-50 cursor-pointer"
+            >
+              Apply Selected ({selectedSafeCount})
+            </button>
+          </div>
         </div>
       </div>
     </div>

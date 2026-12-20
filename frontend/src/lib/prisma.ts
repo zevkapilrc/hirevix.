@@ -1,5 +1,5 @@
-// ═══════════════════════════════════════════════════════════════
-// Hyrevix Database Access - Prisma Singleton Client
+﻿// ═══════════════════════════════════════════════════════════════
+// Hirevix. Database Access - Prisma Singleton Client
 // ═══════════════════════════════════════════════════════════════
 
 import { PrismaClient } from "@prisma/client";

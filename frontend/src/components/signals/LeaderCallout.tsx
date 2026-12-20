@@ -13,9 +13,9 @@ export interface LeaderCalloutProps {
 }
 
 const ACCENT_COLORS = {
-  resume:    "#1F6FEB",
+  resume:    "#5F4A8B",
   ats:       "#12B5A6",
-  career:    "#7C5CFF",
+  career:    "#5F4A8B",
   interview: "#FF8A3D",
   jobs:      "#10B981",
   tools:     "#E0508F",
@@ -50,9 +50,9 @@ export function LeaderCallout({
     return () => observer.disconnect();
   }, []);
 
-  const accentColor = ACCENT_COLORS[featureAccent] || "#1F6FEB";
-  const lineColor = onDark ? "#4C93FF" : "#102844";
-  const dotColor = onDark ? "#FFC857" : "#102844";
+  const accentColor = ACCENT_COLORS[featureAccent] || "#5F4A8B";
+  const lineColor = onDark ? "#4C93FF" : "#000000";
+  const dotColor = onDark ? "#FFC857" : "#000000";
 
   return (
     <div
@@ -95,8 +95,8 @@ export function LeaderCallout({
       <div
         className={`px-3 py-1.5 rounded-card border shadow-subtle text-left transition-all duration-500 ${
           onDark
-            ? "bg-[#6941F5] border-white/20 text-white"
-            : "bg-white border-[#DDE4EE] text-[#0E1B2C]"
+            ? "bg-[#5F4A8B] border-white/20 text-white"
+            : "bg-[#FFFFFF] border-[#DDE4EE] text-[#0E1B2C]"
         } ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"}`}
         style={{
           borderTopColor: accentColor,
@@ -109,7 +109,7 @@ export function LeaderCallout({
         {sublabel && (
           <span
             className={`block font-sans text-[11px] leading-tight mt-0.5 ${
-              onDark ? "text-[#AFC0D9]" : "text-[#51607A]"
+              onDark ? "text-[#AFC0D9]" : "text-[#575163]"
             }`}
           >
             {sublabel}

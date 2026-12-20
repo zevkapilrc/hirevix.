@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { AlertCircle, RefreshCw, ChevronDown, Copy, Check } from "lucide-react";
@@ -15,7 +15,7 @@ export interface ErrorPanelProps {
 }
 
 /**
- * HYREVIX ErrorPanel Component (Spec §8.10)
+ * Hirevix. ErrorPanel Component (Spec §8.10)
  * Actionable recovery path, semantic danger styling, and collapsible technical details.
  */
 export const ErrorPanel: React.FC<ErrorPanelProps> = ({

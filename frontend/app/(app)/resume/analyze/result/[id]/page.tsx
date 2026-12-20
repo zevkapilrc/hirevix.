@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
+import { ResumeAnalysisWorkspace } from "@/src/components/resume/workspace/ResumeAnalysisWorkspace";
 
 export default function ResumeAnalyzeResultPage({
   params,
 }: {
   params?: { id?: string };
 }) {
-  const router = useRouter();
   const routeParams = useParams();
   const id = params?.id || (routeParams?.id as string) || "sample";
 
-  useEffect(() => {
-    router.replace(`/resume/report/${id}`);
-  }, [id, router]);
-
-  return null;
+  return <ResumeAnalysisWorkspace analysisId={id} />;
 }

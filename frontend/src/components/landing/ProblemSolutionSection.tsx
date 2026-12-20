@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { XCircle, CheckCircle2, ArrowRight } from "lucide-react";
@@ -18,7 +18,7 @@ const COMPARISONS = [
       "Generic chatbots fabricate company revenues, certifications, and responsibilities you never held - causing disaster during recruiter screens.",
     solutionTitle: "Evidence-First Grounding",
     solutionText:
-      "Every bullet optimization is strictly bounded by facts in your document. Hyrevix highlights gaps instead of inventing imaginary credentials.",
+      "Every bullet optimization is strictly bounded by facts in your document. Hirevix. highlights gaps instead of inventing imaginary credentials.",
   },
   {
     problemTitle: "Fragmented Point Solutions",
@@ -32,18 +32,18 @@ const COMPARISONS = [
 
 export default function ProblemSolutionSection() {
   return (
-    <section className="py-20 sm:py-28 bg-[#FAF8FF] border-b border-[#E5E7EB]">
+    <section className="py-20 sm:py-28 bg-[#FFFFFF] border-b border-[#E6E1EC]">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E5E7EB] text-[#17143F] text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-xs font-semibold">
             <span>The Reality of Career Tools</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827]">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#28252D]">
             Built to fix what generic career platforms broke.
           </h2>
-          <p className="text-base text-[#6B7280] leading-relaxed">
-            Most resume tools are superficial wrappers around generative chatbots. Hyrevix was engineered for transparency, technical accuracy, and verifiable candidate outcomes.
+          <p className="text-base text-[#7E778B] leading-relaxed">
+            Most resume tools are superficial wrappers around generative chatbots. Hirevix. was engineered for transparency, technical accuracy, and verifiable candidate outcomes.
           </p>
         </div>
 
@@ -52,7 +52,7 @@ export default function ProblemSolutionSection() {
           {COMPARISONS.map((item, idx) => (
             <div
               key={idx}
-              className="rounded-xl border border-[#E5E7EB] bg-white p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-6"
+              className="rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-6"
             >
               {/* Problem Block */}
               <div className="space-y-2">
@@ -60,10 +60,10 @@ export default function ProblemSolutionSection() {
                   <XCircle size={15} />
                   <span>The Problem</span>
                 </div>
-                <h3 className="text-base font-bold text-[#111827]">
+                <h3 className="text-base font-bold text-[#28252D]">
                   {item.problemTitle}
                 </h3>
-                <p className="text-xs text-[#6B7280] leading-relaxed">
+                <p className="text-xs text-[#7E778B] leading-relaxed">
                   {item.problemText}
                 </p>
               </div>
@@ -74,9 +74,9 @@ export default function ProblemSolutionSection() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#166534]">
                     <CheckCircle2 size={15} />
-                    <span>The Hyrevix Answer</span>
+                    <span>The Hirevix. Answer</span>
                   </div>
-                  <h4 className="text-base font-bold text-[#111827]">
+                  <h4 className="text-base font-bold text-[#28252D]">
                     {item.solutionTitle}
                   </h4>
                   <p className="text-xs text-[#374151] leading-relaxed font-medium">

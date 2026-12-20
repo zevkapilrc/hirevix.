@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { TEMPLATE_THEMES, TemplateFont, TemplateSpacing } from "../types/template-types";
@@ -116,7 +116,7 @@ export function UniversalDocumentRenderer({
             </div>
 
             <div className="text-[11px] text-[#73706D] font-mono">
-              Hyrevix Smart Document
+              Hirevix. Smart Document
             </div>
           </div>
         )}

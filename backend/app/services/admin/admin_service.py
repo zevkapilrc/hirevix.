@@ -280,100 +280,50 @@ class AdminOperationsService:
             }
         ]
 
-        self.ai_failures: List[Dict[str, Any]] = [
-            {
-                "id": "fail_01",
-                "user_email": "priya.agri@example.com",
-                "resume_name": "Priya_Sharma_Resume.pdf",
-                "provider": "Gemini-1.5-Pro",
-                "pipeline": "Deep Agriculture Section Taxonomy",
-                "error": "Rate limit exceeded (429 ResourceExhausted) during deep section taxonomy",
-                "timestamp": "2026-09-04T05:10:00Z",
-                "status": "RESOLVED_AUTO"
-            },
-            {
-                "id": "fail_02",
-                "user_email": "rahul.legal@example.com",
-                "resume_name": "Rahul_Verma_CV.docx",
-                "provider": "Groq-Llama-3.3-70B",
-                "pipeline": "Interview Arena Simulation Evaluation",
-                "error": "JSON parse error on truncated feedback response payload",
-                "timestamp": "2026-09-04T08:35:00Z",
-                "status": "RESOLVED_AUTO"
-            }
-        ]
+        self.ai_failures: List[Dict[str, Any]] = []
 
         self.ai_telemetry_data = {
             "models": [
                 {
-                    "name": "Gemini-1.5-Flash",
-                    "provider": "Google DeepMind",
-                    "role": "Primary Extraction & ATS Engine",
-                    "tokens_consumed": 2480500,
-                    "estimated_cost_usd": 0.18,
-                    "estimated_cost_inr": 15.30,
-                    "success_rate": 99.8,
-                    "avg_latency_s": 1.12,
+                    "name": "gemini-2.5-flash",
+                    "provider": "Google Gemini API",
+                    "role": "Primary Reasoning & Multimodal Extraction",
+                    "tokens_consumed": 0,
+                    "estimated_cost_usd": 0.0,
+                    "estimated_cost_inr": 0.0,
+                    "success_rate": 100.0,
+                    "avg_latency_s": 0.0,
                     "status": "ONLINE"
                 },
                 {
-                    "name": "Gemini-1.5-Pro",
-                    "provider": "Google DeepMind",
-                    "role": "Deep Reasoning & Section Analysis",
-                    "tokens_consumed": 684200,
-                    "estimated_cost_usd": 0.96,
-                    "estimated_cost_inr": 81.60,
-                    "success_rate": 98.6,
-                    "avg_latency_s": 2.45,
+                    "name": "gemini-2.5-pro",
+                    "provider": "Google Gemini API",
+                    "role": "Deep Critical Reasoning & Interpretation",
+                    "tokens_consumed": 0,
+                    "estimated_cost_usd": 0.0,
+                    "estimated_cost_inr": 0.0,
+                    "success_rate": 100.0,
+                    "avg_latency_s": 0.0,
                     "status": "ONLINE"
                 },
                 {
-                    "name": "Groq-Llama-3.3-70B",
+                    "name": "openai/gpt-oss-120b",
                     "provider": "Groq LPUs",
-                    "role": "Instant Fallback & Arena Feedback",
-                    "tokens_consumed": 412000,
-                    "estimated_cost_usd": 0.24,
-                    "estimated_cost_inr": 20.40,
-                    "success_rate": 99.9,
-                    "avg_latency_s": 0.42,
+                    "role": "Fast Inference, Verification & Fallback",
+                    "tokens_consumed": 0,
+                    "estimated_cost_usd": 0.0,
+                    "estimated_cost_inr": 0.0,
+                    "success_rate": 100.0,
+                    "avg_latency_s": 0.0,
                     "status": "ONLINE"
                 }
             ],
-            "call_types": [
-                {
-                    "type": "Resume Text & OCR Extraction",
-                    "calls_count": 4820,
-                    "error_rate_pct": 0.8,
-                    "avg_duration_ms": 840,
-                    "status": "HEALTHY"
-                },
-                {
-                    "type": "ATS Scoring & Section Taxonomy",
-                    "calls_count": 4610,
-                    "error_rate_pct": 1.1,
-                    "avg_duration_ms": 1150,
-                    "status": "HEALTHY"
-                },
-                {
-                    "type": "Interview Arena Evaluation",
-                    "calls_count": 1280,
-                    "error_rate_pct": 0.4,
-                    "avg_duration_ms": 620,
-                    "status": "HEALTHY"
-                },
-                {
-                    "type": "Career Radar Gap Analysis",
-                    "calls_count": 2190,
-                    "error_rate_pct": 0.5,
-                    "avg_duration_ms": 980,
-                    "status": "HEALTHY"
-                }
-            ],
-            "rate_limit_hits": 14,
-            "fallback_model_trigger_counts": 18,
-            "total_tokens_month": 3576700,
-            "total_cost_usd": 1.38,
-            "total_cost_inr": 117.30
+            "call_types": [],
+            "rate_limit_hits": 0,
+            "fallback_model_trigger_counts": 0,
+            "total_tokens_month": 0,
+            "total_cost_usd": 0.0,
+            "total_cost_inr": 0.0
         }
 
         self.support_tickets: List[Dict[str, Any]] = [
@@ -415,8 +365,8 @@ class AdminOperationsService:
             "free_interview_limit": 2,
             "pro_interview_limit": 25,
             "subscription_duration_days": 30,
-            "primary_ai_provider": "Gemini-1.5-Flash",
-            "fallback_ai_provider": "Groq-Llama-3.3-70B",
+            "primary_ai_provider": "gemini-2.5-flash",
+            "fallback_ai_provider": "openai/gpt-oss-120b",
             "feature_flags": {
                 "resume_analyzer": True,
                 "career_radar": True,
@@ -679,14 +629,115 @@ class AdminOperationsService:
             "total_indexed": sum(p["jobs_count"] for p in self.job_providers.values())
         }
 
-    # ── 8. AI ENGINE TELEMETRY & RETRY ──
+    # ── 8. AI ENGINE TELEMETRY, CONTROLS & RETRY (AI CORE 2.0) ──
     def get_ai_telemetry(self) -> Dict[str, Any]:
+        from ..ai_core import ai_core_gateway
+
+        health = ai_core_gateway.providers.get_health_summary()
+        live = ai_core_gateway.observability.get_dashboard_telemetry()
+        quota = ai_core_gateway.quota.get_snapshot()
+        policies = ai_core_gateway.router.get_policy_state()
+        tasks = ai_core_gateway.tasks.list_tasks()
+
+        model_rows: List[Dict[str, Any]] = []
+        live_models = live.get("model_breakdown", {})
+        if live_models:
+            for model_name, stats in live_models.items():
+                provider_label = "Google Gemini API" if "gemini" in model_name else ("Groq LPUs" if ("gpt-oss" in model_name or "qwen" in model_name) else "Hirevix Core")
+                prov_key = "gemini" if "gemini" in model_name else ("groq" if "groq" in provider_label.lower() else "")
+                prov_health = health.get(prov_key, {})
+                status_str = "ONLINE" if prov_health.get("available", True) else ("DISABLED" if not prov_health.get("enabled", True) else "DEGRADED")
+                model_rows.append({
+                    "name": model_name,
+                    "provider": provider_label,
+                    "role": "Live AI Core Model",
+                    "tokens_consumed": stats["tokens"],
+                    "estimated_cost_usd": stats["cost_usd"],
+                    "estimated_cost_inr": round(stats["cost_usd"] * 85.0, 2),
+                    "success_rate": stats["success_rate_pct"],
+                    "avg_latency_s": round(stats["avg_latency_ms"] / 1000.0, 2),
+                    "status": status_str,
+                })
+        else:
+            # Populate baseline rows from live provider configuration
+            model_rows = [
+                {
+                    "name": health["gemini"]["default_model"],
+                    "provider": "Google Gemini API",
+                    "role": "Complex Reasoning, Multimodal & Extraction",
+                    "tokens_consumed": 0,
+                    "estimated_cost_usd": 0.0,
+                    "estimated_cost_inr": 0.0,
+                    "success_rate": 100.0,
+                    "avg_latency_s": 0.0,
+                    "status": "ONLINE" if health["gemini"]["available"] else ("DISABLED" if not health["gemini"]["enabled"] else "DEGRADED"),
+                },
+                {
+                    "name": health["groq"]["default_model"],
+                    "provider": "Groq LPUs",
+                    "role": "Fast Inference, Verification & Fallback",
+                    "tokens_consumed": 0,
+                    "estimated_cost_usd": 0.0,
+                    "estimated_cost_inr": 0.0,
+                    "success_rate": 100.0,
+                    "avg_latency_s": 0.0,
+                    "status": "ONLINE" if health["groq"]["available"] else ("DISABLED" if not health["groq"]["enabled"] else "DEGRADED"),
+                },
+            ]
+
+        call_types = [
+            {
+                "type": t_id,
+                "calls_count": t_stats["requests"],
+                "error_rate_pct": t_stats["error_rate_pct"],
+                "avg_duration_ms": t_stats["avg_latency_ms"],
+                "status": "HEALTHY" if t_stats["error_rate_pct"] < 5.0 else "DEGRADED",
+            }
+            for t_id, t_stats in live.get("task_breakdown", {}).items()
+        ]
+
+        live_failures = live.get("recent_failures", [])
+        merged_failures = [
+            {
+                "id": f.get("id"),
+                "user_email": f.get("user_id", "anonymous"),
+                "resume_name": f.get("task_id", "ai_task"),
+                "provider": f.get("provider", "none"),
+                "pipeline": f.get("feature", "ai_core"),
+                "error": f.get("error", ""),
+                "timestamp": f.get("timestamp"),
+                "status": f.get("status", "FAILED"),
+            }
+            for f in live_failures
+        ] + self.ai_failures
+
+        cooldown_count = len(quota.get("cooldowns_remaining_s", {}))
+
         return {
-            **self.ai_telemetry_data,
-            "failures": self.ai_failures
+            "models": model_rows,
+            "call_types": call_types,
+            "rate_limit_hits": cooldown_count,
+            "fallback_model_trigger_counts": live.get("fallback_count", 0),
+            "total_tokens_month": live.get("total_tokens", 0),
+            "total_cost_usd": live.get("estimated_cost_usd", 0.0),
+            "total_cost_inr": live.get("estimated_cost_inr", 0.0),
+            "failures": merged_failures,
+            # AI Core 2.0 Extended Control Center Payloads
+            "providers": health,
+            "live_telemetry": live,
+            "quota": quota,
+            "routing_policies": policies,
+            "registered_tasks": tasks,
         }
 
     def retry_ai_failure(self, failure_id: str, admin_email: str) -> Dict[str, Any]:
+        from ..ai_core import ai_core_gateway
+
+        for f in ai_core_gateway.observability.failures:
+            if f.get("id") == failure_id:
+                f["status"] = "RESOLVED_MANUAL"
+                audit_logger.log(admin_email, "RETRY_AI_PIPELINE", "AI_EVENT", failure_id, f"Manual retry resolved by {admin_email}")
+                return f
         for f in self.ai_failures:
             if f["id"] == failure_id:
                 f["status"] = "RESOLVED_MANUAL"

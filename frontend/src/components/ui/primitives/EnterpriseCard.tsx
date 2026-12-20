@@ -25,7 +25,7 @@ export const EnterpriseCard: React.FC<EnterpriseCardProps> = ({
 
   return (
     <div
-      className={`bg-white rounded-2xl transition-all ${
+      className={`bg-[#FFFFFF] rounded-2xl transition-all ${
         bordered ? "border border-[#E5D5D8]" : ""
       } ${
         elevated ? "shadow-md hover:shadow-lg" : "shadow-2xs"

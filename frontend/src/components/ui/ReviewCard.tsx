@@ -15,34 +15,34 @@ const ACCENT_STYLES: Record<
   }
 > = {
   resume: {
-    topBorder: "hover:border-t-[#4F46E5]",
-    chipBg: "bg-[#FAF8FF]",
-    chipText: "text-[#5B3FD9]",
-    chipBorder: "border-[#4F46E5]/30",
+    topBorder: "hover:border-t-[#5F4A8B]",
+    chipBg: "bg-[#FFFFFF]",
+    chipText: "text-[#5F4A8B]",
+    chipBorder: "border-[#5F4A8B]/30",
   },
   radar: {
     topBorder: "hover:border-t-[#0D9488]",
-    chipBg: "bg-[#FAF8FF]",
+    chipBg: "bg-[#FFFFFF]",
     chipText: "text-[#0D9488]",
     chipBorder: "border-[#0D9488]/30",
   },
   interview: {
     topBorder: "hover:border-t-[#F59E0B]",
-    chipBg: "bg-[#FAF8FF]",
-    chipText: "text-[#D97706]",
+    chipBg: "bg-[#FFFFFF]",
+    chipText: "text-[#5F4A8B]",
     chipBorder: "border-[#F59E0B]/30",
   },
   jobs: {
     topBorder: "hover:border-t-[#10B981]",
-    chipBg: "bg-[#FAF8FF]",
+    chipBg: "bg-[#FFFFFF]",
     chipText: "text-[#16A34A]",
     chipBorder: "border-[#10B981]/30",
   },
   skills: {
-    topBorder: "hover:border-t-[#6941F5]",
-    chipBg: "bg-[#F0ECFF]",
-    chipText: "text-[#5B3FD9]",
-    chipBorder: "border-[#6941F5]/30",
+    topBorder: "hover:border-t-[#5F4A8B]",
+    chipBg: "bg-[#E8DFF0]",
+    chipText: "text-[#5F4A8B]",
+    chipBorder: "border-[#5F4A8B]/30",
   },
 };
 
@@ -67,10 +67,10 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
   return (
     <div
       className={cn(
-        "rounded-[14px] bg-[#FFFCF7] border border-[#E7E3F5] p-5",
+        "rounded-[14px] bg-[#FFFFFF] border border-[#E6E1EC] p-5",
         "shadow-[0_2px_12px_rgba(37,35,38,0.04)]",
-        "transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#E7E3F5]",
-        "border-t-2 border-t-transparent hover:border-t-[#102844]",
+        "transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#E6E1EC]",
+        "border-t-2 border-t-transparent hover:border-t-[#000000]",
         "flex flex-col justify-between text-left",
         className
       )}
@@ -84,12 +84,12 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
                 key={i}
                 className={cn(
                   "w-3.5 h-3.5",
-                  i < review.rating ? "fill-[#B39A72] text-[#B39A72]" : "text-[#E7E3F5]"
+                  i < review.rating ? "fill-[#B39A72] text-[#B39A72]" : "text-[#E6E1EC]"
                 )}
               />
             ))}
           </div>
-          <span className="font-ui text-xs text-[#6B6585]">{review.date}</span>
+          <span className="font-ui text-xs text-[#7E778B]">{review.date}</span>
         </div>
 
         {/* Outcome Chip (Geist Mono with feature accent color) */}
@@ -97,7 +97,7 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
           <div className="mb-3.5">
             <span
               className={cn(
-                "inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold border",
+                "type-tech-label inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-normal border",
                 styles.chipBg,
                 styles.chipText,
                 styles.chipBorder
@@ -110,21 +110,21 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
         )}
 
         {/* Quote */}
-        <p className="font-ui text-[15px] leading-[1.6] text-[#1B1535] mb-5">
+        <p className="type-body font-sans font-normal text-[15px] leading-[1.6] text-[#28252D] mb-5">
           &ldquo;{review.quote}&rdquo;
         </p>
       </div>
 
       {/* Author Strip */}
       <div className="pt-3.5 border-t border-[#E3DCD1] flex items-center gap-3">
-        <div className="w-9 h-9 rounded-full bg-[#EEE9E0] text-[#17143F] font-ui font-semibold text-xs flex items-center justify-center shrink-0 border border-[#E7E3F5]">
+        <div className="w-9 h-9 rounded-full bg-[#F7F5F2] text-[#28252D] font-ui font-semibold text-xs flex items-center justify-center shrink-0 border border-[#E6E1EC]">
           {initials}
         </div>
         <div className="min-w-0">
-          <h4 className="font-ui text-sm font-bold text-[#1B1535] leading-tight truncate">
+          <h4 className="font-ui text-sm font-bold text-[#28252D] leading-tight truncate">
             {review.name}
           </h4>
-          <p className="font-ui text-xs text-[#6B6585] leading-tight truncate mt-0.5">
+          <p className="font-ui text-xs text-[#7E778B] leading-tight truncate mt-0.5">
             {review.role} · {review.college}
           </p>
         </div>

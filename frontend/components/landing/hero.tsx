@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight01Icon } from "hugeicons-react";
+import { ArrowUpRight } from "lucide-react";
 import Container from "./container";
 import Heading from "./heading";
 import SubHeading from "./subheading";
@@ -153,7 +153,7 @@ export default function Hero() {
           {/* Badge */}
           <motion.div
             variants={itemVariants}
-            className="text-[#8A1F38] mb-10 inline-flex items-center gap-2 border border-[#8A1F38]/40 bg-[#102844]/20 px-4 py-1.5 text-xs font-bold tracking-widest uppercase backdrop-blur-sm shadow-[0_0_12px_rgba(101,0,21,0.4)] rounded"
+            className="text-[#8A1F38] mb-10 inline-flex items-center gap-2 border border-[#8A1F38]/40 bg-[#000000]/20 px-4 py-1.5 text-xs font-bold tracking-widest uppercase backdrop-blur-sm shadow-[0_0_12px_rgba(101,0,21,0.4)] rounded"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#8A1F38] animate-pulse" />
             Open Source &mdash; Free Forever
@@ -214,10 +214,10 @@ export default function Hero() {
           >
             <Link
               href="/resume/analyze"
-              className="group text-white bg-[#102844] hover:bg-[#8A1F38] inline-flex items-center justify-center gap-2 px-8 py-3 text-sm font-bold tracking-wider uppercase transition-all active:scale-[0.97] rounded border border-[#8A1F38]/50 shadow-[0_0_20px_rgba(101,0,21,0.6)]"
+              className="group text-white bg-[#000000] hover:bg-[#8A1F38] inline-flex items-center justify-center gap-2 px-8 py-3 text-sm font-bold tracking-wider uppercase transition-all active:scale-[0.97] rounded border border-[#8A1F38]/50 shadow-[0_0_20px_rgba(101,0,21,0.6)]"
             >
               Browse Components
-              <ArrowUpRight01Icon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
               href="https://github.com"
@@ -264,7 +264,7 @@ export default function Hero() {
                         transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
                       },
                     }}
-                    className="border border-[#8A1F38]/30 bg-[#102844]/10 px-4 py-2 text-xs font-bold tracking-wider text-white/70 uppercase rounded"
+                    className="border border-[#8A1F38]/30 bg-[#000000]/10 px-4 py-2 text-xs font-bold tracking-wider text-white/70 uppercase rounded"
                   >
                     {stat}
                   </motion.div>

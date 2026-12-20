@@ -63,24 +63,7 @@ Client applications are never permitted to declare payment amounts; payments mus
   - Unlimited Saved Jobs and Kanban Application Tracker
   - 50 Daily AI Career Assistance Requests
 
-### 2.3. ENTERPRISE (Institutions & Colleges)
-- **ID:** `ENTERPRISE_149`
-- **Aliases:** `enterprise`, `enterprise_149`, `org`, `organization`, `team`, `college`
-- **Price:** ₹149.00 (INR) per member / month
-- **Billing Interval:** `monthly` (30 calendar days per seat)
-- **Target:** Universities, engineering placement cells, corporate talent teams
-- **Entitlements:**
-  - Everything in Pro for all assigned members
-  - 60 ATS Analyses per member / month
-  - 60 Mock Interviews per member / month
-  - Dedicated Institutional Team Workspace
-  - Centralized Member Management Console & Roster Import
-  - Organization Admin Dashboard & Analytics
-  - Cohort-wide Skill Gap Telemetry
-  - University Placement Readiness Reports
-  - Centralized Consolidated Invoicing & Payment Terms
-
-### 2.4. PRO ANNUAL (Legacy / VIP)
+### 2.3. PRO ANNUAL (Yearly Pass)
 - **ID:** `PRO_199`
 - **Price:** ₹199.00 (INR) for 365 calendar days
 - **Target:** Long-term candidates wanting uninterrupted access
@@ -99,13 +82,6 @@ PLAN_ALIASES: Dict[str, str] = {
     "pro99": PlanTier.PRO_99.value,
     "monthly": PlanTier.PRO_99.value,
     "pro_monthly": PlanTier.PRO_99.value,
-    "enterprise": PlanTier.ENTERPRISE_149.value,
-    "enterprise_149": PlanTier.ENTERPRISE_149.value,
-    "enterprise149": PlanTier.ENTERPRISE_149.value,
-    "org": PlanTier.ENTERPRISE_149.value,
-    "organization": PlanTier.ENTERPRISE_149.value,
-    "college": PlanTier.ENTERPRISE_149.value,
-    "team": PlanTier.ENTERPRISE_149.value,
     "pro_plus": PlanTier.PRO_199.value,
     "pro_199": PlanTier.PRO_199.value,
     "annual": PlanTier.PRO_199.value,

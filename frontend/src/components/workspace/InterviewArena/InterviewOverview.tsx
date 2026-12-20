@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
@@ -80,15 +80,15 @@ export function InterviewOverview({
   };
 
   return (
-    <div className="w-full flex flex-col gap-6 sm:gap-8 text-[#111827] dark:text-white max-w-5xl mx-auto">
+    <div className="w-full flex flex-col gap-6 sm:gap-8 text-[#28252D] max-w-5xl mx-auto">
       {/* ── 1. CLEAN PAGE INTRODUCTION (NO HUGE BORDERED HERO) ───── */}
       <div className="flex flex-col gap-1.5 pt-1">
-        <h1 className="text-2xl sm:text-[32px] font-extrabold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
+        <h1 className="text-2xl sm:text-[32px] font-extrabold tracking-tight text-[#28252D] leading-tight m-0">
           Prepare for your next interview.
         </h1>
-        <p className="text-[14px] sm:text-[15px] text-[#6B7280] dark:text-neutral-400 font-normal m-0">
+        <p className="text-[14px] sm:text-[15px] text-[#7E778B] font-normal m-0">
           Practice the areas that matter most for{" "}
-          <span className="text-[#111827] dark:text-white font-medium">{targetRole}</span>.
+          <span className="text-[#28252D] font-medium">{targetRole}</span>.
         </p>
       </div>
 
@@ -138,7 +138,7 @@ export function InterviewOverview({
         />
       </div>
 
-      {/* ── 6. SUBTLE HYREVIX AI COACH ENTRY ──────────────────────── */}
+      {/* ── 6. SUBTLE Hirevix. AI COACH ENTRY ──────────────────────── */}
       <AICoachSubtlePrompt
         targetRole={targetRole}
         insightText="Based on your recent practice, system design is your biggest opportunity."

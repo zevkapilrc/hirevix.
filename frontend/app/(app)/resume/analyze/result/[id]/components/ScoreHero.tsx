@@ -37,27 +37,27 @@ interface ScoreHeroProps {
 
 const VERDICT_CONFIG = {
   "Strong Match": {
-    color: "text-emerald-700",
-    bg: "bg-emerald-50",
-    border: "border-emerald-200",
+    color: "text-[#287A55]",
+    bg: "bg-[#ECF5F0]",
+    border: "border-[#CBE3D6]",
     ring: "#10B981",
   },
   "Potential Match": {
-    color: "text-teal-700",
-    bg: "bg-teal-50",
-    border: "border-teal-200",
+    color: "text-[#287A55]",
+    bg: "bg-[#ECF5F0]",
+    border: "border-[#CBE3D6]",
     ring: "#0D9488",
   },
   "Needs Improvement": {
-    color: "text-amber-800",
-    bg: "bg-amber-50",
-    border: "border-amber-200",
+    color: "text-[#5F4A8B]",
+    bg: "bg-[#FEF8D4]",
+    border: "border-[#E6E1EC]/35",
     ring: "#F59E0B",
   },
   "Low Relevance": {
-    color: "text-rose-700",
-    bg: "bg-rose-50",
-    border: "border-rose-200",
+    color: "text-[#B74747]",
+    bg: "bg-[#FDF0F0]",
+    border: "border-[#F2D2D2]/50",
     ring: "#DC2626",
   },
 };
@@ -110,14 +110,14 @@ export function ScoreHero({
   const strokeDashoffset = circumference - (animatedScore / 100) * circumference;
 
   return (
-    <section className="pt-8 pb-6 relative isolate bg-white border-b border-[#E9E2FF] overflow-hidden" aria-label="Resume Score Overview">
+    <section className="pt-8 pb-6 relative isolate bg-[#FFFFFF] border-b border-[#E6E1EC] overflow-hidden" aria-label="Resume Score Overview">
       {/* Home Page Hero Backdrop (Aurora + Grid + Vectors + Trellis Pattern Overlay) */}
       <HomeHeroBackdrop />
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Left: Score Ring (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+          <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
             <div className="relative">
               <svg
                 width={size}
@@ -131,7 +131,7 @@ export function ScoreHero({
                   cx={size / 2}
                   cy={size / 2}
                   r={radius}
-                  stroke="#E7E3F5"
+                  stroke="#E6E1EC"
                   strokeWidth={strokeWidth}
                   fill="transparent"
                 />
@@ -186,13 +186,13 @@ export function ScoreHero({
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
-              Better than <strong className="text-[#172B45] font-bold tabular-nums">{percentile}%</strong> of resumes for this role
+              Better than <strong className="text-[#28252D] font-bold tabular-nums">{percentile}%</strong> of resumes for this role
             </motion.p>
 
             {/* Delta chip */}
             {delta !== 0 && (
               <motion.span
-                className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 shadow-2xs font-mono tabular-nums"
+                className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ECF5F0] text-[#287A55] text-[11px] font-bold border border-[#CBE3D6] shadow-2xs font-mono tabular-nums"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2 }}
@@ -206,32 +206,32 @@ export function ScoreHero({
           <div className="lg:col-span-8 flex flex-col gap-4">
             {/* Next Best Action card */}
             <motion.div
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E9E2FF] border-l-4 border-l-[#6941F5] shadow-xs"
+              className="p-5 sm:p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] border-l-4 border-l-[#5F4A8B] shadow-xs"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6, duration: 0.5 }}
             >
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center shrink-0 mt-0.5 border border-[#CFD7E2]">
+                <div className="w-10 h-10 rounded-lg bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center shrink-0 mt-0.5 border border-[#E6E1EC]">
                   <Target size={20} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-[#6941F5] font-mono">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-[#5F4A8B] font-mono">
                       Priority Remediation Action
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 font-mono tabular-nums">
+                    <span className="px-2 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55] text-[11px] font-bold border border-[#CBE3D6] font-mono tabular-nums">
                       +{nextBestAction.estimatedPoints} pts potential gain
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-[#172B45] font-display m-0 tracking-tight">
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#28252D] font-display m-0 tracking-tight">
                     {nextBestAction.title}
                   </h3>
                 </div>
                 <Link href="/resume/builder" className="no-underline shrink-0">
                   <button
                     type="button"
-                    className="px-4 py-2.5 rounded-lg bg-[#5B3FD9] hover:bg-[#4A31B8] active:bg-[#3A2692] text-white text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-1.5 border-0 shadow-xs hover:shadow-md"
+                    className="px-4 py-2.5 rounded-lg bg-[#5F4A8B] hover:bg-[#392A59] active:bg-[#392A59] text-white text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-1.5 border-0 shadow-xs hover:shadow-md"
                   >
                     <span>Apply fix</span>
                     <ArrowRight size={14} />
@@ -247,41 +247,41 @@ export function ScoreHero({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.5 }}
             >
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E9E2FF] shadow-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <Target size={14} className="text-[#6941F5]" />
+                  <Target size={14} className="text-[#5F4A8B]" />
                   <span className="text-[10px] uppercase tracking-wider font-bold text-[#758196] font-mono">
                     Keywords
                   </span>
                 </div>
-                <div className="text-xl sm:text-2xl font-black text-[#172B45] tracking-tight font-display tabular-nums">
+                <div className="text-xl sm:text-2xl font-black text-[#28252D] tracking-tight font-display tabular-nums">
                   {quickStats.keywordsMatched}
                   <span className="text-[#758196] font-semibold text-base font-sans">/{quickStats.keywordsTotal}</span>
                 </div>
                 <span className="text-[11px] text-[#536174] font-sans">matched against JD</span>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E9E2FF] shadow-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
                 <div className="flex items-center gap-2 mb-1.5">
                   <AlertTriangle size={14} className="text-[#9A6700]" />
                   <span className="text-[10px] uppercase tracking-wider font-bold text-[#758196] font-mono">
                     Issues
                   </span>
                 </div>
-                <div className="text-xl sm:text-2xl font-black text-[#172B45] tracking-tight font-display tabular-nums">
+                <div className="text-xl sm:text-2xl font-black text-[#28252D] tracking-tight font-display tabular-nums">
                   {quickStats.issuesFound}
                 </div>
                 <span className="text-[11px] text-[#536174] font-sans">remediation points</span>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E9E2FF] shadow-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
                 <div className="flex items-center gap-2 mb-1.5">
                   <Clock size={14} className="text-[#18794E]" />
                   <span className="text-[10px] uppercase tracking-wider font-bold text-[#758196] font-mono">
                     Est. Fix Time
                   </span>
                 </div>
-                <div className="text-xl sm:text-2xl font-black text-[#172B45] tracking-tight font-display tabular-nums">
+                <div className="text-xl sm:text-2xl font-black text-[#28252D] tracking-tight font-display tabular-nums">
                   {quickStats.estTimeToFix}
                   <span className="text-sm font-semibold text-[#758196] font-sans"> min</span>
                 </div>
@@ -291,19 +291,19 @@ export function ScoreHero({
 
             {/* Confidence note */}
             <motion.div
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F4F6F9] border border-[#E9E2FF] text-xs text-[#536174] font-sans"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F7F5F2] border border-[#E6E1EC] text-xs text-[#536174] font-sans"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
               <ShieldCheck size={15} className="text-[#18794E] shrink-0" />
               <span>
-                Analysis confidence: <strong className="text-[#172B45] font-bold">{confidenceLevel}</strong>
+                Analysis confidence: <strong className="text-[#28252D] font-bold">{confidenceLevel}</strong>
                 {jdProvided ? " (Target JD verified)" : " (Market benchmark calibrated)"}
               </span>
               <button
                 type="button"
-                className="ml-auto text-[#758196] hover:text-[#172B45] cursor-pointer bg-transparent border-0"
+                className="ml-auto text-[#758196] hover:text-[#28252D] cursor-pointer bg-transparent border-0"
                 title="How is this calculated?"
               >
                 <Info size={14} />

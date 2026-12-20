@@ -1,5 +1,5 @@
-/**
- * HYREVIX ANIMATION & MOTION SYSTEM (src/design/motion.ts)
+﻿/**
+ * Hirevix. ANIMATION & MOTION SYSTEM (src/design/motion.ts)
  * Single source of truth for all choreographed, purposeful, performant animations.
  *
  * Core principles:
@@ -29,7 +29,7 @@ export const MOTION_DURATIONS = {
 
 // ── 2. EASING CURVES ──────────────────────────────────────────────
 export const MOTION_EASES = {
-  // Canonical Hyrevix Standard Easing: cubic-bezier(0.2, 0.8, 0.2, 1)
+  // Canonical Hirevix. Standard Easing: cubic-bezier(0.2, 0.8, 0.2, 1)
   standard: [0.2, 0.8, 0.2, 1] as [number, number, number, number],
   // Snappy: Quick acceleration into graceful landing
   snappy: [0.16, 1, 0.3, 1] as [number, number, number, number],

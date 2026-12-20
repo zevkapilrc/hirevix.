@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -54,7 +54,7 @@ export default function SignalsPreviewPage() {
 
   const coachSteps = [
     {
-      title: "Welcome to Hyrevix OS",
+      title: "Welcome to Hirevix. OS",
       description: "Your personalized intelligence workspace designed to answer 'What should I do next in my career?'",
     },
     {
@@ -72,7 +72,7 @@ export default function SignalsPreviewPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#0E1B2C] font-sans selection:bg-[#EAF2FF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#130E10] text-[#0E1B2C] font-sans selection:bg-[#EAF2FF] selection:text-[#6941F5]">
       <MarketingNavbar />
 
       <main className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
@@ -82,7 +82,7 @@ export default function SignalsPreviewPage() {
             Design System Specimen
           </span>
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#0E1B2C] mt-2 tracking-tight leading-tight">
-            Hyrevix <MarkerHighlight>Signal System</MarkerHighlight>
+            Hirevix. <MarkerHighlight>Signal System</MarkerHighlight>
           </h1>
           <p className="text-base text-[#51607A] mt-3 leading-relaxed">
             Precise, engineered guidance visuals: SVG + CSS only, zero heavy animation libraries, lightweight (&lt; 15KB), 60fps, responsive collision-avoidance, and WCAG AA contrast calibrated.
@@ -111,18 +111,18 @@ export default function SignalsPreviewPage() {
           </div>
 
           <p className="text-xs text-[#51607A] mb-6">
-            28px navy (<code className="font-mono text-[#17143F]">#102844</code>) circle, white number, amber (<code className="font-mono text-[#17143F]">#FFC857</code>) pulse ring once every 4s. Hover or tap opens popover card. Below 900px, responsive inline chips activate automatically.
+            28px navy (<code className="font-mono text-[#17143F]">#000000</code>) circle, white number, amber (<code className="font-mono text-[#17143F]">#FFC857</code>) pulse ring once every 4s. Hover or tap opens popover card. Below 900px, responsive inline chips activate automatically.
           </p>
 
           {/* Interactive Desktop Canvas */}
-          <div className="relative p-8 bg-white rounded-card border border-[#DDE4EE] shadow-card min-h-[300px] flex flex-col justify-center items-center">
+          <div className="relative p-8 bg-[#130E10] rounded-card border border-[#DDE4EE] shadow-card min-h-[300px] flex flex-col justify-center items-center">
             <div className="w-full max-w-xl p-6 rounded-card border border-[#DDE4EE] bg-[#F4F7FB]/50 space-y-4 relative">
               <div className="flex items-center justify-between pb-3 border-b border-[#DDE4EE]">
                 <span className="font-mono text-xs font-bold text-[#17143F]">RESUME_INTELLIGENCE_VIEW</span>
                 <span className="text-xs text-[#51607A]">ATS 28-Point Audit</span>
               </div>
 
-              <div className="relative p-3 bg-white rounded border border-[#DDE4EE] flex items-center justify-between">
+              <div className="relative p-3 bg-[#130E10] rounded border border-[#DDE4EE] flex items-center justify-between">
                 <span className="text-sm font-medium text-[#0E1B2C]">Deterministic STAR Bullet Scoring</span>
                 <HotspotPin
                   id="pin-star"
@@ -138,7 +138,7 @@ export default function SignalsPreviewPage() {
                 />
               </div>
 
-              <div className="relative p-3 bg-white rounded border border-[#DDE4EE] flex items-center justify-between">
+              <div className="relative p-3 bg-[#130E10] rounded border border-[#DDE4EE] flex items-center justify-between">
                 <span className="text-sm font-medium text-[#0E1B2C]">Applicant Tracking System Format Check</span>
                 <HotspotPin
                   id="pin-ats"
@@ -154,7 +154,7 @@ export default function SignalsPreviewPage() {
                 />
               </div>
 
-              <div className="relative p-3 bg-white rounded border border-[#DDE4EE] flex items-center justify-between">
+              <div className="relative p-3 bg-[#130E10] rounded border border-[#DDE4EE] flex items-center justify-between">
                 <span className="text-sm font-medium text-[#0E1B2C]">Dynamic Next Best Action</span>
                 <HotspotPin
                   id="pin-action"
@@ -198,7 +198,7 @@ export default function SignalsPreviewPage() {
         </section>
 
         {/* ── Section A2: Leader-Line Callouts ── */}
-        <section className="p-6 sm:p-8 bg-white rounded-panel border border-[#DDE4EE] shadow-card mb-12 text-left">
+        <section className="p-6 sm:p-8 bg-[#130E10] rounded-panel border border-[#DDE4EE] shadow-card mb-12 text-left">
           <div className="mb-6 pb-4 border-b border-[#DDE4EE]">
             <span className="text-xs font-mono font-bold text-[#1F6FEB]">A2 · Leader-Line Callouts</span>
             <h2 className="font-heading font-bold text-xl text-[#0E1B2C] mt-0.5">
@@ -211,7 +211,7 @@ export default function SignalsPreviewPage() {
             <div className="p-6 bg-[#F4F7FB] rounded-card border border-[#DDE4EE] relative min-h-[220px] flex flex-col justify-between">
               <span className="text-xs font-mono text-[#51607A]">LIGHT CANVAS DEMO</span>
               <div className="flex items-center justify-between">
-                <div className="p-4 bg-white rounded-card border border-[#DDE4EE] shadow-subtle">
+                <div className="p-4 bg-[#130E10] rounded-card border border-[#DDE4EE] shadow-subtle">
                   <span className="text-xs font-mono font-bold text-[#17143F]">CAREER RADAR</span>
                   <div className="text-lg font-bold text-[#0E1B2C] mt-1">94% Seniority Synergy</div>
                 </div>
@@ -255,7 +255,7 @@ export default function SignalsPreviewPage() {
             </h2>
           </div>
 
-          <div className="p-6 bg-white rounded-card border border-[#DDE4EE] shadow-card space-y-8">
+          <div className="p-6 bg-[#130E10] rounded-card border border-[#DDE4EE] shadow-card space-y-8">
             {/* Horizontal pipeline */}
             <div>
               <span className="text-xs font-mono text-[#51607A] block mb-3">HORIZONTAL PIPELINE FLOW</span>
@@ -293,7 +293,7 @@ export default function SignalsPreviewPage() {
         </section>
 
         {/* ── Section A4: Scan & Detect Overlays ── */}
-        <section className="p-6 sm:p-8 bg-white rounded-panel border border-[#DDE4EE] shadow-card mb-12 text-left">
+        <section className="p-6 sm:p-8 bg-[#130E10] rounded-panel border border-[#DDE4EE] shadow-card mb-12 text-left">
           <div className="mb-6 pb-4 border-b border-[#DDE4EE]">
             <span className="text-xs font-mono font-bold text-[#E5484D]">A4 · Scan & Detect Overlays</span>
             <h2 className="font-heading font-bold text-xl text-[#0E1B2C] mt-0.5">
@@ -313,7 +313,7 @@ export default function SignalsPreviewPage() {
             </h2>
           </div>
 
-          <div className="relative p-10 bg-white rounded-card border border-[#DDE4EE] shadow-card min-h-[260px] flex flex-col justify-center items-center text-center overflow-hidden">
+          <div className="relative p-10 bg-[#130E10] rounded-card border border-[#DDE4EE] shadow-card min-h-[260px] flex flex-col justify-center items-center text-center overflow-hidden">
             <GhostCursor />
             <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#0E1B2C] max-w-xl">
               Always know <MarkerHighlight>what to do next</MarkerHighlight> in your career.
@@ -325,7 +325,7 @@ export default function SignalsPreviewPage() {
         </section>
 
         {/* ── Section A6: Scroll Rail & A7: Coach Marks ── */}
-        <section className="p-6 sm:p-8 bg-white rounded-panel border border-[#DDE4EE] shadow-card mb-12 text-left">
+        <section className="p-6 sm:p-8 bg-[#130E10] rounded-panel border border-[#DDE4EE] shadow-card mb-12 text-left">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#DDE4EE]">
             <div>
               <span className="text-xs font-mono font-bold text-[#FF8A3D]">A6 + A7 · Scroll Rail & Spotlight Coach Marks</span>
@@ -344,7 +344,7 @@ export default function SignalsPreviewPage() {
           </div>
 
           <div className="p-6 bg-[#F4F7FB] rounded-card border border-[#DDE4EE]">
-            <span className="text-xs font-mono text-[#51607A] block mb-4">A6 · HOW HYREVIX THINKS PROGRESS RAIL</span>
+            <span className="text-xs font-mono text-[#51607A] block mb-4">A6 · HOW Hirevix. THINKS PROGRESS RAIL</span>
             <div className="max-w-md mx-auto py-4">
               <ScrollProgressRail
                 steps={railSteps}

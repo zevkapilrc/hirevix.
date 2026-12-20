@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import {
-  CubeIcon,
-  MagicWand01Icon,
-  Layout01Icon,
-  Copy01Icon,
-} from "hugeicons-react";
+  Box,
+  Wand2,
+  LayoutTemplate,
+  Copy,
+} from "lucide-react";
 import { motion, useInView, animate, type Variants } from "motion/react";
 import Container from "./container";
 import Heading from "./heading";
@@ -17,25 +17,25 @@ const statsData = [
     id: 1,
     value: "98%",
     label: "ATS Pass Rate",
-    icon: <CubeIcon className="text-[#8A1F38] h-6 w-6" />,
+    icon: <Box className="text-[#8A1F38] h-6 w-6" />,
   },
   {
     id: 2,
     value: "600+",
     label: "Diagnostic Rules",
-    icon: <MagicWand01Icon className="text-[#8A1F38] h-6 w-6" />,
+    icon: <Wand2 className="text-[#8A1F38] h-6 w-6" />,
   },
   {
     id: 3,
     value: "45+",
     label: "Career Paths",
-    icon: <Layout01Icon className="text-[#8A1F38] h-6 w-6" />,
+    icon: <LayoutTemplate className="text-[#8A1F38] h-6 w-6" />,
   },
   {
     id: 4,
     value: "10+",
     label: "Executive Templates",
-    icon: <Copy01Icon className="text-[#8A1F38] h-6 w-6" />,
+    icon: <Copy className="text-[#8A1F38] h-6 w-6" />,
   },
 ];
 
@@ -92,7 +92,7 @@ function StatCard({ stat, variants }: { stat: (typeof statsData)[0]; variants: V
   return (
     <motion.div
       variants={variants}
-      className="group relative border border-white/10 bg-[#0E0709]/90 backdrop-blur-md transition-all duration-300 hover:border-[#8A1F38]/50 hover:bg-[#102844]/10"
+      className="group relative border border-white/10 bg-[#0E0709]/90 backdrop-blur-md transition-all duration-300 hover:border-[#8A1F38]/50 hover:bg-[#49376F]/10"
     >
       {/* Corner Accents on the box */}
       <div className="absolute top-0 left-0 h-2 w-2 border-t border-l border-white/40 group-hover:border-[#8A1F38]"></div>

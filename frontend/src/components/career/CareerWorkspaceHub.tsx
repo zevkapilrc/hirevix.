@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Compass,
   Route,
@@ -34,6 +34,7 @@ import {
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { EXTRA_CAREER_ROLES } from "@/src/data/careerRolesExtra";
 
 export type CareerTab = "explorer" | "roadmap" | "skill-gap" | "radar" | "growth-path";
 
@@ -93,8 +94,8 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
     title: "AI Systems Engineer",
     category: "AI & Machine Learning",
     level: "Senior (IC-4 / L5)",
-    salaryRange: "₹28,00,000 – ₹42,00,000 CTC",
-    usdSalaryRange: "$140,000 – $180,000 USD",
+    salaryRange: "₹28,00,000-₹42,00,000 CTC",
+    usdSalaryRange: "$140,000: $180,000 USD",
     demandRating: "Very High • 9.4/10 Hiring Velocity",
     description:
       "Architect and scale high-throughput model inference infrastructure, asynchronous feature pipelines, and distributed vector retrieval engines that serve low-latency AI responses in production.",
@@ -122,7 +123,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
       "Production Incident Post-Mortem Rigor",
     ],
     education: "B.Tech / M.S. in Computer Science, Artificial Intelligence, or Mathematics",
-    experience: "3–6 Years of production engineering experience",
+    experience: "3-6 Years of production engineering experience",
     progression: [
       "Junior ML / Software Engineer",
       "AI Systems Engineer (Mid-Level)",
@@ -273,7 +274,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Technical Interview Mastery",
-          provider: "Hyrevix Interview Arena",
+          provider: "Hirevix. Interview Arena",
           url: "/interview",
           duration: "15 Hours",
         },
@@ -285,8 +286,8 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
     title: "Backend Infrastructure Engineer",
     category: "Software Engineering",
     level: "Senior (IC-4 / L5)",
-    salaryRange: "₹26,00,000 – ₹40,00,000 CTC",
-    usdSalaryRange: "$135,000 – $175,000 USD",
+    salaryRange: "₹26,00,000-₹40,00,000 CTC",
+    usdSalaryRange: "$135,000: $175,000 USD",
     demandRating: "High • 9.1/10 Hiring Velocity",
     description:
       "Build high-throughput transactional backbones, asynchronous message queues, and distributed database sharding layers that sustain millions of requests daily.",
@@ -313,7 +314,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
       "On-Call Escalation Leadership",
     ],
     education: "B.Tech in Computer Science, Software Engineering, or equivalent experience",
-    experience: "4–7 Years in backend systems development",
+    experience: "4-7 Years in backend systems development",
     progression: [
       "Associate Software Engineer",
       "Backend Engineer (SDE-2)",
@@ -454,7 +455,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         milestones: [
           { id: "be-m-6-1", text: "Complete 4 mock system design rounds on high-scale transactional topics." },
           { id: "be-m-6-2", text: "Prepare concrete STAR examples defending engineering trade-offs." },
-          { id: "be-m-6-3", text: "Audit resume using Hyrevix 28-point engine to verify deterministic parser scoring." },
+          { id: "be-m-6-3", text: "Audit resume using Hirevix. 28-point engine to verify deterministic parser scoring." },
         ],
         skillsInFocus: ["System Architecture Defense", "STAR Method", "Leveling Calibration"],
         capstoneProject: {
@@ -464,7 +465,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Senior System Design Masterclass",
-          provider: "Hyrevix Interview Arena",
+          provider: "Hirevix. Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -476,8 +477,8 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
     title: "Lead Frontend Platform Architect",
     category: "Software Engineering",
     level: "Lead / Staff",
-    salaryRange: "₹40,00,000 – ₹62,00,000 CTC",
-    usdSalaryRange: "$160,000 – $210,000 USD",
+    salaryRange: "₹40,00,000-₹62,00,000 CTC",
+    usdSalaryRange: "$160,000: $210,000 USD",
     demandRating: "High • 8.9/10 Hiring Velocity",
     description:
       "Establish enterprise design systems, modular bundle architecture, strict WCAG 2.2 accessibility, and sub-1.2s Core Web Vitals performance across high-traffic web applications.",
@@ -503,7 +504,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
       "Developer Experience Advocacy",
     ],
     education: "B.Tech / B.S. in Computer Science or demonstrable enterprise web portfolio",
-    experience: "6–9 Years in modern web development and platform architecture",
+    experience: "6-9 Years in modern web development and platform architecture",
     progression: [
       "Frontend Developer",
       "Senior Full-Stack Engineer",
@@ -644,7 +645,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         milestones: [
           { id: "fe-m-6-1", text: "Author comprehensive RFC defending state management and bundle strategy." },
           { id: "fe-m-6-2", text: "Practice frontend system design rounds (News Feed, Collaborative Canvas)." },
-          { id: "fe-m-6-3", text: "Tailor resume using Hyrevix ATS diagnostic to highlight cross-squad leverage." },
+          { id: "fe-m-6-3", text: "Tailor resume using Hirevix. ATS diagnostic to highlight cross-squad leverage." },
         ],
         skillsInFocus: ["Frontend System Design", "RFC Documentation", "Staff IC Leadership"],
         capstoneProject: {
@@ -654,7 +655,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Staff Frontend System Design",
-          provider: "Hyrevix Interview Arena",
+          provider: "Hirevix. Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -666,8 +667,8 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
     title: "Senior Data Infrastructure Engineer",
     category: "Data & Analytics",
     level: "Senior (IC-4 / L5)",
-    salaryRange: "₹28,00,000 – ₹44,00,000 CTC",
-    usdSalaryRange: "$130,00,0 – $170,000 USD",
+    salaryRange: "₹28,00,000-₹44,00,000 CTC",
+    usdSalaryRange: "$130,00,0: $170,000 USD",
     demandRating: "High • 9.0/10 Hiring Velocity",
     description:
       "Design and maintain scalable ELT pipelines, streaming transformations, and analytical data warehouses enabling organization-wide analytics and machine learning.",
@@ -692,7 +693,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
       "Schema Documentation Clarity",
     ],
     education: "B.Tech / B.S. in Computer Science, Information Systems, or Statistics",
-    experience: "4–7 Years in data engineering and analytics infrastructure",
+    experience: "4-7 Years in data engineering and analytics infrastructure",
     progression: [
       "Data Analyst",
       "Data Engineer (Mid-Level)",
@@ -833,7 +834,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         milestones: [
           { id: "de-m-6-1", text: "Practice live SQL coding on complex joins and windowing under time limits." },
           { id: "de-m-6-2", text: "Defend dimensional modeling and CDC architecture in system design rounds." },
-          { id: "de-m-6-3", text: "Audit resume using Hyrevix ATS diagnostic to highlight verifiable business impact." },
+          { id: "de-m-6-3", text: "Audit resume using Hirevix. ATS diagnostic to highlight verifiable business impact." },
         ],
         skillsInFocus: ["Live SQL Drills", "Data Architecture Defense", "STAR Interviewing"],
         capstoneProject: {
@@ -843,7 +844,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Data Engineering Interview Mastery",
-          provider: "Hyrevix Interview Arena",
+          provider: "Hirevix. Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -855,8 +856,8 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
     title: "Cloud Infrastructure & SRE Engineer",
     category: "Cloud & DevOps",
     level: "Senior (IC-4 / L5)",
-    salaryRange: "₹30,00,000 – ₹48,00,000 CTC",
-    usdSalaryRange: "$140,000 – $180,000 USD",
+    salaryRange: "₹30,00,000-₹48,00,000 CTC",
+    usdSalaryRange: "$140,000: $180,000 USD",
     demandRating: "Very High • 9.3/10 Hiring Velocity",
     description:
       "Own multi-region infrastructure reliability, automated Kubernetes deployments, zero-trust network policies, and declarative Terraform cloud environments.",
@@ -882,7 +883,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
       "Blameless Post-Mortem Neutrality",
     ],
     education: "B.Tech / B.S. in Computer Science or certified cloud credentials (AWS Pro, CKA)",
-    experience: "4–8 Years in production SRE and cloud platform operations",
+    experience: "4-8 Years in production SRE and cloud platform operations",
     progression: [
       "DevOps Engineer (Junior)",
       "Site Reliability Engineer (Mid-Level)",
@@ -1033,7 +1034,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "SRE Interview Mastery",
-          provider: "Hyrevix Interview Arena",
+          provider: "Hirevix. Interview Arena",
           url: "/interview",
           duration: "20 Hours",
         },
@@ -1045,8 +1046,8 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
     title: "Associate Software Engineer",
     category: "Software Engineering",
     level: "Entry Level",
-    salaryRange: "₹10,00,000 – ₹16,00,000 CTC",
-    usdSalaryRange: "$65,000 – $90,000 USD",
+    salaryRange: "₹10,00,000-₹16,00,000 CTC",
+    usdSalaryRange: "$65,000: $90,000 USD",
     demandRating: "Consistent • 8.9/10 Hiring Velocity",
     description:
       "Build modular, responsive UI components, write unit-tested REST API routes, and learn production engineering standards alongside senior technical mentors.",
@@ -1070,7 +1071,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
       "Receptiveness to Code Review Feedback",
     ],
     education: "Bachelor's degree in Computer Science, Engineering, or demonstrable personal project portfolio",
-    experience: "0–2 Years of software engineering or competitive programming experience",
+    experience: "0-2 Years of software engineering or competitive programming experience",
     progression: [
       "Software Engineering Intern",
       "Associate Software Engineer (Junior)",
@@ -1210,7 +1211,7 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         description: "Passing technical screening rounds, behavioral STAR discussions, and resume tailoring.",
         milestones: [
           { id: "ase-m-6-1", text: "Score 85%+ on technical coding assessment in Interview Arena." },
-          { id: "ase-m-6-2", text: "Align resume using Hyrevix 28-point parser diagnostic (single-column format)." },
+          { id: "ase-m-6-2", text: "Align resume using Hirevix. 28-point parser diagnostic (single-column format)." },
           { id: "ase-m-6-3", text: "Submit 15 verified entry-level applications matching your verified project stack." },
         ],
         skillsInFocus: ["Campus Placements", "Technical Screening", "Resume Polish"],
@@ -1221,22 +1222,30 @@ export const CAREER_ROLES_CATALOG: CareerRoleItem[] = [
         },
         learningCourse: {
           title: "Campus & Fresher Placement Masterclass",
-          provider: "Hyrevix Interview Arena",
+          provider: "Hirevix. Interview Arena",
           url: "/interview",
           duration: "15 Hours",
         },
       },
     ],
   },
+  ...EXTRA_CAREER_ROLES,
 ];
 
 export function CareerWorkspaceHub({
   initialTab = "explorer",
+  embedded = false,
+  controlledTab,
+  onNavigateTab,
 }: {
   initialTab?: CareerTab;
+  embedded?: boolean;
+  controlledTab?: "explorer" | "roadmap" | "skill-gap";
+  onNavigateTab?: (
+    tab: "overview" | "explorer" | "roadmap" | "skill-gap" | "twin" | "missions" | "passport"
+  ) => void;
 }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   // Normalize tab
   const getNormalizedTab = (tabStr: string | null): "explorer" | "roadmap" | "skill-gap" => {
@@ -1246,16 +1255,22 @@ export function CareerWorkspaceHub({
   };
 
   const [activeTab, setActiveTab] = useState<"explorer" | "roadmap" | "skill-gap">(
-    getNormalizedTab(searchParams.get("tab") || initialTab)
+    controlledTab || getNormalizedTab(initialTab)
   );
 
-  // Sync tab with URL search parameter
+  // Sync tab with controlledTab prop or initial URL query parameter
   useEffect(() => {
-    const param = searchParams.get("tab");
-    if (param) {
-      setActiveTab(getNormalizedTab(param));
+    if (controlledTab) {
+      setActiveTab(controlledTab);
+      return;
     }
-  }, [searchParams]);
+    if (typeof window !== "undefined") {
+      const param = new URLSearchParams(window.location.search).get("tab");
+      if (param) {
+        setActiveTab(getNormalizedTab(param));
+      }
+    }
+  }, [controlledTab]);
 
   // Store connection
   const activeTargetRoleTitle = useCareerProfileStore((s) => s.activeTargetRole);
@@ -1368,9 +1383,13 @@ export function CareerWorkspaceHub({
     }
   };
 
-  // Switch tab with URL update
+  // Switch tab with in-place callback when embedded or URL update standalone
   const handleTabSwitch = (tab: "explorer" | "roadmap" | "skill-gap") => {
     setActiveTab(tab);
+    if (onNavigateTab) {
+      onNavigateTab(tab);
+      return;
+    }
     router.push(`/career?tab=${tab}`);
   };
 
@@ -1453,36 +1472,28 @@ export function CareerWorkspaceHub({
     };
   }, [activeRole, completedMilestones, candidateSkills]);
 
-  return (
-    <HirevixAppShell
-      nextBestActionProps={{
-        actionText: `Advance your ${activeRole.title} roadmap: Complete ${activeRole.roadmapStages[0]?.milestones[0]?.text || "next milestone"}.`,
-        impactLabel: `${roleStats.completedCount} of ${roleStats.totalMilestones} Verified`,
-        ctaText: "View Roadmap",
-        ctaHref: "/career?tab=roadmap",
-        module: "career",
-      }}
-    >
+  const innerContent = (
+      <>
       <div className="space-y-8 pb-16 text-left max-w-7xl mx-auto">
-        
-        {/* ── 01. EDITORIAL HEADER & WORKSPACE NAVIGATION ── */}
-        <section className="relative isolate overflow-hidden p-6 sm:p-8 rounded-[24px] bg-white border border-[#E9E2FF] shadow-xs">
+        {!embedded ? (
+        /* ── 01. EDITORIAL HEADER & WORKSPACE NAVIGATION ── */
+        <section className="relative isolate overflow-hidden p-6 sm:p-8 rounded-[24px] bg-surface border border-line shadow-level-1">
           <HomeHeroBackdrop />
           <div className="relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-line">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3 max-w-full">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-primary-700 font-mono text-[11px] font-bold uppercase tracking-wider mb-3 max-w-full">
                 <Compass className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">Career Intelligence Platform &bull; Professional Guidance</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#17143F] tracking-tight leading-tight m-0">
+              <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 tracking-tight leading-tight m-0">
                 {activeTab === "explorer" && "Discover where your potential can take you."}
                 {activeTab === "roadmap" && "Turn your career goal into a clear plan."}
                 {activeTab === "skill-gap" && "Target Role Skill Deficiencies & Next Actions"}
               </h1>
 
-              <p className="font-sans text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
+              <p className="font-sans text-xs sm:text-sm text-ink-600 leading-relaxed mt-2 m-0 text-balance">
                 {activeTab === "explorer" &&
                   "Explore professional paths, understand the skills they require and find opportunities to grow."}
                 {activeTab === "roadmap" &&
@@ -1493,15 +1504,15 @@ export function CareerWorkspaceHub({
             </div>
 
             {/* Active Target Indicator & Switcher */}
-            <div className="p-4 rounded-2xl bg-white border border-[#E9E2FF] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shrink-0">
+            <div className="p-4 rounded-2xl bg-[#2D2147] text-white border border-[#49376F] shadow-level-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shrink-0">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block">
-                  ACTIVE TARGET GOAL:
+                <span className="text-[10px] font-mono font-bold uppercase text-[#FEF8D4] block">
+                  ACTIVE TARGET GOAL
                 </span>
-                <strong className="text-sm font-bold text-[#17143F] block mt-0.5">
+                <strong className="text-sm font-bold text-white block mt-0.5">
                   {activeRole.title}
                 </strong>
-                <span className="text-[11px] font-mono text-[#10B981] font-semibold">
+                <span className="text-[11px] font-mono text-[#E8DFF0] font-semibold">
                   {activeRole.salaryRange}
                 </span>
               </div>
@@ -1510,14 +1521,14 @@ export function CareerWorkspaceHub({
                 <button
                   type="button"
                   onClick={() => handleTabSwitch("roadmap")}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#F0ECFF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-semibold transition-colors cursor-pointer border border-[#7966A0]/40"
                 >
                   View Plan
                 </button>
                 <button
                   type="button"
                   onClick={() => handleTabSwitch("explorer")}
-                  className="px-3 py-1.5 rounded-lg border border-[#E9E2FF] hover:border-[#6941F5] text-[#51607A] hover:text-[#17143F] text-xs font-medium bg-white transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-white/25 hover:border-white/50 text-white text-xs font-medium bg-white/10 transition-colors cursor-pointer"
                 >
                   Change Role
                 </button>
@@ -1528,14 +1539,14 @@ export function CareerWorkspaceHub({
           {/* Tab Selector Buttons */}
           <div className="pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="w-full md:w-auto overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
-              <div className="inline-flex min-w-max p-1 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs">
+              <div className="inline-flex min-w-max p-1 rounded-xl bg-surface border border-line shadow-2xs">
                 <button
                   type="button"
                   onClick={() => handleTabSwitch("explorer")}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     activeTab === "explorer"
-                      ? "bg-[#6941F5] text-white shadow-sm font-bold"
-                      : "text-[#51607A] hover:text-[#17143F]"
+                      ? "bg-[#5F4A8B] text-white shadow-sm font-bold"
+                      : "text-ink-600 hover:text-ink-950"
                   }`}
                 >
                   <Compass className="w-3.5 h-3.5 shrink-0" />
@@ -1547,8 +1558,8 @@ export function CareerWorkspaceHub({
                   onClick={() => handleTabSwitch("roadmap")}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     activeTab === "roadmap"
-                      ? "bg-[#6941F5] text-white shadow-sm font-bold"
-                      : "text-[#51607A] hover:text-[#17143F]"
+                      ? "bg-[#5F4A8B] text-white shadow-sm font-bold"
+                      : "text-ink-600 hover:text-ink-950"
                   }`}
                 >
                   <Route className="w-3.5 h-3.5 shrink-0" />
@@ -1560,8 +1571,8 @@ export function CareerWorkspaceHub({
                   onClick={() => handleTabSwitch("skill-gap")}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     activeTab === "skill-gap"
-                      ? "bg-[#6941F5] text-white shadow-sm font-bold"
-                      : "text-[#51607A] hover:text-[#17143F]"
+                      ? "bg-[#5F4A8B] text-white shadow-sm font-bold"
+                      : "text-ink-600 hover:text-ink-950"
                   }`}
                 >
                   <Target className="w-3.5 h-3.5 shrink-0" />
@@ -1570,13 +1581,54 @@ export function CareerWorkspaceHub({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#51607A] flex-wrap sm:flex-nowrap">
-              <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-ink-600 flex-wrap sm:flex-nowrap">
+              <ShieldCheck className="w-4 h-4 text-[#5F4A8B] shrink-0" />
               <span className="text-[11px] sm:text-xs">Grounded in verified industry competencies &bull; Zero fake stats</span>
             </div>
           </div>
           </div>
         </section>
+        ) : (
+        <section className="rounded-[20px] bg-white border border-[#E6E1EC] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
+          <div className="space-y-1">
+            <div className="type-tech-label font-mono text-[10px] uppercase tracking-[0.1em] text-[#5F4A8B]">
+              {activeTab === "explorer" && `Role Explorer · ${CAREER_ROLES_CATALOG.length} Industry Benchmarks`}
+              {activeTab === "roadmap" && `Roadmap · ${roleStats.completedCount} of ${roleStats.totalMilestones} Milestones`}
+              {activeTab === "skill-gap" && `Skill Gap Parity · ${roleStats.skillMatchScore}% Core Stack Match`}
+            </div>
+            <h2 className="type-section-heading font-heading text-lg sm:text-xl font-semibold text-[#28252D] m-0">
+              {activeTab === "explorer" && "Compare tracks, compensation bands, and qualification requirements"}
+              {activeTab === "roadmap" && `${activeRole.title} execution roadmap`}
+              {activeTab === "skill-gap" && `${activeRole.title} skill gap diagnostic`}
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="px-3 py-1.5 rounded-xl bg-[#F3EEF8] border border-[#D9CEE6] text-xs">
+              <span className="text-[#7E778B] mr-1.5">Active Target:</span>
+              <span className="font-semibold text-[#28252D]">{activeRole.title}</span>
+            </div>
+            {activeTab !== "roadmap" && (
+              <button
+                type="button"
+                onClick={() => handleTabSwitch("roadmap")}
+                className="type-button px-3.5 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold cursor-pointer border-none transition-colors"
+              >
+                View Plan
+              </button>
+            )}
+            {activeTab !== "explorer" && (
+              <button
+                type="button"
+                onClick={() => handleTabSwitch("explorer")}
+                className="type-button px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8F5] text-[#28252D] border border-[#E6E1EC] text-xs font-semibold cursor-pointer transition-colors"
+              >
+                Change Role
+              </button>
+            )}
+          </div>
+        </section>
+        )}
 
         {/* ══════════════════════════════════════════════════════════
             02. TAB: CAREER EXPLORER (DISCOVERY EXPERIENCE)
@@ -1586,19 +1638,19 @@ export function CareerWorkspaceHub({
             {/* Search and Filters Bar */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
               <div className="md:col-span-8 relative">
-                <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search roles by title, skill (e.g. Go, PyTorch, Kubernetes), or domain..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs text-[#17143F] placeholder-[#51607A]/60 focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/10"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-line bg-surface text-xs text-ink-950 placeholder-ink-400 focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/10"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#51607A] hover:text-[#17143F]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#575163] hover:text-[#28252D]"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1606,11 +1658,11 @@ export function CareerWorkspaceHub({
               </div>
 
               <div className="md:col-span-4 flex items-center gap-2">
-                <Filter className="w-4 h-4 text-[#51607A] shrink-0" />
+                <Filter className="w-4 h-4 text-[#575163] shrink-0" />
                 <select
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#E9E2FF] bg-white text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] cursor-pointer"
                 >
                   <option value="all">All Experience Levels</option>
                   <option value="entry">Entry Level & Internships</option>
@@ -1638,14 +1690,14 @@ export function CareerWorkspaceHub({
                     onClick={() => setSelectedCategory(cat)}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer ${
                       isActive
-                        ? "bg-[#6941F5] text-white shadow-sm"
-                        : "bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF] hover:border-[#6941F5]/40 hover:text-[#17143F]"
+                        ? "bg-[#5F4A8B] text-white shadow-sm"
+                        : "bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 hover:text-[#28252D]"
                     }`}
                   >
                     <span>{label}</span>
                     <span
                       className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                        isActive ? "bg-white/20 text-white" : "bg-[#E9E2FF] text-[#6941F5]"
+                        isActive ? "bg-[#5F4A8B] text-white" : "bg-[#E8DFF0] text-[#5F4A8B]"
                       }`}
                     >
                       {count}
@@ -1656,7 +1708,7 @@ export function CareerWorkspaceHub({
             </div>
 
             {/* Results counter */}
-            <div className="flex items-center justify-between text-xs text-[#51607A]">
+            <div className="flex items-center justify-between text-xs text-[#575163]">
               <span>
                 Showing <strong>{filteredRoles.length}</strong> verified career roles
               </span>
@@ -1668,7 +1720,7 @@ export function CareerWorkspaceHub({
                     setSelectedCategory("all");
                     setSelectedLevel("all");
                   }}
-                  className="text-[#6941F5] hover:underline font-semibold cursor-pointer"
+                  className="text-[#5F4A8B] hover:underline font-semibold cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -1677,10 +1729,10 @@ export function CareerWorkspaceHub({
 
             {/* Roles Grid */}
             {filteredRoles.length === 0 ? (
-              <div className="p-12 text-center rounded-2xl bg-[#F8F7FF] border border-[#E9E2FF]">
-                <Compass className="w-8 h-8 text-[#51607A] mx-auto mb-3" />
-                <h3 className="font-bold text-[#17143F] mb-1">No career paths match your criteria</h3>
-                <p className="text-xs text-[#51607A] mb-4">Try clearing your filters or searching for different keywords.</p>
+              <div className="p-12 text-center rounded-2xl bg-[#F7F5F2] border border-[#E6E1EC]">
+                <Compass className="w-8 h-8 text-[#575163] mx-auto mb-3" />
+                <h3 className="font-bold text-[#28252D] mb-1">No career paths match your criteria</h3>
+                <p className="text-xs text-[#575163] mb-4">Try clearing your filters or searching for different keywords.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -1688,7 +1740,7 @@ export function CareerWorkspaceHub({
                     setSelectedCategory("all");
                     setSelectedLevel("all");
                   }}
-                  className="px-4 py-2 rounded-lg bg-[#6941F5] text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -1708,27 +1760,27 @@ export function CareerWorkspaceHub({
                   return (
                     <div
                       key={role.id}
-                      className={`p-6 rounded-[22px] bg-white border transition-all flex flex-col justify-between group ${
+                      className={`p-6 rounded-[22px] bg-[#FFFFFF] border transition-all flex flex-col justify-between group ${
                         isCurrentActive
-                          ? "border-[#6941F5] shadow-md ring-1 ring-[#6941F5]/20"
-                          : "border-[#E9E2FF] hover:border-[#6941F5]/40 hover:shadow-md"
+                          ? "border-[#5F4A8B] shadow-md ring-1 ring-[#5F4A8B]/20"
+                          : "border-[#E6E1EC] hover:border-[#5F4A8B]/40 hover:shadow-md"
                       }`}
                     >
                       <div>
                         {/* Header badges */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E9E2FF] mb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6E1EC] mb-3">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF]">
+                            <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC]">
                               {role.category}
                             </span>
-                            <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF]">
+                            <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]">
                               {role.level}
                             </span>
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-mono font-bold text-[#10B981] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#ECFDF5]">
-                              {role.salaryRange.split("–")[0]} median
+                            <span className="text-[11px] font-mono font-bold text-[#10B981] bg-[#ECF5F0] px-2.5 py-0.5 rounded-full border border-[#ECFDF5]">
+                              {role.salaryRange.split("-")[0]} median
                             </span>
                           </div>
                         </div>
@@ -1736,29 +1788,29 @@ export function CareerWorkspaceHub({
                         {/* Title & match ring */}
                         <div className="flex items-start justify-between gap-3 mb-2">
                           <div>
-                            <h2 className="text-xl font-bold text-[#17143F] group-hover:text-[#6941F5] transition-colors m-0">
+                            <h2 className="text-xl font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition-colors m-0">
                               {role.title}
                             </h2>
-                            <p className="text-[11px] font-mono text-[#51607A] mt-1 m-0">
+                            <p className="text-[11px] font-mono text-[#575163] mt-1 m-0">
                               {role.demandRating}
                             </p>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <div className="text-[10px] font-mono uppercase text-[#51607A]">Skill Match</div>
-                            <div className="text-base font-mono font-bold text-[#6941F5]">
+                            <div className="text-[10px] font-mono uppercase text-[#575163]">Skill Match</div>
+                            <div className="text-base font-mono font-bold text-[#5F4A8B]">
                               {matchScore}%
                             </div>
                           </div>
                         </div>
 
                         {/* Overview snippet */}
-                        <p className="text-xs text-[#51607A] leading-relaxed line-clamp-2 mb-4">
+                        <p className="text-xs text-[#575163] leading-relaxed line-clamp-2 mb-4">
                           {role.description}
                         </p>
 
                         {/* Skills Breakdown */}
-                        <div className="space-y-2 pt-3 border-t border-[#E9E2FF] mb-4">
+                        <div className="space-y-2 pt-3 border-t border-[#E6E1EC] mb-4">
                           <div className="text-xs flex flex-wrap items-center gap-1">
                             <span className="text-[10px] font-mono font-bold text-[#10B981] uppercase mr-1">
                               MATCHED:
@@ -1767,30 +1819,30 @@ export function CareerWorkspaceHub({
                               matched.slice(0, 4).map((s, idx) => (
                                 <span
                                   key={idx}
-                                  className="text-[10.5px] font-mono px-2 py-0.5 rounded bg-[#ECFDF5] text-[#10B981] border border-[#ECFDF5]"
+                                  className="text-[10.5px] font-mono px-2 py-0.5 rounded bg-[#ECF5F0] text-[#10B981] border border-[#ECFDF5]"
                                 >
                                   {s}
                                 </span>
                               ))
                             ) : (
-                              <span className="text-[11px] text-[#51607A] italic">Baseline skills to acquire</span>
+                              <span className="text-[11px] text-[#575163] italic">Baseline skills to acquire</span>
                             )}
                           </div>
 
                           <div className="text-xs flex flex-wrap items-center gap-1">
-                            <span className="text-[10px] font-mono font-bold text-rose-600 uppercase mr-1">
+                            <span className="text-[10px] font-mono font-bold text-[#B74747] uppercase mr-1">
                               GAPS:
                             </span>
                             {missing.slice(0, 4).map((s, idx) => (
                               <span
                                 key={idx}
-                                className="text-[10.5px] font-mono px-2 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-200"
+                                className="text-[10.5px] font-mono px-2 py-0.5 rounded bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50"
                               >
                                 {s}
                               </span>
                             ))}
                             {missing.length > 4 && (
-                              <span className="text-[10px] font-mono text-[#51607A] px-1">
+                              <span className="text-[10px] font-mono text-[#575163] px-1">
                                 +{missing.length - 4} more
                               </span>
                             )}
@@ -1799,11 +1851,11 @@ export function CareerWorkspaceHub({
                       </div>
 
                       {/* Card Action Footer */}
-                      <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-3">
+                      <div className="pt-4 border-t border-[#E6E1EC] flex items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => setInspectingRole(role)}
-                          className="text-xs font-semibold text-[#6941F5] hover:text-[#5427D9] inline-flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-semibold text-[#5F4A8B] hover:text-[#28252D] inline-flex items-center gap-1 cursor-pointer"
                         >
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>Explore Role Details</span>
@@ -1811,7 +1863,7 @@ export function CareerWorkspaceHub({
 
                         <div className="flex items-center gap-2">
                           {isCurrentActive ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#6941F5] px-3 py-1.5 rounded-lg bg-[#F0ECFF]">
+                            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#5F4A8B] px-3 py-1.5 rounded-lg bg-[#E8DFF0]">
                               <Check className="w-3.5 h-3.5" />
                               <span>Active Goal</span>
                             </span>
@@ -1819,7 +1871,7 @@ export function CareerWorkspaceHub({
                             <button
                               type="button"
                               onClick={() => handleSelectActiveRole(role)}
-                              className="px-3.5 py-1.5 rounded-lg border border-[#E9E2FF] hover:border-[#6941F5] text-[#17143F] hover:text-[#6941F5] text-xs font-semibold transition-colors cursor-pointer"
+                              className="px-3.5 py-1.5 rounded-lg border border-[#E6E1EC] hover:border-[#5F4A8B] text-[#28252D] hover:text-[#5F4A8B] text-xs font-semibold transition-colors cursor-pointer"
                             >
                               Set as Target
                             </button>
@@ -1831,7 +1883,7 @@ export function CareerWorkspaceHub({
                               handleSelectActiveRole(role);
                               handleTabSwitch("roadmap");
                             }}
-                            className="px-3.5 py-1.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold inline-flex items-center gap-1 transition-all shadow-xs cursor-pointer"
+                            className="px-3.5 py-1.5 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold inline-flex items-center gap-1 transition-all shadow-xs cursor-pointer"
                           >
                             <span>Build Plan</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -1850,47 +1902,78 @@ export function CareerWorkspaceHub({
             03. TAB: CAREER ROADMAP (MAIN WORKSPACE)
            ══════════════════════════════════════════════════════════ */}
         {activeTab === "roadmap" && (
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {/* Active Target Banner & Progress Telemetry */}
-            <div className="p-6 rounded-[22px] bg-white border border-[#E9E2FF] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF]">
-                    {activeRole.category}
-                  </span>
-                  <span className="text-xs text-[#51607A]">Target Seniority: {activeRole.level}</span>
+            <div className="p-4 sm:p-6 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">
+                      {activeRole.category}
+                    </span>
+                    <span className="text-xs text-[#575163]">{activeRole.level}</span>
+                  </div>
+                  <h2 className="type-section-heading text-xl sm:text-2xl font-bold text-[#28252D] m-0">
+                    {activeRole.title} Roadmap
+                  </h2>
+                  <p className="type-body text-xs sm:text-sm text-[#575163] m-0 max-w-xl leading-relaxed">
+                    {activeRole.description}
+                  </p>
                 </div>
-                <h2 className="text-2xl font-bold text-[#17143F] m-0">
-                  {activeRole.title} Roadmap
-                </h2>
-                <p className="text-xs text-[#51607A] m-0 max-w-xl">
-                  {activeRole.description}
-                </p>
+
+                {/* Genuine Persisted Progress Card */}
+                <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] flex items-center justify-between md:justify-start gap-4 shrink-0">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#7E778B] block">
+                      MILESTONE COMPLETION
+                    </span>
+                    <div className="type-dashboard-number text-base sm:text-lg font-bold text-[#28252D] mt-0.5">
+                      {roleStats.completedCount} of {roleStats.totalMilestones} Verified
+                    </div>
+                    <span className="text-[11px] font-mono text-[#5F4A8B] font-semibold">
+                      {roleStats.progressPercent}% curriculum complete
+                    </span>
+                  </div>
+
+                  <div className="w-12 h-12 rounded-full border-4 border-[#5F4A8B]/20 bg-white flex items-center justify-center font-mono font-bold text-xs text-[#5F4A8B] shrink-0">
+                    {roleStats.progressPercent}%
+                  </div>
+                </div>
               </div>
 
-              {/* Genuine Persisted Progress Card */}
-              <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] flex items-center gap-4 shrink-0">
-                <div>
-                  <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block">
-                    MILESTONE COMPLETION:
-                  </span>
-                  <div className="text-lg font-mono font-bold text-[#17143F] mt-0.5">
-                    {roleStats.completedCount} of {roleStats.totalMilestones} Verified
-                  </div>
-                  <span className="text-[11px] font-mono text-[#6941F5] font-semibold">
-                    {roleStats.progressPercent}% of target curriculum completed
-                  </span>
-                </div>
-
-                <div className="w-12 h-12 rounded-full border-4 border-[#E9E2FF] flex items-center justify-center font-mono font-bold text-xs text-[#6941F5]">
-                  {roleStats.progressPercent}%
-                </div>
+              {/* Horizontal Role Quick-Switcher Strip */}
+              <div className="pt-3 border-t border-[#F7F5F2] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                {CAREER_ROLES_CATALOG.map((role) => {
+                  const selected = role.id === activeRole.id;
+                  return (
+                    <button
+                      key={role.id}
+                      type="button"
+                      onClick={() => handleSelectActiveRole(role)}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
+                        selected
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                          : "bg-[#FAF8F5] text-[#575163] border-[#E6E1EC] hover:border-[#5F4A8B]/40"
+                      }`}
+                    >
+                      {role.title}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Stages Timeline Feed */}
-            <div className="space-y-8 relative pl-6 sm:pl-8 before:absolute before:left-3 before:top-4 before:bottom-4 before:w-0.5 before:bg-[#E9E2FF]">
+            <div className="space-y-5 sm:space-y-8 relative pl-5 sm:pl-8 before:absolute before:left-2.5 sm:before:left-3 before:top-4 before:bottom-4 before:w-0.5 before:bg-[#E6E1EC]">
               {activeRole.roadmapStages.map((stage, stageIdx) => {
+                const stageColors = [
+                  "bg-[#F7F5F2] text-[#5F4A8B] border-[#D9CEE6]",
+                  "bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]",
+                  "bg-[#EEF2FF] text-[#4F46E5] border-[#C7D2FE]",
+                  "bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]",
+                  "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]",
+                ];
+                const stageBadgeTone = stageColors[stageIdx % stageColors.length];
                 const stageMilestones = stage.milestones;
                 const stageCompletedCount = stageMilestones.filter((m) => !!completedMilestones[m.id]).length;
                 const isStageComplete = stageCompletedCount === stageMilestones.length;
@@ -1900,54 +1983,54 @@ export function CareerWorkspaceHub({
                   <div key={stage.id} className="relative group text-left">
                     {/* Stage Number Node on Timeline */}
                     <div
-                      className={`absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full border-2 flex items-center justify-center font-mono text-[10px] font-bold transition-all ${
+                      className={`absolute -left-5 sm:-left-8 top-1 w-6 h-6 rounded-full border-2 flex items-center justify-center font-mono text-[10px] font-bold transition-all ${
                         isStageComplete
                           ? "bg-[#10B981] border-[#10B981] text-white"
                           : isStageInProgress
-                          ? "bg-[#6941F5] border-[#6941F5] text-white"
-                          : "bg-white border-[#E9E2FF] text-[#51607A]"
+                          ? "bg-[#5F4A8B] border-[#5F4A8B] text-white"
+                          : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163]"
                       }`}
                     >
                       {isStageComplete ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : stage.stageNumber}
                     </div>
 
                     {/* Stage Card */}
-                    <div className="p-6 sm:p-7 rounded-[22px] bg-white border border-[#E9E2FF] shadow-xs hover:border-[#6941F5]/40 transition-all space-y-5">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
+                    <div className="p-4 sm:p-7 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs hover:border-[#5F4A8B]/40 transition-all space-y-4 sm:space-y-5">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-[#F7F5F2]">
                         <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="font-mono text-xs font-bold text-[#6941F5] uppercase">
+                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span className={`font-mono text-[10.5px] font-bold uppercase px-2 py-0.5 rounded-full border ${stageBadgeTone}`}>
                               STAGE {stage.stageNumber} &bull; {stage.type}
                             </span>
                             <span
                               className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                                 isStageComplete
-                                  ? "bg-[#ECFDF5] text-[#10B981] font-bold border border-[#ECFDF5]"
+                                  ? "bg-[#ECF5F0] text-[#10B981] font-bold border border-[#ECFDF5]"
                                   : isStageInProgress
-                                  ? "bg-[#F0ECFF] text-[#6941F5] font-bold border border-[#E9E2FF]"
-                                  : "bg-[#F8F7FF] text-[#51607A] border border-[#E9E2FF]"
+                                  ? "bg-[#E8DFF0] text-[#5F4A8B] font-bold border border-[#E6E1EC]"
+                                  : "bg-[#F7F5F2] text-[#575163] border border-[#E6E1EC]"
                               }`}
                             >
                               {isStageComplete ? "Completed ✓" : isStageInProgress ? "In Progress" : "Upcoming Stage"}
                             </span>
                           </div>
 
-                          <h3 className="text-xl font-bold text-[#17143F] m-0">
+                          <h3 className="text-xl font-bold text-[#28252D] m-0">
                             {stage.name}
                           </h3>
-                          <p className="text-xs text-[#51607A] mt-1 m-0">
+                          <p className="text-xs text-[#575163] mt-1 m-0">
                             {stage.description}
                           </p>
                         </div>
 
-                        <span className="font-mono text-xs text-[#51607A] shrink-0">
+                        <span className="font-mono text-xs text-[#575163] shrink-0">
                           {stageCompletedCount} / {stageMilestones.length} Tasks
                         </span>
                       </div>
 
                       {/* Milestone Checklists */}
                       <div className="space-y-2.5">
-                        <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase block">
+                        <span className="text-[10px] font-mono font-bold text-[#575163] uppercase block">
                           ACTIONABLE MILESTONES (CLICK TO VERIFY):
                         </span>
                         {stageMilestones.map((m) => {
@@ -1959,21 +2042,21 @@ export function CareerWorkspaceHub({
                               className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${
                                 isDone
                                   ? "bg-[#ECFDF5]/50 border-[#ECFDF5]"
-                                  : "bg-[#F8F7FF] border-[#E9E2FF] hover:border-[#6941F5]"
+                                  : "bg-[#F7F5F2] border-[#E6E1EC] hover:border-[#5F4A8B]"
                               }`}
                             >
                               <div
                                 className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
                                   isDone
                                     ? "bg-[#10B981] text-white"
-                                    : "border border-[#E9E2FF] bg-white group-hover:border-[#6941F5]"
+                                    : "border border-[#E6E1EC] bg-[#FFFFFF] group-hover:border-[#5F4A8B]"
                                 }`}
                               >
                                 {isDone && <Check className="w-3 h-3 stroke-[3]" />}
                               </div>
                               <span
                                 className={`text-xs leading-relaxed ${
-                                  isDone ? "text-[#17143F] line-through opacity-75" : "text-[#17143F] font-medium"
+                                  isDone ? "text-[#28252D] line-through opacity-75" : "text-[#28252D] font-medium"
                                 }`}
                               >
                                 {m.text}
@@ -1986,15 +2069,15 @@ export function CareerWorkspaceHub({
                       {/* Recommended Capstone Project & Course Bridge */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                         {/* Capstone Deliverable */}
-                        <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] space-y-1.5">
-                          <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-[#6941F5]">
+                        <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-[#5F4A8B]">
                             <FolderGit2 className="w-3.5 h-3.5" />
                             <span>RECOMMENDED CAPSTONE PROJECT:</span>
                           </div>
-                          <h4 className="text-xs font-bold text-[#17143F] m-0">
+                          <h4 className="text-xs font-bold text-[#28252D] m-0">
                             {stage.capstoneProject.title}
                           </h4>
-                          <p className="text-[11px] text-[#51607A] leading-relaxed m-0">
+                          <p className="text-[11px] text-[#575163] leading-relaxed m-0">
                             {stage.capstoneProject.description}
                           </p>
                           <span className="text-[10px] font-mono text-[#10B981] block pt-1 font-semibold">
@@ -2003,27 +2086,27 @@ export function CareerWorkspaceHub({
                         </div>
 
                         {/* Learning Course Link */}
-                        <div className="p-4 rounded-xl bg-[#F0ECFF]/40 border border-[#E9E2FF] flex flex-col justify-between space-y-2">
+                        <div className="p-4 rounded-xl bg-[#E8DFF0]/40 border border-[#E6E1EC] flex flex-col justify-between space-y-2">
                           <div className="space-y-1">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] font-mono font-bold uppercase text-[#6941F5]">
+                              <span className="text-[10px] font-mono font-bold uppercase text-[#5F4A8B]">
                                 LEARNING CURRICULUM:
                               </span>
-                              <span className="text-[10px] font-mono text-[#51607A]">
+                              <span className="text-[10px] font-mono text-[#575163]">
                                 {stage.learningCourse.duration}
                               </span>
                             </div>
-                            <h4 className="text-xs font-bold text-[#17143F] m-0">
+                            <h4 className="text-xs font-bold text-[#28252D] m-0">
                               {stage.learningCourse.title}
                             </h4>
-                            <span className="text-[11px] text-[#51607A] block">
+                            <span className="text-[11px] text-[#575163] block">
                               Provider: {stage.learningCourse.provider}
                             </span>
                           </div>
 
                           <Link
                             href={stage.learningCourse.url}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#6941F5] hover:text-[#5427D9] no-underline self-start pt-1"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5F4A8B] hover:text-[#28252D] no-underline self-start pt-1"
                           >
                             <span>Open Learning Module</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -2043,30 +2126,30 @@ export function CareerWorkspaceHub({
            ══════════════════════════════════════════════════════════ */}
         {activeTab === "skill-gap" && (
           <div className="space-y-6">
-            <div className="p-6 rounded-[22px] bg-white border border-[#E9E2FF] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="p-6 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase text-[#6941F5] bg-[#F0ECFF] px-2.5 py-0.5 rounded-full border border-[#E9E2FF]">
+                <span className="text-[10px] font-mono font-bold uppercase text-[#5F4A8B] bg-[#E8DFF0] px-2.5 py-0.5 rounded-full border border-[#E6E1EC]">
                   Target Role: {activeRole.title}
                 </span>
-                <h2 className="text-2xl font-bold text-[#17143F] mt-2 mb-1">
+                <h2 className="text-2xl font-bold text-[#28252D] mt-2 mb-1">
                   Required Competency Gap Analysis
                 </h2>
-                <p className="text-xs text-[#51607A] m-0 max-w-xl">
+                <p className="text-xs text-[#575163] m-0 max-w-xl">
                   Grounded in your verified resume data and technical profile. Closing these gaps bridges your candidacy to recruiter shortlist thresholds.
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] shrink-0">
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] shrink-0">
                 <div className="text-right">
-                  <span className="text-[10px] font-mono text-[#51607A] uppercase block">Current Match</span>
-                  <span className="text-xl font-mono font-bold text-[#6941F5]">
+                  <span className="text-[10px] font-mono text-[#575163] uppercase block">Current Match</span>
+                  <span className="text-xl font-mono font-bold text-[#5F4A8B]">
                     {roleStats.skillMatchScore}%
                   </span>
                 </div>
-                <div className="w-px h-8 bg-[#E9E2FF]" />
+                <div className="w-px h-8 bg-[#E8DFF0]" />
                 <div>
-                  <span className="text-[10px] font-mono text-[#51607A] uppercase block">Gaps to Close</span>
-                  <span className="text-xl font-mono font-bold text-rose-600">
+                  <span className="text-[10px] font-mono text-[#575163] uppercase block">Gaps to Close</span>
+                  <span className="text-xl font-mono font-bold text-[#B74747]">
                     {roleStats.missingSkills.length}
                   </span>
                 </div>
@@ -2076,20 +2159,20 @@ export function CareerWorkspaceHub({
             {/* Side-by-Side Comparison Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left Column: Verified Current Skills */}
-              <div className="p-6 rounded-[22px] bg-white border border-[#E9E2FF] shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+              <div className="p-6 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-                    <h3 className="font-bold text-sm text-[#17143F] m-0">
+                    <h3 className="font-bold text-sm text-[#28252D] m-0">
                       Verified Strengths ({roleStats.matchedSkills.length})
                     </h3>
                   </div>
-                  <span className="text-[11px] font-mono text-[#10B981] bg-[#ECFDF5] px-2 py-0.5 rounded border border-[#ECFDF5]">
+                  <span className="text-[11px] font-mono text-[#10B981] bg-[#ECF5F0] px-2 py-0.5 rounded border border-[#ECFDF5]">
                     Verified
                   </span>
                 </div>
 
-                <p className="text-xs text-[#51607A] m-0 leading-relaxed">
+                <p className="text-xs text-[#575163] m-0 leading-relaxed">
                   Competencies extracted from your verified resume projects, GitHub code, or assessment scores matching the {activeRole.title} specification.
                 </p>
 
@@ -2097,33 +2180,33 @@ export function CareerWorkspaceHub({
                   {roleStats.matchedSkills.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1.5 rounded-lg bg-[#ECFDF5] border border-[#ECFDF5] text-xs font-mono font-semibold text-[#10B981] flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-lg bg-[#ECF5F0] border border-[#ECFDF5] text-xs font-mono font-semibold text-[#10B981] flex items-center gap-1.5"
                     >
                       <Check className="w-3.5 h-3.5" />
                       <span>{skill}</span>
                     </span>
                   ))}
                   {roleStats.matchedSkills.length === 0 && (
-                    <span className="text-xs text-[#51607A] italic">No verified skills match this role yet.</span>
+                    <span className="text-xs text-[#575163] italic">No verified skills match this role yet.</span>
                   )}
                 </div>
               </div>
 
               {/* Right Column: Required Skills to Develop */}
-              <div className="p-6 rounded-[22px] bg-white border border-[#E9E2FF] shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E9E2FF]">
+              <div className="p-6 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E6E1EC]">
                   <div className="flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-rose-600" />
-                    <h3 className="font-bold text-sm text-[#17143F] m-0">
+                    <AlertCircle className="w-4 h-4 text-[#B74747]" />
+                    <h3 className="font-bold text-sm text-[#28252D] m-0">
                       Skills Requiring Development ({roleStats.missingSkills.length})
                     </h3>
                   </div>
-                  <span className="text-[11px] font-mono text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                  <span className="text-[11px] font-mono text-[#B74747] bg-[#FDF0F0] px-2 py-0.5 rounded border border-[#F2D2D2]/50">
                     High Priority
                   </span>
                 </div>
 
-                <p className="text-xs text-[#51607A] m-0 leading-relaxed">
+                <p className="text-xs text-[#575163] m-0 leading-relaxed">
                   Non-negotiable production requirements where your profile currently lacks verifiable project or assessment evidence.
                 </p>
 
@@ -2131,7 +2214,7 @@ export function CareerWorkspaceHub({
                   {roleStats.missingSkills.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-mono font-semibold text-rose-700 flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-lg bg-[#FDF0F0] border border-[#F2D2D2]/50 text-xs font-mono font-semibold text-[#B74747] flex items-center gap-1.5"
                     >
                       <span>{skill}</span>
                     </span>
@@ -2141,11 +2224,11 @@ export function CareerWorkspaceHub({
             </div>
 
             {/* Actionable Learning Gaps Breakdown */}
-            <div className="p-6 rounded-[22px] bg-white border border-[#E9E2FF] shadow-xs space-y-4">
-              <h3 className="font-bold text-base text-[#17143F] m-0">
+            <div className="p-6 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+              <h3 className="font-bold text-base text-[#28252D] m-0">
                 Recommended Actions to Bridge Gaps
               </h3>
-              <p className="text-xs text-[#51607A] m-0">
+              <p className="text-xs text-[#575163] m-0">
                 Direct bridges to official documentation, verified courses, and architectural deliverables.
               </p>
 
@@ -2153,23 +2236,23 @@ export function CareerWorkspaceHub({
                 {roleStats.missingSkills.map((gap, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#17143F]">{gap}</span>
-                        <span className="text-[10px] font-mono text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 font-semibold">
+                        <span className="text-xs font-bold text-[#28252D]">{gap}</span>
+                        <span className="text-[10px] font-mono text-[#B74747] bg-[#FDF0F0] px-2 py-0.5 rounded border border-[#F2D2D2]/50 font-semibold">
                           Priority {idx + 1}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#51607A] mt-1 m-0">
+                      <p className="text-[11px] text-[#575163] mt-1 m-0">
                         Essential competency for {activeRole.title} senior candidate shortlisting.
                       </p>
                     </div>
 
                     <Link
                       href={activeRole.learningPathUrl}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold inline-flex items-center gap-1 shrink-0 no-underline shadow-xs"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold inline-flex items-center gap-1 shrink-0 no-underline shadow-xs"
                     >
                       <span>Study in Learning Hub</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -2185,26 +2268,26 @@ export function CareerWorkspaceHub({
 
       {/* ── 05. ROLE OVERVIEW MODAL / DRAWER ── */}
       {inspectingRole && (
-        <div className="fixed inset-0 z-50 bg-[#17143F]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          <div className="bg-white rounded-[24px] border border-[#E9E2FF] shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden text-left animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 bg-[#000000]/60  flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          <div className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden text-left animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="p-6 border-b border-[#E9E2FF] flex items-start justify-between gap-4 bg-[#F8F7FF]">
+            <div className="p-6 border-b border-[#E6E1EC] flex items-start justify-between gap-4 bg-[#F7F5F2]">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF]">
+                  <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC]">
                     {inspectingRole.category}
                   </span>
-                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white text-[#51607A] border border-[#E9E2FF]">
+                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC]">
                     {inspectingRole.level}
                   </span>
-                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#10B981] border border-[#ECFDF5]">
+                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#ECF5F0] text-[#10B981] border border-[#ECFDF5]">
                     {inspectingRole.salaryRange}
                   </span>
                 </div>
-                <h2 className="text-2xl font-bold text-[#17143F] m-0">
+                <h2 className="text-2xl font-bold text-[#28252D] m-0">
                   {inspectingRole.title}
                 </h2>
-                <div className="flex items-center gap-2 text-xs text-[#51607A] mt-1">
+                <div className="flex items-center gap-2 text-xs text-[#575163] mt-1">
                   <span>Experience: {inspectingRole.experience}</span>
                   <span>&bull;</span>
                   <span>{inspectingRole.demandRating}</span>
@@ -2214,33 +2297,33 @@ export function CareerWorkspaceHub({
               <button
                 type="button"
                 onClick={() => setInspectingRole(null)}
-                className="p-2 rounded-full hover:bg-white text-[#51607A] hover:text-[#17143F] transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:bg-[#F7F5F2] text-[#575163] hover:text-[#28252D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 overflow-y-auto space-y-6 text-xs text-[#17143F] leading-relaxed">
+            <div className="p-6 overflow-y-auto space-y-6 text-xs text-[#28252D] leading-relaxed">
               {/* Overview */}
               <div>
-                <h4 className="font-mono text-[11px] font-bold text-[#6941F5] uppercase tracking-wider mb-2">
+                <h4 className="font-mono text-[11px] font-bold text-[#5F4A8B] uppercase tracking-wider mb-2">
                   1. ROLE OVERVIEW
                 </h4>
-                <p className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] leading-relaxed m-0 text-xs text-[#51607A]">
+                <p className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] leading-relaxed m-0 text-xs text-[#575163]">
                   {inspectingRole.description}
                 </p>
               </div>
 
               {/* Responsibilities */}
               <div>
-                <h4 className="font-mono text-[11px] font-bold text-[#6941F5] uppercase tracking-wider mb-2">
+                <h4 className="font-mono text-[11px] font-bold text-[#5F4A8B] uppercase tracking-wider mb-2">
                   2. TYPICAL PRODUCTION RESPONSIBILITIES
                 </h4>
                 <ul className="space-y-1.5 list-none p-0 m-0">
                   {inspectingRole.responsibilities.map((r, i) => (
                     <li key={i} className="flex items-start gap-2 text-xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5] mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B] mt-1.5 shrink-0" />
                       <span>{r}</span>
                     </li>
                   ))}
@@ -2249,15 +2332,15 @@ export function CareerWorkspaceHub({
 
               {/* Skills (Technical & Professional) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] space-y-2">
-                  <h5 className="font-mono text-[10px] font-bold uppercase text-[#17143F] m-0">
+                <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-2">
+                  <h5 className="font-mono text-[10px] font-bold uppercase text-[#28252D] m-0">
                     REQUIRED TECHNICAL SKILLS
                   </h5>
                   <div className="flex flex-wrap gap-1.5">
                     {inspectingRole.requiredTechnicalSkills.map((s, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded bg-white border border-[#E9E2FF] text-[10.5px] font-mono text-[#6941F5] font-semibold"
+                        className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E6E1EC] text-[10.5px] font-mono text-[#5F4A8B] font-semibold"
                       >
                         {s}
                       </span>
@@ -2265,14 +2348,14 @@ export function CareerWorkspaceHub({
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] space-y-2">
-                  <h5 className="font-mono text-[10px] font-bold uppercase text-[#17143F] m-0">
+                <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-2">
+                  <h5 className="font-mono text-[10px] font-bold uppercase text-[#28252D] m-0">
                     PROFESSIONAL COMPETENCIES
                   </h5>
-                  <ul className="space-y-1 list-none p-0 m-0 text-[11px] text-[#51607A]">
+                  <ul className="space-y-1 list-none p-0 m-0 text-[11px] text-[#575163]">
                     {inspectingRole.requiredProfessionalSkills.map((s, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
-                        <span className="text-[#6941F5]">&bull;</span>
+                        <span className="text-[#5F4A8B]">&bull;</span>
                         <span>{s}</span>
                       </li>
                     ))}
@@ -2281,28 +2364,28 @@ export function CareerWorkspaceHub({
               </div>
 
               {/* Education & Experience */}
-              <div className="p-4 rounded-xl bg-[#F8F7FF] border border-[#E9E2FF] space-y-1">
-                <h5 className="font-mono text-[10px] font-bold uppercase text-[#51607A] m-0">
+              <div className="p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] space-y-1">
+                <h5 className="font-mono text-[10px] font-bold uppercase text-[#575163] m-0">
                   EDUCATION & QUALIFICATION REQUIREMENTS:
                 </h5>
-                <p className="text-xs text-[#17143F] m-0 font-medium">
+                <p className="text-xs text-[#28252D] m-0 font-medium">
                   {inspectingRole.education}
                 </p>
               </div>
 
               {/* Career Progression Ladder */}
               <div>
-                <h4 className="font-mono text-[11px] font-bold text-[#6941F5] uppercase tracking-wider mb-2">
+                <h4 className="font-mono text-[11px] font-bold text-[#5F4A8B] uppercase tracking-wider mb-2">
                   3. CAREER PROGRESSION LADDER
                 </h4>
                 <div className="flex items-center gap-2 overflow-x-auto pb-2">
                   {inspectingRole.progression.map((step, idx) => (
                     <React.Fragment key={idx}>
-                      <div className="px-3 py-1.5 rounded-lg bg-[#F8F7FF] border border-[#E9E2FF] text-xs font-semibold text-[#17143F] shrink-0">
+                      <div className="px-3 py-1.5 rounded-lg bg-[#F7F5F2] border border-[#E6E1EC] text-xs font-semibold text-[#28252D] shrink-0">
                         {step}
                       </div>
                       {idx < inspectingRole.progression.length - 1 && (
-                        <ArrowRight className="w-3.5 h-3.5 text-[#51607A] shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#575163] shrink-0" />
                       )}
                     </React.Fragment>
                   ))}
@@ -2310,9 +2393,9 @@ export function CareerWorkspaceHub({
               </div>
 
               {/* Related Roles & Learning */}
-              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#51607A]">
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#575163]">
                 <div>
-                  <span className="font-mono font-bold uppercase text-[#51607A] text-[10px] block">
+                  <span className="font-mono font-bold uppercase text-[#575163] text-[10px] block">
                     RELATED ROLES:
                   </span>
                   <span>{inspectingRole.relatedRoles.join(", ")}</span>
@@ -2320,7 +2403,7 @@ export function CareerWorkspaceHub({
 
                 <Link
                   href={inspectingRole.learningPathUrl}
-                  className="text-xs font-semibold text-[#6941F5] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-[#5F4A8B] hover:underline inline-flex items-center gap-1"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>{inspectingRole.learningPathTitle}</span>
@@ -2329,11 +2412,11 @@ export function CareerWorkspaceHub({
             </div>
 
             {/* Modal Actions */}
-            <div className="p-4 sm:p-6 border-t border-[#E9E2FF] bg-[#F8F7FF] flex items-center justify-between gap-3">
+            <div className="p-4 sm:p-6 border-t border-[#E6E1EC] bg-[#F7F5F2] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setInspectingRole(null)}
-                className="px-4 py-2 rounded-lg border border-[#E9E2FF] bg-white text-xs font-semibold text-[#51607A] hover:text-[#17143F] cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-semibold text-[#575163] hover:text-[#28252D] cursor-pointer"
               >
                 Close Overview
               </button>
@@ -2345,7 +2428,7 @@ export function CareerWorkspaceHub({
                     handleSelectActiveRole(inspectingRole);
                     setInspectingRole(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-[#6941F5] bg-white text-[#6941F5] text-xs font-semibold hover:bg-[#F0ECFF] transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#5F4A8B] bg-[#FFFFFF] text-[#5F4A8B] text-xs font-semibold hover:bg-[#E8DFF0] transition-colors cursor-pointer"
                 >
                   Set as Active Target
                 </button>
@@ -2357,7 +2440,7 @@ export function CareerWorkspaceHub({
                     setInspectingRole(null);
                     handleTabSwitch("roadmap");
                   }}
-                  className="px-4 py-2 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
                 >
                   <span>Build Roadmap for this Role</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -2368,6 +2451,24 @@ export function CareerWorkspaceHub({
         </div>
       )}
 
+      </>
+  );
+
+  if (embedded) {
+    return innerContent;
+  }
+
+  return (
+    <HirevixAppShell
+      nextBestActionProps={{
+        actionText: `Advance your ${activeRole.title} roadmap: Complete ${activeRole.roadmapStages[0]?.milestones[0]?.text || "next milestone"}.`,
+        impactLabel: `${roleStats.completedCount} of ${roleStats.totalMilestones} Verified`,
+        ctaText: "View Roadmap",
+        ctaHref: "/career?tab=roadmap",
+        module: "career",
+      }}
+    >
+      {innerContent}
     </HirevixAppShell>
   );
 }

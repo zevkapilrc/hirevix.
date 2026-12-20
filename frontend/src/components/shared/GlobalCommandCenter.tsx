@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -32,7 +32,7 @@ import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore
 
 interface CommandItem {
   id: string;
-  category: "Resume & Documents" | "Career & Jobs" | "Interview & Skills" | "Account & Enterprise";
+  category: "Resume & Documents" | "Career & Jobs" | "Interview & Skills" | "Account & Plans";
   title: string;
   description: string;
   icon: React.ElementType;
@@ -162,7 +162,7 @@ const COMMAND_LIST: CommandItem[] = [
   },
   {
     id: "candidate-profile",
-    category: "Account & Enterprise",
+    category: "Account & Plans",
     title: "Career Profile",
     description: "Manage skills, verified experience, education and career goals",
     icon: User,
@@ -171,7 +171,7 @@ const COMMAND_LIST: CommandItem[] = [
   },
   {
     id: "settings",
-    category: "Account & Enterprise",
+    category: "Account & Plans",
     title: "Account Settings",
     description: "Security, notifications, AI preferences and privacy controls",
     icon: Settings,
@@ -180,22 +180,12 @@ const COMMAND_LIST: CommandItem[] = [
   },
   {
     id: "pricing",
-    category: "Account & Enterprise",
+    category: "Account & Plans",
     title: "Pricing & Plans",
-    description: "Compare Free, Pro and Enterprise plans with transparent features",
+    description: "Compare Free and Pro plans with transparent features",
     icon: CreditCard,
     href: "/pricing",
     shortcut: "$",
-  },
-  {
-    id: "organizations",
-    category: "Account & Enterprise",
-    title: "Organizations & Campus",
-    description: "Enterprise portal for universities, career centers and hiring teams",
-    icon: Building2,
-    href: "/organizations",
-    badge: "Enterprise",
-    shortcut: "E",
   },
 ];
 
@@ -286,7 +276,7 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#121212]/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#121212]/50 "
           />
 
           {/* Dialog Container */}
@@ -295,11 +285,11 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -10 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="relative w-full max-w-2xl bg-white rounded-2xl border border-[#E6E4E0] shadow-2xl overflow-hidden z-10"
+            className="relative w-full max-w-2xl bg-[#FFFFFF] rounded-2xl border border-[#E6E4E0] shadow-2xl overflow-hidden z-10"
           >
             {/* Top Search Input */}
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E7E3F5] bg-[#F8FAFC]">
-              <Search size={18} className="text-[#17143F] shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E6E1EC] bg-[#FFFFFF]">
+              <Search size={18} className="text-[#28252D] shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -309,19 +299,19 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
                   setSelectedIndex(0);
                 }}
                 placeholder="Type a command, tool, or search (e.g. 'Analyze resume', 'Practice interview')..."
-                className="w-full text-sm text-[#0B1220] placeholder:text-[#51607A] bg-transparent outline-none border-none font-medium"
+                className="w-full text-sm text-[#28252D] placeholder:text-[#575163] bg-transparent outline-none border-none font-medium"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="p-1 rounded-md text-[#51607A] hover:text-[#0B1220] bg-[#E7E3F5] border-none cursor-pointer"
+                  className="p-1 rounded-md text-[#575163] hover:text-[#28252D] bg-[#E8DFF0] border-none cursor-pointer"
                   aria-label="Clear search input"
                 >
                   <X size={14} />
                 </button>
               )}
-              <div className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono text-[#51607A] bg-[#E7E3F5] border border-[#E7E3F5]">
+              <div className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono text-[#575163] bg-[#E8DFF0] border border-[#E6E1EC]">
                 ESC
               </div>
             </div>
@@ -329,8 +319,8 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
             {/* Profile intelligence quick-strip if available */}
             {analysisResult && (
               <div className="px-4 py-2 bg-[#F0F5FF] border-b border-[#D1E0FF] flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 text-[#17143F] font-medium truncate">
-                  <Sparkles size={13} className="text-[#17143F] shrink-0" />
+                <div className="flex items-center gap-2 text-[#28252D] font-medium truncate">
+                  <Sparkles size={13} className="text-[#28252D] shrink-0" />
                   <span className="truncate">Active Candidate Intelligence: <strong className="font-semibold">{profileName}</strong> ({profileDomain})</span>
                 </div>
                 <button
@@ -339,7 +329,7 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
                     router.push("/resume-ai");
                     onClose();
                   }}
-                  className="text-[11px] font-semibold text-[#17143F] hover:text-[#6941F5] hover:underline shrink-0 bg-transparent border-none cursor-pointer"
+                  className="text-[11px] font-semibold text-[#28252D] hover:text-[#5F4A8B] hover:underline shrink-0 bg-transparent border-none cursor-pointer"
                 >
                   View Report →
                 </button>
@@ -349,7 +339,7 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
             {/* Command Results List */}
             <div className="max-h-[380px] overflow-y-auto p-2 space-y-1">
               {filteredCommands.length === 0 ? (
-                <div className="py-12 text-center text-[#51607A] text-xs">
+                <div className="py-12 text-center text-[#575163] text-xs">
                   No matching tools or commands found for &ldquo;{query}&rdquo;
                 </div>
               ) : (
@@ -364,38 +354,38 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
                       onMouseEnter={() => setSelectedIndex(index)}
                       className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-colors ${
                         isSelected
-                          ? "bg-[#EEE9E0] text-[#17143F] border border-[#E7E3F5]"
-                          : "hover:bg-[#F8FAFC] text-[#0B1220] border border-transparent"
+                          ? "bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC]"
+                          : "hover:bg-[#FFFFFF] text-[#28252D] border border-transparent"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
                           className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                            isSelected ? "bg-[#6941F5] text-white" : "bg-[#E7E3F5] text-[#51607A]"
+                            isSelected ? "bg-[#5F4A8B] text-white" : "bg-[#E8DFF0] text-[#575163]"
                           }`}
                         >
                           <Icon size={16} />
                         </div>
                         <div className="truncate">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-[#0B1220]">{item.title}</span>
+                            <span className="text-xs font-bold text-[#28252D]">{item.title}</span>
                             {item.badge && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[#EEE9E0] text-[#17143F] border border-[#E7E3F5]">
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[#F7F5F2] text-[#28252D] border border-[#E6E1EC]">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#51607A] truncate mt-0.5">{item.description}</p>
+                          <p className="text-[11px] text-[#575163] truncate mt-0.5">{item.description}</p>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0 ml-3">
                         {item.shortcut && (
-                          <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[10px] font-mono text-[#51607A] bg-[#E7E3F5] border border-[#E7E3F5]">
+                          <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[10px] font-mono text-[#575163] bg-[#E8DFF0] border border-[#E6E1EC]">
                             {item.shortcut}
                           </span>
                         )}
-                        <ArrowRight size={13} className={isSelected ? "text-[#17143F]" : "text-[#E7E3F5]"} />
+                        <ArrowRight size={13} className={isSelected ? "text-[#28252D]" : "text-[#E6E1EC]"} />
                       </div>
                     </div>
                   );
@@ -404,20 +394,20 @@ export function GlobalCommandCenter({ isOpen, onClose }: GlobalCommandCenterProp
             </div>
 
             {/* Bottom Keyboard Hint Bar */}
-            <div className="px-4 py-2.5 bg-[#F8FAFC] border-t border-[#E7E3F5] flex items-center justify-between text-[11px] text-[#51607A]">
+            <div className="px-4 py-2.5 bg-[#FFFFFF] border-t border-[#E6E1EC] flex items-center justify-between text-[11px] text-[#575163]">
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1">
-                  <kbd className="px-1 py-0.5 bg-white border border-[#E7E3F5] rounded font-mono text-[9px] text-[#0B1220]">↑</kbd>
-                  <kbd className="px-1 py-0.5 bg-white border border-[#E7E3F5] rounded font-mono text-[9px] text-[#0B1220]">↓</kbd>
+                  <kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#E6E1EC] rounded font-mono text-[9px] text-[#28252D]">↑</kbd>
+                  <kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#E6E1EC] rounded font-mono text-[9px] text-[#28252D]">↓</kbd>
                   to navigate
                 </span>
                 <span className="flex items-center gap-1">
-                  <kbd className="px-1 py-0.5 bg-white border border-[#E7E3F5] rounded font-mono text-[9px] text-[#0B1220]">↵</kbd>
+                  <kbd className="px-1 py-0.5 bg-[#FFFFFF] border border-[#E6E1EC] rounded font-mono text-[9px] text-[#28252D]">↵</kbd>
                   to select
                 </span>
               </div>
-              <span className="font-semibold text-[#17143F] flex items-center gap-1">
-                <Command size={11} /> HYREVIX Command Center
+              <span className="font-semibold text-[#28252D] flex items-center gap-1">
+                <Command size={11} /> Hirevix. Command Center
               </span>
             </div>
           </motion.div>

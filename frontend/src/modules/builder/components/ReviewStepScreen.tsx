@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo } from "react";
 import Link from "next/link";
@@ -100,7 +100,7 @@ export function ReviewStepScreen({
   return (
     <div className="min-h-screen bg-[#F3F1F0] text-[#171717] flex flex-col">
       {/* ── STICKY TOP BAR ── */}
-      <header className="sticky top-0 z-30 bg-white border-b border-[#E7E3F5] px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xs">
+      <header className="sticky top-0 z-30 bg-[#FFFFFF] border-b border-[#E6E1EC] px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xs">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -111,7 +111,7 @@ export function ReviewStepScreen({
             <span>Back to Editor</span>
           </button>
 
-          <div className="h-4 w-px bg-[#E7E3F5] hidden sm:block" />
+          <div className="h-4 w-px bg-[#E8DFF0] hidden sm:block" />
 
           <div>
             <h1 className="text-sm font-bold text-[#171717] line-clamp-1">{docTitle}</h1>
@@ -124,16 +124,16 @@ export function ReviewStepScreen({
           <button
             type="button"
             onClick={onOpenShareModal}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E7E3F5] bg-white hover:bg-[#FFFCF7] text-[#171717] text-xs font-semibold shadow-2xs transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#171717] text-xs font-semibold shadow-2xs transition-colors"
           >
-            <Share2 className="w-3.5 h-3.5 text-[#6941F5]" />
+            <Share2 className="w-3.5 h-3.5 text-[#5F4A8B]" />
             <span>Share</span>
           </button>
 
           <button
             type="button"
             onClick={onDownloadDOCX}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E7E3F5] bg-white hover:bg-[#FFFCF7] text-[#171717] text-xs font-semibold shadow-2xs transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#171717] text-xs font-semibold shadow-2xs transition-colors"
           >
             <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>DOCX</span>
@@ -142,7 +142,7 @@ export function ReviewStepScreen({
           <button
             type="button"
             onClick={onDownloadPDF}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold shadow-md transition-all cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Download PDF (Primary)</span>
@@ -155,7 +155,7 @@ export function ReviewStepScreen({
         {/* Left Col (5 cols): Pre-flight Checklist & Audit */}
         <div className="lg:col-span-5 space-y-6">
           {/* Header Card */}
-          <div className="p-6 rounded-2xl bg-white border border-[#E7E3F5] shadow-xs">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAF3EE] text-[#16A34A] text-xs font-bold mb-3">
               <ShieldCheck className="w-3.5 h-3.5" />
               Pre-Flight Audit Passed
@@ -174,7 +174,7 @@ export function ReviewStepScreen({
               </div>
               <Link
                 href="/resume/analyze"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
               >
                 Full ATS Analysis
                 <ExternalLink className="w-3 h-3" />
@@ -183,7 +183,7 @@ export function ReviewStepScreen({
           </div>
 
           {/* Checklist items */}
-          <div className="p-6 rounded-2xl bg-white border border-[#E7E3F5] shadow-xs space-y-3.5">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-3.5">
             <h3 className="text-xs font-bold text-[#626262] uppercase tracking-wider">
               Quality Assurance Checks
             </h3>
@@ -191,12 +191,12 @@ export function ReviewStepScreen({
             {checks.map((check) => (
               <div
                 key={check.id}
-                className="flex items-start gap-3 p-3 rounded-xl border border-[#F0EBEA] bg-[#FFFCF7]"
+                className="flex items-start gap-3 p-3 rounded-xl border border-[#F0EBEA] bg-[#FFFFFF]"
               >
                 {check.status === "pass" ? (
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                 ) : (
-                  <AlertTriangle className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-[#5F4A8B] shrink-0 mt-0.5" />
                 )}
                 <div>
                   <div className="text-xs font-bold text-[#171717]">{check.title}</div>
@@ -207,15 +207,15 @@ export function ReviewStepScreen({
           </div>
 
           {/* Quick Links / Next Steps */}
-          <div className="p-4 rounded-xl bg-[#EEE9E0]/60 border border-[#6941F5]/20 space-y-2">
-            <div className="text-xs font-bold text-[#6941F5] flex items-center gap-1.5">
+          <div className="p-4 rounded-xl bg-[#F7F5F2]/60 border border-[#5F4A8B]/20 space-y-2">
+            <div className="text-xs font-bold text-[#5F4A8B] flex items-center gap-1.5">
               <Sparkles className="w-4 h-4" />
               Next Step Recommendations
             </div>
-            <ul className="text-xs text-slate-700 space-y-1 list-disc pl-4">
+            <ul className="text-xs text-[#575163] space-y-1 list-disc pl-4">
               <li>Export in PDF for job application portals.</li>
               <li>Use DOCX if recruiter explicitly asks for editable Word file.</li>
-              <li>Practice role-specific mock questions on Hyrevix Interview Prep.</li>
+              <li>Practice role-specific mock questions on Hirevix. Interview Prep.</li>
             </ul>
           </div>
         </div>
@@ -230,7 +230,7 @@ export function ReviewStepScreen({
           {/* A4 Container */}
           <div
             id="hirevix-review-canvas"
-            className="w-full max-w-[794px] bg-white rounded-lg shadow-xl border border-[#E7E3F5] overflow-hidden"
+            className="w-full max-w-[794px] bg-[#FFFFFF] rounded-lg shadow-xl border border-[#E6E1EC] overflow-hidden"
           >
             <ResumeTemplateRenderer
               data={resumeData}

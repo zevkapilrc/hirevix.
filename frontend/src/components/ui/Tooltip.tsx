@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useId } from "react";
 
@@ -11,7 +11,7 @@ export interface TooltipProps {
 }
 
 /**
- * HYREVIX Tooltip Component (Spec §8.12)
+ * Hirevix. Tooltip Component (Spec §8.12)
  * Restrained, keyboard accessible metadata popover with WCAG AA compliance.
  */
 export const Tooltip: React.FC<TooltipProps> = ({
@@ -61,7 +61,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
         <div
           id={tooltipId}
           role="tooltip"
-          className={`absolute ${positionClasses[position]} z-50 px-2.5 py-1 rounded-[8px] bg-[#0B1D33] text-white text-[11px] font-sans font-medium leading-tight shadow-navy-sm whitespace-nowrap pointer-events-none animate-fade-in ${className}`}
+          className={`absolute ${positionClasses[position]} z-50 px-2.5 py-1 rounded-[8px] bg-[#28252D] text-white text-[11px] font-sans font-medium leading-tight shadow-navy-sm whitespace-nowrap pointer-events-none animate-fade-in ${className}`}
         >
           {content}
         </div>

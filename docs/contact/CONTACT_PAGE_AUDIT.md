@@ -1,4 +1,4 @@
-# HIREVIX CONTACT US PAGE — PHASE 1 AUDIT REPORT
+﻿# HIREVIX CONTACT US PAGE â€” PHASE 1 AUDIT REPORT
 ## Audit of Existing Marketing Pages, Backend Routing, Email Services & Database State
 
 **Author:** Antigravity Autonomous Systems Engineer  
@@ -26,8 +26,8 @@ A comprehensive repository audit was conducted across the frontend and backend a
    - No contact endpoints existed in `backend/app/routes/` or `backend/app/routes/admin.py`.
 4. **Email Services:**
    - Resend API is configured in `frontend/.env.local`:
-     - Key: `RESEND_API_KEY=re_eh9jV7vi_DFffcz8VXT7UGMnR7Qpettrc`
-     - Support address: `SUPPORT_EMAIL=hirevix@proton.me`
+     - Key: `RESEND_API_KEY=<REDACTED_ROTATE_KEY>`
+     - Support address: `SUPPORT_EMAIL=hirevixai@gmail.com`
    - In the backend, `aiosmtplib` and development console-printing fallbacks exist in `backend/app/services/otp_service.py`.
 5. **Navigation & Footer Integration:**
    - Global footer (`frontend/src/components/layout/HirevixFooter.tsx`) contains a "Help Center & Support" link pointing to `/contact`, but lacks an explicit, prominent "Contact Us" navigation item under Company.
@@ -47,7 +47,7 @@ A comprehensive repository audit was conducted across the frontend and backend a
 | **Admin Control** | Zero admin visibility | Complete `SUPER_ADMIN` portal for search, filtering, and ticket status progression |
 | **Admin RBAC** | N/A | Strict enforcement: `SUPER_ADMIN` permitted; `FINANCE_ADMIN` restricted (HTTP 403 Forbidden) |
 | **Spam Protection** | Basic regex | Honeypot trap + IP/Email sliding-window rate limiting |
-| **Verified Info** | None | Only verified info: `hirevix@proton.me`, `hirevix.ai`, online 24/7 (no fake phone/address) |
+| **Verified Info** | None | Only verified info: `hirevixai@gmail.com`, `hirevix.ai`, online 24/7 (no fake phone/address) |
 | **FAQ System** | 4 generic questions | 7 verified product questions linking to real platform routes (`/resume/builder`, `/pricing`, `/billing`, etc.) |
 
 ---
@@ -55,7 +55,7 @@ A comprehensive repository audit was conducted across the frontend and backend a
 ## 3. Infrastructure Reuse Plan
 
 To comply with the strict non-duplication rule:
-- **Email:** Reuse the configured `SUPPORT_EMAIL` (`hirevix@proton.me`) and Resend dispatch pipeline with a safe local fallback.
+- **Email:** Reuse the configured `SUPPORT_EMAIL` (`hirevixai@gmail.com`) and Resend dispatch pipeline with a safe local fallback.
 - **Database:** Extend `Base` in `backend/app/models/contact.py` and register in `backend/app/models/__init__.py`.
 - **Admin RBAC:** Reuse `require_admin_role([AdminRole.SUPER_ADMIN])` from `backend/app/core/admin_auth.py` and log administrative state modifications to `AdminAuditLog`.
 - **UI Components:** Reuse Hirevix design system typography (Satoshi, General Sans), button hierarchy, and navbar/footer layouts.

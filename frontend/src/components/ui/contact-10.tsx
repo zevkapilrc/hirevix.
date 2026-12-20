@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Check, Mail, ShieldCheck, Building2, Send, MessageSquare } from "lucide-react";
 
-import { UiverseSendButton } from "./UiverseSendButton";
+import FoldSend from "./FoldSend";
 
 export default function Contact10() {
   const [submitted, setSubmitted] = useState(false);
@@ -35,16 +35,16 @@ export default function Contact10() {
 
         {/* ── LEFT COLUMN: CONSULTATION BENEFITS & INFO ── */}
         <div className="lg:col-span-5 flex flex-col gap-6">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#3D66A8] bg-[#6D0F2A]/15 border border-[#3D66A8]/30 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 self-start">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#5F4A8B] bg-[#5F4A8B]/15 border border-[#5F4A8B]/30 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 self-start">
             <Sparkles size={12} /> Enterprise & Sales Consultation
           </span>
 
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-            Accelerate Candidate Pipeline Velocity with <span className="text-gradient">Hyrevix AI</span>
+            Accelerate Candidate Pipeline Velocity with <span className="text-gradient">Hirevix. AI</span>
           </h1>
 
-          <p className="text-xs text-zinc-400 leading-relaxed">
-            Whether you are a university career service, enterprise recruiter, or high-volume candidate agency, our team is ready to setup custom Hyrevix AI integrations.
+          <p className="text-xs text-[#7E778B] leading-relaxed">
+            Whether you are a university career service, enterprise recruiter, or high-volume candidate agency, our team is ready to setup custom Hirevix. AI integrations.
           </p>
 
           <div className="space-y-4 pt-2">
@@ -59,7 +59,7 @@ export default function Contact10() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-white">{item.title}</div>
-                  <div className="text-[11px] text-zinc-400 mt-0.5">{item.desc}</div>
+                  <div className="text-[11px] text-[#7E778B] mt-0.5">{item.desc}</div>
                 </div>
               </div>
             ))}
@@ -72,34 +72,34 @@ export default function Contact10() {
             <div className="flex items-center justify-between pb-4 border-b border-[#27272A]">
               <div>
                 <h3 className="font-display font-bold text-lg text-white">Contact Enterprise Sales</h3>
-                <p className="text-xs text-zinc-400">Fill out the consultation form below.</p>
+                <p className="text-xs text-[#7E778B]">Fill out the consultation form below.</p>
               </div>
-              <MessageSquare size={20} style={{ color: "#3D66A8" }} />
+              <MessageSquare size={20} style={{ color: "#5F4A8B" }} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">First Name *</label>
+                <label className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1">First Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="Jane"
                   value={formData.firstName}
                   onChange={(e) => setFormData(prev => ({ ...prev, firstName: e.target.value }))}
-                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#3D66A8]"
+                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#5F4A8B]"
                   style={{ borderColor: "var(--border)" }}
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Last Name *</label>
+                <label className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1">Last Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="Doe"
                   value={formData.lastName}
                   onChange={(e) => setFormData(prev => ({ ...prev, lastName: e.target.value }))}
-                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#3D66A8]"
+                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#5F4A8B]"
                   style={{ borderColor: "var(--border)" }}
                 />
               </div>
@@ -107,34 +107,34 @@ export default function Contact10() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Work Email *</label>
+                <label className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1">Work Email *</label>
                 <input
                   type="email"
                   required
                   placeholder="jane@company.com"
                   value={formData.email}
                   onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#3D66A8]"
+                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#5F4A8B]"
                   style={{ borderColor: "var(--border)" }}
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Company / Institution *</label>
+                <label className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1">Company / Institution *</label>
                 <input
                   type="text"
                   required
                   placeholder="Acme Corp"
                   value={formData.company}
                   onChange={(e) => setFormData(prev => ({ ...prev, company: e.target.value }))}
-                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#3D66A8]"
+                  className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#5F4A8B]"
                   style={{ borderColor: "var(--border)" }}
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Monthly Candidate Volume</label>
+              <label className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1">Monthly Candidate Volume</label>
               <select
                 value={formData.volume}
                 onChange={(e) => setFormData(prev => ({ ...prev, volume: e.target.value }))}
@@ -149,13 +149,13 @@ export default function Contact10() {
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">Message / Requirements</label>
+              <label className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider block mb-1">Message / Requirements</label>
               <textarea
                 rows={4}
                 placeholder="Tell us about your team size, custom API needs, or trial requirements..."
                 value={formData.message}
                 onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-                className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#3D66A8]"
+                className="w-full p-3 rounded-xl border text-xs text-white bg-zinc-950 focus:outline-none focus:border-[#5F4A8B]"
                 style={{ borderColor: "var(--border)" }}
               />
             </div>
@@ -170,12 +170,24 @@ export default function Contact10() {
                   formData.message.trim().length >= 10
                 );
                 return (
-                  <UiverseSendButton
-                    isSent={submitted}
+                  <FoldSend
+                    onSend={async () => {
+                      setSubmitted(true);
+                      setTimeout(() => setSubmitted(false), 3000);
+                    }}
                     disabled={!isFormValid}
-                    type="submit"
-                    defaultText="SendInquiry"
-                    sentText="Sent"
+                    label="Send Inquiry"
+                    pendingLabel="Sending"
+                    successLabel="Sent"
+                    retryLabel="Try again"
+                    background="#5F4A8B"
+                    color="#FFFFFF"
+                    successColor="#8cd8b6"
+                    errorColor="#f29b91"
+                    width={176}
+                    height={48}
+                    radius={12}
+                    className="type-button"
                   />
                 );
               })()}

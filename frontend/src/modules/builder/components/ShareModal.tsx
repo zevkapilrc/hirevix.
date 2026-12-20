@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef } from "react";
 import { useModalScrollLock } from "../hooks/useModalScrollLock";
@@ -33,7 +33,7 @@ export function ShareModal({
 
   const shareUrl = typeof window !== "undefined"
     ? `${window.location.origin}/resume/view/preview-token-7x9q`
-    : "https://hyrevix.ai/resume/view/preview-token-7x9q";
+    : "https://hirevix.ai/resume/view/preview-token-7x9q";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(shareUrl);
@@ -48,28 +48,28 @@ export function ShareModal({
       aria-modal="true"
       data-lenis-prevent="true"
       onClick={onClose}
-      className="fixed inset-0 bg-navy-950/40 backdrop-blur-xs z-[70] flex items-center justify-center p-4 animate-in fade-in duration-150 select-none overscroll-none"
+      className="fixed inset-0 bg-navy-950/40  z-[70] flex items-center justify-center p-4 animate-in fade-in duration-150 select-none overscroll-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-2xl max-w-md w-full border border-[#E9E2FF] shadow-2xl overflow-hidden"
+        className="bg-[#FFFFFF] rounded-2xl max-w-md w-full border border-[#E6E1EC] shadow-2xl overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E9E2FF] bg-[#FFFFFF]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E1EC] bg-[#FFFFFF]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#F0ECFF] flex items-center justify-center text-[#6941F5] shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-[#E8DFF0] flex items-center justify-center text-[#5F4A8B] shadow-2xs">
               <Share2 className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#17143F]">Share Resume</h3>
-              <p className="text-xs text-[#51607A]">{documentTitle}</p>
+              <h3 className="text-sm font-bold text-[#28252D]">Share Resume</h3>
+              <p className="text-xs text-[#575163]">{documentTitle}</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition-colors cursor-pointer border-none bg-transparent"
+            className="p-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF] transition-colors cursor-pointer border-none bg-transparent"
           >
             <X className="w-4 h-4" />
           </button>
@@ -78,7 +78,7 @@ export function ShareModal({
         {/* Content */}
         <div className="p-5 space-y-4">
           <div>
-            <label className="block text-[10px] font-bold text-[#51607A] uppercase tracking-wider mb-2">
+            <label className="block text-[10px] font-bold text-[#575163] uppercase tracking-wider mb-2">
               Access Permissions
             </label>
             <div className="space-y-2">
@@ -87,25 +87,25 @@ export function ShareModal({
                 onClick={() => setPrivacy("link")}
                 className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
                   privacy === "link"
-                    ? "border-[#6941F5] bg-[#F0ECFF]/30 ring-1 ring-[#6941F5]"
-                    : "border-[#E9E2FF] bg-white hover:border-[#6941F5]/40"
+                    ? "border-[#5F4A8B] bg-[#E8DFF0]/30 ring-1 ring-[#5F4A8B]"
+                    : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#5F4A8B]/40"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-lg bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center">
                     <Link2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#17143F]">
+                    <p className="text-xs font-bold text-[#28252D]">
                       Anyone with the link
                     </p>
-                    <p className="text-[11px] text-[#51607A]">
+                    <p className="text-[11px] text-[#575163]">
                       View high-fidelity candidate preview
                     </p>
                   </div>
                 </div>
                 {privacy === "link" && (
-                  <Check className="w-4 h-4 text-[#6941F5]" />
+                  <Check className="w-4 h-4 text-[#5F4A8B]" />
                 )}
               </button>
 
@@ -114,25 +114,25 @@ export function ShareModal({
                 onClick={() => setPrivacy("private")}
                 className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
                   privacy === "private"
-                    ? "border-[#6941F5] bg-[#F0ECFF]/30 ring-1 ring-[#6941F5]"
-                    : "border-[#E9E2FF] bg-white hover:border-[#6941F5]/40"
+                    ? "border-[#5F4A8B] bg-[#E8DFF0]/30 ring-1 ring-[#5F4A8B]"
+                    : "border-[#E6E1EC] bg-[#FFFFFF] hover:border-[#5F4A8B]/40"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 text-[#51607A] flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-lg bg-[#FFFFFF] text-[#575163] flex items-center justify-center">
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#17143F]">
+                    <p className="text-xs font-bold text-[#28252D]">
                       Private (Only you)
                     </p>
-                    <p className="text-[11px] text-[#51607A]">
+                    <p className="text-[11px] text-[#575163]">
                       Requires account authentication
                     </p>
                   </div>
                 </div>
                 {privacy === "private" && (
-                  <Check className="w-4 h-4 text-[#6941F5]" />
+                  <Check className="w-4 h-4 text-[#5F4A8B]" />
                 )}
               </button>
             </div>
@@ -140,7 +140,7 @@ export function ShareModal({
 
           {privacy === "link" && (
             <div className="space-y-1.5 pt-1 animate-in fade-in duration-150">
-              <label className="block text-[10px] font-bold text-[#51607A] uppercase tracking-wider">
+              <label className="block text-[10px] font-bold text-[#575163] uppercase tracking-wider">
                 Public Share Link
               </label>
               <div className="flex gap-2">
@@ -148,12 +148,12 @@ export function ShareModal({
                   type="text"
                   readOnly
                   value={shareUrl}
-                  className="flex-1 px-3 py-2 text-xs rounded-xl border border-[#E9E2FF] bg-[#FAF8FF] text-[#17143F] focus:outline-none font-mono"
+                  className="flex-1 px-3 py-2 text-xs rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none font-mono"
                 />
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="px-3.5 py-2 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition-colors shadow-2xs flex items-center gap-1.5 shrink-0 cursor-pointer border-none"
+                  className="px-3.5 py-2 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] transition-colors shadow-2xs flex items-center gap-1.5 shrink-0 cursor-pointer border-none"
                 >
                   {copied ? (
                     <>

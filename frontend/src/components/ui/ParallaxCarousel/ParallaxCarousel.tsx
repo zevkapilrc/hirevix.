@@ -308,17 +308,17 @@ export const ParallaxCarousel = forwardRef<
                     width: `${effectiveWidth}px`,
                     height: `${effectiveHeight}px`,
                   }}
-                  className="relative rounded-2xl overflow-hidden bg-white border border-[#E4E0DD] shadow-[0_8px_24px_rgba(0,0,0,0.06)] group-hover:border-[#6941F5]/40 group-hover:shadow-[0_16px_36px_rgba(45, 7, 21,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
+                  className="relative rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#E4E0DD] shadow-[0_8px_24px_rgba(0,0,0,0.06)] group-hover:border-[#5F4A8B]/40 group-hover:shadow-[0_16px_36px_rgba(45, 7, 21,0.12)] transition-all duration-300 flex flex-col cursor-pointer"
                 >
                   {/* High-Resolution Resume Preview Canvas with Parallax Counter-Shift */}
                   <div
-                    className="relative w-full h-full overflow-hidden bg-[#FAF8FF] flex items-center justify-center pointer-events-none select-none"
+                    className="relative w-full h-full overflow-hidden bg-[#FFFFFF] flex items-center justify-center pointer-events-none select-none"
                   >
                     <img
                       src={item.image || `/templates/previews/${item.id}.svg`}
                       alt={item.name}
                       draggable={false}
-                      className="w-full h-full object-cover object-top select-none pointer-events-none will-change-transform bg-white"
+                      className="w-full h-full object-cover object-top select-none pointer-events-none will-change-transform bg-[#FFFFFF]"
                       style={{
                         transform: `translateX(${innerParallaxShift}px) scale(1.05)`,
                         transition: isDragging ? "none" : "transform 0.08s ease-out",
@@ -330,7 +330,7 @@ export const ParallaxCarousel = forwardRef<
                   {/* Top Left ATS Compliance Badge */}
                   {item.atsScore && (
                     <div className="absolute top-3 left-3 z-10">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-mono font-bold uppercase bg-white/95 text-[#16A34A] border border-emerald-200/80 shadow-xs backdrop-blur-xs">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-mono font-bold uppercase bg-[#FFFFFF]/95 text-[#16A34A] border border-emerald-200/80 shadow-xs ">
                         <ShieldCheck size={12} strokeWidth={2.4} />
                         <span>{item.atsScore}</span>
                       </span>
@@ -340,7 +340,7 @@ export const ParallaxCarousel = forwardRef<
                   {/* Top Right Category Pill */}
                   {item.category && (
                     <div className="absolute top-3 right-3 z-10">
-                      <span className="inline-flex items-center px-2 py-0.8 rounded-full text-[10px] font-semibold bg-black/65 text-white backdrop-blur-xs shadow-xs">
+                      <span className="inline-flex items-center px-2 py-0.8 rounded-full text-[10px] font-semibold bg-black/65 text-white  shadow-xs">
                         {item.category}
                       </span>
                     </div>
@@ -356,7 +356,7 @@ export const ParallaxCarousel = forwardRef<
                           onItemClick(item, idx);
                         }
                       }}
-                      className="no-underline inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#7D0020] text-white text-xs font-bold tracking-tight shadow-xl transition-all scale-95 group-hover:scale-100"
+                      className="no-underline inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#7D0020] text-white text-xs font-bold tracking-tight shadow-xl transition-all scale-95 group-hover:scale-100"
                     >
                       <span>Use Template</span>
                       <ArrowRight size={13} />
@@ -370,7 +370,7 @@ export const ParallaxCarousel = forwardRef<
                 {/* ── Bottom Card Meta ── */}
                 <div className="pt-3 px-1 flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h4 className="text-[14px] font-bold text-[#181818] tracking-tight truncate group-hover:text-[#6941F5] transition-colors">
+                    <h4 className="text-[14px] font-bold text-[#181818] tracking-tight truncate group-hover:text-[#5F4A8B] transition-colors">
                       {item.name}
                     </h4>
                     <p className="text-[11.5px] text-[#6E6E6E] truncate mt-0.5">
@@ -386,7 +386,7 @@ export const ParallaxCarousel = forwardRef<
                         onItemClick(item, idx);
                       }
                     }}
-                    className="no-underline shrink-0 text-xs font-bold text-[#17143F] hover:underline inline-flex items-center gap-1 mt-0.5"
+                    className="no-underline shrink-0 text-xs font-bold text-[#28252D] hover:underline inline-flex items-center gap-1 mt-0.5"
                   >
                     <span>Select</span>
                     <ArrowRight size={12} />
@@ -406,7 +406,7 @@ export const ParallaxCarousel = forwardRef<
           onClick={() => {
             targetOffsetRef.current -= (effectiveWidth + gap) * 1.5;
           }}
-          className="w-10 h-10 rounded-full bg-white border border-[#E6E2DF] text-[#181818] hover:text-[#6941F5] hover:border-[#6941F5]/40 shadow-xs flex items-center justify-center transition-all cursor-pointer group active:scale-95"
+          className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E6E2DF] text-[#181818] hover:text-[#5F4A8B] hover:border-[#5F4A8B]/40 shadow-xs flex items-center justify-center transition-all cursor-pointer group active:scale-95"
           aria-label="Previous template"
         >
           <ChevronLeft
@@ -417,7 +417,7 @@ export const ParallaxCarousel = forwardRef<
 
         {/* Drag Hint & Position Counter */}
         <div className="flex items-center gap-3 text-xs text-[#8A8A8A] font-medium">
-          <span className="hidden sm:inline font-mono text-[11.5px] font-bold text-[#17143F]">
+          <span className="hidden sm:inline font-mono text-[11.5px] font-bold text-[#28252D]">
             {activeCenterIdx + 1} / {baseItems.length}
           </span>
           <span className="w-1 h-1 rounded-full bg-[#D5D0CC]" />
@@ -432,7 +432,7 @@ export const ParallaxCarousel = forwardRef<
           onClick={() => {
             targetOffsetRef.current += (effectiveWidth + gap) * 1.5;
           }}
-          className="w-10 h-10 rounded-full bg-white border border-[#E6E2DF] text-[#181818] hover:text-[#6941F5] hover:border-[#6941F5]/40 shadow-xs flex items-center justify-center transition-all cursor-pointer group active:scale-95"
+          className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E6E2DF] text-[#181818] hover:text-[#5F4A8B] hover:border-[#5F4A8B]/40 shadow-xs flex items-center justify-center transition-all cursor-pointer group active:scale-95"
           aria-label="Next template"
         >
           <ChevronRight

@@ -18,22 +18,22 @@ export default function HomepageTestimonials() {
   const col3Reviews = [REVIEWS_DATA[2], REVIEWS_DATA[4]].filter(Boolean);
 
   return (
-    <SoftBlobLight variant="center" className="py-24 sm:py-28 border-b border-[#E7E3F5]">
+    <SoftBlobLight variant="center" className="py-24 sm:py-28 border-b border-[#E6E1EC]">
       <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEE9E0] border border-[#E7E3F5] text-xs font-mono font-semibold uppercase tracking-wider text-[#17143F] mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6941F5]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F5F2] border border-[#E6E1EC] text-xs font-mono font-semibold uppercase tracking-wider text-[#28252D] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
             <span>Verified Candidate Intelligence</span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#1B1535] tracking-tight leading-[1.12] mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#28252D] tracking-tight leading-[1.12] mb-4">
             Trusted by{" "}
-            <span className="text-[#17143F] italic font-serif">students</span>{" "}
+            <span className="text-[#28252D] italic font-serif">students</span>{" "}
             &amp; early-career professionals
           </h2>
 
-          <p className="font-ui text-base sm:text-lg text-[#6B6585] leading-relaxed max-w-xl mx-auto">
+          <p className="font-ui text-base sm:text-lg text-[#7E778B] leading-relaxed max-w-xl mx-auto">
             From filtered-out resumes on Workday and Greenhouse to confirmed onsite interviews at tier-1 technology teams.
           </p>
         </div>

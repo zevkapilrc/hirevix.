@@ -40,8 +40,8 @@ export function DataFlowBeam({
   }, []);
 
   const lineColor = onDark ? "#264F82" : "#DDE4EE";
-  const nodeStroke = onDark ? "#4C93FF" : "#102844";
-  const pulseColor = "#1F6FEB";
+  const nodeStroke = onDark ? "#4C93FF" : "#000000";
+  const pulseColor = "#5F4A8B";
 
   if (orientation === "horizontal") {
     return (
@@ -53,7 +53,7 @@ export function DataFlowBeam({
         {/* Start 10px ring node */}
         {startNode && (
           <div
-            className="w-2.5 h-2.5 rounded-full border-2 bg-white shrink-0 z-10"
+            className="w-2.5 h-2.5 rounded-full border-2 bg-[#FFFFFF] shrink-0 z-10"
             style={{ borderColor: nodeStroke }}
           />
         )}
@@ -92,7 +92,7 @@ export function DataFlowBeam({
         {/* End 10px ring node */}
         {endNode && (
           <div
-            className="w-2.5 h-2.5 rounded-full border-2 bg-white shrink-0 z-10"
+            className="w-2.5 h-2.5 rounded-full border-2 bg-[#FFFFFF] shrink-0 z-10"
             style={{ borderColor: nodeStroke }}
           />
         )}
@@ -109,7 +109,7 @@ export function DataFlowBeam({
     >
       {startNode && (
         <div
-          className="w-2.5 h-2.5 rounded-full border-2 bg-white shrink-0 z-10"
+          className="w-2.5 h-2.5 rounded-full border-2 bg-[#FFFFFF] shrink-0 z-10"
           style={{ borderColor: nodeStroke }}
         />
       )}
@@ -145,7 +145,7 @@ export function DataFlowBeam({
 
       {endNode && (
         <div
-          className="w-2.5 h-2.5 rounded-full border-2 bg-white shrink-0 z-10"
+          className="w-2.5 h-2.5 rounded-full border-2 bg-[#FFFFFF] shrink-0 z-10"
           style={{ borderColor: nodeStroke }}
         />
       )}

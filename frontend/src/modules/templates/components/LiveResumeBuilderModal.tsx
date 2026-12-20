@@ -61,12 +61,12 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.98 }}
-        className="w-full max-w-[1500px] h-[95vh] bg-[#FAF9F7] border border-[#E4E2DE] rounded-2xl shadow-[0_20px_50px_rgba(23,23,23,0.12)] flex flex-col overflow-hidden text-[#171717]"
+        className="w-full max-w-[1500px] h-[95vh] bg-[#FFFFFF] border border-[#E4E2DE] rounded-2xl shadow-[0_20px_50px_rgba(23,23,23,0.12)] flex flex-col overflow-hidden text-[#171717]"
       >
         {/* ── TOP NAV BAR ── */}
         <div className="h-14 bg-[#FFFFFF] border-b border-[#E4E2DE] px-4 sm:px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#EEE9E0] text-[#17143F] flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#F7F5F2] text-[#17143F] flex items-center justify-center font-bold text-xs">
               HV
             </div>
             <div>
@@ -108,7 +108,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
             {/* Print / PDF Export Button */}
             <button
               onClick={handleExportPDF}
-              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#6941F5] hover:bg-[#0B1D33] border-none shadow-[0_1px_2px_rgba(23,23,23,0.04)] cursor-pointer flex items-center gap-1.5 transition-colors"
+              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#5F4A8B] hover:bg-[#28252D] border-none shadow-[0_1px_2px_rgba(23,23,23,0.04)] cursor-pointer flex items-center gap-1.5 transition-colors"
             >
               <Download size={13} />
               <span>Download PDF</span>
@@ -130,11 +130,11 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
           {/* ── LEFT EDITOR PANE (5 Cols) ── */}
           <div className="lg:col-span-5 bg-[#FFFFFF] border-r border-[#E4E2DE] flex flex-col min-h-0">
             {/* Sub-Header Mode Tabs */}
-            <div className="flex items-center border-b border-[#E4E2DE] px-4 gap-4 text-xs font-medium shrink-0 h-11 bg-[#FAF9F7]">
+            <div className="flex items-center border-b border-[#E4E2DE] px-4 gap-4 text-xs font-medium shrink-0 h-11 bg-[#FFFFFF]">
               <button
                 onClick={() => setActiveTab("content")}
                 className={`h-full border-b-2 font-semibold cursor-pointer border-transparent transition-colors ${
-                  activeTab === "content" ? "border-[#6941F5] text-[#17143F]" : "text-[#5F5F5F] hover:text-[#171717]"
+                  activeTab === "content" ? "border-[#5F4A8B] text-[#17143F]" : "text-[#5F5F5F] hover:text-[#171717]"
                 }`}
               >
                 Resume Content
@@ -142,7 +142,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
               <button
                 onClick={() => setActiveTab("design")}
                 className={`h-full border-b-2 font-semibold cursor-pointer border-transparent transition-colors ${
-                  activeTab === "design" ? "border-[#6941F5] text-[#17143F]" : "text-[#5F5F5F] hover:text-[#171717]"
+                  activeTab === "design" ? "border-[#5F4A8B] text-[#17143F]" : "text-[#5F5F5F] hover:text-[#171717]"
                 }`}
               >
                 Theme & Typography
@@ -168,7 +168,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                         onClick={() => setContentSection(sec.id as any)}
                         className={`px-2.5 py-1 rounded-md text-[11.5px] cursor-pointer transition-all ${
                           contentSection === sec.id
-                            ? "bg-[#EEE9E0] text-[#17143F] font-bold border border-[#E7E3F5]"
+                            ? "bg-[#F7F5F2] text-[#17143F] font-bold border border-[#E7E3F5]"
                             : "bg-[#F6F5F2] text-[#5F5F5F] hover:text-[#171717]"
                         }`}
                       >
@@ -187,7 +187,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                             type="text"
                             value={resumeData.personalInfo.fullName}
                             onChange={(e) => updatePersonalInfo({ fullName: e.target.value })}
-                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                           />
                         </div>
                         <div>
@@ -196,7 +196,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                             type="text"
                             value={resumeData.personalInfo.professionalTitle}
                             onChange={(e) => updatePersonalInfo({ professionalTitle: e.target.value })}
-                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                           />
                         </div>
                       </div>
@@ -208,7 +208,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                             type="email"
                             value={resumeData.personalInfo.email}
                             onChange={(e) => updatePersonalInfo({ email: e.target.value })}
-                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                           />
                         </div>
                         <div>
@@ -217,7 +217,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                             type="text"
                             value={resumeData.personalInfo.phone}
                             onChange={(e) => updatePersonalInfo({ phone: e.target.value })}
-                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                           />
                         </div>
                       </div>
@@ -229,7 +229,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                             type="text"
                             value={resumeData.personalInfo.location}
                             onChange={(e) => updatePersonalInfo({ location: e.target.value })}
-                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                           />
                         </div>
                         <div>
@@ -238,7 +238,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                             type="text"
                             value={resumeData.personalInfo.github || ""}
                             onChange={(e) => updatePersonalInfo({ github: e.target.value })}
-                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#6941F5]"
+                            className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] outline-none focus:border-[#5F4A8B]"
                           />
                         </div>
                       </div>
@@ -268,7 +268,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                               setAiStudioType("summary");
                               setIsAiStudioOpen(true);
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#6941F5] text-white hover:bg-[#0B1D33] text-[10px] font-bold border-none cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#5F4A8B] text-white hover:bg-[#28252D] text-[10px] font-bold border-none cursor-pointer"
                           >
                             <Sparkles size={11} />
                             <span>✨ AI Studio</span>
@@ -279,7 +279,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                         rows={6}
                         value={resumeData.summary}
                         onChange={(e) => updateSummary(e.target.value)}
-                        className="w-full p-3 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] leading-relaxed outline-none focus:border-[#6941F5]"
+                        className="w-full p-3 rounded-lg border border-[#D5D2CD] text-xs text-[#171717] leading-relaxed outline-none focus:border-[#5F4A8B]"
                         placeholder="Write a concise, metric-dense professional overview or generate one with AI Studio..."
                       />
                       <div className="text-right text-[10px] font-mono text-[#73706D]">
@@ -292,7 +292,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                   {contentSection === "experience" && (
                     <div className="space-y-4">
                       {resumeData.experience.map((exp, idx) => (
-                        <div key={exp.id || idx} className="p-3.5 rounded-xl border border-[#E4E2DE] bg-[#FAF9F7] space-y-2.5">
+                        <div key={exp.id || idx} className="p-3.5 rounded-xl border border-[#E4E2DE] bg-[#FFFFFF] space-y-2.5">
                           <div className="grid grid-cols-2 gap-2">
                             <input
                               type="text"
@@ -303,7 +303,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                                 copy[idx].position = e.target.value;
                                 updateExperience(copy);
                               }}
-                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-white font-bold"
+                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF] font-bold"
                             />
                             <input
                               type="text"
@@ -314,7 +314,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                                 copy[idx].company = e.target.value;
                                 updateExperience(copy);
                               }}
-                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-white"
+                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                             />
                           </div>
 
@@ -328,7 +328,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                                 copy[idx].startDate = e.target.value;
                                 updateExperience(copy);
                               }}
-                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-white"
+                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                             />
                             <input
                               type="text"
@@ -339,7 +339,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                                 copy[idx].endDate = e.target.value;
                                 updateExperience(copy);
                               }}
-                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-white"
+                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                             />
                           </div>
 
@@ -356,7 +356,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                                   copy[idx].achievements[aIdx] = e.target.value;
                                   updateExperience(copy);
                                 }}
-                                className="w-full p-2 rounded border border-[#D5D2CD] text-xs bg-white leading-relaxed"
+                                className="w-full p-2 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF] leading-relaxed"
                               />
                             ))}
                           </div>
@@ -374,7 +374,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                           type="text"
                           value={resumeData.skills.languages?.join(", ") || ""}
                           onChange={(e) => updateSkills({ languages: e.target.value.split(",").map((s) => s.trim()) })}
-                          className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs bg-white"
+                          className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                         />
                       </div>
                       <div>
@@ -383,7 +383,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                           type="text"
                           value={resumeData.skills.frameworks?.join(", ") || ""}
                           onChange={(e) => updateSkills({ frameworks: e.target.value.split(",").map((s) => s.trim()) })}
-                          className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs bg-white"
+                          className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                         />
                       </div>
                       <div>
@@ -392,7 +392,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                           type="text"
                           value={resumeData.skills.tools?.join(", ") || ""}
                           onChange={(e) => updateSkills({ tools: e.target.value.split(",").map((s) => s.trim()) })}
-                          className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs bg-white"
+                          className="w-full px-3 py-1.5 rounded-lg border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                         />
                       </div>
                     </div>
@@ -402,7 +402,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                   {contentSection === "education" && (
                     <div className="space-y-3">
                       {resumeData.education.map((edu, idx) => (
-                        <div key={edu.id || idx} className="p-3.5 rounded-xl border border-[#E4E2DE] bg-[#FAF9F7] space-y-2">
+                        <div key={edu.id || idx} className="p-3.5 rounded-xl border border-[#E4E2DE] bg-[#FFFFFF] space-y-2">
                           <input
                             type="text"
                             value={edu.institution}
@@ -412,7 +412,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                               copy[idx].institution = e.target.value;
                               updateEducation(copy);
                             }}
-                            className="w-full px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-white font-bold"
+                            className="w-full px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF] font-bold"
                           />
                           <div className="grid grid-cols-2 gap-2">
                             <input
@@ -424,7 +424,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                                 copy[idx].degree = e.target.value;
                                 updateEducation(copy);
                               }}
-                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-white"
+                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                             />
                             <input
                               type="text"
@@ -435,7 +435,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                                 copy[idx].grade = e.target.value;
                                 updateEducation(copy);
                               }}
-                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-white"
+                              className="px-2.5 py-1.5 rounded border border-[#D5D2CD] text-xs bg-[#FFFFFF]"
                             />
                           </div>
                         </div>
@@ -457,7 +457,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                           key={thm.id}
                           onClick={() => setThemeId(thm.id)}
                           className={`p-2.5 rounded-xl border text-left flex items-center gap-2 cursor-pointer transition-all ${
-                            themeId === thm.id ? "border-[#6941F5] bg-[#EEE9E0] shadow-xs ring-1 ring-[#6941F5]" : "border-[#E4E2DE] bg-white hover:bg-[#F6F5F2]"
+                            themeId === thm.id ? "border-[#5F4A8B] bg-[#F7F5F2] shadow-xs ring-1 ring-[#5F4A8B]" : "border-[#E4E2DE] bg-[#FFFFFF] hover:bg-[#F6F5F2]"
                           }`}
                         >
                           <span className="w-4 h-4 rounded-full shrink-0 border border-black/10" style={{ backgroundColor: thm.primary }} />
@@ -476,7 +476,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                           key={fnt}
                           onClick={() => setFont(fnt)}
                           className={`p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${
-                            font === fnt ? "border-[#6941F5] bg-[#EEE9E0] text-[#17143F] shadow-xs font-bold" : "border-[#E4E2DE] bg-white text-[#5F5F5F] hover:bg-[#F6F5F2]"
+                            font === fnt ? "border-[#5F4A8B] bg-[#F7F5F2] text-[#17143F] shadow-xs font-bold" : "border-[#E4E2DE] bg-[#FFFFFF] text-[#5F5F5F] hover:bg-[#F6F5F2]"
                           }`}
                         >
                           {fnt}
@@ -494,7 +494,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
                           key={spc}
                           onClick={() => setSpacing(spc)}
                           className={`py-2 rounded-lg border text-xs font-medium uppercase tracking-wider cursor-pointer ${
-                            spacing === spc ? "bg-[#171717] text-white border-[#171717]" : "bg-white text-[#5F5F5F] border-[#E4E2DE]"
+                            spacing === spc ? "bg-[#5F4A8B] text-white border-[#5F4A8B]" : "bg-[#FFFFFF] text-[#5F5F5F] border-[#E4E2DE]"
                           }`}
                         >
                           {spc}
@@ -511,7 +511,7 @@ export function LiveResumeBuilderModal({ isOpen, onClose }: LiveResumeBuilderMod
           <div className="lg:col-span-7 bg-[#F6F5F2] p-4 sm:p-8 flex flex-col items-center justify-start overflow-y-auto min-h-0 relative">
             
             {/* Canvas Zoom Toolbar */}
-            <div className="sticky top-0 z-20 mb-4 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-xs border border-[#E4E2DE] shadow-xs flex items-center gap-3 text-xs">
+            <div className="sticky top-0 z-20 mb-4 px-3 py-1.5 rounded-full bg-[#FFFFFF]/90 backdrop-blur-xs border border-[#E4E2DE] shadow-xs flex items-center gap-3 text-xs">
               <button
                 onClick={() => setZoom((z) => Math.max(0.7, z - 0.1))}
                 className="p-1 text-[#5F5F5F] hover:text-[#171717] border-none bg-transparent cursor-pointer"

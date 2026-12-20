@@ -43,8 +43,8 @@ export function BookLoader({
       </div>
 
       {text && (
-        <div className="font-mono text-xs font-semibold text-ink-600 dark:text-ink-300 tracking-wider flex items-center gap-2 mt-8 animate-pulse text-center">
-          <span className="w-1.5 h-1.5 rounded-full bg-violet-600 inline-block animate-ping" />
+        <div className="font-mono text-xs font-semibold text-ink-600 tracking-wider flex items-center gap-2 mt-8 animate-pulse text-center">
+          <span className="w-1.5 h-1.5 rounded-full bg-sage-600 inline-block animate-ping" />
           <span>{text}</span>
         </div>
       )}
@@ -53,8 +53,8 @@ export function BookLoader({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white/85 dark:bg-ink-950/85 backdrop-blur-md transition-all duration-300">
-        <div className="p-8 rounded-3xl bg-white/95 dark:bg-ink-900/95 border border-border-light dark:border-border-dark shadow-2xl">
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white/85/85  transition-all duration-300">
+        <div className="p-8 rounded-3xl bg-[#FFFFFF]/95/95 border border-border-light shadow-2xl">
           {content}
         </div>
       </div>

@@ -137,7 +137,7 @@ function TestimonialCard({ testimonial: t }: { testimonial: Testimonial }) {
   const PlatformIcon = platform.icon;
 
   return (
-    <div className="group relative w-[360px] shrink-0 cursor-crosshair border border-white/10 bg-[#0E0709]/80 backdrop-blur-md transition-all duration-300 hover:border-[#8A1F38]/40 hover:bg-[#102844]/10 md:w-[450px]">
+    <div className="group relative w-[360px] shrink-0 cursor-crosshair border border-white/10 bg-[#0E0709]/80 backdrop-blur-md transition-all duration-300 hover:border-[#8A1F38]/40 hover:bg-[#49376F]/10 md:w-[450px]">
       {/* Corner Accents */}
       <div className="absolute top-0 left-0 h-2 w-2 border-t border-l border-white/40 group-hover:border-[#8A1F38]" />
       <div className="absolute top-0 right-0 h-2 w-2 border-t border-r border-white/40 group-hover:border-[#8A1F38]" />

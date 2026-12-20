@@ -90,7 +90,7 @@ export function SystemDesignArena() {
 
     setIsEvaluating(true);
     try {
-      const res = await fetch("http://localhost:8000/interview/evaluate-advanced", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/evaluate-advanced`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -113,17 +113,17 @@ export function SystemDesignArena() {
   };
 
   return (
-    <div className="w-full flex flex-col gap-6 text-[#172B45]">
+    <div className="w-full flex flex-col gap-6 text-[#28252D]">
       {/* Header */}
-      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center shadow-sm">
             <Server size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-[16px] font-extrabold text-[#172B45]">System Design Arena</h2>
-              <span className="text-[10px] font-bold bg-[#6941F5]/10 text-[#17143F] px-2 py-0.5 rounded-full border border-[#6941F5]/20">
+              <h2 className="text-[16px] font-extrabold text-[#28252D]">System Design Arena</h2>
+              <span className="text-[10px] font-bold bg-[#5F4A8B]/10 text-white px-2 py-0.5 rounded-full border border-[#5F4A8B]/20">
                 Architecture Canvas
               </span>
             </div>
@@ -136,14 +136,14 @@ export function SystemDesignArena() {
         <button
           onClick={handleSubmitSystemDesign}
           disabled={isEvaluating}
-          className="px-6 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] disabled:opacity-50 text-white text-[12px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+          className="px-6 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] disabled:opacity-50 text-white text-[12px] font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
         >
           {isEvaluating ? <span>Evaluating Architecture...</span> : <span>Submit for 7-Metric Evaluation</span>}
         </button>
       </div>
 
       {/* Interactive Component Palette & Visual Canvas */}
-      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+      <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <span className="text-[12px] font-bold uppercase tracking-wider text-[#536174]">
             Architecture Canvas Components
@@ -152,16 +152,16 @@ export function SystemDesignArena() {
         </div>
 
         {/* Palette Buttons */}
-        <div className="flex flex-wrap gap-2 pb-3 border-b border-[#E5EAF1]">
+        <div className="flex flex-wrap gap-2 pb-3 border-b border-[#E6E1EC]">
           {COMPONENT_PALETTE.map((comp) => {
             const Icon = comp.icon;
             return (
               <button
                 key={comp.type}
                 onClick={() => handleAddNode(comp)}
-                className="px-3 py-1.5 rounded-xl bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#172B45] text-[12px] font-bold border border-[#E5EAF1] flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#28252D] text-[12px] font-bold border border-[#E6E1EC] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Icon size={14} className="text-[#17143F]" />
+                <Icon size={14} className="text-[#28252D]" />
                 <span>+ {comp.label}</span>
               </button>
             );
@@ -169,19 +169,19 @@ export function SystemDesignArena() {
         </div>
 
         {/* Visual Architecture Layout Area */}
-        <div className="w-full min-h-[160px] bg-[#F4F6F9] rounded-xl border border-dashed border-[#E5EAF1] p-4 flex flex-wrap gap-3 items-center">
+        <div className="w-full min-h-[160px] bg-[#F7F5F2] rounded-xl border border-dashed border-[#E6E1EC] p-4 flex flex-wrap gap-3 items-center">
           {nodes.map((node) => {
             const Icon = node.icon;
             return (
               <div
                 key={node.id}
-                className="p-3 bg-white rounded-xl border border-[#E5EAF1] shadow-xs flex items-center gap-2.5 group"
+                className="p-3 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] shadow-xs flex items-center gap-2.5 group"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#6941F5]/10 text-[#17143F] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#5F4A8B]/10 text-white flex items-center justify-center">
                   <Icon size={16} />
                 </div>
                 <div className="flex flex-col text-[12px]">
-                  <span className="font-bold text-[#172B45]">{node.label}</span>
+                  <span className="font-bold text-[#28252D]">{node.label}</span>
                   <span className="text-[10px] text-[#536174] font-mono">{node.type}</span>
                 </div>
                 <button
@@ -206,7 +206,7 @@ export function SystemDesignArena() {
           onRetry={() => setEvaluation(null)}
         />
       ) : (
-        <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-4">
+        <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <label className="text-[12px] font-bold uppercase tracking-wider text-[#536174]">
               Technical Proposal & Trade-offs
@@ -220,7 +220,7 @@ export function SystemDesignArena() {
             rows={12}
             value={candidateExplanation}
             onChange={(e) => setCandidateExplanation(e.target.value)}
-            className="w-full p-4 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] leading-relaxed resize-none font-mono"
+            className="w-full p-4 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] leading-relaxed resize-none font-mono"
           />
         </div>
       )}

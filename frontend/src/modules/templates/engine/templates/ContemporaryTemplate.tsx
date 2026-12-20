@@ -4,11 +4,11 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary, PhotoAvatar
+  hasTraining, hasSummary, PhotoAvatar, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function ContemporaryTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function ContemporaryTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "accent" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -43,6 +43,7 @@ export function ContemporaryTemplate({ data, theme, font, spacing }: TemplatePro
           {info.email && <div>{info.email}</div>}
           <div>{info.phone} {info.location && `• ${info.location}`}</div>
           {info.linkedin && <div className="text-[#171717]">{info.linkedin}</div>}
+          {info.github && <div className="text-[#171717]">{info.github}</div>}
           {info.portfolio && <div className="font-semibold" style={{ color: theme.primary }}>{info.portfolio}</div>}
         </div>
       </header>
@@ -145,6 +146,14 @@ export function ContemporaryTemplate({ data, theme, font, spacing }: TemplatePro
           )}
         </div>
       </div>
+
+      <UniversalExtraSections
+        data={data}
+        theme={theme}
+        renderedSections={["summary", "experience", "skills", "education", "achievements", "languages"]}
+        headingCase={headingCase}
+        dividerStyle={dividerStyle}
+      />
     </div>
   );
 }

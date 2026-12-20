@@ -1,230 +1,243 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Compass,
-  ArrowRight,
-  Sparkles,
-  GitCommit,
-  CheckCircle2,
-  ShieldCheck,
-  TrendingUp,
-  Target,
-  Award,
-} from "lucide-react";
+  ArrowRight01Icon,
+  CheckmarkCircle02Icon,
+  Compass01Icon,
+  Target02Icon,
+} from "@hugeicons/core-free-icons";
 
+interface RoadmapTrack {
+  id: string;
+  roleTitle: string;
+  readinessLabel: string;
+  verifiedCount: string;
+  stages: Array<{ step: string; title: string; summary: string; state: "Cleared" | "Active Focus" | "Target Horizon" }>;
+  gaps: Array<{ skill: string; status: "Verified" | "Gap" }>;
+}
+
+const CAREER_TRACKS: readonly RoadmapTrack[] = [
+  {
+    id: "backend",
+    roleTitle: "Backend Platform Engineer Track",
+    readinessLabel: "Illustrative Progression",
+    verifiedCount: "Core APIs Verified",
+    stages: [
+      { step: "01", title: "Full-Stack / API Foundations", summary: "REST schemas, SQL models & auth verified", state: "Cleared" },
+      { step: "02", title: "Distributed Systems & Reliability", summary: "Tracing instrumentation & queue resilience", state: "Active Focus" },
+      { step: "03", title: "Senior Platform Architecture", summary: "Multi-region SLOs & capacity planning", state: "Target Horizon" },
+    ],
+    gaps: [
+      { skill: "PostgreSQL Indexing & Migrations", status: "Verified" },
+      { skill: "REST & Auth Architecture", status: "Verified" },
+      { skill: "Distributed Tracing & Observability", status: "Gap" },
+      { skill: "Kubernetes Production Operations", status: "Gap" },
+    ],
+  },
+  {
+    id: "ai",
+    roleTitle: "Applied AI & ML Engineer Track",
+    readinessLabel: "Illustrative Progression",
+    verifiedCount: "Python Stack Verified",
+    stages: [
+      { step: "01", title: "Data & Python Engineering Core", summary: "FastAPI pipelines & structured validation", state: "Cleared" },
+      { step: "02", title: "LLM Evaluation & Retrieval Pipelines", summary: "Deterministic verification & latency telemetry", state: "Active Focus" },
+      { step: "03", title: "Staff AI Systems Lead", summary: "Multi-model routing & reliability governance", state: "Target Horizon" },
+    ],
+    gaps: [
+      { skill: "Structured Data Pipelines", status: "Verified" },
+      { skill: "FastAPI Service Deployment", status: "Verified" },
+      { skill: "Deterministic Evaluation Harnesses", status: "Gap" },
+      { skill: "Latency & Cost Telemetry", status: "Gap" },
+    ],
+  },
+];
+
+/**
+ * HomeCareerIntelligence - Warm Editorial Stone (#F6F3EC) showcase pairing our bespoke
+ * isometric emerald sculpture artwork with a horizontal 3-horizon trajectory & gap matrix.
+ */
 export function HomeCareerIntelligence() {
+  const [trackId, setTrackId] = useState<string>(CAREER_TRACKS[0].id);
+  const current =
+    CAREER_TRACKS.find((t) => t.id === trackId) ?? CAREER_TRACKS[0];
+
   return (
     <section
       id="career-intelligence"
-      className="py-20 sm:py-28 bg-white dark:bg-ink-950 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      data-testid="career-intelligence-section"
+      className="py-16 sm:py-24 bg-[#F4F7F6] border-b border-[#E6E1EC] text-left relative overflow-hidden"
     >
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
+      {/* Calibrated architectural dotted canvas matching light theme lock */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(95, 74, 139, 0.14) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-mono font-bold uppercase tracking-wider">
-            <Compass className="w-3.5 h-3.5" />
-            <span>Section 04 · Career Intelligence</span>
-          </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Top Editorial Artwork Hero-Pair: Left Copy (6 cols) + Right Isometric Emerald Plate (6 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <h2 className="type-section-heading font-heading text-[30px] sm:text-[44px] leading-[1.08] tracking-[-0.03em] text-[#28252D] m-0">
+              See your next milestone before{" "}
+              <span className="text-[#6D44B8] italic font-semibold">guessing your next move.</span>
+            </h2>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
-            Your career needs a direction,{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-500 dark:from-indigo-400 dark:via-lavender-200 dark:to-indigo-300">
-              not guesswork.
-            </span>
-          </h2>
+            <p className="type-body text-sm sm:text-base text-[#575163] leading-[1.65] m-0 max-w-xl">
+              Career AI maps proven experience against target industry tracks, separates skill gaps from verified strengths, and builds structured milestones inside Career Twin and Skill Passport.
+            </p>
 
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-            Explore career possibilities, understand skill gaps and build a clearer path towards your professional goals.
-          </p>
-        </div>
-
-        {/* 2-Column Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* ── LEFT: Progression Visual & Twin Gap Cockpit ── */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-3xl bg-lavender-50/50 dark:bg-ink-900/60 border border-border-light dark:border-border-dark shadow-xl space-y-6">
-              
-              <div className="flex items-center justify-between pb-4 border-b border-border-light dark:border-border-dark">
-                <div>
-                  <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Active Career Model</div>
-                  <div className="text-base font-bold text-ink-950 dark:text-white pt-0.5">
-                    Staff Platform Architect Trajectory
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
-                  <span className="text-[11px] font-mono font-bold text-indigo-600 dark:text-indigo-400">
-                    CAREER TWIN ACTIVE
-                  </span>
-                </div>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E6E1EC]">
+                {CAREER_TRACKS.map((tr) => {
+                  const active = tr.id === trackId;
+                  return (
+                    <button
+                      key={tr.id}
+                      type="button"
+                      onClick={() => setTrackId(tr.id)}
+                      className={`type-button px-3 py-1.5 rounded-lg text-xs border-none cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[#6D44B8] text-white"
+                          : "bg-transparent text-[#575163] hover:text-[#28252D]"
+                      }`}
+                    >
+                      {tr.id === "backend" ? "Backend Track" : "AI Systems Track"}
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Connected Milestone Progression */}
-              <div className="space-y-4">
-                
-                {/* Stage 1: Senior Systems Engineer (Achieved) */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-ink-950 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">
-                      01
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-ink-950 dark:text-white">Senior Systems Engineer</div>
-                      <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                        Verified Current Profile · 100% Competencies Cleared
-                      </div>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
-                    PASSED
-                  </span>
-                </div>
-
-                {/* Stage 2: Lead Systems Architect (Active Focus) */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-ink-950 border-2 border-indigo-500/80 dark:border-indigo-400 shadow-md space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">
-                        02
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-ink-950 dark:text-white">Lead Systems Architect</div>
-                        <div className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
-                          Current Focus · 78% Milestone Readiness
-                        </div>
-                      </div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-bold border border-indigo-200 dark:border-indigo-800">
-                      IN PROGRESS
-                    </span>
-                  </div>
-
-                  {/* Skills Gap Checklist */}
-                  <div className="pt-2 border-t border-border-light dark:border-border-dark grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                    <div className="flex items-center gap-2 text-ink-700 dark:text-ink-300 font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>Distributed Consensus (Raft)</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-ink-700 dark:text-ink-300 font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>Multi-Region High Availability</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-ink-700 dark:text-ink-300 font-medium">
-                      <Target className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                      <span>eBPF Kernel Tracing (Gap: 2w)</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-ink-700 dark:text-ink-300 font-medium">
-                      <Target className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                      <span>Org-Wide RFC Stewardship</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Stage 3: Staff Platform Architect (Target) */}
-                <div className="p-4 rounded-2xl bg-white/70 dark:bg-ink-950/70 border border-border-light dark:border-border-dark flex items-center justify-between opacity-85">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-ink-100 dark:bg-ink-900 text-ink-500 dark:text-ink-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">
-                      03
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-ink-950 dark:text-white">Staff Platform Architect</div>
-                      <div className="text-[11px] text-ink-500 font-medium">
-                        Target Horizon · Estimated 6-8 Months
-                      </div>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full bg-ink-100 dark:bg-ink-900 text-ink-600 dark:text-ink-400 font-mono text-[10px] font-bold">
-                    PLANNED
-                  </span>
-                </div>
-
-              </div>
-
-              {/* Passport & Missions Bar */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                  <span className="font-bold text-ink-950 dark:text-white">Proof of Skill Passport:</span>
-                  <span className="text-ink-600 dark:text-ink-300 font-mono">14 Cryptographic Verifications</span>
-                </div>
-                <Link
-                  href="/career"
-                  className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline no-underline"
-                >
-                  View Passport &rarr;
-                </Link>
-              </div>
-
-            </div>
-          </div>
-
-          {/* ── RIGHT: Supported Capabilities Grid ── */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-4">
-              
-              <div className="p-4 rounded-2xl bg-white dark:bg-ink-900/60 border border-border-light dark:border-border-dark">
-                <h3 className="text-sm font-bold text-ink-950 dark:text-white m-0 flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-indigo-600" />
-                  <span>Career Explorer</span>
-                </h3>
-                <p className="text-xs text-ink-600 dark:text-ink-300 pt-1 m-0 leading-relaxed font-medium">
-                  Discover adjacent leadership and technical specializations that leverage your existing hard skills with minimal retargeting friction.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white dark:bg-ink-900/60 border border-border-light dark:border-border-dark">
-                <h3 className="text-sm font-bold text-ink-950 dark:text-white m-0 flex items-center gap-2">
-                  <GitCommit className="w-4 h-4 text-indigo-600" />
-                  <span>Adaptive Career Roadmap</span>
-                </h3>
-                <p className="text-xs text-ink-600 dark:text-ink-300 pt-1 m-0 leading-relaxed font-medium">
-                  A dynamic, milestone-based timeline that automatically recalculates based on new project achievements and market demands.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white dark:bg-ink-900/60 border border-border-light dark:border-border-dark">
-                <h3 className="text-sm font-bold text-ink-950 dark:text-white m-0 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-indigo-600" />
-                  <span>Career Twin Gap Modeling</span>
-                </h3>
-                <p className="text-xs text-ink-600 dark:text-ink-300 pt-1 m-0 leading-relaxed font-medium">
-                  Compare your verified background directly against high-performing talent profiles in target roles to see exactly what you lack.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white dark:bg-ink-900/60 border border-border-light dark:border-border-dark">
-                <h3 className="text-sm font-bold text-ink-950 dark:text-white m-0 flex items-center gap-2">
-                  <Target className="w-4 h-4 text-indigo-600" />
-                  <span>Adaptive Career Missions</span>
-                </h3>
-                <p className="text-xs text-ink-600 dark:text-ink-300 pt-1 m-0 leading-relaxed font-medium">
-                  Structured micro-projects and targeted actions that turn long-term career ambition into actionable weekly steps.
-                </p>
-              </div>
-
-            </div>
-
-            {/* CTA */}
-            <div className="pt-2">
               <Link
                 href="/career"
-                className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm tracking-wide no-underline cursor-pointer group shadow-sm"
+                data-typography-role="button"
+                className="type-button inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs no-underline transition-colors"
               >
-                <span>Explore Career Intelligence</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <span>Open Career Intelligence</span>
+                <HugeiconsIcon icon={ArrowRight01Icon} size={14} />
               </Link>
             </div>
           </div>
 
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-[#E6E1EC] bg-white p-2.5 shadow-[0_24px_60px_-24px_rgba(40, 37, 45,0.12)]">
+              <div className="rounded-xl overflow-hidden aspect-[4/3] bg-[#FAF8F5]">
+                <img
+                  src="/images/editorial/career-architecture-emerald.jpg"
+                  alt="Isometric frosted glass and deep emerald architectural career steps"
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+              <div className="mt-2.5 px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="inline-flex items-center gap-2 font-medium text-[#28252D]">
+                  <HugeiconsIcon icon={Compass01Icon} size={14} className="text-[#6D44B8]" />
+                  {current.roleTitle}
+                </span>
+                <span className="type-tech-label text-[10px] text-[#6D44B8]">
+                  {current.readinessLabel}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
+        {/* Horizontal 3-Horizon Stepped Progression + Skill Gap Strip */}
+        <div className="rounded-2xl bg-white border border-[#E6E1EC] p-5 sm:p-7 space-y-6 shadow-level-1">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {current.stages.map((st) => {
+              const isActive = st.state === "Active Focus";
+              const isCleared = st.state === "Cleared";
+              return (
+                <div
+                  key={st.step}
+                  className={`p-4 rounded-xl border flex flex-col justify-between gap-3 ${
+                    isActive
+                      ? "bg-[#6D44B8] border-[#6D44B8] text-white shadow-sm"
+                      : "bg-[#FAF8F5] border-[#E6E1EC] text-[#28252D]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`type-tech-label px-2.5 py-0.5 rounded-md text-[10.5px] ${
+                        isActive
+                          ? "bg-[#FEF8D4] text-[#091410]"
+                          : isCleared
+                          ? "bg-[#E3F4EC] text-[#6D44B8]"
+                          : "bg-white text-[#7E778B]"
+                      }`}
+                    >
+                      HORIZON {st.step}
+                    </span>
+                    <span
+                      className={`type-tech-label text-[10px] ${
+                        isActive ? "text-[#FEF8D4]" : isCleared ? "text-[#6D44B8]" : "text-[#7E778B]"
+                      }`}
+                    >
+                      {st.state}
+                    </span>
+                  </div>
+                  <div>
+                    <div className="type-section-heading text-sm sm:text-base">
+                      {st.title}
+                    </div>
+                    <p className={`type-body text-xs m-0 mt-1 ${isActive ? "text-[#D2E6DD]" : "text-[#575163]"}`}>
+                      {st.summary}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-4 border-t border-[#E6E1EC]">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {current.gaps.map((g) => (
+                <div
+                  key={g.skill}
+                  className="px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] flex items-center justify-between gap-2 text-xs"
+                >
+                  <span className="inline-flex items-center gap-2 text-[#28252D] truncate">
+                    <HugeiconsIcon
+                      icon={g.status === "Verified" ? CheckmarkCircle02Icon : Target02Icon}
+                      size={14}
+                      className={g.status === "Verified" ? "text-[#6D44B8] shrink-0" : "text-[#0F766E] shrink-0"}
+                    />
+                    <span className="truncate">{g.skill}</span>
+                  </span>
+                  <span className={`type-tech-label text-[9.5px] shrink-0 ${g.status === "Verified" ? "text-[#6D44B8]" : "text-[#0F766E]"}`}>
+                    {g.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="lg:col-span-5 grid grid-cols-2 gap-2.5">
+              {[
+                { title: "Career Explorer", href: "/career/explorer" },
+                { title: "Roadmap", href: "/career/roadmap" },
+                { title: "Skill Gaps", href: "/career/skill-gap" },
+                { title: "Career Twin", href: "/career/twin" },
+              ].map((lnk) => (
+                <Link
+                  key={lnk.href}
+                  href={lnk.href}
+                  className="px-3.5 py-2.5 rounded-xl bg-[#F7F5F2] hover:bg-[#EEE8FA] border border-[#D9CEE6] text-xs font-semibold text-[#6D44B8] flex items-center justify-between no-underline transition-colors"
+                >
+                  <span>{lnk.title}</span>
+                  <HugeiconsIcon icon={ArrowRight01Icon} size={13} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

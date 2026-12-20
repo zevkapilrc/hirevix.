@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -240,7 +240,7 @@ export function WholeJobSearchSection() {
             One place for your whole job search.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">
-            Instead of stitching together disconnected tools, Hyrevix manages your entire career progression in a single connected workflow.
+            Instead of stitching together disconnected tools, Hirevix. manages your entire career progression in a single connected workflow.
           </p>
         </div>
 

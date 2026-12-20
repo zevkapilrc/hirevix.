@@ -46,17 +46,17 @@ export default function CareerOSSection() {
                   onClick={() => setActiveModuleId(module.id)}
                   className={`w-full p-4 rounded-2xl text-left transition-all cursor-pointer border flex items-center justify-between gap-3 ${
                     isActive
-                      ? "bg-[#6941F5]/30 border-[#6941F5] text-white shadow-xl shadow-[#6941F5]/10/20"
+                      ? "bg-[#5F4A8B]/30 border-[#5F4A8B] text-white shadow-xl shadow-[#5F4A8B]/10/20"
                       : "bg-[#101010] border-white/[0.08] text-[#B9B2B4] hover:text-white hover:bg-white/[0.04]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`p-2.5 rounded-xl border ${isActive ? "bg-[#6941F5] text-white border-rose-400/40" : "bg-white/[0.05] text-slate-400 border-white/[0.08]"}`}>
+                    <div className={`p-2.5 rounded-xl border ${isActive ? "bg-[#5F4A8B] text-white border-rose-400/40" : "bg-white/[0.05] text-[#7E778B] border-white/[0.08]"}`}>
                       <Icon size={18} />
                     </div>
                     <div>
                       <div className="font-extrabold text-sm text-white font-sans">{module.title}</div>
-                      <div className="text-[11px] text-slate-400 font-mono">{module.tagline}</div>
+                      <div className="text-[11px] text-[#7E778B] font-mono">{module.tagline}</div>
                     </div>
                   </div>
                   <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-rose-300">
@@ -100,7 +100,7 @@ export default function CareerOSSection() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#161313] border border-white/[0.08] space-y-3 font-mono text-xs text-slate-300 relative z-10">
+                <div className="p-4 rounded-2xl bg-[#161313] border border-white/[0.08] space-y-3 font-mono text-xs text-[#575163] relative z-10">
                   <div className="text-[10px] text-rose-400 font-bold uppercase">System Integration</div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 size={14} className="text-emerald-400" />
@@ -111,7 +111,7 @@ export default function CareerOSSection() {
                 <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between relative z-10">
                   <Link
                     href={activeModule.href}
-                    className="py-3 px-6 rounded-full text-xs font-bold text-white bg-[#6941F5] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2"
+                    className="py-3 px-6 rounded-full text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2"
                   >
                     <span>Launch {activeModule.title}</span>
                     <ArrowRight size={14} />

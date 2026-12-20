@@ -332,24 +332,39 @@ class NotificationService:
 
     @staticmethod
     def _dispatch_email(user_id: str, title: str, message: str, action_url: str) -> bool:
-        """Dispatch email notification using configured SMTP settings."""
-        settings = get_settings()
-        logger.info(f"[EMAIL NOTIFICATION] to user={user_id} subject='{title}' message='{message}'")
-        # In dev mode or without SMTP, return True with logged notice
-        if not settings.smtp_host or not settings.smtp_user:
-            return True
+        """Dispatch notification email asynchronously via centralized Resend EmailService."""
         try:
-            import aiosmtplib
-            from email.mime.text import MIMEText
-            from email.mime.multipart import MIMEMultipart
+            from .email_service import EmailService, normalize_valid_email
+            from ..database import SessionLocal
+            from ..models.user import User
 
-            msg = MIMEMultipart()
-            msg["From"] = settings.smtp_from
-            msg["To"] = user_id if "@" in user_id else f"{user_id}@users.hirevix.com"
-            msg["Subject"] = f"Hirevix Career OS — {title}"
-            body_text = f"{title}\n\n{message}\n\nAccess your workspace: https://hirevix.com{action_url}"
-            msg.attach(MIMEText(body_text, "plain"))
-            # Sending is simulated or asynchronous
+            recipient_email = normalize_valid_email(user_id) if "@" in str(user_id) else None
+            if not recipient_email:
+                with SessionLocal() as db:
+                    u = db.query(User).filter(
+                        (User.firebase_uid == str(user_id)) | (User.id == (int(user_id) if str(user_id).isdigit() else -1))
+                    ).first()
+                    if u:
+                        recipient_email = normalize_valid_email(u.email)
+
+            if not recipient_email:
+                logger.info(f"[EMAIL NOTIFICATION SKIPPED] No valid email resolved for user={user_id}")
+                return False
+
+            EmailService.send_template_email_async(
+                to_email=recipient_email,
+                template_name="career_update",
+                context={
+                    "name": recipient_email.split("@")[0],
+                    "title": title,
+                    "message": message,
+                    "action_url": action_url or "/dashboard",
+                },
+                email_type="NOTIFICATION_ALERT",
+                category="CAREER",
+                user_id=str(user_id),
+                is_marketing=True,
+            )
             return True
         except Exception as e:
             logger.error(f"Failed to send email notification: {e}")

@@ -53,21 +53,21 @@ export function EmptyState({
       aria-label={title}
     >
       {badge && (
-        <span className="text-[10px] font-mono font-bold px-3 py-1 rounded-full bg-[#F3EFFF] text-[#5B3FD9] border border-[#E9E2FF] mb-4 uppercase tracking-wider">
+        <span className="text-[10px] font-mono font-bold px-3 py-1 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] mb-4 uppercase tracking-wider">
           {badge}
         </span>
       )}
 
-      {/* Product-UI Motif: 40px rounded-12 tinted tile */}
-      <div className="w-14 h-14 rounded-2xl bg-[#F3EFFF] text-[#5B3FD9] border border-[#E9E2FF] flex items-center justify-center mb-5 shadow-2xs">
+      {/* Product-UI Motif: 56px rounded-16 Muted Sage tile */}
+      <div className="w-14 h-14 rounded-2xl bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC] flex items-center justify-center mb-5 shadow-level-1">
         <Icon className="w-7 h-7 stroke-[1.5]" />
       </div>
 
-      <h3 className="font-display font-bold text-lg sm:text-xl text-[#1B1535] tracking-tight mb-2 max-w-md">
+      <h3 className="font-display font-bold text-lg sm:text-xl text-[#28252D] tracking-tight mb-2 max-w-md">
         {title}
       </h3>
 
-      <p className="text-xs sm:text-sm text-[#6B6585] max-w-sm leading-relaxed mb-6 font-sans">
+      <p className="text-xs sm:text-sm text-[#7E778B] max-w-sm leading-relaxed mb-6 font-sans">
         {description}
       </p>
 

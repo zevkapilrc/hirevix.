@@ -1,14 +1,16 @@
-/**
- * Hyrevix Centralized Plan Configuration (Client-side)
+﻿/**
+ * Hirevix. Centralized Plan Configuration (Client-side)
  * Synchronized with backend/app/core/plans.py
  */
 
 export interface PlanConfig {
-  id: "FREE" | "PRO_99" | "PRO_199" | "ENTERPRISE_149";
+  id: "FREE" | "PRO_99" | "PRO_950" | "PRO_199";
   name: string;
   displayName: string;
   badge: string;
   price: number;
+  originalPrice?: number;
+  discountPercent?: number;
   currency: string;
   billingInterval: string;
   durationDays: number;
@@ -60,28 +62,25 @@ export const PLANS: Record<string, PlanConfig> = {
       "50 AI requests every day",
     ],
   },
-  ENTERPRISE_149: {
-    id: "ENTERPRISE_149",
-    name: "Enterprise",
-    displayName: "Enterprise",
-    badge: "Organizations",
-    price: 149,
+  PRO_950: {
+    id: "PRO_950",
+    name: "Pro Annual",
+    displayName: "Pro Annual",
+    badge: "Save 20%",
+    price: 950,
+    originalPrice: 1188,
+    discountPercent: 20,
     currency: "INR",
-    billingInterval: "monthly",
-    durationDays: 30,
+    billingInterval: "yearly",
+    durationDays: 365,
     isPaid: true,
-    isPerSeat: true,
     features: [
-      "Everything included in Pro",
-      "60 ATS analyses per member/month",
-      "60 mock interviews per member/month",
-      "Dedicated team workspace",
-      "Centralized member management",
-      "Organization admin dashboard",
-      "Team skill gap analytics",
-      "Placement readiness reports",
-      "Bulk member onboarding",
-      "Centralized billing",
+      "All Pro Monthly features included for 365 days",
+      "Effective ₹79/month (20% discount off ₹1,188/yr)",
+      "All 110+ premium resume, cover letter & branding templates",
+      "30 full ATS analyses & 30 JD tailorings every month",
+      "Career Twin, Skill Passport & 30 mock interviews every month",
+      "Priority verification & 50 AI requests every day",
     ],
   },
   PRO_199: {
@@ -108,8 +107,7 @@ export const PLANS: Record<string, PlanConfig> = {
 export const CANONICAL_PLANS: PlanConfig[] = [
   PLANS.FREE,
   PLANS.PRO_99,
-  PLANS.ENTERPRISE_149,
-  PLANS.PRO_199,
+  PLANS.PRO_950,
 ];
 
 export function resolvePlanConfig(planId: string): PlanConfig {
@@ -124,15 +122,14 @@ export function resolvePlanConfig(planId: string): PlanConfig {
     return PLANS.PRO_99;
   }
   if (
-    norm === "enterprise" ||
-    norm === "enterprise_149" ||
-    norm === "enterprise149" ||
-    norm === "org" ||
-    norm === "organization" ||
-    norm === "team" ||
-    norm === "college"
+    norm === "annual" ||
+    norm === "yearly" ||
+    norm === "pro_annual" ||
+    norm === "pro_yearly" ||
+    norm === "pro_950" ||
+    norm === "pro950"
   ) {
-    return PLANS.ENTERPRISE_149;
+    return PLANS.PRO_950;
   }
   if (
     norm === "pro_plus" ||
@@ -140,10 +137,6 @@ export function resolvePlanConfig(planId: string): PlanConfig {
     norm === "pro199" ||
     norm === "pro_advanced" ||
     norm === "advanced" ||
-    norm === "annual" ||
-    norm === "yearly" ||
-    norm === "pro_annual" ||
-    norm === "pro_yearly" ||
     norm === "executive"
   ) {
     return PLANS.PRO_199;

@@ -30,39 +30,39 @@ export function NextBestActionCard({
     switch (category) {
       case "career":
         return {
-          border: "border-indigo-200 dark:border-indigo-800",
-          badge: "bg-indigo-50 text-indigo-700 border-indigo-200",
+          border: "border-[#E6E1EC]",
+          badge: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]",
           iconBg: "bg-indigo-500",
         };
       case "interview":
         return {
-          border: "border-rose-200 dark:border-rose-800",
-          badge: "bg-rose-50 text-rose-700 border-rose-200",
+          border: "border-[#F2D2D2]/50",
+          badge: "bg-[#FDF0F0] text-[#B74747] border-[#F2D2D2]/50",
           iconBg: "bg-rose-500",
         };
       case "jobs":
         return {
-          border: "border-teal-200 dark:border-teal-800",
-          badge: "bg-teal-50 text-teal-700 border-teal-200",
+          border: "border-[#CBE3D6]",
+          badge: "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]",
           iconBg: "bg-teal-500",
         };
       case "learning":
         return {
-          border: "border-amber-200 dark:border-amber-800",
-          badge: "bg-amber-50 text-amber-700 border-amber-200",
+          border: "border-[#E6E1EC]/35",
+          badge: "bg-[#FEF8D4] text-[#5F4A8B] border-[#E6E1EC]/35",
           iconBg: "bg-amber-500",
         };
       case "tools":
         return {
-          border: "border-sky-200 dark:border-sky-800",
-          badge: "bg-sky-50 text-sky-700 border-sky-200",
+          border: "border-[#E6E1EC]",
+          badge: "bg-[#E8DFF0] text-sky-700 border-[#E6E1EC]",
           iconBg: "bg-sky-500",
         };
       case "resume":
       default:
         return {
-          border: "border-violet-200 dark:border-violet-800",
-          badge: "bg-lavender-100 text-violet-700 border-violet-200",
+          border: "border-[#E6E1EC]",
+          badge: "bg-lavender-100 text-[#5F4A8B] border-[#E6E1EC]",
           iconBg: "bg-violet-600",
         };
     }
@@ -116,7 +116,7 @@ export function NextBestActionCard({
   return (
     <div
       className={cn(
-        "relative rounded-2xl bg-white dark:bg-ink-950 p-6 sm:p-7 border transition-all duration-200 shadow-sm hover:shadow-md text-left",
+        "relative rounded-2xl bg-[#FFFFFF] p-6 sm:p-7 border transition-all duration-200 shadow-sm hover:shadow-md text-left",
         theme.border,
         className
       )}
@@ -138,7 +138,7 @@ export function NextBestActionCard({
             </span>
           </div>
 
-          <p className="text-xs sm:text-sm text-ink-950 dark:text-white leading-relaxed font-semibold">
+          <p className="text-xs sm:text-sm text-ink-950 leading-relaxed font-semibold">
             {reason}
           </p>
         </div>

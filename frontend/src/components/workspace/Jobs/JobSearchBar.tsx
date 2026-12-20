@@ -71,15 +71,15 @@ export function JobSearchBar({
     <div className="space-y-3">
       {/* ── Search Bar Container ── */}
       <div
-        className={`bg-[#FFFCF7] rounded-2xl border transition-all duration-200 shadow-xs p-1.5 sm:p-2 flex flex-col md:flex-row items-stretch md:items-center gap-2 ${
+        className={`bg-[#FFFFFF] rounded-2xl border transition-all duration-200 shadow-xs p-1.5 sm:p-2 flex flex-col md:flex-row items-stretch md:items-center gap-2 ${
           isFocused
-            ? "border-[#120D2B] ring-2 ring-[#120D2B]/10"
-            : "border-[#E7E3F5] hover:border-[#E7E3F5]"
+            ? "border-[#000000] ring-2 ring-[#000000]/10"
+            : "border-[#E6E1EC] hover:border-[#E6E1EC]"
         }`}
       >
         {/* Left: Role / Skill / Company Search Input */}
         <div className="relative flex-1 flex items-center min-w-0 px-2.5 py-1">
-          <Search size={18} className="text-[#6B6585] shrink-0 mr-2.5" />
+          <Search size={18} className="text-[#7E778B] shrink-0 mr-2.5" />
           <input
             ref={searchInputRef}
             type="text"
@@ -89,45 +89,45 @@ export function JobSearchBar({
             onBlur={() => setIsFocused(false)}
             onKeyDown={handleKeyDown}
             placeholder="Search jobs, skills, companies or roles"
-            className="w-full bg-transparent text-xs sm:text-[13.5px] font-medium text-[#1B1535] placeholder:text-[#6B6585] outline-none"
+            className="w-full bg-transparent text-xs sm:text-[13.5px] font-medium text-[#28252D] placeholder:text-[#7E778B] outline-none"
           />
 
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange("")}
-              className="p-1 rounded-full text-[#6B6585] hover:text-[#1B1535] hover:bg-[#EEE9E0]/40 transition-colors cursor-pointer mr-1"
+              className="p-1 rounded-full text-[#7E778B] hover:text-[#28252D] hover:bg-[#F7F5F2]/40 transition-colors cursor-pointer mr-1"
               aria-label="Clear search"
             >
               <X size={14} />
             </button>
           )}
 
-          <div className="hidden lg:flex items-center gap-1 text-[10px] font-mono text-[#6B6585] bg-[#EEE9E0]/40 px-1.5 py-0.5 rounded border border-[#E7E3F5] select-none shrink-0">
+          <div className="hidden lg:flex items-center gap-1 text-[10px] font-mono text-[#7E778B] bg-[#F7F5F2]/40 px-1.5 py-0.5 rounded border border-[#E6E1EC] select-none shrink-0">
             <Command size={10} />
             <span>K</span>
           </div>
         </div>
 
         {/* Divider for Desktop */}
-        <div className="hidden md:block w-[1px] h-8 bg-[#E7E3F5] shrink-0" />
+        <div className="hidden md:block w-[1px] h-8 bg-[#E8DFF0] shrink-0" />
 
         {/* Center: Location Selector */}
         <div ref={locationMenuRef} className="relative shrink-0 md:w-48 px-2.5 py-1">
           <button
             type="button"
             onClick={() => setIsLocationDropdownOpen(!isLocationDropdownOpen)}
-            className="w-full flex items-center justify-between text-left text-xs sm:text-[13px] font-medium text-[#1B1535] bg-[#EEE9E0]/30 md:bg-transparent py-1.5 px-2 md:p-0 rounded-lg cursor-pointer outline-none group"
+            className="w-full flex items-center justify-between text-left text-xs sm:text-[13px] font-medium text-[#28252D] bg-[#F7F5F2]/30 md:bg-transparent py-1.5 px-2 md:p-0 rounded-lg cursor-pointer outline-none group"
           >
             <div className="flex items-center gap-1.5 truncate">
-              <MapPin size={15} className="text-[#120D2B] shrink-0" />
+              <MapPin size={15} className="text-[#28252D] shrink-0" />
               <span className="truncate">
                 {selectedLocation === "All" ? "All Locations" : selectedLocation}
               </span>
             </div>
             <ChevronDown
               size={14}
-              className={`text-[#6B6585] transition-transform duration-200 shrink-0 ml-1 ${
+              className={`text-[#7E778B] transition-transform duration-200 shrink-0 ml-1 ${
                 isLocationDropdownOpen ? "rotate-180" : ""
               }`}
             />
@@ -135,8 +135,8 @@ export function JobSearchBar({
 
           {/* Location Dropdown Menu */}
           {isLocationDropdownOpen && (
-            <div className="absolute left-0 right-0 md:left-auto md:right-0 top-full mt-2 w-full md:w-56 bg-[#FFFCF7] rounded-xl border border-[#E7E3F5] shadow-lg p-1.5 z-30 max-h-60 overflow-y-auto animate-in fade-in slide-in-from-top-1 duration-150">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#6B6585] px-2.5 py-1">
+            <div className="absolute left-0 right-0 md:left-auto md:right-0 top-full mt-2 w-full md:w-56 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] shadow-lg p-1.5 z-30 max-h-60 overflow-y-auto animate-in fade-in slide-in-from-top-1 duration-150">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B] px-2.5 py-1">
                 Filter by Location
               </div>
               {COMMON_LOCATIONS.map((loc) => (
@@ -149,13 +149,13 @@ export function JobSearchBar({
                   }}
                   className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer text-left ${
                     selectedLocation === loc
-                      ? "bg-[#120D2B]/8 text-[#120D2B] font-semibold"
-                      : "text-[#1B1535] hover:bg-[#EEE9E0]/40"
+                      ? "bg-[#000000]/8 text-[#28252D] font-semibold"
+                      : "text-[#28252D] hover:bg-[#F7F5F2]/40"
                   }`}
                 >
                   <span>{loc === "All" ? "All Locations" : loc}</span>
                   {selectedLocation === loc && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#120D2B]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
                   )}
                 </button>
               ))}
@@ -168,7 +168,7 @@ export function JobSearchBar({
           type="button"
           onClick={onSubmitSearch}
           disabled={isLoading}
-          className="h-9 sm:h-10 px-5 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-[#FFFCF7] text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0 cursor-pointer disabled:opacity-50"
+          className="h-9 sm:h-10 px-5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0 cursor-pointer disabled:opacity-50"
         >
           {isLoading ? (
             <Loader2 size={15} className="animate-spin" />
@@ -180,8 +180,8 @@ export function JobSearchBar({
       </div>
 
       {/* Suggested Search Prompts */}
-      <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B6585]">
-        <span className="text-[11px] font-bold text-[#1B1535] uppercase tracking-wider mr-1">
+      <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#7E778B]">
+        <span className="text-[11px] font-bold text-[#28252D] uppercase tracking-wider mr-1">
           Trending Roles:
         </span>
         {SEARCH_SUGGESTIONS.map((role) => (
@@ -189,7 +189,7 @@ export function JobSearchBar({
             key={role}
             type="button"
             onClick={() => onSearchChange(role)}
-            className="px-2.5 py-1 rounded-lg bg-[#FFFCF7] hover:bg-[#EEE9E0]/40 text-[#6B6585] hover:text-[#1B1535] border border-[#E7E3F5] text-[11px] font-medium transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] hover:bg-[#F7F5F2]/40 text-[#7E778B] hover:text-[#28252D] border border-[#E6E1EC] text-[11px] font-medium transition-colors cursor-pointer"
           >
             {role}
           </button>

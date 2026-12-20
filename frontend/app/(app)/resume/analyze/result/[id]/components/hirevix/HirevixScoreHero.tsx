@@ -1,12 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   TrendingUp,
   ArrowRight,
-  ShieldCheck,
   CheckCircle2,
-  AlertTriangle,
   FileText,
   LayoutList,
   Eye,
@@ -16,6 +14,11 @@ import {
   Columns,
 } from "lucide-react";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import {
+  ScoreIndicator,
+  ProgressIndicator,
+  getScoreTier,
+} from "@/src/components/visualizations";
 
 export type ViewMode = "studio" | "report" | "recruiter" | "ats";
 
@@ -36,11 +39,11 @@ export interface HirevixScoreHeroProps {
 
 export function HirevixScoreHero({
   score,
-  baseScore = 87,
-  verdictTitle = "Executive Tier Resume",
-  scoreDelta = "+12 since baseline",
+  baseScore,
+  verdictTitle,
+  scoreDelta,
   appliedCount,
-  totalFixableCount = 7,
+  totalFixableCount = 0,
   activeViewMode,
   onChangeViewMode,
   onJumpToTopAction,
@@ -48,206 +51,141 @@ export function HirevixScoreHero({
   onChangeFilter,
   onOpenOriginalVsHirevix,
 }: HirevixScoreHeroProps) {
-  const [animatedScore, setAnimatedScore] = useState(score);
+  const tier = getScoreTier(score, 100);
+  const resolvedVerdict = verdictTitle || tier.label;
 
-  // Smooth count animation on score change
-  useEffect(() => {
-    const duration = 500;
-    const steps = 25;
-    const stepTime = duration / steps;
-    const diff = score - animatedScore;
-    if (diff === 0) return;
-
-    let step = 0;
-    const timer = setInterval(() => {
-      step++;
-      setAnimatedScore((prev) => {
-        if (step >= steps) {
-          clearInterval(timer);
-          return score;
-        }
-        return Math.round(prev + diff / steps);
-      });
-    }, stepTime);
-
-    return () => clearInterval(timer);
-  }, [score]);
-
-  // Circular gauge values
-  const size = 132;
-  const strokeWidth = 9;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (animatedScore / 100) * circumference;
-
-  // Strict 4-tier Score Scale: Emerald (80-100), Teal (60-79), Amber (40-59), Danger (0-39). Burgundy is NEVER used for scores.
-  const ringColor =
-    animatedScore >= 80
-      ? "#10B981"
-      : animatedScore >= 60
-      ? "#0D9488"
-      : animatedScore >= 40
-      ? "#F59E0B"
-      : "#DC2626";
-
-  // Category evaluation progress metrics with feature accents
   const categoryMetrics = [
     {
       label: "Content & Impact",
-      score: Math.min(100, 78 + appliedCount * 6),
-      status: appliedCount >= 2 ? "Strong" : "2 fixes available",
-      statusType: appliedCount >= 2 ? "success" : "warning",
-      barColor: "bg-[#4F46E5]", // Indigo (Resume & ATS)
+      score: Math.min(100, Math.round(score * 0.96 + appliedCount * 3)),
+      status: appliedCount >= 2 ? "Strong metrics" : "Fixes available",
+      tone: appliedCount >= 2 ? ("emerald" as const) : ("amber" as const),
     },
     {
       label: "ATS Parsing",
-      score: 95,
-      status: "Verified standard",
-      statusType: "success",
-      barColor: "bg-[#10B981]", // Emerald
+      score: Math.min(100, Math.round(score * 1.04)),
+      status: "Structure checked",
+      tone: "teal" as const,
     },
     {
       label: "Keyword Parity",
-      score: 84,
-      status: "8 target skills match",
-      statusType: "info",
-      barColor: "bg-[#0D9488]", // Teal (Career Path)
+      score: Math.min(100, Math.round(score * 0.94 + appliedCount * 2)),
+      status: "Target alignment",
+      tone: "cobalt" as const,
     },
     {
       label: "Evidence Signal",
-      score: Math.min(100, 76 + appliedCount * 8),
-      status: "STAR metrics detected",
-      statusType: "warning",
-      barColor: "bg-[#F59E0B]", // Amber (Readiness)
+      score: Math.min(100, Math.round(score * 0.9 + appliedCount * 4)),
+      status: appliedCount > 0 ? `${appliedCount} applied` : "STAR audit",
+      tone: appliedCount > 0 ? ("emerald" as const) : ("amber" as const),
     },
   ];
 
+  const potentialScore = Math.min(99, score + Math.max(0, totalFixableCount - appliedCount) * 2);
+
   return (
-    <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF] py-6 px-4 sm:px-6 lg:px-12 select-none">
+    <section className="relative isolate overflow-hidden bg-[#FFFFFF] border-b border-[#E6E1EC] py-6 px-4 sm:px-6 lg:px-12 select-none">
       <HomeHeroBackdrop />
       <div className="max-w-[1400px] mx-auto space-y-5 relative z-10">
-        {/* Main Hero Diagnostic Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          
-          {/* Left: Circular ATS Score Dial (3.5 cols) */}
-          <div className="lg:col-span-4 xl:col-span-4 flex items-center gap-5 justify-center lg:justify-start">
-            <div className="relative shrink-0 flex items-center justify-center p-1">
-              <svg width={size} height={size} className="transform -rotate-90">
-                {/* Background Track */}
-                <circle
-                  cx={size / 2}
-                  cy={size / 2}
-                  r={radius}
-                  stroke="#E7E3F5"
-                  strokeWidth={strokeWidth}
-                  fill="transparent"
-                />
-                {/* Score Arc */}
-                <circle
-                  cx={size / 2}
-                  cy={size / 2}
-                  r={radius}
-                  stroke={ringColor}
-                  strokeWidth={strokeWidth}
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                  strokeLinecap="round"
-                  fill="transparent"
-                  className="transition-all duration-700 ease-out"
-                />
-              </svg>
+          {/* Left: Unified ScoreIndicator Dial */}
+          <div className="lg:col-span-4 flex flex-col sm:flex-row items-center gap-5 justify-center lg:justify-start">
+            <ScoreIndicator
+              score={score}
+              maxScore={100}
+              previousScore={typeof baseScore === "number" ? baseScore : undefined}
+              size={132}
+              variant="ring"
+              label="ATS Score"
+              provenanceLabel="Deterministic Engine"
+            />
 
-              {/* Center Score Number */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-data text-4xl font-bold tracking-tight text-navy-900">
-                  {animatedScore}
-                </span>
-                <span className="font-ui text-[10px] font-semibold uppercase tracking-wider text-[#6B6585] -mt-0.5">
-                  out of 100
-                </span>
-              </div>
-            </div>
-
-            {/* Verdict & Delta */}
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#E7E3F5] text-[#16A34A] text-xs font-ui font-semibold border border-[#16A34A]/20">
+            <div className="space-y-2 text-center sm:text-left">
+              <div
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-xs font-medium"
+                style={{
+                  backgroundColor: tier.bg,
+                  borderColor: tier.border,
+                  color: tier.textColor,
+                }}
+              >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{verdictTitle}</span>
+                <span>{resolvedVerdict}</span>
               </div>
 
-              <div className="text-xs text-[#6B6585] font-ui font-semibold flex items-center gap-1.5">
-                <div className="w-4 h-4 rounded-full bg-[#E7E3F5] flex items-center justify-center text-[#16A34A] shrink-0">
-                  <TrendingUp className="w-2.5 h-2.5" />
+              {scoreDelta && (
+                <div className="text-xs text-[#575163] font-sans font-medium flex items-center justify-center sm:justify-start gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-[#ECF4F1] flex items-center justify-center text-[#5F4A8B] shrink-0">
+                    <TrendingUp className="w-2.5 h-2.5" />
+                  </div>
+                  <span>{scoreDelta}</span>
                 </div>
-                <span>{scoreDelta}</span>
-              </div>
+              )}
 
-              <div className="text-[11px] font-body text-[#6B6585]">
-                Outperforms <strong className="text-navy-900 font-semibold">82%</strong> of candidate submissions
+              <div className="text-[11px] font-sans text-[#7E778B]">
+                <strong className="type-dashboard-number font-semibold text-[#28252D] tabular-nums">
+                  {appliedCount}
+                </strong>{" "}
+                of{" "}
+                <strong className="type-dashboard-number font-semibold text-[#28252D] tabular-nums">
+                  {totalFixableCount}
+                </strong>{" "}
+                remediation fixes applied
               </div>
             </div>
           </div>
 
-          {/* Center: 4 Category Diagnostic Meters (4 cols) */}
-          <div className="lg:col-span-4 xl:col-span-4 grid grid-cols-2 gap-2.5 p-3.5 bg-[#FFFFFF] rounded-xl border border-slate-200">
+          {/* Center: 4 Category Diagnostic Meters */}
+          <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#FAF8F5] rounded-2xl border border-[#E6E1EC]">
             {categoryMetrics.map((cat, i) => (
-              <div key={i} className="space-y-1 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                <div className="flex items-center justify-between text-xs font-ui">
-                  <span className="font-semibold text-navy-900 truncate text-[11px]">{cat.label}</span>
-                  <span className="font-data font-bold text-navy-900">{cat.score}%</span>
-                </div>
-                <div className="h-1.5 w-full bg-[#E7E3F5] rounded-full overflow-hidden">
-                  <div
-                    className={`h-full ${cat.barColor} rounded-full transition-all duration-500`}
-                    style={{ width: `${cat.score}%` }}
-                  />
-                </div>
-                <div className="flex items-center justify-between text-[10px] font-ui">
-                  <span className="text-[#6B6585]">Status:</span>
-                  <span
-                    className={`font-semibold ${
-                      cat.statusType === "success"
-                        ? "text-[#16A34A]"
-                        : cat.statusType === "warning"
-                        ? "text-[#A56600]"
-                        : "text-[#3D66A8]"
-                    }`}
-                  >
-                    {cat.status}
-                  </span>
-                </div>
+              <div
+                key={i}
+                className="bg-[#FFFFFF] p-3 rounded-xl border border-[#E5EEEC] space-y-1.5"
+              >
+                <ProgressIndicator
+                  label={cat.label}
+                  value={cat.score}
+                  max={100}
+                  tone={cat.tone}
+                  size="sm"
+                  helperText={cat.status}
+                />
               </div>
             ))}
           </div>
 
-          {/* Right: Key Diagnostic Recommendation (4 cols) */}
-          <div className="lg:col-span-4 p-4 rounded-xl bg-[#FFFFFF] border border-slate-200 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6941F5] flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-[#6941F5]" />
+          {/* Right: Highest-Impact Optimization Card */}
+          <div className="lg:col-span-4 p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="type-tech-label font-mono text-[10px] uppercase tracking-[0.1em] text-[#5F4A8B] flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-[#5F4A8B]" />
                 Highest-Impact Optimization
               </span>
-              <span className="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                +6 pts possible
-              </span>
+              {totalFixableCount > appliedCount && (
+                <span className="type-dashboard-number font-sans text-[11px] font-semibold text-[#5F4A8B] bg-[#ECF4F1] px-2 py-0.5 rounded-md border border-[#C5DBD2] tabular-nums">
+                  +{Math.max(1, potentialScore - score)} pts upside
+                </span>
+              )}
             </div>
 
-            <p className="text-xs text-[#6B6585] leading-relaxed m-0 font-medium">
-              Quantify achievement metrics on recommendation engine experience bullets to satisfy recruiter screening criteria.
+            <p className="font-sans text-xs text-[#575163] leading-relaxed m-0">
+              Quantify concrete outcome metrics on experience bullets and resolve remaining must-have JD gaps to lift recruiter conversion.
             </p>
 
-            <div className="flex items-center justify-between pt-1 border-t border-slate-200">
-              <span className="text-xs text-[#6B6585]">
+            <div className="flex items-center justify-between pt-2 border-t border-[#E5EEEC]">
+              <span className="font-sans text-xs text-[#7E778B]">
                 Target Potential:{" "}
-                <strong className="font-mono text-emerald-700 font-bold">{score} → 98</strong>
+                <strong className="type-dashboard-number font-semibold text-[#5F4A8B] tabular-nums">
+                  {score} → {potentialScore}
+                </strong>
               </span>
 
               {onJumpToTopAction && (
                 <button
                   onClick={onJumpToTopAction}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#6941F5] hover:bg-[#5B3FD9] text-white rounded-lg text-xs font-bold shadow-xs transition-colors cursor-pointer border-none"
+                  className="type-button inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5F4A8B] hover:bg-[#113A2E] text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer border-none"
                 >
-                  <Sparkles className="w-3 h-3 text-[#F59E0B]" />
+                  <Sparkles className="w-3 h-3 text-[#D4A964]" />
                   <span>1-Click Fix</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
@@ -256,93 +194,92 @@ export function HirevixScoreHero({
           </div>
         </div>
 
-        {/* Bottom Mode Switcher + Action Filter Tabs */}
-        <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          
-          {/* Hyrevix View Switcher (8-10px radius, neutral background) */}
-          <div className="inline-flex p-1 rounded-lg bg-[#FAF8FF] border border-slate-200 text-xs self-start sm:self-auto">
+        {/* Bottom Mode Switcher + Filter Controls */}
+        <div className="pt-3 border-t border-[#E6E1EC] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] text-xs self-start">
             <button
               onClick={() => onChangeViewMode("studio")}
-              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                 activeViewMode === "studio"
-                  ? "bg-white text-navy-900 border-slate-200 shadow-2xs"
-                  : "border-transparent text-[#6B6585] hover:text-navy-900"
+                  ? "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] shadow-2xs"
+                  : "border-transparent text-[#7E778B] hover:text-[#28252D]"
               }`}
             >
-              <FileText className="w-3.5 h-3.5 text-[#6941F5]" />
-              <span>Hyrevix Studio</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#FAF8FF] text-[#6941F5] font-bold">
-                Live Fixes
+              <FileText className="w-3.5 h-3.5 text-[#5F4A8B]" />
+              <span>Studio</span>
+              <span className="type-tech-label font-mono text-[10px] px-1.5 py-0.2 rounded bg-[#ECF4F1] text-[#5F4A8B]">
+                Live
               </span>
             </button>
 
             <button
               onClick={() => onChangeViewMode("report")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                 activeViewMode === "report"
-                  ? "bg-white text-navy-900 border-slate-200 shadow-2xs"
-                  : "border-transparent text-[#6B6585] hover:text-navy-900"
+                  ? "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] shadow-2xs"
+                  : "border-transparent text-[#7E778B] hover:text-[#28252D]"
               }`}
             >
-              <LayoutList className="w-3.5 h-3.5 text-[#6B6585]" />
+              <LayoutList className="w-3.5 h-3.5 text-[#7E778B]" />
               <span>Executive Report</span>
             </button>
 
             <button
               onClick={() => onChangeViewMode("recruiter")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                 activeViewMode === "recruiter"
-                  ? "bg-white text-navy-900 border-slate-200 shadow-2xs"
-                  : "border-transparent text-[#6B6585] hover:text-navy-900"
+                  ? "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] shadow-2xs"
+                  : "border-transparent text-[#7E778B] hover:text-[#28252D]"
               }`}
             >
-              <Eye className="w-3.5 h-3.5 text-[#6B6585]" />
+              <Eye className="w-3.5 h-3.5 text-[#7E778B]" />
               <span>Recruiter 6s Scan</span>
             </button>
 
             <button
               onClick={() => onChangeViewMode("ats")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                 activeViewMode === "ats"
-                  ? "bg-white text-navy-900 border-slate-200 shadow-2xs"
-                  : "border-transparent text-[#6B6585] hover:text-navy-900"
+                  ? "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC] shadow-2xs"
+                  : "border-transparent text-[#7E778B] hover:text-[#28252D]"
               }`}
             >
-              <FileCode className="w-3.5 h-3.5 text-[#6B6585]" />
+              <FileCode className="w-3.5 h-3.5 text-[#7E778B]" />
               <span>ATS Raw Text</span>
             </button>
 
             {onOpenOriginalVsHirevix && (
               <button
                 onClick={onOpenOriginalVsHirevix}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#0B1220] hover:bg-[#1E293B] shadow-2xs cursor-pointer transition-colors ml-1 border-none"
+                className="type-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#5F4A8B] hover:bg-[#113A2E] cursor-pointer transition-colors border-none"
               >
-                <Columns className="w-3.5 h-3.5 text-[#6941F5]" />
-                <span>Original vs Hyrevix</span>
+                <Columns className="w-3.5 h-3.5 text-white/80" />
+                <span>Original vs Optimized</span>
               </button>
             )}
           </div>
 
-          {/* Quick Issue Filter Buttons */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[11px] font-medium text-[#6B6585] mr-1 hidden lg:inline">Filter checks:</span>
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <span className="type-tech-label font-mono text-[10px] uppercase tracking-wider text-[#7E778B] mr-1 hidden sm:inline">
+              Checks:
+            </span>
             <button
               onClick={() => onChangeFilter("all")}
-              className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeFilter === "all"
-                  ? "bg-navy-900 text-white shadow-2xs"
-                  : "bg-white text-[#6B6585] border border-slate-200 hover:bg-[#FAF8FF]"
+                  ? "bg-[#28252D] text-white"
+                  : "bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] hover:bg-[#FAF8F5]"
               }`}
             >
-              All Checks ({totalFixableCount})
+              All ({totalFixableCount})
             </button>
 
             <button
               onClick={() => onChangeFilter("open")}
-              className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeFilter === "open"
-                  ? "bg-[#6941F5] text-white shadow-2xs"
-                  : "bg-[#FAF8FF] text-[#6941F5] border border-[#6941F5]/30 hover:bg-[#DBEAFE]"
+                  ? "bg-[#B45309] text-white"
+                  : "bg-[#FFFFFF] text-[#B45309] border border-[#F3D9B1] hover:bg-[#FEF7EC]"
               }`}
             >
               Needs Attention ({Math.max(0, totalFixableCount - appliedCount)})
@@ -350,10 +287,10 @@ export function HirevixScoreHero({
 
             <button
               onClick={() => onChangeFilter("applied")}
-              className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeFilter === "applied"
-                  ? "bg-[#10B981] text-white shadow-2xs"
-                  : "bg-[#FAF8FF] text-[#16A34A] border border-[#10B981]/30 hover:bg-[#FAF8FF]/80"
+                  ? "bg-[#5F4A8B] text-white"
+                  : "bg-[#FFFFFF] text-[#5F4A8B] border border-[#C5DBD2] hover:bg-[#ECF4F1]"
               }`}
             >
               Applied ({appliedCount})

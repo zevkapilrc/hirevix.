@@ -19,12 +19,12 @@ import {
   Target,
 } from "lucide-react";
 import {
-  RadarChart,
-  Radar,
-  PolarGrid,
-  PolarAngleAxis,
-  ResponsiveContainer,
-} from "recharts";
+  VisualizationCard,
+  ChartHeader,
+  ScoreIndicator,
+  ProgressIndicator,
+  PremiumRadarChart,
+} from "@/src/components/visualizations";
 
 interface DimensionItem {
   dimension_id: string;
@@ -117,22 +117,22 @@ export function InterviewFeedbackReport({
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5EAF1] shadow-xs flex flex-col md:flex-row items-center justify-between gap-6"
+        className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs flex flex-col md:flex-row items-center justify-between gap-6"
       >
         <div className="flex items-center gap-5">
-          <div className="w-16 h-16 rounded-2xl bg-[#6941F5] text-white flex items-center justify-center shadow-md shrink-0">
+          <div className="w-16 h-16 rounded-2xl bg-[#5F4A8B] text-white flex items-center justify-center shadow-md shrink-0">
             <Trophy size={32} />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-mono font-bold text-[#17143F] bg-[#EBF1FA] px-2.5 py-0.5 rounded-full border border-[#6941F5]/20 uppercase">
+              <span className="text-[10px] font-mono font-bold text-[#28252D] bg-[#EBF1FA] px-2.5 py-0.5 rounded-full border border-[#5F4A8B]/20 uppercase">
                 {targetRole}
               </span>
               <span className="text-xs text-[#758196] font-mono">
                 Evidence-Grounded Evaluation
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#172B45] tracking-tight mt-1 m-0">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#28252D] tracking-tight mt-1 m-0">
               Interview Performance & Evidence Report
             </h1>
             <p className="text-xs text-[#536174] mt-1 m-0 max-w-xl">
@@ -146,7 +146,7 @@ export function InterviewFeedbackReport({
           {onRetry && (
             <button
               onClick={onRetry}
-              className="py-2.5 px-4 rounded-xl border border-[#D5DCE5] bg-white hover:bg-[#F4F6F9] text-xs font-bold text-[#172B45] transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              className="py-2.5 px-4 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#F7F5F2] text-xs font-bold text-[#28252D] transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <RotateCcw size={13} />
               <span>Retry Session</span>
@@ -155,7 +155,7 @@ export function InterviewFeedbackReport({
           {onDashboard && (
             <button
               onClick={onDashboard}
-              className="py-2.5 px-4 rounded-xl bg-[#6941F5] hover:bg-[#0c1f35] text-xs font-bold text-white transition flex items-center gap-1.5 cursor-pointer border-0 shadow-2xs"
+              className="py-2.5 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-xs font-bold text-white transition flex items-center gap-1.5 cursor-pointer border-0 shadow-2xs"
             >
               <LayoutDashboard size={13} />
               <span>Interview Studio</span>
@@ -166,70 +166,51 @@ export function InterviewFeedbackReport({
 
       {/* ── OVERALL SCORE & RADAR CHART ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Score Dial */}
-        <div className="lg:col-span-4 p-6 sm:p-7 rounded-3xl bg-white border border-[#E5EAF1] shadow-xs flex flex-col items-center justify-center text-center space-y-3">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#758196]">
+        <VisualizationCard className="lg:col-span-4 flex flex-col items-center justify-center text-center space-y-3" ariaLabel="Overall Readiness Rating">
+          <span className="type-tech-label text-[10px] font-mono uppercase tracking-[0.1em] text-[#7E778B]">
             Overall Readiness Rating
           </span>
 
-          <div className="relative flex items-center justify-center my-2">
-            <div className="w-32 h-32 rounded-full border-8 border-[#FAF8FF] border-t-[#102844] flex items-center justify-center shadow-inner">
-              <div className="text-center">
-                <span className="text-3xl font-extrabold text-[#172B45] font-mono block">
-                  {overall}%
-                </span>
-                <span className="text-[10px] font-bold text-[#536174] uppercase tracking-wider block">
-                  {gradeLabel}
-                </span>
-              </div>
-            </div>
-          </div>
+          <ScoreIndicator
+            score={overall}
+            maxScore={100}
+            size={128}
+            variant="ring"
+            showPercentage
+            sublabel={gradeLabel}
+            showTierBadge
+          />
 
-          <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5EAF1] text-[11px] text-[#536174] w-full text-center">
+          <div className="p-2.5 rounded-xl bg-[#F7FAF9] border border-[#E5EEEC] text-[11px] text-[#575163] w-full text-center">
             Evidence grounded in candidate verbatim transcript
           </div>
-        </div>
+        </VisualizationCard>
 
-        {/* Radar & Dimension Bars */}
-        <div className="lg:col-span-8 p-6 sm:p-7 rounded-3xl bg-white border border-[#E5EAF1] shadow-xs grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div className="h-52 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart data={radarData}>
-                <PolarGrid stroke="#E7E3F5" />
-                <PolarAngleAxis dataKey="subject" stroke="#51607A" tick={{ fontSize: 10 }} />
-                <Radar name="Candidate" dataKey="score" stroke="#102844" fill="#102844" fillOpacity={0.25} />
-              </RadarChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="space-y-2.5 text-xs">
-            <span className="text-[10px] font-mono font-bold text-[#758196] uppercase tracking-wider block border-b border-[#E7E3F5] pb-1">
-              Competency Breakdown
-            </span>
-            {dimensions.slice(0, 6).map((d) => (
-              <div key={d.dimension_id} className="space-y-1">
-                <div className="flex justify-between text-[11px]">
-                  <span className="font-semibold text-[#172B45]">{d.name}</span>
-                  <span className="font-mono font-bold text-[#17143F]">{d.score ?? "N/A"}%</span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-[#FAF8FF] overflow-hidden">
-                  <div
-                    className="h-full bg-[#6941F5] rounded-full transition-all duration-300"
-                    style={{ width: `${d.score || 0}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <VisualizationCard className="lg:col-span-8" ariaLabel="Competency Radar Breakdown">
+          <ChartHeader
+            eyebrow="RUBRIC TELEMETRY"
+            title="Competency Radar & Dimension Scores"
+            provenance="Deterministic Engine"
+          />
+          <PremiumRadarChart
+            data={radarData.map((r) => ({
+              axis: r.subject,
+              value: r.score,
+              benchmark: 85,
+            }))}
+            primaryLabel="Session Score"
+            benchmarkLabel="Target (85%)"
+            size={260}
+          />
+        </VisualizationCard>
       </div>
 
       {/* ── 10 EVIDENCE-BASED DIMENSIONS DETAIL ── */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5EAF1] shadow-xs space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E5EAF1] pb-3">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+        <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck size={18} className="text-[#17143F]" />
-            <h3 className="text-base font-bold text-[#172B45] m-0">
+            <ShieldCheck size={18} className="text-[#28252D]" />
+            <h3 className="text-base font-bold text-[#28252D] m-0">
               10 Evaluated Dimensions with Transcript Evidence
             </h3>
           </div>
@@ -240,17 +221,17 @@ export function InterviewFeedbackReport({
           {dimensions.map((dim) => (
             <div
               key={dim.dimension_id}
-              className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E5EAF1] space-y-2 text-xs"
+              className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2 text-xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#172B45]">{dim.name}</span>
+                <span className="font-bold text-[#28252D]">{dim.name}</span>
                 <span
                   className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${
                     dim.score && dim.score >= 75
-                      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                      ? "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]"
                       : dim.score
-                      ? "bg-amber-50 text-amber-800 border-amber-200"
-                      : "bg-slate-50 text-slate-600 border-slate-200"
+                      ? "bg-[#FEF8D4] text-[#5F4A8B] border-[#E6E1EC]/35"
+                      : "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC]"
                   }`}
                 >
                   {dim.score ? `${dim.score}/100` : "Not enough evidence"}
@@ -262,14 +243,14 @@ export function InterviewFeedbackReport({
               </p>
 
               {dim.evidence_quote && (
-                <div className="p-2 rounded-lg bg-white border border-[#E5EAF1] text-[11px] text-[#334155] italic flex items-start gap-1.5">
-                  <Quote size={12} className="shrink-0 text-[#17143F] mt-0.5" />
+                <div className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] text-[#575163] italic flex items-start gap-1.5">
+                  <Quote size={12} className="shrink-0 text-[#28252D] mt-0.5" />
                   <span>&quot;{dim.evidence_quote}&quot;</span>
                 </div>
               )}
 
               {dim.actionable_tip && (
-                <div className="text-[11px] font-medium text-[#17143F] flex items-center gap-1 pt-0.5">
+                <div className="text-[11px] font-medium text-[#28252D] flex items-center gap-1 pt-0.5">
                   <ArrowRight size={11} className="shrink-0" />
                   <span>{dim.actionable_tip}</span>
                 </div>
@@ -281,46 +262,46 @@ export function InterviewFeedbackReport({
 
       {/* ── QUESTION-BY-QUESTION FEEDBACK & MISSED CONCEPTS ── */}
       {questionsFeedback.length > 0 && (
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5EAF1] shadow-xs space-y-4">
-          <div className="flex items-center gap-2 border-b border-[#E5EAF1] pb-3">
-            <BookOpen size={18} className="text-[#17143F]" />
-            <h3 className="text-base font-bold text-[#172B45] m-0">
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#E6E1EC] pb-3">
+            <BookOpen size={18} className="text-[#28252D]" />
+            <h3 className="text-base font-bold text-[#28252D] m-0">
               Turn-by-Turn Question Analysis & Sample Structures
             </h3>
           </div>
 
           <div className="space-y-4">
             {questionsFeedback.map((qf, i) => (
-              <div key={i} className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E5EAF1] space-y-3 text-xs">
+              <div key={i} className="p-4 sm:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-[#17143F] uppercase bg-[#EBF1FA] px-2 py-0.5 rounded-md border border-[#6941F5]/20">
+                  <span className="font-mono text-[10px] font-bold text-[#28252D] uppercase bg-[#EBF1FA] px-2 py-0.5 rounded-md border border-[#5F4A8B]/20">
                     Question {qf.question_number || i + 1}
                   </span>
-                  <span className="font-mono font-bold text-[#17143F]">{qf.score}% ({qf.grade})</span>
+                  <span className="font-mono font-bold text-[#28252D]">{qf.score}% ({qf.grade})</span>
                 </div>
 
-                <p className="font-bold text-[#172B45] text-xs sm:text-sm m-0">
+                <p className="font-bold text-[#28252D] text-xs sm:text-sm m-0">
                   {qf.question_text}
                 </p>
 
                 {/* Candidate response quote */}
                 {qf.candidate_answer && (
-                  <div className="p-2.5 rounded-xl bg-white border border-[#E5EAF1] space-y-1">
+                  <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
                     <span className="text-[10px] font-mono text-[#758196] block uppercase">What you said:</span>
-                    <p className="text-xs text-[#334155] italic m-0">&quot;{qf.candidate_answer}&quot;</p>
+                    <p className="text-xs text-[#575163] italic m-0">&quot;{qf.candidate_answer}&quot;</p>
                   </div>
                 )}
 
                 {/* Covered & Missed Concepts */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                   {qf.covered_concepts && qf.covered_concepts.length > 0 && (
-                    <div className="p-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <div className="p-2 rounded-lg bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]">
                       <span className="font-bold block mb-0.5">Verified Concepts:</span>
                       <span>{qf.covered_concepts.join(", ")}</span>
                     </div>
                   )}
                   {qf.missing_concepts && qf.missing_concepts.length > 0 && (
-                    <div className="p-2 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
+                    <div className="p-2 rounded-lg bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35">
                       <span className="font-bold block mb-0.5">Missed Concepts to Add:</span>
                       <span>{qf.missing_concepts.join(", ")}</span>
                     </div>
@@ -329,11 +310,11 @@ export function InterviewFeedbackReport({
 
                 {/* Suggested Sample Structure */}
                 {qf.suggested_sample_answer && (
-                  <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#D5DCE5] space-y-1">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#17143F] block">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#28252D] block">
                       Suggested Model Answer Structure:
                     </span>
-                    <p className="text-xs text-[#172B45] leading-relaxed m-0">
+                    <p className="text-xs text-[#28252D] leading-relaxed m-0">
                       {qf.suggested_sample_answer}
                     </p>
                   </div>
@@ -345,38 +326,38 @@ export function InterviewFeedbackReport({
       )}
 
       {/* ── RECOMMENDED REVISION & ACTION PLAN ── */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5EAF1] shadow-xs space-y-4">
-        <div className="flex items-center gap-2 border-b border-[#E5EAF1] pb-3">
-          <Target size={18} className="text-[#17143F]" />
-          <h3 className="text-base font-bold text-[#172B45] m-0">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs space-y-4">
+        <div className="flex items-center gap-2 border-b border-[#E6E1EC] pb-3">
+          <Target size={18} className="text-[#28252D]" />
+          <h3 className="text-base font-bold text-[#28252D] m-0">
             Personalized Revision Topics & Next Best Drill
           </h3>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E5EAF1] space-y-2">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
             <span className="text-[10px] font-mono font-bold text-[#758196] uppercase block">
               High-Yield Revision Topics
             </span>
-            <ul className="list-disc pl-4 space-y-1 text-[#334155] m-0">
+            <ul className="list-disc pl-4 space-y-1 text-[#575163] m-0">
               {revisionTopics.map((topic, i) => (
                 <li key={i} className="font-medium">{topic}</li>
               ))}
             </ul>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#EBF1FA] border border-[#6941F5]/20 space-y-2 flex flex-col justify-between">
+          <div className="p-4 rounded-2xl bg-[#EBF1FA] border border-[#5F4A8B]/20 space-y-2 flex flex-col justify-between">
             <div>
-              <span className="text-[10px] font-mono font-bold text-[#17143F] uppercase block mb-1">
+              <span className="text-[10px] font-mono font-bold text-[#28252D] uppercase block mb-1">
                 Next Best Practice Session
               </span>
-              <p className="text-xs font-bold text-[#172B45] m-0">
+              <p className="text-xs font-bold text-[#28252D] m-0">
                 {evaluation?.next_best_practice || "Launch a 15-minute diagnostic practice session to test weak concepts."}
               </p>
             </div>
             <button
               onClick={onRetry}
-              className="mt-3 py-2 px-3 rounded-xl bg-[#6941F5] hover:bg-[#0c1f35] text-white font-bold text-xs cursor-pointer border-0 w-full transition text-center"
+              className="mt-3 py-2 px-3 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white font-bold text-xs cursor-pointer border-0 w-full transition text-center"
             >
               Start Next Practice Drill →
             </button>

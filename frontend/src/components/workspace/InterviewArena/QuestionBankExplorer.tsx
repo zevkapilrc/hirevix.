@@ -71,7 +71,7 @@ export function QuestionBankExplorer({
         if (selectedTopic !== "All") queryParams.set("category", selectedTopic);
         if (selectedDifficulty !== "All") queryParams.set("difficulty", selectedDifficulty);
 
-        const res = await fetch(`http://localhost:8000/interview/question-bank?${queryParams.toString()}`);
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/question-bank?${queryParams.toString()}`);
         if (res.ok) {
           const json = await res.json();
           if (json.questions && json.questions.length > 0) {
@@ -224,20 +224,20 @@ export function QuestionBankExplorer({
   });
 
   return (
-    <div className="w-full flex flex-col gap-6 max-w-5xl mx-auto text-[#111827] dark:text-white">
+    <div className="w-full flex flex-col gap-6 max-w-5xl mx-auto text-[#28252D]">
       {/* Top Header */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#111827] dark:text-white leading-tight m-0">
+        <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#28252D] leading-tight m-0">
           Question bank
         </h1>
-        <p className="text-[14px] text-[#6B7280] dark:text-neutral-400 font-normal m-0">
+        <p className="text-[14px] text-[#7E778B] font-normal m-0">
           Practice the questions most relevant to{" "}
-          <span className="text-[#111827] dark:text-white font-medium">{targetRole}</span>.
+          <span className="text-[#28252D] font-medium">{targetRole}</span>.
         </p>
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-white dark:bg-[#141416] rounded-xl border border-[#E5E7EB] dark:border-neutral-800 p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3.5">
+      <div className="bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3.5">
         <div className="relative">
           <Search size={16} className="absolute left-3.5 top-3 text-[#9CA3AF]" />
           <input
@@ -245,21 +245,21 @@ export function QuestionBankExplorer({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search questions by concept, topic, or keyword..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E5E7EB] dark:border-neutral-700 bg-white dark:bg-neutral-900 text-[#111827] dark:text-white text-[13px] focus:outline-none focus:ring-1 focus:ring-[#6941F5]/20"
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] text-[13px] focus:outline-none focus:ring-1 focus:ring-[#5F4A8B]/20"
           />
         </div>
 
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 pt-1 text-[12px]">
-          <span className="text-[#6B7280] dark:text-neutral-400 mr-1 font-medium">Topic:</span>
+          <span className="text-[#7E778B] mr-1 font-medium">Topic:</span>
           {TOPICS.slice(0, 6).map((topic) => (
             <button
               key={topic}
               onClick={() => setSelectedTopic(topic)}
               className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer border ${
                 selectedTopic === topic
-                  ? "bg-[#111827] dark:bg-white text-white dark:text-black border-transparent font-medium"
-                  : "bg-[#F4F6F9] dark:bg-neutral-800 text-[#4B5563] dark:text-neutral-300 border-[#E5E7EB] dark:border-neutral-700 hover:bg-neutral-100"
+                  ? "bg-[#111827] text-white border-transparent font-medium"
+                  : "bg-[#F7F5F2] text-[#4B5563] border-[#E6E1EC] hover:bg-[#FFFFFF]"
               }`}
             >
               {topic}
@@ -269,13 +269,13 @@ export function QuestionBankExplorer({
       </div>
 
       {/* Clean Question List (Not Giant Cards) */}
-      <div className="bg-white dark:bg-[#141416] rounded-xl border border-[#E5E7EB] dark:border-neutral-800 overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-        <div className="px-5 py-3 border-b border-[#E5E7EB] dark:border-neutral-800 flex items-center justify-between text-[12px] font-medium text-[#6B7280] dark:text-neutral-400">
+      <div className="bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+        <div className="px-5 py-3 border-b border-[#E6E1EC] flex items-center justify-between text-[12px] font-medium text-[#7E778B]">
           <span>{filteredQuestions.length} Questions</span>
           <span>Sorted by role relevance</span>
         </div>
 
-        <div className="divide-y divide-[#E5E7EB] dark:divide-neutral-800">
+        <div className="divide-y divide-[#E5E7EB]">
           {filteredQuestions.map((q) => (
             <div
               key={q.id}
@@ -283,22 +283,22 @@ export function QuestionBankExplorer({
                 setSelectedQuestion(q);
                 setShowFramework(false);
               }}
-              className="p-4 sm:p-5 hover:bg-[#FAF9F7] dark:hover:bg-neutral-850/60 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+              className="p-4 sm:p-5 hover:bg-[#FFFFFF] transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
             >
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="text-[11px] font-medium text-[#17143F] dark:text-[#E7E3F5] bg-[#6941F5]/10 dark:bg-[#6941F5]/20 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-medium text-white bg-[#5F4A8B]/10 px-2 py-0.5 rounded">
                     {q.category}
                   </span>
-                  <span className="text-[11px] font-medium text-[#4B5563] dark:text-neutral-400 bg-[#F3F4F6] dark:bg-neutral-800 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-medium text-[#4B5563] bg-[#F3F4F6] px-2 py-0.5 rounded">
                     {q.difficulty}
                   </span>
-                  <span className="text-[11px] text-[#9CA3AF] dark:text-neutral-500">
+                  <span className="text-[11px] text-[#9CA3AF]">
                     · {q.questionType}
                   </span>
                 </div>
 
-                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#111827] dark:text-white group-hover:text-[#6941F5] dark:group-hover:text-[#E7E3F5] transition-colors leading-snug m-0">
+                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition-colors leading-snug m-0">
                   {q.question}
                 </h3>
               </div>
@@ -315,7 +315,7 @@ export function QuestionBankExplorer({
                       setShowFramework(false);
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] text-white text-[12px] font-medium transition-colors cursor-pointer border-none shadow-2xs"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-[12px] font-medium transition-colors cursor-pointer border-none shadow-2xs"
                 >
                   Practice
                 </button>
@@ -323,10 +323,10 @@ export function QuestionBankExplorer({
                 <button
                   type="button"
                   onClick={(e) => toggleSave(q.id, e)}
-                  className="p-1.5 rounded-lg text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#9CA3AF] hover:text-[#28252D] transition-colors bg-transparent border-none cursor-pointer"
                 >
                   {savedIds.includes(q.id) ? (
-                    <BookmarkCheck size={16} className="text-[#17143F] dark:text-[#E7E3F5]" />
+                    <BookmarkCheck size={16} className="text-[#28252D]" />
                   ) : (
                     <Bookmark size={16} />
                   )}
@@ -339,38 +339,38 @@ export function QuestionBankExplorer({
 
       {/* ── QUESTION DETAILS MODAL / DRAWER ─────────────────────── */}
       {selectedQuestion && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-[#18181B] rounded-2xl border border-[#E5E7EB] dark:border-neutral-800 shadow-2xl p-6 sm:p-7 space-y-5 text-[#111827] dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40  animate-in fade-in duration-200">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-2xl p-6 sm:p-7 space-y-5 text-[#28252D]">
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB] dark:border-neutral-800">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-medium text-[#17143F] dark:text-[#E7E3F5] bg-[#6941F5]/10 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-medium text-white bg-[#5F4A8B]/10 px-2 py-0.5 rounded">
                     {selectedQuestion.category}
                   </span>
-                  <span className="text-[11px] font-medium text-[#4B5563] dark:text-neutral-400 bg-[#F3F4F6] dark:bg-neutral-800 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-medium text-[#4B5563] bg-[#F3F4F6] px-2 py-0.5 rounded">
                     {selectedQuestion.difficulty}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-[#111827] dark:text-white leading-snug m-0">
+                <h3 className="text-lg font-bold text-[#28252D] leading-snug m-0">
                   {selectedQuestion.question}
                 </h3>
               </div>
 
               <button
                 onClick={() => setSelectedQuestion(null)}
-                className="p-1.5 rounded-lg text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors border-none bg-transparent cursor-pointer"
+                className="p-1.5 rounded-lg text-[#9CA3AF] hover:text-[#28252D] hover:bg-[#FFFFFF] transition-colors border-none bg-transparent cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Why It Matters */}
-            <div className="p-4 rounded-lg bg-[#FAF9F7] dark:bg-neutral-850 border border-[#E5E2DC] dark:border-neutral-750">
-              <div className="text-[11px] font-semibold text-[#17143F] dark:text-[#E7E3F5] mb-1">
+            <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E5E2DC]">
+              <div className="text-[11px] font-semibold text-[#28252D] mb-1">
                 Why interviewers ask this:
               </div>
-              <p className="text-[13px] text-[#4B5563] dark:text-neutral-300 leading-relaxed m-0">
+              <p className="text-[13px] text-[#4B5563] leading-relaxed m-0">
                 {selectedQuestion.whyInterviewersAsk}
               </p>
             </div>
@@ -378,10 +378,10 @@ export function QuestionBankExplorer({
             {/* Framework / Structure */}
             {showFramework && (
               <div className="space-y-3 animate-in fade-in duration-200">
-                <div className="text-[12px] font-semibold text-[#111827] dark:text-white">
+                <div className="text-[12px] font-semibold text-[#28252D]">
                   Sample Answer Structure:
                 </div>
-                <ol className="list-decimal list-inside space-y-1.5 text-[13px] text-[#4B5563] dark:text-neutral-300">
+                <ol className="list-decimal list-inside space-y-1.5 text-[13px] text-[#4B5563]">
                   {selectedQuestion.sampleAnswerStructure.map((step, idx) => (
                     <li key={idx}>{step}</li>
                   ))}
@@ -390,11 +390,11 @@ export function QuestionBankExplorer({
             )}
 
             {/* Modal Footer Actions */}
-            <div className="flex items-center justify-between pt-4 border-t border-[#E5E7EB] dark:border-neutral-800">
+            <div className="flex items-center justify-between pt-4 border-t border-[#E6E1EC]">
               <button
                 type="button"
                 onClick={() => setShowFramework(!showFramework)}
-                className="text-[13px] font-medium text-[#6B7280] dark:text-neutral-400 hover:text-[#111827] dark:hover:text-white bg-transparent border-none p-0 cursor-pointer"
+                className="text-[13px] font-medium text-[#7E778B] hover:text-[#28252D] bg-transparent border-none p-0 cursor-pointer"
               >
                 {showFramework ? "Hide framework" : "View framework"}
               </button>
@@ -403,7 +403,7 @@ export function QuestionBankExplorer({
                 <button
                   type="button"
                   onClick={() => setSelectedQuestion(null)}
-                  className="px-4 py-2 rounded-lg text-[13px] font-medium text-[#4B5563] dark:text-neutral-400 hover:text-[#111827] dark:hover:text-white bg-transparent border-none cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-[13px] font-medium text-[#4B5563] hover:text-[#28252D] bg-transparent border-none cursor-pointer"
                 >
                   Close
                 </button>
@@ -415,7 +415,7 @@ export function QuestionBankExplorer({
                     setSelectedQuestion(null);
                     if (onPracticeQuestion) onPracticeQuestion(q);
                   }}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] text-white text-[13px] font-medium transition-colors shadow-xs cursor-pointer border-none"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-[13px] font-medium transition-colors shadow-xs cursor-pointer border-none"
                 >
                   <span>Practice this question</span>
                   <ArrowRight size={14} />

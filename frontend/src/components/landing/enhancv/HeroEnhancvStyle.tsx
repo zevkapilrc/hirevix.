@@ -140,7 +140,7 @@ export function HeroEnhancvStyle() {
         
         {/* Top Eyebrow Badge */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-mono text-[var(--wine-100)] tracking-wide shadow-soft">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10  border border-white/15 text-xs font-mono text-[var(--wine-100)] tracking-wide shadow-soft">
             <span className="w-2 h-2 rounded-full bg-[var(--wine-400)] animate-ping" />
             <span>28-Point Deterministic ATS Calibration</span>
           </div>
@@ -166,7 +166,7 @@ export function HeroEnhancvStyle() {
           <MagneticButton maxPull={8}>
             <Link
               href="/resume-ai"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white hover:bg-[var(--wine-50)] text-[var(--wine-800)] text-sm font-semibold shadow-soft hover:shadow-hover transition-all duration-200 no-underline min-h-[46px] group"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#FFFFFF] hover:bg-[var(--wine-50)] text-[var(--wine-800)] text-sm font-semibold shadow-soft hover:shadow-hover transition-all duration-200 no-underline min-h-[46px] group"
             >
               <span>Analyze my resume</span>
               <ArrowRight size={15} strokeWidth={1.5} className="group-hover:translate-x-0.5 transition-transform" />
@@ -202,7 +202,7 @@ export function HeroEnhancvStyle() {
                   ease: "easeInOut",
                   delay: chip.driftDelay,
                 }}
-                className={`absolute ${chip.style} z-30 hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--wine-950)]/80 backdrop-blur-md border border-[var(--wine-500)]/40 text-xs font-mono font-medium text-white shadow-soft hover:border-[var(--wine-400)] hover:shadow-[0_0_24px_rgba(178,71,99,0.35)] transition-all no-underline cursor-pointer group`}
+                className={`absolute ${chip.style} z-30 hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--wine-950)]/80  border border-[var(--wine-500)]/40 text-xs font-mono font-medium text-white shadow-soft hover:border-[var(--wine-400)] hover:shadow-[0_0_24px_rgba(178,71,99,0.35)] transition-all no-underline cursor-pointer group`}
               >
                 <Icon size={14} strokeWidth={1.5} className="text-[var(--wine-300)] group-hover:scale-110 transition-transform" />
                 <span>{chip.label}</span>
@@ -281,7 +281,7 @@ export function HeroEnhancvStyle() {
               style={{ x: layer2X, y: layer2Y }}
               animate={{ y: [6, -6, 6] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute -top-6 -right-4 sm:-right-8 rounded-[20px] bg-[var(--wine-950)]/95 backdrop-blur-xl border border-[var(--wine-400)]/40 p-4 shadow-modal z-20 w-44 text-left"
+              className="absolute -top-6 -right-4 sm:-right-8 rounded-[20px] bg-[var(--wine-950)]/95  border border-[var(--wine-400)]/40 p-4 shadow-modal z-20 w-44 text-left"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--wine-200)]">ATS Engine</span>
@@ -301,7 +301,7 @@ export function HeroEnhancvStyle() {
               style={{ x: layer3X, y: layer3Y }}
               animate={{ y: [-8, 8, -8] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute -bottom-6 -left-4 sm:-left-8 rounded-[20px] bg-[var(--wine-950)]/95 backdrop-blur-xl border border-[var(--wine-400)]/40 p-4 shadow-modal z-20 w-48 text-left"
+              className="absolute -bottom-6 -left-4 sm:-left-8 rounded-[20px] bg-[var(--wine-950)]/95  border border-[var(--wine-400)]/40 p-4 shadow-modal z-20 w-48 text-left"
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--wine-200)]">Career Radar</span>

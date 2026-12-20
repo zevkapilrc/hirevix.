@@ -1,7 +1,7 @@
-import { MetadataRoute } from "next";
+﻿import { MetadataRoute } from "next";
 
 /**
- * Hyrevix Production Dynamic Sitemap Generator (BLK-06)
+ * Hirevix. Production Dynamic Sitemap Generator (BLK-06)
  *
  * Exposes canonical URLs for all public marketing, feature showcases,
  * career intelligence tools, role templates, and legal documentation.
@@ -57,11 +57,8 @@ const CANONICAL_PUBLIC_ROUTES: {
   { path: "/templates/professional-branding", priority: 0.75, changeFrequency: "weekly" },
   { path: "/templates/professional-summary", priority: 0.75, changeFrequency: "weekly" },
 
-  // ── Organizational & Institution Portals ──
+  // ── Informational & Support Portals ──
   { path: "/resources", priority: 0.75, changeFrequency: "weekly" },
-  { path: "/organizations", priority: 0.75, changeFrequency: "monthly" },
-  { path: "/organizations/universities", priority: 0.75, changeFrequency: "monthly" },
-  { path: "/organizations/enterprises", priority: 0.75, changeFrequency: "monthly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
 
@@ -78,7 +75,7 @@ const CANONICAL_PUBLIC_ROUTES: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://hyrevix.com").replace(/\/$/, "");
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com").replace(/\/$/, "");
   const lastModified = new Date();
 
   return CANONICAL_PUBLIC_ROUTES.map((route) => ({

@@ -1,9 +1,10 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
+import { ensureFontsLoaded } from "@/src/modules/templates/registry/font-library";
 import { ResumeData, SectionId, TemplateFont, TemplateSpacing } from "@/src/modules/templates/types/template-types";
 import { StudioHeader } from "./components/StudioHeader";
 import { SectionNavRail, CANONICAL_SECTION_METAS } from "./components/SectionNavRail";
@@ -25,12 +26,28 @@ import { useResumeVersions, ResumeVersion } from "./useResumeVersions";
 import { useResumeHistory } from "./useResumeHistory";
 import { useAutosave } from "./useAutosave";
 import { evaluateResumeQuality } from "./qualityAssistant";
+import { evaluateBuilderATSReport } from "./atsEvaluation";
 import { extractAndAdaptResumeFile } from "./utils/uploadResumeToStudio";
+import { exportResumeSheetsToSelectablePdf } from "./utils/exportSelectablePdf";
 import toast from "react-hot-toast";
 
 const ALL_SECTION_KEYS = CANONICAL_SECTION_METAS.map((m) => m.key);
 
-export function ResumeStudioWorkspace() {
+export interface ResumeStudioWorkspaceProps {
+  hasAnalysisVersionTarget?: boolean;
+  savingVersion?: boolean;
+  onSaveFinalVersion?: () => void;
+  syncingProfile?: boolean;
+  onSyncLatestProfile?: () => void;
+}
+
+export function ResumeStudioWorkspace({
+  hasAnalysisVersionTarget = false,
+  savingVersion = false,
+  onSaveFinalVersion,
+  syncingProfile = false,
+  onSyncLatestProfile,
+}: ResumeStudioWorkspaceProps = {}) {
   const router = useRouter();
 
   const {
@@ -38,16 +55,51 @@ export function ResumeStudioWorkspace() {
     setResumeData,
     templateId,
     setTemplateId,
+    columnLayout,
     themeId,
     setThemeId,
     font,
     setFont,
     spacing,
     setSpacing,
+    spacingLevel,
+    setSpacingLevel,
+    marginLevel,
+    setMarginLevel,
+    lineHeightLevel,
+    setLineHeightLevel,
+    paragraphSpacing,
+    setParagraphSpacing,
+    fontSize,
+    setFontSize,
+    setColumnLayout,
+    leftSections,
+    setLeftSections,
+    rightSections,
+    setRightSections,
+    fontWeight,
+    setFontWeight,
+    typographyMode,
+    setTypographyMode,
+    elementTypography,
+    setElementTypography,
+    backgroundPattern,
+    setBackgroundPattern,
+    customBackgroundConfig,
+    setCustomBackgroundConfig,
+    customColor,
+    setCustomColor,
+    showWatermark,
+    atsSafeMode,
+    setAtsSafeMode,
+    resetForNewResume,
     sectionOrder: storeSectionOrder,
     setSectionOrder: setStoreSectionOrder,
     previewBackgroundPattern,
     setPreviewBackgroundPattern,
+    selectedCanvasItem,
+    setSelectedCanvasItem,
+    deleteCanvasElement,
   } = useTemplateEngineStore();
 
   // ── Document Title ──
@@ -99,19 +151,79 @@ export function ResumeStudioWorkspace() {
   });
 
   // ── Undo / Redo History Stack ──
-  const { canUndo, canRedo, undo, redo } = useResumeHistory({
+  const { canUndo, canRedo, undo, redo, commitCheckpoint } = useResumeHistory({
     resumeData,
     templateId,
     themeId,
     font,
     spacing,
     sectionOrder: storeSectionOrder,
+    fontWeight,
+    typographyMode,
+    elementTypography,
+    backgroundPattern,
+    customBackgroundConfig,
+    customColor,
+    atsSafeMode,
+    layoutSnapshot: {
+      spacingLevel,
+      marginLevel,
+      lineHeightLevel,
+      paragraphSpacing,
+      fontSize,
+      columnLayout,
+      leftSections,
+      rightSections,
+    },
+    docTitle,
+    enableKeyboardShortcuts: false,
     onRestore: (snapshot) => {
       setResumeData(snapshot.resumeData);
       if (snapshot.templateId) setTemplateId(snapshot.templateId);
       if (snapshot.themeId) setThemeId(snapshot.themeId);
+      if (snapshot.font) setFont(snapshot.font);
+      if (snapshot.spacing) setSpacing(snapshot.spacing);
+      if (snapshot.fontWeight) setFontWeight(snapshot.fontWeight);
+      if (snapshot.typographyMode) setTypographyMode(snapshot.typographyMode);
+      if (snapshot.elementTypography) setElementTypography(snapshot.elementTypography);
+      if (snapshot.backgroundPattern) setBackgroundPattern(snapshot.backgroundPattern);
+      if (snapshot.customBackgroundConfig) setCustomBackgroundConfig(snapshot.customBackgroundConfig);
+      if (snapshot.customColor !== undefined) setCustomColor(snapshot.customColor);
+      if (snapshot.atsSafeMode !== undefined) setAtsSafeMode(snapshot.atsSafeMode);
+      if (snapshot.layoutSnapshot) {
+        setSpacingLevel(snapshot.layoutSnapshot.spacingLevel);
+        setMarginLevel(snapshot.layoutSnapshot.marginLevel);
+        setLineHeightLevel(snapshot.layoutSnapshot.lineHeightLevel);
+        setParagraphSpacing(snapshot.layoutSnapshot.paragraphSpacing);
+        setFontSize(snapshot.layoutSnapshot.fontSize as any);
+        setColumnLayout(snapshot.layoutSnapshot.columnLayout as any);
+        setLeftSections(snapshot.layoutSnapshot.leftSections);
+        setRightSections(snapshot.layoutSnapshot.rightSections);
+      }
+      if (snapshot.resumeData?.personalInfo?.fullName) {
+        setDocTitle(`${snapshot.resumeData.personalInfo.fullName} - Resume`);
+      }
     },
   });
+
+  // ── Clear / Fresh Blank Resume Page ──
+  const handleClearFreshPage = useCallback(() => {
+    commitCheckpoint();
+    try {
+      sessionStorage.removeItem("hirevix_analyzed_resume_data");
+      sessionStorage.removeItem("hirevix_active_analysis_id");
+      localStorage.removeItem("hirevix_analyzed_resume_data");
+      localStorage.removeItem("hirevix_active_analysis_id");
+    } catch {
+      // safe noop in restricted environments
+    }
+    resetForNewResume();
+    setDocTitle("Untitled Resume");
+    setActiveSection("personalInfo");
+    toast.success("Fresh blank resume ready. Undo (Ctrl+Z) anytime if needed.", {
+      duration: 3000,
+    });
+  }, [commitCheckpoint, resetForNewResume]);
 
   // ── Autosave ──
   const { status: saveStatus, lastSavedFormatted, forceSave: triggerSaveNow } = useAutosave({
@@ -130,10 +242,20 @@ export function ResumeStudioWorkspace() {
     }
   }, [saveStatus, resumeData, templateId, themeId, docTitle, saveActiveVersion]);
 
-  // ── Quality Assistant Real-Time Score ──
+  // ── Quality & 10-Dimension ATS Real-Time Score ──
   const qualityReport = useMemo(() => {
     return evaluateResumeQuality(resumeData);
   }, [resumeData]);
+
+  const liveAtsReport = useMemo(() => {
+    return evaluateBuilderATSReport(resumeData, {
+      templateId,
+      columnLayout,
+      font,
+      backgroundPattern,
+      atsSafeMode,
+    });
+  }, [resumeData, templateId, columnLayout, font, backgroundPattern, atsSafeMode]);
 
   // ── Drawers, Panels & Canvas State ──
   const [isContentPanelOpen, setIsContentPanelOpen] = useState(true);
@@ -177,22 +299,56 @@ export function ResumeStudioWorkspace() {
     [setResumeData]
   );
 
-  // Compute detected mistakes count for badge
+  // Compute detected mistakes count strictly from actionable deterministic fixes
   const mistakesCount = useMemo(() => {
-    let count = 0;
-    if (!resumeData.personalInfo?.linkedin) count++;
-    if (!resumeData.personalInfo?.github && !resumeData.personalInfo?.portfolio) count++;
-    (resumeData.experience || []).forEach((e) => {
-      (e.achievements || []).forEach((b) => {
-        if (/^(Responsible for|Helped to|Worked on|Handled)/i.test(b.trim())) count++;
-        if (!/\d+%?|\$\d+|\b\d+\b/.test(b) && b.length > 25) count++;
-      });
-    });
-    return Math.min(count, 9);
-  }, [resumeData]);
+    return Math.min(liveAtsReport.fixes.length, 9);
+  }, [liveAtsReport.fixes.length]);
 
-  // Mobile mode: "edit" | "preview" | "customize"
-  const [mobileMode, setMobileMode] = useState<MobileStudioMode>("edit");
+  // Mobile mode defaults to "preview" (Phase 5: Preview is default main workspace)
+  const [mobileMode, setMobileMode] = useState<MobileStudioMode>("preview");
+  const [isMobileFullscreen, setIsMobileFullscreen] = useState(false);
+
+  // Flexible three-panel desktop widths (resizable with safe clamp bounds)
+  const [leftPanelWidth, setLeftPanelWidth] = useState<number>(350);
+  const [rightPanelWidth, setRightPanelWidth] = useState<number>(305);
+
+  const startResizeLeft = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      const startX = e.clientX;
+      const startW = leftPanelWidth;
+      const onMove = (mv: MouseEvent) => {
+        const next = Math.round(Math.max(270, Math.min(440, startW + (mv.clientX - startX))));
+        setLeftPanelWidth(next);
+      };
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+    },
+    [leftPanelWidth]
+  );
+
+  const startResizeRight = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      const startX = e.clientX;
+      const startW = rightPanelWidth;
+      const onMove = (mv: MouseEvent) => {
+        const next = Math.round(Math.max(255, Math.min(400, startW - (mv.clientX - startX))));
+        setRightPanelWidth(next);
+      };
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+    },
+    [rightPanelWidth]
+  );
 
   // Responsive viewport mode detection (Desktop >= 1024px, Tablet 768..1023px, Mobile < 768px)
   const [viewportWidth, setViewportWidth] = useState<number>(1440);
@@ -207,18 +363,26 @@ export function ResumeStudioWorkspace() {
         setIsContentPanelOpen(false);
         setIsRightPanelOpen(false);
         if (w < 640) {
-          setPreviewZoom(Math.max(38, Math.floor(((w - 24) / 794) * 100)));
+          setPreviewZoom(Math.max(40, Math.floor(((w - 24) / 794) * 100)));
         } else {
-          setPreviewZoom(Math.min(82, Math.floor(((w - 88) / 794) * 100)));
+          setPreviewZoom(Math.min(82, Math.floor(((w - 84) / 794) * 100)));
         }
       } else if (w < 1280) {
+        // Smaller desktop laptops: keep Left editor + generous Center canvas; Right drawer toggleable
+        setLeftPanelWidth(Math.round(Math.max(275, Math.min(320, w * 0.27))));
         setIsContentPanelOpen(true);
         setIsRightPanelOpen(false);
-        setPreviewZoom(68);
+        setPreviewZoom(Math.max(66, Math.min(82, Math.floor(((w - 380) / 794) * 100))));
       } else {
+        // Wide Desktop (>= 1280px): Flexible 3-panel composition (~26% left, remaining center, ~23.5% right)
+        const targetL = Math.round(Math.max(290, Math.min(380, w * 0.26)));
+        const targetR = Math.round(Math.max(265, Math.min(345, w * 0.235)));
+        setLeftPanelWidth(targetL);
+        setRightPanelWidth(targetR);
         setIsContentPanelOpen(true);
-        setIsRightPanelOpen(false);
-        setPreviewZoom(85);
+        setIsRightPanelOpen(true);
+        const availCenter = Math.max(460, w - targetL - targetR - 140);
+        setPreviewZoom(Math.max(60, Math.min(86, Math.floor((availCenter / 794) * 100))));
       }
     };
     syncBreakpoint();
@@ -346,7 +510,7 @@ export function ResumeStudioWorkspace() {
       document.querySelectorAll("#resume-live-preview-paper .resume-sheet-container")
     ).filter((el) => (el as HTMLElement).offsetParent !== null) as HTMLElement[];
 
-    const printSource = document.getElementById("hyrevix-pdf-print-source");
+    const printSource = document.getElementById("hirevix-pdf-print-source");
     const sourceSheets =
       visibleSheets.length > 0
         ? visibleSheets
@@ -359,87 +523,23 @@ export function ResumeStudioWorkspace() {
 
     try {
       setIsExportingPDF(true);
-      const [{ default: html2canvas }, jspdfMod] = await Promise.all([
-        import("html2canvas"),
-        import("jspdf"),
-      ]);
-      const JsPDFCtor = (jspdfMod as any).jsPDF || (jspdfMod as any).default;
-
-      const cleanDocTitle = (docTitle || "Hyrevix_Resume")
+      // Ensure active global and element fonts are fully loaded before rasterization
+      const pdfFonts: TemplateFont[] = [font];
+      if (typographyMode === "advanced" && elementTypography) {
+        Object.values(elementTypography).forEach((cfg) => {
+          if (cfg?.fontFamily) pdfFonts.push(cfg.fontFamily);
+        });
+      }
+      const fontWarnings = await ensureFontsLoaded(pdfFonts);
+      if (fontWarnings.length > 0) {
+        toast(fontWarnings[0], { duration: 2500 });
+      }
+      const cleanDocTitle = (docTitle || "Hirevix._Resume")
         .replace(/[^a-zA-Z0-9_\-\s]/g, "")
         .trim()
         .replace(/\s+/g, "_");
-      const filename = `${cleanDocTitle || "Hyrevix_Resume"}.pdf`;
-
-      const A4_W_PX = 794;
-      const A4_H_PX = 1122;
-      const A4_W_MM = 210;
-      const A4_H_MM = 297;
-
-      const renderSheetClone = (sheetEl: HTMLElement): HTMLElement => {
-        const host = document.createElement("div");
-        host.style.position = "fixed";
-        host.style.left = "-99999px";
-        host.style.top = "0";
-        host.style.width = `${A4_W_PX}px`;
-        host.style.minHeight = `${A4_H_PX}px`;
-        host.style.backgroundColor = "#ffffff";
-        host.style.zIndex = "-9999";
-        host.style.pointerEvents = "none";
-
-        const clone = sheetEl.cloneNode(true) as HTMLElement;
-        clone.querySelectorAll('[data-html2pdf-ignore="true"], .print\\:hidden').forEach((el) => el.remove());
-        clone.style.transform = "none";
-        clone.style.margin = "0";
-        clone.style.width = `${A4_W_PX}px`;
-        clone.style.maxWidth = `${A4_W_PX}px`;
-        clone.style.minHeight = `${A4_H_PX}px`;
-        clone.style.boxShadow = "none";
-        clone.style.border = "none";
-        clone.style.backgroundColor = "#ffffff";
-
-        host.appendChild(clone);
-        document.body.appendChild(host);
-        return host;
-      };
-
-      const pdf = new JsPDFCtor({
-        unit: "mm",
-        format: "a4",
-        orientation: "portrait",
-        compress: true,
-      });
-
-      for (let i = 0; i < sourceSheets.length; i++) {
-        const host = renderSheetClone(sourceSheets[i]);
-        try {
-          const canvas = await html2canvas(host, {
-            scale: 2,
-            useCORS: true,
-            logging: false,
-            backgroundColor: "#ffffff",
-            width: A4_W_PX,
-            windowWidth: A4_W_PX,
-          });
-          const imgData = canvas.toDataURL("image/jpeg", 0.98);
-          const naturalMmH = (canvas.height / canvas.width) * A4_W_MM;
-          const fitScale = naturalMmH > A4_H_MM ? A4_H_MM / naturalMmH : 1;
-          const drawW = A4_W_MM * fitScale;
-          const drawH = naturalMmH * fitScale;
-          const offsetX = (A4_W_MM - drawW) / 2;
-
-          if (i > 0) {
-            pdf.addPage("a4", "portrait");
-          }
-          pdf.setFillColor(255, 255, 255);
-          pdf.rect(0, 0, A4_W_MM, A4_H_MM, "F");
-          pdf.addImage(imgData, "JPEG", offsetX, 0, drawW, drawH, undefined, "FAST");
-        } finally {
-          host.remove();
-        }
-      }
-
-      pdf.save(filename);
+      const filename = `${cleanDocTitle || "Hirevix_Resume"}.pdf`;
+      await exportResumeSheetsToSelectablePdf(sourceSheets, filename, { showWatermark });
     } catch (err) {
       console.warn("Direct PDF generation fallback to print:", err);
       window.print();
@@ -475,12 +575,22 @@ export function ResumeStudioWorkspace() {
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
         e.preventDefault();
         handleDownloadPDF();
+      } else if (e.key === "Escape") {
+        if (!isEditingText && selectedCanvasItem) {
+          setSelectedCanvasItem(null);
+        }
+      } else if ((e.key === "Delete" || e.key === "Backspace") && !isEditingText) {
+        if (selectedCanvasItem?.kind === "customBlock") {
+          e.preventDefault();
+          commitCheckpoint();
+          deleteCanvasElement(selectedCanvasItem.id);
+        }
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [canUndo, canRedo, undo, redo]);
+  }, [canUndo, canRedo, undo, redo, selectedCanvasItem, setSelectedCanvasItem, deleteCanvasElement, commitCheckpoint]);
 
   // JSON Export Event Listener from StudioHeader menu
   useEffect(() => {
@@ -498,7 +608,7 @@ export function ResumeStudioWorkspace() {
   }, [resumeData, docTitle]);
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#FFFFFF] text-navy-900 overflow-hidden relative select-none">
+    <div className="flex flex-col h-full w-full bg-[#FFFFFF] text-navy-900 overflow-hidden print:h-auto print:overflow-visible relative select-none">
       {/* ── 1. STUDIO HEADER (2-ROW SPACIOUS ENHANCV-GRADE TOP BAR) ── */}
       <div className="print:hidden shrink-0">
         <StudioHeader
@@ -506,7 +616,7 @@ export function ResumeStudioWorkspace() {
           onUpdateDocTitle={setDocTitle}
           saveStatus={saveStatus}
           lastSavedFormatted={lastSavedFormatted}
-          qualityScore={qualityReport.score}
+          qualityScore={liveAtsReport.overall_score}
           canUndo={canUndo}
           canRedo={canRedo}
           onUndo={undo}
@@ -518,6 +628,12 @@ export function ResumeStudioWorkspace() {
           isRearrangeMode={isRearrangeOpen || isRearrangeMode}
           onUploadResumeFile={handleUploadResumeFile}
           isUploadingResume={isUploadingResume}
+          onClearFreshPage={handleClearFreshPage}
+          hasAnalysisVersionTarget={hasAnalysisVersionTarget}
+          savingVersion={savingVersion}
+          onSaveFinalVersion={onSaveFinalVersion}
+          syncingProfile={syncingProfile}
+          onSyncLatestProfile={onSyncLatestProfile}
           onOpenTemplates={() => {
             setActiveRightTab("templates");
             if (isMobile) setMobileMode("customize");
@@ -537,7 +653,10 @@ export function ResumeStudioWorkspace() {
           onOpenQualityAssistant={() => setIsQualityDrawerOpen(true)}
           onOpenAIAssistant={handleGlobalAITrigger}
           onOpenVersionManager={() => setIsVersionModalOpen(true)}
-          onOpenATSAnalyzer={() => router.push("/resume/analyze")}
+          onOpenATSAnalyzer={() => {
+          setIsQualityDrawerOpen(false);
+          setIsCheckAndTailorOpen(true);
+        }}
           onDownloadPDF={handleDownloadPDF}
           isExportingPDF={isExportingPDF}
           isPreviewVisible={isPreviewVisible}
@@ -586,7 +705,7 @@ export function ResumeStudioWorkspace() {
             }}
             onWheel={(e) => e.stopPropagation()}
             data-lenis-prevent="true"
-            className="lg:hidden absolute inset-0 bg-[#0F172A]/25 backdrop-blur-[1px] z-30 overscroll-none touch-none"
+            className="lg:hidden absolute inset-0 bg-[#000000]/25 backdrop-blur-[1px] z-30 overscroll-none touch-none"
             aria-hidden="true"
           />
         )}
@@ -620,8 +739,19 @@ export function ResumeStudioWorkspace() {
                   onAddCustomSection={handleAddCustomSection}
                   onOpenAIAssistant={handleOpenAIAssistant}
                   onClose={() => setIsContentPanelOpen(false)}
+                  style={!isTablet ? { width: `${leftPanelWidth}px` } : undefined}
                   className={isTablet ? "w-[320px] max-w-[88vw] shadow-2xl" : ""}
                 />
+                {!isTablet && (
+                  <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label="Resize left editor panel"
+                    onMouseDown={startResizeLeft}
+                    className="hidden lg:block w-1 hover:w-1.5 bg-transparent hover:bg-[#5F4A8B]/25 cursor-col-resize transition-colors shrink-0"
+                    title="Drag to resize editor width"
+                  />
+                )}
               </motion.div>
             </motion.div>
           )}
@@ -655,7 +785,7 @@ export function ResumeStudioWorkspace() {
             onToggleRearrangeMode={() => setIsRearrangeMode((prev) => !prev)}
             onToggleSectionVisibility={handleToggleSectionVisibility}
             onOpenAI={handleGlobalAITrigger}
-            qualityScore={qualityReport.score}
+            qualityScore={liveAtsReport.overall_score}
             onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
             onFocusSection={(secKey) => setActiveSection(secKey)}
             onOpenAIAssistant={handleOpenAIAssistant}
@@ -685,10 +815,21 @@ export function ResumeStudioWorkspace() {
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full flex"
               >
+                {!isTablet && (
+                  <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label="Resize right design panel"
+                    onMouseDown={startResizeRight}
+                    className="hidden lg:block w-1 hover:w-1.5 bg-transparent hover:bg-[#5F4A8B]/25 cursor-col-resize transition-colors shrink-0"
+                    title="Drag to resize design panel width"
+                  />
+                )}
                 <RightStudioPanel
                   activeTab={activeRightTab}
                   onSelectTab={setActiveRightTab}
                   onClose={() => setIsRightPanelOpen(false)}
+                  style={!isTablet ? { width: `${rightPanelWidth}px` } : undefined}
                   className={isTablet ? "w-[310px] max-w-[88vw] shadow-2xl" : ""}
                 />
               </motion.div>
@@ -698,8 +839,8 @@ export function ResumeStudioWorkspace() {
       </div>
 
       {/* ── 3. MOBILE WORKSPACE (< 768px — REUSES FULL-FIDELITY LEFT, CENTER & RIGHT PANELS) ── */}
-      <div className="md:hidden flex-1 flex flex-col min-h-0 overflow-hidden pb-16 print:hidden bg-white">
-        {/* Mobile Mode 1: Complete Left ContentSidePanel (All 14 sections, Add, Visibility, AI) */}
+      <div className="md:hidden flex-1 flex flex-col min-h-0 overflow-hidden pb-16 print:hidden bg-[#FFFFFF]">
+        {/* Mobile Mode 1: Fullscreen Mobile Content Editor + Sticky Done Footer */}
         {mobileMode === "edit" && (
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
             <ContentSidePanel
@@ -715,12 +856,24 @@ export function ResumeStudioWorkspace() {
               onClose={() => setMobileMode("preview")}
               className="w-full flex-1 border-r-0"
             />
+            <div className="px-3 py-2 bg-white border-t border-[#E6E1EC] flex items-center justify-between gap-2 shrink-0">
+              <span className="text-[11px] font-medium text-[#7E778B] truncate">
+                Changes sync live to preview
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMode("preview")}
+                className="h-8 px-4 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold border-none cursor-pointer shrink-0"
+              >
+                Done · Preview
+              </button>
+            </div>
           </div>
         )}
 
-        {/* Mobile Mode 2: Complete Center LiveDocumentPreview (Auto-Scaled A4, Multi-page, Zoom, Rearrange, PDF) */}
+        {/* Mobile Mode 2: Complete Center LiveDocumentPreview (Auto-Scaled A4, Multi-page, Zoom, Rearrange, PDF, Fullscreen) */}
         {mobileMode === "preview" && (
-          <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+          <div className={isMobileFullscreen ? "fixed inset-0 z-50 bg-white flex flex-col" : "flex-1 flex flex-col min-h-0 overflow-hidden"}>
             <LiveDocumentPreview
               resumeData={resumeData}
               hiddenSections={hiddenSections}
@@ -728,6 +881,8 @@ export function ResumeStudioWorkspace() {
               themeId={themeId}
               font={font}
               spacing={spacing}
+              isExpanded={isMobileFullscreen}
+              onToggleExpand={() => setIsMobileFullscreen((v) => !v)}
               onOpenCustomizer={() => {
                 setActiveRightTab("design");
                 setMobileMode("customize");
@@ -740,7 +895,7 @@ export function ResumeStudioWorkspace() {
               onToggleRearrangeMode={() => setIsRearrangeMode((prev) => !prev)}
               onToggleSectionVisibility={handleToggleSectionVisibility}
               onOpenAI={handleGlobalAITrigger}
-              qualityScore={qualityReport.score}
+              qualityScore={liveAtsReport.overall_score}
               onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
               onFocusSection={(secKey) => {
                 setActiveSection(secKey);
@@ -773,8 +928,8 @@ export function ResumeStudioWorkspace() {
         activeMode={mobileMode}
         onSelectMode={setMobileMode}
         onOpenAI={handleGlobalAITrigger}
-        qualityScore={qualityReport.score}
-        onOpenQuality={() => setIsQualityDrawerOpen(true)}
+        qualityScore={liveAtsReport.overall_score}
+        onOpenQuality={() => setIsCheckAndTailorOpen(true)}
       />
 
       {/* ── 5. DRAWERS & MODALS ── */}
@@ -786,7 +941,10 @@ export function ResumeStudioWorkspace() {
           setActiveSection(target);
           setIsQualityDrawerOpen(false);
         }}
-        onOpenATSAnalyzer={() => router.push("/resume/analyze")}
+        onOpenATSAnalyzer={() => {
+          setIsQualityDrawerOpen(false);
+          setIsCheckAndTailorOpen(true);
+        }}
       />
 
       <TemplateCustomizerDrawer
@@ -807,7 +965,10 @@ export function ResumeStudioWorkspace() {
         isOpen={isFixMistakesOpen}
         onClose={() => setIsFixMistakesOpen(false)}
         resumeData={resumeData}
-        onUpdateResumeData={setResumeData}
+        onUpdateResumeData={(next) => {
+          commitCheckpoint();
+          setResumeData(next);
+        }}
         onNavigateToSection={(target) => {
           setActiveSection(target);
           setIsFixMistakesOpen(false);
@@ -818,7 +979,17 @@ export function ResumeStudioWorkspace() {
         isOpen={isCheckAndTailorOpen}
         onClose={() => setIsCheckAndTailorOpen(false)}
         resumeData={resumeData}
-        onUpdateResumeData={setResumeData}
+        onUpdateResumeData={(next) => {
+          commitCheckpoint();
+          setResumeData(next);
+        }}
+        templateMeta={{
+          templateId,
+          columnLayout,
+          font,
+          backgroundPattern,
+          atsSafeMode,
+        }}
         onOpenFullReport={() => router.push("/resume/analyze")}
       />
 
@@ -829,6 +1000,7 @@ export function ResumeStudioWorkspace() {
         onReorder={handleReorderSections}
         hiddenSections={hiddenSections}
         onToggleVisibility={handleToggleSectionVisibility}
+        onBeforeArrangeCommit={commitCheckpoint}
         onEnableOnSheetRearrange={() => setIsRearrangeMode(true)}
       />
 
@@ -849,14 +1021,23 @@ export function ResumeStudioWorkspace() {
         originalText={aiModal.originalText}
         sectionContext={aiModal.sectionContext}
         initialMode={aiModal.mode}
+        resumeData={resumeData}
+        activeSectionKey={activeSection}
         onClose={() => setAiModal((prev) => ({ ...prev, isOpen: false }))}
-        onApply={aiModal.onApply}
+        onApply={(improved) => {
+          commitCheckpoint();
+          aiModal.onApply(improved);
+        }}
+        onApplyResumeData={(next) => {
+          commitCheckpoint();
+          setResumeData(next);
+        }}
       />
 
-      {/* ── 6. PRINT ONLY RENDERER (Clean High-Fidelity PDF Source) ── */}
+      {/* ── 6. PRINT ONLY RENDERER (Clean High-Fidelity Multi-Page PDF Source) ── */}
       <div
-        id="hyrevix-pdf-print-source"
-        className="hidden print:block fixed inset-0 bg-white z-[9999] p-0 m-0"
+        id="hirevix-pdf-print-source"
+        className="hidden print:block print:static print:w-full print:h-auto print:overflow-visible bg-[#FFFFFF] p-0 m-0"
       >
         <LiveDocumentPreview
           resumeData={resumeData}
@@ -865,8 +1046,9 @@ export function ResumeStudioWorkspace() {
           themeId={themeId}
           font={font}
           spacing={spacing}
+          zoom={100}
           isPrintOnly
-          className="bg-white border-none p-0 m-0"
+          className="bg-[#FFFFFF] border-none p-0 m-0"
         />
       </div>
     </div>

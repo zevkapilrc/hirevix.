@@ -126,23 +126,23 @@ export function SavedJobsWorkspace() {
       <JobsHubNav activeTab="saved" savedCount={savedJobsList.length} />
 
       {/* ── 02. HEADER BANNER ── */}
-      <section className="relative isolate overflow-hidden bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-10 shadow-xs">
+      <section className="relative isolate overflow-hidden bg-surface rounded-[24px] border border-line p-6 sm:p-10 shadow-level-1">
         <HomeHeroBackdrop />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-3xl space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-3 py-1 rounded-full border border-[#E9E2FF]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary-700 bg-primary-50 px-3 py-1 rounded-full border border-primary-200">
                 Saved Job Shortlist
               </span>
-              <span className="text-xs font-bold font-['General_Sans',sans-serif] text-[#51607A]">
+              <span className="text-xs font-bold font-sans text-ink-600 tabular-nums">
                 {savedJobsList.length} Position{savedJobsList.length !== 1 ? "s" : ""} Bookmarked
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold font-['Satoshi',sans-serif] text-[#1B1535] tracking-tight m-0">
+            <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
               Saved Jobs &amp; Shortlist
             </h1>
-            <p className="text-xs sm:text-sm font-['General_Sans',sans-serif] text-[#51607A] leading-relaxed m-0">
+            <p className="text-xs sm:text-sm font-sans text-ink-600 leading-relaxed m-0">
               Review, organize, and prioritize the career opportunities you have bookmarked. Track application deadlines and advance directly into structured interview preparation.
             </p>
           </div>
@@ -150,7 +150,7 @@ export function SavedJobsWorkspace() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/jobs"
-              className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
+              className="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs no-underline"
             >
               <Search size={14} />
               <span>Discover More Jobs</span>
@@ -165,7 +165,7 @@ export function SavedJobsWorkspace() {
                     toast.success("All saved jobs removed");
                   }
                 }}
-                className="px-3.5 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition cursor-pointer"
+                className="px-3.5 py-2.5 rounded-xl border border-[#F2D2D2]/50 text-[#B74747] hover:bg-[#FDF0F0] text-xs font-bold transition cursor-pointer"
               >
                 Clear All
               </button>
@@ -176,27 +176,27 @@ export function SavedJobsWorkspace() {
 
       {/* ── 03. TOOLBAR & FILTERS ── */}
       {savedJobsList.length > 0 && (
-        <div className="bg-white rounded-2xl border border-[#E9E2FF] p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="bg-surface rounded-2xl border border-line p-4 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Search inside saved jobs */}
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Filter by title, company, or city..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl text-[#17143F] placeholder-[#51607A] focus:outline-none focus:bg-white focus:border-[#6941F5] transition"
+              className="w-full pl-10 pr-4 py-2.5 text-xs bg-subtle border border-line rounded-xl text-ink-950 placeholder-ink-400 focus:outline-none focus:bg-surface focus:border-primary-600 transition"
             />
           </div>
 
           {/* Work Mode & Sort */}
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
-            <div className="flex items-center gap-2 text-xs text-[#51607A]">
+            <div className="flex items-center gap-2 text-xs text-ink-600">
               <span className="font-semibold">Work Mode:</span>
               <select
                 value={selectedWorkMode}
                 onChange={(e) => setSelectedWorkMode(e.target.value)}
-                className="bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl px-3 py-1.5 text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
+                className="bg-subtle border border-line rounded-xl px-3 py-1.5 text-xs font-bold text-ink-950 focus:outline-none focus:border-primary-600 cursor-pointer"
               >
                 <option value="All">All Modes ({savedJobsList.length})</option>
                 <option value="Remote">Remote Only ({remoteCount})</option>
@@ -205,12 +205,12 @@ export function SavedJobsWorkspace() {
               </select>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#51607A]">
+            <div className="flex items-center gap-2 text-xs text-[#575163]">
               <span className="font-semibold">Sort:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-[#FAF8FF] border border-[#E9E2FF] rounded-xl px-3 py-1.5 text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
+                className="bg-[#FFFFFF] border border-[#E6E1EC] rounded-xl px-3 py-1.5 text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B] cursor-pointer"
               >
                 <option value="newest">Recently Saved</option>
                 <option value="match_high">Highest Match Score</option>
@@ -223,17 +223,17 @@ export function SavedJobsWorkspace() {
 
       {/* ── 04. SAVED JOBS LIST / EMPTY STATE ── */}
       {filteredJobs.length === 0 ? (
-        <div className="bg-white rounded-[28px] border border-[#E9E2FF] p-12 text-center shadow-xs space-y-4 max-w-2xl mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center mx-auto text-[#6941F5]">
+        <div className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-12 text-center shadow-xs space-y-4 max-w-2xl mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center mx-auto text-[#5F4A8B]">
             <Bookmark size={24} />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+            <h3 className="text-lg font-extrabold text-[#28252D] m-0">
               {savedJobsList.length === 0
                 ? "No saved jobs yet"
                 : "No saved jobs match your filter"}
             </h3>
-            <p className="text-xs text-[#51607A] leading-relaxed max-w-md mx-auto m-0">
+            <p className="text-xs text-[#575163] leading-relaxed max-w-md mx-auto m-0">
               {savedJobsList.length === 0
                 ? "Bookmark interesting job openings while exploring Find Jobs to organize your applications and prepare targeted interviews."
                 : "Try clearing your search query or switching your work mode filter to view all bookmarked roles."}
@@ -243,7 +243,7 @@ export function SavedJobsWorkspace() {
           <div className="pt-2">
             <Link
               href="/jobs"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold shadow-xs transition no-underline"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold shadow-xs transition no-underline"
             >
               <Search size={14} />
               <span>Explore Open Positions</span>
@@ -258,44 +258,44 @@ export function SavedJobsWorkspace() {
             return (
               <div
                 key={job.id}
-                className="bg-white rounded-2xl border border-[#E9E2FF] p-5 sm:p-6 shadow-2xs hover:border-[#6941F5]/40 transition space-y-4"
+                className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-5 sm:p-6 shadow-2xs hover:border-[#5F4A8B]/40 transition space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5]">
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B]">
                         {job.workMode || "On-site"}
                       </span>
 
                       {job.matchScore !== undefined && job.matchScore > 0 && (
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[#10B981]">
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#ECF5F0] border border-[#CBE3D6] text-[#10B981]">
                           {job.matchScore}% Match
                         </span>
                       )}
 
                       {isApplied && (
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-purple-50 border border-purple-200 text-[#6941F5]">
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#E8DFF0] border border-sage-200 text-[#5F4A8B]">
                           Applied
                         </span>
                       )}
 
-                      <span className="text-xs text-[#51607A]">
+                      <span className="text-xs text-[#575163]">
                         Saved {new Date(job.savedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-extrabold text-[#17143F] leading-snug m-0">
+                    <h3 className="text-lg font-extrabold text-[#28252D] leading-snug m-0">
                       {job.title}
                     </h3>
 
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#51607A]">
-                      <div className="flex items-center gap-1.5 font-bold text-[#17143F]">
-                        <Building2 size={14} className="text-[#6941F5]" />
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#575163]">
+                      <div className="flex items-center gap-1.5 font-bold text-[#28252D]">
+                        <Building2 size={14} className="text-[#5F4A8B]" />
                         <span>{job.company}</span>
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        <MapPin size={14} className="text-[#51607A]" />
+                        <MapPin size={14} className="text-[#575163]" />
                         <span>{job.location}</span>
                       </div>
 
@@ -314,14 +314,14 @@ export function SavedJobsWorkspace() {
                       type="button"
                       onClick={() => handleRemove(job.id, job.title)}
                       title="Remove from saved jobs"
-                      className="p-2.5 rounded-xl border border-[#E9E2FF] hover:border-rose-300 hover:bg-rose-50 text-[#51607A] hover:text-rose-600 transition cursor-pointer"
+                      className="p-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#F2D2D2]/50 hover:bg-[#FDF0F0] text-[#575163] hover:text-[#B74747] transition cursor-pointer"
                     >
                       <Trash2 size={15} />
                     </button>
 
                     <Link
                       href={`/interview?role=${encodeURIComponent(job.title)}&company=${encodeURIComponent(job.company)}`}
-                      className="px-3.5 py-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-xs font-bold text-[#6941F5] bg-white transition flex items-center gap-1.5 no-underline"
+                      className="px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#5F4A8B] text-xs font-bold text-[#5F4A8B] bg-[#FFFFFF] transition flex items-center gap-1.5 no-underline"
                     >
                       <Mic size={13} />
                       <span>Prep Interview</span>
@@ -332,9 +332,9 @@ export function SavedJobsWorkspace() {
                         type="button"
                         onClick={() => handleTrackApplication(job)}
                         disabled={trackedJobId === job.id}
-                        className="px-3.5 py-2.5 rounded-xl border border-[#E9E2FF] hover:border-[#6941F5] text-xs font-bold text-[#17143F] bg-[#FAF8FF] hover:bg-white transition flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] hover:border-[#5F4A8B] text-xs font-bold text-[#28252D] bg-[#FFFFFF] hover:bg-[#F7F5F2] transition flex items-center gap-1.5 cursor-pointer"
                       >
-                        <FileCheck2 size={13} className="text-[#6941F5]" />
+                        <FileCheck2 size={13} className="text-[#5F4A8B]" />
                         <span>{trackedJobId === job.id ? "Tracking..." : "Track Application"}</span>
                       </button>
                     )}
@@ -342,7 +342,7 @@ export function SavedJobsWorkspace() {
                     <button
                       type="button"
                       onClick={() => handleApplyClick(job)}
-                      className="px-4 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <span>Apply Now</span>
                       <ExternalLink size={13} />
@@ -352,14 +352,14 @@ export function SavedJobsWorkspace() {
 
                 {/* Matched Skills Chips */}
                 {job.matchedSkills && job.matchedSkills.length > 0 && (
-                  <div className="pt-2 border-t border-[#E9E2FF] flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-semibold text-[#51607A] mr-1">
+                  <div className="pt-2 border-t border-[#E6E1EC] flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-[#575163] mr-1">
                       Matched Skills:
                     </span>
                     {job.matchedSkills.slice(0, 5).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-md bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-semibold text-[#17143F]"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-semibold text-[#28252D]"
                       >
                         {skill}
                       </span>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -133,22 +133,22 @@ export function ProfileMenu({
         aria-label="User profile menu"
         className={`flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-[8px] transition-all duration-150 cursor-pointer outline-none border shadow-2xs group ${
           isOpen
-            ? "bg-[#6941F5] text-[#FFFCF7] border-[#6941F5] shadow-sm"
-            : "bg-[#FFFCF7] hover:bg-[#EEE9E0] text-[#1B1535] hover:text-[#6941F5] border-[#E7E3F5] hover:border-[#E7E3F5]"
+            ? "bg-[#5F4A8B] text-white border-[#49376F] shadow-sm"
+            : "bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#28252D] hover:text-[#FFFFFF] border-[#E6E1EC] hover:border-[#E6E1EC]"
         }`}
       >
         {photoURL ? (
           <img
             src={photoURL}
             alt={displayName}
-            className="w-7 h-7 rounded-full object-cover ring-1 ring-[#E7E3F5]"
+            className="w-7 h-7 rounded-full object-cover ring-1 ring-[#E6E1EC]"
           />
         ) : (
           <div
             className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold tracking-tight ring-1 transition-colors ${
               isOpen
-                ? "bg-white/20 text-[#FFFCF7] ring-white/30"
-                : "bg-[#FAF8FF] text-[#6B6585] ring-[#E7E3F5] group-hover:bg-[#EEE9E0]"
+                ? "bg-white/15 text-[#28252D] ring-white/25"
+                : "bg-[#E8DFF0] text-[#5F4A8B] ring-[#E6E1EC] group-hover:bg-[#E6E1EC]"
             }`}
           >
             {initials}
@@ -163,7 +163,7 @@ export function ProfileMenu({
           size={13}
           strokeWidth={2.2}
           className={`transition-transform duration-200 shrink-0 ${
-            isOpen ? "rotate-180 text-[#FFFCF7]" : "text-[#6B6585] group-hover:text-[#6941F5]"
+            isOpen ? "rotate-180 text-[#28252D]" : "text-[#7E778B] group-hover:text-[#5F4A8B]"
           }`}
           aria-hidden="true"
         />
@@ -184,54 +184,54 @@ export function ProfileMenu({
         }}
       >
         <div className="hx-profile-card select-none">
-          {/* 1. Geometric Faceted Cover Header with Hyrevix Luxury Editorial Palette */}
+          {/* 1. Geometric Faceted Cover Header with Hirevix. Luxury Editorial Palette */}
           <div className="hx-profile-card__img">
             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="hx-prof-grad" gradientUnits="userSpaceOnUse" x1="0" x2="100%" y1="0" y2="100%">
-                  <stop offset="0%" stopColor="#EEE9E0" />
-                  <stop offset="35%" stopColor="#FAF8FF" />
-                  <stop offset="70%" stopColor="#E7E3F5" />
-                  <stop offset="100%" stopColor="#102844" />
+                  <stop offset="0%" stopColor="#E8DFF0" />
+                  <stop offset="35%" stopColor="#FFFFFF" />
+                  <stop offset="70%" stopColor="#E6E1EC" />
+                  <stop offset="100%" stopColor="#5F4A8B" />
                 </linearGradient>
                 <pattern patternUnits="userSpaceOnUse" id="hx-prof-pattern" width="300" height="250" x="0" y="0" viewBox="0 0 1080 900">
-                  <g fillOpacity="0.35">
-                    <polygon fill="#102844" points="90 150 0 300 180 300" />
-                    <polygon fill="#6B6585" points="90 150 180 0 0 0" />
-                    <polygon fill="#E7E3F5" points="270 150 360 0 180 0" />
-                    <polygon fill="#B39A72" points="450 150 360 300 540 300" />
-                    <polygon fill="#1B1535" points="450 150 540 0 360 0" />
-                    <polygon fill="#0B1D33" points="630 150 540 300 720 300" />
-                    <polygon fill="#E7E3F5" points="630 150 720 0 540 0" />
-                    <polygon fill="#102844" points="810 150 720 300 900 300" />
-                    <polygon fill="#FFFCF7" points="810 150 900 0 720 0" />
-                    <polygon fill="#FAF8FF" points="990 150 900 300 1080 300" />
-                    <polygon fill="#102844" points="990 150 1080 0 900 0" />
-                    <polygon fill="#E7E3F5" points="90 450 0 600 180 600" />
-                    <polygon fill="#1B1535" points="90 450 180 300 0 300" />
-                    <polygon fill="#0B1D33" points="270 450 180 600 360 600" />
-                    <polygon fill="#E7E3F5" points="270 450 360 300 180 300" />
-                    <polygon fill="#EEE9E0" points="450 450 360 600 540 600" />
-                    <polygon fill="#6B6585" points="450 450 540 300 360 300" />
-                    <polygon fill="#102844" points="630 450 540 600 720 600" />
-                    <polygon fill="#FFFCF7" points="630 450 720 300 540 300" />
-                    <polygon fill="#0B1D33" points="810 450 720 600 900 600" />
-                    <polygon fill="#E7E3F5" points="810 450 900 300 720 300" />
-                    <polygon fill="#E7E3F5" points="990 450 900 600 1080 600" />
-                    <polygon fill="#102844" points="990 450 1080 300 900 300" />
-                    <polygon fill="#B39A72" points="90 750 0 900 180 900" />
-                    <polygon fill="#1B1535" points="270 750 180 900 360 900" />
-                    <polygon fill="#FAF8FF" points="270 750 360 600 180 600" />
-                    <polygon fill="#6B6585" points="450 750 540 600 360 600" />
-                    <polygon fill="#102844" points="630 750 540 900 720 900" />
-                    <polygon fill="#0B1D33" points="630 750 720 600 540 600" />
-                    <polygon fill="#E7E3F5" points="810 750 720 900 900 900" />
-                    <polygon fill="#1B1535" points="810 750 900 600 720 600" />
-                    <polygon fill="#102844" points="990 750 900 900 1080 900" />
-                    <polygon fill="#6B6585" points="180 0 90 150 270 150" />
-                    <polygon fill="#102844" points="360 0 270 150 450 150" />
-                    <polygon fill="#FFFCF7" points="540 0 450 150 630 150" />
-                    <polygon fill="#B39A72" points="900 0 810 150 990 150" />
+                  <g fillOpacity="0.4">
+                    <polygon fill="#FFFFFF" points="90 150 0 300 180 300" />
+                    <polygon fill="#E6E1EC" points="90 150 180 0 0 0" />
+                    <polygon fill="#FFFFFF" points="270 150 360 0 180 0" />
+                    <polygon fill="#5F4A8B" points="450 150 360 300 540 300" />
+                    <polygon fill="#FFFFFF" points="450 150 540 0 360 0" />
+                    <polygon fill="#E8DFF0" points="630 150 540 300 720 300" />
+                    <polygon fill="#E6E1EC" points="630 150 720 0 540 0" />
+                    <polygon fill="#FFFFFF" points="810 150 720 300 900 300" />
+                    <polygon fill="#E6E1EC" points="810 150 900 0 720 0" />
+                    <polygon fill="#FFFFFF" points="990 150 900 300 1080 300" />
+                    <polygon fill="#FFFFFF" points="990 150 1080 0 900 0" />
+                    <polygon fill="#E8DFF0" points="90 450 0 600 180 600" />
+                    <polygon fill="#FFFFFF" points="90 450 180 300 0 300" />
+                    <polygon fill="#E6E1EC" points="270 450 180 600 360 600" />
+                    <polygon fill="#FFFFFF" points="270 450 360 300 180 300" />
+                    <polygon fill="#E6E1EC" points="450 450 360 600 540 600" />
+                    <polygon fill="#5F4A8B" points="450 450 540 300 360 300" />
+                    <polygon fill="#FFFFFF" points="630 450 540 600 720 600" />
+                    <polygon fill="#E8DFF0" points="630 450 720 300 540 300" />
+                    <polygon fill="#E6E1EC" points="810 450 720 600 900 600" />
+                    <polygon fill="#FFFFFF" points="810 450 900 300 720 300" />
+                    <polygon fill="#E6E1EC" points="990 450 900 600 1080 600" />
+                    <polygon fill="#FFFFFF" points="990 450 1080 300 900 300" />
+                    <polygon fill="#5F4A8B" points="90 750 0 900 180 900" />
+                    <polygon fill="#FFFFFF" points="270 750 180 900 360 900" />
+                    <polygon fill="#E8DFF0" points="270 750 360 600 180 600" />
+                    <polygon fill="#E6E1EC" points="450 750 540 600 360 600" />
+                    <polygon fill="#FFFFFF" points="630 750 540 900 720 900" />
+                    <polygon fill="#E6E1EC" points="630 750 720 600 540 600" />
+                    <polygon fill="#FFFFFF" points="810 750 720 900 900 900" />
+                    <polygon fill="#FFFFFF" points="810 750 900 600 720 600" />
+                    <polygon fill="#FFFFFF" points="990 750 900 900 1080 900" />
+                    <polygon fill="#E6E1EC" points="180 0 90 150 270 150" />
+                    <polygon fill="#FFFFFF" points="360 0 270 150 450 150" />
+                    <polygon fill="#E8DFF0" points="540 0 450 150 630 150" />
+                    <polygon fill="#5F4A8B" points="900 0 810 150 990 150" />
                   </g>
                 </pattern>
               </defs>
@@ -241,7 +241,7 @@ export function ProfileMenu({
 
             <div className="hx-profile-card__badge">
               <div className="hx-profile-card__badge-dot" />
-              <span>{userRole === "admin" ? "Admin" : userRole === "organization" ? "Org Partner" : "Member Account"}</span>
+              <span>{userRole === "admin" ? "Admin" : "Member Account"}</span>
             </div>
           </div>
 
@@ -250,7 +250,7 @@ export function ProfileMenu({
             {photoURL ? (
               <img src={photoURL} alt={displayName} className="w-[78px] h-[78px] rounded-full object-cover" />
             ) : (
-              <div className="w-[78px] h-[78px] rounded-full bg-[#EEE9E0] flex items-center justify-center text-[#17143F] text-2xl font-bold tracking-tight">
+              <div className="w-[78px] h-[78px] rounded-full bg-[#E8DFF0] border border-[#E6E1EC] flex items-center justify-center text-[#28252D] text-2xl font-bold tracking-tight">
                 {initials}
               </div>
             )}
@@ -273,15 +273,15 @@ export function ProfileMenu({
           <div className="hx-profile-card__stats">
             <div>
               <div className="hx-profile-card__stat-label">ATS Score</div>
-              <div className="hx-profile-card__stat-val text-[#17143F]">{realAtsScore}</div>
+              <div className="hx-profile-card__stat-val text-[#28252D]">{realAtsScore}</div>
             </div>
-            <div className="border-x border-[#E7E3F5]">
+            <div className="border-x border-[#E6E1EC]">
               <div className="hx-profile-card__stat-label">Readiness</div>
-              <div className="hx-profile-card__stat-val text-[#16A34A]">{resolvedReadiness}</div>
+              <div className="hx-profile-card__stat-val text-[#287A55]">{resolvedReadiness}</div>
             </div>
             <div>
               <div className="hx-profile-card__stat-label">Saved Jobs</div>
-              <div className="hx-profile-card__stat-val text-[#1B1535]">{savedJobsCount}</div>
+              <div className="hx-profile-card__stat-val text-[#28252D]">{savedJobsCount}</div>
             </div>
           </div>
 

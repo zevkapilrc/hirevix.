@@ -27,18 +27,18 @@ export function GlassChip({
     <div
       className={cn(
         "inline-flex items-center gap-2.5 px-3.5 py-2 rounded-[14px]",
-        "bg-[#FFFFFF] border border-slate-200 backdrop-blur-[12px]",
+        "bg-[#FFFFFF] border border-[#E6E1EC] backdrop-blur-[12px]",
         "shadow-[0_4px_16px_rgba(48, 37, 42,0.06)] select-none transition-transform hover:scale-105",
         floatClass,
         className
       )}
     >
       {/* Icon Tile: Soft Plum Tint Surface */}
-      <div className="w-7 h-7 rounded-[9px] bg-navy-50 text-[#17143F] border border-slate-200 flex items-center justify-center shrink-0 shadow-xs">
+      <div className="w-7 h-7 rounded-[9px] bg-navy-50 text-[#28252D] border border-[#E6E1EC] flex items-center justify-center shrink-0 shadow-xs">
         {icon}
       </div>
 
-      {/* Label: Main Content Ink #102844 */}
+      {/* Label: Main Content Ink #000000 */}
       <span className="font-ui text-sm font-semibold text-navy-900 tracking-tight whitespace-nowrap">
         {label}
       </span>

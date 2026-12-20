@@ -16,7 +16,6 @@ from pydantic import BaseModel, Field
 from typing import Optional, Dict, Any
 from ..services.otp_service import generate_otp, send_email_otp, send_sms_otp
 from ..core.admin_auth import is_admin_email_authorized
-from ..models.organization import Organization
 
 router = APIRouter()
 
@@ -34,7 +33,6 @@ async def detect_account(payload: AccountDetectRequest, db: Session = Depends(ge
     """
     Intelligently detect account tier and routing path prior to password prompt:
     - ADMIN: Identified by whitelisted admin email or admin role
-    - ENTERPRISE: Corporate domain mapping to an Organization or educational institution
     - USER: Standard candidate account
     """
     email_clean = payload.email.strip().lower()
@@ -48,33 +46,7 @@ async def detect_account(payload: AccountDetectRequest, db: Session = Depends(ge
             "redirect_route": "/resume/analyze",
         }
 
-    domain = email_clean.split("@")[1]
-    is_admin = is_admin_email_authorized(email_clean)
-
-    # Check for enterprise organization
-    free_domains = {
-        "gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com",
-        "aol.com", "mail.com", "zoho.com", "proton.me", "protonmail.com"
-    }
-
-    org = None
-    try:
-        org_record = db.query(Organization).filter_by(domain=domain).first()
-        if org_record:
-            org = {
-                "name": org_record.name,
-                "slug": org_record.slug,
-                "domain": org_record.domain,
-                "tier": org_record.subscription_tier,
-                "type": org_record.type,
-            }
-    except Exception:
-        pass
-
-    is_enterprise_domain = domain not in free_domains and (org is not None or domain.endswith(".edu") or domain.endswith(".ac.in"))
-
-    # If recognized admin, prioritize admin routing
-    if is_admin:
+    if is_admin_email_authorized(email_clean):
         return {
             "account_type": "ADMIN",
             "is_admin": True,
@@ -82,21 +54,6 @@ async def detect_account(payload: AccountDetectRequest, db: Session = Depends(ge
             "organization": None,
             "suggested_auth": "ADMIN_PASSWORD",
             "redirect_route": "/admin",
-        }
-
-    if org or is_enterprise_domain:
-        org_name = org["name"] if org else domain.split(".")[0].title() + " Enterprise"
-        return {
-            "account_type": "ENTERPRISE",
-            "is_admin": False,
-            "sso_required": True,
-            "organization": {
-                "name": org_name,
-                "domain": domain,
-                "sso_provider": "Microsoft Entra ID / Google Workspace",
-            },
-            "suggested_auth": "SSO",
-            "redirect_route": "/institution",
         }
 
     return {
@@ -132,6 +89,23 @@ async def register(payload: schemas.RegisterRequest, db: Session = Depends(get_d
     db.add(user)
     db.commit()
     db.refresh(user)
+
+    try:
+        from ..services.email_service import EmailService
+        EmailService.send_template_email_async(
+            to_email=user.email,
+            template_name="welcome",
+            context={"name": user.name or user.email.split("@")[0]},
+            email_type="WELCOME",
+            category="AUTH",
+            user_id=str(user.id),
+            idempotency_key=f"welcome:{user.id}",
+            related_entity_type="user",
+            related_entity_id=str(user.id),
+        )
+    except Exception:
+        pass
+
     return user
 
 

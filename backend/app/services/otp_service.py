@@ -2,7 +2,7 @@
 OTP generation and delivery service.
 In development (no SMTP/Twilio configured), OTP codes are printed to the console.
 """
-import random
+import secrets
 import string
 import logging
 
@@ -12,31 +12,43 @@ logger = logging.getLogger(__name__)
 
 
 def generate_otp(length: int = 6) -> str:
-    """Generate a numeric OTP of the given length."""
-    return "".join(random.choices(string.digits, k=length))
+    """Generate a cryptographically secure numeric OTP of the given length."""
+    return "".join(str(secrets.randbelow(10)) for _ in range(length))
 
 
 async def send_email_otp(email: str, code: str, purpose: str = "login") -> bool:
     """
-    Send OTP via email.
-    Falls back to console-print in development.
+    Send OTP via centralized Resend EmailService.
+    Falls back to console-print in local dev when neither RESEND_API_KEY nor SMTP is configured.
     """
     settings = get_settings()
-    subject = "CareerIQ – Your OTP Code"
-    body = (
-        f"Your CareerIQ OTP for {purpose} is:\n\n"
-        f"  {code}\n\n"
-        f"This code expires in {settings.otp_expire_minutes} minutes.\n"
-        f"Do not share this code with anyone."
-    )
+    try:
+        from .email_service import EmailService
+
+        result = EmailService.send_template_email(
+            None,
+            to_email=email,
+            template_name="verification",
+            context={
+                "name": email.split("@")[0],
+                "code": code,
+                "purpose": purpose,
+                "expires_in_minutes": settings.otp_expire_minutes,
+            },
+            email_type="OTP_VERIFICATION",
+            category="AUTH",
+            related_entity_type="otp",
+            related_entity_id=email,
+        )
+        if result.get("success"):
+            return True
+    except Exception as exc:
+        logger.warning(f"Resend OTP dispatch fallback triggered: {exc}")
 
     if not settings.smtp_host or not settings.smtp_user:
-        # Development mode – print to console
-        logger.info(f"[DEV] Email OTP for {email}: {code}  (purpose={purpose})")
-        print(f"\n{'='*50}")
-        print(f"  📧  OTP for {email}: {code}  (purpose={purpose})")
-        print(f"{'='*50}\n")
-        return True
+        # Never log plaintext OTP codes or claim delivery when no email provider is configured
+        logger.warning(f"Email OTP delivery unavailable: no RESEND_API_KEY or SMTP configured for {email} (purpose={purpose})")
+        return False
 
     try:
         import aiosmtplib
@@ -46,7 +58,13 @@ async def send_email_otp(email: str, code: str, purpose: str = "login") -> bool:
         msg = MIMEMultipart()
         msg["From"] = settings.smtp_from
         msg["To"] = email
-        msg["Subject"] = subject
+        msg["Subject"] = "Hirevix – Your Verification Code"
+        body = (
+            f"Your Hirevix code for {purpose} is:\n\n"
+            f"  {code}\n\n"
+            f"This code expires in {settings.otp_expire_minutes} minutes.\n"
+            f"Do not share this code with anyone."
+        )
         msg.attach(MIMEText(body, "plain"))
 
         await aiosmtplib.send(
@@ -57,12 +75,10 @@ async def send_email_otp(email: str, code: str, purpose: str = "login") -> bool:
             password=settings.smtp_password,
             start_tls=True,
         )
-        logger.info(f"Email OTP sent to {email}")
+        logger.info(f"Email OTP sent via SMTP to {email}")
         return True
     except Exception as e:
         logger.error(f"Failed to send email OTP to {email}: {e}")
-        # Fallback – print to console so dev can still test
-        print(f"\n[FALLBACK] OTP for {email}: {code}\n")
         return False
 
 

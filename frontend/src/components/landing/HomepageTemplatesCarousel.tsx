@@ -94,29 +94,29 @@ export default function HomepageTemplatesCarousel() {
   };
 
   return (
-    <section className="py-20 lg:py-24 bg-[#FFFFFF] border-b border-slate-200">
+    <section className="py-20 lg:py-24 bg-[#FFFFFF] border-b border-[#E6E1EC]">
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-navy-50 border border-slate-200 text-[#17143F] text-xs font-ui font-semibold uppercase tracking-wider mb-3.5 shadow-2xs">
-            <ShieldCheck size={13} className="text-[#17143F]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-navy-50 border border-[#E6E1EC] text-[#28252D] text-xs font-ui font-semibold uppercase tracking-wider mb-3.5 shadow-2xs">
+            <ShieldCheck size={13} className="text-[#28252D]" />
             <span>Recruiter-Approved Typography</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-tight text-navy-900 leading-[1.08] mb-3">
             Tested across 10,000+{" "}
-            <span className="text-[#17143F] italic">Workday & Taleo scans.</span>
+            <span className="text-[#28252D] italic">Workday & Taleo scans.</span>
           </h2>
 
           {/* Dynamic Personalized Candidate Banner if Logged In */}
           {isPersonalized ? (
-            <div className="mb-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-navy-50 border border-slate-200 text-[#17143F] text-xs font-ui font-bold shadow-2xs animate-in fade-in duration-300">
-              <Sparkles size={13} className="text-[#17143F] animate-pulse" />
+            <div className="mb-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-navy-50 border border-[#E6E1EC] text-[#28252D] text-xs font-ui font-bold shadow-2xs animate-in fade-in duration-300">
+              <Sparkles size={13} className="text-[#28252D] animate-pulse" />
               <span>Live Previews: Rendered with your profile data ({candidateName})</span>
             </div>
           ) : (
-            <p className="font-body text-base sm:text-lg text-[#6B6585] leading-relaxed font-normal max-w-2xl mx-auto">
+            <p className="font-body text-base sm:text-lg text-[#7E778B] leading-relaxed font-normal max-w-2xl mx-auto">
               Every template is mathematically vetted for single-column OCR parsing, standard font encoding, and zero text drops.
             </p>
           )}
@@ -132,8 +132,8 @@ export default function HomepageTemplatesCarousel() {
                   onClick={() => setActiveFilter(chip)}
                   className={`px-3.5 py-1.5 rounded-[8px] text-xs font-ui font-semibold transition-all cursor-pointer border ${
                     isSelected
-                      ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                      : "bg-[#FFFFFF] text-[#6B6585] border-slate-200 hover:border-[#D9CDD6] hover:bg-[#FAF8FF] hover:text-navy-900"
+                      ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                      : "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC] hover:border-[#E6E1EC] hover:bg-[#FFFFFF] hover:text-navy-900"
                   }`}
                 >
                   {chip === "All" ? "All Formats (15+)" : chip}
@@ -149,14 +149,14 @@ export default function HomepageTemplatesCarousel() {
           <div className="flex items-center justify-end gap-2 mb-4">
             <button
               onClick={() => scroll("left")}
-              className="w-9 h-9 rounded-[8px] bg-white hover:bg-[#FAF8FF] border border-slate-200 text-navy-900 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
+              className="w-9 h-9 rounded-[8px] bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] text-navy-900 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
               aria-label="Scroll left"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               onClick={() => scroll("right")}
-              className="w-9 h-9 rounded-[8px] bg-white hover:bg-[#FAF8FF] border border-slate-200 text-navy-900 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
+              className="w-9 h-9 rounded-[8px] bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E6E1EC] text-navy-900 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
               aria-label="Scroll right"
             >
               <ChevronRight size={18} />
@@ -171,21 +171,21 @@ export default function HomepageTemplatesCarousel() {
             {filteredTemplates.map((template) => {
               const categoryBadge =
                 template.category === "Tech"
-                  ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                  ? "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]"
                   : template.category === "Executive"
-                  ? "bg-amber-50 text-amber-800 border-amber-200"
+                  ? "bg-[#FEF8D4] text-[#5F4A8B] border-[#E6E1EC]/35"
                   : template.category === "Fresher"
-                  ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                  : "bg-slate-100 text-slate-700 border-slate-200";
+                  ? "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]"
+                  : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC]";
 
               return (
                 <div
                   key={template.id}
-                  className="w-[280px] sm:w-[320px] shrink-0 snap-start bg-[#FFFFFF] rounded-[12px] border border-slate-200 p-4 flex flex-col justify-between shadow-2xs hover:shadow-sm hover:border-[#6941F5]/40 transition-all text-left group"
+                  className="w-[280px] sm:w-[320px] shrink-0 snap-start bg-[#FFFFFF] rounded-[12px] border border-[#E6E1EC] p-4 flex flex-col justify-between shadow-2xs hover:shadow-sm hover:border-[#5F4A8B]/40 transition-all text-left group"
                 >
                   <div>
                     {/* Visual Preview Frame with Unified Dynamic Thumbnail */}
-                    <div className="relative w-full h-[360px] rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-slate-200 mb-4 flex items-center justify-center group-hover:border-[#6941F5]/30 transition-colors">
+                    <div className="relative w-full h-[360px] rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-[#E6E1EC] mb-4 flex items-center justify-center group-hover:border-[#5F4A8B]/30 transition-colors">
                       <UnifiedTemplateThumbnail
                         templateId={template.id}
                         templateName={template.name}
@@ -212,24 +212,24 @@ export default function HomepageTemplatesCarousel() {
                         <h3 className="text-base font-ui font-bold text-navy-900 m-0">
                           {template.name}
                         </h3>
-                        <span className="text-[10px] font-ui font-semibold px-2 py-0.5 rounded-[4px] border bg-[#FAF8FF] text-[#6B6585] border-slate-200">
+                        <span className="text-[10px] font-ui font-semibold px-2 py-0.5 rounded-[4px] border bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC]">
                           {template.category}
                         </span>
                       </div>
-                      <p className="font-body text-xs text-[#6B6585] leading-relaxed m-0">
+                      <p className="font-body text-xs text-[#7E778B] leading-relaxed m-0">
                         {template.description}
                       </p>
                     </div>
                   </div>
 
                   {/* Footer Link */}
-                  <div className="pt-3 mt-3 border-t border-slate-200 flex items-center justify-between text-xs">
-                    <span className="text-[10px] font-ui text-[#6B6585]">
+                  <div className="pt-3 mt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs">
+                    <span className="text-[10px] font-ui text-[#7E778B]">
                       {template.verifiedBy}
                     </span>
                     <Link
                       href={`/resume/builder?template=${template.id}`}
-                      className="font-ui font-semibold text-[#17143F] hover:text-[#1B1535] flex items-center gap-1 no-underline"
+                      className="font-ui font-semibold text-[#28252D] hover:text-[#28252D] flex items-center gap-1 no-underline"
                     >
                       <span>Edit</span>
                       <ArrowRight size={13} />
@@ -245,7 +245,7 @@ export default function HomepageTemplatesCarousel() {
         <div className="mt-12 text-center">
           <Link
             href="/templates"
-            className="inline-flex items-center gap-2 text-sm font-ui font-semibold text-navy-900 hover:text-[#6941F5] transition-colors no-underline"
+            className="inline-flex items-center gap-2 text-sm font-ui font-semibold text-navy-900 hover:text-[#5F4A8B] transition-colors no-underline"
           >
             <span>Explore all 15+ recruiter-vetted templates</span>
             <ArrowRight size={15} />

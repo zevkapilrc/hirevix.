@@ -22,8 +22,8 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = ""
     OPENAI_API_KEY: str = ""
     
-    # JWT
-    JWT_SECRET: str = os.getenv("JWT_SECRET", "hirevix-dev-only-secret-do-not-use-in-production-min32chars")
+    # JWT (never hardcode fallback secrets)
+    JWT_SECRET: str = os.getenv("JWT_SECRET", "")
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRATION_MINUTES: int = 1440  # 24 hours
     

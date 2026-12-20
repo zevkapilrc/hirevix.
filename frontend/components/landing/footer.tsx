@@ -1,10 +1,10 @@
 import Link from "next/link";
 import {
-  ArrowUpRight01Icon,
-  NewTwitterIcon,
-  GithubIcon,
-  DiscordIcon,
-} from "hugeicons-react";
+  ArrowUpRight,
+  Globe,
+  Code2,
+  MessageCircle,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import LogoIcon from "@/assets/logo-icon";
 
@@ -63,7 +63,7 @@ function SocialLink({ href, icon: Icon }: { href: string; icon: React.ElementTyp
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="flex h-8 w-8 items-center justify-center border border-white/10 bg-white/[0.02] text-white/50 transition-all hover:border-[#8A1F38]/50 hover:text-white hover:bg-[#102844]/20 rounded"
+      className="flex h-8 w-8 items-center justify-center border border-white/10 bg-white/[0.02] text-white/50 transition-all hover:border-[#8A1F38]/50 hover:text-white hover:bg-[#49376F]/20 rounded"
     >
       <Icon className="h-4 w-4" />
     </a>
@@ -94,9 +94,9 @@ export default function Footer() {
 
             <Link
               href="/resume/analyze"
-              className="text-white bg-[#102844] hover:bg-[#8A1F38] inline-flex w-fit items-center justify-center px-8 py-3.5 text-xs font-bold tracking-widest uppercase transition-all active:scale-[0.96] rounded border border-[#8A1F38]/50 shadow-[0_0_15px_rgba(101,0,21,0.5)]"
+              className="text-white bg-[#000000] hover:bg-[#8A1F38] inline-flex w-fit items-center justify-center px-8 py-3.5 text-xs font-bold tracking-widest uppercase transition-all active:scale-[0.96] rounded border border-[#8A1F38]/50 shadow-[0_0_15px_rgba(101,0,21,0.5)]"
             >
-              Analyze Resume <ArrowUpRight01Icon className="ml-2 h-4 w-4" />
+              Analyze Resume <ArrowUpRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
 
@@ -200,9 +200,9 @@ export default function Footer() {
               <span className="opacity-70">{"//"}</span> NETWORK
             </div>
             <div className="flex items-center gap-4">
-              <SocialLink href="https://x.com" icon={NewTwitterIcon} />
-              <SocialLink href="https://github.com" icon={GithubIcon} />
-              <SocialLink href="#" icon={DiscordIcon} />
+              <SocialLink href="https://x.com" icon={Globe} />
+              <SocialLink href="https://github.com" icon={Code2} />
+              <SocialLink href="#" icon={MessageCircle} />
             </div>
           </div>
         </div>

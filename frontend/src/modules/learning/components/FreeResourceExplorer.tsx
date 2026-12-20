@@ -165,25 +165,25 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
       {/* Header & Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-[#0B1535] tracking-tight flex items-center gap-2 m-0">
-            <BookOpen size={20} className="text-[#120D2B]" />
+          <h2 className="text-xl font-bold text-[#28252D] tracking-tight flex items-center gap-2 m-0">
+            <BookOpen size={20} className="text-[#28252D]" />
             <span>Explore Free Learning Resources</span>
           </h2>
-          <p className="text-xs text-[#4A5578] mt-1 m-0">
+          <p className="text-xs text-[#575163] mt-1 m-0">
             Verified official documentation, open courseware from Harvard/MIT, interactive sandboxes, and project repos.
           </p>
         </div>
 
         {/* Sort & Count */}
-        <div className="flex items-center gap-3 self-start md:self-auto text-xs text-[#4A5578]">
-          <span className="font-medium text-[#4A5578]">
-            Showing <strong className="text-[#0B1535]">{filteredResources.length}</strong> of {CURATED_FREE_RESOURCES.length}
+        <div className="flex items-center gap-3 self-start md:self-auto text-xs text-[#575163]">
+          <span className="font-medium text-[#575163]">
+            Showing <strong className="text-[#28252D]">{filteredResources.length}</strong> of {CURATED_FREE_RESOURCES.length}
           </span>
           <div className="relative">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="appearance-none bg-white border border-[#E9E2FF] hover:border-[#E9E2FF] rounded-xl pl-3 pr-8 py-1.5 text-xs font-semibold text-[#0B1535] outline-none cursor-pointer shadow-2xs"
+              className="appearance-none bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#E6E1EC] rounded-xl pl-3 pr-8 py-1.5 text-xs font-semibold text-[#28252D] outline-none cursor-pointer shadow-2xs"
             >
               <option value="recommended">Curated / Relevance</option>
               <option value="verified">Recently Verified</option>
@@ -193,29 +193,29 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
             </select>
             <ArrowUpDown
               size={12}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4A5578] pointer-events-none"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#575163] pointer-events-none"
             />
           </div>
         </div>
       </div>
 
       {/* Filter Control Box */}
-      <div className="bg-white rounded-2xl border border-[#E9E2FF] p-4 sm:p-5 shadow-xs space-y-3.5">
+      <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4 sm:p-5 shadow-xs space-y-3.5">
         {/* Search row inside explorer */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4A5578]" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#575163]" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Filter by keyword, technology, or provider..."
-              className="w-full pl-9 pr-8 py-2 bg-[#F5F7FC] border border-[#E9E2FF] rounded-xl text-xs text-[#0B1535] placeholder:text-[#4A5578] outline-none focus:border-[#120D2B] focus:bg-white"
+              className="w-full pl-9 pr-8 py-2 bg-[#F7F5F2] border border-[#E6E1EC] rounded-xl text-xs text-[#28252D] placeholder:text-[#575163] outline-none focus:border-[#000000] focus:bg-[#FFFFFF]"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4A5578] hover:text-[#0B1535]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#575163] hover:text-[#28252D]"
               >
                 <X size={13} />
               </button>
@@ -225,7 +225,7 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
           {activeFilterCount > 0 && (
             <button
               onClick={handleResetFilters}
-              className="px-3 py-2 rounded-xl border border-[#E9E2FF] hover:bg-[#F5F7FC] text-xs font-semibold text-[#4A5578] hover:text-[#0B1535] transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              className="px-3 py-2 rounded-xl border border-[#E6E1EC] hover:bg-[#F7F5F2] text-xs font-semibold text-[#575163] hover:text-[#28252D] transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
             >
               <RotateCcw size={12} />
               <span>Reset Filters ({activeFilterCount})</span>
@@ -235,7 +235,7 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
 
         {/* Category Filter Row */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-          <span className="font-bold text-[#4A5578] text-[10px] uppercase tracking-wider mr-1 shrink-0">
+          <span className="font-bold text-[#575163] text-[10px] uppercase tracking-wider mr-1 shrink-0">
             Subject:
           </span>
           {categories.map((cat) => (
@@ -244,8 +244,8 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
                 selectedCategory === cat
-                  ? "bg-[#120D2B] text-white border-[#120D2B]"
-                  : "bg-[#F5F7FC] hover:bg-[#F5F7FC] text-[#4A5578] border-[#E9E2FF]"
+                  ? "bg-[#5F4A8B] text-white border-[#000000]"
+                  : "bg-[#F7F5F2] hover:bg-[#F7F5F2] text-[#575163] border-[#E6E1EC]"
               }`}
             >
               {cat === "all" ? "All Subjects" : cat}
@@ -254,8 +254,8 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
         </div>
 
         {/* Skill Filter Row */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs pt-1 border-t border-[#E9E2FF]">
-          <span className="font-bold text-[#4A5578] text-[10px] uppercase tracking-wider mr-1 shrink-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs pt-1 border-t border-[#E6E1EC]">
+          <span className="font-bold text-[#575163] text-[10px] uppercase tracking-wider mr-1 shrink-0">
             Skill:
           </span>
           {skillFilters.map((sk) => (
@@ -264,8 +264,8 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
               onClick={() => setSelectedSkill(sk)}
               className={`px-2.5 py-0.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition cursor-pointer border ${
                 selectedSkill === sk
-                  ? "bg-[#120D2B] text-white border-[#120D2B]"
-                  : "bg-white hover:bg-[#F5F7FC] text-[#4A5578] border-[#E9E2FF]"
+                  ? "bg-[#5F4A8B] text-white border-[#000000]"
+                  : "bg-[#FFFFFF] hover:bg-[#F7F5F2] text-[#575163] border-[#E6E1EC]"
               }`}
             >
               {sk === "all" ? "All Skills" : sk}
@@ -274,10 +274,10 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
         </div>
 
         {/* Format, Difficulty & Access Row */}
-        <div className="pt-2 border-t border-[#E9E2FF] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="pt-2 border-t border-[#E6E1EC] flex flex-wrap items-center justify-between gap-3 text-xs">
           {/* Format Chips */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-bold text-[#4A5578] text-[10px] uppercase tracking-wider mr-1">
+            <span className="font-bold text-[#575163] text-[10px] uppercase tracking-wider mr-1">
               Format:
             </span>
             {typeFilters.map((tp) => (
@@ -286,8 +286,8 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
                 onClick={() => setSelectedType(tp)}
                 className={`px-2.5 py-0.5 rounded-md text-[11px] font-semibold capitalize transition cursor-pointer border ${
                   selectedType === tp
-                    ? "bg-[#120D2B] text-white border-[#120D2B]"
-                    : "bg-white text-[#4A5578] border-[#E9E2FF] hover:bg-[#F5F7FC]"
+                    ? "bg-[#5F4A8B] text-white border-[#000000]"
+                    : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#F7F5F2]"
                 }`}
               >
                 {tp === "all" ? "Any Format" : tp}
@@ -298,7 +298,7 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
           {/* Difficulty & Access Chips */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-[#4A5578] text-[10px] uppercase tracking-wider mr-1">
+              <span className="font-bold text-[#575163] text-[10px] uppercase tracking-wider mr-1">
                 Level:
               </span>
               {difficultyFilters.map((diff) => (
@@ -307,8 +307,8 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
                   onClick={() => setSelectedDifficulty(diff)}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-semibold capitalize transition cursor-pointer border ${
                     selectedDifficulty === diff
-                      ? "bg-[#120D2B] text-white border-[#120D2B]"
-                      : "bg-white text-[#4A5578] border-[#E9E2FF] hover:bg-[#F5F7FC]"
+                      ? "bg-[#5F4A8B] text-white border-[#000000]"
+                      : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#F7F5F2]"
                   }`}
                 >
                   {diff === "all" ? "All Levels" : diff}
@@ -317,7 +317,7 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-[#4A5578] text-[10px] uppercase tracking-wider mr-1">
+              <span className="font-bold text-[#575163] text-[10px] uppercase tracking-wider mr-1">
                 Access:
               </span>
               {accessFilters.map((acc) => (
@@ -326,8 +326,8 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
                   onClick={() => setSelectedAccess(acc)}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-semibold capitalize transition cursor-pointer border ${
                     selectedAccess === acc
-                      ? "bg-[#120D2B] text-white border-[#120D2B]"
-                      : "bg-white text-[#4A5578] border-[#E9E2FF] hover:bg-[#F5F7FC]"
+                      ? "bg-[#5F4A8B] text-white border-[#000000]"
+                      : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:bg-[#F7F5F2]"
                   }`}
                 >
                   {acc === "all"
@@ -362,14 +362,14 @@ export const FreeResourceExplorer: React.FC<FreeResourceExplorerProps> = ({
         ))}
 
         {filteredResources.length === 0 && (
-          <div className="col-span-full p-12 text-center bg-white rounded-2xl border border-[#E9E2FF] space-y-3">
-            <h3 className="text-sm font-bold text-[#0B1535] m-0">No resources match your filters</h3>
-            <p className="text-xs text-[#4A5578] m-0">
+          <div className="col-span-full p-12 text-center bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] space-y-3">
+            <h3 className="text-sm font-bold text-[#28252D] m-0">No resources match your filters</h3>
+            <p className="text-xs text-[#575163] m-0">
               Try adjusting your search keywords, subject category, or access status filters.
             </p>
             <button
               onClick={handleResetFilters}
-              className="px-4 py-2 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-semibold transition cursor-pointer border-none"
+              className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold transition cursor-pointer border-none"
             >
               Reset All Filters
             </button>

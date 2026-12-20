@@ -57,6 +57,7 @@ import {
   CareerProfile,
 } from "@/src/store/useCareerProfileStore";
 import { useResume } from "@/src/context/ResumeContext";
+import { CareerHubNav } from "@/src/components/career/CareerHubNav";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import {
   CAREER_ROLES_CATALOG,
@@ -66,7 +67,6 @@ import {
   chatbotService,
   HelixQueryResponse,
 } from "@/src/lib/services/chatbotService";
-import { DirectionalConnector } from "@/src/components/storytelling/DirectionalConnector";
 
 export interface AdvisoryMessage {
   id: string;
@@ -81,7 +81,15 @@ export interface AdvisoryMessage {
   actionLinks?: Array<{ label: string; href: string }>;
 }
 
-export default function CareerTwinWorkspace() {
+export default function CareerTwinWorkspace({
+  embedded = false,
+  onNavigateTab,
+}: {
+  embedded?: boolean;
+  onNavigateTab?: (
+    tab: "overview" | "explorer" | "roadmap" | "skill-gap" | "twin" | "missions" | "passport"
+  ) => void;
+} = {}) {
   const router = useRouter();
   const profile = useCareerProfileStore((s) => s.profile);
   const setProfile = useCareerProfileStore((s) => s.setProfile);
@@ -611,12 +619,12 @@ export default function CareerTwinWorkspace() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center p-20 space-y-4 bg-white rounded-3xl border border-[#E9E2FF] shadow-xs">
-        <RefreshCw className="w-8 h-8 text-[#6941F5] animate-spin" />
-        <p className="text-sm font-bold text-[#17143F]">
+      <div className="flex flex-col items-center justify-center p-20 space-y-4 bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] shadow-xs">
+        <RefreshCw className="w-8 h-8 text-[#5F4A8B] animate-spin" />
+        <p className="text-sm font-bold text-[#28252D]">
           Evaluating Career Intelligence Profile...
         </p>
-        <span className="text-xs text-[#51607A]">
+        <span className="text-xs text-[#575163]">
           Grounded in verifiable resume achievements and multi-role competency rubrics.
         </span>
       </div>
@@ -632,32 +640,51 @@ export default function CareerTwinWorkspace() {
 
   return (
     <div className="space-y-8 pb-16 text-left max-w-7xl mx-auto font-sans">
-      {/* ── 01. EDITORIAL HEADER & WORKSPACE BANNER ── */}
-      <section className="relative isolate overflow-hidden p-6 sm:p-8 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs">
-        <HomeHeroBackdrop />
+      {!embedded && (
+        <CareerHubNav
+          activeTab="twin"
+          targetRole={selectedRole}
+          readinessScore={twin?.all_targets?.find((t) => t.target_role === selectedRole)?.readiness_score}
+        />
+      )}
+
+      {/* ── 01. EDITORIAL HEADER / COMPACT WORKSPACE BAR ── */}
+      <section className={embedded ? "relative overflow-hidden p-5 sm:p-6 rounded-[22px] bg-white border border-[#E6E1EC] shadow-2xs" : "relative isolate overflow-hidden p-6 sm:p-8 rounded-[24px] bg-surface border border-line shadow-level-1"}>
+        {!embedded && <HomeHeroBackdrop />}
         <div className="relative z-10">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
-              <Compass className="w-3.5 h-3.5" />
-              <span>Career Digital Twin &bull; Intelligence Workspace</span>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-line">
+          {!embedded ? (
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-primary-700 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
+                <Compass className="w-3.5 h-3.5" />
+                <span>Career Digital Twin &bull; Intelligence Workspace</span>
+              </div>
+
+              <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink-950 tracking-tight leading-tight m-0">
+                Understand your professional potential.
+              </h1>
+
+              <p className="font-sans text-xs sm:text-sm text-ink-600 leading-relaxed mt-2 m-0 text-balance">
+                Bring your experience, skills and ambitions together to build a clearer picture of your career direction.
+              </p>
             </div>
-
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#17143F] tracking-tight leading-tight m-0">
-              Understand your professional potential.
-            </h1>
-
-            <p className="font-sans text-xs sm:text-sm text-[#51607A] leading-relaxed mt-2 m-0 text-balance">
-              Bring your experience, skills and ambitions together to build a clearer picture of your career direction.
-            </p>
-          </div>
+          ) : (
+            <div>
+              <div className="type-tech-label font-mono text-[10px] uppercase tracking-[0.1em] text-[#5F4A8B]">
+                Career Digital Twin
+              </div>
+              <h2 className="type-section-heading font-heading text-lg sm:text-xl font-semibold text-[#28252D] m-0 mt-0.5">
+                Multi-target readiness &amp; evidence-grounded capability model
+              </h2>
+            </div>
+          )}
 
           {/* Quick Actions & AI Advisory Trigger */}
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2.5 flex-wrap">
             <button
               type="button"
               onClick={() => setIsAdvisorOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-xs cursor-pointer border border-transparent"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-xs cursor-pointer border border-transparent"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Ask Career Advisor</span>
@@ -665,26 +692,37 @@ export default function CareerTwinWorkspace() {
 
             <Link
               href="/resume/builder"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#17143F] hover:bg-[#FAF8FF] transition shadow-2xs no-underline"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface border border-line text-xs font-bold text-ink-950 hover:bg-subtle transition shadow-2xs no-underline"
             >
-              <Edit3 className="w-3.5 h-3.5 text-[#6941F5]" />
+              <Edit3 className="w-3.5 h-3.5 text-primary-600" />
               <span>Edit in Builder</span>
             </Link>
 
-            <Link
-              href="/career/roadmap"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#17143F] hover:bg-[#FAF8FF] transition shadow-2xs no-underline"
-            >
-              <Target className="w-3.5 h-3.5 text-[#10B981]" />
-              <span>View Roadmap</span>
-            </Link>
+            {onNavigateTab ? (
+              <button
+                type="button"
+                onClick={() => onNavigateTab("roadmap")}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface border border-line text-xs font-bold text-ink-950 hover:bg-subtle transition shadow-2xs cursor-pointer"
+              >
+                <Target className="w-3.5 h-3.5 text-[#5F4A8B]" />
+                <span>View Roadmap</span>
+              </button>
+            ) : (
+              <Link
+                href="/career/roadmap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface border border-line text-xs font-bold text-ink-950 hover:bg-subtle transition shadow-2xs no-underline"
+              >
+                <Target className="w-3.5 h-3.5 text-emerald-600" />
+                <span>View Roadmap</span>
+              </Link>
+            )}
           </div>
         </div>
 
         {/* ── Target Role Switcher & Recalculate Bar ── */}
         <div className="pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-xs font-bold text-[#51607A] uppercase tracking-wider">
+            <span className="text-xs font-bold text-ink-500 uppercase tracking-wider">
               Benchmarked Target:
             </span>
             <div className="flex items-center gap-2 flex-wrap">
@@ -695,16 +733,16 @@ export default function CareerTwinWorkspace() {
                   onClick={() => handleRoleChange(t.target_role)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-2 border ${
                     t.target_role === selectedRole
-                      ? "bg-[#6941F5] border-[#6941F5] text-white shadow-xs"
-                      : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                      ? "bg-primary-600 border-primary-600 text-white shadow-xs"
+                      : "bg-surface border-line text-ink-600 hover:bg-subtle hover:text-ink-950"
                   }`}
                 >
                   <span>{t.target_role}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono ${
+                    className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono tabular-nums ${
                       t.target_role === selectedRole
                         ? "bg-white/20 text-white"
-                        : "bg-[#F0ECFF] text-[#6941F5]"
+                        : "bg-primary-50 text-primary-700"
                     }`}
                   >
                     {t.readiness_score}%
@@ -716,7 +754,7 @@ export default function CareerTwinWorkspace() {
                 <button
                   type="button"
                   onClick={() => setIsAddingRole(true)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-dashed border-[#E7E3F5] bg-white text-xs font-bold text-[#51607A] hover:text-[#6941F5] hover:border-[#6941F5] transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-dashed border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#575163] hover:text-[#5F4A8B] hover:border-[#5F4A8B] transition cursor-pointer"
                 >
                   <Plus size={13} />
                   <span>Add Target</span>
@@ -731,19 +769,19 @@ export default function CareerTwinWorkspace() {
                     value={newRoleInput}
                     onChange={(e) => setNewRoleInput(e.target.value)}
                     placeholder="e.g. AI Systems Engineer"
-                    className="px-3 py-1.5 rounded-xl border border-[#E7E3F5] text-xs font-medium text-[#17143F] bg-white focus:outline-none focus:ring-2 focus:ring-[#6941F5]/20"
+                    className="px-3 py-1.5 rounded-xl border border-[#E6E1EC] text-xs font-medium text-[#28252D] bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20"
                     autoFocus
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9]"
+                    className="px-3 py-1.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F]"
                   >
                     Save
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsAddingRole(false)}
-                    className="px-2 py-1.5 text-xs text-[#51607A] hover:text-[#17143F]"
+                    className="px-2 py-1.5 text-xs text-[#575163] hover:text-[#28252D]"
                   >
                     Cancel
                   </button>
@@ -752,7 +790,7 @@ export default function CareerTwinWorkspace() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-xs text-[#51607A]">
+          <div className="flex items-center gap-3 text-xs text-[#575163]">
             <span className="flex items-center gap-1 font-mono text-[11px]">
               <Clock size={12} />
               <span>
@@ -772,7 +810,7 @@ export default function CareerTwinWorkspace() {
                 fetchTwin(selectedRole);
               }}
               disabled={refreshing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E9E2FF] bg-white hover:bg-[#FAF8FF] text-xs font-bold text-[#17143F] transition cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#F7F5F2] text-xs font-bold text-[#28252D] transition cursor-pointer shadow-2xs"
             >
               <RefreshCw size={12} className={refreshing ? "animate-spin" : ""} />
               <span>Recalculate</span>
@@ -784,77 +822,77 @@ export default function CareerTwinWorkspace() {
 
       {/* ── 02. ONBOARDING & ZERO-DATA STATE (IF EMPTY) ── */}
       {!hasProfileData && (
-        <section className="p-8 rounded-[28px] bg-white border border-[#E9E2FF] shadow-xs text-center space-y-6">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center">
+        <section className="p-8 rounded-[28px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs text-center space-y-6">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center">
             <UserCheck className="w-7 h-7" />
           </div>
           <div className="max-w-xl mx-auto space-y-2">
-            <h2 className="text-xl font-extrabold text-[#17143F]">
+            <h2 className="text-xl font-extrabold text-[#28252D]">
               Start your career profiling workspace
             </h2>
-            <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#575163] leading-relaxed">
               Connect your experience by uploading a resume or building your profile to evaluate multi-target readiness, map skills against industry bars, and discover clear career directions.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto pt-2">
-            <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-left space-y-2 flex flex-col justify-between">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-left space-y-2 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase">
                   Option 01
                 </span>
-                <h4 className="text-sm font-bold text-[#17143F] mt-1">
+                <h4 className="text-sm font-bold text-[#28252D] mt-1">
                   Upload Resume for Extraction
                 </h4>
-                <p className="text-xs text-[#51607A] leading-relaxed">
+                <p className="text-xs text-[#575163] leading-relaxed">
                   Extract work history, technical skills, and project evidence in seconds.
                 </p>
               </div>
               <Link
                 href="/resume/analyze"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6941F5] hover:text-[#5427D9] pt-2 no-underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5F4A8B] hover:text-[#28252D] pt-2 no-underline"
               >
                 <span>Upload Document</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-left space-y-2 flex flex-col justify-between">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-left space-y-2 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase">
                   Option 02
                 </span>
-                <h4 className="text-sm font-bold text-[#17143F] mt-1">
+                <h4 className="text-sm font-bold text-[#28252D] mt-1">
                   Build in Resume Studio
                 </h4>
-                <p className="text-xs text-[#51607A] leading-relaxed">
+                <p className="text-xs text-[#575163] leading-relaxed">
                   Craft an ATS-optimized profile step by step with live preview.
                 </p>
               </div>
               <Link
                 href="/resume/builder"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6941F5] hover:text-[#5427D9] pt-2 no-underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5F4A8B] hover:text-[#28252D] pt-2 no-underline"
               >
                 <span>Open Builder</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-left space-y-2 flex flex-col justify-between">
+            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-left space-y-2 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase">
                   Option 03
                 </span>
-                <h4 className="text-sm font-bold text-[#17143F] mt-1">
+                <h4 className="text-sm font-bold text-[#28252D] mt-1">
                   Explore Target Roles
                 </h4>
-                <p className="text-xs text-[#51607A] leading-relaxed">
+                <p className="text-xs text-[#575163] leading-relaxed">
                   Benchmark qualification standards and salary bands across 8 disciplines.
                 </p>
               </div>
               <Link
                 href="/career/explorer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6941F5] hover:text-[#5427D9] pt-2 no-underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5F4A8B] hover:text-[#28252D] pt-2 no-underline"
               >
                 <span>Browse Roles</span>
                 <ArrowRight size={13} />
@@ -865,35 +903,35 @@ export default function CareerTwinWorkspace() {
       )}
 
       {/* ── 03. PROFILE OVERVIEW & AUTHENTIC INFORMATION ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E9E2FF]">
+      <section className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#E6E1EC]">
           {/* Candidate Profile Details */}
           <div className="flex items-start gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#6941F5] to-[#5427D9] text-white flex items-center justify-center font-extrabold text-2xl shadow-xs shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5F4A8B] to-[#000000] text-white flex items-center justify-center font-extrabold text-2xl shadow-xs shrink-0">
               {candidateIdentity.name.charAt(0)}
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-xl sm:text-2xl font-black text-[#17143F]">
+                <h2 className="text-xl sm:text-2xl font-black text-[#28252D]">
                   {candidateIdentity.name}
                 </h2>
-                <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] border border-[#E9E2FF]">
+                <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] border border-[#E6E1EC]">
                   Verified Profile
                 </span>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-[#51607A]">
+              <p className="text-xs sm:text-sm font-semibold text-[#575163]">
                 {candidateIdentity.title}
               </p>
-              <div className="flex items-center gap-4 text-xs text-[#51607A] flex-wrap pt-1">
+              <div className="flex items-center gap-4 text-xs text-[#575163] flex-wrap pt-1">
                 {candidateIdentity.location && (
                   <span className="flex items-center gap-1">
-                    <MapPin size={12} className="text-[#6941F5]" />
+                    <MapPin size={12} className="text-[#5F4A8B]" />
                     <span>{candidateIdentity.location}</span>
                   </span>
                 )}
                 {candidateIdentity.email && (
                   <span className="flex items-center gap-1">
-                    <Mail size={12} className="text-[#6941F5]" />
+                    <Mail size={12} className="text-[#5F4A8B]" />
                     <span>{candidateIdentity.email}</span>
                   </span>
                 )}
@@ -902,22 +940,22 @@ export default function CareerTwinWorkspace() {
           </div>
 
           {/* Profile Completeness Pill */}
-          <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] min-w-[280px] space-y-2">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] min-w-[280px] space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-[#51607A] uppercase tracking-wider text-[10px]">
+              <span className="font-bold text-[#575163] uppercase tracking-wider text-[10px]">
                 Profile Completeness:
               </span>
-              <span className="font-extrabold font-mono text-[#6941F5] text-sm">
+              <span className="font-extrabold font-mono text-[#5F4A8B] text-sm">
                 {completeness}%
               </span>
             </div>
-            <div className="w-full bg-[#E9E2FF] h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-[#E8DFF0] h-2 rounded-full overflow-hidden">
               <div
-                className="bg-[#6941F5] h-full rounded-full transition-all duration-500"
+                className="bg-[#5F4A8B] h-full rounded-full transition-all duration-500"
                 style={{ width: `${completeness}%` }}
               />
             </div>
-            <p className="text-[11px] text-[#51607A] leading-tight">
+            <p className="text-[11px] text-[#575163] leading-tight">
               {completeness >= 80
                 ? "Thorough profile with experience, skills, and target goals."
                 : "Add work experience or projects in the builder to reach 100%."}
@@ -926,7 +964,7 @@ export default function CareerTwinWorkspace() {
         </div>
 
         {/* Profile Tabs Sub-Navigation */}
-        <div className="flex items-center gap-2 border-b border-[#E9E2FF] pb-3 overflow-x-auto">
+        <div className="flex items-center gap-2 border-b border-[#E6E1EC] pb-3 overflow-x-auto">
           {[
             { id: "overview", label: "Executive Summary", icon: User },
             { id: "experience", label: "Work Experience", icon: Briefcase },
@@ -943,8 +981,8 @@ export default function CareerTwinWorkspace() {
                 onClick={() => setActiveProfileTab(tab.id as any)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 ${
                   active
-                    ? "bg-[#6941F5] text-white shadow-2xs"
-                    : "bg-white text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                    ? "bg-[#5F4A8B] text-white shadow-2xs"
+                    : "bg-[#FFFFFF] text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
                 }`}
               >
                 <Icon size={14} />
@@ -958,34 +996,34 @@ export default function CareerTwinWorkspace() {
         <div className="pt-2">
           {activeProfileTab === "overview" && (
             <div className="space-y-4">
-              <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF]">
-                <h4 className="text-xs font-mono font-bold uppercase text-[#6941F5] tracking-wider mb-2">
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                <h4 className="text-xs font-mono font-bold uppercase text-[#5F4A8B] tracking-wider mb-2">
                   Documented Professional Narrative
                 </h4>
-                <p className="text-xs sm:text-sm text-[#17143F] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#28252D] leading-relaxed">
                   {candidateIdentity.summary}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl border border-[#E9E2FF] bg-white">
-                  <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase block">
+                <div className="p-4 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]">
+                  <span className="text-[10px] font-mono font-bold text-[#575163] uppercase block">
                     Target Discipline
                   </span>
-                  <span className="text-sm font-bold text-[#17143F] mt-1 block">
+                  <span className="text-sm font-bold text-[#28252D] mt-1 block">
                     {skillsBreakdown.activeCatalogRole.category}
                   </span>
                 </div>
-                <div className="p-4 rounded-xl border border-[#E9E2FF] bg-white">
-                  <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase block">
+                <div className="p-4 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]">
+                  <span className="text-[10px] font-mono font-bold text-[#575163] uppercase block">
                     Seniority Level
                   </span>
-                  <span className="text-sm font-bold text-[#17143F] mt-1 block">
+                  <span className="text-sm font-bold text-[#28252D] mt-1 block">
                     {skillsBreakdown.activeCatalogRole.level}
                   </span>
                 </div>
-                <div className="p-4 rounded-xl border border-[#E9E2FF] bg-white">
-                  <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase block">
+                <div className="p-4 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF]">
+                  <span className="text-[10px] font-mono font-bold text-[#575163] uppercase block">
                     Benchmark Compensation
                   </span>
                   <span className="text-sm font-bold text-[#10B981] mt-1 block">
@@ -1002,22 +1040,22 @@ export default function CareerTwinWorkspace() {
                 (profile.experience || []).map((exp, idx) => (
                   <div
                     key={idx}
-                    className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-2"
+                    className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-2"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <h4 className="text-sm font-bold text-[#17143F]">
+                      <h4 className="text-sm font-bold text-[#28252D]">
                         {exp.title} &bull;{" "}
-                        <span className="text-[#6941F5]">{exp.company}</span>
+                        <span className="text-[#5F4A8B]">{exp.company}</span>
                       </h4>
-                      <span className="text-xs font-mono text-[#51607A]">
+                      <span className="text-xs font-mono text-[#575163]">
                         {exp.duration || "Recorded Tenure"}
                       </span>
                     </div>
                     {exp.location && (
-                      <p className="text-xs text-[#51607A]">{exp.location}</p>
+                      <p className="text-xs text-[#575163]">{exp.location}</p>
                     )}
                     {exp.bullets && exp.bullets.length > 0 && (
-                      <ul className="text-xs text-[#17143F] space-y-1 pl-4 list-disc pt-1">
+                      <ul className="text-xs text-[#28252D] space-y-1 pl-4 list-disc pt-1">
                         {exp.bullets.map((b, bIdx) => (
                           <li key={bIdx} className="leading-relaxed">
                             {b}
@@ -1028,13 +1066,13 @@ export default function CareerTwinWorkspace() {
                   </div>
                 ))
               ) : (
-                <div className="p-6 rounded-2xl border border-dashed border-[#E9E2FF] text-center space-y-2">
-                  <p className="text-xs font-semibold text-[#51607A]">
+                <div className="p-6 rounded-2xl border border-dashed border-[#E6E1EC] text-center space-y-2">
+                  <p className="text-xs font-semibold text-[#575163]">
                     No explicit experience entries found in current profile.
                   </p>
                   <Link
                     href="/resume/builder"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
                   >
                     <span>+ Add work experience in Resume Builder</span>
                   </Link>
@@ -1049,34 +1087,34 @@ export default function CareerTwinWorkspace() {
                 (profile.education || []).map((edu, idx) => (
                   <div
                     key={idx}
-                    className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-1"
+                    className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-1"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <h4 className="text-sm font-bold text-[#17143F]">
+                      <h4 className="text-sm font-bold text-[#28252D]">
                         {edu.degree}
                       </h4>
-                      <span className="text-xs font-mono text-[#51607A]">
+                      <span className="text-xs font-mono text-[#575163]">
                         {edu.year || "Recorded"}
                       </span>
                     </div>
-                    <p className="text-xs text-[#51607A]">
+                    <p className="text-xs text-[#575163]">
                       {edu.institution} {edu.field ? `• ${edu.field}` : ""}
                     </p>
                     {edu.gpa && (
-                      <span className="text-[11px] font-mono font-bold text-[#6941F5] block pt-1">
+                      <span className="text-[11px] font-mono font-bold text-[#5F4A8B] block pt-1">
                         Grade / GPA: {edu.gpa}
                       </span>
                     )}
                   </div>
                 ))
               ) : (
-                <div className="p-6 rounded-2xl border border-dashed border-[#E9E2FF] text-center space-y-2">
-                  <p className="text-xs font-semibold text-[#51607A]">
+                <div className="p-6 rounded-2xl border border-dashed border-[#E6E1EC] text-center space-y-2">
+                  <p className="text-xs font-semibold text-[#575163]">
                     No education records loaded.
                   </p>
                   <Link
                     href="/resume/builder"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
                   >
                     <span>+ Add education credentials</span>
                   </Link>
@@ -1091,10 +1129,10 @@ export default function CareerTwinWorkspace() {
                 (profile.projects || []).map((proj, idx) => (
                   <div
                     key={idx}
-                    className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] space-y-2"
+                    className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] space-y-2"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <h4 className="text-sm font-bold text-[#17143F]">
+                      <h4 className="text-sm font-bold text-[#28252D]">
                         {proj.name}
                       </h4>
                       {proj.link && (
@@ -1102,14 +1140,14 @@ export default function CareerTwinWorkspace() {
                           href={proj.link}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs font-mono text-[#6941F5] hover:underline inline-flex items-center gap-1"
+                          className="text-xs font-mono text-[#5F4A8B] hover:underline inline-flex items-center gap-1"
                         >
                           <span>Repository / Demo</span>
                           <ExternalLink size={11} />
                         </a>
                       )}
                     </div>
-                    <p className="text-xs text-[#51607A] leading-relaxed">
+                    <p className="text-xs text-[#575163] leading-relaxed">
                       {proj.description}
                     </p>
                     {proj.techStack && proj.techStack.length > 0 && (
@@ -1117,7 +1155,7 @@ export default function CareerTwinWorkspace() {
                         {proj.techStack.map((t, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[10px] font-mono text-[#17143F]"
+                            className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-mono text-[#28252D]"
                           >
                             {t}
                           </span>
@@ -1127,13 +1165,13 @@ export default function CareerTwinWorkspace() {
                   </div>
                 ))
               ) : (
-                <div className="p-6 rounded-2xl border border-dashed border-[#E9E2FF] text-center space-y-2">
-                  <p className="text-xs font-semibold text-[#51607A]">
+                <div className="p-6 rounded-2xl border border-dashed border-[#E6E1EC] text-center space-y-2">
+                  <p className="text-xs font-semibold text-[#575163]">
                     No project artifacts attached.
                   </p>
                   <Link
                     href="/resume/builder"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:underline"
                   >
                     <span>+ Add projects with code evidence</span>
                   </Link>
@@ -1145,7 +1183,7 @@ export default function CareerTwinWorkspace() {
           {activeProfileTab === "skills" && (
             <div className="space-y-3">
               <div className="flex items-center gap-2 flex-wrap pb-2">
-                <span className="text-xs font-bold text-[#51607A]">
+                <span className="text-xs font-bold text-[#575163]">
                   Total Extracted Skills ({skillsBreakdown.userSupplied.length + skillsBreakdown.documentExtracted.length}):
                 </span>
               </div>
@@ -1158,7 +1196,7 @@ export default function CareerTwinWorkspace() {
                 ).map((skill, sIdx) => (
                   <span
                     key={sIdx}
-                    className="px-3 py-1 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-bold text-[#17143F]"
+                    className="px-3 py-1 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#28252D]"
                   >
                     {skill}
                   </span>
@@ -1172,98 +1210,70 @@ export default function CareerTwinWorkspace() {
       {/* ── 04. READINESS FLOW & TARGET ROLE EVALUATION ── */}
       <section className="space-y-6">
         {/* Visual Relationship Map: Role -> Competencies -> Evidence -> Gaps -> Action */}
-        <div className="bg-white rounded-[24px] border border-[#E9E2FF] p-5 shadow-xs">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="bg-surface rounded-[24px] border border-line p-5 shadow-level-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
             {/* Step 1: Target Role */}
-            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] w-full sm:w-auto flex-1">
-              <div className="w-6 h-6 rounded-lg bg-[#6941F5] text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
+            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-subtle border border-line min-w-0">
+              <div className="w-6 h-6 rounded-lg bg-primary-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
                 01
               </div>
               <div className="min-w-0">
-                <span className="font-bold text-[#17143F] block truncate text-xs">
+                <span className="font-bold text-ink-950 block truncate text-xs">
                   Target Role
                 </span>
-                <span className="text-[10px] text-[#51607A] font-mono block truncate">
+                <span className="text-[10px] text-ink-500 font-mono block truncate">
                   {twin?.target_role || selectedRole}
                 </span>
               </div>
             </div>
 
-            <DirectionalConnector
-              direction="horizontal"
-              variant="subtle"
-              size="sm"
-              className="hidden sm:flex"
-            />
-
             {/* Step 2: Competencies */}
-            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] w-full sm:w-auto flex-1">
-              <div className="w-6 h-6 rounded-lg bg-[#6941F5] text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
+            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-subtle border border-line min-w-0">
+              <div className="w-6 h-6 rounded-lg bg-primary-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
                 02
               </div>
               <div className="min-w-0">
-                <span className="font-bold text-[#17143F] block truncate text-xs">
+                <span className="font-bold text-ink-950 block truncate text-xs">
                   Competencies
                 </span>
-                <span className="text-[10px] text-[#51607A] font-mono block truncate">
+                <span className="text-[10px] text-ink-500 font-mono block truncate">
                   {twin?.competency_breakdown?.length || 8} Benchmarked
                 </span>
               </div>
             </div>
 
-            <DirectionalConnector
-              direction="horizontal"
-              variant="subtle"
-              size="sm"
-              className="hidden sm:flex"
-            />
-
             {/* Step 3: Verified Proof */}
-            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] w-full sm:w-auto flex-1">
-              <div className="w-6 h-6 rounded-lg bg-[#10B981] text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
+            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-subtle border border-line min-w-0">
+              <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
                 03
               </div>
               <div className="min-w-0">
-                <span className="font-bold text-[#17143F] block truncate text-xs">
+                <span className="font-bold text-ink-950 block truncate text-xs">
                   Documented Proof
                 </span>
-                <span className="text-[10px] text-[#51607A] font-mono block truncate">
+                <span className="text-[10px] text-ink-500 font-mono block truncate">
                   {twin?.evidence_count || 3} Artifacts
                 </span>
               </div>
             </div>
 
-            <DirectionalConnector
-              direction="horizontal"
-              variant="subtle"
-              size="sm"
-              className="hidden sm:flex"
-            />
-
             {/* Step 4: Identified Gaps */}
-            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] w-full sm:w-auto flex-1">
+            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-subtle border border-line min-w-0">
               <div className="w-6 h-6 rounded-lg bg-amber-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
                 04
               </div>
               <div className="min-w-0">
-                <span className="font-bold text-[#17143F] block truncate text-xs">
+                <span className="font-bold text-ink-950 block truncate text-xs">
                   Priority Gaps
                 </span>
-                <span className="text-[10px] text-[#51607A] font-mono block truncate">
+                <span className="text-[10px] text-ink-500 font-mono block truncate">
                   {twin?.priority_gaps?.length || 2} Actions Needed
                 </span>
               </div>
             </div>
 
-            <DirectionalConnector
-              direction="horizontal"
-              variant="subtle"
-              size="sm"
-              className="hidden sm:flex"
-            />
-
             {/* Step 5: Next Action */}
-            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 w-full sm:w-auto flex-1">
+            <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6] min-w-0 sm:col-span-2 lg:col-span-1">
               <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
                 05
               </div>
@@ -1271,7 +1281,7 @@ export default function CareerTwinWorkspace() {
                 <span className="font-bold text-emerald-950 block truncate text-xs">
                   Next Action
                 </span>
-                <span className="text-[10px] text-emerald-700 font-mono block truncate">
+                <span className="text-[10px] text-[#287A55] font-mono block truncate">
                   {twin?.next_best_action?.title || "Complete Roadmap Milestone"}
                 </span>
               </div>
@@ -1282,18 +1292,18 @@ export default function CareerTwinWorkspace() {
         {/* Dashboard 3-Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Role Readiness */}
-          <div className="bg-white rounded-[24px] border border-[#E9E2FF] p-6 shadow-xs flex flex-col justify-between">
+          <div className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] p-6 shadow-xs flex flex-col justify-between">
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider">
+                <span className="text-[10px] font-mono font-bold text-[#575163] uppercase tracking-wider">
                   Target Role Readiness
                 </span>
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] bg-[#F0ECFF] px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] bg-[#E8DFF0] px-2 py-0.5 rounded-full">
                   {twin?.rubric_version || "v2.5"}
                 </span>
               </div>
               <div className="flex items-baseline gap-2 pt-2">
-                <span className="text-4xl font-black text-[#17143F] tracking-tight">
+                <span className="text-4xl font-black text-[#28252D] tracking-tight">
                   {twin?.overall_readiness || 78}%
                 </span>
                 <span className="text-xs font-bold text-[#10B981]">
@@ -1303,43 +1313,43 @@ export default function CareerTwinWorkspace() {
             </div>
 
             <div className="pt-4 space-y-2">
-              <div className="w-full bg-[#E9E2FF] h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#E8DFF0] h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#6941F5] h-full rounded-full transition-all duration-500"
+                  className="bg-[#5F4A8B] h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(100, twin?.overall_readiness || 78)}%`,
                   }}
                 />
               </div>
-              <p className="text-[11px] text-[#51607A] leading-relaxed">
+              <p className="text-[11px] text-[#575163] leading-relaxed">
                 Calculated from {twin?.evidence_count || 3} verified experience records and benchmarked requisitions.
               </p>
             </div>
           </div>
 
           {/* Card 2: Recommended Next Action */}
-          <div className="bg-white rounded-[24px] border border-[#E9E2FF] p-6 shadow-xs flex flex-col justify-between border-l-4 border-l-[#6941F5]">
+          <div className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] p-6 shadow-xs flex flex-col justify-between border-l-4 border-l-[#5F4A8B]">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[#6941F5] text-[10px] font-mono font-bold uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 text-[#5F4A8B] text-[10px] font-mono font-bold uppercase tracking-wider">
                 <Target size={13} />
                 <span>Recommended Next Action</span>
               </div>
-              <h4 className="text-sm font-black text-[#17143F] line-clamp-1">
+              <h4 className="text-sm font-black text-[#28252D] line-clamp-1">
                 {twin?.next_best_action?.title || "Complete System Architecture Milestone"}
               </h4>
-              <p className="text-xs text-[#51607A] line-clamp-2 leading-relaxed">
+              <p className="text-xs text-[#575163] line-clamp-2 leading-relaxed">
                 {twin?.next_best_action?.reason || "Addresses highest-weight competency gap for your target role."}
               </p>
             </div>
 
             <div className="pt-4 flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#51607A] flex items-center gap-1 font-mono">
+              <span className="text-[11px] font-semibold text-[#575163] flex items-center gap-1 font-mono">
                 <Clock size={12} />
                 <span>Est. {twin?.next_best_action?.estimated_hours || 4.0} hrs</span>
               </span>
               <Link
                 href={twin?.next_best_action?.destination || "/career/roadmap"}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition no-underline shadow-2xs"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] transition no-underline shadow-2xs"
               >
                 <span>Execute Action</span>
                 <ArrowRight size={12} />
@@ -1348,33 +1358,33 @@ export default function CareerTwinWorkspace() {
           </div>
 
           {/* Card 3: Evidence & Gap Breakdown */}
-          <div className="bg-white rounded-[24px] border border-[#E9E2FF] p-6 shadow-xs flex flex-col justify-between">
+          <div className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] p-6 shadow-xs flex flex-col justify-between">
             <div className="space-y-2">
-              <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider">
+              <span className="text-[10px] font-mono font-bold text-[#575163] uppercase tracking-wider">
                 Evidence & Gaps Summary
               </span>
               <div className="grid grid-cols-3 gap-2 text-center pt-1">
-                <div className="p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
-                  <span className="text-xl font-black text-[#17143F] block font-mono">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                  <span className="text-xl font-black text-[#28252D] block font-mono">
                     {twin?.evidence_count || 3}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#51607A]">
+                  <span className="text-[10px] font-semibold text-[#575163]">
                     Artifacts
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                   <span className="text-xl font-black text-[#10B981] block font-mono">
                     {twin?.competency_breakdown?.filter((c) => c.status === "Strong").length || 4}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#51607A]">
+                  <span className="text-[10px] font-semibold text-[#575163]">
                     Verified
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
+                <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                   <span className="text-xl font-black text-amber-600 block font-mono">
                     {twin?.priority_gaps?.length || 2}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#51607A]">
+                  <span className="text-[10px] font-semibold text-[#575163]">
                     Priority Gaps
                   </span>
                 </div>
@@ -1384,9 +1394,9 @@ export default function CareerTwinWorkspace() {
             <div className="pt-3">
               <Link
                 href="/career-intelligence/passport"
-                className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl border border-[#E9E2FF] bg-white hover:bg-[#FAF8FF] text-xs font-bold text-[#17143F] transition no-underline shadow-2xs"
+                className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] hover:bg-[#F7F5F2] text-xs font-bold text-[#28252D] transition no-underline shadow-2xs"
               >
-                <ShieldCheck size={13} className="text-[#6941F5]" />
+                <ShieldCheck size={13} className="text-[#5F4A8B]" />
                 <span>Manage Proof-of-Skill Passport</span>
               </Link>
             </div>
@@ -1395,24 +1405,24 @@ export default function CareerTwinWorkspace() {
       </section>
 
       {/* ── 05. SKILL & EXPERIENCE INTELLIGENCE (4-TIER TAXONOMY) ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
+      <section className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] font-mono text-[10px] font-bold uppercase mb-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] font-mono text-[10px] font-bold uppercase mb-1">
               <Layers size={11} />
               <span>Evidence-Aware Taxonomy</span>
             </div>
-            <h3 className="text-xl font-black text-[#17143F]">
+            <h3 className="text-xl font-black text-[#28252D]">
               Skill and Experience Intelligence
             </h3>
-            <p className="text-xs text-[#51607A]">
+            <p className="text-xs text-[#575163]">
               Strict distinction between user-supplied skills, document-extracted proofs, target requirements, and development focus areas.
             </p>
           </div>
 
           {/* Zero-Hallucination Policy Pill */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-semibold text-[#51607A]">
-            <Info size={13} className="text-[#6941F5] shrink-0" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-semibold text-[#575163]">
+            <Info size={13} className="text-[#5F4A8B] shrink-0" />
             <span>Never presents inferred skills as verified qualifications.</span>
           </div>
         </div>
@@ -1433,8 +1443,8 @@ export default function CareerTwinWorkspace() {
                 onClick={() => setSkillProvenanceFilter(f.id as any)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
                   skillProvenanceFilter === f.id
-                    ? "bg-[#6941F5] border-[#6941F5] text-white shadow-2xs"
-                    : "bg-white border-[#E9E2FF] text-[#51607A] hover:bg-[#FAF8FF] hover:text-[#17143F]"
+                    ? "bg-[#5F4A8B] border-[#5F4A8B] text-white shadow-2xs"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:bg-[#F7F5F2] hover:text-[#28252D]"
                 }`}
               >
                 {f.label}
@@ -1445,14 +1455,14 @@ export default function CareerTwinWorkspace() {
           <div className="relative w-full sm:w-64">
             <Search
               size={13}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#51607A]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#575163]"
             />
             <input
               type="text"
               value={skillSearchQuery}
               onChange={(e) => setSkillSearchQuery(e.target.value)}
               placeholder="Search skills..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#E9E2FF] text-xs font-medium text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6941F5]/20"
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#E6E1EC] text-xs font-medium text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20"
             />
           </div>
         </div>
@@ -1464,26 +1474,26 @@ export default function CareerTwinWorkspace() {
               key={idx}
               className={`p-4 rounded-2xl border transition-all ${
                 item.provenance === "document"
-                  ? "bg-emerald-50/50 border-emerald-200"
+                  ? "bg-emerald-50/50 border-[#CBE3D6]"
                   : item.provenance === "gap"
-                  ? "bg-amber-50/50 border-amber-200"
-                  : "bg-[#FAF8FF] border-[#E9E2FF]"
+                  ? "bg-amber-50/50 border-[#E6E1EC]/35"
+                  : "bg-[#FFFFFF] border-[#E6E1EC]"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h4 className="text-sm font-bold text-[#17143F]">{item.name}</h4>
-                  <span className="text-[10px] font-mono text-[#51607A] block mt-0.5">
+                  <h4 className="text-sm font-bold text-[#28252D]">{item.name}</h4>
+                  <span className="text-[10px] font-mono text-[#575163] block mt-0.5">
                     {item.sourceLabel}
                   </span>
                 </div>
                 <span
                   className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md shrink-0 ${
                     item.provenance === "document"
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? "bg-[#ECF5F0] text-[#287A55]"
                       : item.provenance === "gap"
-                      ? "bg-amber-100 text-amber-800"
-                      : "bg-[#F0ECFF] text-[#6941F5]"
+                      ? "bg-[#FEF8D4] text-[#5F4A8B]"
+                      : "bg-[#E8DFF0] text-[#5F4A8B]"
                   }`}
                 >
                   {item.status}
@@ -1495,36 +1505,36 @@ export default function CareerTwinWorkspace() {
       </section>
 
       {/* ── 06. COMPETENCY READINESS & EVIDENCE GROUNDING RUBRIC ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] shadow-xs overflow-hidden">
-        <div className="p-6 border-b border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] shadow-xs overflow-hidden">
+        <div className="p-6 border-b border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-black text-[#17143F]">
+            <h3 className="text-lg font-black text-[#28252D]">
               Competency Readiness & Evidence Grounding
             </h3>
-            <p className="text-xs text-[#51607A]">
+            <p className="text-xs text-[#575163]">
               Mapped against inspectable artifacts in your resume and Proof-of-Skill Passport.
             </p>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5] text-[11px] font-mono font-bold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8DFF0] text-[#5F4A8B] text-[11px] font-mono font-bold">
             <Info size={12} />
             <span>Zero Hallucination Rubric</span>
           </div>
         </div>
 
-        <div className="divide-y divide-[#E9E2FF] overflow-x-auto">
+        <div className="divide-y divide-[#E6E1EC] overflow-x-auto">
           {(twin?.competency_breakdown || []).map((comp, idx) => (
             <div
               key={idx}
-              className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#FAF8FF] transition"
+              className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F5F2] transition"
             >
               <div className="space-y-1 md:max-w-md">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-bold text-[#17143F]">{comp.name}</h4>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#FAF8FF] text-[#51607A] font-semibold border border-[#E9E2FF]">
+                  <h4 className="text-sm font-bold text-[#28252D]">{comp.name}</h4>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#FFFFFF] text-[#575163] font-semibold border border-[#E6E1EC]">
                     {comp.category}
                   </span>
                 </div>
-                <p className="text-xs text-[#51607A]">
+                <p className="text-xs text-[#575163]">
                   {comp.confidence_label} &bull; {comp.evidence_count} evidence item(s) attached
                 </p>
               </div>
@@ -1533,14 +1543,14 @@ export default function CareerTwinWorkspace() {
                 {/* Visual Progress */}
                 <div className="w-36 space-y-1">
                   <div className="flex justify-between text-[11px] font-semibold">
-                    <span className="text-[#51607A] font-mono text-[10px]">
+                    <span className="text-[#575163] font-mono text-[10px]">
                       Est: {comp.estimated_level}%
                     </span>
-                    <span className="text-[#17143F] font-mono font-bold text-[10px]">
+                    <span className="text-[#28252D] font-mono font-bold text-[10px]">
                       Req: {comp.required_level}%
                     </span>
                   </div>
-                  <div className="w-full bg-[#E9E2FF] h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-[#E8DFF0] h-1.5 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
                         comp.status === "Strong"
@@ -1560,10 +1570,10 @@ export default function CareerTwinWorkspace() {
                 <span
                   className={`text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
                     comp.status === "Strong"
-                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                      ? "bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]"
                       : comp.status === "Developing"
-                      ? "bg-amber-50 text-amber-700 border border-amber-200"
-                      : "bg-rose-50 text-rose-700 border border-rose-200"
+                      ? "bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35"
+                      : "bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50"
                   }`}
                 >
                   {comp.status}
@@ -1574,7 +1584,7 @@ export default function CareerTwinWorkspace() {
                   href={`/career/roadmap?role=${encodeURIComponent(
                     skillsBreakdown.activeCatalogRole.id
                   )}`}
-                  className="px-3 py-1 text-xs font-bold text-[#6941F5] hover:bg-[#F0ECFF] rounded-lg transition no-underline"
+                  className="px-3 py-1 text-xs font-bold text-[#5F4A8B] hover:bg-[#E8DFF0] rounded-lg transition no-underline"
                 >
                   Milestone
                 </Link>
@@ -1584,8 +1594,8 @@ export default function CareerTwinWorkspace() {
         </div>
 
         {/* Rubric Footer */}
-        <div className="p-4 bg-[#FAF8FF] border-t border-[#E9E2FF] text-[11px] text-[#51607A] flex items-start gap-2">
-          <Info size={14} className="shrink-0 text-[#6941F5] mt-0.5" />
+        <div className="p-4 bg-[#FFFFFF] border-t border-[#E6E1EC] text-[11px] text-[#575163] flex items-start gap-2">
+          <Info size={14} className="shrink-0 text-[#5F4A8B] mt-0.5" />
           <p className="leading-relaxed">
             {twin?.rubric_explanation ||
               "All competency levels are derived deterministically from documented resume achievements and attached projects. No arbitrary scores."}
@@ -1594,19 +1604,19 @@ export default function CareerTwinWorkspace() {
       </section>
 
       {/* ── 07. CAREER DIRECTION & RECOMMENDATIONS ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
+      <section className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6E1EC]">
           <div>
-            <h3 className="text-xl font-black text-[#17143F]">
+            <h3 className="text-xl font-black text-[#28252D]">
               Relevant Career Directions & Related Roles
             </h3>
-            <p className="text-xs text-[#51607A]">
+            <p className="text-xs text-[#575163]">
               Alternative growth paths grounded in your verified technical foundations and market demand.
             </p>
           </div>
           <Link
             href="/career/explorer"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:text-[#5427D9] no-underline"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:text-[#28252D] no-underline"
           >
             <span>Explore All 8 Disciplines</span>
             <ArrowRight size={13} />
@@ -1617,37 +1627,37 @@ export default function CareerTwinWorkspace() {
           {recommendedCareerDirections.map((role) => (
             <div
               key={role.id}
-              className="p-5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex flex-col justify-between space-y-4 hover:border-[#6941F5]/40 transition shadow-2xs"
+              className="p-5 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] flex flex-col justify-between space-y-4 hover:border-[#5F4A8B]/40 transition shadow-2xs"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase">
+                  <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase">
                     {role.category}
                   </span>
-                  <span className="text-[10px] font-mono text-[#51607A]">
+                  <span className="text-[10px] font-mono text-[#575163]">
                     {role.level}
                   </span>
                 </div>
-                <h4 className="text-base font-extrabold text-[#17143F]">
+                <h4 className="text-base font-extrabold text-[#28252D]">
                   {role.title}
                 </h4>
                 <span className="text-xs font-mono font-bold text-[#10B981] block">
                   {role.salaryRange}
                 </span>
-                <p className="text-xs text-[#51607A] leading-relaxed line-clamp-3">
+                <p className="text-xs text-[#575163] leading-relaxed line-clamp-3">
                   {role.description}
                 </p>
 
                 {/* Key matching strengths */}
                 <div className="pt-2">
-                  <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block mb-1">
+                  <span className="text-[10px] font-mono font-bold uppercase text-[#575163] block mb-1">
                     Transferable Skills:
                   </span>
                   <div className="flex items-center gap-1 flex-wrap">
                     {role.requiredTechnicalSkills.slice(0, 3).map((s, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[10px] font-mono text-[#17143F]"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-mono text-[#28252D]"
                       >
                         {s}
                       </span>
@@ -1656,16 +1666,16 @@ export default function CareerTwinWorkspace() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between">
+              <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between">
                 <Link
                   href={`/career/explorer?role=${encodeURIComponent(role.id)}`}
-                  className="text-xs font-bold text-[#51607A] hover:text-[#17143F] no-underline"
+                  className="text-xs font-bold text-[#575163] hover:text-[#28252D] no-underline"
                 >
                   Overview
                 </Link>
                 <Link
                   href={`/career/roadmap?role=${encodeURIComponent(role.id)}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#6941F5] hover:text-[#5427D9] no-underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#5F4A8B] hover:text-[#28252D] no-underline"
                 >
                   <span>View Roadmap</span>
                   <ArrowRight size={12} />
@@ -1677,38 +1687,38 @@ export default function CareerTwinWorkspace() {
       </section>
 
       {/* ── 08. STRUCTURED CAREER INSIGHTS (THE 3 QUESTIONS) ── */}
-      <section className="bg-white rounded-[28px] border border-[#E9E2FF] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="pb-4 border-b border-[#E9E2FF]">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F0ECFF] text-[#6941F5] font-mono text-[10px] font-bold uppercase mb-1">
+      <section className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="pb-4 border-b border-[#E6E1EC]">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] font-mono text-[10px] font-bold uppercase mb-1">
             <Lightbulb size={11} />
             <span>Actionable Strategic Guidance</span>
           </div>
-          <h3 className="text-xl font-black text-[#17143F]">
+          <h3 className="text-xl font-black text-[#28252D]">
             Structured Career Insights
           </h3>
-          <p className="text-xs text-[#51607A]">
+          <p className="text-xs text-[#575163]">
             Every insight answers: What was identified? Why does it matter? What can you do next?
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Insight 1: Architecture & Technical Depth */}
-          <div className="p-6 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex flex-col justify-between space-y-4">
+          <div className="p-6 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div>
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider block">
                   1. What Was Identified?
                 </span>
-                <p className="text-xs sm:text-sm font-bold text-[#17143F] mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm font-bold text-[#28252D] mt-1 leading-relaxed">
                   Strong core foundational stack with proven competency in programming and systems development.
                 </p>
               </div>
 
               <div>
-                <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-[#575163] uppercase tracking-wider block">
                   2. Why Does It Matter?
                 </span>
-                <p className="text-xs text-[#51607A] mt-1 leading-relaxed">
+                <p className="text-xs text-[#575163] mt-1 leading-relaxed">
                   Hiring teams for {selectedRole || "Senior Engineering"} require verifiable evidence of distributed scale and production resilience, not just syntax familiarity.
                 </p>
               </div>
@@ -1717,7 +1727,7 @@ export default function CareerTwinWorkspace() {
                 <span className="text-[10px] font-mono font-bold text-[#10B981] uppercase tracking-wider block">
                   3. What Can You Do Next?
                 </span>
-                <p className="text-xs text-[#17143F] mt-1 leading-relaxed">
+                <p className="text-xs text-[#28252D] mt-1 leading-relaxed">
                   Complete Stage 03 of your {selectedRole || "Target"} Roadmap to publish a distributed messaging or caching repository.
                 </p>
               </div>
@@ -1726,7 +1736,7 @@ export default function CareerTwinWorkspace() {
             <div className="pt-2">
               <Link
                 href="/career/roadmap"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#6941F5] hover:bg-[#F0ECFF] transition no-underline shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#5F4A8B] hover:bg-[#E8DFF0] transition no-underline shadow-2xs"
               >
                 <span>Advance Roadmap</span>
                 <ArrowRight size={13} />
@@ -1735,22 +1745,22 @@ export default function CareerTwinWorkspace() {
           </div>
 
           {/* Insight 2: Verifiable Proof Artifacts */}
-          <div className="p-6 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF] flex flex-col justify-between space-y-4">
+          <div className="p-6 rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF] flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div>
-                <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider block">
                   1. What Was Identified?
                 </span>
-                <p className="text-xs sm:text-sm font-bold text-[#17143F] mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm font-bold text-[#28252D] mt-1 leading-relaxed">
                   Several skills remain marked as &quot;Self-Reported&quot; without direct GitHub or deployment links.
                 </p>
               </div>
 
               <div>
-                <span className="text-[10px] font-mono font-bold text-[#51607A] uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-[#575163] uppercase tracking-wider block">
                   2. Why Does It Matter?
                 </span>
-                <p className="text-xs text-[#51607A] mt-1 leading-relaxed">
+                <p className="text-xs text-[#575163] mt-1 leading-relaxed">
                   Recruiters prioritize candidates with inspectable proof. Candidates with attached code links achieve significantly higher interview conversion rates.
                 </p>
               </div>
@@ -1759,7 +1769,7 @@ export default function CareerTwinWorkspace() {
                 <span className="text-[10px] font-mono font-bold text-[#10B981] uppercase tracking-wider block">
                   3. What Can You Do Next?
                 </span>
-                <p className="text-xs text-[#17143F] mt-1 leading-relaxed">
+                <p className="text-xs text-[#28252D] mt-1 leading-relaxed">
                   Link public repository URLs to your projects in the Resume Builder to elevate skills to &quot;Verified Proof&quot; status.
                 </p>
               </div>
@@ -1768,7 +1778,7 @@ export default function CareerTwinWorkspace() {
             <div className="pt-2">
               <Link
                 href="/resume/builder"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[#E9E2FF] text-xs font-bold text-[#6941F5] hover:bg-[#F0ECFF] transition no-underline shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs font-bold text-[#5F4A8B] hover:bg-[#E8DFF0] transition no-underline shadow-2xs"
               >
                 <span>Add Links in Builder</span>
                 <ArrowRight size={13} />
@@ -1783,23 +1793,23 @@ export default function CareerTwinWorkspace() {
         <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-[#17143F]/40 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#000000]/40  transition-opacity"
             onClick={() => setIsAdvisorOpen(false)}
           />
 
           {/* Drawer Panel */}
-          <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 border-l border-[#E9E2FF]">
+          <div className="relative w-full max-w-lg bg-[#FFFFFF] h-full shadow-2xl flex flex-col z-10 border-l border-[#E6E1EC]">
             {/* Drawer Header */}
-            <div className="p-5 border-b border-[#E9E2FF] flex items-center justify-between bg-[#FAF8FF]">
+            <div className="p-5 border-b border-[#E6E1EC] flex items-center justify-between bg-[#FFFFFF]">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center shadow-xs">
                   <MessageSquare size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-[#17143F]">
+                  <h3 className="text-sm font-extrabold text-[#28252D]">
                     Career Decision Advisor
                   </h3>
-                  <span className="text-[11px] font-mono text-[#51607A]">
+                  <span className="text-[11px] font-mono text-[#575163]">
                     Context grounded in your verified profile
                   </span>
                 </div>
@@ -1807,15 +1817,15 @@ export default function CareerTwinWorkspace() {
               <button
                 type="button"
                 onClick={() => setIsAdvisorOpen(false)}
-                className="p-2 rounded-xl hover:bg-white text-[#51607A] hover:text-[#17143F] transition cursor-pointer"
+                className="p-2 rounded-xl hover:bg-[#F7F5F2] text-[#575163] hover:text-[#28252D] transition cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Contextual Preset Prompt Chips */}
-            <div className="p-4 border-b border-[#E9E2FF] bg-white">
-              <span className="text-[10px] font-mono font-bold uppercase text-[#51607A] block mb-2">
+            <div className="p-4 border-b border-[#E6E1EC] bg-[#FFFFFF]">
+              <span className="text-[10px] font-mono font-bold uppercase text-[#575163] block mb-2">
                 Suggested Contextual Inquiries:
               </span>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -1825,7 +1835,7 @@ export default function CareerTwinWorkspace() {
                     type="button"
                     onClick={() => handleSendAdvisoryQuery(prompt)}
                     disabled={advisorThinking}
-                    className="px-2.5 py-1 rounded-lg bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-medium text-[#17143F] hover:bg-[#F0ECFF] hover:border-[#6941F5] hover:text-[#6941F5] transition text-left cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-medium text-[#28252D] hover:bg-[#E8DFF0] hover:border-[#5F4A8B] hover:text-[#5F4A8B] transition text-left cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -1845,21 +1855,21 @@ export default function CareerTwinWorkspace() {
                   <div
                     className={`p-4 rounded-2xl max-w-[90%] text-xs leading-relaxed space-y-2.5 ${
                       msg.sender === "user"
-                        ? "bg-[#6941F5] text-white rounded-br-xs"
-                        : "bg-[#FAF8FF] border border-[#E9E2FF] text-[#17143F] rounded-bl-xs"
+                        ? "bg-[#5F4A8B] text-white rounded-br-xs"
+                        : "bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] rounded-bl-xs"
                     }`}
                   >
                     <p className="m-0 font-medium">{msg.text}</p>
 
                     {/* 3-Tier Grounded Evidence (Facts, Inferences, Recommendations) */}
                     {msg.evidence && (
-                      <div className="space-y-2 pt-2 border-t border-[#E9E2FF]">
+                      <div className="space-y-2 pt-2 border-t border-[#E6E1EC]">
                         {msg.evidence.facts && msg.evidence.facts.length > 0 && (
                           <div className="space-y-1">
-                            <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-emerald-700 block">
+                            <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#287A55] block">
                               &bull; Verified Profile Evidence (Facts):
                             </span>
-                            <ul className="pl-3 list-disc space-y-0.5 text-[10px] text-[#51607A]">
+                            <ul className="pl-3 list-disc space-y-0.5 text-[10px] text-[#575163]">
                               {msg.evidence.facts.map((fact, fIdx) => (
                                 <li key={fIdx}>{fact}</li>
                               ))}
@@ -1870,10 +1880,10 @@ export default function CareerTwinWorkspace() {
                         {msg.evidence.inferences &&
                           msg.evidence.inferences.length > 0 && (
                             <div className="space-y-1">
-                              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-blue-700 block">
+                              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] block">
                                 &bull; Observed Career Inferences:
                               </span>
-                              <ul className="pl-3 list-disc space-y-0.5 text-[10px] text-[#51607A]">
+                              <ul className="pl-3 list-disc space-y-0.5 text-[10px] text-[#575163]">
                                 {msg.evidence.inferences.map((inf, iIdx) => (
                                   <li key={iIdx}>{inf}</li>
                                 ))}
@@ -1884,10 +1894,10 @@ export default function CareerTwinWorkspace() {
                         {msg.evidence.recommendations &&
                           msg.evidence.recommendations.length > 0 && (
                             <div className="space-y-1">
-                              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#6941F5] block">
+                              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] block">
                                 &bull; Actionable Recommendations:
                               </span>
-                              <ul className="pl-3 list-disc space-y-0.5 text-[10px] text-[#17143F] font-semibold">
+                              <ul className="pl-3 list-disc space-y-0.5 text-[10px] text-[#28252D] font-semibold">
                                 {msg.evidence.recommendations.map((rec, rIdx) => (
                                   <li key={rIdx}>{rec}</li>
                                 ))}
@@ -1899,12 +1909,12 @@ export default function CareerTwinWorkspace() {
 
                     {/* Action Links */}
                     {msg.actionLinks && msg.actionLinks.length > 0 && (
-                      <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-[#E9E2FF]">
+                      <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-[#E6E1EC]">
                         {msg.actionLinks.map((link, lIdx) => (
                           <Link
                             key={lIdx}
                             href={link.href}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E9E2FF] text-[10px] font-bold text-[#6941F5] hover:bg-[#F0ECFF] transition no-underline"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-bold text-[#5F4A8B] hover:bg-[#E8DFF0] transition no-underline"
                           >
                             <span>{link.label}</span>
                             <ArrowRight size={10} />
@@ -1913,15 +1923,15 @@ export default function CareerTwinWorkspace() {
                       </div>
                     )}
                   </div>
-                  <span className="text-[9px] font-mono text-[#51607A] mt-1 px-1">
+                  <span className="text-[9px] font-mono text-[#575163] mt-1 px-1">
                     {msg.timestamp}
                   </span>
                 </div>
               ))}
 
               {advisorThinking && (
-                <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] max-w-[70%] text-xs text-[#51607A]">
-                  <RefreshCw size={13} className="animate-spin text-[#6941F5]" />
+                <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] max-w-[70%] text-xs text-[#575163]">
+                  <RefreshCw size={13} className="animate-spin text-[#5F4A8B]" />
                   <span>Synthesizing profile evidence...</span>
                 </div>
               )}
@@ -1933,7 +1943,7 @@ export default function CareerTwinWorkspace() {
                 e.preventDefault();
                 handleSendAdvisoryQuery(advisorInput);
               }}
-              className="p-4 border-t border-[#E9E2FF] bg-white flex items-center gap-2"
+              className="p-4 border-t border-[#E6E1EC] bg-[#FFFFFF] flex items-center gap-2"
             >
               <input
                 type="text"
@@ -1941,12 +1951,12 @@ export default function CareerTwinWorkspace() {
                 onChange={(e) => setAdvisorInput(e.target.value)}
                 placeholder="Ask about your skills, roles, or gaps..."
                 disabled={advisorThinking}
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-medium text-[#17143F] bg-[#FAF8FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6941F5]/20"
+                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E6E1EC] text-xs font-medium text-[#28252D] bg-[#FFFFFF] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20"
               />
               <button
                 type="submit"
                 disabled={!advisorInput.trim() || advisorThinking}
-                className="p-2.5 rounded-xl bg-[#6941F5] text-white hover:bg-[#5427D9] transition disabled:opacity-40 cursor-pointer"
+                className="p-2.5 rounded-xl bg-[#5F4A8B] text-white hover:bg-[#49376F] transition disabled:opacity-40 cursor-pointer"
               >
                 <Send size={15} />
               </button>

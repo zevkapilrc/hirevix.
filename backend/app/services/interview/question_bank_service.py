@@ -551,11 +551,34 @@ class QuestionBankService:
                 )
             )
 
+        # Fast composite index-backed count + paginated query with short TTL cache
+        import time as _time
+        cache_key = (
+            (query or "").strip().lower(),
+            domain or "",
+            topic or "",
+            subtopic or "",
+            question_type or "",
+            difficulty or "",
+            source or "",
+            verified,
+            page,
+            limit,
+        )
+        now_m = _time.monotonic()
+        cache = getattr(self, "_search_cache", None)
+        if cache is None:
+            cache = {}
+            self._search_cache = cache
+        hit = cache.get(cache_key)
+        if hit and now_m < hit[0]:
+            return hit[1]
+
         total_count = stmt.count()
         offset = max(0, (page - 1) * limit)
         results = stmt.order_by(desc(InterviewQuestion.upvotes), desc(InterviewQuestion.created_at)).offset(offset).limit(limit).all()
 
-        return {
+        payload = {
             "status": "success",
             "total": total_count,
             "page": page,
@@ -563,6 +586,10 @@ class QuestionBankService:
             "has_more": total_count > (page * limit),
             "questions": [q.to_dict() for q in results],
         }
+        if len(cache) > 120:
+            cache.clear()
+        cache[cache_key] = (now_m + 60.0, payload)
+        return payload
 
     def upvote_question(self, db: Session, question_id: str) -> Dict[str, Any]:
         """Community upvoting for quality verification."""
@@ -574,6 +601,8 @@ class QuestionBankService:
         if q.upvotes >= 5 and not q.verified:
             q.verified = True
         db.commit()
+        if hasattr(self, "_search_cache"):
+            self._search_cache.clear()
         return {"success": True, "upvotes": q.upvotes, "verified": q.verified}
 
 

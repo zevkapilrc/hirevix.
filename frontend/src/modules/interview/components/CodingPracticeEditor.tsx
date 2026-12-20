@@ -83,16 +83,16 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
   };
 
   return (
-    <section className="bg-[#FFFCF7] rounded-3xl border border-[#E7E3F5] overflow-hidden shadow-xs">
+    <section className="bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] overflow-hidden shadow-xs">
       
       {/* Top IDE Toolbar */}
-      <div className="bg-[#EEE9E0]/40 border-b border-[#E7E3F5] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#F7F5F2]/40 border-b border-[#E7E3F5] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Code2 size={16} className="text-[#120D2B]" />
-          <h3 className="text-sm font-extrabold text-[#1B1535] truncate">
+          <Code2 size={16} className="text-[#28252D]" />
+          <h3 className="text-sm font-extrabold text-[#575163] truncate">
             {initialProblem.title}
           </h3>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FAF8FF] text-[#16A34A] border border-[#16A34A]/30">
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FFFFFF] text-[#16A34A] border border-[#16A34A]/30">
             {initialProblem.difficulty}
           </span>
         </div>
@@ -102,7 +102,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
-            className="py-1.5 px-3 rounded-xl border border-[#E7E3F5] bg-[#FFFCF7] text-xs font-bold text-[#1B1535] outline-none focus:border-[#120D2B] cursor-pointer"
+            className="py-1.5 px-3 rounded-xl border border-[#E7E3F5] bg-[#FFFFFF] text-xs font-bold text-[#575163] outline-none focus:border-[#28252D] cursor-pointer"
           >
             <option value="Python">Python 3.11</option>
             <option value="TypeScript">TypeScript 5.4</option>
@@ -114,7 +114,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
           <button
             onClick={() => setCode(initialProblem.starterCode || DEFAULT_PROBLEM.starterCode)}
             title="Reset to starter template"
-            className="p-1.5 rounded-lg border border-[#E7E3F5] text-[#6B6585] hover:text-[#1B1535] bg-[#FFFCF7] cursor-pointer transition"
+            className="p-1.5 rounded-lg border border-[#E7E3F5] text-[#7E778B] hover:text-[#575163] bg-[#FFFFFF] cursor-pointer transition"
           >
             <RotateCcw size={13} />
           </button>
@@ -127,32 +127,32 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
         {/* Left Column: Problem Statement & Examples (5 Cols) */}
         <div className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-[#E7E3F5] overflow-y-auto space-y-4 text-xs">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B6585] block mb-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B] block mb-1">
               Problem Description
             </span>
-            <p className="text-[#6B6585] leading-relaxed">
+            <p className="text-[#7E778B] leading-relaxed">
               {initialProblem.description}
             </p>
           </div>
 
           <div className="space-y-3 pt-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B6585] block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B] block">
               Examples
             </span>
             {initialProblem.examples.map((ex, idx) => (
-              <div key={idx} className="bg-[#EEE9E0]/40 p-3 rounded-xl border border-[#E7E3F5] font-mono text-[11px] space-y-1">
-                <div><strong className="text-[#1B1535]">Input: </strong><span className="text-[#6B6585]">{ex.input}</span></div>
-                <div><strong className="text-[#1B1535]">Output: </strong><span className="text-[#16A34A] font-bold">{ex.output}</span></div>
+              <div key={idx} className="bg-[#F7F5F2]/40 p-3 rounded-xl border border-[#E7E3F5] font-mono text-[11px] space-y-1">
+                <div><strong className="text-[#575163]">Input: </strong><span className="text-[#7E778B]">{ex.input}</span></div>
+                <div><strong className="text-[#575163]">Output: </strong><span className="text-[#16A34A] font-bold">{ex.output}</span></div>
                 {ex.explanation && (
-                  <p className="text-[10px] text-[#6B6585] font-sans mt-1">{ex.explanation}</p>
+                  <p className="text-[10px] text-[#7E778B] font-sans mt-1">{ex.explanation}</p>
                 )}
               </div>
             ))}
           </div>
 
-          <div className="pt-2 text-[11px] text-[#6B6585] space-y-1">
-            <span className="font-bold text-[#1B1535] block">Constraints:</span>
-            <ul className="list-disc pl-4 space-y-0.5 text-[#6B6585]">
+          <div className="pt-2 text-[11px] text-[#7E778B] space-y-1">
+            <span className="font-bold text-[#575163] block">Constraints:</span>
+            <ul className="list-disc pl-4 space-y-0.5 text-[#7E778B]">
               <li>2 &lt;= nums.length &lt;= 10^4</li>
               <li>-10^9 &lt;= nums[i] &lt;= 10^9</li>
               <li>Only one valid answer exists.</li>
@@ -161,7 +161,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
         </div>
 
         {/* Right Column: Code Editor & Execution Results (7 Cols) */}
-        <div className="lg:col-span-7 flex flex-col justify-between bg-[#191518] text-slate-100">
+        <div className="lg:col-span-7 flex flex-col justify-between bg-[#191518] text-[#28252D]">
           
           {/* Code Textarea with Line Numbers simulation */}
           <div className="flex-1 p-4 font-mono text-xs">
@@ -180,7 +180,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
                 <button
                   onClick={() => setActiveTab("testcases")}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
-                    activeTab === "testcases" ? "bg-[#120D2B] text-white" : "text-[#6B6585] hover:text-white"
+                    activeTab === "testcases" ? "bg-[#5F4A8B] text-white" : "text-[#7E778B] hover:text-white"
                   }`}
                 >
                   Test Cases
@@ -188,7 +188,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
                 <button
                   onClick={() => setActiveTab("output")}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
-                    activeTab === "output" ? "bg-[#120D2B] text-white" : "text-[#6B6585] hover:text-white"
+                    activeTab === "output" ? "bg-[#5F4A8B] text-white" : "text-[#7E778B] hover:text-white"
                   }`}
                 >
                   Execution Output
@@ -201,7 +201,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
                     <CheckCircle2 size={12} />
                     <span>All Tests Passed</span>
                   </span>
-                  <span className="text-slate-400">Runtime: {testResults.runtimeMs}ms</span>
+                  <span className="text-[#7E778B]">Runtime: {testResults.runtimeMs}ms</span>
                 </div>
               )}
             </div>
@@ -215,8 +215,8 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
                     onClick={() => setActiveCaseIdx(i)}
                     className={`px-3 py-1.5 rounded-lg border text-[11px] cursor-pointer transition ${
                       activeCaseIdx === i
-                        ? "bg-[#120D2B] border-[#0A1F5C] text-white"
-                        : "bg-[#191518] border-[#2d252b] text-[#6B6585]"
+                        ? "bg-[#5F4A8B] border-[#5F4A8B] text-white"
+                        : "bg-[#191518] border-[#2d252b] text-[#7E778B]"
                     }`}
                   >
                     Case {i + 1} {c.passed && "✓"}
@@ -236,7 +236,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
               <button
                 onClick={handleRunCode}
                 disabled={isRunning}
-                className="px-4 py-2 rounded-xl bg-[#282126] hover:bg-[#120D2B] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 border border-[#0A1F5C]"
+                className="px-4 py-2 rounded-xl bg-[#282126] hover:bg-[#5F4A8B] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 border border-[#5F4A8B]"
               >
                 {isRunning ? (
                   <>
@@ -254,7 +254,7 @@ export const CodingPracticeEditor: React.FC<CodingPracticeEditorProps> = ({
               <button
                 onClick={handleRunCode}
                 disabled={isRunning}
-                className="px-5 py-2 rounded-xl bg-[#120D2B] hover:bg-[#0A1F5C] text-white text-xs font-bold transition cursor-pointer shadow-xs disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition cursor-pointer shadow-xs disabled:opacity-50"
               >
                 Submit Solution
               </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
@@ -344,33 +344,32 @@ export function AllToolsWorkspace() {
   }, [selectedCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#F7F5F2] text-[#28252D] flex flex-col font-sans selection:bg-[#E6E1EC] selection:text-[#5F4A8B]">
       {/* Unified Tools Navigation Hub */}
       <ToolsHubNav activeTab="all" />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* ── Editorial Header Banner ── */}
-        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-10 shadow-sm mb-10">
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#E8DFF0] via-[#FFFFFF] to-[#F3EEF8] border border-[#E6E1EC] p-6 sm:p-10 shadow-level-1 mb-10">
           <HomeHeroBackdrop />
           <div className="relative z-10">
           <div className="max-w-3xl space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-              <span>Career Utilities & Micro-Tools Hub</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3EEF8] border border-[#CFC7DC] text-[#5F4A8B] text-xs font-semibold">
+              <span>Career Utilities &amp; Micro-Tools Hub</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#17143F] tracking-tight m-0">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-ink-950 tracking-tight m-0">
               Purpose-Built Career Utilities.
             </h1>
 
-            <p className="text-base text-[#51607A] leading-relaxed m-0">
+            <p className="text-base text-ink-600 leading-relaxed m-0">
               Focused, deterministic tools designed to accelerate your job search, sharpen your professional documents, and measure real technical readiness. Zero synthetic filler.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
                 href="#catalog"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white font-semibold text-xs transition-all shadow-sm cursor-pointer no-underline"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer no-underline"
               >
                 <span>Browse All Utilities ({TOOLS_CATALOG.length})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -378,21 +377,21 @@ export function AllToolsWorkspace() {
 
               <Link
                 href="/resume/analyzer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] font-semibold text-xs transition-all shadow-2xs no-underline"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface hover:bg-subtle text-ink-950 hover:text-primary-600 border border-line font-semibold text-xs transition-all shadow-2xs no-underline"
               >
-                <FileCheck2 className="w-3.5 h-3.5 text-[#6941F5]" />
+                <FileCheck2 className="w-3.5 h-3.5 text-primary-600" />
                 <span>Run 28-Point ATS Diagnostic</span>
               </Link>
             </div>
           </div>
 
           {/* Quick Access Top Bar */}
-          <div className="mt-8 pt-8 border-t border-[#E9E2FF]">
+          <div className="mt-8 pt-8 border-t border-line">
             <div className="flex items-center justify-between mb-3 text-left">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#51607A]">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-500">
                 High-Frequency Career Utilities
               </span>
-              <span className="text-xs text-[#6941F5] font-semibold">
+              <span className="text-xs text-primary-600 font-semibold">
                 Instant Execution · No Signup Required
               </span>
             </div>
@@ -433,18 +432,18 @@ export function AllToolsWorkspace() {
                   <Link
                     key={idx}
                     href={item.href}
-                    className="flex items-center gap-3 p-3.5 rounded-[16px] bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] hover:border-[#6941F5]/40 shadow-2xs hover:shadow-sm transition-all group no-underline"
+                    className="flex items-center gap-3 p-3.5 rounded-[16px] bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 shadow-2xs hover:shadow-sm transition-all group no-underline"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-[#F0ECFF] text-[#6941F5] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-9 h-9 rounded-xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h2 className="text-xs font-bold text-[#17143F] group-hover:text-[#6941F5] transition-colors truncate m-0">
+                        <h2 className="text-xs font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition-colors truncate m-0">
                           {item.title}
                         </h2>
                       </div>
-                      <p className="text-[11px] text-[#51607A] m-0 truncate mt-0.5">
+                      <p className="text-[11px] text-[#575163] m-0 truncate mt-0.5">
                         {item.desc}
                       </p>
                     </div>
@@ -457,10 +456,10 @@ export function AllToolsWorkspace() {
         </section>
 
         {/* ── Search & Filter Controls ── */}
-        <div id="catalog" className="scroll-mt-24 pb-6 border-b border-[#E9E2FF] mb-8">
+        <div id="catalog" className="scroll-mt-24 pb-6 border-b border-[#E6E1EC] mb-8">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FAF8FF] border border-[#E9E2FF] rounded-full">
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FFFFFF] border border-[#E6E1EC] rounded-full">
               {[
                 { id: "all", label: `All Tools (${TOOLS_CATALOG.length})` },
                 { id: "resume", label: "Resume & ATS" },
@@ -475,8 +474,8 @@ export function AllToolsWorkspace() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                     selectedCategory === cat.id
-                      ? "bg-[#6941F5] text-white shadow-xs font-bold"
-                      : "text-[#51607A] hover:text-[#17143F] hover:bg-white"
+                      ? "bg-[#5F4A8B] text-white shadow-xs font-bold"
+                      : "text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2]"
                   }`}
                 >
                   {cat.label}
@@ -488,14 +487,14 @@ export function AllToolsWorkspace() {
             <div className="relative w-full lg:w-72">
               <Search
                 size={14}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#51607A]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#575163]"
               />
               <input
                 type="text"
                 placeholder="Search utilities by keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-9 pl-9 pr-3 rounded-full bg-white border border-[#E9E2FF] text-xs text-[#17143F] placeholder:text-[#51607A] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                className="w-full h-9 pl-9 pr-3 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] placeholder:text-[#575163] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
               />
             </div>
           </div>
@@ -503,10 +502,10 @@ export function AllToolsWorkspace() {
 
         {/* ── Catalog Cards List ── */}
         {filteredTools.length === 0 ? (
-          <div className="text-center py-16 px-4 bg-[#FAF8FF] border border-[#E9E2FF] rounded-[20px]">
-            <Compass className="w-10 h-10 text-[#6941F5] mx-auto mb-3 opacity-60" />
-            <h3 className="text-base font-bold text-[#17143F] mb-1">No matching tools found</h3>
-            <p className="text-xs text-[#51607A] max-w-sm mx-auto mb-4">
+          <div className="text-center py-16 px-4 bg-[#FFFFFF] border border-[#E6E1EC] rounded-[20px]">
+            <Compass className="w-10 h-10 text-[#5F4A8B] mx-auto mb-3 opacity-60" />
+            <h3 className="text-base font-bold text-[#28252D] mb-1">No matching tools found</h3>
+            <p className="text-xs text-[#575163] max-w-sm mx-auto mb-4">
               We couldn&apos;t find any career utilities matching &ldquo;{searchQuery}&rdquo;. Try selecting another category or clear your search term.
             </p>
             <button
@@ -514,7 +513,7 @@ export function AllToolsWorkspace() {
                 setSelectedCategory("all");
                 setSearchQuery("");
               }}
-              className="px-4 py-2 rounded-full bg-[#6941F5] text-white text-xs font-semibold hover:bg-[#5427D9] transition-all cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#5F4A8B] text-white text-xs font-semibold hover:bg-[#49376F] transition-all cursor-pointer"
             >
               Reset Filters
             </button>
@@ -526,41 +525,41 @@ export function AllToolsWorkspace() {
               return (
                 <div
                   key={tool.id}
-                  className="p-5 sm:p-6 rounded-[20px] bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 transition-all shadow-2xs hover:shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 group text-left"
+                  className="p-5 sm:p-6 rounded-[20px] spatial-card-elevated hover:-translate-y-0.5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 group text-left"
                 >
                   {/* Left: Identification & Core Metadata */}
                   <div className="flex items-start gap-4 sm:gap-5 max-w-3xl">
                     <div className="shrink-0 pt-0.5">
-                      <span className="font-mono text-xs font-bold text-[#6941F5] block mb-1.5">
+                      <span className="font-mono text-xs font-bold text-[#5F4A8B] block mb-1.5">
                         {tool.index}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] flex items-center justify-center shadow-2xs group-hover:bg-[#6941F5] group-hover:text-white transition-all">
+                      <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center shadow-2xs group-hover:bg-[#392A59] group-hover:text-white transition-all">
                         <IconComponent size={18} />
                       </div>
                     </div>
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="text-[11px] font-mono text-[#6941F5] uppercase tracking-wider font-semibold">
+                        <span className="text-[11px] font-mono text-[#5F4A8B] uppercase tracking-wider font-semibold">
                           {tool.tag}
                         </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#51607A] font-medium">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] font-medium">
                           {tool.badge}
                         </span>
-                        <span className="text-[11px] text-[#51607A] hidden sm:inline">
+                        <span className="text-[11px] text-[#575163] hidden sm:inline">
                           • {tool.companionIntegration}
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-bold text-[#17143F] group-hover:text-[#6941F5] transition-colors leading-snug m-0">
+                      <h3 className="text-lg font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition-colors leading-snug m-0">
                         {tool.title}
                       </h3>
 
-                      <p className="text-xs text-[#51607A] leading-relaxed mt-1 mb-3">
+                      <p className="text-xs text-[#575163] leading-relaxed mt-1 mb-3">
                         {tool.description}
                       </p>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#51607A]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#575163]">
                         {tool.capabilities.map((cap, cIdx) => (
                           <div key={cIdx} className="flex items-center gap-1.5">
                             <CheckCircle2 size={13} className="text-[#10B981] shrink-0" />
@@ -572,10 +571,10 @@ export function AllToolsWorkspace() {
                   </div>
 
                   {/* Right: Direct Action */}
-                  <div className="shrink-0 w-full lg:w-auto pt-4 lg:pt-0 border-t lg:border-t-0 border-[#E9E2FF]">
+                  <div className="shrink-0 w-full lg:w-auto pt-4 lg:pt-0 border-t lg:border-t-0 border-[#E6E1EC]">
                     <Link
                       href={tool.href}
-                      className="w-full lg:w-auto px-5 py-2.5 rounded-full bg-[#FAF8FF] hover:bg-[#6941F5] text-[#6941F5] hover:text-white border border-[#E9E2FF] hover:border-transparent text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-2xs no-underline"
+                      className="w-full lg:w-auto px-5 py-2.5 rounded-full bg-[#FFFFFF] hover:bg-[#392A59] text-[#5F4A8B] hover:text-white border border-[#E6E1EC] hover:border-transparent text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-2xs no-underline"
                     >
                       <span>{tool.actionLabel}</span>
                       <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
@@ -588,25 +587,25 @@ export function AllToolsWorkspace() {
         )}
 
         {/* ── Editorial Methodology Strip ── */}
-        <section className="mt-14 p-6 sm:p-8 rounded-[20px] bg-[#FAF8FF] border border-[#E9E2FF] w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-left">
+        <section className="mt-14 p-6 sm:p-8 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-left">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-              <span className="text-xs font-mono uppercase text-[#6941F5] font-bold tracking-wider">
+              <span className="text-xs font-mono uppercase text-[#5F4A8B] font-bold tracking-wider">
                 Verifiable Engineering Standards
               </span>
             </div>
-            <h3 className="text-lg font-bold text-[#17143F] m-0">
+            <h3 className="text-lg font-bold text-[#28252D] m-0">
               Deterministic Rubrics over Generative Guesswork
             </h3>
-            <p className="text-xs text-[#51607A] leading-relaxed m-0">
-              Every Hyrevix tool operates with deterministic rules and clear criteria citations. We never hallucinate credentials, never sell candidate data, and build all tools to export clean, standard formats.
+            <p className="text-xs text-[#575163] leading-relaxed m-0">
+              Every Hirevix. tool operates with deterministic rules and clear criteria citations. We never hallucinate credentials, never sell candidate data, and build all tools to export clean, standard formats.
             </p>
           </div>
 
           <Link
             href="/resume/analyzer"
-            className="px-6 py-2.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shrink-0 inline-flex items-center gap-2 shadow-sm transition-all no-underline"
+            className="px-6 py-2.5 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold shrink-0 inline-flex items-center gap-2 shadow-sm transition-all no-underline"
           >
             <span>Scan Resume Free</span>
             <ArrowRight size={14} />

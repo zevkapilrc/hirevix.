@@ -19,7 +19,7 @@ export default function PageLayout({
 }: PageLayoutProps) {
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#FFFFFF] text-[#120D2B] font-ui selection:bg-navy-50 selection:text-[#6941F5] antialiased ${className}`}
+      className={`min-h-screen flex flex-col bg-[#FFFFFF] text-[#28252D] font-ui selection:bg-navy-50 selection:text-[#5F4A8B] antialiased ${className}`}
     >
       {/* ── 01. Canonical Executive Global Navbar ── */}
       <GlobalNavbar />

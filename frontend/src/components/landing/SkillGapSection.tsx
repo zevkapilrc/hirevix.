@@ -47,13 +47,13 @@ export default function SkillGapSection() {
           <div className="lg:col-span-6 bg-[#101010] border border-white/[0.12] rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 text-xs font-mono">
               <span className="text-white font-bold">Current Candidate Profile</span>
-              <span className="text-slate-400">Junior Data Analyst</span>
+              <span className="text-[#7E778B]">Junior Data Analyst</span>
             </div>
 
             <div className="space-y-2.5 font-mono text-xs">
               {SKILL_ITEMS.map((item) => (
                 <div key={item.skill} className="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                  <span className="text-slate-200 font-sans font-semibold">{item.skill}</span>
+                  <span className="text-[#28252D] font-sans font-semibold">{item.skill}</span>
                   <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold border ${item.color}`}>
                     {item.status}
                   </span>
@@ -71,7 +71,7 @@ export default function SkillGapSection() {
                 {LEARNING_SEQUENCE.map((seq) => (
                   <div key={seq.step} className="p-4 rounded-2xl bg-[#101010] border border-white/[0.08] flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <span className="w-7 h-7 rounded-xl bg-[#6941F5] text-white text-xs font-bold font-mono flex items-center justify-center">
+                      <span className="w-7 h-7 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold font-mono flex items-center justify-center">
                         {seq.step}
                       </span>
                       <div>
@@ -79,7 +79,7 @@ export default function SkillGapSection() {
                         <div className="text-xs text-[#B9B2B4] font-mono">{seq.source}</div>
                       </div>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-400 font-bold bg-white/[0.04] px-2.5 py-1 rounded border border-white/[0.08] shrink-0">
+                    <span className="text-[11px] font-mono text-[#7E778B] font-bold bg-white/[0.04] px-2.5 py-1 rounded border border-white/[0.08] shrink-0">
                       {seq.duration}
                     </span>
                   </div>
@@ -90,7 +90,7 @@ export default function SkillGapSection() {
             <div className="pt-2">
               <Link
                 href="/career-path"
-                className="py-3.5 px-7 rounded-full text-xs font-bold text-white bg-[#6941F5] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2 shadow-lg shadow-[#6941F5]/10/30 border border-rose-400/20"
+                className="py-3.5 px-7 rounded-full text-xs font-bold text-white bg-[#5F4A8B] hover:bg-[#961D3B] no-underline inline-flex items-center gap-2 shadow-lg shadow-[#5F4A8B]/10/30 border border-rose-400/20"
               >
                 <span>Build my growth path</span>
                 <ArrowRight size={14} />

@@ -51,7 +51,7 @@ export const InterviewTabsNav: React.FC<InterviewTabsNavProps> = ({
   ];
 
   return (
-    <nav className="bg-white rounded-full border border-[#E9E2FF] p-1.5 shadow-sm overflow-x-auto scrollbar-none">
+    <nav className="bg-[#FFFFFF] rounded-full border border-[#E8DFF0] p-1.5 shadow-sm overflow-x-auto scrollbar-none">
       <div className="flex items-center gap-1 min-w-max">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -62,8 +62,8 @@ export const InterviewTabsNav: React.FC<InterviewTabsNavProps> = ({
               onClick={() => onSelectTab(tab.id)}
               className={`px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
                 isActive
-                  ? "bg-[#6941F5] text-white shadow-sm font-bold"
-                  : "text-[#51607A] hover:text-[#6941F5] hover:bg-[#F0ECFF]"
+                  ? "bg-[#5F4A8B] text-white shadow-sm font-bold"
+                  : "text-[#51607A] hover:text-[#5F4A8B] hover:bg-[#E8DFF0]"
               }`}
             >
               <span>{tab.icon}</span>
@@ -73,7 +73,7 @@ export const InterviewTabsNav: React.FC<InterviewTabsNavProps> = ({
                   className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-medium ${
                     isActive
                       ? "bg-white/20 text-white"
-                      : "bg-[#F0ECFF] text-[#6941F5]"
+                      : "bg-[#E8DFF0] text-[#5F4A8B]"
                   }`}
                 >
                   {tab.badge}

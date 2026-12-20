@@ -56,23 +56,23 @@ export function FixPlanTab({
   return (
     <div className="space-y-6">
       {/* Remediation Impact Calculator Card */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+      <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xs">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-[var(--hx-primary)]" />
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-[#28252D]">
                 Remediation Impact Calculator
               </h3>
             </div>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#7E778B]">
               Implementing these prioritized recommendations can raise your candidate readiness score from{" "}
-              <span className="font-bold text-slate-900">{currentScore}</span> up to{" "}
+              <span className="font-bold text-[#28252D]">{currentScore}</span> up to{" "}
               <span className="font-bold text-emerald-600">{potentialScore} / 100</span>.
             </p>
           </div>
 
-          <div className="flex items-center gap-6 bg-slate-50 px-5 py-3 rounded-xl border border-slate-200 shadow-2xs">
+          <div className="flex items-center gap-6 bg-[#FFFFFF] px-5 py-3 rounded-xl border border-[#E6E1EC] shadow-2xs">
             <div className="text-center">
               <div className="text-xs text-[var(--hx-text-muted)] uppercase tracking-wider font-semibold">
                 Current
@@ -219,7 +219,7 @@ export function FixPlanTab({
                           ? "bg-red-500/10 text-red-500 border border-red-500/20"
                           : item.priority === "medium"
                           ? "bg-amber-500/10 text-amber-500 border border-amber-500/20"
-                          : "bg-slate-500/10 text-slate-400 border border-slate-500/20"
+                          : "bg-slate-500/10 text-[#7E778B] border border-slate-500/20"
                       }`}
                     >
                       {item.priority}

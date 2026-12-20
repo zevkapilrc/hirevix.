@@ -1,4 +1,4 @@
-/**
+﻿/**
  * UNIVERSAL JOB DISCOVERY & RESUME MATCH ENGINE V14.0
  * Generates tailored search parameters, evaluates multi-dimensional match scores,
  * resolves direct employer application URLs, and performs cross-provider deduplication.
@@ -61,7 +61,7 @@ export function matchJobsAgainstResume(
       salary: "$85,000 - $135,000 / yr",
       requiredSkills: domainDef.coreSkills.slice(0, 4),
       preferredSkills: domainDef.coreSkills.slice(4, 6),
-      directApplyUrl: "https://careers.hyrevix.ai/jobs/apply/apex-global",
+      directApplyUrl: "https://careers.hirevix.ai/jobs/apply/apex-global",
       source: "Direct Employer",
     },
     {
@@ -71,7 +71,7 @@ export function matchJobsAgainstResume(
       salary: "$110,000 - $160,000 / yr",
       requiredSkills: domainDef.coreSkills.slice(1, 5),
       preferredSkills: domainDef.coreSkills.slice(5, 7),
-      directApplyUrl: "https://careers.hyrevix.ai/jobs/apply/nexus-corp",
+      directApplyUrl: "https://careers.hirevix.ai/jobs/apply/nexus-corp",
       source: "Direct Employer",
     },
     {
@@ -81,7 +81,7 @@ export function matchJobsAgainstResume(
       salary: "$90,000 - $140,000 / yr",
       requiredSkills: domainDef.coreSkills.slice(0, 3).concat(domainDef.coreSkills.slice(6, 7)),
       preferredSkills: domainDef.coreSkills.slice(3, 5),
-      directApplyUrl: "https://careers.hyrevix.ai/jobs/apply/vanguard-innovations",
+      directApplyUrl: "https://careers.hirevix.ai/jobs/apply/vanguard-innovations",
       source: "Direct Employer",
     },
     {
@@ -91,7 +91,7 @@ export function matchJobsAgainstResume(
       salary: "$75,000 - $115,000 / yr",
       requiredSkills: domainDef.coreSkills.slice(2, 6),
       preferredSkills: domainDef.coreSkills.slice(0, 2),
-      directApplyUrl: "https://careers.hyrevix.ai/jobs/apply/horizon-dynamics",
+      directApplyUrl: "https://careers.hirevix.ai/jobs/apply/horizon-dynamics",
       source: "Direct Employer",
     },
   ];

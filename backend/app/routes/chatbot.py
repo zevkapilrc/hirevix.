@@ -27,7 +27,7 @@ from ..core.entitlements import (
     record_entitlement_consumption,
     resolve_user_from_request,
 )
-from ..database import get_db
+from ..database import SessionLocal, get_db
 from ..models.helix import HelixConversation
 from ..models.user import User
 from ..services.ai.ai_gateway import ai_gateway
@@ -153,9 +153,10 @@ async def helix_stream(
     entitlement = _enforce_or_return_usage(db, user, request)
     ident = _resolve_quota_identifier(user, request)
 
-    conv = None
+    conv_id: Optional[str] = None
     db_history: List[Dict[str, str]] = list(payload.history or [])
-    if user:
+    user_id: Optional[int] = user.id if user and getattr(user, "id", None) else None
+    if user_id is not None:
         ctx = payload.context or {}
         conv = get_or_create_conversation(
             db=db,
@@ -165,32 +166,52 @@ async def helix_stream(
             context_page=str(ctx.get("current_page") or "/"),
             target_role=str(ctx.get("target_role") or "Software Engineer"),
         )
-        if conv and conv.messages:
-            db_history = [{"role": m.role, "content": m.content} for m in conv.messages[-8:]]
+        if conv:
+            conv_id = conv.id
+            if conv.messages:
+                db_history = [{"role": m.role, "content": m.content} for m in conv.messages[-8:]]
+    elif payload.conversation_id:
+        conv_id = payload.conversation_id
+
+    quota_state = entitlement["state"]
+    quota_is_pro = entitlement["is_pro"]
+    quota_limit = entitlement["limit"]
 
     async def event_generator():
         yield f"data: {json.dumps({'type': 'status', 'text': 'Verifying profile context...'})}\n\n"
-        result = await run_helix_query(
-            db=db,
-            user=user,
-            message=payload.message,
-            client_context=payload.context,
-            conversation_history=db_history,
-        )
-        if conv:
-            append_conversation_turns(db, conv, payload.message, result)
+        with SessionLocal() as stream_db:
+            stream_user = (
+                stream_db.query(User).filter(User.id == user_id).first()
+                if user_id is not None
+                else None
+            )
+            stream_conv = (
+                stream_db.query(HelixConversation)
+                .filter(HelixConversation.id == conv_id, HelixConversation.user_id == user_id)
+                .first()
+                if (conv_id and user_id is not None)
+                else None
+            )
+            result = await run_helix_query(
+                db=stream_db,
+                user=stream_user,
+                message=payload.message,
+                client_context=payload.context,
+                conversation_history=db_history,
+            )
+            if stream_conv:
+                append_conversation_turns(stream_db, stream_conv, payload.message, result)
 
-        used_after = record_entitlement_consumption(user, "helix_messages", user_identifier=ident)
-        limit = entitlement["limit"]
-        remaining = 999999 if limit >= 999999 else max(0, limit - used_after)
-        result["conversation_id"] = conv.id if conv else payload.conversation_id
-        result["usage"] = {
-            "state": entitlement["state"],
-            "is_pro": entitlement["is_pro"],
-            "limit": limit,
-            "used": used_after,
-            "remaining": remaining,
-        }
+            used_after = record_entitlement_consumption(None, "helix_messages", user_identifier=ident)
+            remaining = 999999 if quota_limit >= 999999 else max(0, quota_limit - used_after)
+            result["conversation_id"] = conv_id
+            result["usage"] = {
+                "state": quota_state,
+                "is_pro": quota_is_pro,
+                "limit": quota_limit,
+                "used": used_after,
+                "remaining": remaining,
+            }
 
         reply = result.get("reply", "")
         words = reply.split(" ")

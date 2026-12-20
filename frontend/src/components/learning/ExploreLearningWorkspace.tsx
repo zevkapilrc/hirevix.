@@ -37,10 +37,12 @@ import { CAREER_LEARNING_PATHS } from "@/src/modules/learning/data/careerLearnin
 import { CURATED_FREE_RESOURCES } from "@/src/modules/learning/data/curatedFreeResources";
 import { PROJECT_CATALOG } from "@/src/modules/learning/data/projectCatalog";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
+import { useCareerOSStore } from "@/src/store/useCareerOSStore";
 import { LearningResource } from "@/src/modules/learning/types";
 import { useModalScrollLock } from "@/src/modules/builder/hooks/useModalScrollLock";
 import { LearningHubNav } from "./LearningHubNav";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { EcosystemConnectStrip } from "@/src/components/shared/EcosystemConnectStrip";
 import { CoursePlayerModal } from "./CoursePlayerModal";
 import { AssessmentQuizModal } from "./AssessmentQuizModal";
 import { ProjectSubmissionModal } from "./ProjectSubmissionModal";
@@ -132,13 +134,24 @@ const SHELF_FILTERS: { id: ShelfFilter; label: string }[] = [
 
 export function ExploreLearningWorkspace() {
   const profile = useCareerProfileStore((s) => s.profile);
-  const rawRole = profile.targetRoles?.[0] || profile.currentRole;
+  const careerOSContext = useCareerOSStore((s) => s.context);
+  const refreshCareerOS = useCareerOSStore((s) => s.refreshContext);
+
+  const rawRole =
+    careerOSContext?.identity?.target_role ||
+    profile.targetRoles?.[0] ||
+    profile.currentRole;
   const targetRole =
     rawRole && rawRole !== "Candidate" ? rawRole : "AI Systems Engineer";
 
   const {
     activePathId,
+    roadmapStatus,
     setActivePathId,
+    setRoadmapStatus,
+    loggedHours,
+    logLearningHours,
+    hydrateFromBackend,
     enrolledPathIds,
     completedModuleIds,
     toggleCompleteModule,
@@ -148,6 +161,14 @@ export function ExploreLearningWorkspace() {
     toggleSaveResource,
     isResourceSaved,
   } = useLearningStore();
+
+  useEffect(() => {
+    refreshCareerOS().then((ctx) => {
+      if (ctx?.learning_summary) {
+        hydrateFromBackend(ctx.learning_summary);
+      }
+    });
+  }, [refreshCareerOS, hydrateFromBackend]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -196,7 +217,7 @@ export function ExploreLearningWorkspace() {
   // Fetch courses from live API
   useEffect(() => {
     let mounted = true;
-    fetch("/api/learning/courses?limit=100")
+    fetch("/api/learning/courses?limit=200")
       .then((res) => res.json())
       .then((data) => {
         if (mounted && data.success && data.courses) {
@@ -241,10 +262,15 @@ export function ExploreLearningWorkspace() {
     return activePath.steps.slice(0, 4);
   }, [activePath]);
 
-  // Quick switchable career paths (top 4)
+  // Quick switchable career paths prioritizing user's CareerOS recommended path first
   const quickSwitchPaths = useMemo(() => {
-    return CAREER_LEARNING_PATHS.slice(0, 4);
-  }, []);
+    const recId = careerOSContext?.cross_page_loop?.recommended_learning_path_id;
+    if (!recId) return CAREER_LEARNING_PATHS.slice(0, 4);
+    const prioritized = [...CAREER_LEARNING_PATHS].sort((a, b) =>
+      a.id === recId ? -1 : b.id === recId ? 1 : 0
+    );
+    return prioritized.slice(0, 4);
+  }, [careerOSContext?.cross_page_loop?.recommended_learning_path_id]);
 
   // Continue Learning Active Course
   const continueLearningCourse = useMemo(() => {
@@ -320,33 +346,78 @@ export function ExploreLearningWorkspace() {
       {/* ── 01. NAVIGATION HUB ── */}
       <LearningHubNav activeTab="explore" targetRole={targetRole} />
 
-      {/* ── 02. EDITORIAL LEARNING HERO & PERSONAL COCKPIT ── */}
-      <section className="relative isolate z-20 bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 shadow-[0_2px_10px_rgba(22,27,29,0.04)]">
-        <HomeHeroBackdrop mode="mesh" className="rounded-2xl" />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      {/* ── 02. COMPACT LEARNING HEADER & PERSONAL PROGRESS ── */}
+      <section className="relative isolate z-20 overflow-hidden bg-surface rounded-[24px] border border-line p-6 sm:p-8 shadow-level-1">
+        <HomeHeroBackdrop />
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Left Column: Headline, Search & Quick Domain Tags */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F4F7] border border-[#E4E4EA] text-[#52525B] text-[11px] font-mono font-semibold uppercase tracking-wider">
-              <span>
-                Verified Curriculum · {courseCatalog.length}+ Curated Courses
-              </span>
-            </div>
+          <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC]/35 text-[#5F4A8B] text-[11px] font-mono font-semibold uppercase tracking-wider">
+                <span>
+                  Verified Curriculum · {courseCatalog.length}+ Curated Resources
+                </span>
+              </div>
 
-            <div className="space-y-2.5">
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-['Satoshi'] text-[#09090B] tracking-tight leading-[1.1] m-0">
+              {(careerOSContext?.cross_page_loop?.priority_learning_skills?.length || 0) > 0 && (
+                <div className="rounded-xl bg-[#FEF8D4]/70 border border-[#E6E1EC] p-3 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono font-bold text-[#49376F] uppercase">
+                    <span>Closed-Loop Skill Priorities (From Career Gaps &amp; Interview Weaknesses)</span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = roadmapStatus === "paused" ? "active" : "paused";
+                          setRoadmapStatus(next);
+                          toast.success(next === "paused" ? "Roadmap paused" : "Roadmap resumed");
+                        }}
+                        className="px-2 py-0.5 rounded bg-white border border-[#E6E1EC] text-[#28252D] cursor-pointer"
+                      >
+                        {roadmapStatus === "paused" ? "Resume Roadmap" : "Pause Roadmap"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          logLearningHours(1);
+                          toast.success(`Logged +1h study time (${loggedHours + 1}h total)`);
+                        }}
+                        className="px-2 py-0.5 rounded bg-[#5F4A8B] text-white cursor-pointer"
+                      >
+                        +1h Studied ({loggedHours}h)
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {careerOSContext!.cross_page_loop.priority_learning_skills.map((sk) => (
+                      <button
+                        key={sk}
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery(sk);
+                          setSearchOpen(true);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-[#E6E1EC] hover:border-[#5F4A8B] text-[11px] font-semibold text-[#28252D] cursor-pointer"
+                      >
+                        Close Gap: {sk} →
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            <div className="space-y-2">
+              <h1 className="type-page-heading text-2xl sm:text-3xl font-bold font-heading text-ink-950 tracking-tight leading-[1.12] m-0">
                 Learn Skills. Build Expertise. Move Forward.
               </h1>
-              <p className="text-xs sm:text-sm lg:text-base text-[#52525B] leading-relaxed m-0 max-w-2xl">
+              <p className="text-xs sm:text-sm text-ink-600 leading-relaxed m-0 max-w-2xl">
                 Curated coursework from Harvard, MIT, Google, and DeepLearning.AI, paired with sequential role roadmaps, skill quizzes, and portfolio capstones for{" "}
-                <strong className="text-[#09090B] font-semibold">{targetRole}</strong>.
+                <strong className="text-ink-950 font-semibold">{targetRole}</strong>.
               </p>
             </div>
 
             {/* Search Bar with Instant Autocomplete */}
             <div ref={searchContainerRef} className="relative max-w-2xl">
               <div className="relative flex items-center">
-                <Search className="w-4 h-4 text-[#71717A] absolute left-4 pointer-events-none" />
+                <Search className="w-4 h-4 text-ink-400 absolute left-4 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search courses, frameworks, or providers (e.g. PyTorch, Next.js, SQL, Harvard)..."
@@ -356,7 +427,7 @@ export function ExploreLearningWorkspace() {
                     setSearchQuery(e.target.value);
                     setSearchOpen(true);
                   }}
-                  className="w-full pl-11 pr-10 py-3.5 text-xs sm:text-sm bg-white border border-[#E4E4EA] rounded-xl text-[#09090B] placeholder-[#71717A] focus:outline-none focus:border-[#5B3FD9] focus:ring-2 focus:ring-[#5B3FD9]/15 shadow-2xs transition"
+                  className="w-full pl-11 pr-10 py-3.5 text-xs sm:text-sm bg-surface border border-line rounded-xl text-ink-950 placeholder-ink-400 focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/15 shadow-2xs transition"
                 />
                 {searchQuery && (
                   <button
@@ -366,7 +437,7 @@ export function ExploreLearningWorkspace() {
                       setSearchOpen(false);
                     }}
                     aria-label="Clear course search"
-                    className="absolute right-3 p-1 rounded-lg text-[#51607A] hover:text-[#1B1535] hover:bg-[#FAF8FF] cursor-pointer"
+                    className="absolute right-3 p-1 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#F7F5F2] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -375,7 +446,7 @@ export function ExploreLearningWorkspace() {
 
               {/* Instant Search Dropdown */}
               {searchOpen && searchQuery.trim().length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border border-[#E9E2FF] shadow-xl p-2 z-30 space-y-1">
+                <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-xl p-2 z-30 space-y-1">
                   {searchResults.length > 0 ? (
                     <>
                       {searchResults.map((res) => (
@@ -386,27 +457,27 @@ export function ExploreLearningWorkspace() {
                             setSelectedCourseModal(res);
                             setSearchOpen(false);
                           }}
-                          className="w-full p-2.5 rounded-xl hover:bg-[#FAF8FF] flex items-center justify-between text-left transition cursor-pointer"
+                          className="w-full p-2.5 rounded-xl hover:bg-[#F7F5F2] flex items-center justify-between text-left transition cursor-pointer"
                         >
                           <div className="min-w-0 pr-3">
-                            <span className="text-[10px] font-bold text-[#6941F5] uppercase tracking-wider block">
+                            <span className="text-[10px] font-bold text-[#5F4A8B] uppercase tracking-wider block">
                               {res.provider}
                             </span>
-                            <p className="text-xs font-bold text-[#1B1535] truncate m-0">
+                            <p className="text-xs font-bold text-[#28252D] truncate m-0">
                               {res.title}
                             </p>
                           </div>
-                          <span className="text-[10px] font-mono text-[#51607A] shrink-0">
+                          <span className="text-[10px] font-mono text-[#575163] shrink-0">
                             {res.duration}
                           </span>
                         </button>
                       ))}
-                      <div className="pt-1 mt-1 border-t border-[#E9E2FF]">
+                      <div className="pt-1 mt-1 border-t border-[#E6E1EC]">
                         <Link
                           href={`/learning/courses?search=${encodeURIComponent(
                             searchQuery.trim()
                           )}`}
-                          className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#6941F5] hover:bg-[#FAF8FF] no-underline"
+                          className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5F4A8B] hover:bg-[#F7F5F2] no-underline"
                         >
                           <span>
                             View all matches for &ldquo;{searchQuery.trim()}&rdquo;
@@ -416,13 +487,13 @@ export function ExploreLearningWorkspace() {
                       </div>
                     </>
                   ) : (
-                    <div className="p-4 text-center text-xs text-[#51607A]">
+                    <div className="p-4 text-center text-xs text-[#575163]">
                       No instant matches found.{" "}
                       <Link
                         href={`/learning/courses?search=${encodeURIComponent(
                           searchQuery.trim()
                         )}`}
-                        className="text-[#6941F5] font-bold hover:underline"
+                        className="text-[#5F4A8B] font-bold hover:underline"
                       >
                         Search full catalog &rarr;
                       </Link>
@@ -432,33 +503,37 @@ export function ExploreLearningWorkspace() {
               )}
             </div>
 
-            {/* Popular Quick Links */}
+            {/* Popular Quick Links (Multicolor Domain Chips) */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[#51607A] font-semibold text-[11px]">
+              <span className="text-[#575163] font-semibold text-[11px]">
                 Popular:
               </span>
               <Link
                 href="/learning/courses?category=Artificial%20Intelligence%20%26%20Machine%20Learning"
-                className="px-3 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-[#1B1535] hover:border-[#6941F5] hover:text-[#6941F5] transition no-underline font-medium text-xs shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#4F46E5] hover:bg-[#4F46E5] hover:text-white transition no-underline font-semibold text-xs"
               >
+                <span className="w-1.5 h-1.5 rounded-full bg-current" />
                 Generative AI &amp; LLMs
               </Link>
               <Link
                 href="/learning/courses?category=Web%20%26%20Mobile%20Development"
-                className="px-3 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-[#1B1535] hover:border-[#6941F5] hover:text-[#6941F5] transition no-underline font-medium text-xs shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E] hover:bg-[#0F766E] hover:text-white transition no-underline font-semibold text-xs"
               >
+                <span className="w-1.5 h-1.5 rounded-full bg-current" />
                 Next.js &amp; React 18
               </Link>
               <Link
                 href="/learning/courses?category=Cloud%20Computing%20%26%20DevOps"
-                className="px-3 py-1.5 rounded-full bg-white border border-[#E9E2FF] text-[#1B1535] hover:border-[#6941F5] hover:text-[#6941F5] transition no-underline font-medium text-xs shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] hover:bg-[#D97706] hover:text-white transition no-underline font-semibold text-xs"
               >
+                <span className="w-1.5 h-1.5 rounded-full bg-current" />
                 Docker &amp; Kubernetes
               </Link>
               <Link
                 href="/learning/courses?access_type=free"
-                className="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition no-underline font-bold text-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F7F5F2] border border-[#D9CEE6] text-[#5F4A8B] hover:bg-[#5F4A8B] hover:text-white transition no-underline font-bold text-xs"
               >
+                <span className="w-1.5 h-1.5 rounded-full bg-current" />
                 100% Free Courses
               </Link>
             </div>
@@ -466,17 +541,17 @@ export function ExploreLearningWorkspace() {
 
           {/* Right Column: Personal Learning Pulse Telemetry Card */}
           <div className="lg:col-span-5">
-            <div className="bg-white/95 backdrop-blur-xs rounded-2xl border border-[#E9E2FF] p-5 sm:p-6 shadow-[0_12px_36px_rgba(23,20,63,0.06)] space-y-5">
-              <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
+            <div className="bg-[#FFFFFF]/95  rounded-2xl border border-[#E6E1EC] p-5 sm:p-6 shadow-[0_12px_36px_rgba(23,20,63,0.06)] space-y-5">
+              <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E6E1EC]">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] block">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] block">
                     Your Learning Pulse
                   </span>
-                  <h2 className="text-base sm:text-lg font-bold font-['Satoshi'] text-[#1B1535] mt-0.5 m-0">
+                  <h2 className="text-base sm:text-lg font-bold font-display text-[#28252D] mt-0.5 m-0">
                     {activePath.title}
                   </h2>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#F0ECFF] text-[#6941F5] font-mono text-xs font-bold shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-[#E8DFF0] text-[#5F4A8B] font-mono text-xs font-bold shrink-0">
                   {activePathPercent}%
                 </span>
               </div>
@@ -484,64 +559,64 @@ export function ExploreLearningWorkspace() {
               {/* Milestone Progress Bar */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#51607A] font-medium">
+                  <span className="text-[#575163] font-medium">
                     Path Milestones ({activePathCompletedCount} of {activePath.steps.length})
                   </span>
-                  <span className="font-mono font-semibold text-[#1B1535]">
+                  <span className="font-mono font-semibold text-[#28252D]">
                     {activePath.totalEstimatedHours}h Track
                   </span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#6941F5] to-[#8C62FF] rounded-full transition-all duration-500"
-                    style={{ width: `${Math.max(4, activePathPercent)}%` }}
+                    className="h-full bg-[#5F4A8B] rounded-full transition-all duration-500"
+                    style={{ width: `${activePathPercent > 0 ? Math.max(4, activePathPercent) : 0}%` }}
                   />
                 </div>
               </div>
 
               {/* Compact Metrics Row */}
               <div className="grid grid-cols-3 gap-2.5">
-                <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
-                  <span className="text-[10px] font-mono uppercase text-[#51607A] block">
+                <div className="p-3 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE]">
+                  <span className="text-[10px] font-mono uppercase text-[#4F46E5] block">
                     Tracks
                   </span>
-                  <span className="text-lg font-bold font-['Satoshi'] text-[#1B1535]">
+                  <span className="type-dashboard-number text-lg font-bold text-[#28252D]">
                     {enrolledPathIds.length}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
-                  <span className="text-[10px] font-mono uppercase text-[#51607A] block">
+                <div className="p-3 rounded-xl bg-[#F7F5F2] border border-[#D9CEE6]">
+                  <span className="text-[10px] font-mono uppercase text-[#5F4A8B] block">
                     Lessons
                   </span>
-                  <span className="text-lg font-bold font-['Satoshi'] text-[#6941F5]">
+                  <span className="type-dashboard-number text-lg font-bold text-[#5F4A8B]">
                     {completedLessonIds.length}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
-                  <span className="text-[10px] font-mono uppercase text-[#51607A] block">
+                <div className="p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A]">
+                  <span className="text-[10px] font-mono uppercase text-[#D97706] block">
                     Saved
                   </span>
-                  <span className="text-lg font-bold font-['Satoshi'] text-[#10B981]">
+                  <span className="type-dashboard-number text-lg font-bold text-[#D97706]">
                     {savedResourceIds.length}
                   </span>
                 </div>
               </div>
 
-              {/* Quick Resume / Library Actions */}
+              {/* Quick Start / Library Actions */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
                 {continueLearningCourse && (
                   <button
                     type="button"
                     onClick={() => setPlayerCourse(continueLearningCourse)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold transition shadow-xs cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-semibold transition cursor-pointer border-none shadow-xs"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" />
-                    <span>Resume Lesson</span>
+                    <span>{completedLessonIds.length > 0 ? "Resume Lesson" : "Start Learning"}</span>
                   </button>
                 )}
                 <Link
                   href="/learning/my-learning"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:text-[#6941F5] transition no-underline"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-xs font-bold text-[#28252D] hover:text-[#5F4A8B] transition no-underline"
                 >
                   <span>My Library</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -555,15 +630,15 @@ export function ExploreLearningWorkspace() {
       {/* ── 03. ACTIVE PATH ROADMAP & CONTINUE LEARNING BENTO ROW ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left: Interactive Active Path Stepper */}
-        <section className="lg:col-span-7 bg-hirevix-dotted-soft rounded-[28px] border border-[#E6E1F5] p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
+        <section className="lg:col-span-7 bg-hirevix-dotted-soft rounded-[28px] border border-[#E6E1EC] p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6E1EC]">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                   <Route className="w-3.5 h-3.5" />
                   <span>Interactive Career Track</span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold font-['Satoshi'] text-[#1B1535] mt-0.5 m-0">
+                <h2 className="text-lg sm:text-xl font-bold font-display text-[#28252D] mt-0.5 m-0">
                   {activePath.title}
                 </h2>
               </div>
@@ -578,8 +653,8 @@ export function ExploreLearningWorkspace() {
                       onClick={() => setActivePathId(path.id)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer border ${
                         isCurrent
-                          ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                          : "bg-[#FAF8FF] text-[#51607A] border-[#E9E2FF] hover:text-[#1B1535]"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                          : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] hover:text-[#28252D]"
                       }`}
                     >
                       {path.shortTitle}
@@ -606,15 +681,15 @@ export function ExploreLearningWorkspace() {
                     }}
                     className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-start gap-3 ${
                       isDone
-                        ? "bg-emerald-50/50 border-emerald-200 hover:border-emerald-300"
-                        : "bg-[#FAF8FF]/80 border-[#E9E2FF] hover:border-[#6941F5]/50 hover:bg-white"
+                        ? "bg-emerald-50/50 border-[#CBE3D6] hover:border-[#CBE3D6]"
+                        : "bg-[#FFFFFF]/80 border-[#E6E1EC] hover:border-[#5F4A8B]/50 hover:bg-[#F7F5F2]"
                     }`}
                   >
                     <div
                       className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border transition ${
                         isDone
                           ? "bg-emerald-600 border-emerald-600 text-white"
-                          : "bg-white border-[#E9E2FF] text-[#6941F5]"
+                          : "bg-[#FFFFFF] border-[#E6E1EC] text-[#5F4A8B]"
                       }`}
                     >
                       {isDone ? (
@@ -627,14 +702,14 @@ export function ExploreLearningWorkspace() {
                     </div>
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                           {step.skill}
                         </span>
-                        <span className="text-[10px] font-mono text-[#51607A]">
+                        <span className="text-[10px] font-mono text-[#575163]">
                           • {step.estimatedHours}h
                         </span>
                       </div>
-                      <h3 className="text-xs sm:text-sm font-bold text-[#1B1535] leading-snug m-0">
+                      <h3 className="text-xs sm:text-sm font-bold text-[#28252D] leading-snug m-0">
                         {step.title}
                       </h3>
                     </div>
@@ -644,13 +719,13 @@ export function ExploreLearningWorkspace() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between gap-3 text-xs">
-            <span className="text-[#51607A] truncate">
+          <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between gap-3 text-xs">
+            <span className="text-[#575163] truncate">
               Click any module step to log progress &bull; {activePath.steps.length} stages total
             </span>
             <Link
               href={`/learning/paths?path=${encodeURIComponent(activePath.id)}`}
-              className="font-bold text-[#6941F5] hover:underline flex items-center gap-1 shrink-0 no-underline"
+              className="font-bold text-[#5F4A8B] hover:underline flex items-center gap-1 shrink-0 no-underline"
             >
               <span>Full Path Blueprint</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -660,45 +735,45 @@ export function ExploreLearningWorkspace() {
 
         {/* Right: Continue Learning Active Course Spotlight */}
         {continueLearningCourse && (
-          <section className="lg:col-span-5 bg-[#FAF8FF] rounded-[28px] border border-[#E9E2FF] p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
+          <section className="lg:col-span-5 bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider bg-white px-2.5 py-1 rounded-full border border-[#E9E2FF]">
-                  <Play className="w-3 h-3 fill-[#6941F5]" />
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider bg-[#FFFFFF] px-2.5 py-1 rounded-full border border-[#E6E1EC]">
+                  <Play className="w-3 h-3 fill-[#5F4A8B]" />
                   <span>Continue Learning</span>
                 </span>
-                <span className="text-[11px] font-medium text-[#51607A] truncate">
+                <span className="text-[11px] font-medium text-[#575163] truncate">
                   {continueLearningCourse.provider}
                 </span>
               </div>
 
-              <h3 className="text-lg sm:text-xl font-bold font-['Satoshi'] text-[#1B1535] leading-snug m-0">
+              <h3 className="text-lg sm:text-xl font-bold font-display text-[#28252D] leading-snug m-0">
                 {continueLearningCourse.title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-[#51607A] leading-relaxed line-clamp-3 m-0">
+              <p className="text-xs sm:text-sm text-[#575163] leading-relaxed line-clamp-3 m-0">
                 {continueLearningCourse.description}
               </p>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-[11px] font-mono text-[#1B1535] inline-flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-[#6941F5]" />
+                <span className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-mono text-[#28252D] inline-flex items-center gap-1">
+                  <Clock className="w-3 h-3 text-[#5F4A8B]" />
                   {continueLearningCourse.duration}
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-[11px] font-semibold capitalize text-[#51607A]">
+                <span className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-semibold capitalize text-[#575163]">
                   {continueLearningCourse.difficulty}
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
+                <span className="px-2.5 py-1 rounded-lg bg-[#ECF5F0] border border-[#CBE3D6] text-[11px] font-bold text-[#287A55]">
                   Interactive Player
                 </span>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E9E2FF] flex items-center gap-2.5">
+            <div className="pt-4 border-t border-[#E6E1EC] flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setPlayerCourse(continueLearningCourse)}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 px-4 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-white" />
                 <span>Launch Player</span>
@@ -706,7 +781,7 @@ export function ExploreLearningWorkspace() {
               <button
                 type="button"
                 onClick={() => setSelectedCourseModal(continueLearningCourse)}
-                className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0ECFF]/60 border border-[#E9E2FF] text-xs font-bold text-[#1B1535] transition cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0]/60 border border-[#E6E1EC] text-xs font-bold text-[#28252D] transition cursor-pointer"
               >
                 Syllabus
               </button>
@@ -719,16 +794,16 @@ export function ExploreLearningWorkspace() {
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0">
+            <h2 className="text-xl sm:text-2xl font-bold font-display text-[#28252D] tracking-tight m-0">
               Explore by Discipline
             </h2>
-            <p className="text-xs sm:text-sm text-[#51607A] m-0 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#575163] m-0 mt-0.5">
               Browse structured coursework across 8 core engineering &amp; leadership domains.
             </p>
           </div>
           <Link
             href="/learning/categories"
-            className="text-xs font-bold text-[#6941F5] hover:underline flex items-center gap-1 no-underline shrink-0"
+            className="text-xs font-bold text-[#5F4A8B] hover:underline flex items-center gap-1 no-underline shrink-0"
           >
             All 8 Disciplines <ChevronRight className="w-3.5 h-3.5" />
           </Link>
@@ -741,23 +816,23 @@ export function ExploreLearningWorkspace() {
               <Link
                 key={dom.name}
                 href={dom.href}
-                className="p-5 rounded-[22px] bg-white border border-[#E9E2FF] hover:border-[#6941F5] hover:shadow-sm transition-all group flex flex-col justify-between space-y-4 no-underline"
+                className="p-5 rounded-[22px] bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] hover:shadow-sm transition-all group flex flex-col justify-between space-y-4 no-underline"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center text-[#6941F5] group-hover:bg-[#6941F5] group-hover:text-white transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] flex items-center justify-center text-[#5F4A8B] group-hover:bg-[#392A59] group-hover:text-white transition-colors">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
-                    <span className="text-[10px] font-mono font-bold text-[#6941F5] bg-[#FAF8FF] border border-[#E9E2FF] px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-mono font-bold text-[#5F4A8B] bg-[#FFFFFF] border border-[#E6E1EC] px-2.5 py-0.5 rounded-full">
                       {dom.count} Courses
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-[#1B1535] group-hover:text-[#6941F5] transition m-0">
+                    <h3 className="text-sm font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition m-0">
                       {dom.name}
                     </h3>
-                    <p className="text-xs text-[#51607A] line-clamp-2 leading-relaxed m-0 mt-1">
+                    <p className="text-xs text-[#575163] line-clamp-2 leading-relaxed m-0 mt-1">
                       {dom.desc}
                     </p>
                   </div>
@@ -766,7 +841,7 @@ export function ExploreLearningWorkspace() {
                     {dom.stack.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-mono text-[#51607A] bg-[#FAF8FF] px-2 py-0.5 rounded-md border border-[#E9E2FF]/70"
+                        className="text-[10px] font-mono text-[#575163] bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#E6E1EC]/70"
                       >
                         {tag}
                       </span>
@@ -774,7 +849,7 @@ export function ExploreLearningWorkspace() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-semibold text-[#6941F5] pt-2 border-t border-[#E9E2FF]/60">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#5F4A8B] pt-2 border-t border-[#E6E1EC]/60">
                   <span>Explore Catalog</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -788,11 +863,11 @@ export function ExploreLearningWorkspace() {
       <section className="space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#287A55]">
               <Zap className="w-4 h-4 text-emerald-600" />
               <span>100% Free University &amp; Open-Access Programs</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-['Satoshi'] text-[#1B1535] tracking-tight m-0 mt-0.5">
+            <h2 className="text-xl sm:text-2xl font-bold font-display text-[#28252D] tracking-tight m-0 mt-0.5">
               Premier Curated Coursework
             </h2>
           </div>
@@ -805,8 +880,8 @@ export function ExploreLearningWorkspace() {
                 onClick={() => setShelfFilter(f.id)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
                   shelfFilter === f.id
-                    ? "bg-[#8064D8] border-[#8064D8] text-white shadow-2xs"
-                    : "bg-white border-[#E6E1F5] text-[#4B4666] hover:border-[#8064D8]/45 hover:text-[#17132B]"
+                    ? "bg-[#5F4A8B] border-[#5F4A8B] text-white shadow-2xs"
+                    : "bg-[#FFFFFF] border-[#E6E1EC] text-[#4B4666] hover:border-[#5F4A8B]/45 hover:text-[#28252D]"
                 }`}
               >
                 {f.label}
@@ -815,7 +890,7 @@ export function ExploreLearningWorkspace() {
 
             <Link
               href="/learning/courses"
-              className="text-xs font-bold text-[#6941F5] hover:underline flex items-center gap-1 no-underline ml-2"
+              className="text-xs font-bold text-[#5F4A8B] hover:underline flex items-center gap-1 no-underline ml-2"
             >
               All Courses <ChevronRight className="w-3.5 h-3.5" />
             </Link>
@@ -831,18 +906,18 @@ export function ExploreLearningWorkspace() {
               return (
                 <div
                   key={course.id}
-                  className="bg-white rounded-[24px] border border-[#E9E2FF] p-6 hover:border-[#6941F5]/40 hover:shadow-md transition-all flex flex-col justify-between group"
+                  className="bg-[#FFFFFF] rounded-[24px] border border-[#E6E1EC] p-6 hover:border-[#5F4A8B]/40 hover:shadow-md transition-all flex flex-col justify-between group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-[#6941F5] bg-[#F0ECFF] px-2.5 py-0.5 rounded-full truncate">
+                      <span className="text-[11px] font-semibold text-[#5F4A8B] bg-[#E8DFF0] px-2.5 py-0.5 rounded-full truncate">
                         {course.provider}
                       </span>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider border shrink-0 ${
                           isFreeAccess
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            : "bg-[#FAF8FF] text-[#6941F5] border-[#E9E2FF]"
+                            ? "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]"
+                            : "bg-[#FFFFFF] text-[#5F4A8B] border-[#E6E1EC]"
                         }`}
                       >
                         {isFreeAccess ? "100% Free" : "Open Access"}
@@ -854,28 +929,28 @@ export function ExploreLearningWorkspace() {
                       onClick={() => setSelectedCourseModal(course)}
                       className="text-left w-full bg-transparent border-none p-0 cursor-pointer"
                     >
-                      <h3 className="text-base font-bold font-['Satoshi'] text-[#1B1535] group-hover:text-[#6941F5] transition line-clamp-2 m-0">
+                      <h3 className="text-base font-bold font-display text-[#28252D] group-hover:text-[#5F4A8B] transition line-clamp-2 m-0">
                         {course.title}
                       </h3>
                     </button>
 
-                    <p className="text-xs text-[#51607A] line-clamp-2 leading-relaxed m-0">
+                    <p className="text-xs text-[#575163] line-clamp-2 leading-relaxed m-0">
                       {course.description}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#51607A] pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#575163] pt-1">
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#6941F5]" />{" "}
+                        <Clock className="w-3.5 h-3.5 text-[#5F4A8B]" />{" "}
                         {course.duration}
                       </span>
                       <span className="text-[#CBD5E1]">•</span>
-                      <span className="capitalize font-medium text-[#1B1535]">
+                      <span className="capitalize font-medium text-[#28252D]">
                         {course.difficulty}
                       </span>
                       {typeof course.rating === "number" && (
                         <>
                           <span className="text-[#CBD5E1]">•</span>
-                          <span className="flex items-center gap-1 font-semibold text-[#1B1535]">
+                          <span className="flex items-center gap-1 font-semibold text-[#28252D]">
                             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                             {course.rating}
                           </span>
@@ -884,11 +959,11 @@ export function ExploreLearningWorkspace() {
                     </div>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-2">
+                  <div className="pt-4 mt-4 border-t border-[#E6E1EC] flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setSelectedCourseModal(course)}
-                      className="px-3.5 py-2 rounded-xl text-xs font-bold text-[#1B1535] hover:text-[#6941F5] bg-[#FAF8FF] border border-[#E9E2FF] transition flex-1 text-center cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold text-[#28252D] hover:text-[#5F4A8B] bg-[#FFFFFF] border border-[#E6E1EC] transition flex-1 text-center cursor-pointer"
                     >
                       View Syllabus
                     </button>
@@ -897,7 +972,7 @@ export function ExploreLearningWorkspace() {
                       <button
                         type="button"
                         onClick={() => setPlayerCourse(course)}
-                        className="px-4 py-2 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <Play className="w-3 h-3 fill-white" /> Learn
                       </button>
@@ -906,7 +981,7 @@ export function ExploreLearningWorkspace() {
                         href={course.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2 rounded-xl bg-[#1B1535] hover:bg-black text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 no-underline"
+                        className="px-4 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 no-underline"
                       >
                         <ExternalLink className="w-3 h-3" /> Enroll
                       </a>
@@ -923,12 +998,12 @@ export function ExploreLearningWorkspace() {
                       aria-label={isSaved ? "Remove bookmark" : "Bookmark course"}
                       className={`p-2 rounded-xl border transition cursor-pointer ${
                         isSaved
-                          ? "bg-[#6941F5]/10 border-[#6941F5] text-[#6941F5]"
-                          : "border-[#E9E2FF] text-[#51607A] hover:text-[#1B1535]"
+                          ? "bg-[#5F4A8B]/10 border-[#5F4A8B] text-[#5F4A8B]"
+                          : "border-[#E6E1EC] text-[#575163] hover:text-[#28252D]"
                       }`}
                     >
                       <Bookmark
-                        className={`w-4 h-4 ${isSaved ? "fill-[#6941F5]" : ""}`}
+                        className={`w-4 h-4 ${isSaved ? "fill-[#5F4A8B]" : ""}`}
                       />
                     </button>
                   </div>
@@ -939,22 +1014,22 @@ export function ExploreLearningWorkspace() {
       </section>
 
       {/* ── 06. SKILL ASSESSMENTS & PORTFOLIO CAPSTONES ── */}
-      <section className="bg-hirevix-dotted rounded-[28px] border border-[#E6E1F5] p-6 sm:p-8 space-y-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E9E2FF]">
+      <section className="bg-hirevix-dotted rounded-[28px] border border-[#E6E1EC] p-6 sm:p-8 space-y-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E1EC]">
           <div>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5] bg-[#FAF8FF] px-2.5 py-1 rounded-full border border-[#E9E2FF]">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] bg-[#FFFFFF] px-2.5 py-1 rounded-full border border-[#E6E1EC]">
               Deterministic Proof-of-Skill
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold font-['Satoshi'] text-[#1B1535] mt-2 m-0">
+            <h2 className="text-xl sm:text-2xl font-bold font-display text-[#28252D] mt-2 m-0">
               Verify Competencies with Assessments &amp; Capstones
             </h2>
-            <p className="text-xs sm:text-sm text-[#51607A] mt-1 m-0">
+            <p className="text-xs sm:text-sm text-[#575163] mt-1 m-0">
               Scoring 70%+ on skill quizzes or submitting production capstone repositories records verifiable proof directly into your Career DNA passport.
             </p>
           </div>
           <Link
             href="/career/skill-passport"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-bold text-[#6941F5] transition no-underline shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-bold text-[#5F4A8B] transition no-underline shrink-0"
           >
             <span>Open Skill Passport</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -963,44 +1038,44 @@ export function ExploreLearningWorkspace() {
 
         {/* Topic Quizzes Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider">
+              <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider">
                 Interactive Quiz &bull; 20 Mins
               </span>
-              <h3 className="text-sm sm:text-base font-bold text-[#1B1535] m-0">
+              <h3 className="text-sm sm:text-base font-bold text-[#28252D] m-0">
                 Python Core &amp; OOP Architecture
               </h3>
-              <p className="text-xs text-[#51607A] m-0">
+              <p className="text-xs text-[#575163] m-0">
                 Test mastery of generators, context managers, decorators, and typing.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActiveQuizId("quiz-python-core")}
-              className="px-4 py-2.5 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
+              className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
             >
               <Award className="w-3.5 h-3.5" />
               <span>Take Assessment</span>
             </button>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider">
+              <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider">
                 Interactive Quiz &bull; 20 Mins
               </span>
-              <h3 className="text-sm sm:text-base font-bold text-[#1B1535] m-0">
+              <h3 className="text-sm sm:text-base font-bold text-[#28252D] m-0">
                 React 18 &amp; Next.js App Router
               </h3>
-              <p className="text-xs text-[#51607A] m-0">
+              <p className="text-xs text-[#575163] m-0">
                 Validate Server Components, streaming SSR, hooks, and render performance.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActiveQuizId("quiz-react-nextjs")}
-              className="px-4 py-2.5 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
+              className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#392A59] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
             >
               <Award className="w-3.5 h-3.5" />
               <span>Take Assessment</span>
@@ -1015,28 +1090,28 @@ export function ExploreLearningWorkspace() {
             return (
               <div
                 key={proj.id}
-                className="p-5 rounded-2xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 transition space-y-3 flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 transition space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-mono font-bold text-[#6941F5] uppercase tracking-wider">
+                    <span className="text-[10px] font-mono font-bold text-[#5F4A8B] uppercase tracking-wider">
                       Capstone &bull; {proj.estimatedHours}h
                     </span>
                     {isSubmitted ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#287A55] bg-[#ECF5F0] border border-[#CBE3D6] px-2 py-0.5 rounded-full">
                         <CheckCircle2 className="w-3 h-3" /> Submitted
                       </span>
                     ) : (
-                      <span className="text-[10px] font-semibold capitalize text-[#51607A] bg-[#FAF8FF] border border-[#E9E2FF] px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-semibold capitalize text-[#575163] bg-[#FFFFFF] border border-[#E6E1EC] px-2 py-0.5 rounded-full">
                         {proj.difficulty}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-sm font-bold text-[#1B1535] m-0">
+                  <h3 className="text-sm font-bold text-[#28252D] m-0">
                     {proj.title}
                   </h3>
-                  <p className="text-xs text-[#51607A] line-clamp-2 leading-relaxed m-0">
+                  <p className="text-xs text-[#575163] line-clamp-2 leading-relaxed m-0">
                     {proj.tagline}
                   </p>
 
@@ -1044,7 +1119,7 @@ export function ExploreLearningWorkspace() {
                     {proj.skills.slice(0, 3).map((sk) => (
                       <span
                         key={sk}
-                        className="text-[10px] font-mono bg-[#FAF8FF] text-[#51607A] border border-[#E9E2FF] px-2 py-0.5 rounded-md"
+                        className="text-[10px] font-mono bg-[#FFFFFF] text-[#575163] border border-[#E6E1EC] px-2 py-0.5 rounded-md"
                       >
                         {sk}
                       </span>
@@ -1065,7 +1140,7 @@ export function ExploreLearningWorkspace() {
                       deliverables: proj.requirements,
                     })
                   }
-                  className="w-full py-2.5 rounded-xl bg-[#1B1535] hover:bg-black text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <FolderGit2 className="w-3.5 h-3.5" />
                   <span>{isSubmitted ? "Update Submission" : "Submit Project"}</span>
@@ -1081,24 +1156,24 @@ export function ExploreLearningWorkspace() {
         <div
           data-lenis-prevent="true"
           onClick={() => setSelectedCourseModal(null)}
-          className="fixed inset-0 z-50 bg-[#120D2B]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200 overscroll-none"
+          className="fixed inset-0 z-50 bg-[#000000]/80  flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200 overscroll-none"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-[28px] border border-[#E9E2FF] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar font-sans"
+            className="bg-[#FFFFFF] rounded-[28px] border border-[#E6E1EC] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar font-sans"
           >
-            <div className="flex items-start justify-between pb-4 border-b border-[#E9E2FF] gap-4">
+            <div className="flex items-start justify-between pb-4 border-b border-[#E6E1EC] gap-4">
               <div>
-                <span className="text-[11px] font-bold text-[#6941F5] uppercase tracking-wider bg-[#F0ECFF] px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-[#5F4A8B] uppercase tracking-wider bg-[#E8DFF0] px-2.5 py-0.5 rounded-full">
                   {selectedCourseModal.provider}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold font-['Satoshi'] text-[#1B1535] mt-1.5">
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-[#28252D] mt-1.5">
                   {selectedCourseModal.title}
                 </h3>
-                <div className="flex items-center gap-3 text-xs text-[#51607A] mt-1">
+                <div className="flex items-center gap-3 text-xs text-[#575163] mt-1">
                   {typeof selectedCourseModal.rating === "number" && (
                     <>
-                      <span className="flex items-center gap-1 font-semibold text-[#1B1535]">
+                      <span className="flex items-center gap-1 font-semibold text-[#28252D]">
                         <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />{" "}
                         {selectedCourseModal.rating}
                       </span>
@@ -1110,32 +1185,38 @@ export function ExploreLearningWorkspace() {
                   <span className="capitalize">
                     {selectedCourseModal.difficulty}
                   </span>
+                  <span>•</span>
+                  <span className="px-2 py-0.5 rounded bg-[#FEF8D4] text-[#49376F] font-semibold">
+                    {selectedCourseModal.has_first_party_player
+                      ? "Built-in Study Guide"
+                      : `External Provider · ${selectedCourseModal.accessType || selectedCourseModal.access_type || "Free Resource"}`}
+                  </span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCourseModal(null)}
                 aria-label="Close course syllabus"
-                className="p-2 rounded-xl border border-[#E9E2FF] text-[#51607A] hover:text-[#1B1535] transition cursor-pointer"
+                className="p-2 rounded-xl border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-4 text-xs sm:text-sm text-[#51607A] leading-relaxed">
+            <div className="space-y-4 text-xs sm:text-sm text-[#575163] leading-relaxed">
               <div>
-                <strong className="text-[#1B1535] font-bold block mb-1">
+                <strong className="text-[#28252D] font-bold block mb-1">
                   Overview:
                 </strong>
                 <p className="m-0">{selectedCourseModal.description}</p>
               </div>
 
               {selectedCourseModal.objectives && (
-                <div className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-2">
-                  <strong className="text-[#6941F5] font-bold block">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
+                  <strong className="text-[#5F4A8B] font-bold block">
                     What You&apos;ll Learn:
                   </strong>
-                  <ul className="list-disc list-inside space-y-1 text-xs text-[#51607A] m-0">
+                  <ul className="list-disc list-inside space-y-1 text-xs text-[#575163] m-0">
                     {selectedCourseModal.objectives.map((obj, i) => (
                       <li key={i}>{obj}</li>
                     ))}
@@ -1144,7 +1225,7 @@ export function ExploreLearningWorkspace() {
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#E9E2FF] flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#E6E1EC] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -1155,12 +1236,12 @@ export function ExploreLearningWorkspace() {
                       : "Saved to My Learning!"
                   );
                 }}
-                className="px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-xs font-bold text-[#1B1535] hover:border-[#6941F5] transition flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-xs font-bold text-[#28252D] hover:border-[#5F4A8B] transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Bookmark
                   className={`w-4 h-4 ${
                     isResourceSaved(selectedCourseModal.id)
-                      ? "fill-[#6941F5] text-[#6941F5]"
+                      ? "fill-[#5F4A8B] text-[#5F4A8B]"
                       : ""
                   }`}
                 />
@@ -1179,7 +1260,7 @@ export function ExploreLearningWorkspace() {
                       setPlayerCourse(selectedCourseModal);
                       setSelectedCourseModal(null);
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" /> Launch Player
                   </button>
@@ -1189,7 +1270,7 @@ export function ExploreLearningWorkspace() {
                   href={selectedCourseModal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-xl bg-[#1B1535] hover:bg-black text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 no-underline"
+                  className="px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5 no-underline"
                 >
                   <span>Open on Provider Site</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -1199,6 +1280,9 @@ export function ExploreLearningWorkspace() {
           </div>
         </div>
       )}
+
+      {/* Connected Career Ecosystem */}
+      <EcosystemConnectStrip current="learning" targetRole={activePath.title} />
 
       {/* ── 08. MODALS INTEGRATION ── */}
       {playerCourse && (

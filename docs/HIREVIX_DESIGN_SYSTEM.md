@@ -2,9 +2,9 @@
 ## Tokens • Typography • Geometry • Reusable Components • Visual Architecture
 
 **Product:** HIREVIX — "Your AI Career Operating System"  
-**Design Authority:** 9-Panel Definitive UI Reference Board (`media_1793896610615_c1abf525.jpg`)  
-**Design Philosophy:** Original Lavender-Purple Brand Identity + Plus Jakarta Sans Editorial Elegance + Stripe-Grade Product Precision  
-**Version:** 3.5 Production Enterprise  
+**Design Authority:** Forest & Mist SaaS Architecture + Permanent Global Typography System  
+**Typography Identity (Permanent & Non-Negotiable):** Manrope + Inter + Geist Mono  
+**Version:** 4.0 Permanent Typography & Forest-Mist Enterprise  
 
 ---
 
@@ -52,17 +52,33 @@ The Hirevix color foundation uses pure white and clean neutral surfaces as the c
 
 ---
 
-## 2. Typography Hierarchy
+## 2. Permanent Global Typography System (Non-Negotiable)
 
-| Role | Font Family | Weight | Size Range | Tracking | Line Height |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Display H1** | `Plus Jakarta Sans` | 700 / 800 | 44px – 54px | `-0.025em` | `1.1` |
-| **Section H2** | `Plus Jakarta Sans` | 700 | 28px – 36px | `-0.02em` | `1.2` |
-| **Card H3** | `Plus Jakarta Sans` | 600 | 18px – 22px | `-0.015em` | `1.3` |
-| **Component H4** | `Plus Jakarta Sans` | 600 | 15px – 17px | `-0.01em` | `1.35` |
-| **Interface Body** | `Plus Jakarta Sans` | 400 / 500 | 14px – 15px | `0` | `1.5` |
-| **Microcopy / Caption**| `Plus Jakarta Sans`| 500 / 600 | 11px – 13px | `+0.01em` | `1.4` |
-| **Telemetry / Code** | `JetBrains Mono` | 500 / 700 | 12px – 14px | `+0.02em` | `1.2` |
+Treat **Manrope + Inter + Geist Mono** as Hirevix's official and permanent typography identity across the entire application (marketing website, auth, dashboards, resume builder studio UI, ATS analyzer, AI career copilot, job search & tracker, interview prep, learning platform, pricing, Super Admin, Finance Admin, and all dialogs, modals, forms, tables, cards, dropdowns, and navigation elements).
+
+### 2.1 Official Role Specifications
+
+| Element | Font Family | Font Weight | CSS Family Token | CSS Weight Token | Utility / Attribute |
+| :--- | :--- |---:| :--- | :--- | :--- |
+| **Hero headings** | `Manrope` | `750` | `--font-hero-heading` | `--font-weight-hero` | `.type-hero` / `[data-typography-role="hero"]` / `#hero h1` |
+| **Page headings** | `Manrope` | `700` | `--font-page-heading` | `--font-weight-page-heading` | `h1` / `.type-page-heading` / `[data-typography-role="page-heading"]` |
+| **Section headings** | `Manrope` | `600` | `--font-section-heading` | `--font-weight-section-heading` | `h2`–`h6` / `.type-section-heading` / `[data-typography-role="section-heading"]` |
+| **Body text** | `Inter` | `400` | `--font-body-text` | `--font-weight-body` | `body`, `p`, `.type-body` / `[data-typography-role="body"]` |
+| **Buttons** | `Inter` | `600` | `--font-button` | `--font-weight-button` | `button`, `[role="button"]`, `.hirevix-btn-*`, `.type-button` |
+| **Navigation** | `Inter` | `500` | `--font-navigation` | `--font-weight-navigation` | `nav a`, `[role="navigation"] a`, `.type-nav` |
+| **Dashboard numbers** | `Inter` | `600` | `--font-dashboard-number` | `--font-weight-dashboard-number` | `[data-numeric="true"]`, `.tabular-nums`, `.type-dashboard-number` |
+| **Technical labels** | `Geist Mono` | `400` | `--font-technical-label` | `--font-weight-technical-label` | `.font-mono`, `code`, `pre`, `kbd`, `.type-tech-label` |
+
+### 2.2 Font Loading & Token Architecture
+
+- **Loader (`frontend/src/styles/fonts.ts`):** `Manrope` (variable `200..800`, supporting `750`, `700`, `600`) and `Inter` (variable `100..900`, supporting `400`, `500`, `600`) loaded via `next/font/google` with `display: "swap"`; `GeistMono` loaded via `geist/font/mono` (`next/font/local`, variable `100..900` woff2).
+- **Root Layout (`frontend/app/layout.tsx`):** Applies `${fontManrope.variable} ${fontInter.variable} ${fontGeistMono.variable}` to `<html>`.
+- **Tokens (`frontend/src/styles/tokens.css`, `frontend/src/styles/tokens.ts`, `frontend/tailwind.config.ts`):** Single source of truth for all font-family and font-weight tokens.
+- **Global Enforcement (`frontend/app/globals.css`):** Base and unlayered role enforcement guarantees automatic inheritance across existing and future components without scattered `fontFamily` declarations. User-selected A4 resume paper templates inside `[data-resume-paper="true"]` / `.hirevix-paper-preserve` are explicitly isolated from UI typography overrides.
+
+### 2.3 Future Modification Policy
+
+Future redesigns, feature additions, and Taste Skill updates **may** modify font sizes, line heights, letter spacing, responsive typography, text alignment, and visual hierarchy — but must **never** alter or replace the official font families (`Manrope`, `Inter`, `Geist Mono`) or their specified role weights (`750`, `700`, `600`, `400`, `600`, `500`, `600`, `400`) without explicit owner approval.
 
 ---
 
@@ -99,3 +115,58 @@ All components are centralized in `frontend/src/components/ui/`:
 
 5. **`Tag` & `Badge`:**
    - `rounded-full px-3 py-1 text-[11px] font-semibold bg-[#F0ECFF] text-[#6941F5] border border-[#D2C7FE]`.
+
+---
+
+## 5. Permanent Global Navigation Architecture (Locked)
+
+HIREVIX NAVIGATION IS A LOCKED PRODUCT ARCHITECTURE shared across all public and authenticated user-facing routes.
+
+### 5.1 Official Navigation States & Exact Order
+
+1. **Public Navigation (Before Login):**
+   `[HIREVIX LOGO]` -> `Home` (`/`) -> `Resume` (`/resume`) -> `Templates` (`/templates`) -> `Pricing` (`/pricing`) -> `About` (`/about`) -> `Login` (`/login`) -> `Get Started` (`/signup`)
+2. **Authenticated Navigation (After Login):**
+   `[HIREVIX LOGO]` -> `Home` (`/dashboard`) -> `Resume` (`/resume`) -> `Career` (`/career`) -> `Jobs` (`/jobs`) -> `Interview` (`/interview`) -> `Templates` (`/templates`) -> `Learning` (`/learning`) -> `About` (`/about`) -> `[Notifications]` -> `[Profile]`
+
+### 5.2 Authoritative Visibility Comparison Matrix
+
+| Element | Before Login (Public) | After Login (Authenticated) |
+|---|---|---|
+| Logo (`HirevixLogo`) | Visible | Visible |
+| Home | Visible (`/`) | Visible (`/dashboard`) |
+| Resume | Visible (`/resume`) | Visible (`/resume`) |
+| Templates | Visible (`/templates`) | Visible (`/templates`) |
+| Pricing | Visible (`/pricing`) | Hidden |
+| About | Visible (`/about`) | Visible (`/about`) |
+| Career | Hidden | Visible (`/career`) |
+| Jobs | Hidden | Visible (`/jobs`) |
+| Interview | Hidden | Visible (`/interview`) |
+| Learning | Hidden | Visible (`/learning`) |
+| Login | Visible (`/login`) | Hidden |
+| Get Started | Visible (`/signup`) | Hidden |
+| Notifications | Hidden | Visible (real unread count only) |
+| Profile | Hidden | Visible (`UserAccountDropdown`) |
+
+### 5.3 Brand Colour & Typography Binding
+
+- **Primary Navigation Brand Accent:** Deep Emerald `#174C3C` (active text, active indicator underline, `Get Started` primary button, unread badge, avatar mark).
+- **Navigation Links:** `Inter 500` (`--font-navigation` / `.type-nav`), zero wrapping.
+- **Navigation CTA Buttons (`Login`, `Get Started`):** `Inter 600` (`--font-button` / `.type-button`).
+
+### 5.4 Responsive Behavior
+
+- **Desktop (`>= 1024px`):** Single-line sticky header rendering the shared logo, exact ordered links, and auth-appropriate right-side controls without overlap or wrapping.
+- **Tablet Portrait (`768px - 1023px`):** Clean single-line header with Logo + compact right controls and hamburger drawer toggle; opening the drawer renders the exact ordered menu items matching desktop visibility rules.
+- **Mobile (`< 768px`):** Sticky header with hamburger toggle (`MobileNavDrawer`) plus `MobileBottomNav` (`< 1024px`). Both public and authenticated mobile menus preserve exact order and hide unauthorized actions (`Login`/`Get Started` vs `Notifications`/`Profile`). Menus close cleanly on navigation or `Escape`.
+
+### 5.5 Component & Configuration Architecture
+
+- **Authoritative Config:** `frontend/src/navigation/config/navigation.ts` (frozen config arrays + `getPrimaryNavigationItems` + `getNavigationVisibility` + `validateNavigationConfig`).
+- **Global Navbar:** `frontend/src/navigation/components/MarketingNavbar.tsx` (wrapped by `HirevixAppShell`, `HirevixPublicNavbar`, `GlobalNavbar`, `ProductNavbar`). Auth state derives strictly from `FirebaseAuthContext` + `useAuthStore` without hardcoded overrides.
+- **Reusable Subcomponents:** `HirevixLogo`, `PublicNavActions`, `MobileNavDrawer`, `NotificationDropdown`, `UserAccountDropdown`, `MobileBottomNav`.
+
+### 5.6 Change Approval Policy
+
+Future developers and AI coding agents may refine spacing, visual polish, animations, icons, dropdown layout, or accessibility — **never** the official navigation labels, menu order, visibility matrix, or shared brand logo requirement without explicit user approval. General UI/redesign requests (including Taste Skill updates) do **not** override this navigation architecture.
+

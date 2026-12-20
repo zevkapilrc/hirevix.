@@ -1,754 +1,532 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  ShieldCheck,
-  Mail,
-  CheckCircle2,
-  Sparkles,
+  ChevronDown,
   FileText,
   Compass,
   MessageSquare,
   Briefcase,
   GraduationCap,
-  Bot,
-  Layers,
+  LayoutTemplate,
+  Mail,
+  ShieldCheck,
   Lock,
-  EyeOff,
-  Database,
-  Users,
-  Building2,
-  Award,
-  ChevronRight,
-  Target,
-  LineChart,
-  Scale,
-  BrainCircuit,
-  Workflow,
-  Sparkle,
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
-import { cn } from "@/lib/utils";
 
-// ── 6 Real Fragmentation Problems ──
-const FRAGMENTATION_PROBLEMS = [
+const ECOSYSTEM_MODULES = [
   {
-    number: "01",
-    title: "Disconnected Tools & Context Loss",
+    id: "resume",
+    title: "Resume",
     description:
-      "Candidates juggle separate resume builders, job boards, assessment portals, and course platforms. Every tool exists in a silo, forcing users to repeatedly re-enter their information and losing valuable career context at every transition.",
-  },
-  {
-    number: "02",
-    title: "Hallucinated AI & Fabricated Claims",
-    description:
-      "Generic AI assistants invent fake metrics, inflated numbers, and empty buzzwords (e.g., 'Supercharged cloud ROI by 300%'). When technical interviewers drill into these exaggerated lines, candidates falter and credibility evaporates.",
-  },
-  {
-    number: "03",
-    title: "Opaque Screening & Automated Rejections",
-    description:
-      "Corporate Applicant Tracking Systems (ATS) discard capable candidates within seconds over minor formatting choices and tokenization quirks, sending automated rejection notices weeks later with zero explanation or guidance on how to fix it.",
-  },
-  {
-    number: "04",
-    title: "Superficial Scores Without Clear Next Steps",
-    description:
-      "Traditional career tools provide arbitrary scores like '68/100' without explaining what is actually deficient. Candidates are left staring at a score card wondering which exact skills, experiences, or bullet points need immediate correction.",
-  },
-  {
-    number: "05",
-    title: "Skill Gap Blindspots in Learning",
-    description:
-      "Learners invest weeks completing online tutorials that bear little relevance to verified market job requirements. Without real-time skill demand signals, candidates develop capabilities that don't match open hiring requisitions.",
-  },
-  {
-    number: "06",
-    title: "Absence of Objective, Verifiable Evidence",
-    description:
-      "Self-reported resume bullets and generic certificates fail to prove real-world competence. Hiring managers cannot easily verify project authenticity, leaving honest candidates struggling to differentiate their genuine abilities.",
-  },
-];
-
-// ── 6 Product Pillars ──
-const PRODUCT_PILLARS = [
-  {
-    id: "resume-intelligence",
-    number: "01",
-    title: "Resume Intelligence",
+      "Build and manage professional resumes using structured editing, A4 layouts, and repeatable 28-point ATS checks.",
     href: "/resume",
+    cta: "Open Resume",
     icon: FileText,
-    badge: "Core Document Engine",
-    description:
-      "Deterministic 28-point ATS parsing, professional typography standards, real-time job description tailoring, and manuscript margin notes that eliminate ATS filter rejections before you apply.",
-    capabilities: [
-      "28-point deterministic ATS simulation",
-      "Line-by-line JD keyword alignment",
-      "15+ ATS-compliant structural templates",
-      "Zero-hallucination metric validation",
-    ],
   },
   {
-    id: "career-intelligence",
-    number: "02",
-    title: "Career Intelligence",
-    href: "/career-intelligence",
+    id: "career",
+    title: "Career",
+    description:
+      "Explore career roles across industries, understand skill gaps, and follow structured career roadmaps.",
+    href: "/career",
+    cta: "Explore Career",
     icon: Compass,
-    badge: "Strategic Progression Engine",
-    description:
-      "Comprehensive capability assessment, dynamic Career Twin modeling, personalized career roadmaps, and multi-dimensional radar gap analysis that continuously adapts as you acquire new skills.",
-    capabilities: [
-      "Dynamic Career Twin modeling",
-      "Multi-dimensional competency radar",
-      "Milestone-based progression paths",
-      "Market readiness and demand tracking",
-    ],
   },
   {
-    id: "interview-intelligence",
-    number: "03",
-    title: "Interview Intelligence",
+    id: "interview",
+    title: "Interview",
+    description:
+      "Prepare with role-specific question banks, coding practice, system design, preparation plans, and performance insights.",
     href: "/interview",
+    cta: "Start Practice",
     icon: MessageSquare,
-    badge: "Multi-Modal Simulation",
-    description:
-      "Multi-modal AI mock interviews covering technical, behavioral, and system design questions. Features voice transcription, rubric-based evaluation, and actionable answer refactoring.",
-    capabilities: [
-      "Voice, text, and role-based simulations",
-      "Evidence-based rubric evaluations",
-      "Dynamic follow-up probing questions",
-      "Detailed answer coaching and hints",
-    ],
   },
   {
-    id: "job-intelligence",
-    number: "04",
-    title: "Job Intelligence",
+    id: "jobs",
+    title: "Jobs",
+    description:
+      "Discover relevant job opportunities across India and remote roles, with transparent application destinations and tracking.",
     href: "/jobs",
+    cta: "Browse Jobs",
     icon: Briefcase,
-    badge: "Unified Discovery & Pipeline",
-    description:
-      "Unified multi-source job discovery, algorithmic candidate-job match scoring, requirement gap breakdowns, and an intuitive Kanban application tracker with automated follow-up reminders.",
-    capabilities: [
-      "Aggregated multi-provider job search",
-      "Transparent readiness match percentage",
-      "Missing skill and qualification analysis",
-      "End-to-end application Kanban pipeline",
-    ],
   },
   {
-    id: "learning-intelligence",
-    number: "05",
-    title: "Learning Intelligence",
+    id: "learning",
+    title: "Learning",
+    description:
+      "Discover curated courses, learning paths, and verified free resources mapped to real job-relevant skills.",
     href: "/learning",
-    icon: GraduationCap,
-    badge: "Adaptive Skill Development",
-    description:
-      "Curated modular learning paths, hands-on production project blueprints, and interactive assessments that connect directly to your career roadmap and open job market demands.",
-    capabilities: [
-      "Multi-stage structured learning paths",
-      "Hands-on real-world project briefs",
-      "Automated interactive skill assessments",
-      "Verified skill badges linked to your profile",
-    ],
-  },
-  {
-    id: "ai-career-assistance",
-    number: "06",
-    title: "AI Career Assistance",
-    href: "/career-intelligence",
-    icon: Bot,
-    badge: "Contextual Guidance Copilot",
-    description:
-      "An intelligent career copilot accessible throughout the entire workspace. Synthesizes data across all modules to recommend the single Next Best Action to keep your career trajectory moving forward.",
-    capabilities: [
-      "Cross-module unified contextual awareness",
-      "Single 'Next Best Action' recommendation",
-      "Real-time resume and interview coaching",
-      "Deterministic data sync with Skill Passport",
-    ],
-  },
-];
-
-// ── 4 Product Principles ──
-const PRODUCT_PRINCIPLES = [
-  {
-    number: "01",
-    title: "Intelligence with Purpose",
-    tagline: "Clarity over complexity",
-    description:
-      "We design AI that clarifies rather than obscures. Every algorithm, diagnostic score, and recommendation in Hyrevix answers one fundamental question: 'What is the single most effective action I can take right now to advance?'",
-  },
-  {
-    number: "02",
-    title: "Evidence over Assumptions",
-    tagline: "Verifiable truth over hype",
-    description:
-      "We strictly reject vanity metrics, buzzwords, and hallucinated claims. We help candidates clarify their genuine engineering scope, measure real impact, and present verifiable proof that withstands technical interview scrutiny.",
-  },
-  {
-    number: "03",
-    title: "Progress over Promises",
-    tagline: "Compounding milestones over shortcuts",
-    description:
-      "Real career progression does not come from silver bullets or overnight hacks. It is built through small, consistent, daily steps: mastering a concept, refining a project, practicing an interview answer, and tracking real milestones.",
-  },
-  {
-    number: "04",
-    title: "Accessibility by Design",
-    tagline: "Equitable opportunity for every candidate",
-    description:
-      "World-class career tools should never be restricted to elite institutions or executive budgets. We provide generous free access, transparent pricing (₹0 Free, ₹99/month Pro), and native UPI/RuPay support for every aspiring professional.",
-  },
-];
-
-// ── 7 Audience Segments ──
-const AUDIENCE_SEGMENTS = [
-  {
-    title: "Students",
-    badge: "Undergraduates & Interns",
-    description:
-      "College students preparing for internships and campus placements who need ATS-ready resumes, foundational project roadmaps, and structured interview drills.",
+    cta: "Explore Learning",
     icon: GraduationCap,
   },
   {
-    title: "Fresh Graduates",
-    badge: "Entry-Level Engineers",
+    id: "templates",
+    title: "Templates",
     description:
-      "Graduates transitioning from academic theory into production software and industry expectations, bridging competency gaps with real-world project portfolios.",
-    icon: Award,
-  },
-  {
-    title: "Active Job Seekers",
-    badge: "Applying & Interviewing",
-    description:
-      "Candidates actively pursuing opportunities who require precise resume tailoring, automated ATS audits, and targeted mock interviews to maximize interview callbacks.",
-    icon: Target,
-  },
-  {
-    title: "Early-Career Professionals",
-    badge: "1–4 Years Experience",
-    description:
-      "Engineers and specialists seeking career progression, title advancement, or higher-impact lateral moves, mapping strategic skill growth against industry benchmarks.",
-    icon: LineChart,
-  },
-  {
-    title: "Career Switchers",
-    badge: "Cross-Domain Transitions",
-    description:
-      "Professionals pivoting into software engineering, data, or product management who need clear transitional roadmaps, transferable skill mapping, and guided practice.",
-    icon: Workflow,
-  },
-  {
-    title: "Colleges & Universities",
-    badge: "Placement Cells & T&P",
-    description:
-      "Training and placement departments managing multi-department student cohorts with centralized readiness dashboards, batch ATS audits, and placement insights.",
-    icon: Building2,
-  },
-  {
-    title: "Organizations & Teams",
-    badge: "Talent & Upskilling",
-    description:
-      "Forward-thinking enterprise teams investing in internal mobility, continuous employee upskilling, and objective competency benchmarks for structured growth.",
-    icon: Users,
+      "Create resumes, cover letters, personal branding documents, job descriptions, and professional career documents.",
+    href: "/templates",
+    cta: "Browse Templates",
+    icon: LayoutTemplate,
   },
 ];
 
-// ── Trust & Privacy Guarantees ──
-const TRUST_PILLARS = [
+const JOURNEY_STEPS = [
+  { num: "01", title: "Discover yourself", desc: "Capture your background, skills, and goals once in a central profile." },
+  { num: "02", title: "Build your profile", desc: "Author clean, readable resumes and career documents without re-typing." },
+  { num: "03", title: "Identify opportunities", desc: "Explore career paths and roles aligned with your strengths and direction." },
+  { num: "04", title: "Develop skills", desc: "Close real skill gaps with structured learning paths and free resources." },
+  { num: "05", title: "Prepare for interviews", desc: "Practice role-specific questions with structured frameworks and plans." },
+  { num: "06", title: "Apply and grow", desc: "Discover active openings, apply directly, and track your progress." },
+];
+
+const PRINCIPLES = [
+  { num: "01", title: "Clarity", desc: "Present useful information in a structured, understandable way without unnecessary jargon." },
+  { num: "02", title: "Practicality", desc: "Focus on tools that help users take meaningful, concrete actions on their career." },
+  { num: "03", title: "Accessibility", desc: "Make quality career preparation, templates, and learning resources easier to discover and use." },
+  { num: "04", title: "Continuous improvement", desc: "Build experiences that support ongoing learning and long-term professional growth." },
+  { num: "05", title: "Integrity", desc: "Present accurate information grounded in real data and avoid misleading or fabricated claims." },
+  { num: "06", title: "User-first design", desc: "Prioritize readability, privacy, speed, and meaningful user control over every document." },
+];
+
+const AUDIENCES = [
+  { title: "Students", desc: "Build a strong first resume and explore real career paths early." },
+  { title: "Fresh graduates", desc: "Structure academic projects, skills, and applications for entry-level roles." },
+  { title: "Internship seekers", desc: "Tailor concise resumes and prepare for foundational interview rounds." },
+  { title: "Early-career professionals", desc: "Identify skill gaps and plan deliberate growth into your next role." },
+  { title: "Experienced professionals", desc: "Maintain executive-ready documents and benchmark readiness across domains." },
+  { title: "Career switchers", desc: "Map transferable strengths and follow practical roadmaps into a new field." },
+  { title: "Job seekers", desc: "Keep resume checks, applications, and interview prep connected in one place." },
+  { title: "Personal brand builders", desc: "Create consistent cover letters, profile sheets, and portfolio documents." },
+];
+
+const ABOUT_FAQS = [
   {
-    title: "Zero Data Resale",
-    description:
-      "Your resume, code, interview answers, and personal profile are never sold to recruiters, data brokers, or marketing networks. Your professional identity remains exclusively yours.",
-    icon: EyeOff,
+    q: "What is Hirevix.?",
+    a: "Hirevix. is a connected career operating system that brings resume building, ATS analysis, career role exploration, skill gap analysis, learning resources, interview preparation, job discovery, and professional templates into one platform.",
   },
   {
-    title: "Privacy-Conscious Architecture",
-    description:
-      "Every document and assessment is protected with bank-grade encryption at rest and in transit. We support instant, one-click permanent deletion of your files and account data at any time.",
-    icon: Lock,
+    q: "Who can use Hirevix.?",
+    a: "Students, fresh graduates, internship seekers, early-career professionals, experienced specialists, career switchers, and anyone organizing their job search or personal brand.",
   },
   {
-    title: "Grounded, Non-Hallucinating AI",
-    description:
-      "Our AI assistance operates under strict factual constraints. It is explicitly engineered not to fabricate experience, invent corporate metrics, or generate unverifiable assertions.",
-    icon: BrainCircuit,
+    q: "What can I do with Hirevix.?",
+    a: "You can create and analyze A4 resumes, explore 130+ career paths with roadmaps, practice from a 10,600+ interview question bank, browse curated courses, discover active jobs, and customize 1,350+ editable document templates.",
   },
   {
-    title: "Transparent Boundaries & Limits",
-    description:
-      "No hidden traps or artificial lockouts. Plan quotas and capabilities are completely clear, and foundational career tools remain accessible to every free user without surprise paywalls.",
-    icon: Scale,
+    q: "Does Hirevix. support different career roles?",
+    a: "Yes. Hirevix. spans software, AI, data, cloud, cybersecurity, product, design, business, finance, marketing, sales, HR, operations, core engineering, healthcare, legal, education, and more.",
   },
   {
-    title: "Enterprise-Grade Authentication",
-    description:
-      "Robust security infrastructure with Firebase Authentication and Supabase Row Level Security (RLS) guaranteeing that only you can view or modify your career assets.",
-    icon: ShieldCheck,
+    q: "Can I build and analyze my resume?",
+    a: "Yes. Resume Studio supports structured editing and export, while the Resume Analyzer runs 28 repeatable checks covering formatting, sections, clarity, and ATS compatibility.",
   },
   {
-    title: "Evidence-Based Guidance",
-    description:
-      "Every diagnostic insight links directly to verifiable standards—from industry ATS tokenizers (Workday, Greenhouse, Taleo) to verified hiring market demand signals.",
-    icon: Database,
+    q: "Does Hirevix. provide interview preparation?",
+    a: "Yes. The Interview module includes a role-based Question Bank, coding and system design practice, structured preparation plans, and performance insights based on your actual sessions.",
+  },
+  {
+    q: "Can I discover learning resources?",
+    a: "Yes. The Learning Hub organizes courses, skill categories, learning paths, and verified free resources linked directly to their official providers.",
+  },
+  {
+    q: "Does Hirevix. provide professional templates?",
+    a: "Yes. Hirevix. offers editable templates across resumes, cover letters, personal branding, job descriptions, professional documents, student & academic, creative, and business categories.",
+  },
+  {
+    q: "Does Hirevix. offer free features?",
+    a: "Yes. Core resume checks, career exploration, question bank browsing, learning discovery, and a generous set of free templates are available without a paid plan. Optional Pro upgrades unlock additional premium templates and features.",
+  },
+  {
+    q: "How can I contact Hirevix.?",
+    a: "You can reach our support team through the Contact Us page, email hirevixai@gmail.com, or write directly to the founder at zevkapilrc@gmail.com.",
   },
 ];
 
 export default function AboutPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
-    <div className="min-h-screen bg-white text-[#1B1535] font-['General_Sans',sans-serif] selection:bg-[#F0ECFF] selection:text-[#6941F5]">
-      {/* Universal Protected Marketing Navbar */}
+    <div className="min-h-screen flex flex-col bg-[#F7F5F2] text-[#28252D] font-sans">
       <MarketingNavbar />
 
-      {/* ── 1. HERO SECTION ── */}
-      <section className="relative isolate overflow-hidden bg-white border-b border-[#E9E2FF] pt-20 pb-20 sm:pt-28 sm:pb-28">
-        <HomeHeroBackdrop />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-xs font-semibold text-[#0F172A] mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
-            <span className="tracking-wide uppercase font-mono text-[11px]">
-              ABOUT HIREVIX · PURPOSE &amp; ARCHITECTURE
-            </span>
-          </div>
-
-          {/* Headline in Satoshi Bold 700 */}
-          <h1 className="font-['Satoshi',sans-serif] font-bold text-4xl sm:text-5xl lg:text-6xl text-[#0F172A] tracking-tight leading-[1.12] max-w-4xl mx-auto mb-6">
-            A Better Future Starts With{" "}
-            <span className="text-[#2563EB] inline-block">Better Career Decisions.</span>
-          </h1>
-
-          {/* Supporting Text in General Sans */}
-          <p className="font-['General_Sans',sans-serif] text-lg sm:text-xl text-[#51607A] leading-relaxed max-w-3xl mx-auto mb-10">
-            Hyrevix is an AI-powered career operating system designed to connect career
-            discovery, skill development, professional preparation, and real opportunities in one
-            unified, intelligent platform.
-          </p>
-
-          {/* Trust & Identity Badges */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-4 border-t border-[#E9E2FF]/60 text-xs text-[#51607A]">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#18794E]" />
-              <span className="font-medium text-[#1B1535]">Unified Career Lifecycle</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#18794E]" />
-              <span className="font-medium text-[#1B1535]">Evidence-First Guidance</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#18794E]" />
-              <span className="font-medium text-[#1B1535]">Zero Candidate Data Resale</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#18794E]" />
-              <span className="font-medium text-[#1B1535]">Built for Real Progress</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 2. THE PROBLEM WE WANT TO SOLVE ── */}
-      <section className="py-20 sm:py-28 bg-hirevix-dotted-soft border-b border-[#E6E1F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-            <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
-              THE STATUS QUO
-            </span>
-            <h2 className="font-['Satoshi',sans-serif] font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-tight mb-5">
-              Career Growth Shouldn&apos;t Feel Fragmented.
-            </h2>
-            <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
-              For millions of ambitious professionals, navigating education, skill acquisition, job
-              applications, and career progression feels like an uphill struggle across isolated,
-              uncoordinated tools.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {FRAGMENTATION_PROBLEMS.map((problem) => (
-              <div
-                key={problem.number}
-                className="p-7 sm:p-8 rounded-2xl bg-[#FAF8FF]/60 hover:bg-[#FAF8FF] border border-[#E9E2FF] transition-all duration-200 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-mono text-xs font-bold text-[#6941F5] tracking-wider block mb-3">
-                    CHALLENGE {problem.number}
-                  </span>
-                  <h3 className="font-['Satoshi',sans-serif] font-bold text-xl text-[#1B1535] mb-3 leading-snug">
-                    {problem.title}
-                  </h3>
-                  <p className="text-sm text-[#51607A] leading-relaxed">
-                    {problem.description}
-                  </p>
+      <main id="main-content" className="flex-1 w-full">
+        {/* ── 01. HERO ── */}
+        <section className="relative isolate overflow-hidden border-b border-[#E6E1EC] bg-[#F7F5F2]">
+          <HomeHeroBackdrop mode="mesh" />
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-14 sm:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 space-y-5 text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEE8FA] border border-[#D4C6EE] text-[#5B34A3] type-tech-label text-[11px] uppercase tracking-[0.12em]">
+                  <span>About Hirevix.</span>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ── 3. OUR VISION & MISSION ── */}
-      <section className="py-20 sm:py-28 bg-gradient-to-b from-[#FAF8FF]/40 to-white border-b border-[#E9E2FF]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-            {/* Vision Card */}
-            <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E9E2FF] shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-mono font-semibold text-[#6941F5] mb-6">
-                  <span>OUR VISION</span>
-                </div>
-                <h3 className="font-['Satoshi',sans-serif] font-bold text-2xl sm:text-3xl text-[#1B1535] tracking-tight leading-snug mb-5">
-                  Make Career Growth More Accessible, Intelligent and Connected.
-                </h3>
-                <p className="text-base text-[#51607A] leading-relaxed mb-6">
-                  We envision an ecosystem where every professional—regardless of university pedigree,
-                  geographic background, or network access—possesses an intelligent, personalized
-                  operating system that clarifies career progression and levels the hiring playing
-                  field.
+                <h1 className="type-hero text-3xl sm:text-5xl text-[#28252D] tracking-[-0.03em] leading-[1.08] m-0">
+                  Your potential deserves{" "}
+                  <span className="text-[#6D44B8]">a better platform.</span>
+                </h1>
+
+                <p className="type-body text-base sm:text-lg text-[#575163] leading-[1.65] m-0 max-w-2xl">
+                  Hirevix. brings your career journey together — helping you build a stronger resume, discover opportunities, develop valuable skills and prepare for the future of work.
                 </p>
-                <p className="text-base text-[#51607A] leading-relaxed">
-                  Career advancement should not depend on luck or opaque screening algorithms. By
-                  illuminating the exact bridge between capabilities and hiring demand, we empower
-                  individuals to steer their own professional trajectory with absolute confidence.
-                </p>
-              </div>
 
-              <div className="mt-8 pt-6 border-t border-[#E9E2FF]/60 flex items-center gap-3 text-xs text-[#51607A] font-medium">
-                <Compass className="w-4 h-4 text-[#6941F5]" />
-                <span>Navigating careers with objective data and actionable steps</span>
-              </div>
-            </div>
-
-            {/* Mission Card */}
-            <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#1B1535] to-[#2B1B54] text-white shadow-md flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-mono font-semibold text-[#E9E2FF] mb-6">
-                  <span>OUR MISSION</span>
-                </div>
-                <h3 className="font-['Satoshi',sans-serif] font-bold text-2xl sm:text-3xl text-white tracking-tight leading-snug mb-5">
-                  Turn Career Potential Into Practical Progress.
-                </h3>
-                <p className="text-base text-[#E9E2FF]/90 leading-relaxed mb-6">
-                  Our mission is to translate raw talent and ambition into verifiable capability. We
-                  replace guesswork with structured action, providing deterministic resume parsing,
-                  adaptive learning paths, realistic interview simulations, and targeted job discovery.
-                </p>
-                <p className="text-base text-[#E9E2FF]/90 leading-relaxed">
-                  Every feature we engineer is guided by a singular standard: providing the single
-                  Next Best Action so you never waste time wondering what to learn, build, or fix next.
-                </p>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-white/10 flex items-center gap-3 text-xs text-[#E9E2FF]/80 font-medium">
-                <Target className="w-4 h-4 text-[#A78BFA]" />
-                <span>Translating ambition into verified career milestones</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. WHAT WE ARE BUILDING (6 PRODUCT PILLARS) ── */}
-      <section className="py-20 sm:py-28 bg-hirevix-dotted-soft border-b border-[#E6E1F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-            <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
-              THE HYREVIX ECOSYSTEM
-            </span>
-            <h2 className="font-['Satoshi',sans-serif] font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-tight mb-5">
-              Six Connected Pillars of Career Intelligence.
-            </h2>
-            <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
-              Hyrevix connects the entire journey from discovering your direction to securing your next
-              role. Each module communicates seamlessly with the others, preserving your context.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {PRODUCT_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.id}
-                  className="p-8 rounded-3xl bg-[#FAF8FF]/40 hover:bg-[#FAF8FF] border border-[#E9E2FF] transition-all duration-200 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-white border border-[#E9E2FF] flex items-center justify-center text-[#6941F5] shadow-xs group-hover:scale-105 transition-transform">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="text-xs font-mono font-bold text-[#6941F5] bg-white px-2.5 py-1 rounded-full border border-[#E9E2FF]">
-                        PILLAR {pillar.number}
-                      </span>
-                    </div>
-
-                    <div className="mb-2">
-                      <span className="text-[11px] font-mono text-[#51607A] uppercase tracking-wider">
-                        {pillar.badge}
-                      </span>
-                      <h3 className="font-['Satoshi',sans-serif] font-bold text-2xl text-[#1B1535] mt-1 mb-3">
-                        {pillar.title}
-                      </h3>
-                    </div>
-
-                    <p className="text-sm text-[#51607A] leading-relaxed mb-6">
-                      {pillar.description}
-                    </p>
-
-                    <ul className="space-y-2.5 mb-8">
-                      {pillar.capabilities.map((cap, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-xs text-[#1B1535]">
-                          <CheckCircle2 className="w-4 h-4 text-[#6941F5] shrink-0 mt-0.5" />
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
-                    href={pillar.href}
-                    className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-colors"
+                    href="/templates"
+                    className="type-button inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-sm font-semibold transition no-underline shadow-sm"
                   >
-                    <span>Explore {pillar.title}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <span>Explore Hirevix.</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/signup"
+                    className="type-button inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-white hover:bg-[#EEE8FA] border border-[#E6E1EC] text-[#28252D] text-sm font-semibold transition no-underline"
+                  >
+                    <span>Get Started Free</span>
                   </Link>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* ── 5. OUR PRODUCT PHILOSOPHY (4 PRINCIPLES) ── */}
-      <section className="py-20 sm:py-28 bg-hirevix-dotted border-b border-[#E6E1F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-            <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
-              DESIGN PHILOSOPHY
-            </span>
-            <h2 className="font-['Satoshi',sans-serif] font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-tight mb-5">
-              Principles That Guide Every Feature.
-            </h2>
-            <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
-              We hold ourselves to rigorous product and ethical benchmarks. Here is how we make
-              architectural decisions and prioritize what gets built into Hyrevix.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {PRODUCT_PRINCIPLES.map((principle) => (
-              <div
-                key={principle.number}
-                className="p-8 sm:p-10 rounded-3xl bg-white border border-[#E9E2FF] shadow-xs flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-[#6941F5] tracking-wider uppercase">
-                      PRINCIPLE {principle.number}
-                    </span>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#FAF8FF] text-[#51607A] border border-[#E9E2FF]">
-                      {principle.tagline}
-                    </span>
+              {/* Clean Product Ecosystem Composition */}
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl bg-white border border-[#E6E1EC] p-6 shadow-level-1 space-y-4 text-left">
+                  <div className="type-tech-label text-[10.5px] uppercase tracking-wider text-[#6D44B8]">
+                    Connected Career Architecture
                   </div>
-                  <h3 className="font-['Satoshi',sans-serif] font-bold text-2xl text-[#1B1535] mb-3">
-                    {principle.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#51607A] leading-relaxed">
-                    {principle.description}
+                  <div className="space-y-2">
+                    {["Resume", "Career", "Learning", "Interview", "Jobs"].map((step, i) => (
+                      <div
+                        key={step}
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF9F7] border border-[#E6E1EC]"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono text-[11px] text-[#6D44B8] font-semibold">
+                            0{i + 1}
+                          </span>
+                          <span className="text-sm font-semibold text-[#28252D]">
+                            {step}
+                          </span>
+                        </div>
+                        <span className="w-2 h-2 rounded-full bg-[#34D399]" />
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-xs text-[#575163] m-0 pt-2 border-t border-[#E6E1EC]">
+                    Supported by editable Templates &amp; Personal Branding across every stage.
                   </p>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── 6. WHO WE SERVE (7 AUDIENCE SEGMENTS) ── */}
-      <section className="py-20 sm:py-28 bg-white border-b border-[#E9E2FF]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-            <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
-              AUDIENCE & COMMUNITIES
-            </span>
-            <h2 className="font-['Satoshi',sans-serif] font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-tight mb-5">
-              Built for Every Stage of the Career Journey.
-            </h2>
-            <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
-              Whether you are crafting your very first internship resume or managing placement
-              readiness for an entire engineering college cohort, Hyrevix adapts to your needs.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {AUDIENCE_SEGMENTS.map((segment, idx) => {
-              const Icon = segment.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-[#FAF8FF]/50 hover:bg-[#FAF8FF] border border-[#E9E2FF] transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-white border border-[#E9E2FF] flex items-center justify-center text-[#6941F5] mb-4 shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[11px] font-mono text-[#6941F5] uppercase tracking-wider block mb-1">
-                      {segment.badge}
-                    </span>
-                    <h3 className="font-['Satoshi',sans-serif] font-bold text-lg text-[#1B1535] mb-2">
-                      {segment.title}
-                    </h3>
-                    <p className="text-xs text-[#51607A] leading-relaxed">
-                      {segment.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 7. TRUST, PRIVACY & RESPONSIBLE AI ── */}
-      <section className="py-20 sm:py-28 bg-hirevix-dotted border-b border-[#E6E1F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-            <span className="font-mono text-xs font-semibold text-[#6941F5] uppercase tracking-wider block mb-2">
-              ETHICS & SECURITY
-            </span>
-            <h2 className="font-['Satoshi',sans-serif] font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-tight mb-5">
-              Trust, Privacy and Responsible AI.
-            </h2>
-            <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed">
-              Your career documents represent your personal history and professional future. We treat
-              that responsibility with uncompromised integrity and engineering discipline.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {TRUST_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-8 rounded-3xl bg-white border border-[#E9E2FF] shadow-xs flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-12 h-12 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] flex items-center justify-center text-[#6941F5] mb-5">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="font-['Satoshi',sans-serif] font-bold text-xl text-[#1B1535] mb-3">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm text-[#51607A] leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Founding Commitment Quote Box */}
-          <div className="mt-16 p-8 sm:p-10 rounded-3xl bg-white border border-[#E9E2FF] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
-            <div className="max-w-2xl">
-              <span className="text-xs font-mono uppercase text-[#6941F5] font-bold tracking-wider block mb-2">
-                OUR CORE COMMITMENT
+        {/* ── 02. OUR PURPOSE ── */}
+        <section className="bg-white border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-2 text-left">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
+                Our Purpose
               </span>
-              <p className="font-serif italic text-xl sm:text-2xl text-[#1B1535] leading-snug">
-                &quot;Never invent a number. Never sell candidate data. Always provide the single next action.&quot;
-              </p>
+              <h2 className="type-page-heading text-2xl sm:text-4xl text-[#28252D] tracking-tight leading-[1.12] m-0">
+                Careers should move forward with clarity, not confusion.
+              </h2>
             </div>
-            <div className="shrink-0 flex flex-col items-start md:items-end">
-              <span className="text-xs font-mono text-[#51607A]">Engineering & Product Team</span>
-              <span className="text-xs font-mono text-[#18794E] font-medium mt-1">Hyrevix Career OS</span>
+            <div className="lg:col-span-7 space-y-4 text-left type-body text-sm sm:text-base text-[#575163] leading-[1.7]">
+              <p className="m-0">
+                Building a successful career involves more than creating a resume or applying for jobs. It requires understanding your strengths, identifying skill gaps, learning continuously, preparing for opportunities and presenting yourself with confidence.
+              </p>
+              <p className="m-0 text-[#28252D]">
+                Hirevix. brings these essential career activities into one connected platform, helping individuals make informed decisions and take meaningful steps toward their professional goals.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── 8. DIRECT DISPATCH & TRANSPARENCY ── */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#E9E2FF]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#FAF8FF] border border-[#E9E2FF] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E9E2FF] text-[11px] font-mono font-semibold text-[#6941F5] mb-4">
-                <span>OPEN DISPATCH</span>
-              </div>
-              <h3 className="font-['Satoshi',sans-serif] font-bold text-2xl sm:text-3xl text-[#1B1535] mb-3">
-                Have feedback, an ATS parser anomaly, or an edge case?
-              </h3>
-              <p className="text-sm text-[#51607A] leading-relaxed">
-                Our product and engineering teams read and review every candidate report, parser
-                discrepancy, and student suggestion. We iterate weekly to ensure Hyrevix remains the
-                most reliable career platform in India and globally.
+        {/* ── 03. WHAT IS HIREVIX.? ── */}
+        <section className="bg-[#F7F5F2] border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-10">
+            <div className="max-w-2xl space-y-2 text-left">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
+                What Is Hirevix.?
+              </span>
+              <h2 className="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
+                One connected platform for your career journey.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {ECOSYSTEM_MODULES.map((m) => {
+                const Icon = m.icon;
+                return (
+                  <Link
+                    key={m.id}
+                    href={m.href}
+                    className="group p-6 rounded-2xl bg-white border border-[#E6E1EC] hover:border-[#6D44B8]/50 hover:shadow-sm transition flex flex-col justify-between gap-5 no-underline text-left"
+                  >
+                    <div className="space-y-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#EEE8FA] border border-[#D4C6EE] text-[#6D44B8] flex items-center justify-center">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="type-section-heading text-lg text-[#28252D] m-0">
+                        {m.title}
+                      </h3>
+                      <p className="type-body text-sm text-[#575163] leading-relaxed m-0">
+                        {m.description}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6D44B8] group-hover:translate-x-0.5 transition-transform">
+                      {m.cta}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 04 & 05. MISSION & VISION ── */}
+        <section className="bg-white border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="rounded-2xl bg-[#FAF9F7] border border-[#E6E1EC] p-8 space-y-3 text-left">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8]">
+                Our Mission
+              </span>
+              <h2 className="type-section-heading text-2xl text-[#28252D] m-0">
+                Making career growth more accessible and actionable.
+              </h2>
+              <p className="type-body text-sm text-[#575163] leading-[1.7] m-0">
+                Our mission is to make professional development more structured, accessible and practical by bringing career preparation, learning, personal branding and opportunity discovery together in one platform. We aim to help people understand where they are, identify what they need to improve and take their next career step with greater confidence.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full sm:w-auto">
-              <a
-                href="mailto:founders@hyrevix.com"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold transition-all inline-flex items-center justify-center gap-2.5 shadow-sm"
-              >
-                <Mail className="w-4 h-4" />
-                <span>Write to Founders</span>
-              </a>
+            <div className="rounded-2xl bg-[#EEE8FA]/55 border border-[#D4C6EE] p-8 space-y-3 text-left">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#5B34A3]">
+                Our Vision
+              </span>
+              <h2 className="type-section-heading text-2xl text-[#28252D] m-0">
+                A more connected future for every career journey.
+              </h2>
+              <p className="type-body text-sm text-[#575163] leading-[1.7] m-0">
+                We envision a future where people have better access to the tools, knowledge and guidance needed to navigate their professional lives — from their first resume to continuous career development.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 06. HOW HIREVIX. CONNECTS THE JOURNEY ── */}
+        <section className="bg-[#F7F5F2] border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-10">
+            <div className="max-w-2xl space-y-2 text-left">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
+                How It Connects
+              </span>
+              <h2 className="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
+                Six connected stages from profile to growth
+              </h2>
+            </div>
+
+            <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 m-0 p-0 list-none">
+              {JOURNEY_STEPS.map((step) => (
+                <li
+                  key={step.num}
+                  className="p-5 rounded-2xl bg-white border border-[#E6E1EC] space-y-2 text-left"
+                >
+                  <span className="font-mono text-xs text-[#6D44B8] font-semibold block">
+                    {step.num}
+                  </span>
+                  <h3 className="text-sm font-semibold text-[#28252D] m-0">
+                    {step.title}
+                  </h3>
+                  <p className="type-body text-xs text-[#575163] leading-relaxed m-0">
+                    {step.desc}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── 07. OUR PRODUCT PRINCIPLES ── */}
+        <section className="bg-white border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-10">
+            <div className="max-w-2xl space-y-2 text-left">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
+                Product Principles
+              </span>
+              <h2 className="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
+                Built around what actually moves careers forward.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8 border-t border-[#E6E1EC] pt-8">
+              {PRINCIPLES.map((p) => (
+                <div key={p.num} className="space-y-2 text-left">
+                  <span className="type-tech-label text-[11px] text-[#6D44B8]">
+                    {p.num}
+                  </span>
+                  <h3 className="type-section-heading text-lg text-[#28252D] m-0">
+                    {p.title}
+                  </h3>
+                  <p className="type-body text-sm text-[#575163] leading-relaxed m-0">
+                    {p.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 08. WHO HIREVIX. IS FOR ── */}
+        <section className="bg-[#F7F5F2] border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-10">
+            <div className="max-w-2xl space-y-2 text-left">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
+                Who It&apos;s For
+              </span>
+              <h2 className="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
+                Designed for every career stage and discipline
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {AUDIENCES.map((aud) => (
+                <div
+                  key={aud.title}
+                  className="p-5 rounded-2xl bg-white border border-[#E6E1EC] space-y-1.5 text-left"
+                >
+                  <h3 className="text-sm font-semibold text-[#28252D] m-0">
+                    {aud.title}
+                  </h3>
+                  <p className="type-body text-xs text-[#575163] leading-relaxed m-0">
+                    {aud.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 09 & 10. TRUST, PRIVACY & FOUNDER DISPATCH ── */}
+        <section className="bg-white border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+            <div className="rounded-3xl bg-[#FAF9F7] border border-[#E6E1EC] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 text-left">
+              <div className="max-w-2xl space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] type-tech-label text-[11px] uppercase tracking-wider">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Trust &amp; Privacy</span>
+                </div>
+                <h2 className="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
+                  Your career information deserves responsible handling.
+                </h2>
+                <p className="type-body text-sm text-[#575163] leading-relaxed m-0">
+                  Hirevix. uses Firebase Authentication, keeps sensitive API keys server-side, separates deterministic ATS scoring from optional AI guidance, and lets you review our policies openly.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium">
+                  <Link href="/privacy" className="text-[#6D44B8] hover:underline no-underline">Privacy Policy</Link>
+                  <Link href="/terms" className="text-[#6D44B8] hover:underline no-underline">Terms</Link>
+                  <Link href="/cookies" className="text-[#6D44B8] hover:underline no-underline">Cookie Policy</Link>
+                  <Link href="/contact" className="text-[#6D44B8] hover:underline no-underline">Contact Us</Link>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <a
+                  href="mailto:zevkapilrc@gmail.com"
+                  className="type-button h-11 px-6 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2 no-underline shadow-sm"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Write to Founder</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 11. FAQ ACCORDION ── */}
+        <section className="bg-[#F7F5F2] border-b border-[#E6E1EC] py-14 sm:py-20">
+          <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center space-y-2">
+              <span className="type-tech-label text-[11px] uppercase tracking-[0.14em] text-[#6D44B8] block">
+                Frequently Asked Questions
+              </span>
+              <h2 className="type-page-heading text-2xl sm:text-3xl text-[#28252D] tracking-tight m-0">
+                Common questions about Hirevix.
+              </h2>
+            </div>
+
+            <div className="space-y-2.5">
+              {ABOUT_FAQS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className="rounded-xl bg-white border border-[#E6E1EC] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer bg-transparent border-none"
+                    >
+                      <span className="text-sm font-semibold text-[#28252D]">
+                        {item.q}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#6D44B8] shrink-0 transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-sm text-[#575163] leading-relaxed border-t border-[#F3EEF8] pt-3">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 12. FINAL CTA ── */}
+        <section className="bg-white py-16 sm:py-20">
+          <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+            <div className="inline-flex items-center gap-1.5 text-xs text-[#287A55] font-medium">
+              <Lock className="w-3.5 h-3.5" />
+              <span>Private, connected, and free to start</span>
+            </div>
+            <h2 className="type-page-heading text-3xl sm:text-4xl text-[#28252D] tracking-tight m-0">
+              Take the next step in your career.
+            </h2>
+            <p className="type-body text-sm sm:text-base text-[#575163] max-w-xl mx-auto m-0 leading-relaxed">
+              Build your profile, develop your skills and prepare for the opportunities ahead with Hirevix.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <Link
-                href="/pricing"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#1B1535] transition-all inline-flex items-center justify-center gap-2"
+                href="/signup"
+                className="type-button h-11 px-6 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-sm font-semibold transition inline-flex items-center gap-2 no-underline shadow-sm"
               >
-                <span>View Plans</span>
-                <ChevronRight className="w-4 h-4" />
+                <span>Get Started Free</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/templates"
+                className="type-button h-11 px-6 rounded-xl bg-white hover:bg-[#EEE8FA] border border-[#E6E1EC] text-[#28252D] text-sm font-semibold transition inline-flex items-center no-underline"
+              >
+                Explore the Platform
               </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* ── 9. ABOUT FINAL CTA ── */}
-      <section className="relative overflow-hidden py-20 sm:py-28 bg-hirevix-dotted border-t border-[#E6E1F5]">
-
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E9E2FF] shadow-xs text-xs font-semibold text-[#6941F5] mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#6941F5]" />
-            <span className="tracking-wide uppercase font-mono text-[11px]">
-              TAKE THE NEXT STEP
-            </span>
-          </div>
-
-          <h2 className="font-['Satoshi',sans-serif] font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1B1535] tracking-tight leading-tight mb-5">
-            Your Career Is More Than a Single Opportunity.
-          </h2>
-
-          <p className="font-['General_Sans',sans-serif] text-base sm:text-lg text-[#51607A] leading-relaxed max-w-2xl mx-auto mb-10">
-            Discover your direction, develop your capabilities, and move forward with Hyrevix. Join
-            thousands of candidates building verifiable careers today.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/register"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#8064D8] hover:bg-[#6C4EC7] text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2.5 shadow-[0_8px_22px_rgba(128,100,216,0.32)] hover:scale-[1.01] no-underline"
-            >
-              <span>Explore Hyrevix</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/pricing"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-[#FAF8FF] border border-[#E9E2FF] text-[#1B1535] text-sm font-semibold transition-all inline-flex items-center justify-center"
-            >
-              <span>Compare Pricing Plans</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Universal Protected Footer */}
       <HirevixFooter />
     </div>
   );

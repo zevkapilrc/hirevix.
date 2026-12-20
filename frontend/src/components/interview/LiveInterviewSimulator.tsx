@@ -353,26 +353,26 @@ export function LiveInterviewSimulator({
         : 0;
 
     return (
-      <div className="rounded-[28px] bg-white border border-[#E9E2FF] shadow-md p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E9E2FF] pb-5">
+      <div className="rounded-[28px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-md p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-5">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6941F5] to-[#5427D9] text-white flex items-center justify-center shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5F4A8B] to-[#000000] text-white flex items-center justify-center shadow-sm">
               <Award size={24} />
             </div>
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                 Simulation Complete · {companyStyle}
               </span>
-              <h3 className="text-xl font-extrabold text-[#17143F] m-0">
+              <h3 className="text-xl font-extrabold text-[#28252D] m-0">
                 {role} Interview Debrief
               </h3>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="px-4 py-2 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center">
-              <div className="text-[10px] font-mono uppercase text-[#51607A]">Final Score</div>
-              <div className="text-2xl font-black text-[#6941F5]">
+            <div className="px-4 py-2 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-center">
+              <div className="text-[10px] font-mono uppercase text-[#575163]">Final Score</div>
+              <div className="text-2xl font-black text-[#5F4A8B]">
                 {avgOverall > 0 ? `${avgOverall}%` : "Skipped"}
               </div>
             </div>
@@ -380,7 +380,7 @@ export function LiveInterviewSimulator({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl bg-[#17143F] text-white text-xs font-bold hover:bg-[#2A2563] transition cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#2A2563] transition cursor-pointer"
               >
                 Back to Hub
               </button>
@@ -389,7 +389,7 @@ export function LiveInterviewSimulator({
         </div>
 
         {completedRounds.length === 0 ? (
-          <div className="p-6 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] text-center text-sm text-[#51607A]">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] text-center text-sm text-[#575163]">
             No rounds were submitted in this simulation. Launch a new drill to generate a rubric report.
           </div>
         ) : (
@@ -397,15 +397,15 @@ export function LiveInterviewSimulator({
             {completedRounds.map((r, i) => (
               <div
                 key={`${r.questionId}-${i}`}
-                className="p-5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-3"
+                className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-white border border-[#E9E2FF] text-[#6941F5]">
+                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B]">
                       Turn {i + 1} · {r.category}
                     </span>
                     {r.followUpAnswered && (
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35">
                         Follow-up Probe
                       </span>
                     )}
@@ -413,26 +413,26 @@ export function LiveInterviewSimulator({
                   <span
                     className={`text-xs font-mono font-extrabold px-3 py-1 rounded-full ${
                       r.evaluation.overallScore >= 80
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        : "bg-amber-50 text-amber-700 border border-amber-200"
+                        ? "bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]"
+                        : "bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35"
                     }`}
                   >
                     {r.evaluation.overallScore}% · {r.evaluation.status}
                   </span>
                 </div>
-                <p className="text-sm font-bold text-[#17143F] m-0">{r.question}</p>
+                <p className="text-sm font-bold text-[#28252D] m-0">{r.question}</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 rounded-xl bg-white border border-emerald-200/70">
-                    <div className="font-bold text-emerald-700 mb-1">Key Strengths</div>
-                    <ul className="m-0 pl-4 space-y-1 text-[#51607A]">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-emerald-200/70">
+                    <div className="font-bold text-[#287A55] mb-1">Key Strengths</div>
+                    <ul className="m-0 pl-4 space-y-1 text-[#575163]">
                       {r.evaluation.strengths.map((s, idx) => (
                         <li key={idx}>{s}</li>
                       ))}
                     </ul>
                   </div>
-                  <div className="p-3 rounded-xl bg-white border border-amber-200/70">
-                    <div className="font-bold text-amber-700 mb-1">Targeted Upgrades</div>
-                    <ul className="m-0 pl-4 space-y-1 text-[#51607A]">
+                  <div className="p-3 rounded-xl bg-[#FFFFFF] border border-amber-200/70">
+                    <div className="font-bold text-[#5F4A8B] mb-1">Targeted Upgrades</div>
+                    <ul className="m-0 pl-4 space-y-1 text-[#575163]">
                       {r.evaluation.improvements.map((imp, idx) => (
                         <li key={idx}>{imp}</li>
                       ))}
@@ -456,7 +456,7 @@ export function LiveInterviewSimulator({
               setIsFinished(false);
               setIsFollowUpMode(false);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] transition cursor-pointer"
           >
             <RotateCcw size={14} />
             <span>Restart Simulation</span>
@@ -469,15 +469,15 @@ export function LiveInterviewSimulator({
   return (
     <div
       id="live-simulator-cockpit"
-      className="scroll-mt-24 rounded-[28px] bg-white border border-[#E9E2FF] shadow-lg overflow-hidden"
+      className="scroll-mt-24 rounded-[28px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-lg overflow-hidden"
     >
       {/* Studio Top Bar */}
-      <div className="bg-[#17143F] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#5F4A8B] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#6941F5] to-[#8F6FFF] text-white font-bold shadow-inner">
+          <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#5F4A8B] to-[#8F6FFF] text-white font-bold shadow-inner">
             <Sparkles size={18} />
             {isSpeaking && (
-              <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#17143F] animate-pulse" />
+              <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#000000] animate-pulse" />
             )}
           </div>
           <div>
@@ -513,7 +513,7 @@ export function LiveInterviewSimulator({
             onClick={handleToggleVoiceReadout}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               voiceEnabled
-                ? "bg-[#6941F5] text-white"
+                ? "bg-[#5F4A8B] text-white"
                 : "bg-white/10 text-white/80 hover:bg-white/15"
             }`}
             title="Toggle AI Interviewer voice readout"
@@ -550,53 +550,53 @@ export function LiveInterviewSimulator({
       </div>
 
       {/* Main Split Cockpit */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E9E2FF]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E6E1EC]">
         {/* Left: Question & Rubric Context */}
-        <div className="lg:col-span-5 p-6 bg-[#FAF8FF]/60 space-y-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 p-6 bg-[#FFFFFF]/60 space-y-5 flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#F0ECFF] text-[#6941F5]">
+              <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#E8DFF0] text-[#5F4A8B]">
                 {currentQuestion.category}
               </span>
               <span
                 className={`text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg ${
                   currentQuestion.difficulty === "Easy"
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    ? "bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]"
                     : currentQuestion.difficulty === "Medium"
-                    ? "bg-amber-50 text-amber-700 border border-amber-200"
-                    : "bg-rose-50 text-rose-700 border border-rose-200"
+                    ? "bg-[#FEF8D4] text-[#5F4A8B] border border-[#E6E1EC]/35"
+                    : "bg-[#FDF0F0] text-[#B74747] border border-[#F2D2D2]/50"
                 }`}
               >
                 {currentQuestion.difficulty}
               </span>
               {isFollowUpMode && (
-                <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#17143F] text-white">
+                <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#5F4A8B] text-white">
                   Adaptive Follow-Up Probe
                 </span>
               )}
             </div>
 
             <div>
-              <h3 className="text-lg sm:text-xl font-extrabold text-[#17143F] leading-snug m-0">
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#28252D] leading-snug m-0">
                 {promptText}
               </h3>
-              <p className="text-xs text-[#51607A] mt-2 leading-relaxed m-0">
+              <p className="text-xs text-[#575163] mt-2 leading-relaxed m-0">
                 {currentQuestion.whyAsked}
               </p>
             </div>
 
             {/* Online Provenance Badge */}
             {currentQuestion.sourceName && (
-              <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-[#E9E2FF] text-[11px] text-[#51607A]">
+              <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] text-[#575163]">
                 <span className="truncate font-mono">
-                  Source: <strong className="text-[#17143F]">{currentQuestion.sourceName}</strong>
+                  Source: <strong className="text-[#28252D]">{currentQuestion.sourceName}</strong>
                 </span>
                 {currentQuestion.sourceUrl && (
                   <a
                     href={currentQuestion.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#6941F5] font-bold hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 text-[#5F4A8B] font-bold hover:underline shrink-0"
                   >
                     <span>Ref</span>
                     <ExternalLink size={11} />
@@ -607,14 +607,14 @@ export function LiveInterviewSimulator({
 
             {/* Expected Rubric Concepts */}
             <div className="space-y-2">
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#51607A]">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#575163]">
                 Key Concepts Interviewer Listens For
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {currentQuestion.expectedSkills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#E9E2FF] text-[#17143F]"
+                    className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D]"
                   >
                     {skill}
                   </span>
@@ -627,16 +627,16 @@ export function LiveInterviewSimulator({
               <button
                 type="button"
                 onClick={() => setShowHints((h) => !h)}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6941F5] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5F4A8B] hover:underline cursor-pointer"
               >
                 <Lightbulb size={14} />
                 <span>{showHints ? "Hide Interviewer Hints" : "Need a Hint? Reveal Structuring Cues"}</span>
               </button>
               {showHints && (
-                <div className="mt-2 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5 text-xs text-amber-950">
+                <div className="mt-2 p-3.5 rounded-xl bg-amber-50/70 border border-[#E6E1EC]/35 space-y-1.5 text-xs text-amber-950">
                   {currentQuestion.hints.map((h, i) => (
                     <div key={i} className="flex items-start gap-2">
-                      <span className="font-mono font-bold text-amber-700">{i + 1}.</span>
+                      <span className="font-mono font-bold text-[#5F4A8B]">{i + 1}.</span>
                       <span>{h}</span>
                     </div>
                   ))}
@@ -647,7 +647,7 @@ export function LiveInterviewSimulator({
 
           {/* Optional Self-View Webcam */}
           {cameraStream && (
-            <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-[#E9E2FF] aspect-video">
+            <div className="relative rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#E6E1EC] aspect-video">
               <video
                 ref={videoRef}
                 autoPlay
@@ -664,14 +664,14 @@ export function LiveInterviewSimulator({
         </div>
 
         {/* Right: Answer Input Studio OR Instant Rubric Evaluation */}
-        <div className="lg:col-span-7 p-6 space-y-5 flex flex-col justify-between bg-white">
+        <div className="lg:col-span-7 p-6 space-y-5 flex flex-col justify-between bg-[#FFFFFF]">
           {mediaNotice && (
-            <div className="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
+            <div className="px-3.5 py-2.5 rounded-xl bg-[#FEF8D4] border border-[#E6E1EC]/35 text-xs text-[#5F4A8B] flex items-center justify-between gap-2">
               <span>{mediaNotice}</span>
               <button
                 type="button"
                 onClick={() => setMediaNotice(null)}
-                className="text-amber-700 hover:text-amber-900 cursor-pointer"
+                className="text-[#5F4A8B] hover:text-[#5F4A8B] cursor-pointer"
               >
                 <X size={13} />
               </button>
@@ -681,22 +681,22 @@ export function LiveInterviewSimulator({
           {currentEval ? (
             /* Evaluated Turn Feedback */
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6E1EC]">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                     Instant AI Rubric Feedback
                   </span>
-                  <h4 className="text-lg font-extrabold text-[#17143F] m-0">
+                  <h4 className="text-lg font-extrabold text-[#28252D] m-0">
                     Turn Assessment · {currentEval.status}
                   </h4>
                 </div>
                 <div className="flex items-center gap-3">
                   {currentEval.estimatedWpm && (
-                    <div className="px-3 py-1.5 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF] text-[11px] font-mono text-[#51607A]">
-                      Pace: <strong className="text-[#17143F]">{currentEval.estimatedWpm} WPM</strong>
+                    <div className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[11px] font-mono text-[#575163]">
+                      Pace: <strong className="text-[#28252D]">{currentEval.estimatedWpm} WPM</strong>
                     </div>
                   )}
-                  <div className="px-4 py-2 rounded-2xl bg-gradient-to-br from-[#6941F5] to-[#5427D9] text-white text-center shadow-xs">
+                  <div className="px-4 py-2 rounded-2xl bg-gradient-to-br from-[#5F4A8B] to-[#000000] text-white text-center shadow-xs">
                     <span className="text-lg font-black">{currentEval.overallScore}%</span>
                   </div>
                 </div>
@@ -712,17 +712,17 @@ export function LiveInterviewSimulator({
                 ].map((metric) => (
                   <div
                     key={metric.label}
-                    className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]"
+                    className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]"
                   >
-                    <div className="text-[10px] font-mono uppercase text-[#51607A]">
+                    <div className="text-[10px] font-mono uppercase text-[#575163]">
                       {metric.label}
                     </div>
-                    <div className="text-base font-extrabold text-[#17143F] mt-0.5">
+                    <div className="text-base font-extrabold text-[#28252D] mt-0.5">
                       {metric.val}%
                     </div>
-                    <div className="h-1.5 rounded-full bg-[#E9E2FF] mt-1.5 overflow-hidden">
+                    <div className="h-1.5 rounded-full bg-[#E8DFF0] mt-1.5 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#6941F5]"
+                        className="h-full rounded-full bg-[#5F4A8B]"
                         style={{ width: `${Math.min(100, metric.val)}%` }}
                       />
                     </div>
@@ -732,8 +732,8 @@ export function LiveInterviewSimulator({
 
               {/* Concepts Covered vs Missing */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-                  <div className="font-bold text-emerald-800 flex items-center gap-1.5">
+                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-[#CBE3D6] space-y-2">
+                  <div className="font-bold text-[#287A55] flex items-center gap-1.5">
                     <CheckCircle2 size={14} />
                     <span>Covered Concepts</span>
                   </div>
@@ -741,7 +741,7 @@ export function LiveInterviewSimulator({
                     {currentEval.coveredConcepts.map((c, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 rounded-md bg-white border border-emerald-200 text-emerald-800 font-semibold"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#CBE3D6] text-[#287A55] font-semibold"
                       >
                         {c}
                       </span>
@@ -749,8 +749,8 @@ export function LiveInterviewSimulator({
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-                  <div className="font-bold text-amber-800 flex items-center gap-1.5">
+                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-[#E6E1EC]/35 space-y-2">
+                  <div className="font-bold text-[#5F4A8B] flex items-center gap-1.5">
                     <AlertTriangle size={14} />
                     <span>Missing / Next to Add</span>
                   </div>
@@ -759,13 +759,13 @@ export function LiveInterviewSimulator({
                       currentEval.missingConcepts.map((c, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 rounded-md bg-white border border-amber-200 text-amber-800 font-semibold"
+                          className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC]/35 text-[#5F4A8B] font-semibold"
                         >
                           {c}
                         </span>
                       ))
                     ) : (
-                      <span className="text-emerald-700 font-semibold">
+                      <span className="text-[#287A55] font-semibold">
                         All target concepts covered!
                       </span>
                     )}
@@ -775,26 +775,26 @@ export function LiveInterviewSimulator({
 
               {/* Strengths & Model Structure */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-1.5">
-                  <div className="font-bold text-[#17143F]">Strengths & Upgrades</div>
-                  <ul className="m-0 pl-4 space-y-1 text-[#51607A]">
+                <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5">
+                  <div className="font-bold text-[#28252D]">Strengths & Upgrades</div>
+                  <ul className="m-0 pl-4 space-y-1 text-[#575163]">
                     {currentEval.strengths.slice(0, 2).map((s, i) => (
                       <li key={`s-${i}`}>{s}</li>
                     ))}
                     {currentEval.improvements.slice(0, 2).map((imp, i) => (
-                      <li key={`i-${i}`} className="text-amber-800">
+                      <li key={`i-${i}`} className="text-[#5F4A8B]">
                         {imp}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#FAF8FF] border border-[#E9E2FF] space-y-1.5">
-                  <div className="font-bold text-[#17143F] flex items-center gap-1.5">
-                    <Layers size={13} className="text-[#6941F5]" />
+                <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-1.5">
+                  <div className="font-bold text-[#28252D] flex items-center gap-1.5">
+                    <Layers size={13} className="text-[#5F4A8B]" />
                     <span>Model Answer Framework</span>
                   </div>
-                  <ul className="m-0 pl-4 space-y-1 text-[#51607A]">
+                  <ul className="m-0 pl-4 space-y-1 text-[#575163]">
                     {currentEval.modelStructure.map((step, i) => (
                       <li key={i}>{step}</li>
                     ))}
@@ -803,19 +803,19 @@ export function LiveInterviewSimulator({
               </div>
 
               {/* Adaptive Follow-up Prompt Card */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#F0ECFF] to-[#FAF8FF] border border-[#D8CEFF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#E8DFF0] to-[#FFFFFF] border border-[#D8CEFF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6941F5]">
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B]">
                     Interviewer Adaptive Follow-Up Probe
                   </div>
-                  <p className="text-xs font-bold text-[#17143F] m-0">
+                  <p className="text-xs font-bold text-[#28252D] m-0">
                     {currentEval.followUpQuestion}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleTriggerFollowUp}
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#6941F5]/30 text-[#6941F5] text-xs font-bold hover:bg-[#6941F5] hover:text-white transition cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#5F4A8B]/30 text-[#5F4A8B] text-xs font-bold hover:bg-[#392A59] hover:text-white transition cursor-pointer"
                 >
                   <MessageSquarePlus size={14} />
                   <span>Answer Follow-Up</span>
@@ -823,14 +823,14 @@ export function LiveInterviewSimulator({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="text-[11px] font-mono text-[#51607A] flex items-center gap-1">
-                  <ShieldCheck size={13} className="text-[#6941F5]" />
+                <span className="text-[11px] font-mono text-[#575163] flex items-center gap-1">
+                  <ShieldCheck size={13} className="text-[#5F4A8B]" />
                   <span>Scored via {currentEval.evaluatedBy}</span>
                 </span>
                 <button
                   type="button"
                   onClick={handleAdvanceRound}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6941F5] text-white text-xs font-bold hover:bg-[#5427D9] transition shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5F4A8B] text-white text-xs font-bold hover:bg-[#49376F] transition shadow-sm cursor-pointer"
                 >
                   <span>
                     {currentIdx < activeQuestions.length - 1
@@ -847,25 +847,25 @@ export function LiveInterviewSimulator({
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold text-[#17143F]">Your Simulated Answer</span>
+                    <span className="text-xs font-bold text-[#28252D]">Your Simulated Answer</span>
                     <button
                       type="button"
                       onClick={() => insertFramework("star")}
-                      className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] hover:bg-[#F0ECFF] transition cursor-pointer"
+                      className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] hover:bg-[#E8DFF0] transition cursor-pointer"
                     >
                       + STAR
                     </button>
                     <button
                       type="button"
                       onClick={() => insertFramework("system")}
-                      className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] hover:bg-[#F0ECFF] transition cursor-pointer"
+                      className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] hover:bg-[#E8DFF0] transition cursor-pointer"
                     >
                       + Architecture
                     </button>
                     <button
                       type="button"
                       onClick={() => insertFramework("complexity")}
-                      className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] hover:bg-[#F0ECFF] transition cursor-pointer"
+                      className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] hover:bg-[#E8DFF0] transition cursor-pointer"
                     >
                       + Complexity
                     </button>
@@ -877,7 +877,7 @@ export function LiveInterviewSimulator({
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       isRecordingMic
                         ? "bg-rose-600 text-white animate-pulse"
-                        : "bg-[#F0ECFF] text-[#6941F5] hover:bg-[#E4DCFF]"
+                        : "bg-[#E8DFF0] text-[#5F4A8B] hover:bg-[#E4DCFF]"
                     }`}
                   >
                     {isRecordingMic ? <MicOff size={14} /> : <Mic size={14} />}
@@ -890,12 +890,12 @@ export function LiveInterviewSimulator({
                   onChange={(e) => setUserAnswer(e.target.value)}
                   rows={8}
                   placeholder="Speak via microphone or type your structured response here. Mention concrete trade-offs, scalability constraints, or STAR metrics for top rubric scores..."
-                  className="w-full rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF]/60 p-4 text-sm text-[#17143F] placeholder:text-[#51607A]/60 focus:outline-none focus:ring-2 focus:ring-[#6941F5]/30 focus:border-[#6941F5] resize-y leading-relaxed"
+                  className="w-full rounded-2xl border border-[#E6E1EC] bg-[#FFFFFF]/60 p-4 text-sm text-[#28252D] placeholder:text-[#28252D]/60 focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/30 focus:border-[#5F4A8B] resize-y leading-relaxed"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="text-[11px] font-mono text-[#51607A]">
+                <div className="text-[11px] font-mono text-[#575163]">
                   <span>{wordCount} words</span>
                   {wordCount > 0 && roundElapsedSec > 5 && (
                     <span> · ~{Math.round((wordCount / roundElapsedSec) * 60)} WPM</span>
@@ -906,7 +906,7 @@ export function LiveInterviewSimulator({
                   <button
                     type="button"
                     onClick={handleAdvanceRound}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E9E2FF] text-[#51607A] text-xs font-bold hover:text-[#17143F] hover:bg-[#FAF8FF] transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E6E1EC] text-[#575163] text-xs font-bold hover:text-[#28252D] hover:bg-[#F7F5F2] transition cursor-pointer"
                   >
                     <span>Skip Question</span>
                     <SkipForward size={13} />
@@ -916,7 +916,7 @@ export function LiveInterviewSimulator({
                     type="button"
                     disabled={!userAnswer.trim() || isEvaluating}
                     onClick={handleEvaluate}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#5427D9] text-white text-xs font-bold hover:opacity-95 disabled:opacity-50 transition shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#5F4A8B] to-[#000000] text-white text-xs font-bold hover:opacity-95 disabled:opacity-50 transition shadow-sm cursor-pointer"
                   >
                     {isEvaluating ? (
                       <>

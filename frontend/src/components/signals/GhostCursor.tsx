@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { Sparkles } from "lucide-react";
@@ -64,22 +64,22 @@ export function GhostCursor({ className = "", isPaused = false }: GhostCursorPro
         >
           <path
             d="M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z"
-            fill="#1F6FEB"
+            fill="#5F4A8B"
             stroke="#FFFFFF"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
         </svg>
 
-        {/* Named Cursor Chip: Azure #1F6FEB, white text */}
-        <div className="px-2 py-0.5 rounded-full bg-[#1F6FEB] text-white text-[11px] font-mono font-bold tracking-tight shadow-subtle flex items-center gap-1">
+        {/* Named Cursor Chip: Azure #5F4A8B, white text */}
+        <div className="px-2 py-0.5 rounded-full bg-[#5F4A8B] text-white text-[11px] font-mono font-bold tracking-tight shadow-subtle flex items-center gap-1">
           <Sparkles size={11} className="text-[#FFC857]" />
-          <span>HYREVIX AI</span>
+          <span>Hirevix. AI</span>
         </div>
 
         {/* Click ripple effect when in 'click' stage */}
         {stage === "click" && (
-          <span className="absolute -left-2 -top-2 w-8 h-8 rounded-full border border-[#1F6FEB] animate-ping opacity-75" />
+          <span className="absolute -left-2 -top-2 w-8 h-8 rounded-full border border-[#5F4A8B] animate-ping opacity-75" />
         )}
       </div>
     </div>

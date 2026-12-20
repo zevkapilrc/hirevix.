@@ -14,6 +14,7 @@ from ..database import get_db
 from ..models.application import JobApplication
 from ..models.user import User
 from ..core.entitlements import resolve_user_from_request
+from ..services.career_os_service import CareerOSService
 
 router = APIRouter(tags=["Job Applications"])
 
@@ -232,6 +233,16 @@ def create_application(
     db.add(application)
     db.commit()
     db.refresh(application)
+    CareerOSService.record_activity(
+        db,
+        user_id=current_user.id,
+        event_type="application_submitted" if (application.status or "").lower() != "saved" else "job_saved",
+        source_page="jobs",
+        entity_type="application",
+        entity_id=str(application.job_id or application.id),
+        title=f"{'Applied to' if (application.status or '').lower() != 'saved' else 'Saved'} {application.role} at {application.company}",
+        summary=f"Stage: {application.status}",
+    )
     return application
 
 
@@ -285,6 +296,17 @@ def update_application(
     application.updated_at = datetime.utcnow()
     db.commit()
     db.refresh(application)
+    CareerOSService.record_activity(
+        db,
+        user_id=current_user.id,
+        event_type="application_updated",
+        source_page="jobs",
+        entity_type="application",
+        entity_id=str(application.job_id or application.id),
+        title=f"Updated {application.role} at {application.company} → {application.status}",
+        summary=application.notes or f"Stage changed to {application.status}",
+        dedupe_minutes=0,
+    )
     return application
 
 

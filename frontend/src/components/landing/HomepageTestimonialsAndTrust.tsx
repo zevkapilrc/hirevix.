@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ShieldCheck, Lock, EyeOff, UserCheck, CheckCircle2 } from "lucide-react";
@@ -14,7 +14,7 @@ export default function HomepageTestimonialsAndTrust() {
     },
     {
       quote:
-        "What sets Hyrevix apart from generic AI builders is that it doesn't invent false achievements. It pushed me to quantify the actual pipeline optimizations I delivered, giving me answers I was proud to defend in my technical rounds.",
+        "What sets Hirevix. apart from generic AI builders is that it doesn't invent false achievements. It pushed me to quantify the actual pipeline optimizations I delivered, giving me answers I was proud to defend in my technical rounds.",
       author: "Rahul N.",
       role: "Senior Backend Engineer",
       industry: "Enterprise SaaS · Hyderabad",
@@ -68,7 +68,7 @@ export default function HomepageTestimonialsAndTrust() {
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-7 text-left flex flex-col justify-between shadow-[var(--hx-shadow-sm)] hover:border-[var(--hx-primary-border)] hover:shadow-[var(--hx-shadow-hover)] hover:-translate-y-0.5 transition-all"
+              className="bg-[#FFFFFF] rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-7 text-left flex flex-col justify-between shadow-[var(--hx-shadow-sm)] hover:border-[var(--hx-primary-border)] hover:shadow-[var(--hx-shadow-hover)] hover:-translate-y-0.5 transition-all"
             >
               <div className="mb-6">
                 <div className="text-2xl text-[var(--hx-primary)] font-serif mb-3">“</div>
@@ -87,7 +87,7 @@ export default function HomepageTestimonialsAndTrust() {
         </div>
 
         {/* Trust & Security Pillar */}
-        <div className="max-w-4xl mx-auto bg-white rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-8 sm:p-10 shadow-[var(--hx-shadow-sm)] text-left">
+        <div className="max-w-4xl mx-auto bg-[#FFFFFF] rounded-[var(--hx-radius)] border border-[var(--hx-border)] p-8 sm:p-10 shadow-[var(--hx-shadow-sm)] text-left">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-[var(--hx-border-light)]">
             <div>
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--hx-success)] block mb-1">

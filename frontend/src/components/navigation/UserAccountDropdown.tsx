@@ -23,7 +23,9 @@ import {
 } from "lucide-react";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
+import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { paymentService, SubscriptionStatusResult } from "@/src/lib/services/paymentService";
+import { ProfileCard } from "@/src/components/ui/ProfileCard";
 import { cn } from "@/lib/utils";
 
 export interface UserAccountDropdownProps {
@@ -39,6 +41,8 @@ export function UserAccountDropdown({
   const pathname = usePathname() || "";
   const { user, signOut } = useFirebaseAuth();
   const authStoreUser = useAuthStore((s) => s.user);
+  const masterBundle = useCareerProfileStore((s) => s.masterBundle);
+  const careerProfile = useCareerProfileStore((s) => s.profile);
 
   const [isOpen, setIsOpen] = useState(false);
   const [subInfo, setSubInfo] = useState<SubscriptionStatusResult | null>(null);
@@ -47,13 +51,24 @@ export function UserAccountDropdown({
   const containerRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
 
-  // Resolve user identity
+  // Resolve user identity from Master Profile + Auth
   const currentUser = user || authStoreUser;
   const userDisplayName =
+    masterBundle?.personal?.full_name ||
     (user?.displayName || authStoreUser?.name || "Candidate") as string;
-  const userEmail = (user?.email || authStoreUser?.email || "") as string;
+  const userEmail = (masterBundle?.personal?.email || user?.email || authStoreUser?.email || "") as string;
+  const targetSubtitle =
+    masterBundle?.personal?.headline ||
+    masterBundle?.personal?.primary_career_goal ||
+    careerProfile?.currentRole ||
+    userEmail ||
+    "Career Workspace";
   const isEmailVerified = Boolean((user as any)?.emailVerified);
-  const photoURL = (user as any)?.photoURL || null;
+  const photoURL = (user as any)?.photoURL || masterBundle?.personal?.profile_photo_url || null;
+  const profileCompletionPct =
+    masterBundle?.completion?.percentage !== undefined
+      ? masterBundle.completion.percentage
+      : undefined;
 
   const userInitials = userDisplayName
     ? userDisplayName
@@ -87,6 +102,29 @@ export function UserAccountDropdown({
     : subInfo?.state === "PAYMENT_PENDING"
     ? "Payment Pending"
     : "Free Tier";
+
+  // Lock background scroll without scrollbar-width layout shift/flicker
+  useEffect(() => {
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+    if (!isOpen) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyPaddingRight = document.body.style.paddingRight;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.paddingRight = prevBodyPaddingRight;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [isOpen]);
 
   // Close on outside click
   useEffect(() => {
@@ -165,7 +203,7 @@ export function UserAccountDropdown({
     {
       group: "primary",
       id: "profile",
-      label: "My Profile",
+      label: "My Account",
       href: "/profile",
       icon: UserIcon,
       active: pathname.startsWith("/profile"),
@@ -174,7 +212,7 @@ export function UserAccountDropdown({
       group: "primary",
       id: "resumes",
       label: "My Resumes",
-      href: "/resume",
+      href: "/resume/my-resumes",
       icon: FileText,
       active: pathname.startsWith("/resume"),
     },
@@ -197,15 +235,15 @@ export function UserAccountDropdown({
     {
       group: "primary",
       id: "billing",
-      label: "Plans & Billing",
-      href: "/pricing",
+      label: "Subscription",
+      href: "/billing",
       icon: CreditCard,
-      active: pathname === "/pricing" || pathname === "/dashboard/payments",
+      active: pathname.startsWith("/billing") || pathname === "/pricing" || pathname === "/dashboard/payments",
     },
     {
       group: "management",
       id: "settings",
-      label: "Account Settings",
+      label: "Settings",
       href: "/settings",
       icon: Settings,
       active: pathname.startsWith("/settings"),
@@ -230,10 +268,10 @@ export function UserAccountDropdown({
       group: "management",
       id: "help",
       label: "Help & Support",
-      href: "mailto:founders@hyrevix.com",
+      href: "/help",
       icon: HelpCircle,
-      isExternal: true,
-      active: false,
+      isExternal: false,
+      active: pathname.startsWith("/help"),
     },
   ];
 
@@ -256,9 +294,9 @@ export function UserAccountDropdown({
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-label={`User account menu for ${userDisplayName}`}
-        className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full hover:bg-lavender-50/70 border border-transparent hover:border-[#E9E2FF] focus:outline-none focus:ring-2 focus:ring-[#6941F5]/30 transition-all cursor-pointer group"
+        className="flex items-center gap-2 h-9 pl-1 pr-2.5 rounded-full bg-white hover:bg-[#F7F5F2] border border-[#E6E1EC] hover:border-[#5F4A8B]/30 shadow-[0_1px_2px_rgba(20,31,25,0.04)] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20 transition-all cursor-pointer group"
       >
-        <div className="w-8 h-8 rounded-full bg-[#6941F5] text-white flex items-center justify-center text-xs font-bold shadow-xs ring-2 ring-white overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+        <div className="w-7 h-7 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center text-xs font-semibold ring-1 ring-[#E8DFF0] overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
           {photoURL ? (
             <img
               src={photoURL}
@@ -269,137 +307,86 @@ export function UserAccountDropdown({
             <span>{userInitials}</span>
           )}
         </div>
-        <span className="hidden sm:inline-block text-xs font-semibold text-[#1B1535] max-w-[110px] truncate">
+        <span className="hidden xl:inline-block text-xs font-semibold text-[#28252D] max-w-[110px] truncate">
           {userDisplayName.split(" ")[0]}
         </span>
         <ChevronDown
           className={cn(
-            "w-3.5 h-3.5 text-[#51607A] group-hover:text-[#1B1535] transition-transform duration-200 stroke-[2.2]",
-            isOpen && "rotate-180"
+            "w-3.5 h-3.5 text-[#575163] group-hover:text-[#5F4A8B] transition-transform duration-200 stroke-[2]",
+            isOpen && "rotate-180 text-[#5F4A8B]"
           )}
         />
       </button>
 
-      {/* ── Dropdown Popover ── */}
+      {/* ── Profile Card Dropdown Popover ── */}
       {isOpen && (
         <div
           role="menu"
           aria-orientation="vertical"
           aria-labelledby="hirevix-profile-dropdown-trigger"
           className={cn(
-            "absolute mt-2 w-72 sm:w-80 rounded-2xl bg-white border border-[#E9E2FF] shadow-xl z-50 text-left overflow-hidden transition-all duration-150 animate-in fade-in-0 zoom-in-95",
+            "absolute mt-2.5 z-50 transition-all duration-150 animate-in fade-in-0 zoom-in-95 overscroll-contain max-h-[calc(100dvh-84px)] overflow-y-auto rounded-[22px]",
             align === "right" ? "right-0" : "left-0"
           )}
         >
-          {/* ── 1. ACCOUNT HEADER ── */}
-          <div className="p-4 bg-gradient-to-br from-[#FAF8FF] to-white border-b border-[#E9E2FF]">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#6941F5] text-white flex items-center justify-center text-sm font-bold shadow-xs shrink-0 overflow-hidden ring-2 ring-white">
-                {photoURL ? (
-                  <img
-                    src={photoURL}
-                    alt={userDisplayName}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span>{userInitials}</span>
-                )}
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5">
-                  <p className="text-xs font-bold text-[#1B1535] truncate m-0">
-                    {userDisplayName}
-                  </p>
-                  {isEmailVerified && (
-                    <span title="Verified account" className="inline-flex">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    </span>
-                  )}
-                </div>
-                <p className="text-[11px] text-[#51607A] truncate font-mono m-0 mt-0.5">
-                  {userEmail}
-                </p>
-              </div>
-            </div>
-
-            {/* Plan Badge & Upgrade Shortcut */}
-            <div className="mt-3 pt-2.5 border-t border-[#E9E2FF]/70 flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-[#E9E2FF] text-[10px] font-mono font-bold text-[#6941F5]">
-                <Sparkles className="w-3 h-3 text-[#6941F5]" />
-                <span>{planLabel}</span>
-              </div>
-
-              {!subInfo?.is_pro ? (
-                <Link
-                  href="/pricing"
-                  onClick={() => setIsOpen(false)}
-                  className="text-[11px] font-semibold text-[#6941F5] hover:text-[#5427D9] flex items-center gap-1 no-underline"
-                >
-                  <span>Upgrade (₹99)</span>
-                  <ExternalLink className="w-2.5 h-2.5" />
-                </Link>
-              ) : (
-                <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                  All Access
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* ── 2. PRIMARY NAVIGATION ── */}
-          <div className="p-2 space-y-0.5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#51607A] px-3 py-1 block">
-              Workspace
-            </span>
-
-            {navItems
-              .filter((item) => item.group === "primary")
-              .map((item) => {
-                const Icon = item.icon;
-                const itemIndex = itemRefCounter++;
-                return (
+          <ProfileCard
+            name={userDisplayName}
+            subtitle={targetSubtitle}
+            photoURL={photoURL}
+            verified={isEmailVerified}
+            badgeText={planLabel}
+            completionPercentage={profileCompletionPct}
+            primaryAction={{
+              label: "Dashboard",
+              href: "/dashboard",
+              icon: <LayoutDashboard className="w-3.5 h-3.5" />,
+              onClick: () => setIsOpen(false),
+            }}
+            secondaryAction={{
+              label: "My Profile",
+              href: "/profile",
+              icon: <UserIcon className="w-3.5 h-3.5" />,
+              onClick: () => setIsOpen(false),
+            }}
+            footer={
+              <div className="p-2 flex items-center justify-between gap-2">
+                {!subInfo?.is_pro ? (
                   <Link
-                    key={item.id}
-                    ref={(el) => {
-                      menuItemsRef.current[itemIndex] = el;
-                    }}
-                    href={item.href}
-                    role="menuitem"
+                    href="/pricing"
                     onClick={() => setIsOpen(false)}
-                    className={cn(
-                      "flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors no-underline",
-                      item.active
-                        ? "bg-[#FAF8FF] text-[#6941F5] font-semibold border border-[#E9E2FF]"
-                        : "text-[#1B1535] hover:bg-[#FAF8FF] hover:text-[#6941F5]"
-                    )}
+                    className="type-button inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#EEE8FA] hover:bg-[#E1D5F5] border border-[#D9CEE6] text-[#6D44B8] text-[11px] font-semibold no-underline transition-colors"
                   >
-                    <Icon
-                      className={cn(
-                        "w-4 h-4 shrink-0",
-                        item.active ? "text-[#6941F5]" : "text-[#51607A]"
-                      )}
-                    />
-                    <span>{item.label}</span>
+                    <Sparkles className="w-3 h-3" />
+                    <span>Upgrade Pro</span>
                   </Link>
-                );
-              })}
-          </div>
-
-          {/* ── 3. ACCOUNT MANAGEMENT ── */}
-          <div className="p-2 pt-1 border-t border-[#E9E2FF] space-y-0.5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#51607A] px-3 py-1 block">
-              Account
-            </span>
-
-            {navItems
-              .filter((item) => item.group === "management")
-              .map((item) => {
-                const Icon = item.icon;
-                const itemIndex = itemRefCounter++;
-                if (item.isExternal) {
+                ) : (
+                  <span className="text-[11px] font-medium text-[#287A55] px-2">
+                    Pro Active
+                  </span>
+                )}
+                <button
+                  type="button"
+                  role="menuitem"
+                  ref={(el) => {
+                    menuItemsRef.current[itemRefCounter++] = el;
+                  }}
+                  onClick={handleSignOut}
+                  className="type-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] text-[#B74747] hover:bg-[#FDF0F0] transition-colors cursor-pointer border-none bg-transparent ml-auto"
+                >
+                  <LogOut className="w-3.5 h-3.5 shrink-0" />
+                  <span>Logout</span>
+                </button>
+              </div>
+            }
+          >
+            <div className="p-2 grid grid-cols-2 gap-1 text-left">
+              {navItems
+                .filter((item) => item.id !== "dashboard" && item.id !== "profile")
+                .map((item) => {
+                  const Icon = item.icon;
+                  const itemIndex = itemRefCounter++;
                   return (
-                    <a
+                    <Link
                       key={item.id}
                       ref={(el) => {
                         menuItemsRef.current[itemIndex] = el;
@@ -407,59 +394,25 @@ export function UserAccountDropdown({
                       href={item.href}
                       role="menuitem"
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#1B1535] hover:bg-[#FAF8FF] hover:text-[#6941F5] transition-colors no-underline"
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon className="w-4 h-4 text-[#51607A] shrink-0" />
-                        <span>{item.label}</span>
-                      </div>
-                      <ExternalLink className="w-3 h-3 text-[#51607A]" />
-                    </a>
-                  );
-                }
-                return (
-                  <Link
-                    key={item.id}
-                    ref={(el) => {
-                      menuItemsRef.current[itemIndex] = el;
-                    }}
-                    href={item.href}
-                    role="menuitem"
-                    onClick={() => setIsOpen(false)}
-                    className={cn(
-                      "flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors no-underline",
-                      item.active
-                        ? "bg-[#FAF8FF] text-[#6941F5] font-semibold border border-[#E9E2FF]"
-                        : "text-[#1B1535] hover:bg-[#FAF8FF] hover:text-[#6941F5]"
-                    )}
-                  >
-                    <Icon
                       className={cn(
-                        "w-4 h-4 shrink-0",
-                        item.active ? "text-[#6941F5]" : "text-[#51607A]"
+                        "flex items-center gap-2 px-2.5 py-2 rounded-[9px] text-[11.5px] font-medium transition-colors no-underline",
+                        item.active
+                          ? "bg-[#EEE8FA] text-[#6D44B8] font-semibold"
+                          : "text-[#575163] hover:bg-[#FAF8FC] hover:text-[#28252D]"
                       )}
-                    />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-          </div>
-
-          {/* ── 4. SESSION & SIGN OUT ── */}
-          <div className="p-2 border-t border-[#E9E2FF] bg-[#FAF8FF]/40">
-            <button
-              type="button"
-              role="menuitem"
-              ref={(el) => {
-                menuItemsRef.current[itemRefCounter++] = el;
-              }}
-              onClick={handleSignOut}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700 transition-colors cursor-pointer text-left border-none bg-transparent"
-            >
-              <LogOut className="w-4 h-4 shrink-0" />
-              <span>Sign Out</span>
-            </button>
-          </div>
+                    >
+                      <Icon
+                        className={cn(
+                          "w-3.5 h-3.5 shrink-0",
+                          item.active ? "text-[#6D44B8]" : "text-[#7E778B]"
+                        )}
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </Link>
+                  );
+                })}
+            </div>
+          </ProfileCard>
         </div>
       )}
     </div>

@@ -4,7 +4,9 @@ Supports user notifications, preferences, device management, Web Push subscripti
 domain event dispatching, and administrative delivery telemetry.
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect, status
+import hmac
+import os
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, WebSocket, WebSocketDisconnect, status
 from sqlalchemy.orm import Session
 from typing import Optional, Dict, Any, List
 from pydantic import BaseModel, Field
@@ -89,9 +91,37 @@ def list_notifications(
 @router.post("/dispatch", response_model=Dict[str, Any], status_code=status.HTTP_201_CREATED)
 def dispatch_notification(
     payload: NotificationDispatchPayload,
+    request: Request,
     db: Session = Depends(get_db),
 ):
-    """Internal/Domain dispatch endpoint for cross-module notifications."""
+    """Internal/Domain dispatch endpoint for cross-module notifications (requires internal secret or admin Bearer token)."""
+    expected_secret = (
+        os.getenv("INTERNAL_WEBHOOK_SECRET")
+        or os.getenv("CASHFREE_SECRET_KEY")
+        or os.getenv("JWT_SECRET")
+        or ""
+    ).strip()
+    provided_secret = (request.headers.get("x-internal-secret") or "").strip()
+    auth_header = (request.headers.get("authorization") or "").strip()
+
+    authorized = False
+    if expected_secret and provided_secret and hmac.compare_digest(provided_secret, expected_secret):
+        authorized = True
+    elif auth_header.lower().startswith("bearer "):
+        try:
+            from ..core.admin_auth import decode_admin_token
+            token_data = decode_admin_token(auth_header.split(" ", 1)[1].strip())
+            if token_data:
+                authorized = True
+        except Exception:
+            authorized = False
+
+    if not authorized:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Forbidden: notification dispatch requires internal secret or admin authentication.",
+        )
+
     result = NotificationService.create_and_dispatch(
         db=db,
         user_id=payload.userId,

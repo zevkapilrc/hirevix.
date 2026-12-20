@@ -35,8 +35,8 @@ export function BookmarkButton({
           : "px-5 py-2.5 text-xs"
       } ${
         isSaved
-          ? "bg-gradient-to-r from-[#3D66A8] via-[#DC2626] to-[#7A1527] text-white border-rose-400/40 shadow-[0_0_20px_rgba(225,29,72,0.45)]"
-          : "bg-white/[0.05] hover:bg-rose-500/10 text-slate-300 hover:text-white border-white/[0.12] hover:border-rose-500/40 shadow-sm"
+          ? "bg-gradient-to-r from-[#5F4A8B] via-[#DC2626] to-[#392A59] text-white border-rose-400/40 shadow-[0_0_20px_rgba(225,29,72,0.45)]"
+          : "bg-white/[0.05] hover:bg-rose-500/10 text-[#575163] hover:text-white border-white/[0.12] hover:border-rose-500/40 shadow-sm"
       } ${className}`}
       aria-label={isSaved ? "Remove from saved" : "Save job"}
       title={isSaved ? savedText : saveText}
@@ -52,7 +52,7 @@ export function BookmarkButton({
         <Bookmark
           size={size === "sm" ? 13 : 15}
           className={`transition-all duration-300 ${
-            isSaved ? "fill-white text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]" : "text-slate-400"
+            isSaved ? "fill-white text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]" : "text-[#7E778B]"
           }`}
         />
       </motion.div>

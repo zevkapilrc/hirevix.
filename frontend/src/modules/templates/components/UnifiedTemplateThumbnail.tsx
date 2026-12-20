@@ -63,7 +63,8 @@ export function UnifiedTemplateThumbnail({
     <div
       ref={containerRef}
       onClick={onClick}
-      className={`relative w-full ${aspectRatio} overflow-hidden rounded-[8px] bg-white border border-[#E5E1DB] shadow-2xs select-none ${className}`}
+      data-resume-paper="true"
+      className={`hirevix-paper-preserve relative w-full ${aspectRatio} overflow-hidden rounded-[8px] bg-white border border-[#E6E1EC] shadow-2xs select-none ${className}`}
     >
       {!shouldRenderLive ? (
         /* ── 1. STATIC THUMBNAIL IMAGE FOR NON-LOGGED-IN VISITORS ── */
@@ -100,21 +101,21 @@ export function UnifiedTemplateThumbnail({
         <div className="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between pointer-events-none gap-2">
           {/* Personalized Jewel Pill for Logged-In Users */}
           {isPersonalized ? (
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#6941F5] text-white shadow-xs border border-[#1B1535] inline-flex items-center gap-1.5 backdrop-blur-md">
+            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#5F4A8B] text-white shadow-xs border border-[#28252D] inline-flex items-center gap-1.5 backdrop-blur-md">
               <Sparkles size={11} className="text-[#F59E0B] animate-pulse" />
               <span className="truncate max-w-[120px]">
                 {candidateName ? `${candidateName.split(" ")[0]}'s Resume` : "Your Resume"}
               </span>
             </span>
           ) : (
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white/95 text-[#6D6763] border border-[#E7DED8] shadow-2xs inline-flex items-center gap-1">
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FFFFFF]/95 text-[#6D6763] border border-[#E7DED8] shadow-2xs inline-flex items-center gap-1">
               <span>Sample Preview</span>
             </span>
           )}
 
           {/* ATS Score Indicator */}
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white/95 text-emerald-800 border border-emerald-200/80 shadow-2xs inline-flex items-center gap-1 shrink-0 ml-auto">
-            <CheckCircle2 size={11} className="text-emerald-700" />
+          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FFFFFF]/95 text-[#287A55] border border-emerald-200/80 shadow-2xs inline-flex items-center gap-1 shrink-0 ml-auto">
+            <CheckCircle2 size={11} className="text-[#287A55]" />
             <span>{score}</span>
           </span>
         </div>

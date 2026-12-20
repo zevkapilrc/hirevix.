@@ -9,10 +9,15 @@ const BACKEND_URL =
 
 /**
  * Next.js Same-Origin Proxy: POST /api/resume/upload-and-analyze
- * Forwards multipart resume upload + optional job_description to FastAPI (/api/v1/resume/upload-and-analyze)
- * so desktop and mobile browsers on any host work without cross-origin or localhost resolution issues.
+ * Forwards multipart resume upload + optional job_description to FastAPI (/api/v1/resume/upload-and-analyze).
  */
 export async function POST(req: NextRequest) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(
+    () => controller.abort("BACKEND_ANALYSIS_TIMEOUT"),
+    115000
+  );
+
   try {
     const formData = await req.formData();
     const authHeader = req.headers.get("authorization");
@@ -30,7 +35,7 @@ export async function POST(req: NextRequest) {
         method: "POST",
         body: formData,
         headers,
-        signal: AbortSignal.timeout(55000),
+        signal: controller.signal,
       }
     );
 
@@ -38,7 +43,8 @@ export async function POST(req: NextRequest) {
     if (!payload) {
       return NextResponse.json(
         {
-          error: "Upstream resume analyzer returned an invalid response.",
+          error_code: "INTERNAL_SERVER_ERROR",
+          detail: "Upstream resume analyzer returned an invalid response.",
         },
         { status: upstreamRes.status || 502 }
       );
@@ -51,13 +57,21 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (err: any) {
+    const isTimeout =
+      controller.signal.aborted ||
+      err?.name === "TimeoutError" ||
+      err?.name === "AbortError";
     console.warn("[API /api/resume/upload-and-analyze] Proxy notice:", err?.message || err);
     return NextResponse.json(
       {
-        error: "Primary FastAPI analyzer timed out or was unreachable.",
-        detail: err?.message || "Upstream unavailable",
+        error_code: isTimeout ? "ANALYSIS_TIMEOUT" : "BACKEND_UNREACHABLE",
+        detail: isTimeout
+          ? "Primary resume analyzer exceeded the 115-second request budget."
+          : "Primary FastAPI analyzer is unreachable.",
       },
-      { status: 502 }
+      { status: isTimeout ? 504 : 502 }
     );
+  } finally {
+    clearTimeout(timeoutId);
   }
 }

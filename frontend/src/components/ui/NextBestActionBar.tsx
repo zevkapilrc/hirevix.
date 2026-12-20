@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -19,15 +19,15 @@ export interface NextBestActionBarProps {
 }
 
 const MODULE_BORDER_COLORS: Record<string, string> = {
-  resume: "#6941F5",
-  career: "#5427D9",
-  jobs: "#10B981",
-  interview: "#FF8A3D",
-  learning: "#E0508F",
+  resume: "#5F4A8B",
+  career: "#5F4A8B",
+  jobs: "#1F6E4A",
+  interview: "#5F4A8B",
+  learning: "#8A6220",
 };
 
 /**
- * Hyrevix Signature Next Best Action Bar
+ * Hirevix. Signature Next Best Action Bar
  * Persistent, slim card always answering "What should I do next?" with one focused CTA.
  */
 export function NextBestActionBar({
@@ -49,29 +49,29 @@ export function NextBestActionBar({
     title ||
     "Add quantified metrics to your Zoho Software Engineer bullet to gain +6 ATS points.";
   const effectiveCta = ctaText || actionLabel || "Fix bullet";
-  const accentColor = MODULE_BORDER_COLORS[module] || "#6941F5";
+  const accentColor = MODULE_BORDER_COLORS[module] || "#5F4A8B";
 
   return (
     <aside
       aria-label="Next best career action"
-      className={`w-full px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white border border-[#E9E2FF] shadow-2xs flex items-center justify-between gap-2.5 transition-all ${className}`}
+      className={`w-full px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-surface border border-line shadow-level-1 flex items-center justify-between gap-2.5 transition-all ${className}`}
       style={{ borderLeftColor: accentColor, borderLeftWidth: 3 }}
     >
       <div className="flex items-center gap-2.5 flex-1 min-w-0">
-        <div className="w-6 h-6 rounded-lg bg-[#F0ECFF] flex items-center justify-center shrink-0 text-[#6941F5]">
-          <Compass className="w-3.5 h-3.5 text-[#6941F5]" />
+        <div className="w-6 h-6 rounded-lg bg-[#E8DFF0] flex items-center justify-center shrink-0 text-[#5F4A8B]">
+          <Compass className="w-3.5 h-3.5 text-[#5F4A8B]" />
         </div>
 
         <div className="min-w-0 flex-1 flex items-center gap-2">
-          <span className="hidden md:inline-flex font-mono text-[10px] font-bold uppercase tracking-wider text-[#6941F5] shrink-0">
+          <span className="hidden md:inline-flex font-mono text-[10px] font-bold uppercase tracking-wider text-[#5F4A8B] shrink-0">
             Next Action
           </span>
           {impactLabel && (
-            <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full bg-[#E8F8F0] text-[#059669] shrink-0">
+            <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#5F4A8B] shrink-0">
               {impactLabel}
             </span>
           )}
-          <p className="font-sans text-xs text-[#17143F] font-medium truncate m-0">
+          <p className="font-sans text-xs text-ink-950 font-medium truncate m-0">
             {effectiveText}
           </p>
         </div>
@@ -81,7 +81,7 @@ export function NextBestActionBar({
         {ctaHref ? (
           <Link
             href={ctaHref}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white font-sans text-[11px] font-bold transition-all no-underline whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-sans text-[11px] font-bold transition-all no-underline whitespace-nowrap"
           >
             <span>{effectiveCta}</span>
             <ArrowRight className="w-3 h-3" />
@@ -90,7 +90,7 @@ export function NextBestActionBar({
           <button
             type="button"
             onClick={onCtaClick}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#6941F5] hover:bg-[#5427D9] text-white font-sans text-[11px] font-bold transition-all cursor-pointer border-none whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white font-sans text-[11px] font-bold transition-all cursor-pointer border-none whitespace-nowrap"
           >
             <span>{effectiveCta}</span>
             <ArrowRight className="w-3 h-3" />
@@ -101,7 +101,7 @@ export function NextBestActionBar({
           <button
             type="button"
             onClick={onDismiss}
-            className="p-1 rounded-md text-[#51607A] hover:text-[#17143F] hover:bg-[#FAF8FF] transition-colors cursor-pointer"
+            className="p-1 rounded-md text-[#575163] hover:text-[#28252D] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
             aria-label="Dismiss action recommendation"
           >
             <X className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-import {
+﻿import {
   SkillGapAnalysisResult,
   AnalyzedSkill,
   SkillStatus,
@@ -344,7 +344,7 @@ export function analyzeSkillGaps(
     if (hasLearning) {
       evidence.push({
         sourceType: "learning",
-        sourceName: "Hyrevix Learning",
+        sourceName: "Hirevix. Learning",
         detail: `Completed verified learning path milestone`,
         verified: true,
       });

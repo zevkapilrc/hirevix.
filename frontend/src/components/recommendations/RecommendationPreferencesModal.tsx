@@ -83,20 +83,20 @@ export function RecommendationPreferencesModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="rec-preferences-title"
-      className="fixed inset-0 bg-[#0E0C22]/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
+      className="fixed inset-0 bg-[#0E0C22]/50  z-50 flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
     >
-      <div className="bg-white rounded-2xl max-w-lg w-full border border-[#E9E2FF] shadow-2xl overflow-hidden flex flex-col max-h-[85vh] select-none">
+      <div className="bg-[#FFFFFF] rounded-2xl max-w-lg w-full border border-[#E6E1EC] shadow-2xl overflow-hidden flex flex-col max-h-[85vh] select-none">
         {/* Header */}
-        <div className="p-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between">
+        <div className="p-5 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#6941F5] flex items-center justify-center text-white shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-[#5F4A8B] flex items-center justify-center text-white shadow-xs">
               <Sliders className="w-5 h-5" />
             </div>
             <div>
-              <h2 id="rec-preferences-title" className="text-sm font-bold text-[#17143F]">
+              <h2 id="rec-preferences-title" className="text-sm font-bold text-[#28252D]">
                 Recommendation Controls & Preferences
               </h2>
-              <p className="text-xs text-[#51607A]">
+              <p className="text-xs text-[#575163]">
                 Customize your target focus and discovery categories
               </p>
             </div>
@@ -105,7 +105,7 @@ export function RecommendationPreferencesModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#51607A] hover:text-[#17143F] hover:bg-[#E9E2FF]/60 transition-colors border-none bg-transparent cursor-pointer"
+            className="p-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#E6E1EC]/60 transition-colors border-none bg-transparent cursor-pointer"
             aria-label="Close preferences"
           >
             <X className="w-4 h-4" />
@@ -116,7 +116,7 @@ export function RecommendationPreferencesModal({
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* Target Role Override */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block mb-1">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block mb-1">
               Target Career Role
             </label>
             <input
@@ -124,16 +124,16 @@ export function RecommendationPreferencesModal({
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
               placeholder="e.g. AI Systems Engineer, Full Stack Architect"
-              className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] focus:outline-none focus:ring-2 focus:ring-[#6941F5]/20 font-medium"
+              className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20 font-medium"
             />
-            <p className="text-[11px] text-[#51607A] mt-1">
+            <p className="text-[11px] text-[#575163] mt-1">
               Recommendations will automatically calibrate opportunities and prerequisites for this role.
             </p>
           </div>
 
           {/* Preferred Categories */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block mb-2">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block mb-2">
               Active Recommendation Categories
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -147,15 +147,15 @@ export function RecommendationPreferencesModal({
                     onClick={() => handleCategoryToggle(c.id)}
                     className={`p-2.5 rounded-xl border text-left flex items-center justify-between text-xs font-semibold transition-all cursor-pointer ${
                       isChecked
-                        ? "bg-[#F0ECFF]/40 border-[#6941F5] text-[#17143F]"
-                        : "bg-white border-[#E9E2FF] text-[#51607A] hover:border-[#6941F5]/30"
+                        ? "bg-[#E8DFF0]/40 border-[#5F4A8B] text-[#28252D]"
+                        : "bg-[#FFFFFF] border-[#E6E1EC] text-[#575163] hover:border-[#5F4A8B]/30"
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <Icon className="w-3.5 h-3.5 text-[#6941F5]" />
+                      <Icon className="w-3.5 h-3.5 text-[#5F4A8B]" />
                       <span>{c.label}</span>
                     </div>
-                    {isChecked && <Check className="w-3.5 h-3.5 text-[#6941F5]" />}
+                    {isChecked && <Check className="w-3.5 h-3.5 text-[#5F4A8B]" />}
                   </button>
                 );
               })}
@@ -165,7 +165,7 @@ export function RecommendationPreferencesModal({
           {/* Learning Hours & Difficulty */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block mb-1">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block mb-1">
                 Weekly Study Time
               </label>
               <div className="flex items-center gap-2">
@@ -175,20 +175,20 @@ export function RecommendationPreferencesModal({
                   max={40}
                   value={weeklyHours}
                   onChange={(e) => setWeeklyHours(parseInt(e.target.value) || 5)}
-                  className="w-20 px-3 py-1.5 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] font-bold"
+                  className="w-20 px-3 py-1.5 text-xs rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] font-bold"
                 />
-                <span className="text-xs text-[#51607A]">hours / week</span>
+                <span className="text-xs text-[#575163]">hours / week</span>
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#17143F] block mb-1">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#28252D] block mb-1">
                 Difficulty Level
               </label>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
-                className="w-full px-3 py-1.5 text-xs rounded-xl border border-[#E9E2FF] bg-white text-[#17143F] font-semibold"
+                className="w-full px-3 py-1.5 text-xs rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] font-semibold"
               >
                 <option value="all">All Levels (Balanced)</option>
                 <option value="beginner">Foundational</option>
@@ -201,10 +201,10 @@ export function RecommendationPreferencesModal({
           {/* Discovery / Exploration Rate */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#17143F]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#28252D]">
                 Discovery Exploration Rate
               </label>
-              <span className="text-xs font-bold text-[#6941F5]">
+              <span className="text-xs font-bold text-[#5F4A8B]">
                 {Math.round(explorationRate * 100)}%
               </span>
             </div>
@@ -215,25 +215,25 @@ export function RecommendationPreferencesModal({
               step={0.05}
               value={explorationRate}
               onChange={(e) => setExplorationRate(parseFloat(e.target.value))}
-              className="w-full accent-[#6941F5] cursor-pointer"
+              className="w-full accent-[#5F4A8B] cursor-pointer"
             />
-            <p className="text-[10px] text-[#51607A] mt-1">
+            <p className="text-[10px] text-[#575163] mt-1">
               Higher rates introduce adjacent career disciplines and emerging technology trends.
             </p>
           </div>
 
           {/* Footer Save */}
-          <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-[#51607A] hover:bg-[#FAF8FF] cursor-pointer border-none bg-transparent"
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-[#575163] hover:bg-[#FFFFFF] cursor-pointer border-none bg-transparent"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
+              className="px-5 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-bold transition-all shadow-xs cursor-pointer border-none"
             >
               Save Preferences
             </button>

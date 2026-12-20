@@ -20,7 +20,7 @@ export function CategoryIcon({
 }: CategoryIconProps) {
   return (
     <div
-      className={`w-[34px] h-[34px] min-w-[34px] min-h-[34px] rounded-[8px] bg-[#EEE9E0] group-hover:bg-[#FAF8FF] border border-[#E7E3F5] group-hover:border-[#E7E3F5] flex items-center justify-center shrink-0 transition-all duration-150 text-[#6B6585] group-hover:text-[#6941F5] shadow-2xs ${className}`}
+      className={`w-[34px] h-[34px] min-w-[34px] min-h-[34px] rounded-[8px] bg-[#F7F5F2] group-hover:bg-[#FFFFFF] border border-[#E6E1EC] group-hover:border-[#E6E1EC] flex items-center justify-center shrink-0 transition-all duration-150 text-[#7E778B] group-hover:text-[#5F4A8B] shadow-2xs ${className}`}
       aria-hidden="true"
     >
       <Icon

@@ -77,7 +77,7 @@ const ATS_PILLARS = [
     checkpoints: [
       { rule: "Standard system font families", passes: true, detail: "Calibrated for Inter, Arial, Calibri, or Roboto for universal font rendering across all platforms." },
       { rule: "Standard 10-12pt body font sizing", passes: true, detail: "Ensures readability on human recruiter screens and optimal optical character recognition." },
-      { rule: "Strict 0.5 – 0.75 inch boundary margins", passes: true, detail: "Maintains printer and viewer compatibility without content clipping." },
+      { rule: "Strict 0.5-0.75 inch boundary margins", passes: true, detail: "Maintains printer and viewer compatibility without content clipping." },
     ],
   },
   {
@@ -125,24 +125,24 @@ export function ResumeToolsWorkspace() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] flex flex-col font-sans selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-page text-ink-950 flex flex-col font-sans selection:bg-primary-50 selection:text-primary-700">
       {/* Unified Tools Navigation Hub */}
       <ToolsHubNav activeTab="resume" />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* ── Page Header Strip ── */}
-        <section className="relative isolate overflow-hidden rounded-[24px] bg-white border border-[#E9E2FF] p-6 sm:p-8 shadow-xs mb-8 text-left">
+        <section className="relative isolate overflow-hidden rounded-[24px] bg-surface border border-line p-6 sm:p-8 shadow-level-1 mb-8 text-left">
           <HomeHeroBackdrop />
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] text-xs font-semibold mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC]/35 text-[#5F4A8B] text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-primary-600" />
                 <span>Resume &amp; ATS Document Intelligence</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#17143F] tracking-tight m-0">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink-950 tracking-tight m-0">
                 Deterministic Resume Tools &amp; ATS Diagnostics
               </h1>
-              <p className="text-xs sm:text-sm text-[#51607A] mt-1 max-w-2xl leading-relaxed m-0">
+              <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed m-0">
                 Interactive STAR achievement bullet rewriter, 28-point deterministic ATS compliance checklist, and direct connections to our Live A4 Resume Studio.
               </p>
             </div>
@@ -151,16 +151,16 @@ export function ResumeToolsWorkspace() {
             <div className="flex items-center gap-2.5 shrink-0">
               <Link
                 href="/resume/builder"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shadow-xs transition-all no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-xs transition-all no-underline"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>Open Resume Studio</span>
               </Link>
               <Link
                 href="/resume/analyzer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8FF] text-[#17143F] hover:text-[#6941F5] border border-[#E9E2FF] text-xs font-semibold shadow-2xs transition-all no-underline"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface hover:bg-subtle text-ink-950 hover:text-primary-600 border border-line text-xs font-semibold shadow-2xs transition-all no-underline"
               >
-                <FileCheck2 className="w-3.5 h-3.5 text-[#6941F5]" />
+                <FileCheck2 className="w-3.5 h-3.5 text-primary-600" />
                 <span>Scan Full Resume</span>
               </Link>
             </div>
@@ -173,8 +173,8 @@ export function ResumeToolsWorkspace() {
             onClick={() => setActiveTab("bullet")}
             className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "bullet"
-                ? "bg-[#6941F5] text-white shadow-xs"
-                : "bg-[#FAF8FF] text-[#51607A] hover:text-[#17143F] border border-[#E9E2FF]"
+                ? "bg-primary-600 text-white shadow-xs"
+                : "bg-subtle text-ink-600 hover:text-ink-950 border border-line"
             }`}
           >
             STAR Bullet Optimizer
@@ -183,8 +183,8 @@ export function ResumeToolsWorkspace() {
             onClick={() => setActiveTab("ats-matrix")}
             className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "ats-matrix"
-                ? "bg-[#6941F5] text-white shadow-xs"
-                : "bg-[#FAF8FF] text-[#51607A] hover:text-[#17143F] border border-[#E9E2FF]"
+                ? "bg-primary-600 text-white shadow-xs"
+                : "bg-subtle text-ink-600 hover:text-ink-950 border border-line"
             }`}
           >
             28-Point ATS Compliance Checklist
@@ -196,18 +196,18 @@ export function ResumeToolsWorkspace() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 text-left">
             {/* Left Column: Input & Archetype Presets (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-4">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-bold text-[#17143F] m-0">
+                  <h2 className="text-base font-bold text-[#28252D] m-0">
                     Input Experience Bullet
                   </h2>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FAF8FF] border border-[#E9E2FF] text-[#6941F5] font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] font-semibold">
                     STAR Scaffolding
                   </span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1.5">
                     Select Engineering Domain Archetype:
                   </label>
                   <div className="grid grid-cols-1 gap-1.5">
@@ -217,8 +217,8 @@ export function ResumeToolsWorkspace() {
                         onClick={() => handleSelectPreset(idx)}
                         className={`text-left px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                           selectedPresetIndex === idx
-                            ? "bg-[#F0ECFF] text-[#6941F5] font-semibold border border-[#6941F5]/30"
-                            : "bg-[#FAF8FF] text-[#51607A] hover:bg-white border border-[#E9E2FF]"
+                            ? "bg-[#E8DFF0] text-[#5F4A8B] font-semibold border border-[#5F4A8B]/30"
+                            : "bg-[#FFFFFF] text-[#575163] hover:bg-[#F7F5F2] border border-[#E6E1EC]"
                         }`}
                       >
                         {preset.domain}
@@ -228,17 +228,17 @@ export function ResumeToolsWorkspace() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#17143F] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#28252D] mb-1.5">
                     Draft Duty or Task Description:
                   </label>
                   <textarea
                     rows={4}
                     value={customDraft}
                     onChange={(e) => setCustomDraft(e.target.value)}
-                    className="w-full p-3 rounded-xl bg-white border border-[#E9E2FF] text-xs text-[#17143F] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/15 transition-all"
+                    className="w-full p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/15 transition-all"
                     placeholder="Describe what you worked on, technologies used, and outcomes..."
                   />
-                  <span className="text-[11px] text-[#51607A] mt-1 block">
+                  <span className="text-[11px] text-[#575163] mt-1 block">
                     Tip: Avoid passive statements like &ldquo;Responsible for&rdquo; or &ldquo;Helped team&rdquo;.
                   </span>
                 </div>
@@ -246,7 +246,7 @@ export function ResumeToolsWorkspace() {
                 <div className="pt-2">
                   <Link
                     href={`/resume/builder?inject=${encodeURIComponent(currentPreset.synthesized)}`}
-                    className="w-full py-2.5 px-4 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs no-underline"
+                    className="w-full py-2.5 px-4 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-xs no-underline"
                   >
                     <span>Insert into Live Resume Studio</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -255,30 +255,30 @@ export function ResumeToolsWorkspace() {
               </div>
 
               {/* Connected Companion Suite */}
-              <div className="p-5 rounded-[20px] bg-[#FAF8FF] border border-[#E9E2FF] space-y-3">
-                <span className="text-xs font-bold text-[#17143F] uppercase tracking-wider block">
+              <div className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] space-y-3">
+                <span className="text-xs font-bold text-[#28252D] uppercase tracking-wider block">
                   Connected Resume Suite
                 </span>
                 <div className="space-y-2">
                   <Link
                     href="/resume/tailor"
-                    className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 text-xs font-medium text-[#17143F] hover:text-[#6941F5] transition-all no-underline group"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 text-xs font-medium text-[#28252D] hover:text-[#5F4A8B] transition-all no-underline group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Split className="w-4 h-4 text-[#6941F5]" />
+                      <Split className="w-4 h-4 text-[#5F4A8B]" />
                       <span>Targeted Job Description Tailoring</span>
                     </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#51607A] group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#575163] group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                   <Link
                     href="/templates/resume"
-                    className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#E9E2FF] hover:border-[#6941F5]/40 text-xs font-medium text-[#17143F] hover:text-[#6941F5] transition-all no-underline group"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/40 text-xs font-medium text-[#28252D] hover:text-[#5F4A8B] transition-all no-underline group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <FileText className="w-4 h-4 text-[#6941F5]" />
+                      <FileText className="w-4 h-4 text-[#5F4A8B]" />
                       <span>15 ATS-Proven Layout Templates</span>
                     </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#51607A] group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#575163] group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </div>
@@ -287,19 +287,19 @@ export function ResumeToolsWorkspace() {
             {/* Right Column: Synthesized STAR Breakdown & Metrics (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
               {/* Recommended Synthesized Bullet Result */}
-              <div className="p-6 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#F0ECFF]">
+              <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E8DFF0]">
                   <div>
-                    <h2 className="text-base font-bold text-[#17143F] m-0">
+                    <h2 className="text-base font-bold text-[#28252D] m-0">
                       Calibrated STAR Achievement Bullet
                     </h2>
-                    <p className="text-xs text-[#51607A] m-0 mt-0.5">
+                    <p className="text-xs text-[#575163] m-0 mt-0.5">
                       Structured for maximum recruiter impact and OCR keyword indexing.
                     </p>
                   </div>
                   <button
                     onClick={handleCopy}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8FF] hover:bg-[#F0ECFF] border border-[#E9E2FF] text-xs font-semibold text-[#6941F5] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DFF0] border border-[#E6E1EC] text-xs font-semibold text-[#5F4A8B] transition-all cursor-pointer"
                   >
                     {copied ? <Check size={12} className="text-[#10B981]" /> : <Copy size={12} />}
                     <span>{copied ? "Copied" : "Copy Bullet"}</span>
@@ -307,62 +307,62 @@ export function ResumeToolsWorkspace() {
                 </div>
 
                 {/* Highlighted Quote Box */}
-                <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#E9E2FF]">
-                  <p className="text-sm font-medium text-[#17143F] leading-relaxed m-0 font-sans">
+                <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
+                  <p className="text-sm font-medium text-[#28252D] leading-relaxed m-0 font-sans">
                     &ldquo;{currentPreset.synthesized}&rdquo;
                   </p>
                 </div>
 
                 {/* STAR Decomposition Breakdown */}
                 <div className="space-y-3">
-                  <span className="text-xs font-bold text-[#51607A] uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-[#575163] uppercase tracking-wider block">
                     STAR Anatomy Breakdown
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-xl bg-white border border-[#E9E2FF]">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-                        <span className="text-[11px] font-mono font-bold text-[#6941F5] uppercase">
+                        <span className="w-2 h-2 rounded-full bg-[#5F4A8B]" />
+                        <span className="text-[11px] font-mono font-bold text-[#5F4A8B] uppercase">
                           Situation (Context)
                         </span>
                       </div>
-                      <p className="text-xs text-[#51607A] leading-relaxed m-0">
+                      <p className="text-xs text-[#575163] leading-relaxed m-0">
                         {currentPreset.situation}
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-white border border-[#E9E2FF]">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="w-2 h-2 rounded-full bg-[#6941F5]" />
-                        <span className="text-[11px] font-mono font-bold text-[#6941F5] uppercase">
+                        <span className="w-2 h-2 rounded-full bg-[#5F4A8B]" />
+                        <span className="text-[11px] font-mono font-bold text-[#5F4A8B] uppercase">
                           Task (Objective)
                         </span>
                       </div>
-                      <p className="text-xs text-[#51607A] leading-relaxed m-0">
+                      <p className="text-xs text-[#575163] leading-relaxed m-0">
                         {currentPreset.task}
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-white border border-[#E9E2FF]">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                       <div className="flex items-center gap-1.5 mb-1">
                         <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                         <span className="text-[11px] font-mono font-bold text-[#10B981] uppercase">
                           Action (Power Verb)
                         </span>
                       </div>
-                      <p className="text-xs text-[#51607A] leading-relaxed m-0">
+                      <p className="text-xs text-[#575163] leading-relaxed m-0">
                         {currentPreset.action}
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-white border border-[#E9E2FF]">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                       <div className="flex items-center gap-1.5 mb-1">
                         <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                         <span className="text-[11px] font-mono font-bold text-[#10B981] uppercase">
                           Result (Quantified Metric)
                         </span>
                       </div>
-                      <p className="text-xs text-[#51607A] leading-relaxed m-0">
+                      <p className="text-xs text-[#575163] leading-relaxed m-0">
                         {currentPreset.result}
                       </p>
                     </div>
@@ -370,16 +370,16 @@ export function ResumeToolsWorkspace() {
                 </div>
 
                 {/* Quality Telemetry Checklist */}
-                <div className="pt-3 border-t border-[#F0ECFF] flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-1.5 text-[#51607A]">
+                <div className="pt-3 border-t border-[#E8DFF0] flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-1.5 text-[#575163]">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                     <span>Active Verb: <strong>Passed</strong></span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[#51607A]">
+                  <div className="flex items-center gap-1.5 text-[#575163]">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                     <span>Quantified Metric: <strong>Present (%)</strong></span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[#51607A]">
+                  <div className="flex items-center gap-1.5 text-[#575163]">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                     <span>OCR Parseability: <strong>100%</strong></span>
                   </div>
@@ -392,18 +392,18 @@ export function ResumeToolsWorkspace() {
         {/* ── VIEW 2: 28-POINT ATS COMPLIANCE CHECKLIST ── */}
         {activeTab === "ats-matrix" && (
           <div className="space-y-6 text-left">
-            <div className="p-6 rounded-[20px] bg-[#FAF8FF] border border-[#E9E2FF] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="p-6 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-[#17143F] m-0">
+                <h2 className="text-lg font-bold text-[#28252D] m-0">
                   28 Deterministic ATS Verification Vectors
                 </h2>
-                <p className="text-xs text-[#51607A] mt-1 max-w-2xl m-0 leading-relaxed">
+                <p className="text-xs text-[#575163] mt-1 max-w-2xl m-0 leading-relaxed">
                   These 28 checkpoints reflect the exact parsing algorithms used by Workday, Greenhouse, Lever, and Taleo. Every checkpoint is deterministic with zero subjective ambiguity.
                 </p>
               </div>
               <Link
                 href="/resume/analyzer"
-                className="px-5 py-2.5 rounded-full bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-semibold shrink-0 shadow-xs transition-all no-underline"
+                className="px-5 py-2.5 rounded-full bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold shrink-0 shadow-xs transition-all no-underline"
               >
                 Upload Resume to Audit Automatically
               </Link>
@@ -413,10 +413,10 @@ export function ResumeToolsWorkspace() {
               {ATS_PILLARS.map((pillar, pIdx) => (
                 <div
                   key={pIdx}
-                  className="p-5 rounded-[20px] bg-white border border-[#E9E2FF] shadow-2xs space-y-3"
+                  className="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#E6E1EC] shadow-2xs space-y-3"
                 >
-                  <div className="pb-2 border-b border-[#F0ECFF]">
-                    <h3 className="text-xs font-bold text-[#17143F] uppercase tracking-wider font-mono m-0">
+                  <div className="pb-2 border-b border-[#E8DFF0]">
+                    <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider font-mono m-0">
                       {pillar.pillar}
                     </h3>
                   </div>
@@ -426,11 +426,11 @@ export function ResumeToolsWorkspace() {
                       <div key={cIdx} className="space-y-0.5">
                         <div className="flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
-                          <span className="text-xs font-semibold text-[#17143F]">
+                          <span className="text-xs font-semibold text-[#28252D]">
                             {cp.rule}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#51607A] pl-5 leading-normal m-0">
+                        <p className="text-[11px] text-[#575163] pl-5 leading-normal m-0">
                           {cp.detail}
                         </p>
                       </div>

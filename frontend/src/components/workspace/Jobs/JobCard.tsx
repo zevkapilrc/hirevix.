@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import {
@@ -38,10 +38,10 @@ export const JobCard: React.FC<JobCardProps> = ({
   const getMatchTheme = (score: number) => {
     if (score >= 85) {
       return {
-        bg: "bg-[#F5F7FC]",
-        text: "text-[#120D2B]",
-        border: "border-[#E9E2FF]",
-        label: "Hyrevix Match",
+        bg: "bg-[#F7F5F2]",
+        text: "text-[#28252D]",
+        border: "border-[#E6E1EC]",
+        label: "Hirevix. Match",
       };
     }
     if (score >= 70) {
@@ -66,15 +66,15 @@ export const JobCard: React.FC<JobCardProps> = ({
   return (
     <article
       onClick={onSelect}
-      className={`group relative p-5 rounded-xl border transition-all duration-200 cursor-pointer select-none bg-white ${
+      className={`group relative p-5 rounded-xl border transition-all duration-200 cursor-pointer select-none bg-[#FFFFFF] ${
         isSelected
-          ? "border-[#120D2B] shadow-xs ring-1 ring-[#120D2B]/20"
-          : "border-[#E9E2FF] hover:border-[#E9E2FF] hover:shadow-xs"
+          ? "border-[#000000] shadow-xs ring-1 ring-[#000000]/20"
+          : "border-[#E6E1EC] hover:border-[#E6E1EC] hover:shadow-xs"
       }`}
     >
       {/* Active Indicator Bar (Left Edge) */}
       {isSelected && (
-        <div className="absolute left-0 top-3 bottom-3 w-1 bg-[#120D2B] rounded-r-md" />
+        <div className="absolute left-0 top-3 bottom-3 w-1 bg-[#5F4A8B] rounded-r-md" />
       )}
 
       {/* Top Row: Company Avatar + Job Title + Save Button */}
@@ -84,21 +84,21 @@ export const JobCard: React.FC<JobCardProps> = ({
             <img
               src={job.companyLogo}
               alt={job.company}
-              className="w-10 h-10 rounded-lg object-contain border border-[#E9E2FF] bg-[#F5F7FC] p-1"
+              className="w-10 h-10 rounded-lg object-contain border border-[#E6E1EC] bg-[#F7F5F2] p-1"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = "none";
               }}
             />
           ) : (
-            <div className="w-10 h-10 rounded-lg bg-[#F5F7FC] border border-[#E9E2FF] flex items-center justify-center text-sm text-[#120D2B] shrink-0 font-bold font-mono">
+            <div className="w-10 h-10 rounded-lg bg-[#F7F5F2] border border-[#E6E1EC] flex items-center justify-center text-sm text-[#28252D] shrink-0 font-bold font-mono">
               {companyInitial}
             </div>
           )}
           <div>
-            <span className="text-xs font-sans font-medium text-[#4A5578] block leading-tight">
+            <span className="text-xs font-sans font-medium text-[#575163] block leading-tight">
               {job.company}
             </span>
-            <h3 className="text-sm sm:text-base font-sans font-bold text-[#0B1535] leading-snug group-hover:text-[#120D2B] transition-colors mt-0.5 m-0">
+            <h3 className="text-sm sm:text-base font-sans font-bold text-[#28252D] leading-snug group-hover:text-[#28252D] transition-colors mt-0.5 m-0">
               {job.title}
             </h3>
           </div>
@@ -109,14 +109,14 @@ export const JobCard: React.FC<JobCardProps> = ({
           onClick={onToggleSave}
           className={`p-2 rounded-lg border transition-colors cursor-pointer ${
             isSaved
-              ? "bg-[#F5F7FC] border-[#E9E2FF] text-[#120D2B]"
-              : "bg-white border-transparent text-[#4A5578] hover:border-[#E9E2FF] hover:text-[#0B1535] hover:bg-[#F5F7FC]"
+              ? "bg-[#F7F5F2] border-[#E6E1EC] text-[#28252D]"
+              : "bg-[#FFFFFF] border-transparent text-[#575163] hover:border-[#E6E1EC] hover:text-[#28252D] hover:bg-[#F7F5F2]"
           }`}
           title={isSaved ? "Saved in your pipeline" : "Save this opportunity"}
           aria-label={isSaved ? "Saved job" : "Save job"}
         >
           {isSaved ? (
-            <BookmarkCheck size={16} className="fill-current text-[#120D2B]" />
+            <BookmarkCheck size={16} className="fill-current text-[#28252D]" />
           ) : (
             <Bookmark size={16} />
           )}
@@ -124,22 +124,22 @@ export const JobCard: React.FC<JobCardProps> = ({
       </div>
 
       {/* Meta Row: Location, Work Mode, Job Type, Salary */}
-      <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-[#4A5578] mb-3">
+      <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-[#575163] mb-3">
         <span className="flex items-center gap-1">
-          <MapPin size={12} className="text-[#4A5578] shrink-0" />
+          <MapPin size={12} className="text-[#575163] shrink-0" />
           <span>{job.location || "Bengaluru, India"}</span>
         </span>
-        <span className="text-[#E9E2FF]">•</span>
+        <span className="text-[#E6E1EC]">•</span>
         <span className="flex items-center gap-1">
-          <Briefcase size={12} className="text-[#4A5578] shrink-0" />
+          <Briefcase size={12} className="text-[#575163] shrink-0" />
           <span>{job.workMode || "Hybrid"}</span>
         </span>
-        <span className="text-[#E9E2FF]">•</span>
+        <span className="text-[#E6E1EC]">•</span>
         <span>{job.employmentType || "Full-time"}</span>
         {job.salaryDisplay && (
           <>
-            <span className="text-[#E9E2FF]">•</span>
-            <span className="font-mono font-semibold text-[#0B1535] bg-[#F5F7FC] px-2 py-0.5 rounded text-[11px] border border-[#E9E2FF]">
+            <span className="text-[#E6E1EC]">•</span>
+            <span className="font-mono font-semibold text-[#28252D] bg-[#F7F5F2] px-2 py-0.5 rounded text-[11px] border border-[#E6E1EC]">
               {job.salaryDisplay}
             </span>
           </>
@@ -154,15 +154,15 @@ export const JobCard: React.FC<JobCardProps> = ({
               key={idx}
               className={`px-2.5 py-0.5 rounded-md text-[11px] font-sans font-medium border ${
                 idx < 2
-                  ? "bg-[#F5F7FC] text-[#120D2B] border-[#E9E2FF]"
-                  : "bg-[#F5F7FC] text-[#4A5578] border-[#E9E2FF]"
+                  ? "bg-[#F7F5F2] text-[#28252D] border-[#E6E1EC]"
+                  : "bg-[#F7F5F2] text-[#575163] border-[#E6E1EC]"
               }`}
             >
               {sk}
             </span>
           ))}
           {job.requiredSkills.length > 4 && (
-            <span className="text-[10px] font-sans text-[#4A5578] font-medium">
+            <span className="text-[10px] font-sans text-[#575163] font-medium">
               +{job.requiredSkills.length - 4} more
             </span>
           )}
@@ -170,8 +170,8 @@ export const JobCard: React.FC<JobCardProps> = ({
       )}
 
       {/* Bottom Row: Match Score + Posted Date + Arrow */}
-      <div className="pt-3 border-t border-[#E9E2FF] flex items-center justify-between text-xs font-sans">
-        {/* Hyrevix Match Badge */}
+      <div className="pt-3 border-t border-[#E6E1EC] flex items-center justify-between text-xs font-sans">
+        {/* Hirevix. Match Badge */}
         {match ? (
           <div className="flex items-center gap-2">
             <span
@@ -185,25 +185,25 @@ export const JobCard: React.FC<JobCardProps> = ({
             {onExplainMatch && (
               <button
                 onClick={onExplainMatch}
-                className="text-[11px] text-[#4A5578] hover:text-[#120D2B] font-semibold underline underline-offset-2 transition-colors cursor-pointer border-none bg-transparent"
+                className="text-[11px] text-[#575163] hover:text-[#28252D] font-semibold underline underline-offset-2 transition-colors cursor-pointer border-none bg-transparent"
               >
                 Why?
               </button>
             )}
           </div>
         ) : (
-          <span className="text-[#4A5578] text-xs">Verified Opportunity</span>
+          <span className="text-[#575163] text-xs">Verified Opportunity</span>
         )}
 
         {/* Date and Navigation Arrow */}
-        <div className="flex items-center gap-2 text-[#4A5578] text-[11px]">
+        <div className="flex items-center gap-2 text-[#575163] text-[11px]">
           <span className="flex items-center gap-1">
             <Clock size={11} />
             <span>{job.postedDateFormatted || "Active"}</span>
           </span>
           <ArrowRight
             size={14}
-            className="text-[#4A5578] group-hover:text-[#120D2B] group-hover:translate-x-1 transition-all"
+            className="text-[#575163] group-hover:text-[#28252D] group-hover:translate-x-1 transition-all"
           />
         </div>
       </div>

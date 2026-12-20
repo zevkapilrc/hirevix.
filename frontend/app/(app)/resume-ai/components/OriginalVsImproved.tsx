@@ -31,7 +31,7 @@ export const OriginalVsImproved: React.FC<OriginalVsImprovedProps> = ({
       <div className="p-8 rounded-3xl bg-[#0C0C10] border border-white/10 text-center space-y-3">
         <Sparkles className="w-8 h-8 text-rose-400 mx-auto" />
         <h3 className="text-base font-bold text-white">STAR Rewrite Engine Ready</h3>
-        <p className="text-xs text-slate-400 max-w-md mx-auto">
+        <p className="text-xs text-[#7E778B] max-w-md mx-auto">
           Upload a resume with work experience or summary sections to generate side-by-side STAR methodology bullet rewrites.
         </p>
       </div>
@@ -46,7 +46,7 @@ export const OriginalVsImproved: React.FC<OriginalVsImprovedProps> = ({
             <Sparkles className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-bold text-white">STAR Methodology Rewrites</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#7E778B]">
             Compare original resume snippets against STAR-optimized, recruiter-friendly versions.
           </p>
         </div>
@@ -76,13 +76,13 @@ export const OriginalVsImproved: React.FC<OriginalVsImprovedProps> = ({
                 <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">
                   Original Text
                 </span>
-                <p className="text-slate-300 font-mono leading-relaxed">
+                <p className="text-[#575163] font-mono leading-relaxed">
                   {rw.original || "No content present."}
                 </p>
               </div>
 
               {/* Improved */}
-              <div className="p-4 rounded-2xl bg-[#1B1535]/15 border border-[#1B1535]/40 space-y-2 relative group">
+              <div className="p-4 rounded-2xl bg-[#000000]/15 border border-[#000000]/40 space-y-2 relative group">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
                     STAR Recruiter Optimized
@@ -90,7 +90,7 @@ export const OriginalVsImproved: React.FC<OriginalVsImprovedProps> = ({
 
                   <button
                     onClick={() => handleCopy(rw.rewritten, secKey)}
-                    className="text-slate-400 hover:text-white p-1 rounded transition-colors"
+                    className="text-[#7E778B] hover:text-white p-1 rounded transition-colors"
                     title="Copy rewrite"
                   >
                     {copiedKey === secKey ? (
@@ -108,7 +108,7 @@ export const OriginalVsImproved: React.FC<OriginalVsImprovedProps> = ({
             </div>
 
             {rw.reason && (
-              <p className="text-[11px] text-slate-400 italic bg-white/[0.01] p-3 rounded-xl border border-white/5">
+              <p className="text-[11px] text-[#7E778B] italic bg-white/[0.01] p-3 rounded-xl border border-white/5">
                 <strong>Why this change helps:</strong> {rw.reason}
               </p>
             )}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -47,9 +47,9 @@ export function CareerDashboard() {
       title: "ATS Audit Score",
       value: `${atsScore}%`,
       badge: "+12 today",
-      badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
+      badgeColor: "bg-[#ECF5F0] text-[#287A55] border-emerald-200/60",
       icon: Target,
-      iconColor: "text-[#16A34A] bg-emerald-50",
+      iconColor: "text-[#16A34A] bg-[#ECF5F0]",
       link: "/resume-ai",
     },
     {
@@ -58,16 +58,16 @@ export function CareerDashboard() {
       badge: "6 new roles",
       badgeColor: "bg-navy-50 text-navy-950 border-navy-200/60",
       icon: Briefcase,
-      iconColor: "text-[#17143F] bg-navy-50",
+      iconColor: "text-[#28252D] bg-navy-50",
       link: "/job-matches",
     },
     {
       title: "Active Applications",
       value: "12",
       badge: "2 interviews",
-      badgeColor: "bg-amber-50 text-amber-700 border-amber-200/60",
+      badgeColor: "bg-[#FEF8D4] text-[#5F4A8B] border-amber-200/60",
       icon: CheckSquare,
-      iconColor: "text-[#D97706] bg-amber-50",
+      iconColor: "text-[#5F4A8B] bg-[#FEF8D4]",
       link: "/job-center",
     },
     {
@@ -112,14 +112,14 @@ export function CareerDashboard() {
   ];
 
   return (
-    <div className="p-6 md:p-8 max-w-[1720px] mx-auto flex flex-col gap-8 text-left font-sans bg-[#FAFAF8]">
+    <div className="p-6 md:p-8 max-w-[1720px] mx-auto flex flex-col gap-8 text-left font-sans bg-[#FFFFFF]">
       
       {/* Top Header & Search Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E6E4E0]">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F7FC] text-[#17143F] border border-[#E6ECF7] text-[10px] font-bold tracking-wider uppercase font-mono">
-              Hyrevix OS
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4F7FC] text-[#28252D] border border-[#E6ECF7] text-[10px] font-bold tracking-wider uppercase font-mono">
+              Hirevix. OS
             </span>
             <span className="text-xs text-[#16A34A] font-medium flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -128,7 +128,7 @@ export function CareerDashboard() {
           </div>
           <h1 className="font-sans font-extrabold text-2xl md:text-3xl text-[#181818] leading-tight">
             Welcome back,{" "}
-            <span className="text-[#17143F]">
+            <span className="text-[#28252D]">
               {displayName}
             </span>
           </h1>
@@ -145,7 +145,7 @@ export function CareerDashboard() {
             placeholder="Search skills, jobs, recommendations..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white border border-[#E6E4E0] rounded-xl pl-10 pr-4 py-2 text-xs text-[#181818] placeholder:text-[#858585] focus:outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/20/15 transition-all shadow-xs"
+            className="w-full bg-[#FFFFFF] border border-[#E6E4E0] rounded-xl pl-10 pr-4 py-2 text-xs text-[#181818] placeholder:text-[#858585] focus:outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/20/15 transition-all shadow-xs"
           />
         </div>
       </div>
@@ -162,7 +162,7 @@ export function CareerDashboard() {
               transition={{ delay: idx * 0.05, duration: 0.35 }}
             >
               <Link href={stat.link} className="no-underline block h-full group">
-                <div className="bg-white rounded-2xl p-5 border border-[#E6E4E0] hover:border-[#D5D2CC] hover:shadow-md transition-all duration-200 h-full flex flex-col justify-between">
+                <div className="bg-[#FFFFFF] rounded-2xl p-5 border border-[#E6E4E0] hover:border-[#D5D2CC] hover:shadow-md transition-all duration-200 h-full flex flex-col justify-between">
                   <div className="flex justify-between items-start mb-3">
                     <span className="text-xs font-semibold text-[#5F5F5F] group-hover:text-[#181818] transition-colors uppercase tracking-wider">
                       {stat.title}
@@ -195,11 +195,11 @@ export function CareerDashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 border border-[#E6E4E0] shadow-xs"
+          className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl p-6 sm:p-7 border border-[#E6E4E0] shadow-xs"
         >
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#6366F1] flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center font-bold">
                 <Sparkles size={18} />
               </div>
               <div>
@@ -208,7 +208,7 @@ export function CareerDashboard() {
               </div>
             </div>
 
-            <span className="text-xs font-bold font-mono text-[#6366F1] bg-[#EEF2FF] border border-[#6366F1]/20 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-bold font-mono text-[#5F4A8B] bg-[#E8DFF0] border border-[#5F4A8B]/20 px-2.5 py-1 rounded-full">
               3 Tasks
             </span>
           </div>
@@ -217,20 +217,20 @@ export function CareerDashboard() {
             {AI_TASKS.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center justify-between p-4 rounded-xl bg-[#FAFAF8] border border-[#E6E4E0] hover:border-[#D5D2CC] transition-all gap-4"
+                className="flex items-center justify-between p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E4E0] hover:border-[#D5D2CC] transition-all gap-4"
               >
                 <div className="min-w-0 flex-1">
                   <div className="text-xs sm:text-[13px] font-semibold text-[#181818] leading-snug">
                     {task.title}
                   </div>
-                  <span className="inline-block mt-1 text-[10px] font-bold font-mono text-[#16A34A] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/50">
+                  <span className="inline-block mt-1 text-[10px] font-bold font-mono text-[#16A34A] bg-[#ECF5F0] px-2 py-0.5 rounded border border-emerald-200/50">
                     {task.reward}
                   </span>
                 </div>
 
                 <Link
                   href={task.link}
-                  className="px-3.5 py-2 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all shrink-0 no-underline shadow-xs cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all shrink-0 no-underline shadow-xs cursor-pointer"
                 >
                   <span>{task.action}</span>
                   <ArrowRight size={12} />
@@ -245,11 +245,11 @@ export function CareerDashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
-          className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-[#E6E4E0] shadow-xs space-y-6"
+          className="lg:col-span-5 bg-[#FFFFFF] rounded-2xl p-6 sm:p-7 border border-[#E6E4E0] shadow-xs space-y-6"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#F4F7FC] text-[#17143F] flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-[#F4F7FC] text-[#28252D] flex items-center justify-center font-bold">
                 <Trophy size={18} />
               </div>
               <div>
@@ -270,7 +270,7 @@ export function CareerDashboard() {
                 </div>
                 <div className="w-full bg-[#F1F1EE] h-2 rounded-full overflow-hidden">
                   <motion.div
-                    className="bg-gradient-to-r from-[#6941F5] to-[#6366F1] h-full rounded-full"
+                    className="bg-gradient-to-r from-[#5F4A8B] to-[#5F4A8B] h-full rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${goal.percent}%` }}
                     transition={{ duration: 0.8, delay: 0.1 * i }}
@@ -287,7 +287,7 @@ export function CareerDashboard() {
             </div>
             <Link
               href="/career-path"
-              className="px-3.5 py-1.5 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-xs font-semibold no-underline shrink-0 transition-colors shadow-xs"
+              className="px-3.5 py-1.5 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-xs font-semibold no-underline shrink-0 transition-colors shadow-xs"
             >
               View DNA
             </Link>
@@ -299,22 +299,22 @@ export function CareerDashboard() {
       {/* Quick Launchpad Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { title: "Audit Resume", href: "/resume-ai", icon: FileText, desc: "28-pt ATS analysis", iconStyle: "bg-[#F4F7FC] text-[#17143F]" },
-          { title: "Match Jobs", href: "/job-matches", icon: Briefcase, desc: "Personalized openings", iconStyle: "bg-navy-50 text-[#17143F]" },
-          { title: "Mock Interview", href: "/interview", icon: Mic, desc: "Live STAR practice", iconStyle: "bg-[#EEF2FF] text-[#6366F1]" },
-          { title: "Cover Letter", href: "/cover-letter", icon: Sparkles, desc: "Instant AI drafting", iconStyle: "bg-amber-50 text-[#D97706]" },
+          { title: "Audit Resume", href: "/resume-ai", icon: FileText, desc: "28-pt ATS analysis", iconStyle: "bg-[#F4F7FC] text-[#28252D]" },
+          { title: "Match Jobs", href: "/job-matches", icon: Briefcase, desc: "Personalized openings", iconStyle: "bg-navy-50 text-[#28252D]" },
+          { title: "Mock Interview", href: "/interview", icon: Mic, desc: "Live STAR practice", iconStyle: "bg-[#E8DFF0] text-[#5F4A8B]" },
+          { title: "Cover Letter", href: "/cover-letter", icon: Sparkles, desc: "Instant AI drafting", iconStyle: "bg-[#FEF8D4] text-[#5F4A8B]" },
         ].map((act) => {
           const Icon = act.icon;
           return (
             <Link
               key={act.title}
               href={act.href}
-              className="p-4 rounded-xl bg-white border border-[#E6E4E0] hover:border-[#6941F5]/40 hover:shadow-xs transition-all no-underline group block cursor-pointer"
+              className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E6E4E0] hover:border-[#5F4A8B]/40 hover:shadow-xs transition-all no-underline group block cursor-pointer"
             >
               <div className={`w-8 h-8 rounded-xl ${act.iconStyle} flex items-center justify-center transition-colors mb-2`}>
                 <Icon size={16} />
               </div>
-              <div className="text-xs font-bold text-[#181818] group-hover:text-[#6941F5] transition-colors">
+              <div className="text-xs font-bold text-[#181818] group-hover:text-[#5F4A8B] transition-colors">
                 {act.title}
               </div>
               <div className="text-[10px] text-[#858585] mt-0.5">

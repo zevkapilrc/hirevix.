@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Renderer, Triangle, Program, Mesh, Texture } from "ogl";
@@ -725,7 +725,7 @@ export function MorphSlider({
         {webglError && currentItem && (
           <img
             src={currentItem.image}
-            alt={currentItem.caption || currentItem.role || "Hyrevix Resume Preview"}
+            alt={currentItem.caption || currentItem.role || "Hirevix. Resume Preview"}
             className="w-full h-full object-cover rounded-[20px] transition-opacity duration-700"
             onError={(e) => {
               if (currentItem.fallbackImage) {

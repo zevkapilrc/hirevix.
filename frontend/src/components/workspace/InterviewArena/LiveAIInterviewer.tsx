@@ -170,7 +170,7 @@ export function LiveAIInterviewer({
 
     try {
       // 1. Call Backend Advanced Evaluator
-      const evalRes = await fetch("http://localhost:8000/interview/evaluate-advanced", {
+      const evalRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/evaluate-advanced`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -192,7 +192,7 @@ export function LiveAIInterviewer({
         content: d.text
       }));
 
-      const turnRes = await fetch("http://localhost:8000/interview/live-turn", {
+      const turnRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/live-turn`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -253,7 +253,7 @@ export function LiveAIInterviewer({
       .join("\n\n");
 
     try {
-      const evalRes = await fetch("http://localhost:8000/interview/evaluate-advanced", {
+      const evalRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/interview/evaluate-advanced`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -341,13 +341,13 @@ export function LiveAIInterviewer({
   // ── PRE-SESSION SETUP SCREEN ─────────────────────────────────────
   if (!sessionStarted) {
     return (
-      <div className="max-w-3xl mx-auto bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] p-6 sm:p-8 shadow-sm flex flex-col gap-6 text-[#172B45]">
-        <div className="flex items-center gap-3 pb-4 border-b border-[#E5EAF1]">
-          <div className="w-10 h-10 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shadow-sm">
+      <div className="max-w-3xl mx-auto bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-6 sm:p-8 shadow-sm flex flex-col gap-6 text-[#28252D]">
+        <div className="flex items-center gap-3 pb-4 border-b border-[#E6E1EC]">
+          <div className="w-10 h-10 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center shadow-sm">
             <Mic size={20} />
           </div>
           <div>
-            <h2 className="text-[18px] font-extrabold text-[#172B45]">Live AI Interview Setup</h2>
+            <h2 className="text-[18px] font-extrabold text-[#28252D]">Live AI Interview Setup</h2>
             <p className="text-[12px] text-[#536174]">Configure your personalized AI interviewer simulation.</p>
           </div>
         </div>
@@ -355,7 +355,7 @@ export function LiveAIInterviewer({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="text-[11px] font-bold uppercase tracking-wider text-[#536174]">Target Role</label>
-            <div className="mt-1 p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] font-bold text-[#172B45]">
+            <div className="mt-1 p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] font-bold text-[#28252D]">
               {targetRole}
             </div>
           </div>
@@ -365,7 +365,7 @@ export function LiveAIInterviewer({
             <select
               value={selectedDifficulty}
               onChange={(e) => setSelectedDifficulty(e.target.value)}
-              className="mt-1 w-full p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] font-bold text-[#172B45] focus:outline-none focus:border-[#6941F5]"
+              className="mt-1 w-full p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
             >
               <option value="Fundamental">Fundamental (Entry / Junior)</option>
               <option value="Intermediate">Intermediate (Mid-Level)</option>
@@ -379,7 +379,7 @@ export function LiveAIInterviewer({
             <select
               value={selectedDuration}
               onChange={(e) => setSelectedDuration(Number(e.target.value))}
-              className="mt-1 w-full p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] font-bold text-[#172B45] focus:outline-none focus:border-[#6941F5]"
+              className="mt-1 w-full p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
             >
               <option value={10}>10 minutes (Quick Assessment)</option>
               <option value={15}>15 minutes (Standard Screen)</option>
@@ -395,8 +395,8 @@ export function LiveAIInterviewer({
                 onClick={() => setMode("text")}
                 className={`p-3 rounded-xl border text-[12px] font-bold transition-all cursor-pointer ${
                   mode === "text"
-                    ? "bg-[#6941F5] text-white border-[#6941F5]"
-                    : "bg-[#F4F6F9] text-[#172B45] border-[#E5EAF1] hover:bg-[#FAF8FF]"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                    : "bg-[#F7F5F2] text-[#28252D] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                 }`}
               >
                 Text Dialogue
@@ -406,8 +406,8 @@ export function LiveAIInterviewer({
                 onClick={() => setMode("voice")}
                 className={`p-3 rounded-xl border text-[12px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   mode === "voice"
-                    ? "bg-[#6941F5] text-white border-[#6941F5]"
-                    : "bg-[#F4F6F9] text-[#172B45] border-[#E5EAF1] hover:bg-[#FAF8FF]"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                    : "bg-[#F7F5F2] text-[#28252D] border-[#E6E1EC] hover:bg-[#FFFFFF]"
                 }`}
               >
                 <Mic size={13} />
@@ -436,8 +436,8 @@ export function LiveAIInterviewer({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-[12px] font-medium border transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#6941F5]/10 text-[#17143F] border-[#6941F5]/30 font-bold"
-                      : "bg-[#F4F6F9] text-[#536174] border-[#E5EAF1] hover:border-[#6941F5]/20"
+                      ? "bg-[#5F4A8B]/10 text-white border-[#5F4A8B]/30 font-bold"
+                      : "bg-[#F7F5F2] text-[#536174] border-[#E6E1EC] hover:border-[#5F4A8B]/20"
                   }`}
                 >
                   {tag}
@@ -448,13 +448,13 @@ export function LiveAIInterviewer({
         </div>
 
         {/* Start Button */}
-        <div className="pt-4 border-t border-[#E5EAF1] flex items-center justify-between">
+        <div className="pt-4 border-t border-[#E6E1EC] flex items-center justify-between">
           <span className="text-[12px] text-[#536174]">
             AI interviewer will dynamically adapt difficulty based on your reasoning.
           </span>
           <button
             onClick={handleStartSession}
-            className="px-6 py-3 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] text-white text-[13px] font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-[13px] font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer"
           >
             <span>Begin Live Interview</span>
             <ArrowRight size={15} />
@@ -472,7 +472,7 @@ export function LiveAIInterviewer({
           <div className="flex items-center gap-3">
             <CheckCircle2 className="text-[#18794E]" size={20} />
             <div>
-              <h3 className="text-[14px] font-extrabold text-[#172B45]">Live Interview Session Complete</h3>
+              <h3 className="text-[14px] font-extrabold text-[#28252D]">Live Interview Session Complete</h3>
               <p className="text-[12px] text-[#536174]">Evidence-grounded evaluation across your answers and follow-up turns.</p>
             </div>
           </div>
@@ -481,7 +481,7 @@ export function LiveAIInterviewer({
               setSessionStarted(false);
               setCompletedReport(null);
             }}
-            className="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5EAF1] text-[12px] font-bold text-[#172B45] hover:bg-[#F4F6F9] transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[12px] font-bold text-[#28252D] hover:bg-[#F7F5F2] transition-colors cursor-pointer"
           >
             Start New Session
           </button>
@@ -502,17 +502,17 @@ export function LiveAIInterviewer({
 
   // ── LIVE ACTIVE CONVERSATION ROOM ───────────────────────────────
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-4 text-[#172B45]">
+    <div className="max-w-4xl mx-auto flex flex-col gap-4 text-[#28252D]">
       {/* Session Top Bar */}
-      <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#E5EAF1] shadow-sm flex items-center justify-between">
+      <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#E6E1EC] shadow-sm flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#6941F5] text-white flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center">
             <Mic size={18} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[14px] font-bold text-[#172B45]">{targetRole} Live Screen</span>
-              <span className="text-[10px] font-bold bg-[#6941F5]/10 text-[#17143F] px-2 py-0.5 rounded-full border border-[#6941F5]/20">
+              <span className="text-[14px] font-bold text-[#28252D]">{targetRole} Live Screen</span>
+              <span className="text-[10px] font-bold bg-[#5F4A8B]/10 text-white px-2 py-0.5 rounded-full border border-[#5F4A8B]/20">
                 {selectedDifficulty}
               </span>
             </div>
@@ -524,14 +524,14 @@ export function LiveAIInterviewer({
 
         <div className="flex items-center gap-3">
           {/* Timer */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F4F6F9] border border-[#E5EAF1] text-[12px] font-mono font-bold text-[#172B45]">
-            <Clock size={13} className="text-[#17143F]" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F5F2] border border-[#E6E1EC] text-[12px] font-mono font-bold text-[#28252D]">
+            <Clock size={13} className="text-[#28252D]" />
             <span>{formatTimer(secondsRemaining)}</span>
           </div>
 
           <button
             onClick={handleFinishInterview}
-            className="px-3.5 py-1.5 rounded-lg bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#B42318] text-[12px] font-bold border border-[#E5EAF1] flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-lg bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#B42318] text-[12px] font-bold border border-[#E6E1EC] flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Square size={12} />
             <span>Finish Session</span>
@@ -540,7 +540,7 @@ export function LiveAIInterviewer({
       </div>
 
       {/* Dialogue Thread Canvas */}
-      <div className="bg-[#FFFFFF] rounded-2xl border border-[#E5EAF1] shadow-sm p-4 sm:p-6 flex flex-col gap-4 min-h-[420px] max-h-[540px] overflow-y-auto">
+      <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-sm p-4 sm:p-6 flex flex-col gap-4 min-h-[420px] max-h-[540px] overflow-y-auto">
         {dialogue.map((turn) => {
           const isAI = turn.sender === "ai";
           return (
@@ -552,7 +552,7 @@ export function LiveAIInterviewer({
             >
               <div
                 className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
-                  isAI ? "bg-[#6941F5] text-white" : "bg-[#245FA8] text-white"
+                  isAI ? "bg-[#5F4A8B] text-white" : "bg-[#245FA8] text-white"
                 }`}
               >
                 {isAI ? <Bot size={16} /> : <User size={16} />}
@@ -561,14 +561,14 @@ export function LiveAIInterviewer({
               <div
                 className={`p-4 rounded-2xl text-[13px] leading-relaxed flex flex-col gap-1.5 ${
                   isAI
-                    ? "bg-[#F4F6F9] border border-[#E5EAF1] text-[#172B45] rounded-tl-sm"
-                    : "bg-[#6941F5] text-white rounded-tr-sm"
+                    ? "bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] rounded-tl-sm"
+                    : "bg-[#5F4A8B] text-white rounded-tr-sm"
                 }`}
               >
                 <div className="flex items-center justify-between gap-4 text-[10px] font-bold opacity-75">
                   <span>{isAI ? "AI Interviewer" : candidateName}</span>
                   {turn.turnType && isAI && (
-                    <span className="text-[#17143F] bg-[#6941F5]/10 px-1.5 py-0.5 rounded">
+                    <span className="text-white bg-[#5F4A8B]/10 px-1.5 py-0.5 rounded">
                       {turn.turnType}
                     </span>
                   )}
@@ -584,9 +584,9 @@ export function LiveAIInterviewer({
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex items-center gap-3 self-start p-3 bg-[#F4F6F9] border border-[#E5EAF1] rounded-xl text-[12px] text-[#536174]"
+            className="flex items-center gap-3 self-start p-3 bg-[#F7F5F2] border border-[#E6E1EC] rounded-xl text-[12px] text-[#536174]"
           >
-            <div className="w-5 h-5 rounded-full border-2 border-[#6941F5] border-t-transparent animate-spin" />
+            <div className="w-5 h-5 rounded-full border-2 border-[#5F4A8B] border-t-transparent animate-spin" />
             <span>AI interviewer is analyzing your reasoning & formulating follow-up...</span>
           </motion.div>
         )}
@@ -595,7 +595,7 @@ export function LiveAIInterviewer({
       </div>
 
       {/* Input Control Box */}
-      <div className="bg-[#FFFFFF] p-3 sm:p-4 rounded-2xl border border-[#E5EAF1] shadow-sm flex flex-col gap-3">
+      <div className="bg-[#FFFFFF] p-3 sm:p-4 rounded-2xl border border-[#E6E1EC] shadow-sm flex flex-col gap-3">
         <div className="flex items-center gap-2">
           {mode === "voice" && (
             <button
@@ -603,7 +603,7 @@ export function LiveAIInterviewer({
               className={`p-3 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
                 isRecording
                   ? "bg-[#B42318] text-white animate-pulse"
-                  : "bg-[#F4F6F9] hover:bg-[#FAF8FF] text-[#172B45] border border-[#E5EAF1]"
+                  : "bg-[#F7F5F2] hover:bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
               }`}
             >
               {isRecording ? <MicOff size={18} /> : <Mic size={18} />}
@@ -625,13 +625,13 @@ export function LiveAIInterviewer({
                 ? "Listening to your answer in real time..."
                 : "Type your answer explaining your reasoning, trade-offs, and architecture..."
             }
-            className="flex-1 p-3 rounded-xl bg-[#F4F6F9] border border-[#E5EAF1] text-[13px] text-[#172B45] focus:outline-none focus:border-[#6941F5] resize-none leading-relaxed"
+            className="flex-1 p-3 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[13px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B] resize-none leading-relaxed"
           />
 
           <button
             onClick={handleSubmitAnswer}
             disabled={!userInput.trim() || isAiThinking}
-            className="px-5 py-3 rounded-xl bg-[#6941F5] hover:bg-[#1B1535] disabled:opacity-50 text-white font-bold text-[13px] flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
+            className="px-5 py-3 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] disabled:opacity-50 text-white font-bold text-[13px] flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
           >
             <span>Respond</span>
             <Send size={14} />

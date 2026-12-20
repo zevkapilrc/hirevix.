@@ -66,23 +66,23 @@ export function RoleCompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#17143F]/55 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#000000]/55  flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Compare Career Roles Matrix"
     >
-      <div className="bg-white rounded-3xl border border-[#E9E2FF] shadow-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E1EC] shadow-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#E9E2FF] bg-[#FAF8FF] flex items-center justify-between gap-4">
+        <div className="px-6 py-5 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#6941F5] text-white flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#5F4A8B] text-white flex items-center justify-center shrink-0">
               <GitCompare size={18} />
             </div>
             <div>
-              <h3 className="text-lg font-extrabold text-[#17143F] m-0">
+              <h3 className="text-lg font-extrabold text-[#28252D] m-0">
                 Side-by-Side Career Role Comparison
               </h3>
-              <p className="text-xs text-[#51607A] m-0 mt-0.5">
+              <p className="text-xs text-[#575163] m-0 mt-0.5">
                 Compare skill fit against your verified competencies, compensation bands, and progression trajectories.
               </p>
             </div>
@@ -92,7 +92,7 @@ export function RoleCompareModal({
             type="button"
             onClick={onClose}
             aria-label="Close role comparison modal"
-            className="w-9 h-9 rounded-xl border border-[#E9E2FF] bg-white text-[#51607A] hover:text-[#17143F] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#575163] hover:text-[#28252D] flex items-center justify-center cursor-pointer transition-colors"
           >
             <X size={16} />
           </button>
@@ -118,20 +118,20 @@ export function RoleCompareModal({
                   key={`${slotIdx}-${role.id}`}
                   className={`rounded-2xl border p-5 flex flex-col justify-between transition-all ${
                     isCurrentTarget
-                      ? "bg-[#FAF8FF] border-[#6941F5] shadow-sm"
-                      : "bg-white border-[#E9E2FF]"
+                      ? "bg-[#FFFFFF] border-[#5F4A8B] shadow-sm"
+                      : "bg-[#FFFFFF] border-[#E6E1EC]"
                   }`}
                 >
                   <div className="space-y-4">
                     {/* Role Picker */}
                     <div>
-                      <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#51607A] mb-1.5">
+                      <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#575163] mb-1.5">
                         Track Slot {slotIdx + 1}
                       </label>
                       <select
                         value={role.id}
                         onChange={(e) => updateSlot(slotIdx, e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E9E2FF] bg-white text-xs font-bold text-[#17143F] focus:outline-none focus:border-[#6941F5] cursor-pointer"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-xs font-bold text-[#28252D] focus:outline-none focus:border-[#5F4A8B] cursor-pointer"
                       >
                         {CAREER_ROLES_CATALOG.map((opt) => (
                           <option key={opt.id} value={opt.id}>
@@ -142,14 +142,14 @@ export function RoleCompareModal({
                     </div>
 
                     {/* Overlap Score Banner */}
-                    <div className="p-3.5 rounded-xl bg-white border border-[#E9E2FF]">
+                    <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC]">
                       <div className="flex items-center justify-between text-xs mb-1.5">
-                        <span className="text-[#51607A] font-medium">Your Skill Overlap</span>
-                        <span className="font-mono font-bold text-[#6941F5]">{fitScore}% Fit</span>
+                        <span className="text-[#575163] font-medium">Your Skill Overlap</span>
+                        <span className="font-mono font-bold text-[#5F4A8B]">{fitScore}% Fit</span>
                       </div>
                       <div className="w-full h-2 rounded-full bg-[#EFEAFE] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#6941F5] transition-all duration-300"
+                          className="h-full rounded-full bg-[#5F4A8B] transition-all duration-300"
                           style={{ width: `${fitScore}%` }}
                         />
                       </div>
@@ -157,19 +157,19 @@ export function RoleCompareModal({
 
                     {/* Compensation & Velocity */}
                     <div className="space-y-2 text-xs">
-                      <div className="flex items-center justify-between py-1.5 border-b border-[#E9E2FF]">
-                        <span className="text-[#51607A]">Compensation</span>
-                        <span className="font-mono font-bold text-emerald-700">
+                      <div className="flex items-center justify-between py-1.5 border-b border-[#E6E1EC]">
+                        <span className="text-[#575163]">Compensation</span>
+                        <span className="font-mono font-bold text-[#287A55]">
                           {currency === "INR" ? role.salaryRange : role.usdSalaryRange}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between py-1.5 border-b border-[#E9E2FF]">
-                        <span className="text-[#51607A]">Seniority</span>
-                        <span className="font-semibold text-[#17143F]">{role.level}</span>
+                      <div className="flex items-center justify-between py-1.5 border-b border-[#E6E1EC]">
+                        <span className="text-[#575163]">Seniority</span>
+                        <span className="font-semibold text-[#28252D]">{role.level}</span>
                       </div>
-                      <div className="flex items-center justify-between py-1.5 border-b border-[#E9E2FF]">
-                        <span className="text-[#51607A]">Hiring Signal</span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#6941F5]">
+                      <div className="flex items-center justify-between py-1.5 border-b border-[#E6E1EC]">
+                        <span className="text-[#575163]">Hiring Signal</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#5F4A8B]">
                           <TrendingUp size={12} />
                           {role.demandRating.split("•")[0]?.trim()}
                         </span>
@@ -178,7 +178,7 @@ export function RoleCompareModal({
 
                     {/* Matched vs Missing Skills */}
                     <div>
-                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 mb-1.5">
+                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#287A55] mb-1.5">
                         Matched Capabilities ({matched.length})
                       </div>
                       <div className="flex flex-wrap gap-1.5 mb-3">
@@ -186,26 +186,26 @@ export function RoleCompareModal({
                           matched.map((s) => (
                             <span
                               key={s}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-medium text-emerald-700"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECF5F0] border border-[#CBE3D6] text-[11px] font-medium text-[#287A55]"
                             >
                               <Check size={10} /> {s}
                             </span>
                           ))
                         ) : (
-                          <span className="text-[11px] text-[#51607A]">
+                          <span className="text-[11px] text-[#575163]">
                             Add skills in your profile to calculate matches.
                           </span>
                         )}
                       </div>
 
-                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700 mb-1.5">
+                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5F4A8B] mb-1.5">
                         Skills to Bridge ({missing.length})
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {missing.slice(0, 6).map((s) => (
                           <span
                             key={s}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-800"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FEF8D4] border border-[#E6E1EC]/35 text-[11px] font-medium text-[#5F4A8B]"
                           >
                             <AlertCircle size={10} /> {s}
                           </span>
@@ -215,17 +215,17 @@ export function RoleCompareModal({
 
                     {/* Career Ladder */}
                     <div>
-                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#51607A] mb-1.5">
+                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#575163] mb-1.5">
                         Progression Ladder
                       </div>
-                      <div className="text-[11px] text-[#3B3558] leading-relaxed">
+                      <div className="text-[11px] text-[#5F4A8B] leading-relaxed">
                         {role.progression.join(" → ")}
                       </div>
                     </div>
                   </div>
 
                   {/* Select Action */}
-                  <div className="pt-4 mt-4 border-t border-[#E9E2FF]">
+                  <div className="pt-4 mt-4 border-t border-[#E6E1EC]">
                     <button
                       type="button"
                       onClick={() => {
@@ -234,8 +234,8 @@ export function RoleCompareModal({
                       }}
                       className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         isCurrentTarget
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-[#6941F5] hover:bg-[#5427D9] text-white shadow-xs"
+                          ? "bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6]"
+                          : "bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white shadow-xs"
                       }`}
                     >
                       {isCurrentTarget ? (

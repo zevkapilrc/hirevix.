@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -19,7 +19,7 @@ const SIZES = {
 };
 
 /**
- * Hyrevix Signature Logo:
+ * Hirevix. Signature Logo:
  * Wordmark "hirevix" in Fraunces, lowercase, with the "v" as a small wine check/arrow notch (path-forward mark).
  * Favicon = wine rounded square with white "v".
  */
@@ -39,8 +39,8 @@ export function HirevixEditorialLogo({
       <div
         className={`${icon} rounded-lg flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105 ${
           inverted
-            ? "bg-white text-[#17143F]"
-            : "bg-[#6941F5] text-white"
+            ? "bg-[#FFFFFF] text-[#28252D]"
+            : "bg-[#5F4A8B] text-white"
         }`}
       >
         <svg
@@ -61,12 +61,12 @@ export function HirevixEditorialLogo({
       <div className="flex items-baseline gap-1.5 leading-none">
         <span
           className={`font-sans tracking-tight font-bold ${text} ${
-            inverted ? "text-white" : "text-[#172B45]"
+            inverted ? "text-white" : "text-[#28252D]"
           }`}
         >
           <span>hire</span>
           {/* Distinctive navy accent 'v' */}
-          <span className={inverted ? "text-[#90B0D5]" : "text-[#17143F]"}>
+          <span className={inverted ? "text-[#90B0D5]" : "text-[#28252D]"}>
             v
           </span>
           <span>ix</span>
@@ -77,7 +77,7 @@ export function HirevixEditorialLogo({
             className={`font-mono font-semibold rounded-md uppercase tracking-wider ${badge} ${
               inverted
                 ? "bg-white/10 text-white/90 border border-white/15"
-                : "bg-[#FAF8FF] text-[#17143F] border border-[#CFD7E2]"
+                : "bg-[#FFFFFF] text-[#28252D] border border-[#E6E1EC]"
             }`}
           >
             {badgeText}
@@ -89,7 +89,7 @@ export function HirevixEditorialLogo({
 
   if (href) {
     return (
-      <Link href={href} className="no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1535] rounded-lg">
+      <Link href={href} className="no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#000000] rounded-lg">
         {content}
       </Link>
     );

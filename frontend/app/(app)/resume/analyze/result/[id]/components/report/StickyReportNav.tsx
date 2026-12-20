@@ -39,7 +39,7 @@ interface StickyReportNavProps {
 export function StickyReportNav({ activeSection, onNavigate }: StickyReportNavProps) {
   return (
     <nav
-      className="sticky top-14 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 select-none shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+      className="sticky top-14 z-30 bg-[#FFFFFF]/95  border-b border-[#E6E1EC] px-4 sm:px-6 select-none shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
       aria-label="Report table of contents"
     >
       <div className="max-w-5xl mx-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2">
@@ -53,11 +53,11 @@ export function StickyReportNav({ activeSection, onNavigate }: StickyReportNavPr
               onClick={() => onNavigate(sec.id)}
               className={`inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? "bg-[#FAF8FF] text-[#6941F5] border border-[#DBEAFE] shadow-2xs"
-                  : "text-[#6B6585] hover:text-navy-900 hover:bg-[#FAF8FF] border border-transparent"
+                  ? "bg-[#FFFFFF] text-[#5F4A8B] border border-[#DBEAFE] shadow-2xs"
+                  : "text-[#7E778B] hover:text-navy-900 hover:bg-[#FFFFFF] border border-transparent"
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#6941F5]" : "text-[#6B6585]"}`} />
+              <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#5F4A8B]" : "text-[#7E778B]"}`} />
               <span>{sec.label}</span>
             </button>
           );

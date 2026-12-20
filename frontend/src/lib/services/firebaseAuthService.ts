@@ -1,11 +1,14 @@
-// ═══════════════════════════════════════════════════════════════
+﻿// ═══════════════════════════════════════════════════════════════
 // firebaseAuthService - Server & Client Authentication Layer
 // Manages session verification, token validation, and admin allowlist checks.
 // ═══════════════════════════════════════════════════════════════
 
 export const ADMIN_ALLOWLIST = [
   "zevkapilrc@gmail.com",
-  "admin@hyrevix.com",
+  "sarikakrishnan08@gmail.com",
+  "admin@hirevix.com",
+  "finance@hirevix.com",
+  "admin@hirevix.com",
 ];
 
 export async function validateSessionToken(token: string): Promise<{ valid: boolean; uid?: string; email?: string }> {
@@ -25,7 +28,7 @@ export async function validateSessionToken(token: string): Promise<{ valid: bool
 
   // Client development fallback
   if (token) {
-    return { valid: true, uid: "dev_user_123", email: "user@hyrevix.com" };
+    return { valid: true, uid: "dev_user_123", email: "user@hirevix.com" };
   }
   return { valid: false };
 }

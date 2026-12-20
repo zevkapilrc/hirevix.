@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -24,7 +24,7 @@ const TESTIMONIALS = [
     company: "Databricks",
     transition: "Data Scientist → Senior ML Engineer",
     quote:
-      "Hyrevix's STAR rewriter turned my vague project descriptions into quantifiable model throughput metrics. Landed 3 callbacks in 7 days after months of silence.",
+      "Hirevix.'s STAR rewriter turned my vague project descriptions into quantifiable model throughput metrics. Landed 3 callbacks in 7 days after months of silence.",
     tags: ["Resume AI", "28-Point ATS"],
     scoreJump: "62% → 98%",
     featured: false,
@@ -36,7 +36,7 @@ const TESTIMONIALS = [
     company: "Deloitte",
     transition: "B.Com Graduate → Deloitte Analyst",
     quote:
-      "Unlike other platforms that only cater to developers, Hyrevix understood my accounting and financial modeling competencies. Cleared the corporate ATS in 48 hours.",
+      "Unlike other platforms that only cater to developers, Hirevix. understood my accounting and financial modeling competencies. Cleared the corporate ATS in 48 hours.",
     tags: ["B.Com / Finance", "Corporate ATS"],
     scoreJump: "48% → 94%",
     featured: false,
@@ -54,7 +54,7 @@ const cardVariant = {
 
 export default function TestimonialCarousel() {
   return (
-    <section className="py-20 sm:py-28 bg-white relative">
+    <section className="py-20 sm:py-28 bg-[#FFFFFF] relative">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 flex flex-col gap-14">
         {/* Header */}
         <motion.div
@@ -64,11 +64,11 @@ export default function TestimonialCarousel() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto flex flex-col gap-4"
         >
-          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#111827] leading-tight">
+          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#28252D] leading-tight">
             Real candidates.{" "}
-            <span className="italic text-[#17143F]">Real results.</span>
+            <span className="italic text-[#28252D]">Real results.</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#7E778B] leading-relaxed">
             Verified career leaps from professionals across engineering, finance, and beyond.
           </p>
         </motion.div>
@@ -85,8 +85,8 @@ export default function TestimonialCarousel() {
               viewport={{ once: true, margin: "-60px" }}
               className={`p-7 rounded-2xl border flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
                 item.featured
-                  ? "bg-white border-[#6941F5]/20 shadow-sm"
-                  : "bg-white border-[#E5E7EB] hover:border-[#D1D5DB]"
+                  ? "bg-[#FFFFFF] border-[#5F4A8B]/20 shadow-sm"
+                  : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#D1D5DB]"
               }`}
             >
               <div className="flex flex-col gap-4">
@@ -117,7 +117,7 @@ export default function TestimonialCarousel() {
                   {item.tags.map((tag, i) => (
                     <span
                       key={i}
-                      className="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#F9FAFB] border border-[#E5E7EB] text-[#6B7280]"
+                      className="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#F9FAFB] border border-[#E6E1EC] text-[#7E778B]"
                     >
                       {tag}
                     </span>
@@ -128,11 +128,11 @@ export default function TestimonialCarousel() {
               {/* Author */}
               <div className="pt-4 border-t border-[#F3F4F6] flex items-center justify-between gap-3">
                 <div>
-                  <div className="text-sm font-semibold text-[#111827]">
+                  <div className="text-sm font-semibold text-[#28252D]">
                     {item.name}
                   </div>
-                  <div className="text-xs text-[#6B7280]">
-                    {item.role} · <span className="font-medium text-[#111827]">{item.company}</span>
+                  <div className="text-xs text-[#7E778B]">
+                    {item.role} · <span className="font-medium text-[#28252D]">{item.company}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-[#3F6B4A] font-medium">

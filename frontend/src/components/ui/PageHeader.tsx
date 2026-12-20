@@ -24,22 +24,22 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <div className={cn("space-y-4 pb-6 border-b border-[#E6E1F6] dark:border-[#2A2254] mb-8 text-left", className)}>
+    <div className={cn("space-y-4 pb-6 border-b border-[#E6E1F6] mb-8 text-left", className)}>
       {/* Breadcrumb Navigation */}
       {breadcrumbs && breadcrumbs.length > 0 && (
-        <nav className="flex items-center gap-2 text-xs text-[#625D7E] dark:text-[#9E98C2] font-medium">
+        <nav className="flex items-center gap-2 text-xs text-[#625D7E] font-medium">
           {breadcrumbs.map((crumb, idx) => (
             <React.Fragment key={idx}>
               {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-[#B3A0FF]" />}
               {crumb.href ? (
                 <Link
                   href={crumb.href}
-                  className="hover:text-[#5B3DF5] dark:hover:text-[#A78BFA] transition-colors no-underline"
+                  className="hover:text-[#5B3DF5] transition-colors no-underline"
                 >
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="text-[#5B3DF5] dark:text-[#A78BFA] font-semibold">{crumb.label}</span>
+                <span className="text-[#5B3DF5] font-semibold">{crumb.label}</span>
               )}
             </React.Fragment>
           ))}
@@ -50,17 +50,20 @@ export function PageHeader({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2 max-w-3xl">
           {eyebrow && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFEAFF] dark:bg-[#211B44] border border-[#E6E1F6] dark:border-[#2A2254] text-[#5B3DF5] dark:text-[#A78BFA] text-[11px] font-bold uppercase tracking-wider">
+            <div className="type-tech-label font-mono inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1F6] text-[#5F4A8B] text-[11px] font-normal uppercase tracking-wider">
               {eyebrow}
             </div>
           )}
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-display text-[#1A1535] dark:text-[#F6F4FF] tracking-tight leading-[1.12] m-0">
+          <h1
+            data-typography-role="page-heading"
+            className="type-page-heading text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-[#1A1535] tracking-tight leading-[1.12] m-0"
+          >
             {title}
           </h1>
 
           {subtitle && (
-            <p className="text-sm sm:text-base text-[#625D7E] dark:text-[#9E98C2] leading-relaxed max-w-[65ch] m-0 pt-1">
+            <p className="type-body text-sm sm:text-base text-[#625D7E] font-normal leading-relaxed max-w-[65ch] m-0 pt-1">
               {subtitle}
             </p>
           )}

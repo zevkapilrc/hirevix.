@@ -62,7 +62,7 @@ export function TabNavigation({ activeTab, onTabChange, issueCounts }: TabNaviga
   return (
     <div ref={tabsRef}>
       <nav
-        className={`sticky top-[56px] z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200 transition-shadow ${
+        className={`sticky top-[56px] z-30 bg-[#FFFFFF]/95  border-b border-[#E6E1EC] transition-shadow ${
           isSticky ? "shadow-sm" : ""
         }`}
         role="tablist"
@@ -83,12 +83,12 @@ export function TabNavigation({ activeTab, onTabChange, issueCounts }: TabNaviga
                   onClick={() => onTabChange(tab.id)}
                   className={`relative flex items-center gap-1.5 px-3.5 py-3 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border-0 bg-transparent shrink-0 ${
                     isActive
-                      ? "text-[#6941F5] border-b-2 border-[#6941F5]"
-                      : "text-[#6B6585] hover:text-navy-900 border-b-2 border-transparent"
+                      ? "text-[#5F4A8B] border-b-2 border-[#5F4A8B]"
+                      : "text-[#7E778B] hover:text-navy-900 border-b-2 border-transparent"
                   }`}
-                  style={isActive ? { borderBottomWidth: "2px", borderBottomColor: "#6941F5" } : {}}
+                  style={isActive ? { borderBottomWidth: "2px", borderBottomColor: "#5F4A8B" } : {}}
                 >
-                  <span className={isActive ? "text-[#6941F5]" : "text-[#6B6585]"}>
+                  <span className={isActive ? "text-[#5F4A8B]" : "text-[#7E778B]"}>
                     {tab.icon}
                   </span>
                   <span>{tab.label}</span>
@@ -96,8 +96,8 @@ export function TabNavigation({ activeTab, onTabChange, issueCounts }: TabNaviga
                     <span
                       className={`ml-0.5 w-[18px] h-[18px] rounded-full text-[10px] font-bold flex items-center justify-center font-mono ${
                         isActive
-                          ? "bg-[#6941F5] text-white"
-                          : "bg-[#FAF8FF] text-[#6B6585] border border-slate-200"
+                          ? "bg-[#5F4A8B] text-white"
+                          : "bg-[#FFFFFF] text-[#7E778B] border border-[#E6E1EC]"
                       }`}
                     >
                       {issues}

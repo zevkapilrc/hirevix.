@@ -1,16 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   LayoutTemplate,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
-  Check,
-  Star,
 } from "lucide-react";
-import { TemplatePreview } from "@/src/modules/templates/components/TemplatePreview";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
+import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
+import { DEFAULT_RESUME_DATA } from "@/src/modules/templates/types/template-types";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 import { useRouter } from "next/navigation";
 
@@ -20,20 +18,67 @@ interface RecommendedTemplatesCarouselProps {
   onSelectTemplate?: (templateId: string) => void;
 }
 
+function ScaledTemplateThumb({
+  templateId,
+  themeId,
+}: {
+  templateId: string;
+  themeId: string;
+}) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.32);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return;
+    const update = () => {
+      if (el.clientWidth > 0) setScale(el.clientWidth / 794);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={hostRef}
+      data-resume-paper="true"
+      className="hirevix-paper-preserve relative w-full aspect-[210/297] rounded-[10px] overflow-hidden border border-[#E6E1EC] bg-white shadow-[0_2px_10px_rgba(40, 37, 45,0.04)] select-none"
+    >
+      <div
+        className="origin-top-left pointer-events-none"
+        style={{
+          width: "794px",
+          height: "1123px",
+          transform: `scale(${scale})`,
+        }}
+      >
+        <ResumeTemplateRenderer
+          data={DEFAULT_RESUME_DATA}
+          templateId={templateId}
+          themeId={themeId}
+          ignoreTransientPreview={true}
+        />
+      </div>
+    </div>
+  );
+}
+
 export function RecommendedTemplatesCarousel({
   targetRole = "Software Engineer",
-  candidateAtsScore = 80,
   onSelectTemplate,
 }: RecommendedTemplatesCarouselProps) {
   const router = useRouter();
   const { setTemplateId, setThemeId } = useTemplateEngineStore();
 
-  // Top 4 curated high-impact templates matching the candidate's target role
-  const recommendedIds = ["classic-ats", "double-column", "modern-pro", "ivy-league"];
-
-  const templates = recommendedIds
+  // Top 4 curated ATS-certified templates guaranteed to exist in the registry
+  const preferredIds = ["double-column", "ivy-league", "crest", "minimal"];
+  const picked = preferredIds
     .map((id) => RESUME_TEMPLATES_REGISTRY.find((t) => t.id === id))
     .filter(Boolean);
+  const templates =
+    picked.length === 4 ? picked : RESUME_TEMPLATES_REGISTRY.slice(0, 4);
 
   const handleUseTemplate = (tId: string, defaultTheme?: string) => {
     setTemplateId(tId);
@@ -46,72 +91,68 @@ export function RecommendedTemplatesCarousel({
   };
 
   return (
-    <div id="recommended-templates" className="bg-white rounded-2xl border border-[#E9E2FF] shadow-xs p-5 sm:p-7 space-y-5">
-      {/* ── Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9E2FF]">
+    <div
+      id="recommended-templates"
+      className="bg-white rounded-[20px] border border-[#E6E1EC] shadow-[0_10px_30px_-14px_rgba(40, 37, 45,0.08)] p-5 sm:p-7 space-y-5 text-left"
+    >
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6E1EC]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1 rounded-md bg-[#F0ECFF] text-[#6941F5]">
+            <span className="p-1.5 rounded-lg bg-[#F3EEF8] border border-[#D9CEE6] text-[#5F4A8B]">
               <LayoutTemplate className="w-4 h-4" />
             </span>
-            <h3 className="text-base sm:text-lg font-bold text-[#17143F] m-0">
+            <h3 className="type-section-heading text-base sm:text-lg text-[#28252D] m-0">
               Recommended ATS-Optimized Templates
             </h3>
           </div>
-          <p className="text-xs text-[#51607A] m-0">
-            &ldquo;The missing 10% of your score isn&apos;t your experience, it&apos;s your template format.&rdquo; Switch with 1 click.
+          <p className="type-body text-xs text-[#575163] m-0">
+            Calibrated for <span className="font-semibold text-[#28252D]">{targetRole}</span> roles &mdash; switch templates in 1 click without retyping content.
           </p>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold font-mono">
+        <span className="type-tech-label px-3 py-1 rounded-full bg-[#F3EEF8] text-[#5F4A8B] border border-[#D9CEE6] text-[11px] self-start sm:self-auto shrink-0">
           98%+ ATS Certified
         </span>
       </div>
 
-      {/* ── Template Cards Carousel Grid ── */}
+      {/* 4-Column Crisp Simple Card Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {templates.map((tpl: any) => (
           <div
             key={tpl.id}
-            className="group p-3.5 rounded-2xl border border-[#E9E2FF] bg-[#FAF8FF]/40 hover:border-[#6941F5] hover:shadow-soft-md transition-all flex flex-col justify-between"
+            className="group p-3 rounded-[16px] border border-[#E6E1EC] bg-white hover:border-[#5F4A8B]/45 hover:shadow-[0_16px_36px_-16px_rgba(95, 74, 139,0.18)] transition-all flex flex-col justify-between gap-3"
           >
-            <div>
-              {/* Thumbnail */}
-              <div className="w-full aspect-[1/1.3] rounded-xl overflow-hidden border border-[#E9E2FF] bg-white mb-3 shadow-2xs relative group-hover:border-[#6941F5]/40 transition-colors">
-                <TemplatePreview
-                  id={tpl.id}
-                  name={tpl.name}
-                  category="resume"
-                  defaultTheme={tpl.defaultTheme}
-                  previewUrl={`/templates/previews/${tpl.id}.svg`}
-                  forceImage={true}
-                />
-              </div>
+            <div className="space-y-3">
+              <ScaledTemplateThumb
+                templateId={tpl.id}
+                themeId={tpl.defaultTheme || "burgundy"}
+              />
 
-              {/* Meta */}
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-bold text-[#17143F] truncate">{tpl.name}</span>
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">
-                  <ShieldCheck className="w-3 h-3" />
-                  {tpl.atsScore}% ATS
-                </span>
+              <div className="px-0.5 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="type-section-heading text-[13.5px] text-[#28252D] truncate">
+                    {tpl.name}
+                  </span>
+                  <span className="type-tech-label inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F3EEF8] border border-[#D9CEE6] text-[#5F4A8B] text-[10px] shrink-0">
+                    <ShieldCheck className="w-3 h-3" />
+                    {tpl.atsScore}%
+                  </span>
+                </div>
+                <p className="type-body text-[11px] text-[#575163] line-clamp-2 leading-snug m-0">
+                  {tpl.tagline || tpl.aiMatchReason}
+                </p>
               </div>
-              <p className="text-[11px] text-[#51607A] line-clamp-2 leading-relaxed">
-                {tpl.tagline || tpl.aiMatchReason}
-              </p>
             </div>
 
-            {/* Action */}
-            <div className="mt-3 pt-3 border-t border-[#E9E2FF]">
-              <button
-                type="button"
-                onClick={() => handleUseTemplate(tpl.id, tpl.defaultTheme)}
-                className="w-full py-2 px-3 rounded-xl bg-[#6941F5] hover:bg-[#5427D9] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border-none shadow-2xs"
-              >
-                <span>Use This Template</span>
-                <ArrowRight className="w-3 h-3" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => handleUseTemplate(tpl.id, tpl.defaultTheme)}
+              className="type-button w-full py-2 px-3 rounded-full bg-[#5F4A8B] hover:bg-[#113A2E] text-white text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer border-none"
+            >
+              <span>Use This Template</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         ))}
       </div>

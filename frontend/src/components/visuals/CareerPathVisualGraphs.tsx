@@ -75,18 +75,18 @@ export function CareerPathVisualGraphs({
   return (
     <div className="space-y-8 my-8">
       {/* Visual Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6E1EC] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-[#3D66A8] dark:text-rose-400 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-[#5F4A8B] text-xs font-bold uppercase tracking-wider mb-1">
             <Sparkles size={14} />
             <span>Interactive Visual Analytics Engine</span>
           </div>
-          <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-2xl font-black text-[#28252D] tracking-tight">
             Career Progression & Benchmark Analytics
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/60 p-1 rounded-full">
+        <div className="flex items-center gap-2 bg-[#FFFFFF] p-1 rounded-full">
           {[
             { id: "skills", label: "Skill DNA Radar", icon: Cpu },
             { id: "salary", label: "Salary Trajectory Curve", icon: DollarSign },
@@ -100,8 +100,8 @@ export function CareerPathVisualGraphs({
                 onClick={() => setActiveMetricTab(tab.id as any)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all border-none cursor-pointer flex items-center gap-1.5 ${
                   active
-                    ? "bg-[#3D66A8] text-white shadow-md"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 bg-transparent"
+                    ? "bg-[#5F4A8B] text-white shadow-md"
+                    : "text-[#7E778B] hover:text-[#28252D] bg-transparent"
                 }`}
               >
                 <Icon size={13} />
@@ -117,10 +117,10 @@ export function CareerPathVisualGraphs({
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
           {/* Left: SVG Radar Canvas */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center relative p-4 bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-100 dark:border-slate-800">
+          <div className="lg:col-span-6 flex flex-col items-center justify-center relative p-4 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC]">
             <div className="relative w-[280px] h-[280px] flex items-center justify-center">
               <svg width={size} height={size} className="overflow-visible">
                 {/* Background Hexagon Rings (100%, 75%, 50%, 25%) */}
@@ -138,7 +138,7 @@ export function CareerPathVisualGraphs({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="1"
-                      className="text-slate-200 dark:text-slate-800"
+                      className="text-[#28252D]"
                       strokeDasharray={ringIdx % 2 === 1 ? "3,3" : undefined}
                     />
                   );
@@ -156,7 +156,7 @@ export function CareerPathVisualGraphs({
                       y2={y}
                       stroke="currentColor"
                       strokeWidth="1"
-                      className="text-slate-200 dark:text-slate-800"
+                      className="text-[#28252D]"
                     />
                   );
                 })}
@@ -174,7 +174,7 @@ export function CareerPathVisualGraphs({
                 <motion.polygon
                   points={candidatePointsStr}
                   fill="rgba(155, 28, 49, 0.3)"
-                  stroke="#3D66A8"
+                  stroke="#5F4A8B"
                   strokeWidth="3"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -190,7 +190,7 @@ export function CareerPathVisualGraphs({
                       cx={cPos.x}
                       cy={cPos.y}
                       r="4"
-                      className="fill-[#3D66A8] stroke-white dark:stroke-slate-900"
+                      className="fill-[#5F4A8B] stroke-white"
                       strokeWidth="2"
                     />
                   );
@@ -206,7 +206,7 @@ export function CareerPathVisualGraphs({
                       y={labelPos.y}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      className="text-[9px] font-bold font-mono fill-slate-600 dark:fill-slate-400 uppercase tracking-tight"
+                      className="text-[9px] font-bold font-mono fill-slate-600 uppercase tracking-tight"
                     >
                       {d.skill.split(" ")[0]}
                     </text>
@@ -218,24 +218,24 @@ export function CareerPathVisualGraphs({
             {/* Legend */}
             <div className="flex items-center gap-6 mt-4 text-xs font-mono font-bold">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-[#3D66A8]" />
-                <span className="text-slate-800 dark:text-slate-200">Your Current DNA</span>
+                <span className="w-3 h-3 rounded-full bg-[#5F4A8B]" />
+                <span className="text-[#575163]">Your Current DNA</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-amber-500 border border-dashed border-amber-600" />
-                <span className="text-slate-500">FAANG Target Benchmark</span>
+                <span className="text-[#7E778B]">FAANG Target Benchmark</span>
               </div>
             </div>
           </div>
 
           {/* Right: Detailed Dimension Scores */}
           <div className="lg:col-span-6 space-y-4">
-            <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <Target size={18} className="text-[#3D66A8]" />
+            <h3 className="text-lg font-black text-[#28252D] flex items-center gap-2">
+              <Target size={18} className="text-[#5F4A8B]" />
               Skill DNA Radar Breakdown
             </h3>
-            <p className="text-xs text-slate-500 leading-relaxed font-mono">
-              Comparing parsed resume competencies against target <strong className="text-slate-800 dark:text-slate-200">{detectedRole}</strong> benchmark thresholds.
+            <p className="text-xs text-[#7E778B] leading-relaxed font-mono">
+              Comparing parsed resume competencies against target <strong className="text-[#575163]">{detectedRole}</strong> benchmark thresholds.
             </p>
 
             <div className="space-y-3">
@@ -244,21 +244,21 @@ export function CareerPathVisualGraphs({
                 const isAhead = diff >= 0;
 
                 return (
-                  <div key={item.skill} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-slate-800 space-y-2">
+                  <div key={item.skill} className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{item.skill}</span>
+                      <span className="font-bold text-[#575163]">{item.skill}</span>
                       <div className="flex items-center gap-3 font-mono font-bold">
-                        <span className="text-[#3D66A8]">{item.candidateLevel}%</span>
-                        <span className="text-slate-400">/ {item.benchmarkLevel}%</span>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full ${isAhead ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
+                        <span className="text-[#5F4A8B]">{item.candidateLevel}%</span>
+                        <span className="text-[#7E778B]">/ {item.benchmarkLevel}%</span>
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full ${isAhead ? "bg-[#ECF5F0] text-[#287A55]" : "bg-[#FEF8D4] text-[#5F4A8B]"}`}>
                           {isAhead ? `+${diff}% Surplus` : `${diff}% Gap`}
                         </span>
                       </div>
                     </div>
 
-                    <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex relative">
+                    <div className="h-2 w-full bg-[#E6E1EC] rounded-full overflow-hidden flex relative">
                       <motion.div
-                        className="h-full bg-[#3D66A8] rounded-full"
+                        className="h-full bg-[#5F4A8B] rounded-full"
                         initial={{ width: 0 }}
                         animate={{ width: `${item.candidateLevel}%` }}
                         transition={{ duration: 0.8 }}
@@ -277,15 +277,15 @@ export function CareerPathVisualGraphs({
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-8"
+          className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl space-y-8"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E1EC] pb-4">
             <div>
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-xl font-black text-[#28252D] flex items-center gap-2">
                 <TrendingUp size={20} className="text-emerald-500" />
                 5-Year Compensation Progression Curve
               </h3>
-              <p className="text-xs text-slate-500 font-mono mt-1">
+              <p className="text-xs text-[#7E778B] font-mono mt-1">
                 Forecasted earning velocity mapped to candidate milestone execution.
               </p>
             </div>
@@ -297,11 +297,11 @@ export function CareerPathVisualGraphs({
           </div>
 
           {/* SVG Area Chart */}
-          <div className="relative h-64 w-full bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-100 dark:border-slate-800 p-4 flex flex-col justify-between">
+          <div className="relative h-64 w-full bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] p-4 flex flex-col justify-between">
             {/* Grid lines */}
-            <div className="absolute inset-x-4 top-8 border-b border-slate-200/50 dark:border-slate-800/50" />
-            <div className="absolute inset-x-4 top-24 border-b border-slate-200/50 dark:border-slate-800/50" />
-            <div className="absolute inset-x-4 top-40 border-b border-slate-200/50 dark:border-slate-800/50" />
+            <div className="absolute inset-x-4 top-8 border-b border-slate-200/50" />
+            <div className="absolute inset-x-4 top-24 border-b border-slate-200/50" />
+            <div className="absolute inset-x-4 top-40 border-b border-slate-200/50" />
 
             {/* Visual Bar Columns */}
             <div className="h-full flex items-end justify-between gap-4 pt-6 pb-2 relative z-10 px-4">
@@ -311,14 +311,14 @@ export function CareerPathVisualGraphs({
                 return (
                   <div key={pt.year} className="flex-1 flex flex-col items-center h-full justify-end group">
                     {/* Tooltip on hover */}
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity mb-2 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-mono font-bold text-center shadow-lg border border-slate-700 pointer-events-none">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity mb-2 px-3 py-1.5 rounded-xl bg-[#5F4A8B] text-white text-[11px] font-mono font-bold text-center shadow-lg border border-slate-700 pointer-events-none">
                       <div>{pt.label}</div>
                       <div className="text-[9px] text-emerald-400">{pt.milestone}</div>
                     </div>
 
                     {/* Bar */}
                     <motion.div
-                      className="w-full max-w-[48px] rounded-t-xl bg-gradient-to-t from-[#3D66A8] to-emerald-500 relative overflow-hidden shadow-md group-hover:brightness-110 transition-all"
+                      className="w-full max-w-[48px] rounded-t-xl bg-gradient-to-t from-[#5F4A8B] to-emerald-500 relative overflow-hidden shadow-md group-hover:brightness-110 transition-all"
                       style={{ height: `${heightPct}%` }}
                       initial={{ height: "0%" }}
                       animate={{ height: `${heightPct}%` }}
@@ -329,7 +329,7 @@ export function CareerPathVisualGraphs({
 
                     {/* X Axis Label */}
                     <div className="mt-3 text-center">
-                      <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200 font-mono">{pt.year}</p>
+                      <p className="text-[11px] font-bold text-[#575163] font-mono">{pt.year}</p>
                       <p className="text-[10px] font-extrabold text-emerald-500 font-mono">{pt.usd >= 200000 ? `$${Math.round(pt.usd/1000)}k` : `$${Math.round(pt.usd/1000)}k`}</p>
                     </div>
                   </div>
@@ -345,19 +345,19 @@ export function CareerPathVisualGraphs({
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6"
+          className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E6E1EC] shadow-xl space-y-6"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="flex items-center justify-between border-b border-[#E6E1EC] pb-4">
             <div>
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <BarChart3 size={20} className="text-[#3D66A8]" />
+              <h3 className="text-xl font-black text-[#28252D] flex items-center gap-2">
+                <BarChart3 size={20} className="text-[#5F4A8B]" />
                 Global Candidate Percentile Index
               </h3>
-              <p className="text-xs text-slate-500 font-mono mt-1">
+              <p className="text-xs text-[#7E778B] font-mono mt-1">
                 Calculated against 50,000+ live tech candidate profiles screened this month.
               </p>
             </div>
-            <span className="px-4 py-2 rounded-full bg-rose-500/10 text-[#3D66A8] dark:text-rose-400 font-black text-sm font-mono border border-rose-500/20">
+            <span className="px-4 py-2 rounded-full bg-rose-500/10 text-[#5F4A8B] font-black text-sm font-mono border border-rose-500/20">
               Top 4.2% Percentile
             </span>
           </div>
@@ -370,16 +370,16 @@ export function CareerPathVisualGraphs({
               { category: "Recruiter 6-Sec Attention Score", score: 92, rank: "Top 5%", color: "#10B981" },
               { category: "Action Verb & Leadership Signals", score: 89, rank: "Top 6%", color: "#10B981" },
             ].map((p) => (
-              <div key={p.category} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-slate-800 space-y-2">
+              <div key={p.category} className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E1EC] space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-800 dark:text-slate-200">{p.category}</span>
+                  <span className="font-bold text-[#575163]">{p.category}</span>
                   <div className="flex items-center gap-2 font-mono">
-                    <span className="font-black text-slate-900 dark:text-white">{p.score}/100</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#3D66A8]">{p.rank}</span>
+                    <span className="font-black text-[#28252D]">{p.score}/100</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#5F4A8B]">{p.rank}</span>
                   </div>
                 </div>
 
-                <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-2 w-full bg-[#E6E1EC] rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full"
                     style={{ background: p.color }}

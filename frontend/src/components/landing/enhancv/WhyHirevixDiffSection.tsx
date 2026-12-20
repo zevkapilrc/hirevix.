@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -31,7 +31,7 @@ export function WhyHirevixDiffSection({ insights = [] }: WhyHirevixDiffSectionPr
       title: "Zero-Hallucination AI",
       badge: "Grounded Only",
       description:
-        "Generic chatbots invent credentials, inflate revenues, and hallucinate tools. Hyrevix enforces strict multi-tenant evidence grounding: suggestions draw exclusively from your actual verified experience.",
+        "Generic chatbots invent credentials, inflate revenues, and hallucinate tools. Hirevix. enforces strict multi-tenant evidence grounding: suggestions draw exclusively from your actual verified experience.",
     },
     {
       id: "deterministic-engine",
@@ -70,7 +70,7 @@ export function WhyHirevixDiffSection({ insights = [] }: WhyHirevixDiffSectionPr
             <span>Architectural Integrity</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[var(--text-1)] tracking-[-0.03em] leading-[1.12] mb-4">
-            Why Hyrevix is different.
+            Why Hirevix. is different.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-2)] max-w-2xl mx-auto leading-relaxed">
             The difference between getting dropped by an automated OCR parser and booking interview callbacks is architectural rigor.

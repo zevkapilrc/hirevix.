@@ -921,13 +921,23 @@ def compute_all_scores(
         "completeness": completeness_exp["score"],
     }
 
-    # Weighted overall
+    # Weighted overall — never penalize freshers for missing formal employment history
+    no_formal_exp = not (sections.get("experience") and len(str(sections.get("experience")).strip()) >= 15)
+    active_weights = dict(weights)
+    if is_fresher and no_formal_exp and "experience" in active_weights:
+        active_weights.pop("experience", None)
+    weight_sum = sum(active_weights.values()) or 1.0
+
     overall = 0.0
-    for key, weight in weights.items():
-        overall += section_scores.get(key, 50) * weight
+    for key, weight in active_weights.items():
+        val = section_scores.get(key)
+        if val is not None:
+            overall += val * (weight / weight_sum)
     overall = round(overall)
 
     section_scores["overall"] = overall
+    section_scores["isFresher"] = is_fresher
+    section_scores["fresherExperienceWaived"] = bool(is_fresher and no_formal_exp)
 
     explanations = {
         "contactInformation": contact_exp,

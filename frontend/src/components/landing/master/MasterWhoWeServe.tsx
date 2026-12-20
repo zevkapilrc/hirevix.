@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -38,7 +38,7 @@ const AUDIENCES: AudienceItem[] = [
     ],
     ctaText: "Check campus readiness",
     ctaHref: "/resume/analyzer",
-    badgeColor: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
+    badgeColor: "bg-blue-500/10 text-[#5F4A8B] border-blue-500/20",
   },
   {
     icon: Briefcase,
@@ -53,7 +53,7 @@ const AUDIENCES: AudienceItem[] = [
     ],
     ctaText: "Strengthen experience",
     ctaHref: "/resume/analyzer",
-    badgeColor: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
   },
   {
     icon: Compass,
@@ -68,7 +68,7 @@ const AUDIENCES: AudienceItem[] = [
     ],
     ctaText: "Map your pivot path",
     ctaHref: "/career-path",
-    badgeColor: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+    badgeColor: "bg-amber-500/10 text-amber-600 border-amber-500/20",
   },
   {
     icon: Award,
@@ -83,16 +83,16 @@ const AUDIENCES: AudienceItem[] = [
     ],
     ctaText: "Practice system defense",
     ctaHref: "/interview",
-    badgeColor: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
+    badgeColor: "bg-sage-500/10 text-forest-600 border-sage-500/20",
   },
 ];
 
 export function MasterWhoWeServe() {
   return (
-    <section id="who-we-serve" className="py-24 sm:py-28 bg-canvas-muted dark:bg-canvas-dark border-b border-border-light dark:border-border-dark relative overflow-hidden text-left">
+    <section id="who-we-serve" className="py-24 sm:py-28 bg-canvas-muted border-b border-border-light relative overflow-hidden text-left">
       {/* Background ambient radial highlight */}
       <div
-        className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-violet-500/5 dark:bg-violet-500/10 rounded-full blur-3xl pointer-events-none"
+        className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-sage-500/5 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
@@ -100,14 +100,13 @@ export function MasterWhoWeServe() {
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 font-mono text-[11px] font-bold tracking-wider uppercase">
-            <TrendingUp className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8DFF0] border border-sage-200 text-forest-700 font-mono text-[11px] font-bold tracking-wider uppercase">
+            <TrendingUp className="w-3.5 h-3.5 text-forest-600" />
             <span>02 // Who We Empower • Candidate Archetypes</span>
           </div>
 
           <h2
-            className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-ink-950 dark:text-white tracking-tight leading-[1.1] m-0 text-balance"
-            style={{ fontFamily: "var(--font-satoshi), var(--font-heading), sans-serif" }}
+            className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-ink-950 tracking-tight leading-[1.1] m-0 text-balance"
           >
             Engineered for every inflection point in your{" "}
             <span className="italic font-serif font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-amber-500">
@@ -115,8 +114,8 @@ export function MasterWhoWeServe() {
             </span>
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-ink-600 dark:text-ink-300 leading-relaxed max-w-2xl mx-auto m-0 text-balance">
-            Whether preparing for campus placements, aiming for a tier-1 promotion, or defending distributed system architectures, Hyrevix grounds every step in mathematical proof.
+          <p className="font-sans text-sm sm:text-base text-ink-600 leading-relaxed max-w-2xl mx-auto m-0 text-balance">
+            Whether preparing for campus placements, aiming for a tier-1 promotion, or defending distributed system architectures, Hirevix. grounds every step in mathematical proof.
           </p>
         </div>
 
@@ -128,12 +127,12 @@ export function MasterWhoWeServe() {
             return (
               <div
                 key={idx}
-                className="card-luxury p-6 rounded-2xl bg-white dark:bg-ink-900 border border-border-light dark:border-border-dark flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl relative"
+                className="card-luxury p-6 rounded-2xl bg-[#FFFFFF] border border-border-light flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl relative"
               >
                 <div>
                   {/* Top Bar with Icon and CTC Pill */}
                   <div className="flex items-start justify-between gap-2 mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-canvas-muted dark:bg-ink-800 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                    <div className="w-11 h-11 rounded-xl bg-canvas-muted text-forest-600 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                       <IconComp className="w-5 h-5" />
                     </div>
                     <span className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md border ${item.badgeColor}`}>
@@ -141,25 +140,24 @@ export function MasterWhoWeServe() {
                     </span>
                   </div>
 
-                  <span className="font-mono text-[10px] uppercase font-bold text-ink-500 dark:text-ink-400 tracking-wider block mb-1">
+                  <span className="font-mono text-[10px] uppercase font-bold text-ink-500 tracking-wider block mb-1">
                     {item.subtitle}
                   </span>
 
                   <h3
-                    className="font-display text-lg font-extrabold text-ink-950 dark:text-white tracking-tight m-0"
-                    style={{ fontFamily: "var(--font-satoshi), var(--font-heading), sans-serif" }}
+                    className="font-display text-lg font-extrabold text-ink-950 tracking-tight m-0"
                   >
                     {item.title}
                   </h3>
 
-                  <p className="font-sans text-xs text-ink-600 dark:text-ink-400 leading-relaxed mt-2.5 m-0">
+                  <p className="font-sans text-xs text-ink-600 leading-relaxed mt-2.5 m-0">
                     {item.description}
                   </p>
 
                   {/* Highlights Bullet List */}
-                  <div className="mt-4 pt-4 border-t border-border-light dark:border-border-dark space-y-2.5">
+                  <div className="mt-4 pt-4 border-t border-border-light space-y-2.5">
                     {item.highlights.map((h, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-ink-700 dark:text-ink-300">
+                      <div key={i} className="flex items-start gap-2 text-xs text-ink-700">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                         <span className="leading-snug">{h}</span>
                       </div>
@@ -168,10 +166,10 @@ export function MasterWhoWeServe() {
                 </div>
 
                 {/* Card CTA Footer */}
-                <div className="pt-4 mt-5 border-t border-border-light dark:border-border-dark">
+                <div className="pt-4 mt-5 border-t border-border-light">
                   <Link
                     href={item.ctaHref}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 transition-colors group/link"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-600 hover:text-forest-700 transition-colors group/link"
                   >
                     <span>{item.ctaText}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />

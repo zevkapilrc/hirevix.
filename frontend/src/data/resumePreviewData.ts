@@ -97,7 +97,7 @@ export const RESUME_PREVIEW_POOL: ResumePreviewItem[] = [
     score: 96,
     caption: "Staff Cloud Architect · Nathaniel Drake",
     metrics: "Top 2% · $840K Cloud Cost Saved",
-    accentColor: "#334155",
+    accentColor: "#242124",
   },
 ];
 

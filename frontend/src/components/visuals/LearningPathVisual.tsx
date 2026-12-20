@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React from "react";
 
 interface LearningPathVisualProps {
@@ -19,12 +19,12 @@ export default function LearningPathVisual({ className = "" }: LearningPathVisua
     >
       <defs>
         <linearGradient id="lGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#102844" />
-          <stop offset="100%" stopColor="#3D66A8" />
+          <stop offset="0%" stopColor="#000000" />
+          <stop offset="100%" stopColor="#5F4A8B" />
         </linearGradient>
         <linearGradient id="lGrad2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#102844" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#3D66A8" stopOpacity="0.03" />
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#5F4A8B" stopOpacity="0.03" />
         </linearGradient>
         <filter id="lShadow">
           <feDropShadow dx="0" dy="2" stdDeviation="6" floodColor="#000" floodOpacity="0.3" />
@@ -40,7 +40,7 @@ export default function LearningPathVisual({ className = "" }: LearningPathVisua
       <circle cx="14" cy="15" r="3.5" fill="#FF5F57" />
       <circle cx="25" cy="15" r="3.5" fill="#F59E0B" />
       <circle cx="36" cy="15" r="3.5" fill="#28C840" />
-      <text x="48" y="19" fill="#6E6E78" fontSize="7" fontFamily="var(--font-general-sans), sans-serif">Learning Roadmap</text>
+      <text x="48" y="19" fill="#6E6E78" fontSize="7" fontFamily="var(--font-body-text)">Learning Roadmap</text>
 
       {/* Vertical timeline */}
       <line x1="28" y1="46" x2="28" y2={h - 24} stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
@@ -53,16 +53,16 @@ export default function LearningPathVisual({ className = "" }: LearningPathVisua
         { y: 164, label: "LLMs", platform: "Hugging Face", done: false },
         { y: 202, label: "MLOps", platform: "AWS", done: false },
         { y: 240, label: "Certification", platform: "AWS", done: false },
-        { y: 278, label: "Job Ready", platform: "Hyrevix", done: false, milestone: true },
+        { y: 278, label: "Job Ready", platform: "Hirevix.", done: false, milestone: true },
       ].map((node, i) => (
         <g key={i}>
           <circle cx="28" cy={node.y} r="7" fill={node.done ? "#22C55E" : node.milestone ? "#C9A96E" : "rgba(255,255,255,0.03)"} stroke={node.done ? "#22C55E" : node.milestone ? "#C9A96E" : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />
-          {node.done && <text x="28" y={node.y + 1} textAnchor="middle" fill="white" fontSize="7" fontFamily="var(--font-general-sans), sans-serif">✓</text>}
+          {node.done && <text x="28" y={node.y + 1} textAnchor="middle" fill="white" fontSize="7" fontFamily="var(--font-body-text)">✓</text>}
           {node.milestone && <circle cx="28" cy={node.y} r="10" fill="none" stroke="#C9A96E" strokeWidth="1" strokeDasharray="3 2" />}
 
-          <text x="48" y={node.y + 1} fill="white" fontSize="8" fontWeight="bold" fontFamily="var(--font-general-sans), sans-serif">{node.label}</text>
+          <text x="48" y={node.y + 1} fill="white" fontSize="8" fontWeight="bold" fontFamily="var(--font-body-text)">{node.label}</text>
           <rect x="48" y={node.y + 8} width={i === 0 ? 48 : 45} height="12" rx="4" fill={node.done ? "rgba(34,197,94,0.1)" : "rgba(255,255,255,0.03)"} stroke={node.done ? "rgba(34,197,94,0.2)" : "rgba(255,255,255,0.04)"} strokeWidth="0.5" />
-          <text x="52" y={node.y + 16} fill={node.done ? "#22C55E" : "#6E6E78"} fontSize="5" fontFamily="var(--font-general-sans), sans-serif">{node.platform}</text>
+          <text x="52" y={node.y + 16} fill={node.done ? "#22C55E" : "#6E6E78"} fontSize="5" fontFamily="var(--font-body-text)">{node.platform}</text>
 
           {node.milestone && (
             <rect x={w - 90} y={node.y - 8} width="68" height="16" rx="6" fill="rgba(201,169,110,0.1)" stroke="rgba(201,169,110,0.2)" strokeWidth="0.5" />
@@ -71,7 +71,7 @@ export default function LearningPathVisual({ className = "" }: LearningPathVisua
       ))}
 
       <line x1="12" y1={h - 18} x2={w - 12} y2={h - 18} stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-      <text x="12" y={h - 6} fill="#6E6E78" fontSize="6" fontFamily="var(--font-general-sans), sans-serif">AI-curated weekly learning plan</text>
+      <text x="12" y={h - 6} fill="#6E6E78" fontSize="6" fontFamily="var(--font-body-text)">AI-curated weekly learning plan</text>
     </svg>
   );
 }

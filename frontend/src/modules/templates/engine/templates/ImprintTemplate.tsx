@@ -4,11 +4,11 @@ import React from "react";
 import {
   TemplateProps, hasExperience, hasEducation, hasSkills,
   hasProjects, hasCertifications, hasAchievements, hasLanguages,
-  hasTraining, hasSummary
+  hasTraining, hasSummary, UniversalExtraSections
 } from "./TemplateHelpers";
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 
-export function ImprintTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function ImprintTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "accent" }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
@@ -34,7 +34,11 @@ export function ImprintTemplate({ data, theme, font, spacing }: TemplateProps) {
           <div className="text-right text-[11px] font-mono text-[#5F5F5F] space-y-0.5">
             <div>{info.email} {info.phone && `• ${info.phone}`}</div>
             <div>{info.location} {info.linkedin && `• ${info.linkedin}`}</div>
-            {info.portfolio && <div style={{ color: theme.primary }}>{info.portfolio}</div>}
+            {(info.github || info.portfolio) && (
+              <div style={{ color: theme.primary }}>
+                {[info.github, info.portfolio].filter(Boolean).join(" • ")}
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -157,6 +161,14 @@ export function ImprintTemplate({ data, theme, font, spacing }: TemplateProps) {
             )}
           </section>
         )}
+
+        <UniversalExtraSections
+          data={data}
+          theme={theme}
+          renderedSections={["summary", "experience", "achievements", "education", "skills", "certifications", "languages"]}
+          headingCase={headingCase}
+          dividerStyle={dividerStyle}
+        />
       </div>
     </div>
   );

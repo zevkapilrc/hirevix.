@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -31,7 +31,7 @@ export function FinalCtaBandSection() {
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-20 space-y-8">
         
         {/* Eyebrow Tag */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-mono text-[var(--wine-100)] tracking-wide shadow-soft">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10  border border-white/15 text-xs font-mono text-[var(--wine-100)] tracking-wide shadow-soft">
           <Sparkles size={12} strokeWidth={1.5} className="text-white" />
           <span>Start Auditing in Under 60 Seconds</span>
         </div>
@@ -51,9 +51,9 @@ export function FinalCtaBandSection() {
           <MagneticButton maxPull={8}>
             <Link
               href="/signup"
-              className="inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-white hover:bg-[var(--wine-50)] text-[var(--wine-800)] text-sm font-semibold shadow-soft hover:shadow-hover transition-all duration-200 no-underline min-h-[48px] group"
+              className="inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-[#FFFFFF] hover:bg-[var(--wine-50)] text-[var(--wine-800)] text-sm font-semibold shadow-soft hover:shadow-hover transition-all duration-200 no-underline min-h-[48px] group"
             >
-              <span>Get started with Hyrevix</span>
+              <span>Get started with Hirevix.</span>
               <ArrowRight size={15} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </MagneticButton>

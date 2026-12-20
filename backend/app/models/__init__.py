@@ -1,6 +1,12 @@
 # Models package init — imports models so declarative Base creates all tables
 from .user import User, OtpCode, UserProgress, Interview, Badge
-from .resume import Resume, ResumeVersion, ResumeAnalysis
+from .resume import (
+    Resume,
+    ResumeVersion,
+    ResumeAnalysis,
+    ResumePolishHistory,
+    BuilderATSReportHistory,
+)
 from .ats import ATSResult
 from .career import CareerReport, JobMatch, SkillGapReport
 from .interview import (
@@ -20,7 +26,7 @@ from .career_profile import (
     UserLearningProgress,
     Application,
 )
-from .organization import Organization, OrganizationMembership, UsageRecord, AuditEvent
+from .telemetry import UsageRecord, AuditEvent
 from .payment import Payment, Subscription, PaymentAuditLog, PaymentConfig
 from .admin_user import AdminUser, AdminAuditLog
 from .career_intelligence_system import (
@@ -43,6 +49,33 @@ from .recommendation import (
     RecommendationPreferences,
 )
 from .contact import ContactRequest
+from .master_profile import (
+    UserMasterProfile,
+    UserEducation,
+    UserSkill,
+    UserExperience,
+    UserProject,
+    UserCertification,
+    UserPreference,
+    OnboardingProgress,
+    ProfileChangeLog,
+)
+from .career_activity import (
+    CareerActivityEvent,
+    JobAlertPreference,
+    LearningRoadmapState,
+)
+from .email_log import (
+    EmailLog,
+    EmailSuppression,
+    EmailWebhookEvent,
+)
+from .ecosystem import (
+    JobListing,
+    BackgroundTaskRun,
+    CareerRoleCatalog,
+    AdminSetting,
+)
 
 __all__ = [
     # User
@@ -55,6 +88,8 @@ __all__ = [
     "Resume",
     "ResumeVersion",
     "ResumeAnalysis",
+    "ResumePolishHistory",
+    "BuilderATSReportHistory",
     "ATSResult",
     # Career
     "CareerReport",
@@ -88,9 +123,7 @@ __all__ = [
     "LearningResource",
     "UserLearningProgress",
     "Application",
-    # Organization / RBAC
-    "Organization",
-    "OrganizationMembership",
+    # Telemetry & Audit
     "UsageRecord",
     "AuditEvent",
     # Payments & Subscriptions
@@ -116,4 +149,23 @@ __all__ = [
     "RecommendationPreferences",
     # Contact Us System
     "ContactRequest",
+    # Master User Profile & Onboarding System
+    "UserMasterProfile",
+    "UserEducation",
+    "UserSkill",
+    "UserExperience",
+    "UserProject",
+    "UserCertification",
+    "UserPreference",
+    "OnboardingProgress",
+    "ProfileChangeLog",
+    # Career OS Activity, Alerts & Learning Roadmap
+    "CareerActivityEvent",
+    "JobAlertPreference",
+    "LearningRoadmapState",
+    # Ecosystem Persistence (Jobs, Scheduler Runs, Roles Catalog, Settings)
+    "JobListing",
+    "BackgroundTaskRun",
+    "CareerRoleCatalog",
+    "AdminSetting",
 ]

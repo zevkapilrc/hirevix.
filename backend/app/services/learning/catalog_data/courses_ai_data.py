@@ -957,7 +957,7 @@ AI_AND_DATA_COURSES: List[Dict[str, Any]] = [
         "title": "Tableau Free Training Videos & Dashboard Guides",
         "provider": "Tableau / Salesforce",
         "provider_url": "https://www.tableau.com/",
-        "url": "https://www.tableau.com/learn/training/20223",
+        "url": "https://www.tableau.com/learn/training",
         "category": "Data Science & Analytics",
         "sub_category": "Business Intelligence",
         "difficulty": "beginner",

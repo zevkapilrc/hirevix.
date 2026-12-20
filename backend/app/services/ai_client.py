@@ -1,45 +1,24 @@
-from typing import Any, Dict
+"""
+Legacy `ai_client` module — now routes cleanly through HIREVIX AI CORE 2.0.
+"""
 
-from openai import OpenAI, AsyncOpenAI
-
-from ..config import get_settings
-
-
-_async_client = None
-
-
-def get_client() -> OpenAI | None:
-    settings = get_settings()
-    if not settings.openai_api_key:
-        return None
-    return OpenAI(api_key=settings.openai_api_key)
-
-
-def get_async_client() -> AsyncOpenAI | None:
-    global _async_client
-    if _async_client is not None:
-        return _async_client
-    settings = get_settings()
-    if not settings.openai_api_key:
-        return None
-    _async_client = AsyncOpenAI(api_key=settings.openai_api_key)
-    return _async_client
+from .ai_core import ai_core_gateway
+from .ai_core.types import AIRequest, OperatingMode
 
 
 async def simple_chat_completion(prompt: str) -> str:
     """
-    Placeholder OpenAI chat call. Returns a static string when no API key is set.
+    Executes a general plain-text completion through the centralized Hirevix AI Core.
+    Gracefully returns an informative message if both Gemini & Groq are unavailable.
     """
-    client = get_async_client()
-    if client is None:
-        return "AI response placeholder. Configure OPENAI_API_KEY to enable live responses."
-
-    # NOTE: Adjust model name when wiring to a real deployment.
-    response = await client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=256,
+    res = await ai_core_gateway.execute(
+        AIRequest(
+            task_id="helix_copilot",
+            prompt=prompt,
+            mode=OperatingMode.FAST,
+            expect_json=False,
+        )
     )
-    return response.choices[0].message.content or ""
-
-
+    if res.success and res.data:
+        return str(res.data)
+    return "AI service temporarily unavailable. Please verify provider keys or retry shortly."

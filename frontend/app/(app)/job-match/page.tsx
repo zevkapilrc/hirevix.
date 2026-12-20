@@ -25,6 +25,8 @@ import { CompanyLogo } from "@/src/components/jobs/CompanyLogo";
 import { MarketingNavbar } from "@/src/navigation/components/MarketingNavbar";
 import { HirevixFooter } from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
+import { Checkbox } from "@/src/components/ui/Checkbox";
+import { ScoreIndicator, ProgressIndicator } from "@/src/components/visualizations";
 import {
   INDIAN_STATES_AND_UTS,
   POPULAR_LOCATIONS,
@@ -57,7 +59,7 @@ function getJobApplyAction(job: NormalizedJob) {
       label: "Apply now",
       shortLabel: "Apply now",
       sourceBadge: `✓ ${providerName}`,
-      badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+      badgeColor: "bg-[#E8DFF0] text-[#5F4A8B] border-[#E6E1EC]",
       type: "ats" as const,
       url: targetUrl,
     };
@@ -68,7 +70,7 @@ function getJobApplyAction(job: NormalizedJob) {
       label: "Apply now",
       shortLabel: "Apply now",
       sourceBadge: "✓ Direct employer",
-      badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      badgeColor: "bg-[#ECF5F0] text-[#287A55] border-[#CBE3D6]",
       type: "direct_employer" as const,
       url: targetUrl,
     };
@@ -80,7 +82,7 @@ function getJobApplyAction(job: NormalizedJob) {
       label: "Apply now",
       shortLabel: "Apply now",
       sourceBadge: `↗ ${sourceLabel}`,
-      badgeColor: "bg-slate-100 text-slate-600 border-slate-200",
+      badgeColor: "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC]",
       type: "aggregator" as const,
       url: targetUrl,
     };
@@ -90,7 +92,7 @@ function getJobApplyAction(job: NormalizedJob) {
     label: "Apply now",
     shortLabel: "Apply now",
     sourceBadge: "Job opportunity",
-    badgeColor: "bg-slate-100 text-slate-600 border-slate-200",
+    badgeColor: "bg-[#FFFFFF] text-[#7E778B] border-[#E6E1EC]",
     type: "unknown" as const,
     url: targetUrl,
   };
@@ -526,12 +528,12 @@ export default function UniversalJobMatchPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7] text-[#0F172A] flex flex-col font-sans selection:bg-[#6941F5] selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#28252D] flex flex-col font-sans selection:bg-[#5F4A8B] selection:text-white">
       <MarketingNavbar />
 
       <main className="flex-1 pb-24">
         {/* ── 1. ULTRA-PREMIUM HERO & COMMAND CENTER ── */}
-        <section className="relative isolate pt-10 pb-12 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#E9E2FF] overflow-hidden">
+        <section className="relative isolate pt-10 pb-12 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] border-b border-[#E8DFF0] overflow-hidden">
           <HomeHeroBackdrop />
 
           <div className="max-w-[1680px] w-full mx-auto relative z-10 space-y-7">
@@ -540,13 +542,13 @@ export default function UniversalJobMatchPage() {
               <div className="flex items-center gap-3">
                 <Link
                   href="/"
-                  className="px-3.5 py-1.5 rounded-xl border border-[#E7E3F5] bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 hover:text-[#6941F5] transition-all flex items-center gap-1.5 shadow-2xs group no-underline"
+                  className="px-3.5 py-1.5 rounded-xl border border-[#E7E3F5] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-xs font-bold text-[#575163] hover:text-[#5F4A8B] transition-all flex items-center gap-1.5 shadow-2xs group no-underline"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
                   <span>Back to Home</span>
                 </Link>
 
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6941F5]/8 text-[#17143F] text-[11px] font-medium border border-[#6941F5]/15">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5F4A8B]/8 text-[#17143F] text-[11px] font-medium border border-[#5F4A8B]/15">
                   <Sparkles size={12} className="text-[#17143F]" />
                   <span>Job matches</span>
                 </span>
@@ -554,12 +556,12 @@ export default function UniversalJobMatchPage() {
 
               <Link
                 href="/saved-jobs"
-                className="px-4 py-2 rounded-xl border border-[#E7E3F5] bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 transition flex items-center gap-2 shadow-2xs no-underline group hover:border-[#6941F5]/40"
+                className="px-4 py-2 rounded-xl border border-[#E7E3F5] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-xs font-semibold text-[#575163] transition flex items-center gap-2 shadow-2xs no-underline group hover:border-[#5F4A8B]/40"
               >
-                <Heart className={`w-3.5 h-3.5 ${savedJobsCount > 0 ? "fill-[#102844] text-[#17143F]" : "text-slate-400 group-hover:text-[#6941F5]"}`} />
+                <Heart className={`w-3.5 h-3.5 ${savedJobsCount > 0 ? "fill-[#000000] text-[#17143F]" : "text-[#7E778B] group-hover:text-[#5F4A8B]"}`} />
                 <span>Saved jobs</span>
                 {savedJobsCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#6941F5] text-white text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-[#5F4A8B] text-white text-[10px] font-bold">
                     {savedJobsCount}
                   </span>
                 )}
@@ -571,29 +573,29 @@ export default function UniversalJobMatchPage() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#090D16] leading-[1.15]">
                 Find roles that fit.
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+              <p className="text-sm sm:text-base text-[#7E778B] leading-relaxed font-normal">
                 Discover opportunities matched to your skills, experience and goals.
               </p>
             </div>
 
             {/* Unified Search Command Bar Card */}
-            <form onSubmit={handleSearch} className="p-3 sm:p-4 rounded-2xl bg-white border border-[#E7E3F5] shadow-lg shadow-black/[0.03] space-y-3">
+            <form onSubmit={handleSearch} className="p-3 sm:p-4 rounded-2xl bg-[#FFFFFF] border border-[#E7E3F5] shadow-lg shadow-black/[0.03] space-y-3">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
                 {/* Role / Keywords */}
                 <div className="lg:col-span-6 relative">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#7E778B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Search jobs, companies or skills"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-[#FAF9F7] border border-[#E7E3F5] rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#0F172A] font-medium placeholder-slate-400 outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/20/10 transition"
+                    className="w-full bg-[#FFFFFF] border border-[#E7E3F5] rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#28252D] font-medium placeholder-slate-400 outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/20/10 transition"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 bg-transparent border-none cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7E778B] hover:text-[#7E778B] bg-transparent border-none cursor-pointer"
                     >
                       <X size={14} />
                     </button>
@@ -602,7 +604,7 @@ export default function UniversalJobMatchPage() {
 
                 {/* Location Picker with Dropdown */}
                 <div className="lg:col-span-4 relative">
-                  <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <MapPin className="w-4 h-4 text-[#7E778B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Search State (e.g. Tamil Nadu, Karnataka, Maharashtra)..."
@@ -612,7 +614,7 @@ export default function UniversalJobMatchPage() {
                       setShowLocationDropdown(true);
                     }}
                     onFocus={() => setShowLocationDropdown(true)}
-                    className="w-full bg-[#FAF9F7] border border-[#E7E3F5] rounded-xl pl-10 pr-8 py-3 text-xs sm:text-sm text-[#0F172A] font-medium placeholder-slate-400 outline-none focus:border-[#6941F5] focus:ring-2 focus:ring-[#6941F5]/20/10 transition"
+                    className="w-full bg-[#FFFFFF] border border-[#E7E3F5] rounded-xl pl-10 pr-8 py-3 text-xs sm:text-sm text-[#28252D] font-medium placeholder-slate-400 outline-none focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/20/10 transition"
                   />
                   {locationQuery && (
                     <button
@@ -620,7 +622,7 @@ export default function UniversalJobMatchPage() {
                       onClick={() => {
                         handleSelectState("All");
                       }}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 bg-transparent border-none cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7E778B] hover:text-[#7E778B] bg-transparent border-none cursor-pointer"
                     >
                       <X size={14} />
                     </button>
@@ -628,14 +630,14 @@ export default function UniversalJobMatchPage() {
 
                   {/* Autocomplete Dropdown */}
                   {showLocationDropdown && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-[#E7E3F5] rounded-2xl shadow-xl z-50 p-2 max-h-64 overflow-y-auto">
-                      <div className="text-[10px] font-bold text-slate-400 px-3 py-1 uppercase tracking-wider">
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] border border-[#E7E3F5] rounded-2xl shadow-xl z-50 p-2 max-h-64 overflow-y-auto">
+                      <div className="text-[10px] font-bold text-[#7E778B] px-3 py-1 uppercase tracking-wider">
                         Suggested States & Metros
                       </div>
                       <button
                         type="button"
                         onClick={() => handleSelectState("All")}
-                        className="w-full text-left px-3 py-2 text-xs font-bold text-[#17143F] hover:bg-[#FAF8FF] rounded-xl transition flex items-center gap-2 border-none bg-transparent cursor-pointer"
+                        className="w-full text-left px-3 py-2 text-xs font-bold text-[#17143F] hover:bg-[#FFFFFF] rounded-xl transition flex items-center gap-2 border-none bg-transparent cursor-pointer"
                       >
                         <Globe className="w-3.5 h-3.5 text-[#17143F]" />
                         <span>All India (Full National Catalog)</span>
@@ -645,9 +647,9 @@ export default function UniversalJobMatchPage() {
                           key={idx}
                           type="button"
                           onClick={() => handleSelectState(loc)}
-                          className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 hover:bg-[#FAF9F7] hover:text-[#6941F5] rounded-xl transition flex items-center gap-2 border-none bg-transparent cursor-pointer"
+                          className="w-full text-left px-3 py-2 text-xs font-medium text-[#575163] hover:bg-[#FFFFFF] hover:text-[#5F4A8B] rounded-xl transition flex items-center gap-2 border-none bg-transparent cursor-pointer"
                         >
-                          <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          <MapPin className="w-3.5 h-3.5 text-[#7E778B] shrink-0" />
                           <span>{loc}</span>
                         </button>
                       ))}
@@ -660,7 +662,7 @@ export default function UniversalJobMatchPage() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#6941F5] to-[#245FA8] hover:from-[#601830] hover:to-[#5B3FD9] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#6941F5]/10/20 cursor-pointer border-none flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-50"
+                    className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#5F4A8B] to-[#245FA8] hover:from-[#601830] hover:to-[#5B3FD9] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#5F4A8B]/10/20 cursor-pointer border-none flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-50"
                   >
                     {isLoading ? (
                       <>
@@ -701,8 +703,8 @@ export default function UniversalJobMatchPage() {
                       }}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
                         activeTab === tab.id
-                          ? "bg-[#6941F5] text-white border-[#6941F5] shadow-xs"
-                          : "bg-[#FAF9F7] hover:bg-slate-100 border-[#E7E3F5] text-slate-700"
+                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-xs"
+                          : "bg-[#FFFFFF] hover:bg-[#FFFFFF] border-[#E7E3F5] text-[#575163]"
                       }`}
                     >
                       {tab.label}
@@ -712,7 +714,7 @@ export default function UniversalJobMatchPage() {
 
                 {/* Popular Regional State Tabs */}
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">States:</span>
+                  <span className="text-[11px] font-bold text-[#7E778B] uppercase tracking-wider mr-1">States:</span>
                   {["Tamil Nadu", "Karnataka", "Maharashtra", "Telangana", "Delhi", "Kerala"].map((stateName) => {
                     const isSelected = locationQuery.toLowerCase() === stateName.toLowerCase();
                     return (
@@ -722,8 +724,8 @@ export default function UniversalJobMatchPage() {
                         onClick={() => handleSelectState(isSelected ? "All" : stateName)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer border ${
                           isSelected
-                            ? "bg-[#6941F5] text-white border-[#6941F5] shadow-2xs"
-                            : "bg-white hover:bg-slate-50 border-[#E7E3F5] text-slate-700"
+                            ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-2xs"
+                            : "bg-[#FFFFFF] hover:bg-[#FFFFFF] border-[#E7E3F5] text-[#575163]"
                         }`}
                       >
                         {stateName} {isSelected && "✓"}
@@ -736,29 +738,29 @@ export default function UniversalJobMatchPage() {
 
             {/* Candidate Intelligence Strip */}
             {hasAnalyzedResume && (
-              <div className="p-4 rounded-2xl bg-white border border-[#E7E3F5] shadow-2xs flex flex-wrap items-center justify-between gap-4 text-xs">
-                <div className="flex flex-wrap items-center gap-4 text-slate-600 font-medium">
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E7E3F5] shadow-2xs flex flex-wrap items-center justify-between gap-4 text-xs">
+                <div className="flex flex-wrap items-center gap-4 text-[#7E778B] font-medium">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="font-bold text-[#090D16]">Target Trajectory:</span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#6941F5]/10 text-[#17143F] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#5F4A8B]/10 text-[#17143F] font-bold">
                       {targetRole}
                     </span>
                   </div>
-                  <div className="hidden sm:block text-slate-300">|</div>
+                  <div className="hidden sm:block text-[#575163]">|</div>
                   <div>
-                    <span className="text-slate-500">Skills Baseline:</span>{" "}
-                    <span className="text-slate-800 font-semibold">{candidateSkills.slice(0, 5).join(", ")}</span>
+                    <span className="text-[#7E778B]">Skills Baseline:</span>{" "}
+                    <span className="text-[#575163] font-semibold">{candidateSkills.slice(0, 5).join(", ")}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[11px]">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] font-bold text-[11px]">
                     <ShieldCheck size={13} className="text-emerald-600" />
                     <span>{readinessScore}% Match Readiness</span>
                   </div>
                   {isFresher && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-violet-50 border border-violet-200 text-violet-700 font-bold text-[11px]">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E8DFF0] border border-[#E6E1EC] text-[#5F4A8B] font-bold text-[11px]">
                       <GraduationCap size={12} /> Fresher Friendly
                     </span>
                   )}
@@ -772,25 +774,25 @@ export default function UniversalJobMatchPage() {
         <div className="max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
           
           {/* Multi-Engine Provenance Telemetry Bar */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E7E3F5] shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E7E3F5] shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <span className="font-bold text-slate-800">State-Wise Multi-Source Engine:</span>
-              <span className="text-slate-500">Active real-time aggregation across India</span>
+              <span className="font-bold text-[#575163]">State-Wise Multi-Source Engine:</span>
+              <span className="text-[#7E778B]">Active real-time aggregation across India</span>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FAF9F7] border border-[#E7E3F5] text-[11px]">
-                <span className="font-semibold text-slate-600">Adzuna:</span>
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FFFFFF] border border-[#E7E3F5] text-[11px]">
+                <span className="font-semibold text-[#7E778B]">Adzuna:</span>
                 <span className="font-bold text-navy-950">{providerStats.adzuna?.count || 50}</span>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FAF9F7] border border-[#E7E3F5] text-[11px]">
-                <span className="font-semibold text-slate-600">Active Jobs DB:</span>
-                <span className="font-bold text-emerald-700">{providerStats.active_jobs_db?.count || 0}</span>
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FFFFFF] border border-[#E7E3F5] text-[11px]">
+                <span className="font-semibold text-[#7E778B]">Active Jobs DB:</span>
+                <span className="font-bold text-[#287A55]">{providerStats.active_jobs_db?.count || 0}</span>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FAF9F7] border border-[#E7E3F5] text-[11px]">
-                <span className="font-semibold text-slate-600">JSearch:</span>
-                <span className="font-bold text-purple-700">{providerStats.jsearch?.count || 0}</span>
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FFFFFF] border border-[#E7E3F5] text-[11px]">
+                <span className="font-semibold text-[#7E778B]">JSearch:</span>
+                <span className="font-bold text-[#5F4A8B]">{providerStats.jsearch?.count || 0}</span>
               </div>
             </div>
           </div>
@@ -829,7 +831,7 @@ export default function UniversalJobMatchPage() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2, delay: idx * 0.04 }}
-                      className="group bg-white rounded-3xl border border-[#E7E3F5] hover:border-[#6941F5]/50 p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+                      className="group bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] hover:border-[#5F4A8B]/50 p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
                     >
                       <div className="space-y-4">
                         {/* Header: Logo, Title, Save */}
@@ -843,12 +845,12 @@ export default function UniversalJobMatchPage() {
                             <div className="min-w-0">
                               <h3
                                 onClick={() => handleOpenJobDetails(item.job, item.match)}
-                                className="text-sm sm:text-base font-bold text-[#090D16] group-hover:text-[#6941F5] transition cursor-pointer truncate m-0"
+                                className="text-sm sm:text-base font-bold text-[#090D16] group-hover:text-[#5F4A8B] transition cursor-pointer truncate m-0"
                                 title={item.job.title}
                               >
                                 {item.job.title}
                               </h3>
-                              <p className="text-xs text-slate-500 font-medium truncate m-0 mt-0.5">
+                              <p className="text-xs text-[#7E778B] font-medium truncate m-0 mt-0.5">
                                 {item.job.company}
                               </p>
                             </div>
@@ -858,12 +860,12 @@ export default function UniversalJobMatchPage() {
                             onClick={() => handleToggleSaveJob(item.job, item.match)}
                             className={`p-2 rounded-xl border transition-all cursor-pointer ${
                               isSaved
-                                ? "bg-[#6941F5]/10 border-[#6941F5]/30 text-[#17143F]"
-                                : "bg-white border-slate-200 text-slate-400 hover:text-[#6941F5] hover:bg-rose-50/50"
+                                ? "bg-[#5F4A8B]/10 border-[#5F4A8B]/30 text-[#17143F]"
+                                : "bg-[#FFFFFF] border-[#E6E1EC] text-[#7E778B] hover:text-[#5F4A8B] hover:bg-rose-50/50"
                             }`}
                             title={isSaved ? "Saved" : "Save Job"}
                           >
-                            <Heart className={`w-4 h-4 ${isSaved ? "fill-[#102844] text-[#17143F]" : ""}`} />
+                            <Heart className={`w-4 h-4 ${isSaved ? "fill-[#000000] text-[#17143F]" : ""}`} />
                           </button>
                         </div>
 
@@ -876,20 +878,20 @@ export default function UniversalJobMatchPage() {
                                 e.stopPropagation();
                                 handleSelectState(item.job.state!);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#17143F] font-bold border border-rose-200/80 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FDF0F0] hover:bg-[#FDF0F0] text-[#17143F] font-bold border border-rose-200/80 transition cursor-pointer"
                               title={`Filter all jobs in ${item.job.state}`}
                             >
                               <MapPin size={11} className="text-[#17143F]" />
                               <span>{item.job.state}</span>
                             </button>
                           )}
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100/70 text-slate-700 font-medium">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100/70 text-[#575163] font-medium">
                             <span>{item.job.city || item.job.location}</span>
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100/70 text-slate-700 font-medium">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100/70 text-[#575163] font-medium">
                             <span>{item.job.workMode}</span>
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ECF5F0] text-[#287A55] font-bold border border-[#CBE3D6]">
                             <span>{item.job.salaryDisplay}</span>
                           </span>
                           {/* Direct Apply / Source Badge */}
@@ -908,7 +910,7 @@ export default function UniversalJobMatchPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenWhyThisJob(item.job, item.match)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition text-xs font-semibold cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-[#CBE3D6] text-[#287A55] hover:bg-[#ECF5F0] transition text-xs font-semibold cursor-pointer"
                           >
                             <Award className="w-3.5 h-3.5 text-emerald-600" />
                             <span>{Math.round(item.match.overall)}% match</span>
@@ -922,7 +924,7 @@ export default function UniversalJobMatchPage() {
                             {item.match.matchedSkills?.slice(0, 3).map((skill, sIdx) => (
                               <span
                                 key={sIdx}
-                                className="px-2 py-0.5 rounded-md bg-emerald-50/80 border border-emerald-200/60 text-emerald-800 text-[11px] font-medium"
+                                className="px-2 py-0.5 rounded-md bg-emerald-50/80 border border-emerald-200/60 text-[#287A55] text-[11px] font-medium"
                               >
                                 ✓ {skill}
                               </span>
@@ -930,9 +932,9 @@ export default function UniversalJobMatchPage() {
                           </div>
 
                           {item.match.missingSkills?.length > 0 && (
-                            <div className="text-[11px] text-slate-500 flex items-center gap-1 pt-1">
-                              <span className="font-medium text-slate-700">Potential gap:</span>
-                              <span className="text-amber-700 font-medium">{item.match.missingSkills[0]}</span>
+                            <div className="text-[11px] text-[#7E778B] flex items-center gap-1 pt-1">
+                              <span className="font-medium text-[#575163]">Potential gap:</span>
+                              <span className="text-[#5F4A8B] font-medium">{item.match.missingSkills[0]}</span>
                               <button
                                 onClick={() => handleBridgeSkill(item.match.missingSkills[0])}
                                 className="text-[10px] text-[#17143F] hover:underline font-medium bg-transparent border-none cursor-pointer"
@@ -946,14 +948,14 @@ export default function UniversalJobMatchPage() {
 
                       {/* Card Footer */}
                       <div className="pt-4 mt-4 border-t border-[#FAF8FF] flex items-center justify-between gap-2">
-                        <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+                        <span className="text-[11px] text-[#7E778B] font-medium flex items-center gap-1">
                           <Clock size={12} /> {item.job.postedDateFormatted}
                         </span>
 
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => handleOpenJobDetails(item.job, item.match)}
-                            className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition border-none cursor-pointer"
+                            className="px-3.5 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#E6E1EC] text-[#575163] text-xs font-semibold transition border-none cursor-pointer"
                           >
                             View opportunity
                           </button>
@@ -970,7 +972,7 @@ export default function UniversalJobMatchPage() {
                                     ? "bg-emerald-700 hover:bg-emerald-800"
                                     : action.type === "ats"
                                     ? "bg-purple-700 hover:bg-purple-800"
-                                    : "bg-[#6941F5] hover:bg-[#1B1535]"
+                                    : "bg-[#5F4A8B] hover:bg-[#28252D]"
                                 }`}
                               >
                                 <span>{action.shortLabel}</span>
@@ -988,11 +990,11 @@ export default function UniversalJobMatchPage() {
           )}
 
           {/* ── 4. STATE & UT SLIDABLE CAROUSEL ── */}
-          <section className="bg-white rounded-3xl border border-[#E7E3F5] p-5 sm:p-6 shadow-2xs space-y-4">
+          <section className="bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] p-5 sm:p-6 shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#17143F]" />
-                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">
+                <h3 className="text-xs font-bold text-[#28252D] uppercase tracking-wider m-0">
                   Explore by State & Union Territory (28 States & 8 UTs)
                 </h3>
               </div>
@@ -1001,7 +1003,7 @@ export default function UniversalJobMatchPage() {
                 <button
                   type="button"
                   onClick={() => handleSlideStates("left")}
-                  className="w-8 h-8 rounded-full border border-[#E7E3F5] bg-[#FAF9F7] hover:bg-slate-100 text-slate-700 flex items-center justify-center transition cursor-pointer"
+                  className="w-8 h-8 rounded-full border border-[#E7E3F5] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#575163] flex items-center justify-center transition cursor-pointer"
                   aria-label="Slide Left"
                 >
                   <ChevronLeft size={16} />
@@ -1009,7 +1011,7 @@ export default function UniversalJobMatchPage() {
                 <button
                   type="button"
                   onClick={() => handleSlideStates("right")}
-                  className="w-8 h-8 rounded-full border border-[#E7E3F5] bg-[#FAF9F7] hover:bg-slate-100 text-slate-700 flex items-center justify-center transition cursor-pointer"
+                  className="w-8 h-8 rounded-full border border-[#E7E3F5] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#575163] flex items-center justify-center transition cursor-pointer"
                   aria-label="Slide Right"
                 >
                   <ChevronRight size={16} />
@@ -1027,15 +1029,15 @@ export default function UniversalJobMatchPage() {
                 onClick={() => handleSelectState("All")}
                 className={`shrink-0 snap-start px-4 py-2.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                   !locationQuery || locationQuery.toLowerCase() === "all" || locationQuery.toLowerCase() === "india"
-                    ? "bg-[#6941F5] text-white border-[#6941F5] shadow-md ring-2 ring-[#6941F5]/20"
-                    : "bg-[#FAF9F7] hover:bg-slate-100 border-[#E7E3F5] text-slate-800 shadow-2xs"
+                    ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-md ring-2 ring-[#5F4A8B]/20"
+                    : "bg-[#FFFFFF] hover:bg-[#FFFFFF] border-[#E7E3F5] text-[#575163] shadow-2xs"
                 }`}
               >
                 <div className="text-xs font-bold flex items-center gap-1.5">
                   <Globe size={13} />
                   <span>All India</span>
                 </div>
-                <div className={`text-[10px] mt-0.5 ${!locationQuery ? "text-rose-100" : "text-slate-500"}`}>
+                <div className={`text-[10px] mt-0.5 ${!locationQuery ? "text-rose-100" : "text-[#7E778B]"}`}>
                   All 36 Regions
                 </div>
               </button>
@@ -1049,15 +1051,15 @@ export default function UniversalJobMatchPage() {
                     onClick={() => handleSelectState(isSelected ? "All" : st.name)}
                     className={`shrink-0 snap-start px-4 py-2.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? "bg-[#6941F5] text-white border-[#6941F5] shadow-md ring-2 ring-[#6941F5]/20"
-                        : "bg-[#FAF9F7] hover:bg-slate-100 border-[#E7E3F5] text-slate-800 shadow-2xs"
+                        ? "bg-[#5F4A8B] text-white border-[#5F4A8B] shadow-md ring-2 ring-[#5F4A8B]/20"
+                        : "bg-[#FFFFFF] hover:bg-[#FFFFFF] border-[#E7E3F5] text-[#575163] shadow-2xs"
                     }`}
                   >
                     <div className="text-xs font-bold flex items-center gap-1.5">
                       <span>{st.name}</span>
                       {isSelected && <span className="text-[10px]">✓</span>}
                     </div>
-                    <div className={`text-[10px] truncate max-w-[130px] mt-0.5 ${isSelected ? "text-rose-100" : "text-slate-500"}`}>
+                    <div className={`text-[10px] truncate max-w-[130px] mt-0.5 ${isSelected ? "text-rose-100" : "text-[#7E778B]"}`}>
                       {st.popularCities.slice(0, 2).join(", ")}
                     </div>
                   </button>
@@ -1073,12 +1075,12 @@ export default function UniversalJobMatchPage() {
                 <h2 className="text-xl sm:text-2xl font-black text-[#090D16] tracking-tight m-0">
                   Live Job Marketplace
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1 m-0">
+                <p className="text-xs sm:text-sm text-[#7E778B] mt-1 m-0">
                   Showing Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong> ({displayedMarketplaceJobs.length} active opportunities on this page).
                 </p>
               </div>
 
-              <div className="text-xs font-bold text-slate-700 bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200 self-start sm:self-auto flex items-center gap-2">
+              <div className="text-xs font-bold text-[#575163] bg-[#FFFFFF] px-3.5 py-1.5 rounded-xl border border-[#E6E1EC] self-start sm:self-auto flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{totalMarketplaceCount > 0 ? `${totalMarketplaceCount.toLocaleString()}+ live opportunities` : "Active Catalog"}</span>
               </div>
@@ -1086,21 +1088,21 @@ export default function UniversalJobMatchPage() {
 
             {/* Active State / Filter Banner */}
             {locationQuery && locationQuery.toLowerCase() !== "all" && locationQuery.toLowerCase() !== "india" && (
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF8FF] border border-[#6941F5]/20 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#5F4A8B]/20 text-xs">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#17143F] shrink-0" />
-                  <span className="text-slate-700">Accurate state filtering for:</span>
-                  <span className="px-2.5 py-0.5 rounded-lg bg-[#6941F5] text-white font-bold text-xs">
+                  <span className="text-[#575163]">Accurate state filtering for:</span>
+                  <span className="px-2.5 py-0.5 rounded-lg bg-[#5F4A8B] text-white font-bold text-xs">
                     {locationQuery}
                   </span>
-                  <span className="text-slate-500 font-semibold">
+                  <span className="text-[#7E778B] font-semibold">
                     ({totalMarketplaceCount} matching openings across all cities in this state)
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleSelectState("All")}
-                  className="px-3 py-1 rounded-xl bg-white hover:bg-slate-50 border border-[#E7E3F5] text-xs font-bold text-[#17143F] transition flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] text-xs font-bold text-[#17143F] transition flex items-center gap-1 cursor-pointer"
                 >
                   <span>Reset to All India</span>
                   <X size={13} />
@@ -1110,9 +1112,9 @@ export default function UniversalJobMatchPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left Filters Studio */}
-              <aside className="lg:col-span-3 xl:col-span-3 2xl:col-span-2.5 bg-white rounded-3xl border border-[#E7E3F5] p-5 space-y-6 shadow-2xs sticky top-24">
+              <aside className="lg:col-span-3 xl:col-span-3 2xl:col-span-2.5 bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] p-5 space-y-6 shadow-2xs sticky top-24">
                 <div className="flex items-center justify-between border-b border-[#FAF8FF] pb-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5 m-0">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#28252D] flex items-center gap-1.5 m-0">
                     <SlidersHorizontal className="w-3.5 h-3.5 text-[#17143F]" />
                     <span>Filters</span>
                   </h3>
@@ -1133,7 +1135,7 @@ export default function UniversalJobMatchPage() {
                 {/* State / Region Picker */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900 block flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-[#28252D] block flex items-center gap-1.5">
                       <MapPin size={13} className="text-[#17143F]" />
                       <span>Select State / UT</span>
                     </span>
@@ -1149,13 +1151,13 @@ export default function UniversalJobMatchPage() {
                       placeholder="Search 36 States & UTs..."
                       value={stateSearchText}
                       onChange={(e) => setStateSearchText(e.target.value)}
-                      className="w-full bg-[#FAF9F7] border border-[#E7E3F5] rounded-xl px-3 py-1.5 text-xs text-[#0F172A] font-medium placeholder-slate-400 outline-none focus:border-[#6941F5]"
+                      className="w-full bg-[#FFFFFF] border border-[#E7E3F5] rounded-xl px-3 py-1.5 text-xs text-[#28252D] font-medium placeholder-slate-400 outline-none focus:border-[#5F4A8B]"
                     />
                     {stateSearchText && (
                       <button
                         type="button"
                         onClick={() => setStateSearchText("")}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 bg-transparent border-none cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7E778B] hover:text-[#7E778B] bg-transparent border-none cursor-pointer"
                       >
                         <X size={12} />
                       </button>
@@ -1163,13 +1165,13 @@ export default function UniversalJobMatchPage() {
                   </div>
 
                   {/* State Options Radio List */}
-                  <div className="space-y-1 text-xs text-slate-700 max-h-48 overflow-y-auto pr-1">
+                  <div className="space-y-1 text-xs text-[#575163] max-h-48 overflow-y-auto pr-1">
                     <label
                       onClick={() => handleSelectState("All")}
                       className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl cursor-pointer transition ${
                         !locationQuery || locationQuery.toLowerCase() === "all" || locationQuery.toLowerCase() === "india"
-                          ? "bg-[#FAF8FF] text-[#17143F] font-bold border border-[#6941F5]/20"
-                          : "hover:bg-slate-50"
+                          ? "bg-[#FFFFFF] text-[#17143F] font-bold border border-[#5F4A8B]/20"
+                          : "hover:bg-[#FFFFFF]"
                       }`}
                     >
                       <span>🇮🇳 All India</span>
@@ -1184,8 +1186,8 @@ export default function UniversalJobMatchPage() {
                           onClick={() => handleSelectState(isChecked ? "All" : st.name)}
                           className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl cursor-pointer transition ${
                             isChecked
-                              ? "bg-[#FAF8FF] text-[#17143F] font-bold border border-[#6941F5]/20"
-                              : "hover:bg-slate-50"
+                              ? "bg-[#FFFFFF] text-[#17143F] font-bold border border-[#5F4A8B]/20"
+                              : "hover:bg-[#FFFFFF]"
                           }`}
                         >
                           <span className="truncate">{st.name}</span>
@@ -1208,54 +1210,48 @@ export default function UniversalJobMatchPage() {
 
                 {/* Experience Tier */}
                 <div className="space-y-2 border-t border-[#FAF8FF] pt-4">
-                  <span className="text-xs font-bold text-slate-900 block">Experience Level</span>
-                  <div className="space-y-1.5 text-xs text-slate-600">
+                  <span className="text-xs font-bold text-[#28252D] block">Experience Level</span>
+                  <div className="space-y-1.5 text-xs text-[#7E778B]">
                     {["Fresher", "0-2 years", "2-5 years", "5+ years"].map((tier) => (
-                      <label key={tier} className="flex items-center gap-2 cursor-pointer hover:text-slate-900">
-                        <input
-                          type="checkbox"
+                      <div key={tier}>
+                        <Checkbox
                           checked={selectedExpTiers.includes(tier)}
                           onChange={() => toggleFilter(selectedExpTiers, setSelectedExpTiers, tier)}
-                          className="rounded border-[#E7E3F5] text-[#17143F] focus:ring-[#6941F5]/20"
+                          label={<span className="text-xs font-normal text-[#7E778B]">{tier}</span>}
                         />
-                        <span>{tier}</span>
-                      </label>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Work Mode */}
                 <div className="space-y-2 border-t border-[#FAF8FF] pt-4">
-                  <span className="text-xs font-bold text-slate-900 block">Work Mode</span>
-                  <div className="space-y-1.5 text-xs text-slate-600">
+                  <span className="text-xs font-bold text-[#28252D] block">Work Mode</span>
+                  <div className="space-y-1.5 text-xs text-[#7E778B]">
                     {["Remote", "Hybrid", "On-site"].map((mode) => (
-                      <label key={mode} className="flex items-center gap-2 cursor-pointer hover:text-slate-900">
-                        <input
-                          type="checkbox"
+                      <div key={mode}>
+                        <Checkbox
                           checked={selectedWorkModes.includes(mode)}
                           onChange={() => toggleFilter(selectedWorkModes, setSelectedWorkModes, mode)}
-                          className="rounded border-[#E7E3F5] text-[#17143F] focus:ring-[#6941F5]/20"
+                          label={<span className="text-xs font-normal text-[#7E778B]">{mode}</span>}
                         />
-                        <span>{mode}</span>
-                      </label>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Employment Type */}
                 <div className="space-y-2 border-t border-[#FAF8FF] pt-4">
-                  <span className="text-xs font-bold text-slate-900 block">Employment Type</span>
-                  <div className="space-y-1.5 text-xs text-slate-600">
+                  <span className="text-xs font-bold text-[#28252D] block">Employment Type</span>
+                  <div className="space-y-1.5 text-xs text-[#7E778B]">
                     {["Full-time", "Contract", "Internship", "Part-time"].map((type) => (
-                      <label key={type} className="flex items-center gap-2 cursor-pointer hover:text-slate-900">
-                        <input
-                          type="checkbox"
+                      <div key={type}>
+                        <Checkbox
                           checked={selectedJobTypes.includes(type)}
                           onChange={() => toggleFilter(selectedJobTypes, setSelectedJobTypes, type)}
-                          className="rounded border-[#E7E3F5] text-[#17143F] focus:ring-[#6941F5]/20"
+                          label={<span className="text-xs font-normal text-[#7E778B]">{type}</span>}
                         />
-                        <span>{type}</span>
-                      </label>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -1266,7 +1262,7 @@ export default function UniversalJobMatchPage() {
                 {isLoading ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4.5">
                     {[1, 2, 3, 4, 5, 6].map((i) => (
-                      <div key={i} className="h-52 rounded-3xl bg-white border border-[#E7E3F5] animate-pulse" />
+                      <div key={i} className="h-52 rounded-3xl bg-[#FFFFFF] border border-[#E7E3F5] animate-pulse" />
                     ))}
                   </div>
                 ) : displayedMarketplaceJobs.length > 0 ? (
@@ -1287,7 +1283,7 @@ export default function UniversalJobMatchPage() {
                           return (
                             <div
                               key={job.id}
-                              className="group bg-white rounded-3xl border border-[#E7E3F5] hover:border-[#6941F5]/40 p-5 shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4"
+                              className="group bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] hover:border-[#5F4A8B]/40 p-5 shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4"
                             >
                               <div className="space-y-3">
                                 <div className="flex items-start justify-between gap-3">
@@ -1296,11 +1292,11 @@ export default function UniversalJobMatchPage() {
                                     <div className="min-w-0">
                                       <h4
                                         onClick={() => handleOpenJobDetails(job, match)}
-                                        className="text-sm font-bold text-slate-900 group-hover:text-[#6941F5] transition cursor-pointer truncate m-0"
+                                        className="text-sm font-bold text-[#28252D] group-hover:text-[#5F4A8B] transition cursor-pointer truncate m-0"
                                       >
                                         {job.title}
                                       </h4>
-                                      <p className="text-xs text-slate-500 font-medium truncate m-0 mt-0.5">{job.company}</p>
+                                      <p className="text-xs text-[#7E778B] font-medium truncate m-0 mt-0.5">{job.company}</p>
                                     </div>
                                   </div>
 
@@ -1308,11 +1304,11 @@ export default function UniversalJobMatchPage() {
                                     onClick={() => handleToggleSaveJob(job, match)}
                                     className={`p-1.5 rounded-lg border transition cursor-pointer ${
                                       isSaved
-                                        ? "bg-[#6941F5]/10 border-[#6941F5]/30 text-[#17143F]"
-                                        : "bg-white border-slate-200 text-slate-400 hover:text-[#6941F5]"
+                                        ? "bg-[#5F4A8B]/10 border-[#5F4A8B]/30 text-[#17143F]"
+                                        : "bg-[#FFFFFF] border-[#E6E1EC] text-[#7E778B] hover:text-[#5F4A8B]"
                                     }`}
                                   >
-                                    <Heart className={`w-3.5 h-3.5 ${isSaved ? "fill-[#102844] text-[#17143F]" : ""}`} />
+                                    <Heart className={`w-3.5 h-3.5 ${isSaved ? "fill-[#000000] text-[#17143F]" : ""}`} />
                                   </button>
                                 </div>
 
@@ -1324,22 +1320,22 @@ export default function UniversalJobMatchPage() {
                                         e.stopPropagation();
                                         handleSelectState(job.state!);
                                       }}
-                                      className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#17143F] font-bold border border-rose-200/80 transition cursor-pointer"
+                                      className="px-2.5 py-1 rounded-lg bg-[#FDF0F0] hover:bg-[#FDF0F0] text-[#17143F] font-bold border border-rose-200/80 transition cursor-pointer"
                                       title={`Filter all jobs in ${job.state}`}
                                     >
                                       📍 {job.state}
                                     </button>
                                   )}
-                                  <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                                  <span className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] text-[#575163] font-medium">
                                     {job.city || job.location}
                                   </span>
-                                  <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                                  <span className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] text-[#575163] font-medium">
                                     {job.workMode}
                                   </span>
-                                  <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">
+                                  <span className="px-2.5 py-1 rounded-lg bg-[#ECF5F0] text-[#287A55] font-bold border border-[#CBE3D6]">
                                     {job.salaryDisplay}
                                   </span>
-                                  <span className="px-2.5 py-1 rounded-lg bg-[#6941F5]/10 text-[#17143F] font-bold">
+                                  <span className="px-2.5 py-1 rounded-lg bg-[#5F4A8B]/10 text-[#17143F] font-bold">
                                     {match.overall}% Match
                                   </span>
                                   {/* Direct Apply / Source Badge */}
@@ -1355,12 +1351,12 @@ export default function UniversalJobMatchPage() {
                               </div>
 
                               <div className="pt-3 border-t border-[#FAF8FF] flex items-center justify-between text-xs">
-                                <span className="text-[11px] text-slate-400">Posted {job.postedDateFormatted}</span>
+                                <span className="text-[11px] text-[#7E778B]">Posted {job.postedDateFormatted}</span>
 
                                 <div className="flex items-center gap-2">
                                   <button
                                     onClick={() => handleOpenJobDetails(job, match)}
-                                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition border-none cursor-pointer"
+                                    className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#E6E1EC] text-[#575163] font-bold transition border-none cursor-pointer"
                                   >
                                     Details
                                   </button>
@@ -1376,7 +1372,7 @@ export default function UniversalJobMatchPage() {
                                             ? "bg-emerald-700 hover:bg-emerald-800"
                                             : action.type === "ats"
                                             ? "bg-purple-700 hover:bg-purple-800"
-                                            : "bg-[#6941F5] hover:bg-[#1B1535]"
+                                            : "bg-[#5F4A8B] hover:bg-[#28252D]"
                                         }`}
                                       >
                                         <span>{action.shortLabel}</span>
@@ -1393,12 +1389,12 @@ export default function UniversalJobMatchPage() {
                     </AnimatePresence>
                   </div>
                 ) : (
-                  <div className="bg-white rounded-3xl border border-[#E7E3F5] p-12 text-center space-y-3 shadow-2xs">
-                    <Briefcase className="w-12 h-12 text-slate-300 mx-auto" />
-                    <h3 className="text-base font-bold text-slate-800 m-0">
+                  <div className="bg-[#FFFFFF] rounded-3xl border border-[#E7E3F5] p-12 text-center space-y-3 shadow-2xs">
+                    <Briefcase className="w-12 h-12 text-[#575163] mx-auto" />
+                    <h3 className="text-base font-bold text-[#575163] m-0">
                       No matching jobs found in {locationQuery || "India"}
                     </h3>
-                    <p className="text-xs text-slate-500 max-w-sm mx-auto m-0">
+                    <p className="text-xs text-[#7E778B] max-w-sm mx-auto m-0">
                       Try selecting another state, removing some filters, or trying a broader job title.
                     </p>
                     <button
@@ -1409,7 +1405,7 @@ export default function UniversalJobMatchPage() {
                         setSearchQuery("");
                         handleSelectState("All");
                       }}
-                      className="px-4 py-2 bg-[#6941F5] text-white font-bold text-xs rounded-xl shadow-xs hover:bg-[#1B1535] transition border-none cursor-pointer"
+                      className="px-4 py-2 bg-[#5F4A8B] text-white font-bold text-xs rounded-xl shadow-xs hover:bg-[#28252D] transition border-none cursor-pointer"
                     >
                       Reset All Filters (View All India)
                     </button>
@@ -1420,8 +1416,8 @@ export default function UniversalJobMatchPage() {
                 {displayedMarketplaceJobs.length > 0 && totalPages > 1 && (
                   <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#E7E3F5]">
                     {/* Page Telemetry Label */}
-                    <div className="text-xs text-slate-500 font-medium">
-                      Showing Page <strong className="text-slate-900">{currentPage}</strong> of <strong className="text-slate-900">{totalPages}</strong> ({displayedMarketplaceJobs.length} opportunities on this page)
+                    <div className="text-xs text-[#7E778B] font-medium">
+                      Showing Page <strong className="text-[#28252D]">{currentPage}</strong> of <strong className="text-[#28252D]">{totalPages}</strong> ({displayedMarketplaceJobs.length} opportunities on this page)
                     </div>
 
                     {/* Interactive Page Navigation Buttons */}
@@ -1431,7 +1427,7 @@ export default function UniversalJobMatchPage() {
                         type="button"
                         onClick={() => handleGoToPage(currentPage - 1)}
                         disabled={currentPage <= 1 || isPageSwitching}
-                        className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E7E3F5] hover:border-[#6941F5]/40 text-xs font-bold text-slate-700 hover:text-[#6941F5] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1 cursor-pointer shadow-2xs"
+                        className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] hover:border-[#5F4A8B]/40 text-xs font-bold text-[#575163] hover:text-[#5F4A8B] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1 cursor-pointer shadow-2xs"
                       >
                         <ChevronLeft size={15} />
                         <span>Previous</span>
@@ -1442,7 +1438,7 @@ export default function UniversalJobMatchPage() {
                         {getPageNumbers().map((p, idx) => {
                           if (p === "...") {
                             return (
-                              <span key={`dots-${idx}`} className="px-2 text-xs font-bold text-slate-400">
+                              <span key={`dots-${idx}`} className="px-2 text-xs font-bold text-[#7E778B]">
                                 ...
                               </span>
                             );
@@ -1457,8 +1453,8 @@ export default function UniversalJobMatchPage() {
                               disabled={isPageSwitching}
                               className={`w-9 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
                                 isActive
-                                  ? "bg-[#6941F5] text-white border border-[#6941F5] shadow-sm shadow-[#6941F5]/10/25 ring-2 ring-[#6941F5]/20 scale-105"
-                                  : "bg-white hover:bg-slate-50 border border-[#E7E3F5] hover:border-[#6941F5]/40 text-slate-700 hover:text-[#6941F5] shadow-2xs"
+                                  ? "bg-[#5F4A8B] text-white border border-[#5F4A8B] shadow-sm shadow-[#5F4A8B]/10/25 ring-2 ring-[#5F4A8B]/20 scale-105"
+                                  : "bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] hover:border-[#5F4A8B]/40 text-[#575163] hover:text-[#5F4A8B] shadow-2xs"
                               }`}
                             >
                               {pageNum}
@@ -1472,7 +1468,7 @@ export default function UniversalJobMatchPage() {
                         type="button"
                         onClick={() => handleGoToPage(currentPage + 1)}
                         disabled={currentPage >= totalPages || isPageSwitching}
-                        className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E7E3F5] hover:border-[#6941F5]/40 text-xs font-bold text-slate-700 hover:text-[#6941F5] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1 cursor-pointer shadow-2xs"
+                        className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#E7E3F5] hover:border-[#5F4A8B]/40 text-xs font-bold text-[#575163] hover:text-[#5F4A8B] disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1 cursor-pointer shadow-2xs"
                       >
                         <span>Next</span>
                         <ChevronRight size={15} />
@@ -1489,63 +1485,62 @@ export default function UniversalJobMatchPage() {
       {/* ── 6. "WHY THIS JOB?" AI INSIGHT MODAL ── */}
       <AnimatePresence>
         {whyThisJobModalItem && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#28252D]/40 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="bg-white border border-[#E7E3F5] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto font-sans"
+              className="bg-[#FFFFFF] border border-[#E7E3F5] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto font-sans"
             >
               {/* Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-[#FAF8FF] pb-4">
+              <div className="flex items-start justify-between gap-4 border-b border-[#E5EEEC] pb-4">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#17143F] flex items-center gap-1.5">
+                  <div className="type-tech-label text-[11px] font-mono uppercase tracking-[0.1em] text-[#5F4A8B] flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>AI Compatibility Breakdown</span>
+                    <span>Compatibility Breakdown</span>
                   </div>
-                  <h3 className="text-xl font-black text-[#090D16] mt-1 m-0">
+                  <h3 className="type-section-heading font-heading text-xl font-semibold text-[#28252D] mt-1 m-0">
                     {whyThisJobModalItem.job.title}
                   </h3>
-                  <p className="text-xs text-slate-500 m-0 mt-0.5">{whyThisJobModalItem.job.company} · {whyThisJobModalItem.job.location}</p>
+                  <p className="text-xs text-[#7E778B] m-0 mt-0.5">
+                    {whyThisJobModalItem.job.company} · {whyThisJobModalItem.job.location}
+                  </p>
                 </div>
 
-                <div className="text-right shrink-0">
-                  <div className="text-3xl font-black text-emerald-700">
-                    {Math.round(whyThisJobModalItem.match.overall)}%
-                  </div>
-                  <div className="text-[10px] text-slate-400 font-bold uppercase">Match Index</div>
-                </div>
+                <ScoreIndicator
+                  score={Math.round(whyThisJobModalItem.match.overall)}
+                  maxScore={100}
+                  size={68}
+                  variant="ring"
+                  showPercentage
+                  className="shrink-0"
+                />
               </div>
 
               {/* Progress Bars */}
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold text-slate-700">
-                    <span>Technical Stack Alignment</span>
-                    <span>{whyThisJobModalItem.match.skillScore}%</span>
-                  </div>
-                  <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${whyThisJobModalItem.match.skillScore}%` }} />
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold text-slate-700">
-                    <span>Career Level / Experience Fit</span>
-                    <span>{whyThisJobModalItem.match.experienceScore}%</span>
-                  </div>
-                  <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-navy-900 rounded-full" style={{ width: `${whyThisJobModalItem.match.experienceScore}%` }} />
-                  </div>
-                </div>
+              <div className="space-y-3.5">
+                <ProgressIndicator
+                  label="Technical Stack Alignment"
+                  value={whyThisJobModalItem.match.skillScore}
+                  max={100}
+                  size="md"
+                  tone="emerald"
+                />
+                <ProgressIndicator
+                  label="Career Level / Experience Fit"
+                  value={whyThisJobModalItem.match.experienceScore}
+                  max={100}
+                  size="md"
+                  tone="cobalt"
+                />
               </div>
 
               {/* Verified Matched Skills */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">Verified Stack Alignment:</h4>
+                <h4 className="text-xs font-bold text-[#28252D] uppercase tracking-wider m-0">Verified Stack Alignment:</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {whyThisJobModalItem.match.matchedSkills.map((sk, idx) => (
-                    <span key={idx} className="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs font-semibold">
+                    <span key={idx} className="px-2.5 py-1 bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] rounded-lg text-xs font-semibold">
                       ✓ {sk}
                     </span>
                   ))}
@@ -1555,10 +1550,10 @@ export default function UniversalJobMatchPage() {
               {/* Missing Skills Gap */}
               {whyThisJobModalItem.match.missingSkills.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">Recommended Skill Bridge:</h4>
+                  <h4 className="text-xs font-bold text-[#28252D] uppercase tracking-wider m-0">Recommended Skill Bridge:</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {whyThisJobModalItem.match.missingSkills.map((sk, idx) => (
-                      <span key={idx} className="px-2.5 py-1 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                      <span key={idx} className="px-2.5 py-1 bg-[#FEF8D4] border border-[#E6E1EC]/35 text-[#5F4A8B] rounded-lg text-xs font-semibold flex items-center gap-1.5">
                         <span>+ {sk}</span>
                         <button
                           onClick={() => handleBridgeSkill(sk)}
@@ -1576,7 +1571,7 @@ export default function UniversalJobMatchPage() {
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#FAF8FF]">
                 <button
                   onClick={() => setWhyThisJobModalItem(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition border-none bg-transparent cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#7E778B] hover:bg-[#FFFFFF] transition border-none bg-transparent cursor-pointer"
                 >
                   Close
                 </button>
@@ -1592,7 +1587,7 @@ export default function UniversalJobMatchPage() {
                           ? "bg-emerald-700 hover:bg-emerald-800"
                           : action.type === "ats"
                           ? "bg-purple-700 hover:bg-purple-800"
-                          : "bg-[#6941F5] hover:bg-[#1B1535]"
+                          : "bg-[#5F4A8B] hover:bg-[#28252D]"
                       }`}
                     >
                       <span>{action.label}</span>
@@ -1609,12 +1604,12 @@ export default function UniversalJobMatchPage() {
       {/* ── 7. JOB DETAILS MODAL ── */}
       <AnimatePresence>
         {selectedJobForModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#28252D]/40 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="bg-white border border-[#E7E3F5] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto font-sans"
+              className="bg-[#FFFFFF] border border-[#E7E3F5] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto font-sans"
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-4 border-b border-[#FAF8FF] pb-4">
@@ -1626,7 +1621,7 @@ export default function UniversalJobMatchPage() {
                   />
                   <div>
                     <h3 className="text-xl font-black text-[#090D16] m-0">{selectedJobForModal.title}</h3>
-                    <p className="text-xs text-slate-500 font-medium m-0 mt-0.5">
+                    <p className="text-xs text-[#7E778B] font-medium m-0 mt-0.5">
                       {selectedJobForModal.company} · {selectedJobForModal.location}
                     </p>
                   </div>
@@ -1634,7 +1629,7 @@ export default function UniversalJobMatchPage() {
 
                 <button
                   onClick={() => setSelectedJobForModal(null)}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 border-none bg-transparent cursor-pointer"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-[#7E778B] hover:text-[#575163] hover:bg-[#FFFFFF] border-none bg-transparent cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -1643,17 +1638,17 @@ export default function UniversalJobMatchPage() {
               {/* Metadata Badges */}
               <div className="flex flex-wrap gap-2 text-xs">
                 {selectedJobForModal.state && (
-                  <span className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-[#17143F] font-bold">
+                  <span className="px-3 py-1.5 rounded-xl bg-[#FDF0F0] border border-[#F2D2D2]/50 text-[#17143F] font-bold">
                     📍 {selectedJobForModal.state}
                   </span>
                 )}
-                <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-semibold">
+                <span className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] text-[#575163] font-semibold">
                   {selectedJobForModal.workMode}
                 </span>
-                <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-semibold">
+                <span className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] text-[#575163] font-semibold">
                   {selectedJobForModal.employmentType}
                 </span>
-                <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
+                <span className="px-3 py-1.5 rounded-xl bg-[#ECF5F0] border border-[#CBE3D6] text-[#287A55] font-bold">
                   {selectedJobForModal.salaryDisplay}
                 </span>
                 {(() => {
@@ -1668,8 +1663,8 @@ export default function UniversalJobMatchPage() {
 
               {/* Description */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">Opportunity Overview:</h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0 whitespace-pre-line">
+                <h4 className="text-xs font-bold text-[#28252D] uppercase tracking-wider m-0">Opportunity Overview:</h4>
+                <p className="text-xs sm:text-sm text-[#7E778B] leading-relaxed m-0 whitespace-pre-line">
                   {selectedJobForModal.description}
                 </p>
               </div>
@@ -1677,10 +1672,10 @@ export default function UniversalJobMatchPage() {
               {/* Required Skills */}
               {selectedJobForModal.requiredSkills?.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">Required Skills & Technologies:</h4>
+                  <h4 className="text-xs font-bold text-[#28252D] uppercase tracking-wider m-0">Required Skills & Technologies:</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedJobForModal.requiredSkills.map((sk, idx) => (
-                      <span key={idx} className="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-lg text-xs font-medium">
+                      <span key={idx} className="px-2.5 py-1 bg-[#FFFFFF] text-[#575163] rounded-lg text-xs font-medium">
                         {sk}
                       </span>
                     ))}
@@ -1692,7 +1687,7 @@ export default function UniversalJobMatchPage() {
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#FAF8FF]">
                 <button
                   onClick={() => setSelectedJobForModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition border-none bg-transparent cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#7E778B] hover:bg-[#FFFFFF] transition border-none bg-transparent cursor-pointer"
                 >
                   Close
                 </button>
@@ -1708,7 +1703,7 @@ export default function UniversalJobMatchPage() {
                           ? "bg-emerald-700 hover:bg-emerald-800"
                           : action.type === "ats"
                           ? "bg-purple-700 hover:bg-purple-800"
-                          : "bg-gradient-to-r from-[#6941F5] to-[#245FA8]"
+                          : "bg-gradient-to-r from-[#5F4A8B] to-[#245FA8]"
                       }`}
                     >
                       <span>{action.label}</span>

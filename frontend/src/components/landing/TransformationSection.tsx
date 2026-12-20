@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -45,11 +45,11 @@ export default function TransformationSection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto flex flex-col gap-4"
         >
-          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#111827] leading-tight">
+          <h2 className="font-serif text-[28px] sm:text-[40px] font-normal tracking-tight text-[#28252D] leading-tight">
             See the{" "}
-            <span className="italic text-[#17143F]">difference</span>
+            <span className="italic text-[#28252D]">difference</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#7E778B] leading-relaxed">
             The exact transformation between a resume that gets filtered out and one that converts recruiter screens into offers.
           </p>
         </motion.div>
@@ -62,13 +62,13 @@ export default function TransformationSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5 }}
-            className="p-7 sm:p-8 rounded-2xl bg-white border border-[#FECACA]/60 flex flex-col gap-5"
+            className="p-7 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#FECACA]/60 flex flex-col gap-5"
           >
             <div className="flex items-center justify-between pb-4 border-b border-[#FEE2E2]">
               <div className="flex items-center gap-2">
                 <AlertTriangle size={15} className="text-[#DC2626]" />
                 <span className="text-xs font-bold text-[#DC2626] uppercase tracking-wider">
-                  Before Hyrevix
+                  Before Hirevix.
                 </span>
               </div>
               <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">
@@ -80,7 +80,7 @@ export default function TransformationSection() {
               {BEFORE.bullets.map((b, i) => (
                 <div
                   key={i}
-                  className="p-3.5 bg-[#FEF2F2]/50 rounded-lg border border-[#FECACA]/40 text-xs text-[#6B7280] italic leading-relaxed"
+                  className="p-3.5 bg-[#FEF2F2]/50 rounded-lg border border-[#FECACA]/40 text-xs text-[#7E778B] italic leading-relaxed"
                 >
                   &ldquo;{b}&rdquo;
                 </div>
@@ -107,19 +107,19 @@ export default function TransformationSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="p-7 sm:p-8 rounded-2xl bg-white border border-[#6941F5]/15 flex flex-col gap-5 relative overflow-hidden"
+            className="p-7 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#5F4A8B]/15 flex flex-col gap-5 relative overflow-hidden"
           >
             {/* Subtle glow */}
-            <div className="absolute top-0 right-0 w-[300px] h-[200px] bg-[#6941F5]/[0.03] rounded-full blur-[80px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-[300px] h-[200px] bg-[#5F4A8B]/[0.03] rounded-full blur-[80px] pointer-events-none" />
 
             <div className="flex items-center justify-between pb-4 border-b border-[#F4F7FC] relative z-10">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#3F6B4A]" />
-                <span className="text-xs font-bold text-[#17143F] uppercase tracking-wider">
-                  With Hyrevix AI
+                <span className="text-xs font-bold text-[#28252D] uppercase tracking-wider">
+                  With Hirevix. AI
                 </span>
               </div>
-              <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#F4F7FC] text-[#17143F] border border-[#6941F5]/20">
+              <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#F4F7FC] text-[#28252D] border border-[#5F4A8B]/20">
                 ATS: {AFTER.score}% ✓
               </span>
             </div>
@@ -128,7 +128,7 @@ export default function TransformationSection() {
               {AFTER.bullets.map((b, i) => (
                 <div
                   key={i}
-                  className="p-3.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB] text-xs text-[#111827] font-medium leading-relaxed"
+                  className="p-3.5 bg-[#F9FAFB] rounded-lg border border-[#E6E1EC] text-xs text-[#28252D] font-medium leading-relaxed"
                 >
                   &ldquo;{b}&rdquo;
                 </div>
@@ -137,7 +137,7 @@ export default function TransformationSection() {
 
             <div className="space-y-2 pt-2 relative z-10">
               {AFTER.improvements.map((imp, i) => (
-                <div key={i} className="flex items-center gap-2 text-xs text-[#111827]">
+                <div key={i} className="flex items-center gap-2 text-xs text-[#28252D]">
                   <CheckCircle2 size={13} className="text-[#3F6B4A] shrink-0" />
                   <span>{imp}</span>
                 </div>
@@ -160,7 +160,7 @@ export default function TransformationSection() {
         >
           <Link
             href="/resume-ai"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#6941F5] hover:bg-[#1B1535] text-white text-sm font-semibold transition-all duration-300 no-underline shadow-md shadow-[#6941F5]/10/20 hover:shadow-lg hover:shadow-[#6941F5]/10/25"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#5F4A8B] hover:bg-[#5F4A8B] text-white text-sm font-semibold transition-all duration-300 no-underline shadow-md shadow-[#5F4A8B]/10/20 hover:shadow-lg hover:shadow-[#5F4A8B]/10/25"
           >
             <span>Transform Your Resume</span>
             <ArrowRight size={14} />

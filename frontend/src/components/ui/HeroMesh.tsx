@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { HeroPatternOverlay } from "./HeroPatternOverlay";
+import { HomeHeroBackdrop } from "./HeroPatternOverlay";
 
 export interface HeroMeshProps {
   children?: React.ReactNode;
@@ -14,8 +14,8 @@ export interface HeroMeshProps {
 }
 
 /**
- * Hyrevix HeroMesh — Official Deep Wine & Warm Ivory Architecture
- * Features Pure White Canvas (#FFFFFF), Soft Plum Tints (#F4F6F9), fine borders (#E7E3F5),
+ * Hirevix. HeroMesh — Official Deep Wine & Warm Ivory Architecture
+ * Features Pure White Canvas (#FFFFFF), Soft Plum Tints (#F7F5F2), fine borders (#E6E1EC),
  * and architectural hairline curves in restrained rose (#E5457B) & muted gold (#F59E0B).
  */
 export function HeroMesh({
@@ -58,17 +58,8 @@ export function HeroMesh({
         aria-hidden="true"
       />
 
-      {/* ── 2. Multi-stop Editorial Canvas Gradient (Pure White) ── */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: "#FFFFFF",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* ── 2b. Calibrated 18% Black Trellis Architectural Pattern Overlay ── */}
-      <HeroPatternOverlay opacity={0.18} />
+      {/* ── 2. Calibrated Damask Architectural Pattern + Gradient Backdrop ── */}
+      <HomeHeroBackdrop mode="mesh" />
 
       {/* ── 4. Pure White Canvas ── */}
 

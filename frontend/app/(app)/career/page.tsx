@@ -1,21 +1,11 @@
 "use client";
 
-import React, { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React from "react";
 import { HirevixAppShell } from "@/src/components/layout/HirevixAppShell";
-import { CareerWorkspaceHub, type CareerTab } from "@/src/components/career/CareerWorkspaceHub";
-import { CareerCommandStudio } from "@/src/components/career/CareerCommandStudio";
+import { CareerPlatformShell } from "@/src/components/career/CareerPlatformShell";
+import { ProgressiveProfileBanner } from "@/src/components/profile/ProgressiveProfileBanner";
 
-function CareerContent() {
-  const searchParams = useSearchParams();
-  const currentView = searchParams?.get("view");
-  const tabParam = searchParams?.get("tab") as CareerTab | null;
-
-  // Preserve deep-linked focused workspace modes (?view=workspace or ?tab=explorer|roadmap|skill-gap|radar|growth-path)
-  if (currentView === "workspace" || tabParam) {
-    return <CareerWorkspaceHub initialTab={tabParam || "explorer"} />;
-  }
-
+export default function CareerPage() {
   return (
     <HirevixAppShell
       nextBestActionProps={{
@@ -23,25 +13,19 @@ function CareerContent() {
           "Calibrate your target role, test skill-gap simulations, and verify high-leverage career missions.",
         impactLabel: "+12% Readiness",
         ctaText: "Launch Roadmap",
-        ctaHref: "/career/roadmap",
+        ctaHref: "/career?tab=roadmap",
         module: "career",
       }}
     >
-      <CareerCommandStudio />
+      <CareerPlatformShell
+        profileBanner={
+          <ProgressiveProfileBanner
+            featureName="Career Intelligence"
+            reason="Set your target role, experience track, and core skills to generate accurate career trajectories and gap analyses."
+            requiredFields={["primary_career_goal", "experience_level", "skills"]}
+          />
+        }
+      />
     </HirevixAppShell>
-  );
-}
-
-export default function CareerPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center font-mono text-xs text-[#51607A]">
-          Loading Career Command Studio...
-        </div>
-      }
-    >
-      <CareerContent />
-    </Suspense>
   );
 }

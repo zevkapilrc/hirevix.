@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { MarketingNavbar } from "@/src/navigation/components/MarketingNavbar";
@@ -17,7 +17,7 @@ export interface HirevixAppShellProps {
 }
 
 /**
- * Hyrevix Authenticated App Shell
+ * Hirevix. Authenticated App Shell
  * Renders the universal, authoritative 72px sticky navbar across all workspace and dashboard pages,
  * with consistent authenticated navigation (Home, Resume, Templates, Career, Interview, Jobs, Learning, Profile Menu).
  */
@@ -29,13 +29,13 @@ export function HirevixAppShell({
   const [nextActionDismissed, setNextActionDismissed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white text-[#17143F] font-sans flex flex-col selection:bg-[#F0ECFF] selection:text-[#6941F5]">
+    <div className="min-h-screen bg-[#F7F5F2] text-[#28252D] font-sans flex flex-col selection:bg-[#E8DFF0] selection:text-[#5F4A8B]">
       {/* ── Universal Authoritative Sticky 72px Navbar ── */}
-      <MarketingNavbar isAuthenticated={true} />
+      <MarketingNavbar />
 
       {/* ── Persistent Next Best Action Bar (Compact Strip) ── */}
       {showNextBestAction && !nextActionDismissed && (
-        <div className="w-full border-b border-[#EBE5FF] bg-[#FAF8FF]/70">
+        <div className="w-full border-b border-line bg-subtle">
           <div className="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-1.5">
             <NextBestActionBar
               actionText={

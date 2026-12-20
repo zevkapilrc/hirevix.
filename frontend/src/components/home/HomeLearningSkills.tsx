@@ -1,199 +1,200 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  GraduationCap,
-  ArrowRight,
-  BookOpen,
-  Award,
-  CheckCircle2,
-  Play,
-  Layers,
-  Sparkles,
-  Check,
-} from "lucide-react";
+  ArrowRight01Icon,
+  BookOpen01Icon,
+  CheckmarkCircle02Icon,
+  Layers01Icon,
+} from "@hugeicons/core-free-icons";
 
-interface CourseCategory {
-  title: string;
-  count: string;
-  level: string;
-  icon: React.ComponentType<{ className?: string }>;
+interface LearningTrackPreview {
+  id: string;
+  label: string;
+  gapOrigin: string;
+  roadmapTitle: string;
+  steps: Array<{ order: string; topic: string; kind: string }>;
 }
 
-const CATEGORIES: CourseCategory[] = [
+const LEARNING_TRACKS: readonly LearningTrackPreview[] = [
   {
-    title: "Distributed Systems & Consensus",
-    count: "8 Modules",
-    level: "Advanced",
-    icon: Layers,
+    id: "backend-cloud",
+    label: "Backend & Cloud",
+    gapOrigin: "Triggered by Career AI gap check",
+    roadmapTitle: "Production Reliability & Tracing",
+    steps: [
+      { order: "01", topic: "OpenTelemetry Trace Propagation", kind: "Core Lab" },
+      { order: "02", topic: "PostgreSQL Query Plans & Locks", kind: "Applied Guide" },
+      { order: "03", topic: "Kubernetes Probes & Auto-Scaling", kind: "Roadmap Step" },
+    ],
   },
   {
-    title: "Cloud Infrastructure & eBPF",
-    count: "12 Modules",
-    level: "Staff Level",
-    icon: BookOpen,
-  },
-  {
-    title: "High-Throughput Go & Rust",
-    count: "10 Modules",
-    level: "Intermediate",
-    icon: Award,
-  },
-  {
-    title: "System Design for Architecture Loops",
-    count: "14 Modules",
-    level: "Executive Track",
-    icon: GraduationCap,
+    id: "frontend-arch",
+    label: "Frontend Systems",
+    gapOrigin: "Aligned with Full-Stack target roles",
+    roadmapTitle: "Accessible Design Systems & State",
+    steps: [
+      { order: "01", topic: "SSR Hydration & Caching Boundaries", kind: "Architecture" },
+      { order: "02", topic: "WCAG 2.2 Keyboard & ARIA Patterns", kind: "Accessibility" },
+      { order: "03", topic: "End-to-End Playwright Verification", kind: "Quality Check" },
+    ],
   },
 ];
 
+/**
+ * HomeLearningSkills - 3-Column Asymmetric Architectural Curriculum Grid (#F7F5F2)
+ * pairing Editorial Intent (left) + Gap-Driven Stepper (center) + Mastery Tower (right).
+ */
 export function HomeLearningSkills() {
+  const [selectedId, setSelectedId] = useState<string>(LEARNING_TRACKS[0].id);
+  const current =
+    LEARNING_TRACKS.find((t) => t.id === selectedId) ?? LEARNING_TRACKS[0];
+
   return (
     <section
       id="learning-skills"
-      className="py-20 sm:py-28 bg-lavender-50/40 dark:bg-ink-900/30 border-b border-border-light dark:border-border-dark select-none text-left relative overflow-hidden"
+      data-testid="learning-skills-section"
+      className="py-16 sm:py-24 bg-[#F7F5F2] border-b border-[#E6E1EC] text-left"
     >
-      {/* Background Cyber Grid */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-15 pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Column 1 (4 cols): Editorial Narrative */}
+          <div className="lg:col-span-4 rounded-2xl bg-white border border-[#D9CEE6] p-6 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="type-tech-label inline-flex items-center gap-2 rounded-full border border-[#B5DFDA] bg-[#E5F4F2] px-3 py-1 text-[10.5px] uppercase tracking-[0.12em] text-[#0F766E]">
+                <HugeiconsIcon icon={BookOpen01Icon} size={13} />
+                <span>Learning AI</span>
+              </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-mono font-bold uppercase tracking-wider">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>Section 07 · Learning &amp; Skill Development</span>
-          </div>
+              <h2 className="type-section-heading font-heading text-[26px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#28252D] m-0">
+                Learn strictly what unlocks your next role.
+              </h2>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 dark:text-white tracking-tight leading-[1.08] m-0 font-display">
-            Keep growing beyond the{" "}
-            <span className="font-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-violet-600 to-sky-500 dark:from-sky-400 dark:via-lavender-200 dark:to-sky-300">
-              classroom.
-            </span>
-          </h2>
-
-          <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed m-0 font-medium">
-            Discover learning resources, explore courses and follow structured paths to develop the skills your career demands.
-          </p>
-        </div>
-
-        {/* 2-Column Split: Active Learning Path & Categories */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* ── LEFT: Content & Course Categories ── */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-3.5">
-              {CATEGORIES.map((cat, idx) => {
-                const Icon = cat.icon;
-                return (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark flex items-center justify-between shadow-2xs hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-ink-950 dark:text-white">{cat.title}</div>
-                        <div className="text-[11px] text-ink-500 font-medium">{cat.count}</div>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-lavender-50 dark:bg-ink-900 text-ink-600 dark:text-ink-300 border border-border-light dark:border-border-dark">
-                      {cat.level}
-                    </span>
-                  </div>
-                );
-              })}
+              <p className="type-body text-xs sm:text-sm text-[#575163] leading-relaxed m-0">
+                Every course and roadmap milestone inside Hirevix ties back to skill gaps surfaced by your Career AI assessment and Master Profile goals.
+              </p>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-4 border-t border-[#E6E1EC] flex flex-wrap gap-2">
               <Link
                 href="/learning"
-                className="btn-glow-primary btn-sheen inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm tracking-wide no-underline cursor-pointer group shadow-sm"
+                data-typography-role="button"
+                className="type-button inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs no-underline transition-colors"
               >
-                <span>Explore Learning</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <span>Learning Hub</span>
+                <HugeiconsIcon icon={ArrowRight01Icon} size={13} />
+              </Link>
+              <Link
+                href="/learning/courses"
+                data-typography-role="button"
+                className="type-button inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#E5F4F2] border border-[#E6E1EC] text-[#28252D] text-xs no-underline transition-colors"
+              >
+                <span>Courses</span>
               </Link>
             </div>
           </div>
 
-          {/* ── RIGHT: Active Learning Path Cockpit ── */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white dark:bg-ink-950 border border-border-light dark:border-border-dark p-6 sm:p-7 shadow-xl space-y-5">
-              
-              {/* Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-border-light dark:border-border-dark">
-                <div>
-                  <div className="text-[10px] font-mono uppercase text-ink-400 font-bold">Enrolled Track</div>
-                  <div className="text-sm font-bold text-ink-950 dark:text-white pt-0.5">
-                    Staff Platform Engineering Mastery
-                  </div>
+          {/* Column 2 (5 cols): Interactive Curriculum Stepper */}
+          <div className="lg:col-span-5 rounded-2xl bg-white border border-[#D9CEE6] p-6 flex flex-col justify-between gap-4 shadow-level-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6E1EC]">
+              <div>
+                <div className="type-tech-label text-[10px] uppercase tracking-[0.09em] text-[#0F766E]">
+                  {current.gapOrigin}
                 </div>
-                <span className="text-[11px] font-mono font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/80 px-2.5 py-1 rounded-full border border-sky-200 dark:border-sky-800">
-                  64% Overall Progress
-                </span>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs font-semibold text-ink-600 dark:text-ink-300">
-                  <span>16 of 25 Competencies Verified</span>
-                  <span className="font-mono text-ink-400">9 Modules Remaining</span>
-                </div>
-                <div className="h-2 bg-lavender-100 dark:bg-ink-900 rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-sky-500 to-violet-600 rounded-full w-[64%]" />
+                <div className="type-section-heading text-sm sm:text-base text-[#28252D]">
+                  {current.roadmapTitle}
                 </div>
               </div>
 
-              {/* Current Active Course Card */}
-              <div className="p-4 rounded-2xl bg-lavender-50/60 dark:bg-ink-900/60 border border-border-light dark:border-border-dark space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-bold text-ink-950 dark:text-white">
-                      Current Module: Distributed Consensus (Raft in Go)
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC]">
+                {LEARNING_TRACKS.map((tr) => (
+                  <button
+                    key={tr.id}
+                    type="button"
+                    onClick={() => setSelectedId(tr.id)}
+                    className={`type-button px-2.5 py-1 rounded-lg text-[11px] border-none cursor-pointer transition-colors ${
+                      selectedId === tr.id
+                        ? "bg-[#6D44B8] text-white"
+                        : "bg-transparent text-[#575163] hover:text-[#28252D]"
+                    }`}
+                  >
+                    {tr.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              {current.steps.map((st) => (
+                <div
+                  key={st.order}
+                  className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1EC] flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="type-tech-label w-7 h-7 rounded-lg bg-[#E5F4F2] border border-[#B5DFDA] text-[#0F766E] inline-flex items-center justify-center text-xs shrink-0">
+                      {st.order}
+                    </span>
+                    <span className="type-button text-xs text-[#28252D] truncate">
+                      {st.topic}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
-                    85% Completed
+                  <span className="type-tech-label px-2 py-0.5 rounded-full bg-white border border-[#E6E1EC] text-[10px] text-[#575163] shrink-0">
+                    {st.kind}
                   </span>
                 </div>
+              ))}
+            </div>
 
-                <p className="text-xs text-ink-600 dark:text-ink-300 m-0 leading-relaxed font-medium">
-                  Building leader election, log replication, and cluster membership reconfiguration against network partitions.
-                </p>
-
-                <div className="flex items-center justify-between pt-1 text-[11px]">
-                  <span className="text-ink-500 font-mono">Estimated Time: 45 min left</span>
-                  <Link
-                    href="/learning"
-                    className="font-bold text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-1 no-underline"
-                  >
-                    <span>Resume Module</span>
-                    <Play className="w-3 h-3 fill-current" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Verified Credential Badge */}
-              <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2.5">
-                  <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span className="font-bold text-emerald-950 dark:text-emerald-200">
-                    Earned Skill Passport Token:
-                  </span>
-                  <span className="font-mono text-emerald-700 dark:text-emerald-300">High-Concurrency Tuning</span>
-                </div>
-                <span className="text-[10px] font-mono font-bold text-emerald-600">VERIFIED</span>
-              </div>
-
+            <div className="pt-2 flex items-center justify-between text-xs text-[#7E778B]">
+              <span>Structured milestones</span>
+              <Link
+                href="/learning/paths"
+                className="type-button text-[#0F766E] hover:underline no-underline"
+              >
+                Explore All Paths &rarr;
+              </Link>
             </div>
           </div>
 
-        </div>
+          {/* Column 3 (3 cols): Dark Emerald Progress Loop Card */}
+          <div className="lg:col-span-3 rounded-2xl bg-gradient-to-b from-[#0F2E24] via-[#6D44B8] to-[#392A59] border border-[#5B34A3] p-6 text-white flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <div className="type-tech-label text-[10px] uppercase tracking-[0.11em] text-[#FEF8D4]">
+                Loop Closing
+              </div>
+              <h3 className="type-section-heading text-lg text-white m-0">
+                Profile &rarr; Gap &rarr; Mastery
+              </h3>
+              <p className="type-body text-xs text-[#D2E6DD] m-0 leading-relaxed">
+                Completed courses update your Skill Passport and unlock higher job-fit coverage automatically.
+              </p>
+            </div>
 
+            <div className="space-y-2">
+              {[
+                "Gap-driven coursework",
+                "Saved playlists & progress",
+                "Synced with Career Twin",
+              ].map((pt) => (
+                <div key={pt} className="flex items-center gap-2 text-xs text-[#E6F2EC]">
+                  <HugeiconsIcon icon={CheckmarkCircle02Icon} size={14} className="text-[#EEE8FA] shrink-0" />
+                  <span>{pt}</span>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              href="/learning/my-learning"
+              data-typography-role="button"
+              className="type-button w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs text-center inline-flex items-center justify-center gap-1.5 no-underline transition-colors"
+            >
+              <HugeiconsIcon icon={Layers01Icon} size={14} />
+              <span>My Learning</span>
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
