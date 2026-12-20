@@ -726,21 +726,20 @@ class PaymentService:
         payment.admin_note = admin_note
         payment.updated_at = now
 
-        duration_days = 30
-        try:
-            plan_conf = get_plan(payment.plan_id)
-            duration_days = plan_conf.get("duration_days", 30)
-        except Exception:
-            pass
+        from .subscription_lifecycle import (
+            compute_subscription_window_for_plan,
+            format_ist,
+        )
 
-        # Extension / Renewal Policy:
-        # If user currently holds an active subscription expiring in the future,
-        # extend duration from existing expiration date so no paid days are lost.
+        # Extension / Scheduled Activation Policy (Asia/Kolkata IST):
+        # - Fresh approval on Dec 20 -> Scheduled activation Dec 21, 00:00:00 IST.
+        # - Pro MUST NOT activate immediately on approval day.
+        # - 1-month expiry is the exact calendar-month boundary at 00:00:00 IST (exclusive).
         existing_sub = (
             db.query(Subscription)
             .filter(
                 Subscription.user_id == payment.user_id,
-                Subscription.status == "ACTIVE",
+                Subscription.status.in_(["ACTIVE", "SCHEDULED"]),
                 Subscription.expires_at > now,
             )
             .order_by(Subscription.expires_at.desc())
@@ -748,25 +747,29 @@ class PaymentService:
         )
 
         sub_id = f"SUB-{uuid.uuid4().hex[:8].upper()}"
-        if existing_sub and existing_sub.expires_at and existing_sub.expires_at > now:
-            started_at = existing_sub.started_at
-            expires_at = existing_sub.expires_at + timedelta(days=duration_days)
-            existing_sub.status = "EXTENDED"
-        else:
-            started_at = now
-            expires_at = now + timedelta(days=duration_days)
+        window = compute_subscription_window_for_plan(
+            approved_at=now,
+            plan_id=payment.plan_id,
+            existing_expires_at=existing_sub.expires_at if existing_sub else None,
+        )
+        started_at = window["started_at"]
+        expires_at = window["expires_at"]
+        sub_status = window["initial_status"]  # "SCHEDULED"
 
         subscription = Subscription(
             sub_id=sub_id,
             user_id=payment.user_id,
             plan_id=payment.plan_id,
             payment_id=payment.payment_id,
-            status="ACTIVE",
+            status=sub_status,
             seats=payment.seats or 1,
             started_at=started_at,
             expires_at=expires_at,
         )
         db.add(subscription)
+
+        scheduled_ist_label = format_ist(started_at)
+        expiry_ist_label = format_ist(expires_at)
 
         # Audit Log
         audit = PaymentAuditLog(
@@ -775,14 +778,22 @@ class PaymentService:
             action="PAYMENT_APPROVED",
             target_type="PAYMENT",
             target_id=payment.payment_id,
-            details=f"Admin {admin_email} approved payment of ₹{payment.amount} ({payment.seats or 1} seats) for {payment.user_email}. Subscription {sub_id} activated (expires {expires_at.strftime('%Y-%m-%d')}).",
+            details=(
+                f"Admin {admin_email} approved payment of ₹{payment.amount} ({payment.seats or 1} seats) "
+                f"for {payment.user_email}. Subscription {sub_id} SCHEDULED for {scheduled_ist_label} "
+                f"(expires {expiry_ist_label})."
+            ),
             metadata_json={
                 "admin_note": admin_note,
                 "amount": payment.amount,
                 "seats": payment.seats or 1,
                 "sub_id": sub_id,
                 "utr": payment.transaction_reference,
+                "status": sub_status,
+                "scheduled_activation_at": started_at.isoformat(),
+                "scheduled_activation_ist": scheduled_ist_label,
                 "expires_at": expires_at.isoformat(),
+                "expires_at_ist": expiry_ist_label,
             }
         )
         db.add(audit)
@@ -794,7 +805,7 @@ class PaymentService:
         # Dispatch real in-app notification to candidate
         dispatch_notification_safe(
             payment.user_id,
-            f"Plan Activated! Your {payment.selected_plan} subscription (Order: {payment.order_id}) was verified. Access is active until {expires_at.strftime('%b %d, %Y')}."
+            f"Payment Approved! Your {payment.selected_plan} subscription (Order: {payment.order_id}) is scheduled to activate on {scheduled_ist_label} and runs until {expiry_ist_label}."
         )
 
         # Dispatch verified Pro activation email via Resend

@@ -390,7 +390,7 @@ export default function QRPaymentModal({
         {/* ── COMPACT UNIFIED HEADER ── */}
         <div className="px-4 sm:px-5 py-3 border-b border-[#E6E1EC] bg-[#FAF8FC] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-[#6D44B8] text-[#FEF8D4] flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#6D44B8] text-white flex items-center justify-center shrink-0 shadow-xs">
               <ShieldCheck size={16} />
             </div>
             <div className="min-w-0 text-left">
@@ -620,21 +620,37 @@ export default function QRPaymentModal({
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 w-full">
-                  {order?.upi_uri ? (
-                    <a
-                      href={order.upi_uri}
-                      className="type-button h-9 px-3 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition no-underline whitespace-nowrap"
-                    >
-                      <Smartphone size={13} />
-                      <span>Open UPI App</span>
-                    </a>
-                  ) : null}
+                  <a
+                    href={
+                      order?.upi_uri ||
+                      buildStandardUpiUri(
+                        order?.upi_id || DEFAULT_MERCHANT_UPI,
+                        order?.business_name || DEFAULT_MERCHANT_NAME,
+                        order?.amount ?? activePlan.price,
+                        `Hirevix ${activePlan.name}`
+                      )
+                    }
+                    onClick={(e) => {
+                      const uri =
+                        order?.upi_uri ||
+                        buildStandardUpiUri(
+                          order?.upi_id || DEFAULT_MERCHANT_UPI,
+                          order?.business_name || DEFAULT_MERCHANT_NAME,
+                          order?.amount ?? activePlan.price,
+                          `Hirevix ${activePlan.name}`
+                        );
+                      window.location.href = uri;
+                      e.preventDefault();
+                    }}
+                    className="type-button h-9 px-3 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition no-underline whitespace-nowrap cursor-pointer"
+                  >
+                    <Smartphone size={13} />
+                    <span>Open UPI App</span>
+                  </a>
                   <button
                     type="button"
                     onClick={handleDownloadQR}
-                    className={`type-button h-9 px-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/45 hover:bg-[#F7F5F2] text-[#28252D] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
-                      !order?.upi_uri ? "col-span-2" : ""
-                    }`}
+                    className="type-button h-9 px-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/45 hover:bg-[#FAF8FC] text-[#28252D] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
                   >
                     <Download size={13} className="text-[#5F4A8B]" />
                     <span>Save QR</span>
@@ -666,7 +682,7 @@ export default function QRPaymentModal({
                 </div>
 
                 {(order?.action_required_note || existingPayment?.action_required_note) && (
-                  <div className="px-3 py-2 rounded-xl bg-[#FEF8D4] border border-[#EDE3AE] text-[#49376F] text-[11px] flex items-start gap-2">
+                  <div className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#49376F] text-[11px] flex items-start gap-2">
                     <AlertTriangle size={14} className="text-[#92621A] shrink-0 mt-0.5" />
                     <span className="leading-snug">
                       <strong>Action Required:</strong>{" "}
@@ -676,7 +692,7 @@ export default function QRPaymentModal({
                 )}
 
                 {orderError && (
-                  <div className="px-3 py-2 rounded-xl bg-[#FEF8D4] border border-[#EDE3AE] text-[#49376F] text-[11px] flex items-center justify-between gap-2">
+                  <div className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#49376F] text-[11px] flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <AlertTriangle size={14} className="text-[#92621A] shrink-0" />
                       <span className="truncate">{orderError}</span>

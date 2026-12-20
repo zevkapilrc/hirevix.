@@ -193,16 +193,38 @@ def get_user_subscription_status(db: Session, user: Optional[User]) -> Dict[str,
 
     now = datetime.utcnow()
 
-    # 1. Check for Active Subscriptions
+    # 1. Check for Active OR Due Scheduled Subscriptions (timestamp-authoritative)
     active_sub = (
         db.query(Subscription)
-        .filter(Subscription.user_id == user.id, Subscription.status == "ACTIVE")
-        .order_by(Subscription.created_at.desc())
+        .filter(
+            Subscription.user_id == user.id,
+            Subscription.status.in_(["ACTIVE", "SCHEDULED"]),
+        )
+        .order_by(Subscription.started_at.desc(), Subscription.created_at.desc())
         .first()
     )
 
     if active_sub:
-        if active_sub.expires_at and now > active_sub.expires_at:
+        from ..services.subscription_lifecycle import format_ist
+
+        # Not yet reached next-day 00:00:00 IST activation boundary -> STAY FREE
+        if active_sub.status == "SCHEDULED" and active_sub.started_at and now < active_sub.started_at:
+            return {
+                "state": SubscriptionState.FREE.value,
+                "subscription_status": "SCHEDULED",
+                "is_pro": False,
+                "plan_id": active_sub.plan_id,
+                "sub_id": active_sub.sub_id,
+                "scheduled_activation_at": active_sub.started_at.isoformat(),
+                "scheduled_activation_ist": format_ist(active_sub.started_at),
+                "expires_at": active_sub.expires_at.isoformat() if active_sub.expires_at else None,
+                "expires_at_ist": format_ist(active_sub.expires_at),
+                "limits": FREE_LIMITS,
+                "message": f"Payment approved! Pro is scheduled to activate on {format_ist(active_sub.started_at)}.",
+            }
+
+        # Reached exclusive expiry timestamp -> transition to EXPIRED & revert to FREE
+        if active_sub.expires_at and now >= active_sub.expires_at:
             active_sub.status = "EXPIRED"
             try:
                 db.commit()
@@ -210,21 +232,34 @@ def get_user_subscription_status(db: Session, user: Optional[User]) -> Dict[str,
                 db.rollback()
             return {
                 "state": SubscriptionState.PRO_EXPIRED.value,
+                "subscription_status": "EXPIRED",
                 "is_pro": False,
                 "plan_id": active_sub.plan_id,
                 "sub_id": active_sub.sub_id,
                 "expires_at": active_sub.expires_at.isoformat(),
+                "expires_at_ist": format_ist(active_sub.expires_at),
                 "limits": FREE_LIMITS,
                 "message": "Your Pro plan ended — you're back on the Permanent Free tier with all saved documents preserved.",
             }
 
+        # Promote due SCHEDULED subscription atomically
+        if active_sub.status == "SCHEDULED" and active_sub.started_at and now >= active_sub.started_at:
+            active_sub.status = "ACTIVE"
+            try:
+                db.commit()
+            except Exception:
+                db.rollback()
+
         return {
             "state": SubscriptionState.PRO_ACTIVE.value,
+            "subscription_status": "ACTIVE",
             "is_pro": True,
             "plan_id": active_sub.plan_id,
             "sub_id": active_sub.sub_id,
             "started_at": active_sub.started_at.isoformat() if active_sub.started_at else None,
+            "started_at_ist": format_ist(active_sub.started_at),
             "expires_at": active_sub.expires_at.isoformat() if active_sub.expires_at else None,
+            "expires_at_ist": format_ist(active_sub.expires_at),
             "billing_period": _current_billing_period_key(active_sub.started_at),
             "limits": PRO_LIMITS,
             "message": "Pro plan active with full feature access.",
