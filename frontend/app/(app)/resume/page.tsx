@@ -241,13 +241,13 @@ export default function ResumeLandingPage() {
 
       <main id="main-content" className="flex-1 w-full">
         {/* ═══ 1. PREMIUM RESUME HERO STAGE ═══ */}
-        <section className="relative isolate overflow-hidden border-b border-[#E6E1EC] bg-gradient-to-b from-[#F7F5F2] via-[#E8DFF0]/45 to-[#F7F5F2] pt-8 pb-8 sm:pt-11 sm:pb-12">
+        <section className="relative isolate overflow-hidden border-b border-[#E6E1EC] bg-[#FFFFFF] pt-10 pb-10 sm:pt-14 sm:pb-14">
           <HomeHeroBackdrop mode="mesh" />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Narrative & Quick Jump */}
-              <div className="lg:col-span-7 space-y-4 lg:pr-4 text-left">
+              <div className="lg:col-span-7 space-y-5 text-left">
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#D9CEE6] text-[#6D44B8] text-[10.5px] sm:text-[11px] type-tech-label uppercase tracking-[0.12em] shadow-[0_2px_8px_-4px_rgba(109,68,184,0.28)]">
                     <HugeiconsIcon icon={SparklesIcon} size={13} className="text-[#6D44B8]" />
@@ -286,22 +286,22 @@ export default function ResumeLandingPage() {
                   ))}
                 </div>
 
-                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
                   <Link
                     href="/resume/builder"
                     data-typography-role="button"
-                    className="type-button h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] active:scale-[0.98] text-[#FFFFFF] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 no-underline shadow-[0_8px_22px_-8px_rgba(109,68,184,0.5)] hover:shadow-[0_12px_28px_-8px_rgba(109,68,184,0.65)] hover:-translate-y-[1px] transition-all duration-200 whitespace-nowrap"
+                    className="type-button h-12 px-6 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] active:scale-[0.98] text-[#FFFFFF] text-sm font-semibold inline-flex items-center justify-center gap-2 no-underline shadow-[0_10px_24px_-8px_rgba(109,68,184,0.52)] hover:shadow-[0_14px_30px_-8px_rgba(109,68,184,0.65)] hover:-translate-y-[1px] transition-all duration-200 whitespace-nowrap w-full sm:w-auto"
                   >
-                    <HugeiconsIcon icon={PlusIcon} size={15} />
+                    <HugeiconsIcon icon={PlusIcon} size={16} />
                     <span>Build Free</span>
                   </Link>
 
                   <Link
                     href="/resume/analyzer"
-                    className="h-11 sm:h-12 px-4 sm:px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#EEE8FA] text-[#28252D] border border-[#E6E1EC] hover:border-[#6D44B8] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 no-underline transition-colors whitespace-nowrap"
+                    className="h-12 px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#EEE8FA] text-[#28252D] border border-[#E6E1EC] hover:border-[#6D44B8] text-sm font-semibold inline-flex items-center justify-center gap-2 no-underline transition-colors whitespace-nowrap w-full sm:w-auto"
                   >
-                    <HugeiconsIcon icon={Search01Icon} size={15} className="text-[#6D44B8]" />
-                    <span>Check ATS</span>
+                    <HugeiconsIcon icon={Search01Icon} size={16} className="text-[#6D44B8]" />
+                    <span>Check ATS Score</span>
                   </Link>
                 </div>
 
