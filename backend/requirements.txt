@@ -21,7 +21,7 @@ aiosmtplib==3.0.1
 email-validator==2.1.1
 
 # Lightweight Document Parsing (no torch/onnx/spacy)
-PyMuPDF>=1.24.0
+PyMuPDF>=1.24.0,<1.26
 pdfplumber>=0.11.0
 python-docx>=1.1.0
 Pillow>=10.0.0
@@ -29,6 +29,5 @@ dateparser>=1.2.0
 python-dateutil>=2.8.2
 rapidfuzz>=3.9.0
 
-# AI Providers (Gemini & Groq via centralized AI Core)
-google-generativeai>=0.8.0
+# AI Providers (Groq via centralized AI Core; Gemini falls back gracefully if omitted)
 groq>=1.0.0
