@@ -49,6 +49,8 @@ class SourceSpan(BaseModel):
     end_char: int = Field(0, description="0-indexed end character offset in raw text stream")
     page_number: Optional[int] = Field(1, description="1-indexed page number in document")
     line_number: Optional[int] = Field(None, description="1-indexed line number in raw text stream")
+    bbox: Optional[List[float]] = Field(None, description="Optional [x0, y0, x1, y1] bounding box in document coordinates")
+    extraction_method: Optional[str] = Field(None, description="Parser/OCR method that produced this span")
     exact_quote: str = Field(..., description="Verbatim quote from the resume")
     section: str = Field("general", description="Detected resume section containing this span")
     confidence: float = Field(1.0, ge=0.0, le=1.0, description="Span extraction confidence")

@@ -43,9 +43,14 @@ SUPPORTED_EXTENSIONS: Set[str] = {
     ".pdf",
     ".docx",
     ".doc",
+    ".odt",
+    ".html",
+    ".htm",
     ".png",
     ".jpg",
     ".jpeg",
+    ".tiff",
+    ".tif",
     ".webp",
     ".txt",
     ".rtf",
@@ -59,9 +64,18 @@ ALLOWED_MIME_BY_EXT: Dict[str, Set[str]] = {
         "application/octet-stream",
     },
     ".doc": {"application/msword", "application/vnd.ms-word", "application/octet-stream"},
+    ".odt": {
+        "application/vnd.oasis.opendocument.text",
+        "application/zip",
+        "application/octet-stream",
+    },
+    ".html": {"text/html", "application/xhtml+xml", "text/plain", "application/octet-stream"},
+    ".htm": {"text/html", "application/xhtml+xml", "text/plain", "application/octet-stream"},
     ".png": {"image/png", "application/octet-stream"},
     ".jpg": {"image/jpeg", "image/jpg", "image/pjpeg", "application/octet-stream"},
     ".jpeg": {"image/jpeg", "image/jpg", "image/pjpeg", "application/octet-stream"},
+    ".tiff": {"image/tiff", "image/x-tiff", "application/octet-stream"},
+    ".tif": {"image/tiff", "image/x-tiff", "application/octet-stream"},
     ".webp": {"image/webp", "application/octet-stream"},
     ".txt": {"text/plain", "application/octet-stream"},
     ".rtf": {"application/rtf", "text/rtf", "text/plain", "application/octet-stream"},
@@ -108,12 +122,17 @@ def detect_magic_format(data: bytes) -> Optional[str]:
         return "jpg"
     if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
         return "webp"
+    if head.startswith((b"II*\x00", b"MM\x00*")):
+        return "tiff"
     if head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
         return "doc"  # Microsoft Compound File Binary Format
     if head.startswith((b"PK\x03\x04", b"PK\x05\x06")):
         return "zip_office"
     if head.lstrip().startswith(b"{\\rtf"):
         return "rtf"
+    lowered_head = data[:512].lstrip().lower()
+    if lowered_head.startswith((b"<!doctype html", b"<html", b"<head", b"<body")):
+        return "html"
     return None
 
 
@@ -185,8 +204,10 @@ class DocumentIntakeService:
         if content_type:
             ct = content_type.split(";")[0].strip().lower()
             allowed_mimes = ALLOWED_MIME_BY_EXT.get(f".{resolved_format}", set())
-            if ct and ct not in allowed_mimes and ct.startswith(("application/x-msdownload", "application/x-sh", "text/html")):
+            if ct and ct not in allowed_mimes and ct.startswith(("application/x-msdownload", "application/x-sh")):
                 raise UnsupportedFileTypeError(f"Disallowed MIME type '{ct}'.")
+            if ct == "text/html" and resolved_format != "html":
+                raise UnsupportedFileTypeError(f"Disallowed MIME type '{ct}' for {resolved_format}.")
 
         page_count = 1
         converted_bytes: Optional[bytes] = None
@@ -207,8 +228,18 @@ class DocumentIntakeService:
             warnings.extend(doc_warnings)
             converted_format = conv_fmt
 
-        elif resolved_format in {"png", "jpg", "webp"}:
+        elif resolved_format == "odt":
+            self._validate_odt_archive(file_bytes)
+
+        elif resolved_format in {"png", "jpg", "webp", "tiff"}:
             self._validate_image_payload(file_bytes)
+            if resolved_format == "tiff":
+                try:
+                    from PIL import Image, ImageSequence
+                    with Image.open(io.BytesIO(file_bytes)) as img:
+                        page_count = sum(1 for _ in ImageSequence.Iterator(img))
+                except Exception:
+                    page_count = 1
 
         return IntakeValidationResult(
             valid=True,
@@ -238,20 +269,31 @@ class DocumentIntakeService:
             return "pdf"
 
         if magic == "zip_office":
-            if ext and ext not in {".docx", ".doc", ""}:
-                raise UnsupportedFileTypeError(f"ZIP/archive extension '{ext}' is not supported. Please upload PDF or DOCX.")
+            if ext == ".odt":
+                return "odt"
+            try:
+                with zipfile.ZipFile(io.BytesIO(file_bytes), "r") as zf:
+                    if "content.xml" in zf.namelist() and "word/document.xml" not in zf.namelist():
+                        return "odt"
+            except Exception:
+                pass
+            if ext and ext not in {".docx", ".doc", ".odt", ""}:
+                raise UnsupportedFileTypeError(f"ZIP/archive extension '{ext}' is not supported. Please upload PDF, DOCX, or ODT.")
             return "docx"
 
         if magic == "doc":
             return "doc"
 
-        if magic in {"png", "jpg", "webp"}:
+        if magic in {"png", "jpg", "webp", "tiff"}:
             if ext == ".jpeg" and magic == "jpg":
                 return "jpg"
             return magic
 
         if magic == "rtf" or ext == ".rtf":
             return "rtf"
+
+        if magic == "html" or ext in {".html", ".htm"}:
+            return "html"
 
         # Fallback: inspect if plain text (must not contain high null-byte ratio)
         if ext in {".txt", ""} or not ext:
@@ -267,13 +309,22 @@ class DocumentIntakeService:
                 raise CorruptedFileError(f"'{safe_name}' is not a valid text document.")
             return "txt"
 
-        # If caller supplied .pdf/.docx/.png/.jpg with completely wrong magic bytes
-        if ext in {".pdf", ".docx", ".png", ".jpg", ".jpeg", ".webp"}:
+        # If caller supplied binary/structured format with completely wrong magic bytes
+        if ext in {".pdf", ".docx", ".odt", ".png", ".jpg", ".jpeg", ".tiff", ".tif", ".webp"}:
             raise CorruptedFileError(
                 f"File '{safe_name}' does not match expected '{ext}' file signature or is corrupted."
             )
 
         raise UnsupportedFileTypeError(ext or "unknown")
+
+    def _validate_odt_archive(self, file_bytes: bytes) -> None:
+        try:
+            with zipfile.ZipFile(io.BytesIO(file_bytes), "r") as zf:
+                names = set(zf.namelist())
+                if "content.xml" not in names:
+                    raise CorruptedFileError("ODT archive is missing content.xml.")
+        except zipfile.BadZipFile:
+            raise CorruptedFileError("ODT file is corrupted or not a valid OpenDocument archive.")
 
     def _validate_pdf_structure(self, file_bytes: bytes) -> int:
         if b"%PDF-" not in file_bytes[:64]:

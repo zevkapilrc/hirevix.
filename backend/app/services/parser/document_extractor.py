@@ -87,7 +87,13 @@ class DocumentExtractor:
             return self._extract_pdf(file_bytes, filename, analysis_id)
         elif ext in [".docx", ".doc"]:
             return self._extract_docx(file_bytes, filename, analysis_id)
-        elif ext in [".png", ".jpg", ".jpeg", ".webp"]:
+        elif ext == ".odt":
+            return self._extract_odt(file_bytes, filename, analysis_id)
+        elif ext in [".html", ".htm"]:
+            return self._extract_html(file_bytes, filename, analysis_id)
+        elif ext == ".rtf":
+            return self._extract_rtf(file_bytes, filename, analysis_id)
+        elif ext in [".png", ".jpg", ".jpeg", ".webp", ".tiff", ".tif"]:
             return self._extract_image(file_bytes, filename, ext, analysis_id)
         else:
             # Plain text fallback
@@ -564,6 +570,186 @@ class DocumentExtractor:
             print(f"[DocumentExtractor] AI Core Vision OCR error: {e}")
             return ""
 
+    def _extract_odt(
+        self,
+        file_bytes: bytes,
+        filename: str,
+        analysis_id: str,
+    ) -> Dict[str, Any]:
+        """Native ODT (OpenDocument Text) parser reading content.xml paragraphs, headings, tables, and links."""
+        import zipfile
+        import xml.etree.ElementTree as ET
+
+        lines: List[str] = []
+        links: List[str] = []
+        tables_count = 0
+        try:
+            with zipfile.ZipFile(io.BytesIO(file_bytes), "r") as zf:
+                xml_bytes = zf.read("content.xml")
+            root = ET.fromstring(xml_bytes)
+            for elem in root.iter():
+                tag = elem.tag.split("}")[-1].lower()
+                if tag == "table":
+                    tables_count += 1
+                elif tag in {"h", "p"}:
+                    text = "".join(elem.itertext()).strip()
+                    if text:
+                        lines.append(text)
+                elif tag == "a":
+                    for k, v in elem.attrib.items():
+                        if k.endswith("href") and v:
+                            links.append(v.strip())
+        except Exception as e:
+            print(f"[DocumentExtractor] ODT parse error: {e}")
+
+        full_text = "\n".join(lines)
+        blocks = [
+            {"text": ln, "page": 1, "block_index": idx, "method": "odt_native"}
+            for idx, ln in enumerate(lines)
+        ]
+        return self._build_extraction_payload(
+            text=full_text,
+            page_texts={"page_1": full_text},
+            page_count=1,
+            file_type="odt",
+            filename=filename,
+            ocr_used=False,
+            analysis_id=analysis_id,
+            links=list(dict.fromkeys(links)),
+            blocks=blocks,
+            tables_count=tables_count,
+        )
+
+    def _extract_html(
+        self,
+        file_bytes: bytes,
+        filename: str,
+        analysis_id: str,
+    ) -> Dict[str, Any]:
+        """Native HTML resume parser preserving reading order, headings, lists, tables, and hyperlinks."""
+        from html.parser import HTMLParser
+
+        try:
+            raw_html = file_bytes.decode("utf-8")
+        except UnicodeDecodeError:
+            raw_html = file_bytes.decode("latin-1", errors="ignore")
+
+        class _ResumeHTMLParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.skip_depth = 0
+                self.blocks: List[str] = []
+                self.current: List[str] = []
+                self.links: List[str] = []
+
+            def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]):
+                t = tag.lower()
+                if t in {"script", "style", "noscript"}:
+                    self.skip_depth += 1
+                    return
+                if t == "a":
+                    for k, v in attrs:
+                        if k.lower() == "href" and v and not v.startswith("#"):
+                            self.links.append(v.strip())
+                if t in {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "br", "section"}:
+                    self._flush()
+                    if t == "li":
+                        self.current.append("- ")
+
+            def handle_endtag(self, tag: str):
+                t = tag.lower()
+                if t in {"script", "style", "noscript"}:
+                    self.skip_depth = max(0, self.skip_depth - 1)
+                    return
+                if t in {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "section"}:
+                    self._flush()
+
+            def handle_data(self, data: str):
+                if self.skip_depth == 0:
+                    cleaned = re.sub(r"\s+", " ", data)
+                    if cleaned.strip():
+                        self.current.append(cleaned)
+
+            def _flush(self):
+                joined = "".join(self.current).strip()
+                if joined and joined != "-":
+                    self.blocks.append(joined)
+                self.current = []
+
+        parser = _ResumeHTMLParser()
+        parser.feed(raw_html)
+        parser._flush()
+
+        full_text = "\n".join(parser.blocks)
+        blocks = [
+            {"text": ln, "page": 1, "block_index": idx, "method": "html_native"}
+            for idx, ln in enumerate(parser.blocks)
+        ]
+        return self._build_extraction_payload(
+            text=full_text,
+            page_texts={"page_1": full_text},
+            page_count=1,
+            file_type="html",
+            filename=filename,
+            ocr_used=False,
+            analysis_id=analysis_id,
+            links=list(dict.fromkeys(parser.links)),
+            blocks=blocks,
+        )
+
+    def _extract_rtf(
+        self,
+        file_bytes: bytes,
+        filename: str,
+        analysis_id: str,
+    ) -> Dict[str, Any]:
+        """Native RTF parser stripping control groups and decoding Unicode escapes."""
+        raw = file_bytes.decode("latin-1", errors="ignore")
+        # Drop non-content destination groups (fonttbl, colortbl, stylesheet, info, pict, object)
+        raw = re.sub(r"\{\\\*?[^{}]*\}", " ", raw)
+        # Decode \uN? Unicode escapes
+        def _decode_u(m: re.Match) -> str:
+            code = int(m.group(1))
+            if code < 0:
+                code += 65536
+            return chr(code)
+
+        raw = re.sub(r"\\u(-?\d+)\??", _decode_u, raw)
+        raw = re.sub(r"\\par\b|\\line\b", "\n", raw)
+        raw = re.sub(r"\\tab\b", " ", raw)
+        raw = re.sub(r"\\[a-zA-Z]+-?\d*\s?", "", raw)
+        raw = raw.replace("{", "").replace("}", "")
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        full_text = "\n".join(lines)
+        blocks = [
+            {"text": ln, "page": 1, "block_index": idx, "method": "rtf_native"}
+            for idx, ln in enumerate(lines)
+        ]
+        return self._build_extraction_payload(
+            text=full_text,
+            page_texts={"page_1": full_text},
+            page_count=1,
+            file_type="rtf",
+            filename=filename,
+            ocr_used=False,
+            analysis_id=analysis_id,
+            blocks=blocks,
+        )
+
+    @staticmethod
+    def detect_document_language(text: str) -> str:
+        """Detect primary script/language (supports English, Tamil, Devanagari, and Unicode)."""
+        if not text:
+            return "unknown"
+        tamil_chars = sum(1 for ch in text if "\u0B80" <= ch <= "\u0BFF")
+        devanagari_chars = sum(1 for ch in text if "\u0900" <= ch <= "\u097F")
+        latin_chars = sum(1 for ch in text if ("A" <= ch <= "Z") or ("a" <= ch <= "z"))
+        if tamil_chars >= 15:
+            return "ta+en" if latin_chars >= 30 else "ta"
+        if devanagari_chars >= 15:
+            return "hi+en" if latin_chars >= 30 else "hi"
+        return "en"
+
     def _build_extraction_payload(
         self,
         text: str,
@@ -618,6 +804,7 @@ class DocumentExtractor:
             "detected_links": links or [],
             "blocks": blocks or [],
             "tables_count": tables_count,
+            "detected_language": self.detect_document_language(cleaned_text),
             "contact_hints": {
                 "email": emails[0] if emails else None,
                 "phone": phones[0] if phones else None,
