@@ -95,6 +95,15 @@ def create_app() -> FastAPI:
         print("[Startup] Database tables initialized.")
 
         try:
+            from .database import SessionLocal
+            from .core.admin_auth import seed_admin_users
+            with SessionLocal() as _db:
+                seed_admin_users(_db)
+            print("[Startup] Admin accounts verified/seeded.")
+        except Exception as e:
+            print(f"[Startup Warning] Admin seed: {e}")
+
+        try:
             from .services.huggingface_sync import hf_sync_engine
             hf_sync_engine.start_weekly_cron_scheduler()
             print("[Startup] HuggingFace sync scheduler started.")
