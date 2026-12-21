@@ -213,8 +213,13 @@ export function UnifiedLoginForm() {
           setLocalError("Two-factor verification is required for this account. Contact your administrator.");
           return;
         }
-      } catch {
-        // Not an admin (or invalid admin creds) — fall through cleanly to normal Firebase user login.
+      } catch (adminErr: any) {
+        const msg = String(adminErr?.message || "");
+        if (msg.toLowerCase().includes("locked")) {
+          setLocalError(msg);
+          return;
+        }
+        // Not an admin (or backend unreachable / non-matching backend password) — proceed to Firebase login.
       }
 
       if (rememberMe) {
@@ -222,8 +227,23 @@ export function UnifiedLoginForm() {
       } else {
         await setPersistence(auth, browserSessionPersistence).catch(() => {});
       }
-      // Step 1: Validate email/password with Firebase BEFORE triggering OTP
+      // Step 1: Validate email/password with Firebase
       const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
+
+      // Check if this Firebase-authenticated account is an active Admin before triggering user OTP
+      try {
+        const idToken = await cred.user.getIdToken();
+        if (idToken) {
+          const admRes = await adminService.loginWithGoogle(idToken);
+          if (admRes?.access_token && admRes?.redirect_url) {
+            router.replace(admRes.redirect_url);
+            return;
+          }
+        }
+      } catch {
+        // 401/403 means normal user — proceed to normal user 2FA OTP below.
+      }
+
       const userName = cred.user?.displayName || cleanEmail.split("@")[0];
 
       // Step 2: Request CSPRNG 6-digit OTP challenge delivered via Resend

@@ -4,6 +4,8 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -54,9 +56,11 @@ function getFirebaseErrorMessage(error: AuthError): string {
     case "auth/email-already-in-use": return "This email is already registered. Sign in instead.";
     case "auth/weak-password": return "Password must be at least 6 characters.";
     case "auth/popup-closed-by-user": return "Sign-in cancelled.";
+    case "auth/unauthorized-domain": return "This domain is not authorized for Firebase sign-in.";
     case "auth/network-request-failed": return "Network error. Check your connection.";
     case "auth/too-many-requests": return "Too many attempts. Please try again later.";
-    case "auth/invalid-credential": return "Invalid credentials. Please check and retry.";
+    case "auth/invalid-credential":
+      return "Invalid email or password. If your account uses Google Sign-In, click Continue with Google instead.";
     default: return error.message || "Authentication failed. Please try again.";
   }
 }
@@ -67,6 +71,8 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState("");
   const previousUidRef = React.useRef<string | null>(null);
+  const googleSignInPendingRef = React.useRef(false);
+  const redirectHandledRef = React.useRef(false);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
@@ -106,9 +112,9 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
       sessionStorage.removeItem("hv_auth_redirect");
 
       // Server-side admin authorization check (NO hardcoded email allowlist in browser).
-      // If Google Sign-In belongs to an authorized active admin, backend verifies the RS256 ID token
-      // and issues a secure admin session -> route directly to Admin Portal (no user welcome toast).
-      if (!isNewSignup && auth.currentUser?.providerData?.some((p) => p.providerId === "google.com")) {
+      // If the authenticated Firebase user (Google, Email/Password, or Magic Link) belongs to an
+      // authorized active admin, backend verifies the RS256 ID token and issues a secure admin session.
+      if (!isNewSignup && auth.currentUser) {
         try {
           const idToken = await auth.currentUser.getIdToken();
           if (idToken) {
@@ -119,7 +125,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
             }
           }
         } catch {
-          // 401/403 from backend simply means this Google account is a normal user — continue below.
+          // 401/403 from backend simply means this account is a normal user — continue below.
         }
       }
 
@@ -164,7 +170,26 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     }
   }, [router]);
 
+  useEffect(() => {
+    if (redirectHandledRef.current) return;
+    redirectHandledRef.current = true;
+    getRedirectResult(auth)
+      .then(async (result) => {
+        if (result?.user) {
+          await redirectAfterLogin();
+        }
+      })
+      .catch((err) => {
+        const code = (err as AuthError)?.code;
+        if (code && code !== "auth/no-auth-event") {
+          setAuthError(getFirebaseErrorMessage(err as AuthError));
+        }
+      });
+  }, [redirectAfterLogin]);
+
   const signInWithGoogle = useCallback(async () => {
+    if (googleSignInPendingRef.current) return;
+    googleSignInPendingRef.current = true;
     setAuthError("");
     try {
       const provider = new GoogleAuthProvider();
@@ -173,7 +198,22 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
       await signInWithPopup(auth, provider);
       await redirectAfterLogin();
     } catch (err) {
-      setAuthError(getFirebaseErrorMessage(err as AuthError));
+      const authErr = err as AuthError;
+      if (authErr?.code === "auth/popup-blocked") {
+        try {
+          const provider = new GoogleAuthProvider();
+          provider.addScope("email");
+          provider.addScope("profile");
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (redirectErr) {
+          setAuthError(getFirebaseErrorMessage(redirectErr as AuthError));
+          return;
+        }
+      }
+      setAuthError(getFirebaseErrorMessage(authErr));
+    } finally {
+      googleSignInPendingRef.current = false;
     }
   }, [redirectAfterLogin]);
 
@@ -204,7 +244,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
   const signInWithEmail = useCallback(async (email: string, password: string) => {
     setAuthError("");
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, email.trim(), password);
       await redirectAfterLogin();
     } catch (err) {
       setAuthError(getFirebaseErrorMessage(err as AuthError));
