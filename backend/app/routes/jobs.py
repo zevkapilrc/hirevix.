@@ -188,7 +188,7 @@ async def search_jobs(
     print(f"[JOBS] Request: query='{query}', country='{country}', location='{loc}', category='{category}', page={page}")
 
     # Determine user subscription tier
-    user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+    user = resolve_user_from_request(db, authorization=authorization)
     sub_status = get_user_subscription_status(db, user)
 
     try:
@@ -446,7 +446,7 @@ async def get_saved_jobs(
 
     # Try retrieving from DB if user resolved
     try:
-        user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+        user = resolve_user_from_request(db, authorization=authorization)
         if user:
             db_saved = (
                 db.query(JobApplication)
@@ -533,7 +533,7 @@ async def save_job(
 
     # Persist to DB if user resolved
     try:
-        user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+        user = resolve_user_from_request(db, authorization=authorization)
         if user:
             existing = (
                 db.query(JobApplication)
@@ -596,7 +596,7 @@ async def delete_saved_job(
         del SAVED_JOBS_STORE[key]
 
     try:
-        user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
+        user = resolve_user_from_request(db, authorization=authorization)
         if user:
             db_job = (
                 db.query(JobApplication)
