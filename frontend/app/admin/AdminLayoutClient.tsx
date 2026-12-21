@@ -38,6 +38,7 @@ import {
 import { HirevixLogo } from "@/src/components/shared/HirevixLogo";
 import { adminService } from "@/src/lib/services/adminService";
 import AccessRestricted from "@/src/components/auth/AccessRestricted";
+import { auth } from "@/src/lib/firebase";
 
 interface NavItem {
   label: string;
@@ -184,9 +185,30 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           setAuthorized(true);
         }
       } catch (err) {
-        console.warn("Admin session authorization check failed:", err);
-        if (isMounted) {
-          setAuthorized(false);
+        // If Firebase user is already signed in (e.g. Google Sign-In or new tab where sessionStorage is empty),
+        // exchange their verified Firebase ID token for an admin JWT via backend RBAC before denying access.
+        let recovered = false;
+        try {
+          if (auth.currentUser) {
+            const idToken = await auth.currentUser.getIdToken();
+            if (idToken) {
+              await adminService.loginWithGoogle(idToken);
+              const res = await adminService.verifyAdmin();
+              if (isMounted) {
+                setAdminUser(res.admin);
+                setAuthorized(true);
+              }
+              recovered = true;
+            }
+          }
+        } catch {
+          // 401/403 from backend confirms user is not an active administrator
+        }
+        if (!recovered) {
+          console.warn("Admin session authorization check failed:", err);
+          if (isMounted) {
+            setAuthorized(false);
+          }
         }
       } finally {
         if (isMounted) setLoading(false);
