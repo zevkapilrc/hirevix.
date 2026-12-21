@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef, useMemo, useEffect } from "react";
 import {
@@ -466,14 +466,16 @@ export function LiveDocumentPreview({
             onFocusSection={onFocusSection}
             onOpenAIAssistant={onOpenAIAssistant}
             onToggleSectionVisibility={onToggleSectionVisibility}
+            onAddSection={onAddSection}
+            onRearrange={onRearrange}
           />
         )}
         {isRearrangeMode && (
           <div
             data-testid="on-sheet-rearrange-banner"
-            className="mb-4 px-3.5 py-2 rounded-xl bg-[#5F4A8B] border border-[#49376F] text-white shadow-[0_12px_32px_rgba(0,0,0,0.6)] flex items-center gap-3 text-xs z-30 shrink-0 print:hidden"
+            className="mb-3 px-3 py-1.5 rounded-xl bg-[#174C3C] border border-[#113A2E] text-white shadow-md flex items-center gap-2.5 text-xs z-30 shrink-0 print:hidden"
           >
-            <Layers className="w-3.5 h-3.5 text-[#5F4A8B] shrink-0" />
+            <Layers className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
             <span className="font-semibold">
               Rearrange Mode: Drag any heading anywhere on the A4 sheet or use ↑ ↓ ⇄
             </span>

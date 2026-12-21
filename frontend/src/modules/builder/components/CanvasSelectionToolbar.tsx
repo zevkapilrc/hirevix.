@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   X,
   AlignLeft,
@@ -58,13 +58,18 @@ interface CanvasSelectionToolbarProps {
     onApply: (improved: string) => void
   ) => void;
   onToggleSectionVisibility?: (sectionKey: string) => void;
+  onAddSection?: () => void;
+  onRearrange?: () => void;
 }
 
 export function CanvasSelectionToolbar({
   onFocusSection,
   onOpenAIAssistant,
   onToggleSectionVisibility,
+  onAddSection,
+  onRearrange,
 }: CanvasSelectionToolbarProps) {
+  const [confirmDeleteSection, setConfirmDeleteSection] = useState(false);
   const {
     selectedCanvasItem,
     setSelectedCanvasItem,
@@ -165,10 +170,10 @@ export function CanvasSelectionToolbar({
       data-testid="canvas-selection-toolbar"
       data-html2pdf-ignore="true"
       onClick={(e) => e.stopPropagation()}
-      className="sticky top-2 z-30 mx-auto mb-3 max-w-[96%] bg-[#FFFFFF]/95 backdrop-blur-md border border-[#D8CBE8] rounded-2xl shadow-[0_12px_32px_-8px_rgba(40,37,45,0.22)] px-3 py-1.5 flex flex-wrap items-center gap-1.5 text-xs select-none print:hidden"
+      className="sticky top-2 z-30 mx-auto mb-3 max-w-[96%] bg-[#FFFFFF]/95 backdrop-blur-md border border-[#D4E2DC] rounded-xl shadow-[0_12px_32px_-8px_rgba(23,76,60,0.18)] px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 text-xs select-none print:hidden"
     >
       {/* Selected Target Pill */}
-      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#5F4A8B] text-[#FEF8D4] text-[11px] font-bold shrink-0">
+      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#174C3C] text-white text-[11px] font-bold shrink-0">
         <Type className="w-3 h-3" />
         <span className="max-w-[130px] truncate">{selectedCanvasItem.label}</span>
       </div>
@@ -433,34 +438,74 @@ export function CanvasSelectionToolbar({
         </>
       )}
 
-      {/* Quick Actions: AI Polish, Add Decorative Callout Badge, Focus in Left Panel, Escape */}
-      <div className="flex items-center gap-1 ml-auto pl-1 border-l border-[#E6DFEE]">
-        <button
-          type="button"
-          onClick={() =>
-            addCanvasElement({
-              kind: "badge",
-              text: "Immediate Availability • Portfolio Ready",
-              accentColor: "#5F4A8B",
-              bgColor: "#F4F0FA",
-              fontSizePx: 11,
-            })
-          }
-          title="Add decorative status callout badge to canvas (automatically excluded in ATS-Safe mode)"
-          className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#E2DAE9] bg-[#FAF8FC] hover:bg-[#E8DFF0] text-[10.5px] font-semibold text-[#49376F] cursor-pointer"
-        >
-          <Sticker className="w-3 h-3" />
-          <span>+ Badge</span>
-        </button>
+      {/* Quick Actions: Add Section, Rearrange, Delete Section (confirmed), AI Polish, Form, Escape */}
+      <div className="flex flex-wrap items-center gap-1 ml-auto pl-1 border-l border-[#E5E7EB]">
+        {onAddSection && (
+          <button
+            type="button"
+            onClick={onAddSection}
+            title="Add a new resume section"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#D4E2DC] bg-[#F7F5EF] hover:bg-[#ECFDF5] text-[10.5px] font-semibold text-[#174C3C] cursor-pointer"
+          >
+            <Plus className="w-3 h-3" />
+            <span>Add Section</span>
+          </button>
+        )}
+
+        {onRearrange && (
+          <button
+            type="button"
+            onClick={onRearrange}
+            title="Rearrange sections"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F7F5EF] text-[10.5px] font-semibold text-[#28252D] cursor-pointer"
+          >
+            <span>Rearrange</span>
+          </button>
+        )}
+
+        {activeSectionKey && activeSectionKey !== "personalInfo" && onToggleSectionVisibility && (
+          confirmDeleteSection ? (
+            <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA]">
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleSectionVisibility(activeSectionKey);
+                  setConfirmDeleteSection(false);
+                  setSelectedCanvasItem(null);
+                }}
+                className="px-1.5 py-0.5 rounded bg-[#B74747] text-white text-[10px] font-bold border-none cursor-pointer"
+              >
+                Confirm Delete
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmDeleteSection(false)}
+                className="px-1 py-0.5 text-[10px] font-semibold text-[#575163] bg-transparent border-none cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmDeleteSection(true)}
+              title="Remove section from resume (undoable)"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#FECACA] bg-white hover:bg-[#FEF2F2] text-[10.5px] font-semibold text-[#B74747] cursor-pointer"
+            >
+              <Trash2 className="w-3 h-3" />
+              <span className="hidden sm:inline">Delete</span>
+            </button>
+          )
+        )}
 
         {onOpenAIAssistant && (
           <button
             type="button"
             onClick={handleAiPolishSection}
             title="Open AI Polish for this section"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FEF8D4] border border-[#E5D89B] text-[#49376F] text-[10.5px] font-bold hover:bg-[#FDF0A6] cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#174C3C] text-[10.5px] font-bold hover:bg-[#D1FAE5] cursor-pointer"
           >
-            <Sparkles className="w-3 h-3 text-[#5F4A8B]" />
+            <Sparkles className="w-3 h-3 text-[#174C3C]" />
             <span>AI</span>
           </button>
         )}
@@ -470,18 +515,21 @@ export function CanvasSelectionToolbar({
             type="button"
             onClick={() => onFocusSection(activeSectionKey)}
             title="Edit in Left Content Panel"
-            className="px-2 py-1 rounded-lg bg-[#F2ECF9] text-[#5F4A8B] text-[10.5px] font-bold hover:bg-[#E8DFF0] cursor-pointer border-none"
+            className="px-2 py-1 rounded-lg bg-[#F7F5EF] text-[#174C3C] text-[10.5px] font-bold hover:bg-[#ECFDF5] cursor-pointer border border-[#D4E2DC]"
           >
-            Form
+            Edit
           </button>
         )}
 
         <button
           type="button"
-          onClick={() => setSelectedCanvasItem(null)}
+          onClick={() => {
+            setConfirmDeleteSection(false);
+            setSelectedCanvasItem(null);
+          }}
           title="Deselect (Esc)"
           aria-label="Deselect canvas element"
-          className="p-1 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#EFEAF4] cursor-pointer border-none bg-transparent"
+          className="p-1 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#F3F4F6] cursor-pointer border-none bg-transparent"
         >
           <X className="w-3.5 h-3.5" />
         </button>

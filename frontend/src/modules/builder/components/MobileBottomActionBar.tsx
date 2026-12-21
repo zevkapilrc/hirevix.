@@ -25,27 +25,27 @@ export function MobileBottomActionBar({
   return (
     <nav
       aria-label="Mobile Studio Navigation"
-      className={`md:hidden fixed bottom-0 left-0 right-0 min-h-[62px] pb-[env(safe-area-inset-bottom)] bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#E6E1EC] px-2 flex items-center justify-around z-40 shadow-[0_-4px_20px_rgba(20,31,25,0.06)] select-none ${className}`}
+      className={`md:hidden fixed bottom-0 left-0 right-0 min-h-[52px] pb-[env(safe-area-inset-bottom)] bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#E5E7EB] px-1.5 flex items-center justify-around z-40 shadow-[0_-4px_16px_rgba(20,31,25,0.06)] select-none ${className}`}
     >
       {/* ── Mode 1: Preview (Default Mobile Workspace) ── */}
       <button
         type="button"
         data-testid="mobile-tab-preview"
         onClick={() => onSelectMode("preview")}
-        className={`flex flex-col items-center justify-center flex-1 py-1.5 transition-all cursor-pointer border-none bg-transparent ${
-          activeMode === "preview" ? "text-[#5F4A8B]" : "text-[#7E778B] hover:text-[#28252D]"
+        className={`flex flex-col items-center justify-center flex-1 py-1 transition-all cursor-pointer border-none bg-transparent ${
+          activeMode === "preview" ? "text-[#174C3C]" : "text-[#7E778B] hover:text-[#28252D]"
         }`}
       >
         <div
-          className={`px-3 py-1 rounded-full transition-all ${
+          className={`px-2.5 py-0.5 rounded-full transition-all ${
             activeMode === "preview"
-              ? "bg-[#5F4A8B] text-white shadow-xs"
+              ? "bg-[#174C3C] text-white shadow-xs"
               : "bg-transparent text-[#7E778B]"
           }`}
         >
-          <Eye className="w-[18px] h-[18px]" />
+          <Eye className="w-4 h-4" />
         </div>
-        <span className={`text-[10px] mt-0.5 tracking-tight ${activeMode === "preview" ? "font-bold text-[#28252D]" : "font-semibold"}`}>
+        <span className={`text-[9.5px] mt-0.5 tracking-tight ${activeMode === "preview" ? "font-bold text-[#174C3C]" : "font-semibold"}`}>
           Preview
         </span>
       </button>
@@ -55,20 +55,20 @@ export function MobileBottomActionBar({
         type="button"
         data-testid="mobile-tab-edit"
         onClick={() => onSelectMode("edit")}
-        className={`flex flex-col items-center justify-center flex-1 py-1.5 transition-all cursor-pointer border-none bg-transparent ${
-          activeMode === "edit" ? "text-[#5F4A8B]" : "text-[#7E778B] hover:text-[#28252D]"
+        className={`flex flex-col items-center justify-center flex-1 py-1 transition-all cursor-pointer border-none bg-transparent ${
+          activeMode === "edit" ? "text-[#174C3C]" : "text-[#7E778B] hover:text-[#28252D]"
         }`}
       >
         <div
-          className={`px-3 py-1 rounded-full transition-all ${
+          className={`px-2.5 py-0.5 rounded-full transition-all ${
             activeMode === "edit"
-              ? "bg-[#5F4A8B] text-white shadow-xs"
+              ? "bg-[#174C3C] text-white shadow-xs"
               : "bg-transparent text-[#7E778B]"
           }`}
         >
-          <FileEdit className="w-[18px] h-[18px]" />
+          <FileEdit className="w-4 h-4" />
         </div>
-        <span className={`text-[10px] mt-0.5 tracking-tight ${activeMode === "edit" ? "font-bold text-[#28252D]" : "font-semibold"}`}>
+        <span className={`text-[9.5px] mt-0.5 tracking-tight ${activeMode === "edit" ? "font-bold text-[#174C3C]" : "font-semibold"}`}>
           Edit
         </span>
       </button>
@@ -78,8 +78,8 @@ export function MobileBottomActionBar({
         type="button"
         data-testid="mobile-tab-customize"
         onClick={() => onSelectMode("customize")}
-        className={`flex flex-col items-center justify-center flex-1 py-1.5 transition-all cursor-pointer border-none bg-transparent ${
-          activeMode === "customize" ? "text-[#5F4A8B]" : "text-[#7E778B] hover:text-[#28252D]"
+        className={`flex flex-col items-center justify-center flex-1 py-1 transition-all cursor-pointer border-none bg-transparent ${
+          activeMode === "customize" ? "text-[#174C3C]" : "text-[#7E778B] hover:text-[#28252D]"
         }`}
       >
         <div

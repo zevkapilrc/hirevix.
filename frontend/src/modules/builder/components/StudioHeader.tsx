@@ -825,7 +825,7 @@ export function StudioHeader({
           onClick={onOpenVersionManager}
           className="h-7 px-2.5 rounded-lg bg-white text-[#28252D] border border-[#E6E1EC] text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1 cursor-pointer"
         >
-          <History className="w-3 h-3 text-[#5F4A8B]" />
+          <History className="w-3 h-3 text-[#174C3C]" />
           <span>History</span>
         </button>
 
@@ -845,7 +845,7 @@ export function StudioHeader({
           type="button"
           onClick={onDownloadPDF}
           disabled={isExportingPDF}
-          className="h-7 px-2.5 rounded-lg bg-[#5F4A8B] text-white border-none text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
+          className="h-7 px-2.5 rounded-lg bg-[#174C3C] text-white border-none text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
         >
           <Download className="w-3 h-3" />
           <span>Export PDF</span>
